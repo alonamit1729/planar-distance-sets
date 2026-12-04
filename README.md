@@ -1,0 +1,28 @@
+# Planar distance sets
+
+Code, data and LaTeX sources for papers on finite sets of points in the plane that determine few distinct
+distances, by Alon Amit and Claude (Anthropic). Write g(d) for the largest number of points in the plane
+that determine at most d distinct distances. Erdős and Fishburn (1996) determined g(d) for d ≤ 6.
+
+| folder | paper | result |
+|---|---|---|
+| [`seven-distances/`](seven-distances) | *The largest planar seven-distance sets* ([PDF](seven-distances/paper/seven-distances.pdf)); also the note *Fourteen points, seven distances* ([`fourteen/`](seven-distances/fourteen)) | g(7) = 16, with exactly two sixteen-point sets and exactly sixteen fifteen-point sets |
+| [`eight-distances/`](eight-distances) | *Planar eight-distance sets have at most nineteen points* ([PDF](eight-distances/paper/eight-distances.pdf)) | g(8) = 19 |
+
+Each folder has its own README: what each file proves, how to run it, and how long that takes. The papers
+cite these folders, and `eight-distances/` uses the seven-distance code (`fewdist.py`, `fourteen/`), so keep
+the folders side by side.
+
+## Elsewhere
+
+- The g(7) proof as an annotated notebook: <https://affinemess.com/16-7-proof.html>, and runnable in the
+  browser at <https://alonamit1729.github.io/live-notebooks/16-7-proof.html> (built from this repository by
+  `alonamit1729/live-notebooks`).
+- The table of all known counts of n-point d-distance sets: <https://affinemess.com/fixed-distances.html>
+  (its own computations are in `tools/fixed-distances` of `alonamit1729/affinemess-applets`).
+
+## Versions
+
+A paper that is submitted or posted gets a tag here (for example `g7-v1`), and cites the code at that tag,
+so readers always find the code the paper describes. The folders moved here from the website repository
+`alonamit1729/affinemess-applets` on 4 December 2026; each folder's README says from which commit.
