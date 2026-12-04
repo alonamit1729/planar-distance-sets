@@ -1241,9 +1241,87 @@ dictionary mapping exponent tuples to integer coefficients; a pattern is the lis
 $(0,1),(0,2),\dots,(n-2,n-1)$. The rest of the file reads certificates, one JSON object per line, and runs
 \texttt{check} on each.
 
-% check.py is read from anc/ (the Hexagon/arXiv bundle), from this folder, or from the repository.
-\IfFileExists{anc/check.py}{\lstinputlisting[firstline=24,lastline=101]{anc/check.py}}{%
-\IfFileExists{check.py}{\lstinputlisting[firstline=24,lastline=101]{check.py}}{%
-\lstinputlisting[firstline=24,lastline=101]{../certificates/check.py}}}
+% Lines 24-101 of ../certificates/check.py, inlined (Hexagon's compiler cannot read files in anc/).
+% Keep in sync with that file.
+\begin{lstlisting}
+from itertools import combinations
+
+
+def multiply(f, g):
+    out = {}
+    for m1, c1 in f.items():
+        for m2, c2 in g.items():
+            m = tuple(a + b for a, b in zip(m1, m2))
+            out[m] = out.get(m, 0) + c1 * c2
+    return {m: c for m, c in out.items() if c}
+
+
+def add(f, g, sign=1):
+    out = dict(f)
+    for m, c in g.items():
+        out[m] = out.get(m, 0) + sign * c
+    return {m: c for m, c in out.items() if c}
+
+
+def check(cert):
+    """True if the certificate is valid; an AssertionError if it is not."""
+    n, pattern = cert["n"], cert["pattern"]
+    pairs = list(combinations(range(n), 2))
+    assert len(pattern) == len(pairs) and all(isinstance(c, int) for c in pattern)
+    k = max(pattern) + 1
+    assert set(pattern) == set(range(k))
+    colour = {}
+    for (i, j), c in zip(pairs, pattern):
+        colour[i, j] = colour[j, i] = c
+
+    def var(c):                               # the polynomial x_c
+        return {tuple(int(i == c) for i in range(k)): 1}
+
+    def entry(b, i, j):                       # G_ij for the base point b, a linear form
+        if i == j:
+            return add(var(colour[b, i]), var(colour[b, i]))
+        return add(add(var(colour[b, i]), var(colour[b, j])), var(colour[i, j]), -1)
+
+    def minor(b, rows, cols):                 # 3x3 determinant, expanded along the first row
+        m = [[entry(b, i, j) for j in cols] for i in rows]
+
+        def det2(c1, c2):                     # rows 1 and 2, columns c1 and c2
+            return add(multiply(m[1][c1], m[2][c2]), multiply(m[1][c2], m[2][c1]), -1)
+
+        out = multiply(m[0][0], det2(1, 2))
+        out = add(out, multiply(m[0][1], det2(0, 2)), -1)
+        return add(out, multiply(m[0][2], det2(0, 1)))
+
+    # left side: scale * product of factors
+    assert isinstance(cert["scale"], int) and cert["scale"] != 0
+    left = {(0,) * k: cert["scale"]}
+    for factor, exponent in cert["product"]:
+        assert isinstance(exponent, int) and exponent >= 1 and len(factor) in (1, 2)
+        assert all(isinstance(c, int) and 0 <= c < k for c in factor)
+        if len(factor) == 1:
+            form = var(factor[0])                              # x_c
+        else:
+            assert factor[0] != factor[1]
+            form = add(var(factor[0]), var(factor[1]), -1)     # x_a - x_b
+        for _ in range(exponent):
+            left = multiply(left, form)
+
+    # right side: sum of multiplier * minor
+    right = {}
+    for b, rows, cols, multiplier in cert["terms"]:
+        assert isinstance(b, int) and 0 <= b < n
+        for triple in (rows, cols):
+            assert len(set(triple)) == 3 and b not in triple
+            assert all(isinstance(i, int) and 0 <= i < n for i in triple)
+        a = {}
+        for coefficient, exponents in multiplier:
+            assert isinstance(coefficient, int) and len(exponents) == k
+            assert all(isinstance(e, int) and e >= 0 for e in exponents)
+            a = add(a, {tuple(exponents): coefficient})
+        right = add(right, multiply(a, minor(b, rows, cols)))
+
+    assert left == right, "the identity does not hold"
+    return True
+\end{lstlisting}
 
 \end{document}
