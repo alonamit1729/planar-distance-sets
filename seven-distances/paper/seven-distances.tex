@@ -11,7 +11,7 @@
 % Links into the repository of code and data. \reporef is the git ref they point to: main while
 % drafting; set it to the tag of a posted version (g7-v1, g8-v1, ...) when that version is posted.
 \newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
-\newcommand{\reporef}{main}
+\newcommand{\reporef}{g7-v1}
 \newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gurl}[1]{\begingroup\edef\x{\repo/#1}\expandafter\url\expandafter{\x}\endgroup}
@@ -1241,6 +1241,6 @@ dictionary mapping exponent tuples to integer coefficients; a pattern is the lis
 $(0,1),(0,2),\dots,(n-2,n-1)$. The rest of the file reads certificates, one JSON object per line, and runs
 \texttt{check} on each.
 
-\lstinputlisting[firstline=24,lastline=101]{../certificates/check.py}
+\IfFileExists{check.py}{\lstinputlisting[firstline=24,lastline=101]{check.py}}{\lstinputlisting[firstline=24,lastline=101]{../certificates/check.py}}
 
 \end{document}
