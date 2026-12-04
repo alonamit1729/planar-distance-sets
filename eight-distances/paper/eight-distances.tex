@@ -6,6 +6,15 @@
 \definecolor{linkblue}{RGB}{0,90,220}
 \usepackage[colorlinks,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
 \usepackage{xurl}
+
+% Links into the repository of code and data. \reporef is the git ref they point to: main while
+% drafting; set it to the tag of a posted version (g7-v1, g8-v1, ...) when that version is posted.
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
+\newcommand{\reporef}{main}
+\newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
+\newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
+\newcommand{\gurl}[1]{\begingroup\edef\x{\repo/#1}\expandafter\url\expandafter{\x}\endgroup}
+
 \emergencystretch=3em
 
 \newtheorem{theorem}{Theorem}
@@ -243,7 +252,7 @@ $82$ sets: the $81$ lattice sets and $R_{13}+c$ \cite[Propositions~25 and~26]{AC
 Independently of the extension search, an enumeration of the fourteen-point subsets of the triangular
 lattice with all squared distances in $\{1,3,4,7,9,12,13\}$, by a clique search through the lattice points of
 squared length at most $13$, gives exactly $81$ sets up to translation, rotation and reflection, the same
-$81$ as \cite[Proposition~26]{AC} (program \texttt{lattice14.py}, five seconds).
+$81$ as \cite[Proposition~26]{AC} (program \gfile{eight-distances/independent/lattice14.py}{lattice14.py}, five seconds).
 \end{remark}
 
 \section{Extending a fourteen-point set}\label{sec:partA}
@@ -270,14 +279,14 @@ $R_{13}+c$ & $14$\\
 $Y$ has seven distances, so a point of $X\setminus Y$ has at most one new squared distance to $Y$, and all
 of $X\setminus Y$ together introduce at most one new value $\nu$. By Lemma~\ref{lem:cand} with $n=14$, $b=1$,
 every such point is an intersection of two circles about points of $Y$ with old squared radii, or a
-circumcentre of three points of $Y$. For each $Y$ the program \texttt{partA.py} computes these candidates in
+circumcentre of three points of $Y$. For each $Y$ the program \gfile{eight-distances/partA.py}{partA.py} computes these candidates in
 exact arithmetic (in the number field of $Y$), keeps those with at most one new value, and for each possible
 new value $\nu$ (or none) finds the largest set of candidates whose mutual squared distances are old or $\nu$,
 by an exhaustive clique search. The table lists the results.
 \end{proof}
 
 \subsection*{An independent check}
-For the $81$ lattice sets the result was recomputed by a different method (\texttt{lattice14.py}). Each of
+For the $81$ lattice sets the result was recomputed by a different method (\gfile{eight-distances/independent/lattice14.py}{lattice14.py}). Each of
 them has at most four points on a line, so Lemma~\ref{lem:prop} with $n=14$, $q=7$, $k=8$ applies:
 $X\subset\Q(\omega)$. A point $p$ of $X\setminus Y$ either is a circumcentre of three points of $Y$, or has old,
 hence integer, squared distances to at least $12$ points of $Y$. In the second case, for any two such
@@ -289,10 +298,10 @@ so $p$ lies in the dual, for the form $2\langle\cdot,\cdot\rangle$, of the latti
 these points. For every twelve of the fourteen points this lattice is all of $\Z[\omega]$, whose dual is
 contained in $\tfrac13\Z[\omega]$; so the second kind of candidate is found by testing every point of
 $\tfrac13\Z[\omega]$ within squared distance $13$ of $Y$. The candidate counts and the largest extensions agree
-with \texttt{partA.py} set by set. For $R_{14}$, $R_{15}-v$ and $R_{13}+c$ a candidate $q$ other than the centre
+with \gfile{eight-distances/partA.py}{partA.py} set by set. For $R_{14}$, $R_{15}-v$ and $R_{13}+c$ a candidate $q$ other than the centre
 sees each value at most twice on the vertices, so at least five pairs of vertices are equidistant from it,
 which puts $q$ on an axis of the regular polygon; a scan of the axes in $60$-digit arithmetic
-(\texttt{polygons14.py}) finds the same candidates (the centre; the centre and the missing vertex; none).
+(\gfile{eight-distances/independent/polygons14.py}{polygons14.py}) finds the same candidates (the centre; the centre and the missing vertex; none).
 
 \section{The diameter graph}\label{sec:graphs}
 
@@ -318,7 +327,7 @@ vertices, and admit no cover by six vertices are: none for $m\le12$; for $m=13$ 
 $\{i,i+6\}$; $106$ for $m=14$; $783$ for $m=15$.
 \end{proposition}
 
-The graphs were enumerated by two independent programs, \texttt{thrackles.py} and \texttt{graphs.py}, which
+The graphs were enumerated by two independent programs, \gfile{eight-distances/thrackles.py}{thrackles.py} and \gfile{eight-distances/independent/graphs.py}{graphs.py}, which
 also agree on the total numbers of pairwise meeting covering chord sets, counted without identifying
 rotations and reflections ($232$, $569$, $1384$, $3353$, $8108$, $19589$, $47308$, $114229$, $275792$ for
 $m=7,\dots,15$). Every such graph has at most one cycle, as it must by Lemma~\ref{lem:diam}(3). Among the $106$ graphs
@@ -355,7 +364,7 @@ conditions are necessary.
   form of the matrix of coefficients, also after multiplying every equation by every gap (degree four).
 \end{enumerate}
 
-The search (\texttt{endpoints.py}) starts with $r=8$ on the edges of $G_D$ and $r\in\{1,\dots,7\}$
+The search (\gfile{eight-distances/endpoints.py}{endpoints.py}) starts with $r=8$ on the edges of $G_D$ and $r\in\{1,\dots,7\}$
 elsewhere, propagates rule (B) to a fixed point, applies (S) and (G), and branches on a pair with the fewest
 possible ranks. All arithmetic is exact (FLINT integer polynomials and rational matrices). A leaf at which
 every rank is fixed and none of the rules applies, but rule (S) has placed eight or more endpoints on one
@@ -380,7 +389,7 @@ The numbers are as follows.
 \item As a cross-check, the eight graphs containing a $13$-cycle are closed by (G) as well ($40{,}096$ nodes for
   the one with $m=14$).
 \end{itemize}
-The separately written program \texttt{ranksearch.py}, which implements the same rules with its own
+The separately written program \gfile{eight-distances/independent/ranksearch.py}{ranksearch.py}, which implements the same rules with its own
 propagation (it also propagates (S) when three of the four ranks are known), confirms this for all $783$
 graphs with $m=15$ and all $106$ with $m=14$: no leaf survives, and circle leaves occur, always with all $m$
 endpoints on one circle, on exactly the same graphs and with the same number of circle leaves on each
@@ -478,7 +487,7 @@ at most eight distinct values among the $78$ squared distances.
 \end{proposition}
 
 \subsection{The certificate}
-The program \texttt{c13/certify2.py} treats each word by branch and bound over boxes of parameters, using
+The program \gfile{eight-distances/c13/certify2.py}{c13/certify2.py} treats each word by branch and bound over boxes of parameters, using
 ball arithmetic (Arb, through \texttt{python-flint} \cite{flint}) with $80$ to $100$ bits. Every function is
 enclosed by its centred mean-value form $f(m)+\nabla f(B)\cdot(x-m)$ over the box $B$, with $m$ the centre
 and $\nabla f(B)$ an enclosure of the gradient. A box is discarded when one of the following holds on the
@@ -571,14 +580,14 @@ CPU time & about $45$ minutes\\
 \end{center}
 
 \subsection{Soundness checks}
-The certificate trusts the model above (checked against a constructed $13$-gon by \texttt{model\_check.py}),
+The certificate trusts the model above (checked against a constructed $13$-gon by \gfile{eight-distances/c13/model_check.py}{model\_check.py}),
 ball arithmetic in \texttt{python-flint}~0.9.0, and the exactness of the cyclotomic reductions. In addition:
 \begin{itemize}
-\item \texttt{harness.py}: genuine solutions of the closure found by Newton's method near rational corners
+\item \gfile{eight-distances/c13/harness.py}{harness.py}: genuine solutions of the closure found by Newton's method near rational corners
   never lie in cones excluded by the letter or closure rules;
-\item \texttt{edgeharness.py}: about $3.4$ million claims that two squared distances differ along a cone keep
+\item \gfile{eight-distances/c13/edgeharness.py}{edgeharness.py}: about $3.4$ million claims that two squared distances differ along a cone keep
   their sign at sampled valid points (computed with $50$ digits);
-\item \texttt{nfharness.py} and \texttt{tharness.py}: the same for null faces ($152$ genuine solutions of
+\item \gfile{eight-distances/c13/nfharness.py}{nfharness.py} and \gfile{eight-distances/c13/tharness.py}{tharness.py}: the same for null faces ($152$ genuine solutions of
   $G=0$) and inside tangent wedges ($389$ solutions, about $1.9$ million distinctness claims).
 \end{itemize}
 Each harness detects a deliberately planted error, and one of them found a genuine error during
@@ -601,8 +610,8 @@ is $D$ and its diameter graph is the restriction of $G_D$ to $Y$. That restricti
 other edge, since another edge would close a second cycle (Lemma~\ref{lem:diam}(3)). By Lemma~\ref{lem:c13},
 $Y$ is a regular $13$-gon, which has six distances. The largest sets with at most
 eight distances containing a regular $13$-gon have fourteen points (the polygon and its centre); this is
-computed by the program \texttt{circles\_check.py}, in the same way as Proposition~\ref{prop:partA} with a
-budget of two new values, and confirmed by the axis scan of \texttt{polygons14.py}.
+computed by the program \gfile{eight-distances/circles_check.py}{circles\_check.py}, in the same way as Proposition~\ref{prop:partA} with a
+budget of two new values, and confirmed by the axis scan of \gfile{eight-distances/independent/polygons14.py}{polygons14.py}.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
@@ -619,7 +628,7 @@ graph of a nineteen-point set $X$ with at most eight distances has a cover by fi
 one of the $84$ sets $Y$ of Theorem~\ref{thm:14}; by Proposition~\ref{prop:partA}, $Y$ is one of the $77$
 lattice sets that reach nineteen points, and listing all compatible sets of five candidates (the method of
 the independent check in Section~\ref{sec:partA}) gives $78$ completions, every one of them congruent to
-$H_2$ (program \texttt{all19.py}). So $X$ is similar to $H_2$. If no five points cover the diameter graph, many
+$H_2$ (program \gfile{eight-distances/independent/all19.py}{all19.py}). So $X$ is similar to $H_2$. If no five points cover the diameter graph, many
 more graphs are possible (for instance the $11$-cycle, for which we have no analogue of
 Lemma~\ref{lem:c13}), and we have not carried out that analysis.
 \end{remark}
@@ -636,42 +645,42 @@ arguments of Lemmas~10 and~11 there, adapted in Lemma~\ref{lem:hull} and Section
 
 \subsection*{Computations}
 \begin{enumerate}
-\item Theorem~\ref{thm:14}: \texttt{fourteen/fourteen.py} of \cite{ACcode} ($68$ minutes on two cores).
-\item Proposition~\ref{prop:partA}: \texttt{partA.py}, exact; and \texttt{circles\_check.py} for
+\item Theorem~\ref{thm:14}: \gfile{seven-distances/fourteen/fourteen.py}{fourteen/fourteen.py} of \cite{ACcode} ($68$ minutes on two cores).
+\item Proposition~\ref{prop:partA}: \gfile{eight-distances/partA.py}{partA.py}, exact; and \gfile{eight-distances/circles_check.py}{circles\_check.py} for
   Corollary~\ref{cor:c13}.
-\item Proposition~\ref{prop:graphs}: \texttt{thrackles.py} (seconds).
-\item Proposition~\ref{prop:ranks}: \texttt{endpoints.py}, exact (about $1.5$ hours on two cores), run
-  through \texttt{run\_subset.py} in the mode \texttt{CIRCLES=leaf}, and \texttt{cycles\_run.py} for the
-  $15$-cycle and the cross-check of the graphs with a $13$-cycle. The outputs are \texttt{sub14\_leaf.jsonl}
-  and \texttt{sub15\_leaf.jsonl}; the $540$ graphs closed at the root are listed in
-  \texttt{result15\_0\_775.jsonl}.
-\item Proposition~\ref{prop:words}: \texttt{c13/certify2.py}, ball arithmetic with exact corner analysis
+\item Proposition~\ref{prop:graphs}: \gfile{eight-distances/thrackles.py}{thrackles.py} (seconds).
+\item Proposition~\ref{prop:ranks}: \gfile{eight-distances/endpoints.py}{endpoints.py}, exact (about $1.5$ hours on two cores), run
+  through \gfile{eight-distances/run_subset.py}{run\_subset.py} in the mode \texttt{CIRCLES=leaf}, and \gfile{eight-distances/cycles_run.py}{cycles\_run.py} for the
+  $15$-cycle and the cross-check of the graphs with a $13$-cycle. The outputs are \gfile{eight-distances/sub14_leaf.jsonl}{sub14\_leaf.jsonl}
+  and \gfile{eight-distances/sub15_leaf.jsonl}{sub15\_leaf.jsonl}; the $540$ graphs closed at the root are listed in
+  \gfile{eight-distances/result15_0_775.jsonl}{result15\_0\_775.jsonl}.
+\item Proposition~\ref{prop:words}: \gfile{eight-distances/c13/certify2.py}{c13/certify2.py}, ball arithmetic with exact corner analysis
   (under an hour of CPU time).
 \end{enumerate}
 
 \subsection*{Separate checks}
 Written separately from the programs above (by Claude, from the descriptions in this paper, without reusing
 their code): the enumeration of the $81$ lattice sets and their extensions by the method of
-Lemma~\ref{lem:prop} (\texttt{lattice14.py}, \texttt{all19.py}); the scan of the axes for the regular polygons
-(\texttt{polygons14.py}); the graph enumeration (\texttt{graphs.py}); and the rank search
-(\texttt{ranksearch.py}). All agree with the original computations. The thirteen-cycle certificate and
-\texttt{fourteen.py} have not been reimplemented; the corner analysis of the certificate (\texttt{corners.py},
-\texttt{face.py}, \texttt{tangent.py}) has been tested by the harnesses of Section~\ref{sec:c13} but not audited
+Lemma~\ref{lem:prop} (\gfile{eight-distances/independent/lattice14.py}{lattice14.py}, \gfile{eight-distances/independent/all19.py}{all19.py}); the scan of the axes for the regular polygons
+(\gfile{eight-distances/independent/polygons14.py}{polygons14.py}); the graph enumeration (\gfile{eight-distances/independent/graphs.py}{graphs.py}); and the rank search
+(\gfile{eight-distances/independent/ranksearch.py}{ranksearch.py}). All agree with the original computations. The thirteen-cycle certificate and
+\gfile{seven-distances/fourteen/fourteen.py}{fourteen.py} have not been reimplemented; the corner analysis of the certificate (\gfile{eight-distances/c13/corners.py}{corners.py},
+\gfile{eight-distances/c13/face.py}{face.py}, \gfile{eight-distances/c13/tangent.py}{tangent.py}) has been tested by the harnesses of Section~\ref{sec:c13} but not audited
 line by line by a second reader (a referee agent audited it and found no error).
 
 On 20 November 2026 the original programs were re-run in a fresh environment (Python~3.13, \texttt{python-flint}~0.9.0,
-SymPy~1.14) with identical results: \texttt{partA.py}, \texttt{circles\_check.py}, the searches for $m=15$,
-\texttt{cycles\_run.py}, the thirteen-cycle certificate (identical statistics for every word), and
-\texttt{fourteen.py} with all $1565$ eight-point systems solved afresh (the solutions, the $84$ sets and the
-log agree with the earlier run; $93$ minutes on two cores). The search \texttt{endpoints.py} for $m=14$ was
-not re-run; \texttt{ranksearch.py} covers it.
+SymPy~1.14) with identical results: \gfile{eight-distances/partA.py}{partA.py}, \gfile{eight-distances/circles_check.py}{circles\_check.py}, the searches for $m=15$,
+\gfile{eight-distances/cycles_run.py}{cycles\_run.py}, the thirteen-cycle certificate (identical statistics for every word), and
+\gfile{seven-distances/fourteen/fourteen.py}{fourteen.py} with all $1565$ eight-point systems solved afresh (the solutions, the $84$ sets and the
+log agree with the earlier run; $93$ minutes on two cores). The search \gfile{eight-distances/endpoints.py}{endpoints.py} for $m=14$ was
+not re-run; \gfile{eight-distances/independent/ranksearch.py}{ranksearch.py} covers it.
 
 \subsection*{Software and data}
 The programs and their outputs are in the repository \cite{g8code}, in the folder
-\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/eight-distances}{\texttt{eight-distances}},
-with the thirteen-cycle certificate in the subfolder \texttt{c13} and the
-independent checks in \texttt{independent}. The program \texttt{fourteen.py} is in the folder
-\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/seven-distances/fourteen}{\texttt{seven-distances/fourteen}}
+\gdir{eight-distances}{eight-distances},
+with the thirteen-cycle certificate in the subfolder \gdir{eight-distances/c13}{c13} and the
+independent checks in \gdir{eight-distances/independent}{independent}. The program \gfile{seven-distances/fourteen/fourteen.py}{fourteen.py} is in the folder
+\gdir{seven-distances/fourteen}{seven-distances/fourteen}
 of the software \cite{ACcode} of \cite{AC}. They use Python~3, \texttt{python-flint}~0.9.0 \cite{flint}, SymPy
 \cite{sympy}, NumPy, SciPy and mpmath.
 
@@ -691,16 +700,16 @@ and wrote the manuscript. Lemma~\ref{lem:prop} is taken from \cite{Comp}.
 \url{https://affinemess.com/fixed-distances.html}.
 
 \bibitem{AC} A. Amit and Claude (Anthropic), The largest planar seven-distance sets, preprint, 4 December
-2026,\newline \url{https://github.com/alonamit1729/planar-distance-sets/blob/main/seven-distances/paper/seven-distances.pdf}.
+2026,\newline \gurl{blob/\reporef/seven-distances/paper/seven-distances.pdf}.
 
 \bibitem{ACcode} A. Amit and Claude, Software and data for \emph{The largest planar seven-distance sets},
 GitHub repository \texttt{alonamit1729/planar-distance-sets}, folder \texttt{seven-distances},\newline
-\url{https://github.com/alonamit1729/planar-distance-sets/tree/main/seven-distances}.
+\gurl{tree/\reporef/seven-distances}.
 
 \bibitem{g8code} A. Amit and Claude, Software and data for \emph{Planar eight-distance sets have at most
 nineteen points}, GitHub repository \texttt{alonamit1729/planar-distance-sets}, folder
 \texttt{eight-distances},\newline
-\url{https://github.com/alonamit1729/planar-distance-sets/tree/main/eight-distances}.
+\gurl{tree/\reporef/eight-distances}.
 
 \bibitem{AA} A. Amit and GPT-6 Astra, The maximum cardinality of a planar seven-distance set, Hexagon
 \texttt{2610.00534v1} (2026).

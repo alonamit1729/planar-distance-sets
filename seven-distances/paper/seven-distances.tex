@@ -8,6 +8,15 @@
 \usepackage[colorlinks,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
 \usepackage{xurl}
 
+% Links into the repository of code and data. \reporef is the git ref they point to: main while
+% drafting; set it to the tag of a posted version (g7-v1, g8-v1, ...) when that version is posted.
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
+\newcommand{\reporef}{main}
+\newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
+\newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
+\newcommand{\gurl}[1]{\begingroup\edef\x{\repo/#1}\expandafter\url\expandafter{\x}\endgroup}
+
+
 \lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,
   breaklines=true,frame=none,xleftmargin=1em,upquote=true}
 
@@ -179,11 +188,11 @@ Three ingredients deserve mention.
 \end{itemize}
 
 \subsection*{Software and data}
-Everything needed to check the proof is in the folder \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/seven-distances}{\texttt{seven-distances}} of the
-repository \cite{ACcode}. It contains a Jupyter notebook \texttt{two-shapes.ipynb} that carries out or checks every
+Everything needed to check the proof is in the folder \gdir{seven-distances}{seven-distances} of the
+repository \cite{ACcode}. It contains a Jupyter notebook \gfile{seven-distances/two-shapes.ipynb}{two-shapes.ipynb} that carries out or checks every
 step of the proofs of Theorems~\ref{thm:main} and~\ref{thm:15} in about three and a half minutes using
-only Python and SymPy; the programs \texttt{fourteen/fourteen.py} and \texttt{six/six\_distances.py} for
-Sections~\ref{sec:fourteen} and~\ref{sec:six}; the programs \texttt{certificates/generate.py} and \texttt{certificates/check.py}
+only Python and SymPy; the programs \gfile{seven-distances/fourteen/fourteen.py}{fourteen/fourteen.py} and \gfile{seven-distances/six/six_distances.py}{six/six\_distances.py} for
+Sections~\ref{sec:fourteen} and~\ref{sec:six}; the programs \gfile{seven-distances/certificates/generate.py}{certificates/generate.py} and \gfile{seven-distances/certificates/check.py}{certificates/check.py}
 discussed in Section~\ref{sec:patterns}, and the lists of patterns. The two large certificate files
 ($0.22$ GB compressed) are attached to the release
 \href{https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-certificates-v1}{\texttt{g7-certificates-v1}} of the same repository. A
@@ -310,7 +319,7 @@ candidate, and having no certificate, it is in $L_n$ by Proposition~\ref{prop:li
 Proposition~\ref{prop:lists} contains two computational claims: that the candidates at each level are
 listed completely, and that each discarded candidate has a valid certificate.
 
-\emph{Certificates.} The program \texttt{check.py} reads a pattern and a certificate, recomputes the
+\emph{Certificates.} The program \gfile{seven-distances/certificates/check.py}{check.py} reads a pattern and a certificate, recomputes the
 relevant minors from the pattern, expands both sides of \eqref{eq:cert} as dictionaries of integer
 coefficients and compares them. Its core is about fifty lines of Python using only integer arithmetic; it
 is printed in Appendix~\ref{app:check}. All $527{,}338$ certificates pass it; the check takes about $45$
@@ -318,7 +327,7 @@ core-minutes. The $272$ certificates at four and five points are in the reposito
 checks them together with random samples of $400$ and $200$ certificates at six and seven points on every
 run.
 
-\emph{Candidates.} The program \texttt{generate.py} lists the candidates at level $n$ from $L_{n-1}$. For
+\emph{Candidates.} The program \gfile{seven-distances/certificates/generate.py}{generate.py} lists the candidates at level $n$ from $L_{n-1}$. For
 each $Q\in L_{n-1}$ it adds a new point and colours the $n-1$ new pairs one at a time, using the colours of
 $Q$ and new colours up to six in all, with new colours introduced in order. After each new pair it tests
 every sub-pattern that has just become complete: for sub-patterns on at most six points by looking up a
@@ -332,7 +341,7 @@ pattern of a certificate. The whole run for $n=5,\dots,10$ takes about $13$ minu
 reproduces the first three rows of Table~\ref{tab:levels} exactly.
 
 The candidates had first been listed by a different program, which shares no code with
-\texttt{generate.py} and takes its canonical forms from \texttt{nauty}. At six points, where $98\%$ of the
+\gfile{seven-distances/certificates/generate.py}{generate.py} and takes its canonical forms from \texttt{nauty}. At six points, where $98\%$ of the
 certificates are, a third enumeration that tries every colouring of the five new pairs without any pruning
 gives the same $537{,}230$ candidates.
 
@@ -371,7 +380,7 @@ The second half of Proposition~\ref{prop:B} (every solution is realised) is veri
 independently of how the solutions were found. The first half, that there are no further solutions,
 depends on the correctness of the Gröbner-basis computation, done with SymPy \cite{sympy}. It was
 cross-checked with a different implementation (FLINT), using the equations of all $210$ quadruples of
-points; the solution sets agree for all $228$ patterns (folder \texttt{flint-check}).
+points; the solution sets agree for all $228$ patterns (folder \gdir{seven-distances/flint-check}{flint-check}).
 
 Table~\ref{tab:solutions} summarises the result. For $199$ patterns the solution is unique and rational.
 The other $29$ patterns have irrational squared lengths, in $\Q(\sqrt3)$ or $\Q(\sqrt5)$ for $21$ of them
@@ -933,7 +942,7 @@ as a rigid set, in the number field $\Q(s_0)$.
 
 \emph{Result.} The fifteen-point sets found in all cases have squared distances proportional to
 $1,3,4,7,9,12,13$, and fall into fifteen similarity classes. The computation takes about $16$ minutes on two
-cores (program \texttt{fifteen/fifteen.py}).
+cores (program \gfile{seven-distances/fifteen/fifteen.py}{fifteen/fifteen.py}).
 
 \begin{proposition}[computer-assisted]\label{prop:palette15}
 Up to congruence, there are exactly fifteen sets of fifteen points in the plane all of whose squared distances
@@ -1052,7 +1061,7 @@ in the number field $\Q(s_0)$. The families have between $182$ and $358$ such sp
 
 \emph{Result.} The extensions give $82$ fourteen-point sets up to similarity: $81$ with squared distances
 proportional to $1,3,4,7,9,12,13$, and $R_{13}$ with its centre. The computation takes about $68$ minutes on
-two cores (program \texttt{fourteen/fourteen.py}).
+two cores (program \gfile{seven-distances/fourteen/fourteen.py}{fourteen/fourteen.py}).
 
 \begin{proposition}[computer-assisted]\label{prop:palette14}
 Up to congruence, there are exactly $81$ sets of fourteen points in the plane all of whose squared distances
@@ -1109,7 +1118,7 @@ three thirteen-point sets), and Wei's classification of eleven-point five-distan
 and three lattice pieces. The fourteen twelve-point six-distance sets are ten lattice pieces, $R_{13}$ minus a
 vertex, $R_{12}$, $R_{12}$ with its centre minus a vertex, and $R_{11}$ with its centre. The largest number of
 points reached by each of the $282$ cores is $10$, $11$, $12$ and $13$ for $26$, $4$, $173$ and $79$ cores
-respectively. The search takes under half a minute (program \texttt{six/six\_distances.py}).
+respectively. The search takes under half a minute (program \gfile{seven-distances/six/six_distances.py}{six/six\_distances.py}).
 
 \section{A consistency check}\label{sec:check}
 
@@ -1138,9 +1147,9 @@ Table~9 agrees with our Table~\ref{tab:levels}.
 
 \subsection*{Computations}
 \begin{enumerate}
-\item Proposition~\ref{prop:lists}: the completeness of the candidate lists (\texttt{generate.py}, about $13$
+\item Proposition~\ref{prop:lists}: the completeness of the candidate lists (\gfile{seven-distances/certificates/generate.py}{generate.py}, about $13$
   minutes on two cores; confirmed by an independent program and, at six points, by a third enumeration)
-  and the validity of $527{,}338$ certificates (\texttt{check.py}, about $45$ core-minutes).
+  and the validity of $527{,}338$ certificates (\gfile{seven-distances/certificates/check.py}{check.py}, about $45$ core-minutes).
 \item Proposition~\ref{prop:B}: that the $228$ systems have no solutions besides the $282$ found depends on
   SymPy's Gröbner bases, cross-checked with FLINT; that every solution is realised is checked directly.
   The same applies to Propositions~\ref{prop:nine} and~\ref{prop:eight} (SymPy only).
@@ -1156,7 +1165,7 @@ obtained earlier by a different computation, using certified real-root isolation
 exact number fields; all counts ($228$ patterns, $282$ solutions, $257$ shapes, $185$ extendable patterns,
 $826$ completions, two sets) agree.
 
-The notebook \texttt{two-shapes.ipynb} runs Propositions~\ref{prop:B}, \ref{prop:extend}, \ref{prop:palette}
+The notebook \gfile{seven-distances/two-shapes.ipynb}{two-shapes.ipynb} runs Propositions~\ref{prop:B}, \ref{prop:extend}, \ref{prop:palette}
 and Corollary~\ref{cor:17} (loading the saved solutions of Proposition~\ref{prop:B} by default and
 re-solving a sample; a switch re-solves all $228$ systems in about four minutes), checks the certificates
 at four and five points and samples of the others, generates the candidates at five points, carries out
@@ -1180,7 +1189,7 @@ Lemma~\ref{lem:hull} is adapted from it.
 
 \bibitem{ACcode} A. Amit and Claude, Software and data for \emph{The largest planar seven-distance sets},
 GitHub repository \texttt{alonamit1729/planar-distance-sets}, folder \texttt{seven-distances},\newline
-\url{https://github.com/alonamit1729/planar-distance-sets/tree/main/seven-distances}.
+\gurl{tree/\reporef/seven-distances}.
 
 \bibitem{ACnb} A. Amit and Claude, The $(16,7)$ proof: a walkthrough notebook, affine$\cdot$mess,\newline
 \url{https://affinemess.com/16-7-proof.html};\newline live version
@@ -1227,7 +1236,7 @@ spaces, \emph{Electron. J. Combin.} \textbf{27}(1) (2020), \#P1.23.
 \appendix
 \section{The certificate checker}\label{app:check}
 
-The following functions from \texttt{certificates/check.py} verify one certificate. A polynomial is a
+The following functions from \gfile{seven-distances/certificates/check.py}{certificates/check.py} verify one certificate. A polynomial is a
 dictionary mapping exponent tuples to integer coefficients; a pattern is the list of colours of the pairs
 $(0,1),(0,2),\dots,(n-2,n-1)$. The rest of the file reads certificates, one JSON object per line, and runs
 \texttt{check} on each.
