@@ -37,7 +37,7 @@ This folder is a copy of `research/g8-dot-check` from the private repository
 over 1 MB gzipped; the two referee reports left out (they also cover unrelated unpublished work). No
 computation was changed.
 
-On 4 December 2026 the folder moved from `tools/19-8-proof` on the branch `g8-proof-code` (commit `9dbe11f`)
-of `alonamit1729/affinemess-applets` to this repository; `partA.py` now finds the seven-distance code in
+On 4 December 2026 the folder moved to this repository from a branch of the website repository (commit
+`9dbe11f`); `partA.py` now finds the seven-distance code in
 `../seven-distances`, and the paper's links point here. No computation was changed.
 

@@ -10,7 +10,7 @@ h the number of vertices of conv X.
 ## A. A vertex cover of G_D with at most 6 points
 
 Removing it leaves at least 14 points with at most 7 distances: one of the 84 sets of
-`affinemess-applets/tools/16-7-proof/fourteen` (exactly 7 distances, as g(6) = 13).
+`../seven-distances/fourteen` (exactly 7 distances, as g(6) = 13).
 `partA.py` computes, exactly, the largest set with at most 8 distances containing each of
 them: 77 lattice sets -> 19, 4 lattice sets -> 18, R14 -> 15, R15 minus a vertex -> 16,
 R13 with centre -> 14. Never 20. (Candidates with one new distance: circumcentres and anchor
@@ -83,7 +83,7 @@ for g(8) = 19 has been checked independently of Dot's own lemmas.
 
 Claim level: computer-certified with internal soundness harnesses; not externally reviewed. The
 inputs g(7) = 16 and the 84 sets of X(14,7) come from earlier work (the published seven-distance
-paper and `affinemess-applets/tools/16-7-proof/fourteen`).
+paper and `../seven-distances/fourteen`).
 
 ## Running
 

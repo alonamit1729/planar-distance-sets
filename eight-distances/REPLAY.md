@@ -2,7 +2,7 @@
 
 Fresh Linux container, Python 3.13, python-flint 0.9.0, SymPy 1.14.0, NumPy 2.5.3, SciPy 1.18.1, mpmath 1.3.0,
 2 cores. Code: this folder at commit fac84fe of `alonamit1729/erdos-fishburn-research` (the original check of
-18-19 Nov) and `tools/16-7-proof` of `alonamit1729/affinemess-applets` at commit 83bbc24.
+18-19 Nov) and the seven-distance code, now `../seven-distances` (then at commit 83bbc24 of its earlier home, the website repository).
 
 | step | command | result | agrees with the archived run |
 |---|---|---|---|
