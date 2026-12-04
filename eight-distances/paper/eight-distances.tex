@@ -649,9 +649,10 @@ arguments of Lemmas~10 and~11 there, adapted in Lemma~\ref{lem:hull} and Section
 \item Proposition~\ref{prop:partA}: \gfile{eight-distances/partA.py}{partA.py}, exact; and \gfile{eight-distances/circles_check.py}{circles\_check.py} for
   Corollary~\ref{cor:c13}.
 \item Proposition~\ref{prop:graphs}: \gfile{eight-distances/thrackles.py}{thrackles.py} (seconds).
-\item Proposition~\ref{prop:ranks}: \gfile{eight-distances/endpoints.py}{endpoints.py}, exact (about $1.5$ hours on two cores), run
-  through \gfile{eight-distances/run_subset.py}{run\_subset.py} in the mode \texttt{CIRCLES=leaf}, and \gfile{eight-distances/cycles_run.py}{cycles\_run.py} for the
-  $15$-cycle and the cross-check of the graphs with a $13$-cycle. The outputs are \gfile{eight-distances/sub14_leaf.jsonl}{sub14\_leaf.jsonl}
+\item Proposition~\ref{prop:ranks}: the rank search \gfile{eight-distances/endpoints.py}{endpoints.py}, in exact arithmetic
+  (about $1.5$ hours on two cores), in the mode \texttt{CIRCLES=leaf}, through the driver
+  \gfile{eight-distances/run_subset.py}{run\_subset.py}; the program \gfile{eight-distances/cycles_run.py}{cycles\_run.py} handles the $15$-cycle and the cross-check of
+  the graphs with a $13$-cycle. The outputs are \gfile{eight-distances/sub14_leaf.jsonl}{sub14\_leaf.jsonl}
   and \gfile{eight-distances/sub15_leaf.jsonl}{sub15\_leaf.jsonl}; the $540$ graphs closed at the root are listed in
   \gfile{eight-distances/result15_0_775.jsonl}{result15\_0\_775.jsonl}.
 \item Proposition~\ref{prop:words}: \gfile{eight-distances/c13/certify2.py}{c13/certify2.py}, ball arithmetic with exact corner analysis
@@ -676,13 +677,12 @@ log agree with the earlier run; $93$ minutes on two cores). The search \gfile{ei
 not re-run; \gfile{eight-distances/independent/ranksearch.py}{ranksearch.py} covers it.
 
 \subsection*{Software and data}
-The programs and their outputs are in the repository \cite{g8code}, in the folder
-\gdir{eight-distances}{eight-distances},
-with the thirteen-cycle certificate in the subfolder \gdir{eight-distances/c13}{c13} and the
-independent checks in \gdir{eight-distances/independent}{independent}. The program \gfile{seven-distances/fourteen/fourteen.py}{fourteen.py} is in the folder
-\gdir{seven-distances/fourteen}{seven-distances/fourteen}
-of the software \cite{ACcode} of \cite{AC}. They use Python~3, \texttt{python-flint}~0.9.0 \cite{flint}, SymPy
-\cite{sympy}, NumPy, SciPy and mpmath.
+The programs and their outputs are in the folder \gdir{eight-distances}{eight-distances} of the
+repository \cite{g8code}. The thirteen-cycle certificate is in its subfolder \gdir{eight-distances/c13}{c13},
+and the independent checks are in \gdir{eight-distances/independent}{independent}. The program
+\gfile{seven-distances/fourteen/fourteen.py}{fourteen.py} belongs to the software \cite{ACcode} of \cite{AC},
+in the folder \gdir{seven-distances/fourteen}{seven-distances/fourteen}. The programs use Python~3,
+\texttt{python-flint}~0.9.0 \cite{flint}, SymPy \cite{sympy}, NumPy, SciPy and mpmath.
 
 \subsection*{Authorship}
 Alon Amit posed the problem and directed the research. The claim $g(8)=19$ and the architecture of its proof
