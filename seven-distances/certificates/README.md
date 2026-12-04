@@ -58,10 +58,14 @@ certificates.
 ## Checking
 
 The five-point certificates are in this folder. The six- and seven-point ones are too large for the
-repository (1.2 GB as text) and are attached to the release `certificates-v1`:
+repository (1.2 GB as text) and are attached to the release
+[`g7-certificates-v1`](https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-certificates-v1) of this repository:
 
-    https://github.com/alonamit1729/affinemess-applets/releases/download/certificates-v1/level6.jsonl.gz
-    https://github.com/alonamit1729/affinemess-applets/releases/download/certificates-v1/level7.jsonl.gz
+    https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-certificates-v1/level6.jsonl.gz
+    https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-certificates-v1/level7.jsonl.gz
+
+(Until 4 December 2026 they were on the release `certificates-v1` of `alonamit1729/affinemess-applets`;
+the files are identical.)
 
     python3 check.py --jobs 4 level5.jsonl level6.jsonl.gz level7.jsonl.gz
 

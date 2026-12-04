@@ -24,7 +24,11 @@ walkthrough page `16-7-proof.html`, the Fixed Distances table), and `alonamit172
 - A paper's PDF is rebuilt from its `.tex` in the same commit as any change to the `.tex`
   (`latexmk -pdf <name>.tex` in `paper/`, run twice if references changed); don't commit LaTeX aux files.
 - Don't commit generated files over 1 MB unless they are needed to check the paper; gzip large JSONL, as in
-  `eight-distances/c13/`. Files too large for git go on a GitHub release, with links in the README.
+  `eight-distances/c13/`. Files too large for git go on a GitHub release **of this repository** (never of
+  `affinemess-applets` or any other repo), tagged `<paper>-<what>-v<n>` (as `g7-certificates-v1`), with a
+  `SHA256SUMS` file among the assets and committed in the folder, and with the download links in the folder's
+  README. Releases are made by Alon on github.com (sessions here cannot create them); after he publishes one,
+  download the assets and check them against `SHA256SUMS` before pointing anything at it.
 - Never rewrite history or force-push: papers and other repos cite commits and tags here.
 - Commit only the paths you meant to change (`git add <paths>`, never `git add -A`); fetch and rebase
   onto `origin/main` right before pushing, since several sessions may work here.

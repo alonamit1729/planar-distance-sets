@@ -46,8 +46,9 @@ Three results are loaded instead of computed when the notebook runs.
   run by rebuilding its ten points.
 * The lists of patterns on six to ten points, and the certificates for the patterns that are discarded
   on the way (section 3 of the notebook). The two large certificate files, `level6.jsonl.gz` and
-  `level7.jsonl.gz`, are attached to the release `certificates-v1` of the `affinemess-applets`
-  repository; `certificates/README.md` has the links. Download them into `certificates/`, then
+  `level7.jsonl.gz`, are attached to this repository's release
+  [`g7-certificates-v1`](https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-certificates-v1);
+  `certificates/README.md` has the links. Download them into `certificates/`, then
 
       cd certificates
       python generate.py 6 --jobs 2                                 # and 7, 8, 9, 10: 13 minutes in all
@@ -69,7 +70,8 @@ The fourteen-point classification (`fourteen/`) is not part of the notebook. Its
 Until 4 December 2026 this folder was `tools/16-7-proof` in the website repository
 `alonamit1729/affinemess-applets` (last there at commit `7326a38`; the paper as revised on its branch
 `seven-distances-review`, commit `5ef5760`). Its earlier history is still there. The two large certificate
-files stay attached to that repository's release `certificates-v1`. The walkthrough page
+files, first attached to that repository's release `certificates-v1`, are now on this repository's release
+`g7-certificates-v1` (byte-identical). The walkthrough page
 <https://affinemess.com/16-7-proof.html> and its download are built from this folder by
 `tools/16-7-proof/build_page.py` in the website repository.
 
