@@ -1241,6 +1241,9 @@ dictionary mapping exponent tuples to integer coefficients; a pattern is the lis
 $(0,1),(0,2),\dots,(n-2,n-1)$. The rest of the file reads certificates, one JSON object per line, and runs
 \texttt{check} on each.
 
-\IfFileExists{check.py}{\lstinputlisting[firstline=24,lastline=101]{check.py}}{\lstinputlisting[firstline=24,lastline=101]{../certificates/check.py}}
+% check.py is read from anc/ (the Hexagon/arXiv bundle), from this folder, or from the repository.
+\IfFileExists{anc/check.py}{\lstinputlisting[firstline=24,lastline=101]{anc/check.py}}{%
+\IfFileExists{check.py}{\lstinputlisting[firstline=24,lastline=101]{check.py}}{%
+\lstinputlisting[firstline=24,lastline=101]{../certificates/check.py}}}
 
 \end{document}
