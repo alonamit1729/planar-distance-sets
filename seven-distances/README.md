@@ -3,6 +3,10 @@
 A runnable proof that, up to similarity, exactly two sets of 16 points in the plane determine at
 most seven distinct distances. The web version is at <https://affinemess.com/#applets/16-7-proof>.
 
+The paper: A. Amit and Claude (Anthropic), *The largest planar seven-distance sets*,
+[Hexagon 2610.00534v2](https://hexagonmath.org/2610.00534v2). The code as posted with it is the tag
+[`g7-v1`](https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-v1).
+
 ## Run it
 
     python -m venv .venv
@@ -70,8 +74,8 @@ The fourteen-point classification (`fourteen/`) is not part of the notebook. Its
 Until 4 December 2026 this folder was `tools/16-7-proof` in the website repository
 `alonamit1729/affinemess-applets` (last there at commit `7326a38`; the paper as revised on its branch
 `seven-distances-review`, commit `5ef5760`). Its earlier history is still there. The two large certificate
-files, first attached to that repository's release `certificates-v1`, are now on this repository's release
-`g7-certificates-v1` (byte-identical). The walkthrough page
+files, first attached to that repository's release `certificates-v1` (since deleted), are now on this repository's
+release `g7-certificates-v1` (byte-identical). The walkthrough page
 <https://affinemess.com/16-7-proof.html> and its download are built from this folder by
 `tools/16-7-proof/build_page.py` in the website repository.
 

@@ -6,7 +6,7 @@ that determine at most d distinct distances. Erdős and Fishburn (1996) determin
 
 | folder | paper | result |
 |---|---|---|
-| [`seven-distances/`](seven-distances) | *The largest planar seven-distance sets* ([PDF](seven-distances/paper/seven-distances.pdf)); also the note *Fourteen points, seven distances* ([`fourteen/`](seven-distances/fourteen)) | g(7) = 16, with exactly two sixteen-point sets and exactly sixteen fifteen-point sets |
+| [`seven-distances/`](seven-distances) | *The largest planar seven-distance sets*, [Hexagon 2610.00534v2](https://hexagonmath.org/2610.00534v2) (code as posted: tag [`g7-v1`](https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-v1)); also the note *Fourteen points, seven distances* ([`fourteen/`](seven-distances/fourteen)) | g(7) = 16, with exactly two sixteen-point sets and exactly sixteen fifteen-point sets |
 | [`eight-distances/`](eight-distances) | *Planar eight-distance sets have at most nineteen points* ([PDF](eight-distances/paper/eight-distances.pdf)) | g(8) = 19 |
 
 Each folder has its own README: what each file proves, how to run it, and how long that takes. The papers
