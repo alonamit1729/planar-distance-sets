@@ -4,8 +4,8 @@ A runnable proof that, up to similarity, exactly two sets of 16 points in the pl
 most seven distinct distances. The web version is at <https://affinemess.com/#applets/16-7-proof>.
 
 The paper: A. Amit and Claude (Anthropic), *The largest planar seven-distance sets*,
-[Hexagon 2610.00534v2](https://hexagonmath.org/2610.00534v2). The code as posted with it is the tag
-[`g7-v1`](https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-v1).
+[Hexagon 2610.00534v3](https://hexagonmath.org/2610.00534v3). The code as posted with it is the tag
+[`g7-v3`](https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-v3) (version 2 of the paper: tag [`g7-v1`](https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-v1)).
 
 ## Run it
 
