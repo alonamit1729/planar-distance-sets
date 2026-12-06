@@ -9,10 +9,18 @@ distinct distances:
 * the regular 15-gon minus a vertex;
 * the regular 13-gon with its centre;
 * 81 pieces of the triangular lattice. These are all the 14-point sets whose squared distances
-  are proportional to 1, 3, 4, 7, 9, 12, 13 (listed in `result.json`). Four of them are the exceptional
-  fifteen-point set F of `../fifteen` minus a point.
+  are proportional to 1, 3, 4, 7, 9, 12, 13 (listed in `result.json`). Five of them are the
+  fifteen-point set F of `../fifteen` minus a point; one of these five (F minus (1,-2), (-2,2) or (2,1))
+  is also E1 minus two points, so four lie in no sixteen-point set.
 
 No 14-point set with seven distances belongs to a continuous family. All 84 are rigid.
+
+**How far each set extends** (`extensions.py`, output in `extensions.log`, a few seconds): 77 of the 84 lie
+in E1 or E2 and extend to sixteen points; five extend to fifteen but not sixteen (R₁₅ minus a vertex, and
+the four sets that are F minus a point and not in E1 or E2); two, R₁₄ and R₁₃ with its centre, extend to no
+fifteen-point set with seven distances (the fifteen-point sets are R₁₅, E_k minus a point and F, and the
+regular polygons have irrational ratios of squared distances). Every one of the 81 lattice sets lies in E1,
+E2 or F.
 
 ## The proof
 

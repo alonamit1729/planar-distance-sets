@@ -12,7 +12,7 @@
 % Links into the repository of code and data. \reporef is the git ref they point to: main while
 % drafting; set it to the tag of a posted version (g7-v1, g8-v1, ...) when that version is posted.
 \newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
-\newcommand{\reporef}{g7-v1}
+\newcommand{\reporef}{main}
 \newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gurl}[1]{\begingroup\edef\x{\repo/#1}\expandafter\url\expandafter{\x}\endgroup}
@@ -48,7 +48,7 @@
 \author{Alon Amit}
 \author{Claude (Anthropic)}
 
-\date{4 December 2026}
+\date{6 December 2026}
 
 \begin{document}
 
@@ -65,8 +65,8 @@ realisations of these patterns; a diameter-graph argument showing that every six
 most seven distances contains such a ten-point set, including a new elementary proof that thirteen
 points whose diameter graph is a $13$-cycle and which determine at most seven distances form a regular
 $13$-gon; and an exhaustive extension search in exact arithmetic. The same methods show that there are
-exactly sixteen fifteen-point sets with at most seven distances, one of which is not contained in a
-sixteen-point set, and exactly $84$ fourteen-point sets. As a by-product we recover $g(5)=12$ and $g(6)=13$
+exactly sixteen fifteen-point sets with at most seven distances, two of which (the regular $15$-gon and one
+piece of the triangular lattice) are not contained in a sixteen-point set, and exactly $84$ fourteen-point sets. As a by-product we recover $g(5)=12$ and $g(6)=13$
 together with their maximum sets, and classify all sets of eleven to thirteen points with at most six
 distances.
 \end{abstract}
@@ -118,8 +118,8 @@ Since $E_1$ and $E_2$ are pieces of the triangular lattice, the conjecture of
 Erdős and Fishburn stated above holds for $k=7$.
 
 The same methods also classify the fifteen-point sets with seven distances: there are \href{https://affinemess.com/fixed-distances.html\#n15d7}{sixteen of them} up to
-similarity, and one is not contained in a sixteen-point set (Theorem~\ref{thm:15} in
-Section~\ref{sec:fifteen}). There are \href{https://affinemess.com/fixed-distances.html\#n14d7}{$84$ fourteen-point sets} with seven distances
+similarity, and two of them, the regular $15$-gon and a piece $F$ of the triangular lattice, are not
+contained in a sixteen-point set (Theorem~\ref{thm:15} in Section~\ref{sec:fifteen}). There are \href{https://affinemess.com/fixed-distances.html\#n14d7}{$84$ fourteen-point sets} with seven distances
 (Theorem~\ref{thm:14} in Section~\ref{sec:fourteen}). Running the extension search with six distances in
 place of seven classifies the sets of at least eleven points with at most six distances
 (Theorem~\ref{thm:six} in Section~\ref{sec:six}); this gives new, independent proofs of $g(5)=12$ and
@@ -845,8 +845,8 @@ $30,21,18,21,6,3,6$ (Figure~\ref{fig:F}).
 \begin{theorem}\label{thm:15}
 Up to similarity there are exactly sixteen sets of fifteen points in the plane with at most seven
 distances: the vertices of a regular $15$-gon; the fourteen sets obtained by deleting one point from
-$E_1$ or from $E_2$ (one of them arises from both); and $F$. In particular $F$ is a fifteen-point
-seven-distance set that is not contained in a sixteen-point one.
+$E_1$ or from $E_2$ (one of them arises from both); and $F$. In particular the regular $15$-gon and $F$
+are the two fifteen-point seven-distance sets that are not contained in a sixteen-point one.
 \end{theorem}
 
 \begin{figure}[ht]
@@ -958,8 +958,10 @@ Lemma~\ref{lem:nine} it contains nine points with at most six distances, which b
 and~\ref{prop:nine} form a set similar to one of the sets of Proposition~\ref{prop:nine}. By
 Proposition~\ref{prop:extend15} the squared distances of $X$ are proportional to those of $\Pi$, and by
 Proposition~\ref{prop:palette15}, $X$ is similar to $F$ or to $E_k$ minus a point. These sixteen sets are
-pairwise non-similar, and $F$ is not similar to a subset of $E_1$ or $E_2$, which by
-Theorem~\ref{thm:main} are the only sixteen-point sets with seven distances.
+pairwise non-similar. By Theorem~\ref{thm:main}, $E_1$ and $E_2$ are the only sixteen-point sets with seven
+distances. $F$ is not similar to a subset of either. Neither is the regular $15$-gon: the ratio of its two
+smallest squared distances is $4\cos^2(\pi/15)=2+2\cos(2\pi/15)$, which is irrational (its minimal
+polynomial is $x^4-9x^3+26x^2-24x+1$), while all ratios of squared distances in $E_1$ and $E_2$ are rational.
 \end{proof}
 
 \begin{remark}
@@ -977,7 +979,8 @@ $R_m$ for the vertex set of a regular $m$-gon.
 Up to similarity there are exactly $84$ sets of fourteen points in the plane with at most seven distances:
 $R_{14}$; $R_{15}$ minus a vertex; $R_{13}$ together with its centre; and $81$ pieces of the triangular
 lattice, which are exactly the fourteen-point sets whose squared distances are proportional to
-$1,3,4,7,9,12,13$. Four of the $81$ are $F$ minus a point. All $84$ sets have exactly seven distances.
+$1,3,4,7,9,12,13$. Five of the $81$ are $F$ minus a point; one of these five is also $E_1$ minus two points, so
+exactly four of the $81$ are not contained in a sixteen-point set. All $84$ sets have exactly seven distances.
 \end{theorem}
 
 \subsection{Eight points suffice}
@@ -1066,10 +1069,14 @@ two cores (program \gfile{seven-distances/fourteen/fourteen.py}{fourteen/fourtee
 
 \begin{proposition}[computer-assisted]\label{prop:palette14}
 Up to congruence, there are exactly $81$ sets of fourteen points in the plane all of whose squared distances
-lie in $\Pi$. Four of them are $F$ minus a point.
+lie in $\Pi$. Five of them are $F$ minus a point.
 \end{proposition}
 
 The search is that of Proposition~\ref{prop:palette}, looking for eleven candidate points.
+
+The symmetry group of $F$ has order $3$, and the fifteen ways of deleting a point of $F$ give five congruence
+classes. Deleting $(1,-2)$, $(-2,2)$ or $(2,1)$ gives a set congruent to $E_1\setminus\{(1,-2),(2,-1)\}$; the
+other four classes are not contained in $E_1$ or $E_2$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:14}]
 Let $X$ be a set of fourteen points with at most seven distances, other than $R_{14}$ and $R_{15}$ minus a
@@ -1081,6 +1088,15 @@ $R_{15}$ minus a vertex have seven distances, and so does $R_{13}$ with its cent
 circumradius, which is not a chord because $13$ is not a multiple of $6$. No fourteen-point set has six
 distances or fewer (Theorem~\ref{thm:six} below, or \cite{W}). The $84$ sets are pairwise non-similar.
 \end{proof}
+
+Together with Theorems~\ref{thm:main} and~\ref{thm:15}, this shows how far each fourteen-point set extends. The
+$77$ lattice sets contained in $E_1$ or $E_2$ extend to sixteen points. Five extend to fifteen points but not
+to sixteen: $R_{15}$ minus a vertex, and the four sets that are $F$ minus a point and are not contained in
+$E_1$ or $E_2$. The remaining two, $R_{14}$ and $R_{13}$ with its centre, extend to no fifteen-point set with
+seven distances: such a set would be $R_{15}$, which contains neither, or a lattice set, whose ratios of
+squared distances are rational, while $R_{14}$ and $R_{13}$ have irrational ones. Every lattice set of
+Theorem~\ref{thm:14} is contained in $E_1$, $E_2$ or $F$ (program
+\gfile{seven-distances/fourteen/extensions.py}{fourteen/extensions.py}).
 
 \begin{remark}
 None of the $84$ sets lies in a continuous family of fourteen-point sets with seven distances. Such a family
