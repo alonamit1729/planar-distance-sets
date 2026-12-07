@@ -7,7 +7,7 @@ that determine at most d distinct distances. Erdős and Fishburn (1996) determin
 | folder | paper | result |
 |---|---|---|
 | [`seven-distances/`](seven-distances) | *The largest planar seven-distance sets*, [Hexagon 2610.00534v3](https://hexagonmath.org/2610.00534v3) (code as posted: tag [`g7-v3`](https://github.com/alonamit1729/planar-distance-sets/releases/tag/g7-v3)); also the note *Fourteen points, seven distances* ([`fourteen/`](seven-distances/fourteen)) | g(7) = 16, with exactly two sixteen-point sets, sixteen fifteen-point sets and 84 fourteen-point sets |
-| [`eight-distances/`](eight-distances) | *Planar eight-distance sets have at most nineteen points* ([PDF](eight-distances/paper/eight-distances.pdf)) | g(8) = 19 |
+| [`eight-distances/`](eight-distances) | *Planar eight-distance sets have at most nineteen points* ([PDF](eight-distances/paper/eight-distances.pdf)); also the note *How far does a lemma-free search for g(8) get?* ([`search-scale/`](eight-distances/search-scale)) | g(8) = 19 |
 
 Each folder has its own README: what each file proves, how to run it, and how long that takes. The papers
 cite these folders, and `eight-distances/` uses the seven-distance code (`fewdist.py`, `fourteen/`), so keep

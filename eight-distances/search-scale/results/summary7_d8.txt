@@ -1,0 +1,5 @@
+parents 16; extensions per parent (4/5-point tables) mean 175472
+fraction whose six 6-point sub-patterns are kept 0.2190
+candidates on 7 points ~ 4.04e+09  (90% bootstrap 3.16e+09 .. 4.95e+09)
+numerically real among the tested: 1 -> real kept on 7 points ~ 2.11e+06
+time per parent: enumeration 38.5 s (Python), tests 212 s for 300
