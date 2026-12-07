@@ -1,0 +1,15 @@
+23:08:03 level 4: start
+23:08:03   level 4: testing 25 of 25 candidates (auto, 4 workers)
+23:08:03   level 4: tests done in 0s; kept 24 (flagged prime-disagreement 0, errors 0)
+23:08:03 level 4: raw 25  pruned 24  by #colours {2: 5, 3: 9, 4: 7, 5: 2, 6: 1}
+23:08:03 level 5: start
+23:08:04   level 5: raw generation done, 1284 candidates, 0s
+23:08:04   level 5: testing 1284 of 1284 candidates (auto, 4 workers)
+23:17:33 level 4: loaded 24 pruned patterns
+23:17:33 level 5: loaded 1013 pruned patterns
+23:17:33 level 6: start
+23:18:44   level 6: 50/127 parent chunks, 1047549 raw so far, 70s
+23:20:20   level 6: 100/127 parent chunks, 1313885 raw so far, 166s
+23:21:57   level 6: raw generation done, 1334886 candidates, 263s
+23:22:05 level 6: raw 1334886 (gen-only, stopping)
+23:22:05 done

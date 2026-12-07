@@ -20,6 +20,7 @@ the hexagon H₂ of nineteen triangular-lattice points has eight, so g(8) = 19.
 | Corollary 18 (regular 13-gon) | `circles_check.py` |
 | Separate checks | `independent/` (see its README) |
 | Replay in a fresh environment | `REPLAY.md`, `replay-2026-11-20/` |
+| Not part of the proof: how big a lemma-free search would be | `search-scale/` (note `search-scale.pdf`) |
 
 `NOTES.md` is the working log of the check (18–20 Nov 2026), with the commands used.
 

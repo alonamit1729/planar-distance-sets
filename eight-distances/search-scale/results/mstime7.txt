@@ -1,0 +1,17 @@
+# output of mstime7.py (one run, 7 Dec 2026, 4-core container shared with other jobs); seconds
+lattice 8 coords True 7.56
+lattice 8 gram True 0.71
+lattice 8 coords True 21.1
+lattice 8 gram True 3.05
+lattice 8 coords True 11.57
+lattice 8 gram True 3.12
+lattice 8 coords True 12.3
+lattice 8 gram True 0.33
+candidate 8 coords False 0.09
+candidate 8 gram False 0.05
+candidate 8 coords False 2.68
+candidate 8 gram False 0.06
+candidate 8 coords False 0.07
+candidate 8 gram False 0.05
+candidate 8 coords False 3.38
+candidate 8 gram False 0.05
