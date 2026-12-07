@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
+% numbers from summarize7.py (results/sample7_d7.log, results/sample7_d8.log)
+\newcommand{\EXTseven}{$62{,}000$}
+\newcommand{\EXTeight}{$175{,}000$}
+\newcommand{\FRACseven}{$2.9\%$}
+\newcommand{\FRACeight}{$22\%$}
+\newcommand{\CANDseven}{$1.4\times10^{8}$}
+\newcommand{\CANDeight}{$4\times10^{9}$}
+\newcommand{\gfile}[1]{\href{\repo/blob/main/eight-distances/search-scale/#1}{\texttt{#1}}}
+
+\title{How far does a lemma-free search for $g(8)$ get?\\[2pt]
+\large A feasibility measurement}
+\author{Alon Amit and Claude (Anthropic)}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The proof that $g(8)=19$ rests on a structural reduction: unless its diameter graph is special,
+a twenty-point eight-distance set contains a fourteen-point seven-distance set, and there are only
+$84$ of those. We measure what happens without such lemmas, if one simply grows distance patterns one point at a time, keeping only patterns
+that are realizable in the plane. Coloring the edges of $K_{20}$ with no pruning gives about
+$10^{148}$ patterns up to symmetry. Pruning brings this down by more than a hundred orders of
+magnitude, and the search is not astronomical. It is still large. For eight distances it peaks at
+seven points with about $4\times 10^{9}$ candidate patterns, against $14{,}732$ for six distances.
+Each candidate needs an exact refutation. We estimate the whole search at
+$10^{4}$ to $10^{5}$ core-hours, and the step from seven to eight distances costs about thirty
+times the step from six to seven. The computation could be done on a cluster in weeks. The real
+obstacle is the proof object: billions of refutations would need certificates, where the
+six-distance proof needed half a million.
+\end{abstract}
+
+\section{The question}
+
+Write $g(d)$ for the largest number of points in the plane with at most $d$ distinct distances.
+A \emph{pattern} on $n$ points is a coloring of the pairs of points, two pairs having the same
+color exactly when they have the same length; patterns are taken up to renumbering the points and
+renaming the colors. To prove $g(8)=19$ by brute force one would show that no pattern on $20$
+points with at most $8$ colors is realizable, and find all realizable ones on $19$ points.
+
+\paragraph{No pruning.} The number of patterns on $n$ points with at most $d$ colors is about
+$\sum_{k\le d} S\bigl(\binom n2,k\bigr)/n!$, with $S$ the Stirling numbers of the second kind
+(\gfile{baseline.py}). For $d=8$ this is $1.8\times10^6$ at $n=6$, $10^{29.5}$ at $n=10$,
+$10^{132.7}$ at $n=19$ and $10^{148.6}$ at $n=20$. Excluding obviously impossible colorings
+(a monochromatic $K_4$, say) changes this only by a constant factor.
+
+\paragraph{Pruned search.} The search that is actually used for $d\le 6$
+(Szöll\H{o}si and \"Osterg\aa rd) is hereditary. A \emph{candidate} on $n$ points is a pattern
+all of whose $(n-1)$-point sub-patterns were \emph{kept} at the level below. A candidate is
+kept if it is realizable, and discarded with a proof otherwise. Every planar set survives
+every level, so the search is complete. Its cost is set by two numbers at each level: how many
+candidates there are, and what it costs to decide each one.
+
+\section{Method}
+
+The generator is the nauty-based program that rebuilt the six-distance lists for the
+Fixed Distances table (\gfile{gen.py}, \gfile{patlib.py}), with the number of colors made a
+parameter. Candidates are extended one new edge at a time and checked against tables of all
+kept four- and five-point patterns as they grow.
+
+Two tests decide a candidate.
+\begin{itemize}
+\item \emph{Exact, complex} (\gfile{realize.py}): the rank-two Gram conditions, with
+$t\prod_{a<b}(s_a-s_b)\prod_c s_c=1$ to force distinct nonzero lengths, and a Gr\"obner basis
+modulo a prime (msolve). This is the test of the six-distance proof; its discards are the ones
+that the certificates of that proof make checkable.
+\item \emph{Numerical, real} (\gfile{numreal.py}): Levenberg--Marquardt from random starts
+on the equal-length equations; success is a configuration with residual below $10^{-11}$
+whose lengths are distinct and nonzero. Failure is not a proof.
+\end{itemize}
+Where a level is too large to decide completely here, we sample: random kept parents, all their
+extensions that pass the four- and five-point tables (an exact count), then a random subset of
+those extensions tested on their six-point sub-patterns and on themselves
+(\gfile{sample6.py}, \gfile{sample7b.py}, \gfile{summarize7.py}). A candidate on seven points
+arises from about seven parents, so the estimate divides by $7$; it ignores symmetry, which
+makes it slightly low.
+
+\section{Calibration on six distances}
+
+Run with six colors, the generator reproduces the published counts exactly where we ran it
+completely: $25/24$ at four points, $1{,}193/922$ at five, and $537{,}230$ candidates at six.
+The numerical test agrees with the exact one on all $1{,}193$ five-point candidates, except for
+the $14$ patterns known to be realizable over $\mathbb C$ only. On a random sample of $2{,}000$
+six-point candidates it finds a real configuration for $70$ of the $79$ that the exact list
+keeps, and for none that it discards. The sampled estimate of level seven gives
+$11{,}300$ candidates and about $5{,}100$ realizable ones, against the true $14{,}732$ and
+$4{,}667$ (the latter over $\mathbb C$). So the sampled numbers below are good to about
+$30\%$, and on the low side.
+
+\section{Measurements}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& $d=6$ & $d=7$ & $d=8$\\
+\midrule
+$n=4$: candidates / kept & $25/24$ & $25/24$ & $25/24$\\
+$n=5$: candidates / kept & $1{,}193/922$ & $1{,}269/998$ & $1{,}284/1{,}013$\\
+$n=6$: candidates & $537{,}230$ & $1{,}041{,}515$ & $1{,}334{,}886$\\
+$n=6$: kept (real, sampled) & $18{,}800$ & $428{,}000$ & $715{,}000$\\
+$n=7$: extensions per parent & $15{,}500$ & \EXTseven & \EXTeight\\
+$n=7$: \dots{} passing all 6-point tests & $0.04\%$ & \FRACseven & \FRACeight\\
+$n=7$: candidates & $14{,}732$ & \CANDseven & \CANDeight\\
+\bottomrule
+\end{tabular}
+\caption{Level sizes. Exact counts except where marked; $d=6$ at $n=6,7$ also has the exact
+published values $20{,}229$ kept and $14{,}732$ candidates. Five-point patterns with seven or
+eight colors are all realizable (the $76$ seven-color ones are the $76$ families of the table's
+$(5,7)$ cell; the $15$ eight-color ones have only two equalities). Sampled values: six-point kept
+from $2{,}000$ random candidates (within about $3\%$); seven points from $20$ and $16$ random
+parents, with $90\%$ bootstrap intervals $0.9$--$2.0\times10^8$ and $3.2$--$5.0\times10^9$.}
+\end{table}
+
+\paragraph{Where the peak is.} A set of $n$ points has $2n-4$ degrees of freedom up to
+similarity, and a pattern with $k$ colors imposes $\binom n2-k$ equations. At six points with
+eight distances there are $7$ equations for $8$ unknowns, so a typical eight-color six-point
+pattern is a one-parameter family; $98\%$ of those sampled are realizable. A seventh point
+attached to a family has room to move, and the $6$-point sub-pattern tests prune very little:
+\FRACeight{} of the extensions survive them for $d=8$, against $0.04\%$ for $d=6$, where six-point
+patterns are already overdetermined. That is why level seven is the peak: about
+\CANDeight{} candidates for eight distances, \CANDseven{} for seven, and $14{,}732$ for six.
+
+\paragraph{After the peak.} From seven points on, eight-distance patterns are overdetermined
+($13$ equations for $10$ unknowns at $n=7$), and the levels shrink. Lower bounds come from
+exhaustive searches for subsets with exactly eight distances in exact point sets: discs in the
+triangular and square lattices, regular polygons with their centres, sums of roots of unity
+(\texttt{lattice/}, the program of the table's $d=7$ column with $D=8$; $71$ point sets).
+Counting distinct patterns with exactly eight distances over all of them:
+\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+$n$ & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19\\
+\midrule
+patterns & 89{,}079 & 52{,}670 & 35{,}579 & 25{,}855 & 17{,}539 & 10{,}320 & 4{,}922 & 1{,}877 & 565 & 137 & 27 & 5 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Almost all of them from $n=12$ on are pieces of the triangular lattice; the single one at $n=19$
+is the hexagon $H_2$, as it should be.
+For comparison, the seven-distance column of the Fixed Distances table (lower bounds from the
+same sources) has $12{,}786$ sets at $n=8$, $3{,}809$ at $10$, $954$ at $12$, and the
+exact counts $84$, $16$, $2$ at $14$, $15$, $16$. So after the peak the kept levels for eight distances hold at least
+thousands to tens of thousands of patterns, probably a few times more: small next to the peak.
+
+\paragraph{Cost of a decision.} The exact test is cheap where most of the work is
+(\gfile{mstime.py}, \gfile{mstime7.py}; one core):
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+six points, at most six colors & $0.01$ s\\
+six points, seven colors & $0.3$ s\\
+six points, eight colors (families) & $15$ to more than $120$ s\\
+seven points, eight colors, refuting a random candidate & $0.05$ s\\
+seven points, eight colors, a realizable pattern & $0.3$ to $3$ s\\
+\bottomrule
+\end{tabular}
+\end{center}
+The expensive cases, eight-color six-point patterns, are almost all realizable, and a numerical
+configuration ($0.03$ s) keeps them; only the few percent that are not need the slow exact test.
+
+\section{Extrapolation}
+
+\begin{itemize}
+\item \textbf{Six points.} $1.3$ million candidates; about $600{,}000$ discards, most of them
+cheap. A few core-hours, plus perhaps a hundred core-hours for the eight-color discards.
+\item \textbf{Seven points: the peak.} About \CANDeight{} candidates for $d=8$. Enumerating them
+took $38$ s per parent in Python, $7\times10^5$ parents: about $7{,}500$ core-hours, or
+under $100$ in C. Refuting them at $0.05$ s each: about $5\times10^{4}$ core-hours. The
+survivors, perhaps $10^{6}$ to $10^{7}$ patterns, each need their real solutions computed
+exactly, at $0.3$ to $3$ s each.
+\item \textbf{Eight to twenty points.} Nearly every kept pattern is now rigid, so the search can move to
+the configurations themselves: a new point lies on two circles centred at old points with radii
+among the old distances (or is one of the finitely many special points with mostly new
+distances, as in the existing extension programs). A few thousand candidate points per
+configuration, at microseconds each: negligible next to the peak. The sets with
+one-parameter families (the table finds $557$ such seven-point sets with seven distances) need
+separate symbolic treatment.
+\end{itemize}
+
+In total: of the order of $10^{4}$ to $10^{5}$ core-hours for $d=8$, against roughly
+$2\times10^{3}$ for $d=7$ (\CANDseven{} candidates at the peak) and the few core-hours that the
+six-distance lists took. On a thousand cores that is days to weeks.
+
+\paragraph{What it would take.}
+\begin{itemize}
+\item A C implementation of the extension step and of the canonical-form lookups, with the kept
+six-point list ($7\times10^5$ patterns) as a hash table.
+\item A distributed run of the seven-point level, about $4\times10^9$ Gr\"obner tests.
+\item Real, not only complex, pruning: complex-only patterns survive the exact test and must be
+carried along or refuted by real algebra, which is slower.
+\item Above all, a proof format. The six-distance proof has $527{,}338$ polynomial certificates,
+$1.2$ GB as text. A lemma-free eight-distance proof would discard about $4\times10^9$ seven-point
+candidates, each by its own Gr\"obner computation. At the size of the six-distance certificates
+(about $2$ kB each) that is ten terabytes, and seven-point, eight-color certificates are larger;
+checking them is itself a computation of the same order. The structural lemmas earn their keep
+here. They do not make the search possible; they make it checkable.
+\end{itemize}
+
+\section*{Files}
+Everything is in
+\href{\repo/tree/main/eight-distances/search-scale}{\texttt{eight-distances/search-scale}};
+its \texttt{README.md} says how to run each step and how long it takes.
+
+\end{document}
