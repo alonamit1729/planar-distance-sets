@@ -1,0 +1,13 @@
+(5,2) regular pentagon                                             D=2 |Aut|= 20 |Sym|= 10 index=2 tri-conn=False
+(7,3) regular heptagon                                             D=3 |Aut|= 42 |Sym|= 14 index=3 tri-conn=False
+(7,3) regular hexagon + centre                                     D=3 |Aut|= 12 |Sym|= 12 index=1 tri-conn=True
+(9,4) regular nonagon                                              D=4 |Aut|= 54 |Sym|= 18 index=3 tri-conn=False
+(9,4) piece of the triangular lattice: a regular hexagon, its cent D=4 |Aut|=  2 |Sym|=  2 index=1 tri-conn=True
+(9,4) piece of the triangular lattice: rows of 1, 3, 3 and 2 point D=4 |Aut|=  3 |Sym|=  3 index=1 tri-conn=True
+(9,4) three equilateral triangles with a common centre and paralle D=4 |Aut|= 12 |Sym|=  6 index=2 tri-conn=False
+(12,5) piece of the triangular lattice: rows of 3, 4, 3 and 2 point D=5 |Aut|=  6 |Sym|=  6 index=1 tri-conn=True
+(13,6) regular 13-gon                                               D=6 |Aut|=156 |Sym|= 26 index=6 tri-conn=False
+(13,6) regular 12-gon with its centre                               D=6 |Aut|= 48 |Sym|= 24 index=2 tri-conn=False
+(13,6) piece of the triangular lattice: a regular hexagon, its cent D=6 |Aut|= 12 |Sym|= 12 index=1 tri-conn=True
+(16,7) piece of the triangular lattice with distances 1, √3, 2, √7, D=7 |Aut|=  2 |Sym|=  2 index=1 tri-conn=True
+(16,7) piece of the triangular lattice with distances 1, √3, 2, √7, D=7 |Aut|=  6 |Sym|=  6 index=1 tri-conn=True

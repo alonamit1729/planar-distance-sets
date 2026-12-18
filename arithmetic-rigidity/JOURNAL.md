@@ -54,3 +54,22 @@ beats 0.7045 (or 1).
 
 - 18 Dec 22:48 UTC. Campaign started. Network host hexagonmath.org allowed by Alon; manuscript and TeX
   downloaded (113 pages, 8894 lines of TeX, single file `89-proof.tex`).
+- 18 Dec 23:10 UTC. **Phase 1 done** (notes: `journal/{A,B,C,R}-phase1-*.md`). Integration:
+  - Kill test (R): no counterexample to Assertion A; Lemma 2.1 correct at every step; external citations
+    (Guth–Katz 2.5, Zahl 1.3, Sharir–Solomon 1) quoted correctly. Not yet audited: §§3-4 compactness
+    (A's GAP-minor 1-3), §7.3-7.4 and §8.2 (B's G2-G4), hypothesis (4.2) versus §8.7. "Large n" is
+    astronomically large (n > exp exp(2e9)) and partly ineffective.
+  - Mechanism (A): Guth–Katz saturation dualised to entropy; per-block sharp inequality (Prop. 3.1) whose
+    equality case is the law det(1+ZZ*)^(-2 beta), never a product; slack c per block; c r <= O(A + log V).
+  - Degree accounting (B): W^2 is a parameter choice, not an inequality. r >> W suffices; A = W/2 + O(1)
+    is the Guth–Katz sqrt(L) gap and is the real barrier. Natural form: deg <= C log(e D L / n).
+    Bounded degree must come from the box route (Price §28 `thm:box-degree`: d << log T in a box).
+  - Rigidity (C): foundations proved; **field robustness**: S subset of P with |S| > 2D(P) has K(S) = K(P);
+    Assertion A => X(n,d) finite for d <= n/sqrt(log 2n), n large; Galois orbit has [F:Q] members
+    (Euclidean/Lorentzian/complex); **Theorem R**: (A)+(CM)+(U)+(E) => F = Q. Correction to §0 above:
+    "unique => quadratic" needs the *labelled* pattern (pentagon is the unlabelled counterexample).
+  - Coordinator: (E) cannot have a soft proof: Galois-stable model sets in Q(zeta_12) have exotic
+    automorphisms and D within a constant factor (about 1.55/0.70) of extremal. Sharp constants are needed.
+  - Plan for phase 2: R2 audits the crux of §3 and reviews C's proofs; A2 drafts Document 1; B2 proves the
+    C*W form and examines the box route to Target 2 (combined with field robustness: a subset of size
+    > 2D in a field of degree d puts all of P there); C2 computes model-set constants and attacks (E), CM.

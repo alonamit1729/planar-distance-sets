@@ -1,0 +1,18 @@
+tri R^2=100                  n=   367 D=    120  D/n= 0.3270  D*sqrt(log n)/n= 0.7946
+tri R^2=300                  n=  1075 D=    321  D/n= 0.2986  D*sqrt(log n)/n= 0.7889
+tri R^2=900                  n=  3259 D=    884  D/n= 0.2712  D*sqrt(log n)/n= 0.7715
+tri R^2=1600                 n=  5815 D=   1512  D/n= 0.2600  D*sqrt(log n)/n= 0.7655
+zeta8 T=9 S=3                n=   105 D=    112  D/n= 1.0667  D*sqrt(log n)/n= 2.3011
+zeta8 T=16 S=4               n=   349 D=    386  D/n= 1.1060  D*sqrt(log n)/n= 2.6763
+zeta8 T=25 S=5               n=   789 D=    885  D/n= 1.1217  D*sqrt(log n)/n= 2.8970
+zeta8 T=36 S=6               n=  1633 D=   1788  D/n= 1.0949  D*sqrt(log n)/n= 2.9781
+zeta8 T=49 S=7               n=  3017 D=   3212  D/n= 1.0646  D*sqrt(log n)/n= 3.0135
+zeta8 T=36 S=3               n=   405 D=    451  D/n= 1.1136  D*sqrt(log n)/n= 2.7286
+zeta8 T=16 S=8               n=  1245 D=   1372  D/n= 1.1020  D*sqrt(log n)/n= 2.9419
+nonCM T=9 S=3                n=   105 D=    250  D/n= 2.3810  D*sqrt(log n)/n= 5.1364
+nonCM T=16 S=4               n=   267 D=    674  D/n= 2.5243  D*sqrt(log n)/n= 5.9669
+nonCM T=25 S=5               n=   697 D=   1757  D/n= 2.5208  D*sqrt(log n)/n= 6.4499
+nonCM T=36 S=6               n=  1453 D=   3683  D/n= 2.5348  D*sqrt(log n)/n= 6.8398
+nonCM T=49 S=7               n=  2741 D=   6764  D/n= 2.4677  D*sqrt(log n)/n= 6.9430
+nonCM T=36 S=3               n=   401 D=    954  D/n= 2.3791  D*sqrt(log n)/n= 5.8245
+nonCM T=16 S=8               n=  1089 D=   2727  D/n= 2.5041  D*sqrt(log n)/n= 6.6220
