@@ -1,0 +1,527 @@
+ERDŐS–FISHBURN         /   REFEREE REPORT                                                  19 DECEMBER 2026
+
+
+01   RECOMMENDATION
+
+A credible conditional proof of strong Erdős–Fishburn
+Alon Amit and Claude (Anthropic), Toward quadratic arithmetic rigidity of extremal planar distance
+sets, 115-page final report dated 19 December 2026 (QR), with the three dense-subset manuscripts on
+square and triangular lattices (ST), CM fields (CM) and fields that are not CM (NC). References use
+the printed page and statement numbers of these versions.
+
+Verdict | Major revision
+I would retain the main claim as a conditional theorem. I found no obstruction to Theorem 11.7 or
+Corollaries 11.9 and 11.12 after the corrections below. The most important qualification concerns the
+meaning of assuming Price. The implication I would endorse is
+
+      QR 6.5 at the constants of §6.5        =⇒        strong Erdős–Fishburn for all sufficiently large k.
+
+More precisely, write D(P ) for the number of distinct nonzero distances and
+                                                                           p
+                                                                             n = |P |. For each fixed
+c < 0.8757, the argument forces every sufficiently large P with D(P ) ≤ cn/ log(2n) into a triangular
+lattice up to similarity. Thus every sufficiently large minimizer at fixed n is covered as well, by
+comparison with a triangular disc trimmed to n points.
+I checked the passages of Price v1 that determine the numerical losses. They support those ranges if
+the underlying estimates in his proof are valid. His stated Assertions A, B and C alone give insufficient
+constants. Even the truth of his final order-of-magnitude bound would leave this issue open. I have
+not independently verified Price’s full proof.
+The conclusion concerns every maximum configuration. Erdős and Fishburn use exactly k distances on
+p. 115 of their 1996 paper. QR’s Lemma 11.11 really does bridge the gap between the two optimization
+problems. No eventual strict increase of either extremal function is needed.
+
+Changes I would require before circulation as a proof
+1. State the Price dependence in a separate proposition and include the passage from passing pairs to
+points on p. 2 below. This is where a hidden constant could invalidate the conclusion.
+2. Use NC Theorem 1.1 for all signatures. Its proof imports specific lemmas from CM and ST, but
+supplies its own count of represented norms. This avoids reliance on an unpublished proof of QR
+Theorem 9.11(a). The first sentence of that theorem is false when the local factors are taken at the
+modulus. Page 4 gives a counterexample and repair.
+3. Replace rounded strict thresholds by symbolic constants. In particular 0.97304 is slightly too large.
+The advertised 0.8757 and 0.805 survive unchanged. I give an alternative proof of the CM separation
+needed here which avoids the small-field numerical tables.
+4. Separate the mathematical proof from the campaign history and subjective probabilities. The long
+arguments most deserving independent specialist review are NC §§5–7 and 9–10. This review checks
+the proof chain and specific estimates. It does not certify every auxiliary classification, computation,
+priority claim or cited paper. Page 9 contains two further deductions independent of the verdict.
+
+
+
+
+Quadratic arithmetic rigidity   · Conditional result                                                         1
+ERDŐS–FISHBURN         /   REFEREE REPORT                                         19 DECEMBER 2026
+
+
+02   THE EXTERNAL HYPOTHESIS
+
+How much of Price’s proof is needed?
+Write L = log(2n)  and W = log L. In Price                                                           2
+           √                             √ v1, Assertion A gives the field of degree at most
+                                                                                           √ 100W
+for D ≤ n/ L. His B treats D = o(n/ L) and retains ≫δ n. His C assumes D ≤ n/(2 L). QR
+needs B at each fixed c1 < 1 with retention c0 < 0.9, and C at each fixed θ < 1. The box definition in
+QR 6.1 is Price Definition 1.2.
+
+B at fixed positive density of distances
+
+       √ §§18, 21 the successive large subsets still have (1 − o(1))n points. At each relabelling
+In Price
+D(P ′ ) L′ /n′ ≤ c1 n/n′ < 1 eventually. In particular the bad-pair estimate of §21.3 has square
+bounded by a constant times D(P )n3 (1 + L3τ ) = o(n4 ) for τ < 1/6. The temporary allowance
+200(W ′ )2 is harmless since the degree never increases. These are uses of a fixed margin. There is no
+need to send c1 to zero.
+In §25 set a = δ/100, R = La , η = a/105 , X = L1−η . In the large-discriminant case the passing mass
+is 1 and the losses are o(n2 ). In the other case §25.4 gives passing proportion
+                                                                         √       ω + OC (L−C ) on each
+product whose two relative side sizes are at least exp(−R0.32 ). Since ω L ≫ R1/2 this is (1 + o(1))ω
+uniformly. The preliminary exceptional pairs and marked segments cost o(ωn2 ). Equation (25.6)
+bounds the sum of the remaining hits by
+
+                                               ωn2 (ηW + o(W )).
+
+Thus the cutoff 10ηW loses at most (1/10 + o(1))ωn2 . It remains to convert the retained mass into a
+point count with leading coefficient one.
+
+The necessary refinement of Proposition 22.1
+The proposition’s stronger alternative has an extra small-loss hypothesis. Use its proof instead. By
+§22.6 the retained passing pairs outside E number O(R−0.075 )ωn2 . The relation is a disjoint union
+of products of label classes. Products with one small side contribute o(ωn2 ) by the two small-side
+bounds there. Summing the uniform upper bound on the other products gives
+
+                                      (0.9 − o(1))ωn2 ≤ (1 + o(1))ω|E|.
+
+No error is multiplied by the number of labels. Fixing a second point with at least the average number
+of partners gives the required subset by §22.7. The volume bound uses n in place of the subset size,
+costing O(1) in the parameter. Thus R20 + O(1) fits inside the original Lδ .
+C. Price §§28–30 use the coefficient 1 before the deletion. The degree reduction and deletion leave
+n′ ≥ n(1 − Oξ ((log T )−12 )). At the start of §31, θn/n′ < 1 for T ≥ Tθ . The replacement T 7→ 2T and
+§32.4 then work unchanged. A smaller fixed δ0 is harmless. No final application of Assertion D is
+needed.
+
+
+
+
+Quadratic arithmetic rigidity   · Conditional result                                                2
+ERDŐS–FISHBURN         /   REFEREE REPORT                                                    19 DECEMBER 2026
+
+
+03   THE REDUCTION
+
+From one dense box to the entire configuration
+Assume QR 6.5 with δ < δ0 /3. Choose constants satisfying
+
+                c < c1 < 1,        0 < α < c0 < 0.9,       c < α min(θ, κ),       θ < 1,   κ < c□ .
+
+Here c□ denotes the actual square-disc constant. For every c < 0.8757 one can take κ = 0.9730,
+θ = 0.99, and choose α sufficiently close to 0.9. For the extremal applications one explicit choice is
+
+               c = 0.8755,      c1 = 0.95,   c0 = 0.89999,    α = 0.89995,        ακ = 0.87565135.
+
+
+The order of the quantifiers in QR 6.7 and 11.1
+Write n′0 ≥ c0 n for the first subset size. Enlarge its parameter to T0 = (log(2n′0 ))δ0 /2 . This covers
+                                                                       −i
+both Lδ and the initial degree requirement for large n. Take Ti = T02 and stop at the first j with
+Tj ≤ T∗ . The loss relative to n′0 is at most
+                                    X      C0            16C0
+                                                  4
+                                                    ≤              ≤ 1 − α/c0 .
+                                    i<j
+                                        (log Ti )     15(log T∗ )4
+
+Choose T∗ first, sufficiently large also for Tθ . At each stage ni ≥ αn, so the distance coefficient is at
+most c/α < θ and Ti ≤ (log(2ni ))δ0 for large n. This proves the induction without any uniformity in a
+varying field.
+The final degree and discriminant give a finite list by Hermite–Minkowski, including all embeddings.
+With M = lcm(1, . . . , ⌊eT∗ ⌋) the final set S lies after similarity in the box for a/M . Its norm is N a/M d
+and                                                           Q
+                                                   −T∗    −d    σ Rσ
+                                           |S| ≥ e M                   .
+                                                             N (a/M )
+The factor converting this last ratio to volume divided by covolume depends only on the field. Take
+the minimum positive density and the maximum threshold over the finite list and its ideal classes. A
+real box field is impossible since a collinear set has at least |S| − 1 distances.
+
+Exclusion and recovery of outliers
+                                √
+For every
+     p
+           field other
+                     √  than Q(   −3), NC 1.1 and the separation on pp. 6–7 give D(P ) ≥ D(S) ≥
+κ|S|/ log |S| > cn/ L, a contradiction. For each x ∈   / S, |S| > 2D(P ) gives three distinct equidistant
+points of S. They are noncollinear. The two linear equations for the circumcentre and its conjugate
+put x in the same field in the chosen coordinates. Clearing denominators gives a triangular lattice.
+Noncollinearity excludes Q as the normalized field. The determinant estimate of QR 6.6 uses Rστ
+correctly. After ideal normalization the extra factor M in m = m1 M is needed and the resulting O(n2 )
+denominator is individual.
+
+
+
+
+Quadratic arithmetic rigidity   · Conditional result                                                        3
+ERDŐS–FISHBURN         /   REFEREE REPORT                                             19 DECEMBER 2026
+
+
+04   A FALSE AUXILIARY STATEMENT
+
+The missing restriction in QR Theorem 9.11(a)
+On p. 59 the assertion is phrased for all δ in B(X). QR defines B(X) by archimedean inequalities
+only. As in Theorem 9.7, the natural reading of the product of local sets in a/ma is a product over
+v | m. On that reading it fails even for positive rational integers. If solubility everywhere else was
+intended, make it explicit.
+
+Counterexample of positive density
+Take K = Q(i), F = Q, a = Z[i] and m = (5). Consider
+
+                           1 ≤ δ ≤ X,        δ≡3       (mod 9),   δ≡1   (mod 5).
+
+There are X/45 + O(1) such integers. At 5 the local algebra splits, and (1, δ) is an integral solution of
+xy = δ reducing to (1, 1). But 3 is inert and v3 (δ) = 1, so R(δ) is empty. The discrepancy exceeds the
+proposed exceptional set by a power of log X. This does not contradict any equidistribution assertion
+restricted to represented norms.
+
+A repair retaining the stated saving
+Replace the domain by δ ∈ B(X) ∩ n0 ∩ NK/F (K × ), where n0 = NK/F a. The following argument
+adapts NC Lemma 3.11. Let Gm be as in QR and h = |Gm |. It is a quotient of the ray class group of
+K modulo mOK via c 7→ c̄/c. Surjectivity follows from the split-prime generators. Ray-principal ideals
+have trivial image by definition.
+Fix a locally attainable tuple of classes at m. Start with a global solution z0 . The ratios of the desired
+local solutions to z0 have norm one. By local Hilbert 90 and weak approximation on K, multiply z0 by
+ū/u so that it is integral relative to a and in the desired classes there. For B = (z0 )a−1 the exponents
+outside m are already nonnegative at inert and ramified primes. At a split prime write the exponents
+at (P, P̄ ) as (a, b), with a + b = e ≥ 0. Multiply B by (P̄ /P )i−b for 0 ≤ i ≤ e, giving (e − i, i). The
+product of these corrections is supported away from m.
+Starting with all i = 0, its class in Gm can be cancelled if each nonidentity class up to inversion occurs
+at least 2h times among the split prime divisors of (δ)/n0 away from m. At least h have a common
+orientation for the required class. Varying i from 0 to 1 on these realizes every power. The correction
+is then principal with a norm-one generator congruent to 1 at m. This works for every tuple with the
+same exceptional set.
+For a class γ, the prime sum coefficient is |{γ, γ −1 }|/(2h) by the ray class quotient. Weighting each
+occurrence by 1/2 as in NC 3.11(b) saves at least 1/(4h) in the log exponent. Omitting finitely
+many primes changes only constants. The generator bound of QR §7 or NC Lemma 3.8(c) gives
+O(x(log x)−1/2−1/(4h) ) in the box. The trivial group needs no exceptions.
+
+
+
+
+Quadratic arithmetic rigidity   · Conditional result                                                     4
+ERDŐS–FISHBURN         /   REFEREE REPORT                                              19 DECEMBER 2026
+
+
+05   THE DENSE-SUBSET ARGUMENT
+
+Counting represented norms and controlling frequencies
+Which result is needed? NC Theorem 1.1 explicitly allows ℓ = s = 0. The list on NC p. 6 uses
+earlier sieve, lattice, local and compactness lemmas, not CM Input 2.2. NC Theorem 3.2 supplies
+that input for balanced boxes by taking a positive cell and dividing by the count with no congruence
+restriction. Balancing by units multiplies the finite data by local unit norms, preserving their measures
+and permuting finitely many classes at fixed level. Thus the unprinted proof mentioned in QR is
+dispensable here.
+
+NC §3. The exceptional characters matter
+With mν = (ν)/n0 the initial ideal count imposes even valuations at inert primes. Squaring its twisted
+series gives L(s, υ)L(s, υχ) times Euler factors regular and nonzero near the line, after separating fixed
+local valuations. The inert factor follows from (1 − z 2 )−2 /(1 − z 2 )−1 = (1 − z 2 )−1 . One must isolate
+norm-power twists. The use of logarithmic coordinates modulo the radial direction, followed by weak
+approximation, leaves the trivial and quadratic possibilities. The nonnegative-coefficient device for the
+real and imaginary parts is necessary for Delange.
+I checked the factor 21−r in the norm density. For r > 0 the complementary subsets of the r
+finite ramification conditions have equal products on the candidate elements by reciprocity, the sign
+restrictions and inert parity. Thus the two main terms have weight 2−r each. For r = 0 there is one
+subset and the extra signature character doubles its contribution. Multiplying both corrections in the
+same case would give a wrong constant. The integrality correction is the modulus-one version of p. 4.
+In particular the exponent in QR Lemma 7.10 agrees with the printed ordering of the two primes.
+The finite net in NC §3.8 upgrades fixed cells to balanced radii after the valuation and logarithmic
+tails have been bounded.
+
+CM §4 and NC §§5–7. The cancellation step
+The split-prime inclusion–exclusion weights have local mass 2/q −1/q 2 . The block level for the resulting
+ideals is at most a fixed factor times y 2/25 , below the separation scale y 1/10 . The lattice error summed
+at the latter scale has exponent 1 − 1/(2g) + 1/(20g) up to logs. Bounded-denominator rational
+approximants cannot differ within the much smaller width O((log y)4g+1 y −1/(2g) ) after balancing. The
+factor 2g (N f)−1/2 in the complete sum suffices even with primes of norm two. Use the full rational
+Mertens estimate printed in CM §2.2 for its choice of w0 . NC’s abbreviated O(1) version alone does
+not imply a limiting block sum of log 2.
+In NC (7.2)–(7.8) the first Cauchy–Schwarz factor counts at most a bounded number of representatives
+per orbit independently of the prime window. The second uses a random sieve majorant on the
+nonnegative square before expansion. The product of the expected sieve density and the reciprocal-
+norm sum over window factors is O((log z)−1/2 ). This supplies the second required logarithmic
+saving.
+
+
+
+
+Quadratic arithmetic rigidity   · Conditional result                                                      5
+ERDŐS–FISHBURN         /   REFEREE REPORT                                                 19 DECEMBER 2026
+
+
+06   THE DENSE-SUBSET ARGUMENT
+
+From orbit averages to distances
+In NC (7.6) the two cutoffs intersect in a centred box. For b = x − x′ ̸= 0 from the fixed window, every
+embedding of b is nonzero. If θb lies on a major arc, division by b increases the denominator norm by
+at most |NK/Q b| and the widths by controlled factors. This proves the required implication with the
+enlarged constants of (7.7). The window is fixed before letting the box grow. Since γ1 ≫ 1/ log(2/ε1 ),
+              √
+the error ε1 / γ1 tends to zero. The remaining diagonal and window tails can then be made small.
+
+NC §9. A measure correction and a character check
+On p. 38 the image of γ + under the quotient map is called Haar probability. For ℓ + s > 0 this
+pushforward has infinite total mass. Push forward the restriction to a measurable fundamental domain
+D × Γf . Translating the domain and summing yields exactly the unfolding identity (9.1) used later, so
+no constant in the argument changes.
+The split valuation patterns at primes of the modulus index the local unit orbits. Weak approximation
+after u 7→ τ u/u permits the prescribed local ratios. A character transferred by c 7→ τ c/c inverts under
+τ , whereas N it is invariant. Equality would force N 2it = 1 on all ideals prime to the modulus, hence
+t = 0 by two distinct rational primes. Surjectivity then forces triviality. Thus the prime average
+                                                                                  1
+            √applies even with continuous infinity type. The good-prime mass 7 log log y − Oψ (1) and
+used in (9.3)
+the bound 3/2 on the local averages give contraction after finitely many hits. Only finitely many
+characters are needed for a fixed tolerance by compactness away from the axes. The exceptional bound
+saves 1/14 in the logarithm.
+
+NC §§8 and 10. No loss of the sharp factor
+The weak limit is dominated by ambient measure. Approximation in L2 gives uniform convergence
+of autocorrelations by Cauchy–Schwarz. First restrict to positive fibre integrals bounded away from
+zero and to types away from the split axes. Next choose the Fourier tolerance and major arcs, then
+fix the smoothing index k with modulus k!, then let the sequence index grow. This order makes the
+rational phases integral and the residual phases small. The orbit counts are bounded on the restricted
+region. Markov’s inequality and the exceptional-fibre estimate now leave a positive pair count on the
+required types. The open-set lower bound uses NC Lemma 3.12. Compact subsets of density points
+and decreasing finite-level projections justify applying the norm-image inequality before passing to the
+limit.
+The product inequality follows by integrating superlevel sets of the compact sections, using ST Lemma
+3.7 and CM Theorem 6.3. The covolume conversion checks independently:
+
+                                           covol(a)                    q
+                       βK (4/π)e (6/π)s              = βK (2/π)e (3/π)s |dF |N d = κK .
+                                          covol(n0 )
+
+This uses 2−e−s |dF |N d for the covolume ratio. In particular no factor of two is lost at a real split
+                  p
+
+place.
+
+
+
+
+Quadratic arithmetic rigidity   · Conditional result                                                     6
+ERDŐS–FISHBURN         /   REFEREE REPORT                                                    19 DECEMBER 2026
+
+
+07   THE CONSTANT GAP
+
+A shorter separation argument for all fields
+Write g = [F : Q] and w = |µK |. NC Lemmas 12.2–12.5 give ιRK /RF = 2e+ℓ+s−1 2s covol(Λ) and
+hK /hF ≥ ι2r−1−ℓ−s . The e real places becoming complex must be included in Chevalley’s formula.
+The unit index cancels. The residue bound follows from ξF (1) ≤ ξF (2) for the completed zeta with
+the poles removed. Indeed pair the zeros about 1/2 in its order-one Hadamard product. Evenness
+removes the linear exponential. For real σ > 1 the real parts of 1/(σ − ρ) are positive, and the paired
+series converges. Continuity gives the endpoint.
+
+CM fields
+Specialize NC (12.2) to e = g, ℓ = s = 0, retaining the inert Euler factors Ein in (12.1). With q = N p
+         p
+put tp = N dp /(2(1 − 1/q)). Then
+
+                                                  (48/π 2 )g Y        ζ(2)g
+                                          c2K ≥                    tp        Ein .
+                                                     πw      p ram    ζF (2)
+                                                             | {z } |     {z   }
+                                                                T         J
+
+                                                            √
+Here J ≥ 1, T ≥ 1, and each ramified prime gives tp ≥ 3 3/4. For g = 3, 4 one has w ≤ 18, 30
+respectively by φ(w) | 2g. For g ≥ 5, w ≤ 8g 2 by φ(w)2 ≥ w/2 (multiply the prime power bounds).
+Using just T, J ≥ 1 gives lower bounds 2.034, 5.936, 4.330 for g = 3, 4, 5, increasing thereafter. For
+g = 1 outside the two special fields, w = 2 and T ≥ 1.543 by the prime-discriminant cases in QR 7.3.
+Thus even the displayed bound gives c2K > 1.19. For g = 2 one needs a little more care.
+
+
+                                  w       F if needed    lower bound for J     c2K exceeds
+                                2, 4, 6   any√           1                     1.254
+                                   8      Q(√2)          4/3                   1.254
+                                  10      Q(√5)          5/3                   1.254
+                                  12      Q( 3)          (4/3)(9/8)(26/24)     1.019
+
+
+These exhaust φ(w) | 4 with even w. In the last three rows K = Q(ζw ). In ζ(2)2 /ζF (2) a ramified
+rational prime gives p2 /(p2 − 1) and an inert one gives (p2 + 1)/(p2 − 1). Use 2 ramified, 2 inert,
+and finally 2, 3 ramified with 5 inert, respectively. This proves cK > 1 outside the two special fields,
+enough here. It does not attempt the full numerical ranking in QR.
+
+Fields with ℓ + s > 0
+I checked NC 12.8 by the absolute norm of (u − 1)(u−1 − 1) and disjoint unit translates, including
+the multiplicity w. At ℓ = 0 take b = arsinh(2−1−e/(2s) ). The small pairs (e, s) = (1, 1), (2, 1) give
+1.23696 . . . , 1.53359 . . . for κ2K before the extra ramification gain. For ℓ > 0 the positive-sign lattice
+costs at most 2ℓ−1 in index. In NC 12.13 the minimum of (0.4595ℓ)ℓ /ℓ! occurs at 2 by consecutive
+ratios. Taking c = 3/2 gives κ2K ≥ 0.1344(2.4317)e 4ℓ (5.733)s > 1.307. QR p. 91 should use 0.92625 as
+in NC p. 51 since 1296(0.9262)/(4π 4 ) = 3.080706 . . . < 3.0808.
+
+
+
+
+Quadratic arithmetic rigidity     · Conditional result                                                      7
+ERDŐS–FISHBURN         /   REFEREE REPORT                                            19 DECEMBER 2026
+
+
+08   EXTREMALITY AND NUMERICAL PRECISION
+
+The exact-distance construction survives scrutiny
+Erdős and Fishburn, Discrete Mathematics 160 (1996), p. 115, define g using exactly k distances. Use
+g= and g≤ from the outset. QR Corollary 11.12 addresses the original question directly.
+
+QR Lemma 11.11, pp. 77–79
+For fixed 0 < ε ≤ 1/4 cut the two caps |ℜz| > (1 − ε)r from a triangular lattice disc. Any lattice
+vector of length at most 2r − 2 can be rotated by a unit to have horizontal
+                                                                   √        projection at most half its
+length. Rounding its negative half to the lattice costs at most 1/ 3. Both endpoints are inside the
+truncated disc, so all representable squared lengths up to (2r − 2)2 occur.
+When adding a point in the next shell, R = r + 1, only distances
+                                                           √       exceeding 2R − 4 can be new. The
+opposite points lie√in a rectangle of dimensions 8 and 8 R. Disjoint discs of radius      √ 1/2 give the
+claimed bound 104 R. Thus just before
+                                    √    the first jump past k the deficit h is below 104  R.√For h > 0
+adjoin y = R + 1 and wt = −y + i 3 t for 0 ≤ t < h. The cap margin εR/4 ≥ 4 + 104 3R holds
+eventually. It puts all new distances to old points, and all mutual wt distances, below or at 2r − 2.
+The only new squared lengths are 4y 2 + 3t2 , distinct and larger than 4R2 .
+The area loss is O(ε3/2 r2 ) and k < B(4R2 ), with B the Loeschian count. First take k → ∞, then ε ↓ 0.
+                                            √
+This yields g≤ (k) ≥ g= (k) ≥ (c−1△ − o(1))k log k. For either function g and n ≥ ϑg(k), monotonicity
+  p
+of log(2n)/n gives                  p
+                               D(P ) log(2n)     c△
+                                              ≤     + o(1)     (D(P ) ≤ k).
+                                     n            ϑ
+                                                             p
+Just substitute the lower bound for n on the right of k log(2n)/n. This removes the need for
+Guth–Katz here. At ϑ = 0.805 the limit bound is 0.875153333 . . . < 0.8755.
+
+Corrections to QR pp. 20, 66, 69, 71, 75 and CM p. 28
+                                   √
+From Moree–Osburn, p. 15, c△ = 2 3 C3 /π = 0.70449843355 . . . and c□ = 4B1 /π = 0.97303977677 . . ..
+Thus 0.9c□ = 0.875735799 . . .. The square disc itself refutes a bound for all κ < 0.97304. Likewise
+use κ < c△ for the triangle. The ratio c△ /c□ = 0.72401812 . . . calls for 0.7241 in place of 0.724. This
+suffices for maximizers alone. More precisely, the limiting retention needed for the 0.805 claim by this
+argument is c△ /(0.805c□ ) ≈ 0.8994. One needs a strict margin over this value and a sufficiently large
+θ.
+For QR 11.7’s second paragraph choose max(c′ , c/0.9730) < α < c0 < 0.9 and retain αn points. This
+covers the entire stated range of c′ . Square discs disprove rigidity for c > c□ . The leading asymptotic
+alone leaves c = c□ undecided.
+
+What remains open
+The argument gives no explicit threshold for n or k, no conclusion for every k ≥ 7, and no classification
+of extremizers inside the triangular lattice. In particular, the two large-k rigidity results do not by
+themselves prove g= (k) = g≤ (k).
+
+
+
+
+Quadratic arithmetic rigidity   · Conditional result                                                   8
+ERDŐS–FISHBURN         /    REFEREE REPORT                                                   19 DECEMBER 2026
+
+
+09   FURTHER DEDUCTIONS
+
+Two improvements beyond the requested theorem
+1. The sharp geometric-mean inequalities follow already
+NC Remark 8.5(4) and QR §14.3 ask whether the minimum can be replaced by the geometric mean at
+the two split archimedean types. Yes, with the same constants. Put A = |W |, B = |W ′ |, and
+let M be the measure of the product image of W − W ′ . Zero volumes are immediate. Retain the
+weighted sum in NC 8.1 until the final estimate.
+For the real split place, with λ = e−x , x ≥ 0, NC p. 32 gives
+                     √                   λx                    √                 x
+                    2 λAB ≤ A + λB ≤ 2M     ,                      AB ≤ M               ≤ M.
+                                        1−λ                                 2 sinh(x/2)
+
+For the complex place, with κ = e−x , (8.8) and the integral on NC p. 34 give
+                         √                             x cosh x − sinh x   πM e2x
+                     2e2x AB ≤ A + κ−4 B ≤ πM e2x                        ≤
+                                                            sinh3 x          3
+                                                                       √
+by NC Lemma 8.4. Use continuous limits at x = 0. Thus M ≥ (6/π) AB. The equal diamonds still
+attain the constants. This settles the stated local inequalities. A theorem on distances between two
+different dense sets would require its own transfer argument.
+
+2. A proposed refinement of the Price input
+QR p. 32’s fixed multiplier 5770 only gives retention below 1 − 1/5770. It cannot by itself justify every
+c < 1 in the bounded-box theorem. I suggest the following change in Price §25, conditional on his
+estimates with the indicated fixed exponents. Choose any fixed A ≥ 10 before taking n large and put
+
+                  a = δ/100,     η = a/(105 A),        0 < ρ < η/104 ,   R = La ,   X = L1−η .
+                                                5
+Use cutoff AηW . Then 2AηW = R(log 2)/10 < R0.04 , and (25.6) loses at most 1/A + o(1). The relevant
+                        −9
+size checks are Lρ ≤ R10 , W 3 X√= o(L)pfor the Bonferroni truncation, dW 5 X/L = o(1) for the short
+tail, µ ≤ log(X/R) + O(1) and ω L ≫ RL/X. The long tail still has log((log Y )/X) ≤ ηW + O(1)
+since Y < n. All these hold separately for each fixed A. No uniformity as A → ∞ is required.
+If this retuning is adopted and verified, p. 2 gives any fixed retention below one. Then p. 3 gives
+rigidity for every c < c□ . Applying the same box argument to all fields with κ < c△ gives the lower
+bound at every c < c△ . Triangular discs trimmed to n points and the exact-k construction would yield
+                                            p                                  p
+                       min D(P ) ∼ c△ n/ log n,             g= (k) ∼ g≤ (k) ∼ k log k/c△ .
+                       |P |=n
+
+These stronger conclusions require the modified argument. None is used in my recommendation.
+
+
+
+
+Quadratic arithmetic rigidity   · Conditional result                                                        9
+ERDŐS–FISHBURN         /   REFEREE REPORT                                                19 DECEMBER 2026
+
+
+10   VERIFICATION NOTES
+
+Numerical certificate and source checks
+A reproducible check on the direction of rounding
+Let Pm = p≡−1 mod m (1 − p−2 )−1 for m = 3, 4. QR Lemma 7.15 at the two special fields gives
+             Q
+        √
+c2△ = 2 3 P3 /π 2 and c2□ = 8P4 /π 2 . For N = 107 , bounding the omitted factors by the product over
+all integers j > N costs at most (N + 1)/N by telescoping. Here is the complete integer calculation
+for the partial products, with outward rounding in units of 1/S.
+
+from math import isqrt
+N, S = 10**7, 10**18
+prime = bytearray([1]) * (N + 1)
+for p in range(2, isqrt(N) + 1):
+    if prime[p]:
+        prime[p*p::p] = bytes((N - p*p)//p + 1)
+for m in (3, 4):
+    lo = hi = S
+    for p in range(2, N + 1):
+        if prime[p] and p % m == m - 1:
+            d = p*p - 1
+            lo += lo//d
+            hi += (hi + d - 1)//d
+    print(m, lo, hi)
+
+
+             m                          lo                    hi    resulting interval
+             3    1414064386748067680         1414064386748400064   (0.70449843, 0.70449847)
+             4    1168075581987510146         1168075581987842541   (0.97303977, 0.97303983)
+
+
+√ lo/S ≤ Pm ≤ (hi/S)(1 + 1/N ), with 3.1415926535 < π < 3.1415926536 and 1.7320508075 <
+Use
+ 3 < 1.7320508076. The claimed enclosing intervals follow by squaring.
+
+External results used in the review
+Tauberian and norm inputs. Agboola, Theorem 5.1, gives the Delange form with analytic remainder
+at abscissa one. Theorem 3.5.5 in the linked number theory notes gives the cyclic Hasse norm theorem.
+Lemmermeyer, Theorem 1, formula (1), uses the ordinary ambiguous classes and the index of units
+that are norms of elements. Formula (2) concerns strongly ambiguous classes.
+Hecke input. Compare Hecke–Tate continuation and Shahidi’s discussion of nonvanishing. In QR
+(H2) exclude the shifted pole at 1+it for ω = N it . For other unitary characters, apply the exponent-one
+Tauberian theorem to the logarithmic derivative sums with weights 1 + ℜω(pj ) and 1 + ℑω(pj ), away
+from the modulus. Subtract the untwisted asymptotic, remove prime powers j ≥ 2 and partially sum.
+This gives NC (2.8) with no varying-conductor assertion.
+Two unrelated edits. QR pp. 23–24, condition (T) should use h(T )/a2 for squared side a, or specify
+the normalization. On p. 26 restrict the automorphism discussion to permutations satisfying the
+criterion of Theorem 5.5. A scalar multiple of a field automorphism preserves rational linear relations,
+but multiplicativity requires scalar one.
+
+Quadratic arithmetic rigidity   · Conditional result                                                   10
+

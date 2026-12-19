@@ -1,0 +1,372 @@
+Hand edits to paper/dense-subsets-nc.tex for Part IV. Format: see merge.py (load_edits).
+
+### "The constant of this paper"
+<<<<<<<
+This is the constant $m_K$ of \cite[(12.1)]{QR}. The constant of this paper is
+=======
+This is the constant $m_K$ of \cite[(12.1)]{QR}. The constant of this part is
+>>>>>>>
+
+### Theorem nc:thm:main, last sentences: "proved in this paper given", "quoted from memory" (kept in neutral wording)
+<<<<<<<
+theorem is proved in this paper given the classical theorems listed in
+Section~\ref{sub:cited}, whose statements are quoted from memory, and given those lemmas
+of \cite{DSCM} and \cite{DS} that are cited by number in the text and apply without
+change. No further hypothesis is used.
+=======
+proof uses the classical theorems listed in
+Section~\ref{sub:cited}, whose statements were not checked at a source, and those lemmas
+of \cite{DSCM} and \cite{DS} that are cited in the text and apply without
+change. No further hypothesis is used.
+>>>>>>>
+
+### After the theorem: "an earlier version of this paper"
+<<<<<<<
+(Theorem~\ref{lem:twoset}); an earlier version of this paper proved the theorem with
+$m_K$ in place of $\kappa_K$, from weaker forms of these inequalities.
+=======
+(Theorem~\ref{lem:twoset}); weaker forms of these inequalities give the theorem with
+$m_K$ in place of $\kappa_K$.
+>>>>>>>
+
+### "subject to the status described in"
+<<<<<<<
+$\kappa_0=0.9730$, with no exceptional field, subject to the status described in
+Section~\ref{sub:status}. The thresholds $n_1$ depend on $K_0$, the class of $\fa$ and
+=======
+$\kappa_0=0.9730$, with no exceptional field, given the theorems named in
+Section~\ref{sub:status}. The thresholds $n_1$ depend on $K_0$, the class of $\fa$ and
+>>>>>>>
+
+### Remark nc:rem:routes: project history removed, the mathematical content (other routes exist, none is used) kept
+<<<<<<<
+\begin{remark}[Earlier partial routes]\label{rem:routes}
+Before the sharp constant was known, the notes of this project bounded $m_K$ itself from
+below, signature by signature: by auxiliary functions with computer certificates and
+lists of totally real fields of small discriminant when $F$ is totally real, and by
+tables of small Mahler measures and an explicit form of Dobrowolski's bound when $l=0$
+and $s=1$; a bound for sextic fields was claimed and not reviewed; and infinitely many
+signatures with $s\ge1$ stayed open. These routes are recorded in
+\texttt{journal/N-phase13-remaining-signatures.md} and
+\texttt{journal/N-phase15-complex-places.md} with their audits. \emph{None of them is
+used in this paper}, and no statement here depends on them. An earlier version of
+Corollary~\ref{cor:MSstar} listed the signatures that those routes did not cover; the
+list is now empty.
+\end{remark}
+=======
+\begin{remark}[Other routes]\label{rem:routes}
+One can also try to bound $m_K$ itself from
+below, signature by signature: by auxiliary functions with computer certificates and
+lists of totally real fields of small discriminant when $F$ is totally real, and by
+tables of small Mahler measures and an explicit form of Dobrowolski's bound when $l=0$
+and $s=1$. Such routes leave infinitely many
+signatures with $s\ge1$ open. \emph{None of them is
+used here}, and no statement here depends on them.
+\end{remark}
+>>>>>>>
+
+### Subsection "Status" replaced by a neutral subsection: the list of transferred statements and the list of classical theorems are kept; the remark that the classical theorems were not checked at a source is kept in neutral wording, with the remark on Chevalley's formula taken from item 10 of the deleted subsection "Where to look first"; production history, review paragraphs and lists of probabilities are deleted
+<<<<<<<
+\subsection{Status}\label{sub:status}
+
+\paragraph{Proved here, with complete proofs.} Theorem~\ref{thm:EQ} (norms by type) and
+[...]
+Corollary~\ref{cor:MSstar}.
+
+\paragraph{Proved by transfer from \cite{DSCM} and \cite{DS}.} The following are used in
+=======
+\subsection{Transferred statements and classical theorems}\label{sub:status}
+
+\paragraph{Proved by transfer from \cite{DSCM} and \cite{DS}.} The following are used in
+>>>>>>>
+
+### Status, transfer paragraph: closing sentences
+<<<<<<<
+\emph{Lemma~\ref{lem:R} is the largest of these transfers and
+the one a reader should recheck first} (Section~\ref{sub:referee}). The paper \cite{DSCM} was audited once by an independent reader,
+who found no gap (\texttt{journal/R-phase12-ms-cm-audit.md}). An error there would be
+inherited here.
+
+\paragraph{Given classical theorems, quoted from memory.} Hecke's theorem for
+=======
+Lemma~\ref{lem:R} is the largest of these transfers.
+
+\paragraph{Classical theorems.} The proofs use Hecke's theorem for
+>>>>>>>
+
+### Status, classical theorems: remark that they were not checked at a source (kept, neutral); Chevalley's formula
+<<<<<<<
+\emph{No source was opened while writing this paper. Every statement of this kind is
+marked \mem{} where it is stated, in Section~\ref{sub:cited}, and is still to be checked
+at a source.} No proof here depends on a theorem number being right. Of these, Chevalley's
+formula in the form (Ch) is the one whose exact statement matters most and is least
+standard; see Section~\ref{sub:referee}, item~10.
+
+\paragraph{No longer used.} The earlier lower bounds for $m_K$ (computer certificates,
+lists of fields, tables of Mahler measures, the unreviewed bound for sextic fields) are
+not used anywhere; see Remark~\ref{rem:routes}.
+=======
+These theorems are stated in Section~\ref{sub:cited}. \emph{They are quoted as we
+remember them: no source was consulted while writing this part, and every statement of
+this kind is still to be checked
+at a source.} No proof here depends on a theorem number being right. Of these, Chevalley's
+formula in the form (Ch) is the one whose exact statement matters most and is least
+standard. It is needed in exactly the form stated: ordinary class groups, the product of
+ramification indices over all places with the real places that become complex counted,
+and the unit index $[\cO_F^\times:\cO_F^\times\cap N(K^\times)]$. An error by a factor $2$
+there would change \eqref{eq:23} by that factor, and the bounds $1.307$ and $1.533$ would
+become $0.653$ and $0.766$, below $0.94673$; so Corollary~\ref{cor:MSstar} does depend on
+the exact form. We verified (Ch), in the form stated, by counting the classes fixed by
+$\tau$ in $11\,624$ fields (Section~\ref{sub:numerics}); this is evidence for the form of
+the statement, not a substitute for a source.
+>>>>>>>
+
+### Status: paragraphs "How this paper was produced" and "Review" (with the lists of probabilities) deleted
+<<<<<<<
+\paragraph{How this paper was produced.} The first version was written by an AI agent in
+[...]
+$s\ge1$ together, with $h_F>1$, or with a nontrivial group $\cG$.
+=======
+Theorem~\ref{thm:EQ} was not tested numerically with $r=0$ and
+$s\ge1$ together, with $h_F>1$, or with a nontrivial group $\cG$.
+>>>>>>>
+
+### Cited theorems: opening sentence (kept, neutral wording)
+<<<<<<<
+All statements in this subsection are quoted from memory; none was checked at a source.
+=======
+All statements in this subsection are quoted as we remember them; none was checked at a source.
+>>>>>>>
+
+### "the rest of the paper"
+<<<<<<<
+This section proves the count of relative norms that the rest of the paper uses. For
+=======
+This section proves the count of relative norms that the rest of this part uses. For
+>>>>>>>
+
+### "Theorem NC-A of the notes"
+<<<<<<<
+For $M=1$ and $\cD=\prod_\rho(0,c]\times\dots$ a signed box this is Theorem NC-A of the
+notes \cite[Theorem~12.5]{QR}. Since $t_R(\nu)\in\cD$ means $\nu\in X\cD$ with
+=======
+For $M=1$ and $\cD=\prod_\rho(0,c]\times\dots$ a signed box this is
+\cite[Theorem~12.5]{QR}. Since $t_R(\nu)\in\cD$ means $\nu\in X\cD$ with
+>>>>>>>
+
+### Reference to the audit removed
+<<<<<<<
+instance has $(e,l,s)=(2,1,0)$. (This is fix~2 of the audit
+\texttt{journal/R-phase12-nc-audit.md}.)
+=======
+instance has $(e,l,s)=(2,1,0)$.
+>>>>>>>
+
+### Remark with numerical checks at the end of Section nc:sec:EQ: audits removed
+<<<<<<<
+\begin{remark}[Numerical checks from the audit]
+The audit \texttt{journal/R-phase12-nc-audit.md} counted norms in signed boxes for four
+fields with signatures $(1,1,0)$ and $(2,1,0)$, $r\in\{0,1,2\}$, up to $x=2^{27}$, by
+Hasse's local test. Normalised by $x$ and $\sqrt{\log x}$ the counts are $5$ to $7\%$
+above the limit and decrease like $1/\log x$; normalised by the number $n$ of points of
+the box set and $\sqrt{\log n}$, as in the notes, the same data read $3\%$ below (this
+is fix~3 of the audit). The counts for the two signs at the Lorentzian place agree to
+=======
+\begin{remark}[Numerical checks]
+We counted norms in signed boxes for four
+fields with signatures $(1,1,0)$ and $(2,1,0)$, $r\in\{0,1,2\}$, up to $x=2^{27}$, by
+Hasse's local test. Normalised by $x$ and $\sqrt{\log x}$ the counts are $5$ to $7\%$
+above the limit and decrease like $1/\log x$; normalised by the number $n$ of points of
+the box set and $\sqrt{\log n}$, the same data read $3\%$ below. The counts for the two signs at the Lorentzian place agree to
+>>>>>>>
+
+### Same remark: "The audit of this paper found"
+<<<<<<<
+the density $1/\sqrt{\log|\mathrm N\nu|}$ is larger). The audit of this paper
+(\texttt{journal/R-phase14-nc-paper-audit-A.md}, Section~4) found differences of $3.5\%$
+=======
+the density $1/\sqrt{\log|\mathrm N\nu|}$ is larger). A further computation found differences of $3.5\%$
+>>>>>>>
+
+### Bare number of [DSCM] made a citation (Lemma 4.3)
+<<<<<<<
+\emph{0. The block sieve.} \cite[Lemmas~4.1, 4.2, 4.3]{DSCM} are combinatorial. Lemma~4.3
+=======
+\emph{0. The block sieve.} \cite[Lemmas~4.1, 4.2, 4.3]{DSCM} are combinatorial. \cite[Lemma~4.3]{DSCM}
+>>>>>>>
+
+### "the form of this paper"
+<<<<<<<
+there. The dual basis is now taken for the form $\ip\cdot\cdot$ of this paper, which
+=======
+there. The dual basis is now taken for the form $\ip\cdot\cdot$ of this part, which
+>>>>>>>
+
+### Bare numbers of [DSCM] made citations (Lemmas 4.6, 4.7)
+<<<<<<<
+$\fc\fa$ is $\fc^{-1}\fa^*$, without conjugation. So: in Lemma~4.6 read
+$\dist(\phi,\fc^{-1}\fa^*)$; in the proof of Lemma~4.7 the points $t_\fc$ lie in
+=======
+$\fc\fa$ is $\fc^{-1}\fa^*$, without conjugation. So: in \cite[Lemma~4.6]{DSCM} read
+$\dist(\phi,\fc^{-1}\fa^*)$; in the proof of \cite[Lemma~4.7]{DSCM} the points $t_\fc$ lie in
+>>>>>>>
+
+### Bare number of [DSCM] made a citation (Input 2.1)
+<<<<<<<
+$x/\sqrt{\log x}$ into the count of norms by Input~2.1, is not needed.)
+=======
+$x/\sqrt{\log x}$ into the count of norms by \cite[Input~2.1]{DSCM}, is not needed.)
+>>>>>>>
+
+### Two-set theorem: reference to the note and its audit removed
+<<<<<<<
+Part (a) is quoted. Parts (b) and (c) are Theorems~15.1 and 15.2 of the note on the
+two-set constants named in Section~\ref{sub:status}; the proofs below follow that note
+and its audit. In both proofs the image set is unchanged when $W$ and $W'$ are exchanged,
+=======
+Part (a) is quoted. Parts (b) and (c) are proved below. In both proofs the image set is unchanged when $W$ and $W'$ are exchanged,
+>>>>>>>
+
+### Remark, item (4) about an earlier version: deleted
+<<<<<<<
+measure $4^e2^l\pi^s$, and $\vol\mathsf D=\pi^e2^l(\pi^2/6)^s$.
+(4) An earlier version of this paper contained a proof, due to the referee of
+Sections 6 to 12, that the diamond is optimal in Theorem~\ref{lem:twoset}(b) among
+convex centrally symmetric sets $W=W'$. That statement is now a special case of the
+theorem and the proof was removed.
+\end{remark}
+=======
+measure $4^e2^l\pi^s$, and $\vol\mathsf D=\pi^e2^l(\pi^2/6)^s$.
+\end{remark}
+>>>>>>>
+
+### Dedekind's discriminant theorem: "quoted from memory" in neutral wording
+<<<<<<<
+prime does (Dedekind's discriminant theorem, a classical fact that is also quoted
+from memory), so $N\fd=\prod_{\fp\in\Ram}N\fd_\fp$; the
+=======
+prime does (Dedekind's discriminant theorem, a classical fact that is also quoted
+without a check at a source), so $N\fd=\prod_{\fp\in\Ram}N\fd_\fp$; the
+>>>>>>>
+
+### "the constant of the notes, which is what was audited"
+<<<<<<<
+(We keep the constant $0.15925$ of the notes, which is what was audited; any constant up
+to $0.1653$ is proved.) Finally $36\cdot0.15925=5.733>1$, $l\ge1$ and $e\ge1$, so
+=======
+(Any constant up
+to $0.1653$ is proved; we keep $0.15925$.) Finally $36\cdot0.15925=5.733>1$, $l\ge1$ and $e\ge1$, so
+>>>>>>>
+
+### Remark nc:rem:l1: "the notes of Remark", pointer to the journal
+<<<<<<<
+For $m_K$ itself it gives $m_K\ge0.973$ only when $e\ge2.068\,s+2.20$; the notes of
+Remark~\ref{rem:routes} were written to cover the other signatures and are not needed
+once the constant is $\kappa_K$. (2) Theorem~\ref{thm:packing} can be used for $l\ge1$
+=======
+For $m_K$ itself it gives $m_K\ge0.973$ only when $e\ge2.068\,s+2.20$; the routes of
+Remark~\ref{rem:routes} address the other signatures and are not needed
+once the constant is $\kappa_K$. (2) Theorem~\ref{thm:packing} can be used for $l\ge1$
+>>>>>>>
+
+### Remark nc:rem:l1: pointer to the journal
+<<<<<<<
+less than $0.94673$ (a computed table in the note
+\texttt{journal/N-phase16-last-signatures.md}, not a proof). This is why the two cases
+=======
+less than $0.94673$ (a computed table, not a proof). This is why the two cases
+>>>>>>>
+
+### Section "Notes for a referee": the subsection "Where to look first" and the paragraph on the fixes requested by the audit are deleted; the numerical checks are kept as a section
+<<<<<<<
+\section{Notes for a referee}\label{sec:referee}
+
+\subsection{Where to look first}\label{sub:referee}
+[...]
+\subsection{Numerical sanity checks}\label{sub:numerics}
+=======
+\section{Numerical checks}\label{sub:numerics}
+>>>>>>>
+
+### Numerical checks: "the fields of the audit"
+<<<<<<<
+decreases roughly like $1/\log x$, as for the fields of the audit.
+=======
+decreases roughly like $1/\log x$, as for the fields of the remark at the end of
+Section~\ref{sec:EQ}.
+>>>>>>>
+
+### Numerical checks: "The referee of Sections 6 to 12 computed", pointer to the journal
+<<<<<<<
+\paragraph{Distances of subsets: an attempt to break the lower bound.} The referee of
+Sections 6 to 12 computed $D(S)$ exactly for subsets of box sets of the quartic field of
+discriminant $-507$ ($e=l=1$, $m_K=1.378$; scripts and logs in
+\texttt{code/R/phase14b/}, \texttt{nc\_subsets.py}, \texttt{run\_R15.log}; the table is
+taken from Section~4 of \texttt{journal/R-phase14-nc-paper-audit-B.md}). Let
+=======
+\paragraph{Distances of subsets: an attempt to break the lower bound.} We
+computed $D(S)$ exactly for subsets of box sets of the quartic field of
+discriminant $-507$ ($e=l=1$, $m_K=1.378$; scripts and logs in
+\texttt{code/R/phase14b/}, \texttt{nc\_subsets.py}, \texttt{run\_R15.log}). Let
+>>>>>>>
+
+### Numerical checks: history of the computation, "The referee also solved"
+<<<<<<<
+diamond, whose limit is $\kappa_K=2m_K$. This is what Theorem~\ref{thm:main} now
+asserts; when the computation was made, only the lower bound $m_K$ was proved and a
+violation would have needed a ratio tending to less than $\frac12$. The referee also
+solved, on grids of $60$, $120$ and $240$ cells, the linear programme for the best
+=======
+diamond, whose limit is $\kappa_K=2m_K$. This is what Theorem~\ref{thm:main}
+asserts. We also
+solved, on grids of $60$, $120$ and $240$ cells, the linear programme for the best
+>>>>>>>
+
+### Numerical checks: "The auditor of the note on" (two-set inequalities)
+<<<<<<<
+\paragraph{The two-set inequalities.} The auditor of the note on
+Theorem~\ref{lem:twoset}(b), (c) searched for counterexamples (scripts and logs in
+\texttt{code/R/phase16/}; the numbers are from Section~3 of
+\texttt{journal/R-phase16-two-set-audit.md}). In $\R^2$: an optimiser over pairs of
+=======
+\paragraph{The two-set inequalities.} We searched for counterexamples to
+Theorem~\ref{lem:twoset}(b), (c) (scripts and logs in
+\texttt{code/R/phase16/}). In $\R^2$: an optimiser over pairs of
+>>>>>>>
+
+### Numerical checks: "The auditor of the note on" (lower bound)
+<<<<<<<
+\paragraph{The lower bound for $\kappa_K$.} The auditor of the note on
+Section~\ref{sec:kappa} computed, in PARI, for $1347$ fields $K=F(\sqrt d)$ with $l=0$
+or $l=1$, of degree up to $24$ and with $w_K$ up to $30$ (scripts and logs in
+\texttt{code/R/phase17/}; Section~3 of \texttt{journal/R-phase17-packing-audit.md}):
+=======
+\paragraph{The lower bound for $\kappa_K$.} We computed, in PARI, for $1347$ fields $K=F(\sqrt d)$ with $l=0$
+or $l=1$, of degree up to $24$ and with $w_K$ up to $30$ (scripts and logs in
+\texttt{code/R/phase17/}):
+>>>>>>>
+
+### Numerical checks: "in the earlier audit"
+<<<<<<<
+$(F,q)$ of degree $4$ to $12$ in the earlier audit
+\texttt{journal/R-phase10-non-cm-audit.md}.
+=======
+$(F,q)$ of degree $4$ to $12$ in an earlier computation.
+>>>>>>>
+
+### Numerical checks: "The referee of Sections ... of the present text computed"
+<<<<<<<
+\paragraph{Chevalley's formula and the lower bound, a second search.} The referee of
+Sections~\ref{sub:twoset} and \ref{sec:kappa} of the present text computed, in PARI, for
+=======
+\paragraph{Chevalley's formula and the lower bound, a second search.} We computed, in PARI, for
+>>>>>>>
+
+### Numerical checks: "the counts of the audit"
+<<<<<<<
+\paragraph{Earlier checks.} See the remark at the end of Section~\ref{sec:EQ} for the
+counts of the audit (signatures $(1,1,0)$ and $(2,1,0)$, $r=0,1,2$, both signs).
+=======
+\paragraph{Further checks.} See the remark at the end of Section~\ref{sec:EQ} for
+counts of norms in signed boxes (signatures $(1,1,0)$ and $(2,1,0)$, $r=0,1,2$, both signs).
+>>>>>>>

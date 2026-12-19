@@ -1,0 +1,25 @@
+QR labels that Parts II-IV reference (updated after the hand edits; qr:st:MSCM is no longer
+needed; the same list with locations is in
+journal/W-phase21-merge.md). Part I must define each of these, i.e. keep the label of
+paper/quadratic-rigidity.tex with the prefix "qr:". Number in quadratic-rigidity.pdf on the left.
+
+part label (all four parts are referenced as Part~\ref{part:..}):
+  \label{part:I}                      on the \part of Part I
+
+Theorem 7.1          qr:thm:A
+Theorem 7.2          qr:thm:B          (also cited as Theorem 7.2(a))
+Theorem 7.3          qr:thm:C
+Theorem 9.11         qr:thm:PCM        (cited as Theorem 9.11(a))
+Definition 10.1      qr:def:MSstar
+Theorem 11.1         qr:thm:main
+Remark 11.2          qr:rem:mainremarks (cited as Remark 11.2(3))
+Corollary 11.3       qr:cor:CMcase
+Theorem 12.5         qr:thm:NCA
+Section 7            qr:sec:modelsets
+Section 7.3          qr:sub:cited
+Section 11           qr:sec:main
+Equation (12.1)      qr:eq:mK
+
+If Part I drops or renumbers any of these (for example if Statement 10.4, the proof draft of
+MS_CM, or Theorem 12.5 = Theorem NC-A is removed because Parts III and IV supersede it),
+tell the integrator: the references are listed with their locations in the journal.

@@ -1,0 +1,69 @@
+% Test wrapper for Part I alone. Not part of the paper: master.tex is the paper.
+% The references \ref{ds:...}, \ref{cm:...}, \ref{nc:...} to Parts II to IV are undefined here.
+\documentclass[11pt,a4paper]{article}
+% ---- preamble of paper/quadratic-rigidity.tex (packages, theorem environments) ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[width=160mm,height=240mm,centering]{geometry}
+\usepackage{enumitem}
+\usepackage{longtable,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% ---- every macro that part1.tex uses ----
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\fd}{\mathfrak d}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fP}{\mathfrak P}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\fJ}{\mathfrak J}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Ram}{\mathrm{Ram}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Sq}{\operatorname{Sq}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ctri}{c_{\triangle}}
+\newcommand{\conj}[1]{\overline{#1}}
+% NEW in Part I (not in the preamble of quadratic-rigidity.tex; add to hexagon/preamble.tex):
+\newcommand{\csq}{c_{\square}}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\input{part1}
+
+\begin{thebibliography}{99}
+\input{part1-bib}
+\end{thebibliography}
+\end{document}

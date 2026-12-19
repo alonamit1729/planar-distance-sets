@@ -1,0 +1,10 @@
+== part2.tex: 2727 source lines, 2629 generated lines, 60 differing hunks, 41 hand edits, 41 edits seen in the diff, 0 hunks not explained
+   mathematics: 3244 pieces in the generated body, 1 not verbatim in the source
+     (in the new text of a hand edit) $M_R$
+   opening paragraph: 18 pieces of mathematics, 0 not verbatim in the source (abstract)
+== part3.tex: 1975 source lines, 1874 generated lines, 19 differing hunks, 12 hand edits, 12 edits seen in the diff, 0 hunks not explained
+   mathematics: 2224 pieces in the generated body, 0 not verbatim in the source
+   opening paragraph: 28 pieces of mathematics, 0 not verbatim in the source (abstract)
+== part4.tex: 4019 source lines, 3766 generated lines, 40 differing hunks, 34 hand edits, 34 edits seen in the diff, 0 hunks not explained
+   mathematics: 4407 pieces in the generated body, 0 not verbatim in the source
+   opening paragraph: 42 pieces of mathematics, 0 not verbatim in the source (abstract)

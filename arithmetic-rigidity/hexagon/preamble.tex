@@ -1,0 +1,128 @@
+% Unified preamble for "Arithmetic rigidity of planar sets with few distinct distances".
+% Union of the preambles of paper/quadratic-rigidity.tex, dense-subsets.tex,
+% dense-subsets-cm.tex and dense-subsets-nc.tex (identical package lists).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[width=160mm,height=240mm,centering]{geometry}
+\usepackage{enumitem}
+\usepackage{longtable,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+
+% Theorem environments: one counter, numbered by section.
+% Used by: Part I source (theorem, proposition, lemma, corollary, conjecture, hypothesis,
+% definition, example, computation, statement, remark); Part II (theorem, proposition,
+% lemma, corollary, conjecture, definition, example, remark); Part III (theorem,
+% proposition, lemma, corollary, definition, inputthm, remark); Part IV (theorem,
+% proposition, lemma, corollary, definition, remark).
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{computation}[theorem]{Computation}
+\newtheorem{statement}[theorem]{Statement}
+\newtheorem{inputthm}[theorem]{Input}% Part III only
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Macros: union of the four preambles. The only name defined differently in two papers
+% is \E: \mathbb E in dense-subsets and dense-subsets-cm (Parts II, III), and
+% \operatorname{\mathsf{Ex}} in dense-subsets-nc, which is \ncE in Part IV.
+% Not carried over: \status and its shorthands (\Srev, \Snrev, \Scond, \Scomp, \Sheur,
+% \Sconj, \Squoted), \src, \tbc, \mem, \gapbox, \placeholder.
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ncE}{\operatorname{\mathsf{Ex}}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\hO}{\widehat{\mathcal O}}
+\newcommand{\hZ}{\widehat{\mathbb Z}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\fd}{\mathfrak d}
+\newcommand{\fe}{\mathfrak e}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fP}{\mathfrak P}
+\newcommand{\fQ}{\mathfrak Q}
+\newcommand{\fJ}{\mathfrak J}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\fT}{\mathfrak T}
+\newcommand{\bP}{\conj{\mathfrak P}}
+\newcommand{\tP}{\tau\mathfrak P}
+\newcommand{\ha}{\widehat{\mathfrak a}}
+\newcommand{\hn}{\widehat{\mathfrak n}_0}
+\newcommand{\hnM}{\widehat{\mathfrak n}_{0,M}}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\bN}{\mathbf N}
+\newcommand{\bQ}{\boldsymbol{\mathcal Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vk}{\varkappa}
+\newcommand{\sy}{\mathsf y}
+\newcommand{\sK}{\mathsf K}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\sn}{\mathsf n}
+\newcommand{\sa}{\mathsf a}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Leb}{\mathrm{Leb}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\Ram}{\mathrm{Ram}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Sq}{\operatorname{Sq}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ctri}{c_{\triangle}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\KR}{K_{\R}}
+\newcommand{\FR}{F_{\R}}
+\newcommand{\MSCM}{\mathrm{MS}_{\mathrm{CM}}}
+\newcommand{\MSnc}{\mathrm{MS}_{\mathrm{nc}}}
+\setlength{\emergencystretch}{2em}
+% Set to true by master.tex when part1-bib.tex is present: parts-bib.tex then leaves out
+% the items whose keys part1-bib.tex already defines.
+\newif\ifpartonebib \partonebibfalse

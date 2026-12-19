@@ -1,0 +1,28 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+\title{Arithmetic rigidity of planar sets with few distinct distances}
+\author{Alon Amit and Claude (Anthropic)}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% PLACEHOLDER front matter: the abstract is supplied by the final integrator.
+Placeholder abstract.
+\end{abstract}
+
+\tableofcontents
+
+\IfFileExists{part1.tex}{\input{part1}}{\input{tools/part1-stub}}
+\input{part2}
+\input{part3}
+\input{part4}
+
+\begin{thebibliography}{99}
+\IfFileExists{part1-bib.tex}{\partonebibtrue\input{part1-bib}}{}
+\input{parts-bib}
+\end{thebibliography}
+
+\end{document}
