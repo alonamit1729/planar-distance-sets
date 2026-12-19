@@ -1,0 +1,12 @@
+== 1. constants
+ b_Z[i] ~ 0.7642236524695099  b_Z[w] ~ 0.6389094045091824
+ c_Z[i] = 4/pi b = 0.973039775346122   c_Z[w] = 2 sqrt3/pi b = 0.704498432525285
+ (2pi/sqrt3)*1.1 = 3.9903586013152794 <= 4 ?
+== 2. sup sqrt(x)|J1(x)|, needed <= 1 for |J1(x)|<=x^-1/2
+ max on (0,200]: 0.825030895435556 at x= 2.1658922
+== 3. ratio S_n(theta)/r(n), theta=1/(1-2i), by v_5(n)  (Z[i])
+  v_5(n)= 1  mean ratio over n with r(n)>=64: 0.37500000000000444  (# 55 )
+  v_5(n)= 2  mean ratio over n with r(n)>=64: 0.5833333333333374  (# 8 )
+== 4. Prop S constant: b V(G) sqrt(log G)/4 for G in [26,1e7]
+ at G=26: 0.10300859510541241   min over primes 26<p<=1e7: 0.10068672342472927 at 41
+ 4(1+sqrt(pi/2))^2/pi = 6.464777787946622

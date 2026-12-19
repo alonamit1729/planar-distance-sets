@@ -120,10 +120,17 @@ disc with $n$ points has
 D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad
 c_{\Z[i]}=0.9730\ldots,\quad c_{\Z[\omega]}=0.7045\ldots .
 \end{equation}
-Moree and Osburn \cite{moree-osburn} showed that among all planar lattices the triangular
-one has asymptotically the fewest distances. Erd\H{o}s and Fishburn \cite{erdos-fishburn}
-asked for the maximum number of points in a planar set with $k$ distinct distances, and
-conjectured that for large $k$ the extremal sets come from the triangular lattice.
+Neither the constants nor \eqref{eq:cO} are new: both asymptotic formulas are proved by
+Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji},
+who conjecture that $0.7045\,n/\sqrt{\log n}$ is the minimum number of distances of $n$
+points in the plane, and in the normalisation of Moree and Osburn \cite{moree-osburn}
+(population fraction times covolume) the two numbers are $\frac4\pi\cdot0.55331$ and
+$\frac4\pi\cdot0.76422$. Moree and Osburn \cite{moree-osburn} showed that among all planar
+lattices the triangular one has asymptotically the fewest distances. Erd\H{o}s and
+Fishburn \cite{erdos-fishburn} asked for the maximum number of points in a planar set
+with $k$ distinct distances, and conjectured that for $k\ge7$ the extremal sets are
+subsets of the triangular lattice (we quote the conjecture as it is stated in
+\cite{balaji}; we did not consult \cite{erdos-fishburn} itself).
 
 \subsection{The question for subsets}
 
@@ -304,65 +311,168 @@ it.
 audits carried out within about one day (18 and 19 December 2026) by AI agents (Claude,
 Anthropic) working under the direction of the first author. No human has yet verified the
 proofs line by line.
-\item \emph{Independent audits.} Each part of the proof for $\Z[i]$ was audited once by an
-agent that had not written it and that first attempted its own derivation. One reviewer
-audited the norm Kneser inequality, its archimedean form, the local-global theorem and
-the theorem on periodic sets (Sections~\ref{sec:NK} and~\ref{sec:LG}); that audit found
-the error in the original equality statement that is corrected in
-Proposition~\ref{prop:equality}. A second reviewer audited
-Theorem~\ref{thm:introE} and Lemma~\ref{lem:R} (Section~\ref{sec:E}). A third audited the
-structural half: the reduction, Proposition~\ref{prop:F}, Proposition~\ref{prop:N} and
-the proof of the Main Theorem given Theorem~\ref{thm:introE} (Sections~\ref{sec:red},
-\ref{sec:F} and~\ref{sec:proof}). The corrections they listed are incorporated here. The
-present text is a rewriting of the working notes and has itself not been audited. In two
-places the argument given here is not the audited one: the bound for the exceptional set
-in Theorem~\ref{thm:LG}(b) and the proof of Lemma~\ref{lem:normsAP} are organised
-differently from the notes (see the remarks after them).
-\item \emph{The Eisenstein integers.} The audits of Sections~\ref{sec:NK}
-and~\ref{sec:LG} cover $\Z[\omega]$. The audits of Theorem~\ref{thm:introE} and of the
-structural half were carried out for $\Z[i]$ only. The list of changes for $\Z[\omega]$ in
-Section~\ref{sec:eis} has been written and checked by its author but has had no
-independent audit.
+\item \emph{Independent audits of the working notes.} Each part of the proof for $\Z[i]$
+was audited once, in the form of the working notes, by an agent that had not written it
+and that first attempted its own derivation. One reviewer audited the norm Kneser
+inequality, its archimedean form, the local-global theorem and the theorem on periodic
+sets (Sections~\ref{sec:NK} and~\ref{sec:LG}); that audit found the error in the original
+equality statement that is corrected in Proposition~\ref{prop:equality}. A second
+reviewer audited Theorem~\ref{thm:introE} and Lemma~\ref{lem:R} (Section~\ref{sec:E}). A
+third audited the structural half: the reduction, Proposition~\ref{prop:F},
+Proposition~\ref{prop:N} and the proof of the Main Theorem given
+Theorem~\ref{thm:introE} (Sections~\ref{sec:red}, \ref{sec:F} and~\ref{sec:proof}). The
+corrections they listed are incorporated here. Those audits covered $\Z[\omega]$ only for
+Sections~\ref{sec:NK} and~\ref{sec:LG}.
+\item \emph{One referee pass over this text.} The present text, which is a rewriting of
+the working notes, was then read once from beginning to end by a further agent acting as
+referee, who rederived the proofs line by line. That pass included the three parts that
+no earlier audit had covered: the bound for the exceptional set in
+Theorem~\ref{thm:LG}(b), the bookkeeping at the ramified prime in
+Lemma~\ref{lem:normsAP}, and the list of changes for the Eisenstein integers in
+Section~\ref{sec:eis}. It found no gap in the proofs of the statements listed as proved
+below. It corrected one numerical statement in Remark~\ref{rem:Enecessary}, made the
+attributions of Section~\ref{sec:intro} and of the paragraph on related work, and added
+small clarifications; its numerical checks are listed in Appendix~\ref{sec:num}. One
+reading by one agent is not a verification, and the referee, like the authors of the
+proofs, could not consult the books cited for the external theorems.
+\item \emph{Classification of the statements.}
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Proved in this paper, given the external theorems listed below:}
+Theorems~\ref{thm:NK} and~\ref{thm:NKinf}, Proposition~\ref{prop:equality},
+Theorem~\ref{thm:LG}, Theorem~\ref{thm:P}, Theorem~\ref{thm:E} with Lemma~\ref{lem:R},
+Proposition~\ref{prop:F}, Proposition~\ref{prop:N}, Theorem~\ref{thm:main} for $\Z[i]$
+(Section~\ref{sec:proof}), and Proposition~\ref{prop:S}. Theorem~\ref{thm:main} for
+$\Z[\omega]$ is proved in the form of a complete list of changes to the proof for $\Z[i]$
+(Section~\ref{sec:eis}); it has had the referee pass only.
+\item \emph{Proof drafts that are not claimed:} Statement~\ref{st:MSCM} (CM fields), the
+general equality statement of Remark~\ref{rem:eqstatus}, and the extension of the Main
+Theorem to the seven other imaginary quadratic fields of class number one
+(Section~\ref{sec:ext}).
+\item \emph{Conditional:} Statement~\ref{st:EF}, which depends on unverified assertions of
+\cite{price} and on \cite{doc2}.
+\item \emph{Conjecture:} Conjecture~\ref{conj:RNK}; the questions of Section~\ref{sec:open}
+are open.
+\item \emph{Computed:} the numerical values in Section~\ref{sec:examples} that are quoted
+as exact counts, and everything in Appendix~\ref{sec:num}. The limits in the table of
+Section~\ref{sec:examples} are proved (they are evaluations of $\mu_m$).
+\end{itemize}
 \item \emph{External theorems.} The following results are used in standard form. Their
 exact statements were checked only against secondary sources or quoted from memory, not
 against the original texts: the fundamental lemma of sieve theory in the form of
 \cite[Lemma~6.3]{iwaniec-kowalski} (checked against a verbatim quotation in a later
 paper); the inequality of Halberstam and Richert in the form of
 \cite[Theorem~01]{hall-tenenbaum} (checked against a secondary source); Hecke's prime
-ideal theorem for Gr\"ossencharacters modulo $M$ \cite{hecke} (from memory); Delange's
+ideal theorem for Gr\"ossencharacters modulo $M$ \cite{hecke} (from memory), which
+contains the prime ideal theorem in ray classes used in Section~\ref{sec:LG}; Delange's
 Tauberian theorem \cite{delange} (from memory); Mertens' theorem for primes in a residue
 class; the theorems of Landau and Bernays \eqref{eq:landau}. The Brunn--Minkowski
-inequality, Vitali's covering argument and a standard bound for the Bessel function $J_1$
-are also used.
+inequality, Vitali's covering argument and the bound $|J_1(x)|\le x^{-1/2}$ for the Bessel
+function (the supremum of $\sqrt x\,|J_1(x)|$ is $0.825$ numerically) are also used. The
+statements quoted agree with the referee's recollection of the sources, which is not an
+independent confirmation. The fundamental lemma is applied to rational integers only:
+the sifted quantity is the integer $N(y)$, the sifting primes are rational primes, and
+the passage to Gaussian or Eisenstein divisors is the exact identity before
+\eqref{eq:Vpm}. No sieve over number fields is needed.
 \item \emph{Numerical evidence.} The mechanisms of the proof were tested numerically
 (Appendix~\ref{sec:num}). The asymptotic statement itself cannot be tested: the
 quantity bounded in Theorem~\ref{thm:introE} is about $0.23$ at $X=10^7$ and decays like
 a small negative power of $\log X$.
-\item \emph{Novelty.} A search of the literature is in progress. We make no claim of
-novelty beyond the statement that we did not find Theorem~\ref{thm:main},
-Theorem~\ref{thm:introNK} for unions of cosets, or Theorem~\ref{thm:introE} in the
-literature.
+\item \emph{Novelty.} The constants $c_{\cO}$ and the asymptotic formula for discs are
+known (\cite{balaji}, \cite{moree-osburn}). For the rest we make no claim of novelty
+beyond the following statement: a search of the literature carried out by an AI agent in
+one session, described in the next subsection, did not find Theorem~\ref{thm:main},
+Theorem~\ref{thm:introNK} for unions of cosets, or Theorem~\ref{thm:introE}. Several
+original texts could not be opened during that search; they are named there.
 \end{itemize}
 
 \subsection{Related work}
 
-\placeholder{Related work. This paragraph is to be completed by the coordinator from the
-campaign's literature review. Points to cover, from the audits: (1) the lattice case of
-Theorem~\ref{thm:introP} (the set $A$ a subgroup) is classical: Bernays \cite{bernays},
-and the explicit constants of Moree and Osburn \cite{moree-osburn}, whose table confirms
-the values $\mu_m$ for sublattices and contains the tie of Example~\ref{ex:sqrt2} in the
-form $b_8/b_2=\frac12$; (2) inequalities of Kneser type for $\mu(A+B)$ in compact groups
-(Kneser, Macbeath, Kemperman) and their inverse theorems do not treat the image of a
-difference set under a quadratic map; (3) distance sets over finite rings
-$\Z/p^\ell$ (threshold results); (4) distances in dense subsets of $\Z^d$ (Magyar
-\cite{magyar} and later work), which concern $d\ge5$ or exponents and not the constant
-for $d=2$; (5) angular equidistribution of lattice points on circles for almost all radii
-(K\'atai and K\"ornyei \cite{katai-kornyei}, Erd\H{o}s and Hall \cite{erdos-hall}, and
-later work), which is the case of the major arc at $q=1$; (6) the method of proof of
-Theorem~\ref{thm:introE} is of the type of Daboussi and K\'atai \cite{katai} and of
-Bourgain, Sarnak and Ziegler \cite{bsz}; a search for criteria of this type over $\Z[i]$
-and for exponential sums over lattice points on almost all circles is needed before any
-claim of novelty.}
+This paragraph reports a search of the literature made for this project on 19 December
+2026 (full-text search of arXiv, publisher and index records, web search). For each item
+we say whether the source was read. Where we write that something was not found, this
+describes the search and is not a claim that it does not exist.
+
+\emph{Discs, lattices and the constants.} Balaji et al.\ \cite{balaji} (read) prove
+\eqref{eq:cO} for the discs of the square and the triangular lattice, with the constants
+$0.9730$ and $0.7045$, and conjecture \cite[Conjecture~4.1]{balaji} that
+$0.7045\,n/\sqrt{\log n}$ is the asymptotic minimum of the number of distances over all
+sets of $n$ points in the plane. They also say that lattice discs ``or efficient subsets
+thereof'' are conjecturally optimal within their lattices; they prove nothing about
+subsets. Theorem~\ref{thm:main} settles this inside $\Z[i]$ and inside $\Z[\omega]$ for
+subsets of positive density of a disc, and for no other subsets: it says nothing about
+subsets of density tending to zero, and nothing about sets that are not in a lattice.
+Moree and Osburn \cite{moree-osburn} (read) show that the corresponding constant of a
+planar lattice is finite exactly when the lattice is arithmetic, give it in closed form,
+and prove that the triangular lattice has the smallest one. The lattice case of
+Theorem~\ref{thm:introP}, in which $A$ is a subgroup, is therefore classical: it is
+Bernays' theorem \cite{bernays} with the constants of \cite{shanks-schmid,moree-osburn}.
+The values of $\mu_m$ for sublattices in Section~\ref{sec:examples} agree with these
+constants, and the tie of Example~\ref{ex:sqrt2} is the identity $b_8/b_2=\frac12$ between
+two of them (checked numerically in an audit, not located as a statement in
+\cite{moree-osburn}). Odoni \cite{odoni-module} treats norms of the integers in a full
+module and values of binary quadratic forms; we know this paper by its title and
+bibliographic record only. We did not find Theorem~\ref{thm:LG}(d) or
+Theorem~\ref{thm:introP} stated for arbitrary unions of residue classes. They are
+extensions of Bernays' theorem by standard methods, and we claim no more than that.
+
+\emph{Subsets.} The closest prior work that we found is that of Croot, Mao, Pohoata,
+Sheffer and Yip \cite{croot} (the first part of the paper was read, through an automatic
+summary). They prove that if $Q$ is a primitive positive definite binary quadratic form
+and $A\subset\{1,\dots,N\}^2$ is such that every value of $Q$ on $A-A$ is taken at most
+$B$ times, then $|A|\ll\sqrt B\,N\exp(-c\log N/\log\log N)$, and the same for norm forms
+of number fields; the method uses the residue classes of $A$ modulo primes and an
+entropy form of the large sieve. That result concerns the multiplicities of the
+distances (a set without a popular distance is sparse) and has no sharp constant, whereas
+Theorem~\ref{thm:main} concerns the number of distances of a dense set. The two share the
+principle that the residue classes occupied by $A$ control the norms of $A-A$, which here
+takes the form of Theorem~\ref{thm:introNK} and Theorem~\ref{thm:LG}. Among results on
+distances in subsets of positive density of $\Z^d$ we found Magyar's theorem
+\cite{magyar} for $d\ge5$ and several results on indefinite or split forms on difference
+sets of dense sets \cite{bjorklund-bulinski,fish,goswami-liu,skinner}; the form
+$x^2+y^2$ lies outside all of them, and none gives a constant. At a split prime the norm
+is the product map on $\Z_p\times\Z_p$, so that Lemma~\ref{lem:L} is a statement about
+products of differences, in the spirit of \cite{fish,goswami-liu}; those results are
+qualitative and global, and we did not find the measure inequality
+$\nu(N(X-X))\ge|X|$. The inequalities of Kneser, Macbeath and Kemperman for
+$\mu(A+B)$ in compact groups do not treat the image of a difference set under a quadratic
+map. Fourier-analytic results on distance sets over finite fields, beginning with
+Iosevich and Rudnev, bound the number of values of a quadratic form on $E-E$ in terms of
+$|E|$; at an inert prime our local statement is the trivial case
+(Lemma~\ref{lem:local}(b)), so there is no overlap in content. We found no statement of the form
+$D(S)\ge(1-o(1))\,c\,|S|/\sqrt{\log|S|}$, and none of the weaker form
+$D(S)\gg|S|/\sqrt{\log|S|}$, for all subsets $S$ of positive density of a lattice disc; the
+theorem of Guth and Katz \cite{guth-katz} gives $|S|/\log|S|$.
+
+\emph{Lattice points on circles.} Angular equidistribution of the lattice points on
+almost all circles goes back to K\'atai and K\"ornyei \cite{katai-kornyei} and to
+Erd\H{o}s and Hall \cite{erdos-hall} (neither paper was read), and Fainsilber, Kurlberg
+and Wennberg \cite[Proposition~6]{fkw} (read) bound the mean over the radius of the sums
+of angular characters. These are the sums that govern the major arc at $q=1$ and
+Proposition~\ref{prop:F}. Theorem~\ref{thm:introE} is the analogue for additive
+characters $e(\ip\theta d)$, with the weight $1/r(n)$ and with major and minor arcs in
+place of the condition that the angular character be nontrivial. Its proof follows the
+same general pattern (multiplicativity in $n$, mean values of multiplicative functions by
+the inequality of Halberstam and Richert) and belongs to the family of arguments of
+Daboussi and K\'atai \cite{katai} and of Bourgain, Sarnak and Ziegler \cite{bsz}. We did
+not find it stated.
+
+\emph{Number fields.} For planar integral point sets (sets all of whose distances are
+integers) it is classical that the points can be placed on a grid
+$\{(a/(2m),\,b\sqrt p/(2m))\}$ with integers $a,b$, hence in one imaginary quadratic
+field; this is attributed to Kemnitz \cite{kemnitz}, and we know it only through a
+quotation in a later paper. It is the model for
+the field $K(P)$ of Section~\ref{sec:EF}. For Statement~\ref{st:MSCM} one needs the number
+of integers of the real subfield in a box that are relative norms. By its title, the
+paper of Odoni \cite{odoni-relative} on norm forms from full modules of extension fields
+is the first place to look for this count. We could not consult it: no abstract is
+available online and the text was not accessible to us. Accordingly no novelty is claimed
+for that counting step, and Statement~\ref{st:MSCM} is not claimed at all.
+
+\emph{Texts that were not opened.} The original papers \cite{erdos-fishburn},
+\cite{katai-kornyei}, \cite{erdos-hall}, \cite{odoni-module}, \cite{odoni-relative},
+\cite{kemnitz}, and the books \cite{hall-tenenbaum} and \cite{iwaniec-kowalski}, were not
+opened; what we say about them rests on reference lists, reviews, quotations in other
+papers, or memory.
 
 \subsection{Organisation and notation}
 
@@ -944,13 +1054,19 @@ $\cO^\times\cdot\{\prod_iu_i^{b_i}\bmod m\}\supset U_m^+$. Comparing with
 For $g\in\bar U_m$ let $\cP_g$ be the set of split primes $q\nmid m$ with
 $g\in\{g(\varpi),g(\conj\varpi)\}$. The class $g(\varpi)$ is the image of the class of
 $\varpi$ in $(\cO/m)^\times/\cO^\times$ under the surjective homomorphism induced by
-$w\mapsto\conj w/w$, onto $\bar U_m$. By the prime ideal theorem in ray classes
-\cite{hecke}, the prime ideals $(\varpi)$ are equidistributed in the ray class group
-$(\cO/m)^\times/\cO^\times$; hence the primes $\varpi$ of degree one with $g(\varpi)=g$ have
+$w\mapsto\conj w/w$, onto $\bar U_m$ (it is well defined on the quotient by $\cO^\times$, because
+$\conj\epsilon/\epsilon=\epsilon^{-2}\in\cO^\times$ for a unit $\epsilon$). By the
+prime ideal theorem in ray classes (the case of characters of finite order of Hecke's
+theorem as quoted in Section~\ref{sec:F}, for the field $\kk$; \cite{hecke},
+\cite[Ch.~XV]{lang-ant}), the prime ideals $(\varpi)$ prime to $m$ are equidistributed in
+the ray class group $(\cO/m)^\times/\cO^\times$; hence the primes $\varpi$ of degree one with $g(\varpi)=g$ have
 relative density $1/u_m$ among the prime ideals, and $\cP_g$ has density at least
 $1/(2u_m)$ among the rational primes. By partial summation,
 $\sum_{q\in\cP_g,\ q\le x}1/q\ge\frac{2}{5u_m}\log\log x-C_m$. If $n$ is not $m$-typical then
-$\omega^*_{\cP_g}(n)\le1$ for some $g$. By Lemma~\ref{lem:HR},
+$\omega^*_{\cP_g}(n)\le1$ for some $g$, because the two primes required by
+Definition~\ref{def:typical} for $g$ lie in $\cP_g$ and divide $n$ exactly once. By
+Lemma~\ref{lem:HR} for the field $\kk$ (see the sentence after its proof) and
+$1[\omega^*\le1]\le2\cdot2^{-\omega^*}$,
 \begin{align*}
 \#\{n\le X:\ n\in\cN,\ \omega^*_{\cP_g}(n)\le1\}
 &\le2\sum_{n\le X,\ n\in\cN}2^{-\omega^*_{\cP_g}(n)}\\
@@ -964,7 +1080,8 @@ Summing over $g$ gives (b).
 The working notes prove (b) with the exponent $1/(2u_m)$ and a factor $\log\log X$, by
 Delange's theorem applied to the norms free of primes of $\cP_g$. The argument above is
 shorter and uses the same tool as Sections~\ref{sec:E} and~\ref{sec:F}; it was written
-for this paper and is not the audited one. Only the fact that the exceptional set has
+for this paper. It was not covered by the audits of the working notes; the referee pass
+described in Section~\ref{sec:status} rederived it and found it correct. Only the fact that the exceptional set has
 relative density zero is used below. The true exceptional set of (a) is smaller than the
 set of norms that are not $m$-typical, but for $m\ge6$ it is still a large proportion of
 the norms in any computable range (Appendix~\ref{sec:num}).
@@ -1035,7 +1152,9 @@ $N(\pi_0)=p_0$, so that multiplication by $p_0^{e}$ preserves $N(\cO_{p_0})$.
 In the working notes the same Dirichlet series argument is given more briefly; the audit
 asked for the reduction to nonnegative coefficients and for the Euler factor at $p_0$,
 which are included above. The bookkeeping of the cases at the ramified prime is written
-out here for the first time and has not been audited.
+out here for the first time. It was not covered by the audits of the working notes; the
+referee pass described in Section~\ref{sec:status} checked each case ($f\mid M'$,
+$f\nmid M'$, and $p_0\nmid M$) and found it correct.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:LG}(d)]
@@ -1158,8 +1277,10 @@ typical $n$, close to a normalised complete exponential sum over the classes of 
 modulo $q$, which does not tend to zero for fixed $q$. For $|\theta|\le K/\sqrt X$,
 $S_n(\theta)/r(n)$ is close to the Bessel function $J_0(2\pi|\theta|\sqrt n)$ for typical
 $n$, by angular equidistribution. The exceptional set of $n$ is also necessary: for
-$\theta=1/(1-2i)$ and $5\mid n$ the ratio is about $\frac12$, and such $n$ have positive
-density. The right notion of height is the norm of the Gaussian denominator: the point
+$\theta=1/(1-2i)$ and every $n\in\cN$ divisible by $5$ exactly once the ratio
+$S_n(\theta)/r(n)$ equals $\frac38$ (half of the points of $\Phi_n$ are divisible by $1+2i$
+and have phase $1$, and the phases of the other half average to $-\frac14$), and such $n$
+have positive density among the norms. The right notion of height is the norm of the Gaussian denominator: the point
 $\frac15+\frac25i=1/(1-2i)$ has height $5$, and $\frac12+\frac12i=1/(1-i)$ has height $2$
 with $|S_n|=r(n)$ for every $n$.
 
@@ -2026,8 +2147,12 @@ if and only if every inert prime divides it to an even power, and
 $r(n)=6\prod_{p\ \mathrm{split}}(v_p(n)+1)\ge6\cdot2^{\omega_s(n)}$. Sections~\ref{sec:NK}
 and~\ref{sec:LG} apply to $\Z[\omega]$ as written (with $p_0=3$, $\pi_0=\sqrt{-3}$,
 $\eta=-1$). We list every change in Sections~\ref{sec:red}, \ref{sec:E}, \ref{sec:F}
-and~\ref{sec:proof}. As stated in Section~\ref{sec:status}, this list has not been
-audited independently.
+and~\ref{sec:proof}. As stated in Section~\ref{sec:status}, this list was not covered by
+the audits of the working notes. It has been checked once, item by item, in the referee
+pass over this text, which found the list complete and correct and added the remark on
+the constants in the rational approximation below; the dual lattice, the formula for
+$r(n)$, the window identity and the main term of \eqref{eq:smallq} for $\Z[\omega]$ were
+also confirmed numerically (Appendix~\ref{sec:num}).
 
 \paragraph{The dual lattice and the torus.} We keep $\ip\theta z=\re(\theta\conj z)$. The
 dual lattice of $\cO$ is
@@ -2066,13 +2191,18 @@ $\frac{2\pi}{\sqrt3}Y/N(\alpha)+O(\sqrt Y/|\alpha|)$.
 \item Rational approximation: take $q=u+v\omega$ with $0\le u,v\le L$, and divide a
 fundamental parallelogram of $\cO^\star$ into $L^2$ similar cells, of diameter $2/L$. This
 gives $\phi=a/q+\beta$ with $a\in\cO^\star$, $q\in\cO$, $0<|q|\le\sqrt3L$,
-$|\beta|\le2/(L|q|)$, and $\frac{\sqrt{-3}}2a$ prime to $q$.
+$|\beta|\le2/(L|q|)$, and $\frac{\sqrt{-3}}2a$ prime to $q$. Thus $N(q)\le3Y^{1/4}$ and
+$|\beta|\le3Y^{-1/8}$ for large $Y$, in place of $2Y^{1/4}$ and $2Y^{-1/8}$; these bounds
+are used only in \eqref{eq:typeI} and in the estimate $O(Y^{0.98})$ of the error terms,
+which are unaffected.
 \item Type I: sum along the lines of $\cO$ in the directions $1$ and $\omega$; there are
 at most $4\varrho$ lines, and $\|\psi\|:=\dist(\psi,\cO^\star)\le2\max$ of the distances of
 $\ip\psi1$ and $\ip\psi\omega$ to $\Z$. This gives \eqref{eq:rows} with other absolute
 constants. Spacing: $(\conj\alpha-\conj\alpha')a/q\in q^{-1}\cO^\star\setminus\cO^\star$ is at
-distance at least $2/(\sqrt3|q|)\ge1/|q|$ from $\cO^\star$, and
-$|(\alpha-\alpha')\beta|\le1/(2|q|)$ when $|\alpha-\alpha'|\le|q|/8$; so one uses discs of
+distance at least $2/(\sqrt3|q|)\ge1/|q|$ from $\cO^\star$ (write $a=\frac2{\sqrt{-3}}a'$
+with $a'\in\cO$ prime to $q$, and use $\cO^\star=\frac2{\sqrt{-3}}\cO$), and
+$|(\alpha-\alpha')\beta|\le\frac{|q|}8\cdot\frac2{L|q|}\le1/(2|q|)$ when
+$|\alpha-\alpha'|\le|q|/8$, since $|q|\le\sqrt3L\le2L$; so one uses discs of
 diameter $|q|/8$. The bound \eqref{eq:typeI} is unchanged.
 \item Small denominators: $\ell=N(q)$ is a period of $y\mapsto e(\ip{a/q}y)$ because
 $a\conj q\in\cO^\star$. The cosets of $\alpha\ell\cO$ have cell area
@@ -2107,7 +2237,9 @@ is again $D(S_j)\ge(\delta_\infty-c')\cN(4R_j^2)$, and
 \cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad
 \frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0.7045\ldots .
 \]
-This proves Theorem~\ref{thm:main} for $\Z[\omega]$, subject to the caveat above.
+This proves Theorem~\ref{thm:main} for $\Z[\omega]$. The caveat is the one stated at the
+beginning of this section: the list of changes has had one referee pass and no other
+independent audit.
 
 \section{Extensions, effectivity and open problems}\label{sec:ext}
 
@@ -2496,15 +2628,49 @@ for $M=3,9$ with $v_3(n)=2,4$, and tends to zero with $J$ in the other cases tes
 $J=11$ to $13$). In particular the equal weighting of the $v_p(n)+1$ orbits at a split
 prime and the single orbit at $p=2$ are confirmed.
 
+\subsection{Checks made in the referee pass}
+
+Scripts \texttt{R/phase9/checks.py} and \texttt{R/phase9/eisenstein\_checks.py}, with logs
+of the same names.
+\begin{itemize}[leftmargin=2em]
+\item The Euler products over the inert primes up to $10^7$ give
+$b_{\Z[i]}=0.764224$, $b_{\Z[\omega]}=0.638909$, $c_{\Z[i]}=0.973040$ and
+$c_{\Z[\omega]}=0.704498$.
+\item $\sup_{x>0}\sqrt x\,|J_1(x)|=0.8250$, attained near $x=2.17$; this is the bound used
+in Section~\ref{sec:proofR}.
+\item For $\theta=1/(1-2i)$ the ratio $S_n(\theta)/r(n)$ equals $\frac38$ for $5\,\|\,n$ and
+$\frac7{12}$ for $5^2\,\|\,n$ (means over the $n\le2\cdot10^5$ with $r(n)\ge64$:
+$0.375000$ and $0.583333$), in agreement with Remark~\ref{rem:Enecessary}.
+\item In Proposition~\ref{prop:S}: $4(1+\sqrt{\pi/2})^2/\pi=6.465$, and the minimum of
+$b\,V(G)\sqrt{\log G}/4$ over $26\le G\le10^7$ is $0.10069$, at $G=41$.
+\item For $\Z[\omega]$: the lattice $\frac2{\sqrt{-3}}\cO$ pairs integrally with $\cO$;
+$r(n)=6\prod_{p\ \mathrm{split}}(v_p(n)+1)$ for all $23878$ norms up to $1.2\cdot10^5$; the
+identity $S_n(\theta)=\frac16\sum_{y\in\Phi_{n_2}}S_{n_1}(\theta\conj y)$ holds to $10^{-11}$
+in $300$ random cases; and for $\cQ$ the set of split primes below $40$ and
+$Y=3\cdot10^5$ the ratio $|\sum\rho_{\cQ}(y)e(\ip\phi y)|/\sum\rho_{\cQ}(y)$ is $0.1667$ at
+$\phi=a/(3+\omega)$, $0.0278$ at $a/7$, $0.0833$ at $a/(4+\omega)$, at most $0.0001$ at
+$a/\sqrt{-3}$ and $a/2$, and $0.0009$ at a generic point, where $a=2/\sqrt{-3}$; the
+predictions of \eqref{eq:smallq} are $\frac16$, $\frac1{36}$, $\frac1{12}$, $0$, $0$, $0$.
+The number of sifted points is $1.0001$ times $\frac{2\pi}{\sqrt3}V_{\cQ}Y$.
+\end{itemize}
+
 \begin{thebibliography}{99}
 % Bibliographic data marked "from memory" below were not rechecked against the sources.
+\bibitem{balaji} V.~Balaji, O.~Edwards, A.~M.~Loftin, S.~Mcharo, L.~Phillips, A.~Rice and
+B.~Tsegaye, \emph{Lattice configurations determining few distances}, arXiv:1911.11688v3
+(2023).
 \bibitem{bernays} P.~Bernays, \emph{\"Uber die Darstellung von positiven, ganzen Zahlen
 durch die primitiven, bin\"aren quadratischen Formen einer nicht-quadratischen
 Diskriminante}, Dissertation, G\"ottingen, 1912.
-% bsz: from memory
+\bibitem{bjorklund-bulinski} M.~Bj\"orklund and K.~Bulinski, \emph{Twisted patterns in
+large subsets of $\Z^N$}, Comment. Math. Helv. 92 (2017), 621--640.
+% bsz: record confirmed, volume and pages from memory
 \bibitem{bsz} J.~Bourgain, P.~Sarnak and T.~Ziegler, \emph{Disjointness of Moebius from
 horocycle flows}, in: From Fourier Analysis and Number Theory to Radon Transforms and
 Geometry, Dev. Math. 28, Springer, 2013, 67--83.
+\bibitem{croot} E.~Croot, J.~Mao, C.~Pohoata, A.~Sheffer and C.~H.~Yip, \emph{A
+combinatorial large sieve for Sidon sets, distances, and norm forms}, arXiv:2606.17487
+(2026).
 \bibitem{delange} H.~Delange, \emph{G\'en\'eralisation du th\'eor\`eme de Ikehara}, Ann.
 Sci. \'Ecole Norm. Sup. (3) 71 (1954), 213--242.
 \bibitem{doc2} A.~Amit and Claude (Anthropic), \emph{Toward quadratic arithmetic rigidity
@@ -2518,6 +2684,13 @@ determine $k$ distances}, Discrete Math. 160 (1996), 115--125.
 % erdos-hall: from the working notes
 \bibitem{erdos-hall} P.~Erd\H{o}s and R.~R.~Hall, \emph{On the angular distribution of
 Gaussian integers with fixed norm}, Discrete Math. 200 (1999), 87--94.
+% fkw: journal data from memory
+\bibitem{fkw} L.~Fainsilber, P.~Kurlberg and B.~Wennberg, \emph{Lattice points on circles
+and discrete velocity models for the Boltzmann equation}, arXiv:math/0405171.
+\bibitem{fish} A.~Fish, \emph{On product of difference sets for sets of positive
+density}, Proc. Amer. Math. Soc. 146 (2018), 3449--3453.
+\bibitem{goswami-liu} S.~Goswami and C.~Liu, \emph{A uniform product-difference theorem
+for dense subsets of $\Z^2$}, arXiv:2609.06782 (2026).
 \bibitem{guth-katz} L.~Guth and N.~H.~Katz, \emph{On the Erd\H{o}s distinct distances
 problem in the plane}, Ann. of Math. (2) 181 (2015), 155--190.
 \bibitem{hall-tenenbaum} R.~R.~Hall and G.~Tenenbaum, \emph{Divisors}, Cambridge Tracts in
@@ -2532,6 +2705,10 @@ Hungar. 47 (1986), 223--225.
 % katai-kornyei: from the working notes
 \bibitem{katai-kornyei} I.~K\'atai and I.~K\"ornyei, \emph{On the distribution of lattice
 points on circles}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. 19 (1976), 87--91.
+% kemnitz: bibliographic data not verified; known through Avdeev and Lushina, arXiv:2407.08121, Thm 2.9
+\bibitem{kemnitz} A.~Kemnitz, \emph{Punktmengen mit ganzzahligen Abst\"anden},
+Habilitationsschrift, TU Braunschweig, 1988 (bibliographic data not verified; the result
+is quoted from N.~Avdeev and E.~Lushina, arXiv:2407.08121, Theorem~2.9).
 \bibitem{landau} E.~Landau, \emph{\"Uber die Einteilung der positiven ganzen Zahlen in
 vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen
 Quadrate}, Arch. Math. Phys. (3) 13 (1908), 305--312.
@@ -2541,6 +2718,12 @@ Quadrate}, Arch. Math. Phys. (3) 13 (1908), 305--312.
 Israel J. Math. 164 (2008), 251--263.
 \bibitem{moree-osburn} P.~Moree and R.~Osburn, \emph{Two-dimensional lattices with few
 distances}, Enseign. Math. (2) 52 (2006), 361--380. arXiv:math/0604163.
+\bibitem{odoni-module} R.~W.~K.~Odoni, \emph{On norms of integers in a full module of an
+algebraic number field and the distribution of values of binary integral quadratic
+forms}, Mathematika 22 (1975), 108--111. Not consulted.
+\bibitem{odoni-relative} R.~W.~K.~Odoni, \emph{Representations of algebraic integers by
+binary quadratic forms and norm forms from full modules of extension fields}, J. Number
+Theory 10 (1978), 324--333. Not consulted.
 % prachar: from memory
 \bibitem{prachar} K.~Prachar, \emph{\"Uber Zahlen der Form $a^2+b^2$ in einer
 arithmetischen Progression}, Math. Nachr. 10 (1953), 51--54.
@@ -2550,6 +2733,8 @@ distances conjecture}, Hexagon 2612.03581v1, 18 December 2026,
 % shanks-schmid: from memory
 \bibitem{shanks-schmid} D.~Shanks and L.~P.~Schmid, \emph{Variations on a theorem of
 Landau. Part I}, Math. Comp. 20 (1966), 551--569.
+\bibitem{skinner} S.~Skinner, \emph{On polynomial images of difference sets of large
+subsets of $\Z^d$}, arXiv:2612.23845 (2026).
 \bibitem{tenenbaum} G.~Tenenbaum, \emph{Introduction to Analytic and Probabilistic
 Number Theory}, Cambridge University Press, 1995.
 \end{thebibliography}

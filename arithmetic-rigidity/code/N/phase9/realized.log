@@ -1,0 +1,54 @@
+lam=1.722084 log lam=0.5435; one-orbit model fraction (1-1/lam)/log lam = 0.7714; 4 m_K = 5.512
+R=6 n=1435 N_all=2814 D2=2261  N_all*sqrt(log n)/n=5.2870  D2*sqrt(log n)/n=4.2480  realised fraction=0.8035  (0s)
+   t<1/lam: 1697 norms, realised 1697 (proved: all);  t>=1/lam: 1117 norms, realised fraction 0.5049
+   mean r_* = 2.231; non-integer or zero r_*: 0
+   t>=1/lam, r_* in [1,1]:       44 norms, realised 0.5455; model 1-(1-p)^r_*: 0.4964; one orbit p: 0.4964
+   t>=1/lam, r_* in [2,2]:      847 norms, realised 0.4593; model 1-(1-p)^r_*: 0.6294; one orbit p: 0.4635
+   t>=1/lam, r_* in [3,4]:      223 norms, realised 0.6726; model 1-(1-p)^r_*: 0.7535; one orbit p: 0.4447
+   t>=1/lam, r_* in [5,8]:        3 norms, realised 0.3333; model 1-(1-p)^r_*: 0.5297; one orbit p: 0.2562
+   sum r_2B = 23106, sum r_2B^2 = 366180, energy/(|2B| log|2B|) = 1.5772, max r_2B = 52
+R=9 n=7337 N_all=12972 D2=10481  N_all*sqrt(log n)/n=5.2747  D2*sqrt(log n)/n=4.2618  realised fraction=0.8080  (0s)
+   t<1/lam: 7765 norms, realised 7765 (proved: all);  t>=1/lam: 5207 norms, realised fraction 0.5216
+   mean r_* = 2.454; non-integer or zero r_*: 0
+   t>=1/lam, r_* in [1,1]:       85 norms, realised 0.5059; model 1-(1-p)^r_*: 0.4594; one orbit p: 0.4594
+   t>=1/lam, r_* in [2,2]:     3692 norms, realised 0.4648; model 1-(1-p)^r_*: 0.6278; one orbit p: 0.4617
+   t>=1/lam, r_* in [3,4]:     1363 norms, realised 0.6662; model 1-(1-p)^r_*: 0.7571; one orbit p: 0.4490
+   t>=1/lam, r_* in [5,8]:       67 norms, realised 0.7313; model 1-(1-p)^r_*: 0.8150; one orbit p: 0.4310
+   sum r_2B = 117150, sum r_2B^2 = 2139500, energy/(|2B| log|2B|) = 1.5648, max r_2B = 72
+R=13 n=31877 N_all=52539 D2=42556  N_all*sqrt(log n)/n=5.3075  D2*sqrt(log n)/n=4.2990  realised fraction=0.8100  (0s)
+   t<1/lam: 31301 norms, realised 31301 (proved: all);  t>=1/lam: 21238 norms, realised fraction 0.5299
+   mean r_* = 2.638; non-integer or zero r_*: 0
+   t>=1/lam, r_* in [1,1]:      167 norms, realised 0.5210; model 1-(1-p)^r_*: 0.4803; one orbit p: 0.4803
+   t>=1/lam, r_* in [2,2]:    14072 norms, realised 0.4601; model 1-(1-p)^r_*: 0.6250; one orbit p: 0.4592
+   t>=1/lam, r_* in [3,4]:     6430 norms, realised 0.6600; model 1-(1-p)^r_*: 0.7595; one orbit p: 0.4525
+   t>=1/lam, r_* in [5,8]:      564 norms, realised 0.7890; model 1-(1-p)^r_*: 0.8412; one orbit p: 0.4399
+   t>=1/lam, r_* in [9,16]:        5 norms, realised 1.0000; model 1-(1-p)^r_*: 0.8130; one orbit p: 0.5020
+   sum r_2B = 510126, sum r_2B^2 = 10395116, energy/(|2B| log|2B|) = 1.5505, max r_2B = 100
+R=18 n=117151 N_all=182548 D2=148315  N_all*sqrt(log n)/n=5.3234  D2*sqrt(log n)/n=4.3251  realised fraction=0.8125  (2s)
+   t<1/lam: 108437 norms, realised 108437 (proved: all);  t>=1/lam: 74111 norms, realised fraction 0.5381
+   mean r_* = 2.791; non-integer or zero r_*: 0
+   t>=1/lam, r_* in [1,1]:      316 norms, realised 0.5063; model 1-(1-p)^r_*: 0.4690; one orbit p: 0.4690
+   t>=1/lam, r_* in [2,2]:    46138 norms, realised 0.4607; model 1-(1-p)^r_*: 0.6261; one orbit p: 0.4600
+   t>=1/lam, r_* in [3,4]:    24708 norms, realised 0.6516; model 1-(1-p)^r_*: 0.7595; one orbit p: 0.4522
+   t>=1/lam, r_* in [5,8]:     2885 norms, realised 0.8000; model 1-(1-p)^r_*: 0.8509; one orbit p: 0.4486
+   t>=1/lam, r_* in [9,16]:       64 norms, realised 0.8438; model 1-(1-p)^r_*: 0.8685; one orbit p: 0.4049
+   sum r_2B = 1874900, sum r_2B^2 = 41729336, energy/(|2B| log|2B|) = 1.5409, max r_2B = 132
+R=24 n=370323 N_all=551745 D2=449307  N_all*sqrt(log n)/n=5.3350  D2*sqrt(log n)/n=4.3445  realised fraction=0.8143  (9s)
+   t<1/lam: 327052 norms, realised 327052 (proved: all);  t>=1/lam: 224693 norms, realised fraction 0.5441
+   mean r_* = 2.918; non-integer or zero r_*: 0
+   t>=1/lam, r_* in [1,1]:      512 norms, realised 0.5059; model 1-(1-p)^r_*: 0.4834; one orbit p: 0.4834
+   t>=1/lam, r_* in [2,2]:   133056 norms, realised 0.4585; model 1-(1-p)^r_*: 0.6246; one orbit p: 0.4586
+   t>=1/lam, r_* in [3,4]:    79384 norms, realised 0.6505; model 1-(1-p)^r_*: 0.7618; one orbit p: 0.4545
+   t>=1/lam, r_* in [5,8]:    11356 norms, realised 0.7936; model 1-(1-p)^r_*: 0.8520; one orbit p: 0.4470
+   t>=1/lam, r_* in [9,16]:      385 norms, realised 0.8701; model 1-(1-p)^r_*: 0.8960; one orbit p: 0.4343
+   sum r_2B = 5925160, sum r_2B^2 = 141744608, energy/(|2B| log|2B|) = 1.5340, max r_2B = 172
+R=30 n=904081 N_all=1304502 D2=1064451  N_all*sqrt(log n)/n=5.3436  D2*sqrt(log n)/n=4.3602  realised fraction=0.8160  (24s)
+   t<1/lam: 772261 norms, realised 772261 (proved: all);  t>=1/lam: 532241 norms, realised fraction 0.5490
+   mean r_* = 3.014; non-integer or zero r_*: 0
+   t>=1/lam, r_* in [1,1]:      756 norms, realised 0.5093; model 1-(1-p)^r_*: 0.4763; one orbit p: 0.4763
+   t>=1/lam, r_* in [2,2]:   303519 norms, realised 0.4586; model 1-(1-p)^r_*: 0.6245; one orbit p: 0.4585
+   t>=1/lam, r_* in [3,4]:   194964 norms, realised 0.6477; model 1-(1-p)^r_*: 0.7619; one orbit p: 0.4545
+   t>=1/lam, r_* in [5,8]:    31580 norms, realised 0.7946; model 1-(1-p)^r_*: 0.8545; one orbit p: 0.4496
+   t>=1/lam, r_* in [9,16]:     1417 norms, realised 0.8793; model 1-(1-p)^r_*: 0.9041; one orbit p: 0.4348
+   t>=1/lam, r_* in [17,1000000000]:        5 norms, realised 0.8000; model 1-(1-p)^r_*: 0.8947; one orbit p: 0.4355
+   sum r_2B = 14465728, sum r_2B^2 = 364680872, energy/(|2B| log|2B|) = 1.5291, max r_2B = 196
