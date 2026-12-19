@@ -35,21 +35,21 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `thm_5_2_field_of_thmA1` and `rem_6_2`; with the dictionary between our definitions and his
   (`fewDistances_iff_distBound`, `mem_intBox_iff_boxPt`, `CField.ofGoel`).
 
+- `GoelEveryPoint.lean`, `goel_input_52`: Goel's Theorem 5.2 (every point of `P` lies in `K`, with
+  denominator times height at most `J √(log 2n)`), proved in full; and the reduction of the projection
+  data to the tail bounds of his Theorem 5.6.
+
 What is assumed, as theorems whose proof is `sorry`, with a tag:
 
 | statement | file | tag |
 |---|---|---|
-| `goel_structure_theorem` | Inputs.lean | GOEL: Theorem 6.1 of Hexagon 2612.04101v1 (rests on Price) |
 | `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants |
-| `goel_inputs_b` | GoelBridge.lean | GOEL: Theorems 5.2 (denominators and heights) and 5.6 (coordinate projections), not formalized |
+| `goel_input_56` | GoelEveryPoint.lean | GOEL: the tail bounds of Theorem 5.6 (coordinate projections), not formalized (needs Mertens-type prime ideal estimates) |
 | `price_P1`, `price_P2_P3` | Price.lean | PRICE: Assertions A, B, C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P` |
 | `paper_dense_subsets_and_gap`, `paper_dense_subsets_general` | Inputs.lean, Price.lean | PAPER: Theorems A and B (Parts II to IV), not formalized |
 | `paper_exact_k_construction` | Inputs.lean | PAPER: Lemma `qr:lem:exactk`, not formalized |
 
-`goel_structure_theorem'` (GoelBridge.lean) proves the statement of `goel_structure_theorem` from
-`goel_inputs_a` and `goel_inputs_b`. The final theorems still use `goel_structure_theorem`: its
-statement `GoelHypothesis` is defined in `Inputs.lean`, which `GoelBridge.lean` imports, so the
-`sorry` there can be replaced only after that definition moves to a file below both.
+`goel_structure_theorem` (GoelEveryPoint.lean) is proved from `goel_inputs_a` and `goel_input_56`.
 
 `theoremD`, `erdos_fishburn_strong_large_k` and `theoremC` are the final statements; they depend
 on the `sorry`s above and on nothing else. The numerical facts `0 < c_△ < c_□ < 1.066` are proved in

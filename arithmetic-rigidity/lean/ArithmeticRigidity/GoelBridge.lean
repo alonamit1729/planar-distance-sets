@@ -259,13 +259,4 @@ constants. Not proved here. -/
 theorem goel_inputs_a : GoelInputA := by
   sorry
 
-/-- GOEL: Theorems 5.2 and 5.6, not formalized. -/
-theorem goel_inputs_b : GoelInputB := by
-  sorry
-
-/-- Goel's Theorem 6.1, from `goel_inputs_a` and `goel_inputs_b`. Same statement as
-`goel_structure_theorem` in `Inputs.lean`. -/
-theorem goel_structure_theorem : GoelHypothesis :=
-  goelHypothesis_of_inputs goel_inputs_a goel_inputs_b
-
 end ArithmeticRigidity
