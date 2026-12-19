@@ -157,3 +157,26 @@ beats 0.7045 (or 1).
     ML2 (equidistribution of norm fibres in irrational Bohr sets), with arithmetic regularity.
   - Manuscript section numbering: use the TeX numbering (first box is §25, Part IV is §§26-32); several
     journal notes are off by one.
+- 19 Dec 02:36 UTC. **Phase 6 done** (notes: `journal/R-phase6-norm-kneser-audit.md`,
+  `journal/D-phase6-dense-subsets.md`, `journal/E-phase6-cm-periodic.md`). The session's worker restarted
+  once during this phase; nothing was lost.
+  - NK audit (R): Theorem NK, LG (a), (b), (d), NK-infinity (4/pi), Theorem P for disc ∩ classes: CORRECT.
+    **Equality claim WRONG as stated**: in Z[sqrt-2], A = {0,1} mod 2 (the order Z[2 sqrt-2], form
+    x^2+8y^2) gives equality without being an ideal coset; D(S)/D(disc of equal size) = 0.983-0.988 for
+    R = 100..800 (tends to 1). Fix: equality iff coset of an open subgroup H with nu(N(H)) = |H|.
+    Two-sided formula for general windows needs a boundary hypothesis; keep the lower bound.
+  - **Theorem MS(Q(i),1) [PROOF-DRAFT, unreviewed, written in 35 minutes]** (D): dense subsets S of a
+    Gaussian disc have D(S) >= (1 - o_delta(1)) 0.9730 |S|/sqrt(log|S|), ineffective. Crux Theorem E:
+    off major arcs of bounded height, sum_{n<=X} |S_n(theta)|/r(n) <= eps N(X); proved via n = n1 n2
+    (split primes in a window), Cauchy–Schwarz inside the fibre, and exponential sums over sifted
+    Gaussian integers (Lemma R). The coordinator's second-moment step 2 fails (needs modulus
+    (log X)^0.81); the limit object F on C x O-hat breaks the circularity of constants.
+  - CM periodic (E): Theorem LG_CM and P_CM (MS(K,1) for periodic subsets of model sets of every CM field)
+    [PROVED given Hecke, Delange, Hasse; §2.3 to be reviewed]. S_CM: theta ~ 1/sqrt(log(1/delta)), too
+    weak for MS4. NK-infinity with per-place constants 4/pi, 1/2 (Lorentzian), 1/pi (complex).
+    Non-CM fields not excluded.
+  - Coordinator: if MS(K,1) holds for dense subsets of model sets of every field K in the finite list,
+    then with the box theorem (S of size 0.9(1-s) n in a box): D(P) >= D(S) >= c_K 0.9 (1-s) n/sqrt(L),
+    and c_K >= 0.973 for K != Q(sqrt-3) gives 0.876 > 0.7045. So every large near-extremal set would lie
+    in Q(sqrt-3), i.e. in the triangular lattice (Targets 4-6), conditionally on Price (A, B', C_theta)
+    and MS for the listed fields (non-CM included). Only theta > 0.805 is needed for Q(i).

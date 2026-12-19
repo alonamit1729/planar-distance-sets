@@ -1,0 +1,8 @@
+Y=10000: norms 3147; x^2+8y^2: 0.51541; 3x^2+4xy+4y^2: 0.51446; ideal 2x^2+4y^2: 0.52494   (|A|/N(m) = 0.5 for all three)
+Y=100000: norms 27512; x^2+8y^2: 0.51061; 3x^2+4xy+4y^2: 0.51021; ideal 2x^2+4y^2: 0.51850   (|A|/N(m) = 0.5 for all three)
+Y=1000000: norms 247611; x^2+8y^2: 0.50821; 3x^2+4xy+4y^2: 0.50810; ideal 2x^2+4y^2: 0.51488   (|A|/N(m) = 0.5 for all three)
+Y=10000000: norms 2271653; x^2+8y^2: 0.50668; 3x^2+4xy+4y^2: 0.50663; ideal 2x^2+4y^2: 0.51234   (|A|/N(m) = 0.5 for all three)
+R=100: order b even: |S|=11115 D(S)=5907 D(disc)=6011 ratio 0.9827 | a=b mod 2: |S|=11119 D(S)=5904 D(disc)=6011 ratio 0.9822 | ideal a even: |S|=11097 D(S)=5998 D(disc)=5998 ratio 1.0000
+R=200: order b even: |S|=44417 D(S)=21902 D(disc)=22238 ratio 0.9849 | a=b mod 2: |S|=44445 D(S)=21897 D(disc)=22250 ratio 0.9841 | ideal a even: |S|=44403 D(S)=22231 D(disc)=22231 ratio 1.0000
+R=400: order b even: |S|=177715 D(S)=82085 D(disc)=83208 ratio 0.9865 | a=b mod 2: |S|=177663 D(S)=82054 D(disc)=83188 ratio 0.9864 | ideal a even: |S|=177661 D(S)=83181 D(disc)=83181 ratio 1.0000
+R=800: order b even: |S|=710829 D(S)=309934 D(disc)=313744 ratio 0.9879 | a=b mod 2: |S|=710789 D(S)=309886 D(disc)=313728 ratio 0.9878 | ideal a even: |S|=710783 D(S)=313721 D(disc)=313721 ratio 1.0000

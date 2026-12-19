@@ -1,0 +1,8 @@
+# form x^2+0xy+5y^2, m = 6, X = 10000000: J = number of distinct split primes of n prime to m*disc
+# J  norms  share complete
+  0      2318  0.6160
+  1    714081  0.6472
+  2    543149  0.8734
+  3     97380  0.9711
+  4      3106  0.9990
+  5         1  1.0000

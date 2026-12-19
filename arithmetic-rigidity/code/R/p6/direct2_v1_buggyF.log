@@ -1,0 +1,63 @@
+d=1 m=6 X=3000000: 621796 norms; |(O/m)^*|=16 |G0|=4 global units give 2 of them
+mismatches among norms satisfying F (must be 0): 0 of 186575
+  Y=     1000: share with C!=P 0.1424; share failing F 0.9091
+  Y=    10000: share with C!=P 0.1393; share failing F 0.8287
+  Y=   100000: share with C!=P 0.1321; share failing F 0.7652
+  Y=  1000000: share with C!=P 0.1271; share failing F 0.7181
+  Y=  3000000: share with C!=P 0.1250; share failing F 0.6999
+d=1 m=7 X=3000000: 621796 norms; |(O/m)^*|=48 |G0|=8 global units give 2 of them
+mismatches among norms satisfying F (must be 0): 0 of 7442
+  Y=     1000: share with C!=P 0.3424; share failing F 1.0000
+  Y=    10000: share with C!=P 0.3150; share failing F 0.9993
+  Y=   100000: share with C!=P 0.2936; share failing F 0.9962
+  Y=  1000000: share with C!=P 0.2790; share failing F 0.9910
+  Y=  3000000: share with C!=P 0.2732; share failing F 0.9880
+d=1 m=13 X=3000000: 621796 norms; |(O/m)^*|=144 |G0|=12 global units give 2 of them
+mismatches among norms satisfying F (must be 0): 0 of 18
+  Y=     1000: share with C!=P 0.8333; share failing F 1.0000
+  Y=    10000: share with C!=P 0.7636; share failing F 1.0000
+  Y=   100000: share with C!=P 0.7128; share failing F 1.0000
+  Y=  1000000: share with C!=P 0.6765; share failing F 1.0000
+  Y=  3000000: share with C!=P 0.6617; share failing F 1.0000
+d=1 m=10 X=3000000: 621796 norms; |(O/m)^*|=32 |G0|=4 global units give 2 of them
+mismatches among norms satisfying F (must be 0): 0 of 132678
+  Y=     1000: share with C!=P 0.2152; share failing F 0.9788
+  Y=    10000: share with C!=P 0.1975; share failing F 0.9196
+  Y=   100000: share with C!=P 0.1847; share failing F 0.8591
+  Y=  1000000: share with C!=P 0.1756; share failing F 0.8076
+  Y=  3000000: share with C!=P 0.1722; share failing F 0.7866
+d=1 m=8 X=3000000: 621796 norms; |(O/m)^*|=32 |G0|=4 global units give 2 of them
+mismatches among norms satisfying F (must be 0): 0 of 183693
+  Y=     1000: share with C!=P 0.2576; share failing F 0.9152
+  Y=    10000: share with C!=P 0.2375; share failing F 0.8399
+  Y=   100000: share with C!=P 0.2240; share failing F 0.7718
+  Y=  1000000: share with C!=P 0.2139; share failing F 0.7230
+  Y=  3000000: share with C!=P 0.2099; share failing F 0.7046
+d=3 m=6 X=3000000: 519811 norms; |(O/m)^*|=18 |G0|=9 global units give 3 of them
+mismatches among norms satisfying F (must be 0): 42493 of 108635
+  Y=     1000: share with C!=P 0.3682; share failing F 0.9603
+  Y=    10000: share with C!=P 0.3541; share failing F 0.9043
+  Y=   100000: share with C!=P 0.3396; share failing F 0.8522
+  Y=  1000000: share with C!=P 0.3280; share failing F 0.8083
+  Y=  3000000: share with C!=P 0.3229; share failing F 0.7910
+d=3 m=13 X=3000000: 519811 norms; |(O/m)^*|=144 |G0|=12 global units give 3 of them
+mismatches among norms satisfying F (must be 0): 0 of 2883
+  Y=     1000: share with C!=P 0.4440; share failing F 1.0000
+  Y=    10000: share with C!=P 0.3867; share failing F 1.0000
+  Y=   100000: share with C!=P 0.3540; share failing F 0.9994
+  Y=  1000000: share with C!=P 0.3329; share failing F 0.9964
+  Y=  3000000: share with C!=P 0.3249; share failing F 0.9945
+d=3 m=4 X=3000000: 519811 norms; |(O/m)^*|=12 |G0|=6 global units give 3 of them
+mismatches among norms satisfying F (must be 0): 0 of 141522
+  Y=     1000: share with C!=P 0.0000; share failing F 0.9350
+  Y=    10000: share with C!=P 0.0000; share failing F 0.8573
+  Y=   100000: share with C!=P 0.0000; share failing F 0.7952
+  Y=  1000000: share with C!=P 0.0000; share failing F 0.7467
+  Y=  3000000: share with C!=P 0.0000; share failing F 0.7277
+d=3 m=5 X=3000000: 519811 norms; |(O/m)^*|=24 |G0|=6 global units give 3 of them
+mismatches among norms satisfying F (must be 0): 0 of 140249
+  Y=     1000: share with C!=P 0.0000; share failing F 0.9350
+  Y=    10000: share with C!=P 0.0000; share failing F 0.8608
+  Y=   100000: share with C!=P 0.0000; share failing F 0.7985
+  Y=  1000000: share with C!=P 0.0000; share failing F 0.7494
+  Y=  3000000: share with C!=P 0.0000; share failing F 0.7302

@@ -1,0 +1,8 @@
+rand d=1 m=5 iters=20000 seed=1: ONE-SET min gap 0 (|A|=25) no violation; equality hits 2782
+    TWO-SET MIN min gap 0 no violation; MAX-form violations 30 e.g. ([(4, 1)], [(1, 0), (1, 2), (2, 0), (2, 2), (3, 3), (4, 1)], Fraction(1, 5))
+rand d=1 m=6 iters=20000 seed=1: ONE-SET min gap 0 (|A|=1) no violation; equality hits 2450
+    TWO-SET MIN min gap 0 no violation; MAX-form violations 0 e.g. None
+rand d=1 m=10 iters=20000 seed=1: ONE-SET min gap 0 (|A|=100) no violation; equality hits 1665
+    TWO-SET MIN min gap 0 no violation; MAX-form violations 0 e.g. None
+rand d=1 m=13 iters=20000 seed=1: ONE-SET min gap 0 (|A|=169) no violation; equality hits 1706
+    TWO-SET MIN min gap 0 no violation; MAX-form violations 0 e.g. None

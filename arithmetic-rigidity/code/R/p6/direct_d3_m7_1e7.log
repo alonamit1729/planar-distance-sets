@@ -1,0 +1,62 @@
+d=3 m=7 X=10000000: 1659711 norms
+LG: fraction of norms n<=Y with C(n) != prod_p R_p(n)   [always C(n) subset of prediction: verified]
+  Y=     1000: all 0.0000 | omega_split>=2: 0.0000 (share 0.043)
+  Y=    10000: all 0.0000 | omega_split>=2: 0.0000 (share 0.151)
+  Y=   100000: all 0.0000 | omega_split>=2: 0.0000 (share 0.267)
+  Y=  1000000: all 0.0000 | omega_split>=2: 0.0000 (share 0.360) | omega_split>=4: 0.0000 (share 0.000)
+  Y= 10000000: all 0.0000 | omega_split>=2: 0.0000 (share 0.429) | omega_split>=4: 0.0000 (share 0.001)
+atom frequencies among norms<=X vs nu weights (max abs diff): 0.0034411695402244806
+A={0} [(0, 0)] |A|/N=0.0204 |A-A|=1 mu(A-A)=0.02041 (1/49)
+     Y=     1000: direct 0.03249  local-pred 0.03249
+     Y=    10000: direct 0.02914  local-pred 0.02914
+     Y=   100000: direct 0.02633  local-pred 0.02633
+     Y=  1000000: direct 0.02476  local-pred 0.02476
+     Y= 10000000: direct 0.02385  local-pred 0.02385
+A=Z x mZ  |A|/N=0.1429 |A-A|=7 mu(A-A)=0.44898 (22/49)
+     Y=     1000: direct 0.45487  local-pred 0.45487
+     Y=    10000: direct 0.44889  local-pred 0.44889
+     Y=   100000: direct 0.44677  local-pred 0.44677
+     Y=  1000000: direct 0.44694  local-pred 0.44694
+     Y= 10000000: direct 0.44715  local-pred 0.44715
+A={0,1} [(0, 0), (1, 0)] |A|/N=0.0408 |A-A|=3 mu(A-A)=0.16327 (8/49)
+     Y=     1000: direct 0.17690  local-pred 0.17690
+     Y=    10000: direct 0.16964  local-pred 0.16964
+     Y=   100000: direct 0.16654  local-pred 0.16654
+     Y=  1000000: direct 0.16548  local-pred 0.16548
+     Y= 10000000: direct 0.16494  local-pred 0.16494
+A={0,1,theta} [(0, 0), (0, 1), (1, 0)] |A|/N=0.0612 |A-A|=7 mu(A-A)=0.30612 (15/49)
+     Y=     1000: direct 0.31047  local-pred 0.31047
+     Y=    10000: direct 0.30796  local-pred 0.30796
+     Y=   100000: direct 0.30665  local-pred 0.30665
+     Y=  1000000: direct 0.30615  local-pred 0.30615
+     Y= 10000000: direct 0.30604  local-pred 0.30604
+A=random|A|=2 [(2, 1), (5, 2)] |A|/N=0.0408 |A-A|=3 mu(A-A)=0.14286 (1/7)
+     Y=     1000: direct 0.17329  local-pred 0.17329
+     Y=    10000: direct 0.16529  local-pred 0.16529
+     Y=   100000: direct 0.15947  local-pred 0.15947
+     Y=  1000000: direct 0.15580  local-pred 0.15580
+     Y= 10000000: direct 0.15346  local-pred 0.15346
+A=random|A|=3 [(1, 1), (3, 2), (4, 6)] |A|/N=0.0612 |A-A|=7 mu(A-A)=0.44898 (22/49)
+     Y=     1000: direct 0.43682  local-pred 0.43682
+     Y=    10000: direct 0.44411  local-pred 0.44411
+     Y=   100000: direct 0.44642  local-pred 0.44642
+     Y=  1000000: direct 0.44678  local-pred 0.44678
+     Y= 10000000: direct 0.44709  local-pred 0.44709
+A=random|A|=4 [(4, 2), (5, 2), (5, 3), (5, 5)] |A|/N=0.0816 |A-A|=13 mu(A-A)=0.57143 (4/7)
+     Y=     1000: direct 0.59567  local-pred 0.59567
+     Y=    10000: direct 0.58504  local-pred 0.58504
+     Y=   100000: direct 0.57991  local-pred 0.57991
+     Y=  1000000: direct 0.57798  local-pred 0.57798
+     Y= 10000000: direct 0.57676  local-pred 0.57676
+A=random|A|=6 [(0, 0), (0, 4), (2, 2), (4, 2), (5, 0), (5, 3)] |A|/N=0.1224 |A-A|=23 mu(A-A)=0.85714 (6/7)
+     Y=     1000: direct 0.86282  local-pred 0.86282
+     Y=    10000: direct 0.86168  local-pred 0.86168
+     Y=   100000: direct 0.86024  local-pred 0.86024
+     Y=  1000000: direct 0.85932  local-pred 0.85932
+     Y= 10000000: direct 0.85893  local-pred 0.85893
+A=random|A|=16  |A|/N=0.3265 |A-A|=49 mu(A-A)=1.00000 (1)
+     Y=     1000: direct 1.00000  local-pred 1.00000
+     Y=    10000: direct 1.00000  local-pred 1.00000
+     Y=   100000: direct 1.00000  local-pred 1.00000
+     Y=  1000000: direct 1.00000  local-pred 1.00000
+     Y= 10000000: direct 1.00000  local-pred 1.00000
