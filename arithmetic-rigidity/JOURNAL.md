@@ -361,3 +361,16 @@ NormKneserAux (Section 3: norm Kneser inequality proved in full), Equality (5 of
 LocalGlobal (Section 4 for Z[i]: algebra proved, analysis stated). No false statement of the
 paper found; one proof gap noted in `ds:prop:equality`(b) (openness of N^{-1}(N(H)) needs an
 argument), recorded in the ISSUES block of NormKneser.lean. About 10,500 lines of Lean in total.
+
+## Phase 25 (19 Dec, 17:55 to 18:45 UTC): Lean, Part II, rounds two and three
+
+Section 3 complete (all equality cases; only Brunn-Minkowski in the plane assumed). Sections 4 to 7
+laid out; `mainTheoremGauss_of_sections` deduces the Main Theorem for Z[i] from the section results.
+Round three: `thm_LG_a` proved in full (the Lean proof avoids the prime classification on the local
+side and adds an induction for orienting an arbitrary element on the global side); parts (b), (c),
+(d) and the corollaries of Theorem P deduced from the classical hypotheses in
+`LocalGlobalAnalytic.lean` modulo three tagged gaps; four of the six step lemmas of Section 7
+proved, with weak compactness from Mathlib's Prokhorov theorem. `lake build` passes. Part II
+`sorry` count: FibreSums 8, Fibres 7, LocalGlobal 9, LocalGlobalAnalytic 3, MainProof 2,
+NormKneser 1, Reduction 2. No error found in the paper. Remarks: in Section 7 the L^1 forms of
+`ds:eq:starcont` and of F_k -> F suffice; "total masses bounded" needs R_j >= 1.

@@ -1,5 +1,6 @@
 import ArithmeticRigidity.PartII.Reduction
 import ArithmeticRigidity.PartII.NormKneser
+import ArithmeticRigidity.PartII.Equality
 import ArithmeticRigidity.PartII.Classical
 import ArithmeticRigidity.Constants
 
@@ -45,7 +46,19 @@ expectation that does not hold (see also 7–9, added with the proofs of the alg
    (`w = 1 + t̄` or `i(1 - t̄)`; at `p = 2`, `w = (1 + ε⁻¹ t̄)/2`, two extra `2`-adic digits). It
    also holds when some `k_p = 0`.
 9. Theorem `ds:thm:LG`(a) does not make any of the examples a finite computation (`μ_m` is still
-   an infimum over all levels), so the examples are unchanged.
+   an infimum over all levels). The two rows with `μ = 1` are proved without counting (the set of
+   norms is everything at every level); rows 2, 4, 5 and `ds:ex:sqrt2` need the exact number of
+   norms of a non-ideal subgroup at every level and are open.
+10. Theorem `ds:thm:LG`(a) is proved in full. Local side: the paper's patterns `ζ` and the
+   classification of the Gaussian primes are not needed; `gcd(ξ, p^e)` has norm `p^e` when
+   `v_p(N ξ) = e`, which gives `z` with `N(z) = n` and `p^e ∣ ξ z̄` at all `p ∣ m`, and then
+   `ξ/z` is a local element of norm `1`. The class of `ξ/z` modulo `m` and `z` are fixed for all
+   levels by a compactness (pigeonhole) argument, which the paper leaves implicit. Global side:
+   the paper orients a base point `z₀'`; for the given `z` (the one the local side produced) the
+   statement `z U_m⁺ ⊂ R(n)` needs in addition that `z ∈ z₀' U_m⁺` and that `U_m⁺` is a group;
+   `exists_oriented` does this by induction. The condition `q ≡ 1 (mod 4)` of `SplitExact` is
+   not used (a prime `q = a² + b²` with `q ∤ m`, `q ∥ n` suffices; for `q = 2` the exchange is
+   trivial).
 
 ## Classical hypotheses
 
@@ -77,8 +90,8 @@ deduction. Proved from hypotheses, with no `sorry`: `sqrtLittleO_of_landau`,
 * `ds:lem:Tboundary` → `typeSetL_closed`, `lem_Tboundary`, `typeSetL_of_congr` (all proved).
 * `ds:lem:units` → `lem_units` (proved: `Uplus_subset_Rloc`, `Rloc_subset_Uplus`).
 * `ds:def:typical` → `Typical`; `U_m`, `U_m⁺`, `Ū_m`, `u_m` → `Um`, `Uplus`, `Ubar`, `uBar`.
-* `ds:thm:LG` → `thm_LG_a` (`⊂` proved; `⊃` proved from the two halves of the paper's proof,
-  `LG_a_local` and `LG_a_global`, both sorry, algebraic: unique factorisation in `ℤ[i]`),
+* `ds:thm:LG` → `thm_LG_a` (proved: `⊂` is `image_Rglob_subset`; `⊃` from the two halves of the
+  paper's proof, `LG_a_local` and `LG_a_global`, both proved, see ISSUES 10),
   `thm_LG_b` (sorry, analytic), `thm_LG_c` (sorry, analytic), `thm_LG_d` (sorry, from (a), (b),
   (c), `typeSetL_of_congr`).
 * `ds:lem:normsAP` → `lem_normsAP` (= `thm_LG_c`).
@@ -87,7 +100,10 @@ deduction. Proved from hypotheses, with no `sorry`: `sqrtLittleO_of_landau`,
   their own), `thm_P_ge` (proved from `cor_NK`, so it inherits the open local counts of
   `NormKneser.lean`), `thm_P_lower`, `thm_P_ratio` (sorry, analytic).
 * Section `ds:sec:examples` → `ex_Z_add_2iZ`, `ex_not_one_add_i`, `ex_3Z_add_iZ`, `ex_5Z_add_iZ`,
-  `ex_two_classes_mod_two_add_i`, `ex_sqrt2` (all sorry, see ISSUES 1).
+  `ex_two_classes_mod_two_add_i`, `ex_sqrt2` (rows 3 and 6, the two with `μ = 1`, are proved:
+  `ex_not_one_add_i` because `A - A` is everything (`Modulus.mu_univ`), and
+  `ex_two_classes_mod_two_add_i` because `A - A` contains the classes `≡ 1` modulo a prime above
+  `5`, whose norms are all of `ℤ_5`; the other four are sorry, see ISSUES 1).
 -/
 
 open Finset
@@ -912,6 +928,434 @@ theorem gmul_conj_cancel (n : ℕ) [NeZero n] (e1 e2 : ZMod n) (h : e1 ^ 2 + e2 
   · simp only [gmul]; linear_combination c.1 * h
   · simp only [gmul]; linear_combination c.2 * h
 
+/-! ## Gaussian integers modulo `m` (for Theorem `ds:thm:LG`(a))
+
+`gred m z` is the class of `z ∈ ℤ[i]` in `𝒪/m = (ℤ/m)²`; `gπ m` is the quotient map to the ring
+`ℤ[i]/m`, in which the congruences of the proof of `ds:thm:LG`(a) are computed.
+
+**Local side.** No classification of the Gaussian primes is needed: if `N(ξ) = P s` with
+`gcd(s, P) = 1` then `g = gcd(ξ, P)` has norm `P` (`exists_dvd_norm_eq`). This replaces the
+"patterns" of the paper: `exists_adjust` changes `z` at one prime so that `p^e ∣ ξ z̄`, and then
+`η = c ξ z̄ / p^e` has norm `≡ 1` and `η z ≡ ξ` (`exists_eta`).
+
+**Global side.** `Good1 m n z x`: a single exchange `ϖ → ϖ̄` at a prime `ϖ ∣ z` multiplies `z` by
+`ε x̄/x` modulo `m`. If `n` is typical, finitely many exchanges turn `z` into an *oriented* `z₀`
+for which every class is obtained by a single exchange (`exists_oriented`, induction on the
+number of classes not yet obtained; this is the paper's choice of orientation), and `z ∈ z₀ U_m⁺`. -/
+
+/-- Reduction of a Gaussian integer modulo `m`. -/
+def gred (m : ℕ) (z : GaussianInt) : ZMod m × ZMod m := ((z.re : ZMod m), (z.im : ZMod m))
+
+theorem gint_norm (z : GaussianInt) : z.norm = z.re ^ 2 + z.im ^ 2 := by
+  rw [Zsqrtd.norm_def]; ring
+
+theorem gred_mul (m : ℕ) [NeZero m] (x y : GaussianInt) :
+    gred m (x * y) = gmul m (gred m x) (gred m y) := by
+  ext <;> simp [gred, gmul]; ring
+
+theorem gred_eq_iff (m : ℕ) (x y : GaussianInt) :
+    gred m x = gred m y ↔ ((m : ℤ) : GaussianInt) ∣ x - y := by
+  rw [Zsqrtd.intCast_dvd]
+  simp only [gred, Prod.mk.injEq, Zsqrtd.re_sub, Zsqrtd.im_sub]
+  rw [ZMod.intCast_eq_intCast_iff_dvd_sub, ZMod.intCast_eq_intCast_iff_dvd_sub,
+    dvd_sub_comm, dvd_sub_comm (b := y.im)]
+
+theorem exists_dvd_norm_eq (ξ : GaussianInt) (P s : ℤ) (hP : 0 ≤ P) (h : ξ.norm = P * s)
+    (hs : IsCoprime s P) : ∃ g : GaussianInt, g ∣ ξ ∧ g.norm = P := by
+  obtain ⟨g, hg⟩ : ∃ g, g = EuclideanDomain.gcd ξ (P : GaussianInt) := ⟨_, rfl⟩
+  have hd1 : g ∣ ξ := hg ▸ EuclideanDomain.gcd_dvd_left _ _
+  have hd2 : g ∣ (P : GaussianInt) := hg ▸ EuclideanDomain.gcd_dvd_right _ _
+  refine ⟨g, hd1, ?_⟩
+  have h1 : g.norm ∣ P := by
+    obtain ⟨t, ht⟩ := hd1
+    obtain ⟨t', ht'⟩ := hd2
+    have a1 : g.norm ∣ P * s := by rw [← h, ht, Zsqrtd.norm_mul]; exact dvd_mul_right _ _
+    have a2 : g.norm ∣ P * P := by
+      have := congrArg Zsqrtd.norm ht'
+      rw [Zsqrtd.norm_mul, Zsqrtd.norm_intCast] at this
+      rw [this]; exact dvd_mul_right _ _
+    obtain ⟨a, b, hab⟩ := hs
+    have : P = a * (P * s) + b * (P * P) := by linear_combination -P * hab
+    rw [this]; exact dvd_add (dvd_mul_of_dvd_right a1 _) (dvd_mul_of_dvd_right a2 _)
+  have h2 : P ∣ g.norm := by
+    have e := EuclideanDomain.gcd_eq_gcd_ab ξ (P : GaussianInt)
+    rw [← hg] at e
+    have hx : ((P * s : ℤ) : GaussianInt) = ξ * star ξ := by rw [← h]; exact Zsqrtd.norm_eq_mul_conj ξ
+    have : ((P : ℤ) : GaussianInt) ∣ ((g.norm : ℤ) : GaussianInt) := by
+      rw [Zsqrtd.norm_eq_mul_conj]
+      set A := EuclideanDomain.gcdA ξ (P : GaussianInt)
+      set B := EuclideanDomain.gcdB ξ (P : GaussianInt)
+      refine ⟨(s : GaussianInt) * A * star A + ξ * A * star B + star ξ * star A * B
+        + P * B * star B, ?_⟩
+      have hsP : star (P : GaussianInt) = P := by simp
+      rw [e, star_add, star_mul', star_mul', hsP]
+      push_cast at hx
+      linear_combination (-A * star A) * hx
+    exact (Zsqrtd.intCast_dvd_intCast _ _).mp this
+  exact Int.dvd_antisymm (Zsqrtd.norm_nonneg (by norm_num) _) hP h1 h2
+
+theorem exists_adjust (z ξ : GaussianInt) (P n' s : ℤ) (hP : 0 < P) (hz : z.norm = P * n')
+    (hn' : IsCoprime n' P) (hξ : ξ.norm = P * s) (hs : IsCoprime s P) :
+    ∃ z' : GaussianInt, z'.norm = z.norm ∧ (P : GaussianInt) ∣ ξ * star z' ∧
+      ∀ (Q : ℤ) (ξ' : GaussianInt), IsCoprime Q P → (Q : GaussianInt) ∣ ξ' * star z →
+        (Q : GaussianInt) ∣ ξ' * star z' := by
+  obtain ⟨g, ⟨ξ1, hξ1⟩, hg⟩ := exists_dvd_norm_eq ξ P s hP.le hξ hs
+  obtain ⟨g0, ⟨t, ht⟩, hg0⟩ := exists_dvd_norm_eq z P n' hP.le hz hn'
+  have hgg : g * star g = (P : GaussianInt) := by rw [← Zsqrtd.norm_eq_mul_conj, hg]
+  have hgg0 : g0 * star g0 = (P : GaussianInt) := by rw [← Zsqrtd.norm_eq_mul_conj, hg0]
+  refine ⟨g * t, ?_, ?_, ?_⟩
+  · rw [ht, Zsqrtd.norm_mul, Zsqrtd.norm_mul, hg, hg0]
+  · refine ⟨ξ1 * star t, ?_⟩
+    rw [hξ1, star_mul']
+    linear_combination (ξ1 * star t) * hgg
+  · rintro Q ξ' ⟨a, b, hab⟩ ⟨w, hw⟩
+    rw [ht, star_mul'] at hw
+    refine ⟨(a : GaussianInt) * (ξ' * star (g * t)) + b * w * star g * g0, ?_⟩
+    have hab' : (a : GaussianInt) * Q + b * P = 1 := by
+      exact_mod_cast congrArg (Int.cast : ℤ → GaussianInt) hab
+    rw [star_mul']
+    linear_combination (-(ξ' * (star g * star t))) * hab' - (b * (ξ' * (star g * star t))) * hgg0
+      + (b * star g * g0) * hw
+
+theorem exists_eta (z ξ : GaussianInt) (P Q n' c u s : ℤ) (hP : P ≠ 0)
+    (hz : z.norm = P * n') (hc : c * n' = 1 + Q * u) (hξ : ξ.norm = P * n' + P * Q * s)
+    (hd : (P : GaussianInt) ∣ ξ * star z) :
+    ∃ η : GaussianInt, Q ∣ η.norm - 1 ∧ (Q : GaussianInt) ∣ η * z - ξ := by
+  obtain ⟨w, hw⟩ := hd
+  refine ⟨c * w, ?_, ?_⟩
+  · have hNw : P * P * w.norm = (P * n' + P * Q * s) * (P * n') := by
+      have := congrArg Zsqrtd.norm hw
+      rw [Zsqrtd.norm_mul, Zsqrtd.norm_mul, Zsqrtd.norm_conj, Zsqrtd.norm_intCast, hξ, hz] at this
+      linarith
+    have hNw' : w.norm = (n' + Q * s) * n' := by
+      have hPP : P * P ≠ 0 := mul_ne_zero hP hP
+      apply mul_left_cancel₀ hPP
+      rw [hNw]; ring
+    rw [Zsqrtd.norm_mul, Zsqrtd.norm_intCast, hNw']
+    refine ⟨2 * u + Q * u ^ 2 + c ^ 2 * n' * s, ?_⟩
+    linear_combination (c * n' + 1 + Q * u) * hc
+  · have hzz : (z.norm : GaussianInt) = z * star z := Zsqrtd.norm_eq_mul_conj z
+    rw [hz] at hzz
+    push_cast at hzz
+    have hP' : (P : GaussianInt) ≠ 0 := by exact_mod_cast hP
+    have hc' : (c : GaussianInt) * n' = 1 + Q * u := by
+      exact_mod_cast congrArg (Int.cast : ℤ → GaussianInt) hc
+    refine ⟨u * ξ, ?_⟩
+    apply mul_left_cancel₀ hP'
+    linear_combination (-(c : GaussianInt) * z) * hw - (c * ξ) * hzz + (P * ξ) * hc'
+
+theorem exists_forall_of_antitone {α : Type*} [Finite α] (S : ℕ → α → Prop)
+    (anti : ∀ j j' t, j ≤ j' → S j' t → S j t) (h : ∀ j, ∃ t, S j t) : ∃ t, ∀ j, S j t := by
+  by_contra hcon
+  push Not at hcon
+  choose f hf using hcon
+  cases nonempty_fintype α
+  obtain ⟨t, ht⟩ := h (Finset.univ.sup f)
+  exact hf t (anti _ _ t (Finset.le_sup (Finset.mem_univ t)) ht)
+
+/-- The ideal `m ℤ[i]`. -/
+abbrev gI (m : ℕ) : Ideal GaussianInt := Ideal.span {((m : ℤ) : GaussianInt)}
+
+/-- The quotient map `ℤ[i] → ℤ[i]/m`. -/
+abbrev gπ (m : ℕ) : GaussianInt →+* GaussianInt ⧸ gI m := Ideal.Quotient.mk _
+
+theorem gπ_eq_iff (m : ℕ) (x y : GaussianInt) : gπ m x = gπ m y ↔ gred m x = gred m y := by
+  rw [gred_eq_iff, Ideal.Quotient.eq, Ideal.mem_span_singleton]
+
+/-- Conjugation on pairs. -/
+def cj {m : ℕ} (p : ZMod m × ZMod m) : ZMod m × ZMod m := (p.1, -p.2)
+
+theorem gred_star (m : ℕ) (x : GaussianInt) : gred m (star x) = cj (gred m x) := by
+  simp [gred, cj]
+
+theorem gπ_star (m : ℕ) {x y : GaussianInt} (h : gπ m x = gπ m y) :
+    gπ m (star x) = gπ m (star y) := by
+  rw [gπ_eq_iff] at h ⊢
+  rw [gred_star, gred_star, h]
+
+theorem gnorm_gred (m : ℕ) [NeZero m] (x : GaussianInt) :
+    gnorm m (gred m x) = ((x.norm : ℤ) : ZMod m) := by
+  simp [gnorm, gred, gint_norm]
+
+/-- A lift of a class modulo `m` to `ℤ[i]`. -/
+def glift (m : ℕ) (p : ZMod m × ZMod m) : GaussianInt := ⟨(p.1.val : ℤ), (p.2.val : ℤ)⟩
+
+theorem gred_glift (m : ℕ) [NeZero m] (p : ZMod m × ZMod m) : gred m (glift m p) = p := by
+  simp [gred, glift]
+
+/-- `x` is a unit modulo `m`. -/
+def gunit (m : ℕ) (x : GaussianInt) : Prop := IsUnit ((x.norm : ℤ) : ZMod m)
+
+theorem gunit_one (m : ℕ) : gunit m 1 := by simp [gunit]
+
+theorem gunit_mul (m : ℕ) {x y : GaussianInt} (hx : gunit m x) (hy : gunit m y) :
+    gunit m (x * y) := by
+  unfold gunit at *
+  rw [Zsqrtd.norm_mul]; push_cast; exact hx.mul hy
+
+theorem gunit_star (m : ℕ) {x : GaussianInt} (hx : gunit m x) : gunit m (star x) := by
+  unfold gunit at *
+  rwa [Zsqrtd.norm_conj]
+
+theorem gunit_of_norm_prime (m : ℕ) {ϖ : GaussianInt} {q : ℕ} (hN : ϖ.norm = q) (hq : q.Prime)
+    (hqm : ¬ q ∣ m) : gunit m ϖ := by
+  unfold gunit
+  rw [hN]
+  exact_mod_cast (ZMod.isUnit_iff_coprime q m).mpr ((Nat.Prime.coprime_iff_not_dvd hq).mpr hqm)
+
+theorem gπ_intCast_eq_zero (m : ℕ) {k : ℤ} (h : (m : ℤ) ∣ k) :
+    gπ m ((k : ℤ) : GaussianInt) = 0 := by
+  rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
+  obtain ⟨c, rfl⟩ := h
+  exact ⟨c, by push_cast; rfl⟩
+
+theorem isUnit_gπ (m : ℕ) [NeZero m] {x : GaussianInt} (hx : gunit m x) : IsUnit (gπ m x) := by
+  obtain ⟨c, hc⟩ := hx.exists_right_inv
+  obtain ⟨C, rfl⟩ := ZMod.intCast_surjective c
+  have hd : (m : ℤ) ∣ x.norm * C - 1 := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]; push_cast; linear_combination hc
+  have h0 := gπ_intCast_eq_zero m hd
+  have hn : (x.norm : GaussianInt) = x * star x := Zsqrtd.norm_eq_mul_conj x
+  apply IsUnit.of_mul_eq_one (gπ m (star x * C))
+  rw [← map_mul, ← sub_eq_zero, ← map_one (gπ m), ← map_sub, ← h0]
+  congr 1
+  push_cast
+  rw [hn]; ring
+
+theorem gπ_mul_star_of_norm_one (m : ℕ) {ε : GaussianInt} (h : ε.norm = 1) :
+    gπ m ε * gπ m (star ε) = 1 := by
+  rw [← map_mul, ← Zsqrtd.norm_eq_mul_conj, h]; simp
+
+theorem gmul_ratio (m : ℕ) [NeZero m] (W : ZMod m × ZMod m)
+    (h : gnorm m W * (gnorm m W)⁻¹ = 1) : gmul m (ratio m W) W = cj W := by
+  ext
+  · simp only [gmul, ratio, cj, gnorm] at h ⊢; linear_combination W.1 * h
+  · simp only [gmul, ratio, cj, gnorm] at h ⊢; linear_combination (-W.2) * h
+
+theorem pair_rel (m : ℕ) [NeZero m] (X Pw E : ZMod m × ZMod m)
+    (hX : gnorm m X * (gnorm m X)⁻¹ = 1) (hP : gnorm m Pw * (gnorm m Pw)⁻¹ = 1)
+    (h : gmul m E (ratio m X) = ratio m Pw) :
+    gmul m (cj Pw) X = gmul m (gmul m E (cj X)) Pw := by
+  rw [← gmul_ratio m X hX, ← gmul_ratio m Pw hP, ← h]
+  ext <;> simp only [gmul] <;> ring
+
+theorem gmul_right_cancel (m : ℕ) [NeZero m] (A B W : ZMod m × ZMod m)
+    (hW : gnorm m W * (gnorm m W)⁻¹ = 1) (h : gmul m A W = gmul m B W) : A = B := by
+  have h1 := congrArg Prod.fst h
+  have h2 := congrArg Prod.snd h
+  simp only [gmul, gnorm] at h1 h2 hW
+  ext
+  · linear_combination ((W.1 ^ 2 + W.2 ^ 2)⁻¹ * W.1) * h1 + ((W.1 ^ 2 + W.2 ^ 2)⁻¹ * W.2) * h2 - (A.1 - B.1) * hW
+  · linear_combination ((W.1 ^ 2 + W.2 ^ 2)⁻¹ * W.1) * h2 - ((W.1 ^ 2 + W.2 ^ 2)⁻¹ * W.2) * h1 - (A.2 - B.2) * hW
+
+/-- `ϖ` is a prime of `ℤ[i]` above a prime `q ∤ m`, `q² ∤ n`, dividing `z`. -/
+def FlipAt (m n : ℕ) (z ϖ : GaussianInt) : Prop :=
+  ∃ q : ℕ, q.Prime ∧ ¬ q ∣ m ∧ ¬ q ^ 2 ∣ n ∧ ϖ.norm = q ∧ ϖ ∣ z
+
+/-- `ϖ̄/ϖ ≡ ε x̄/x` modulo `m` for a unit `ε` of `ℤ[i]`. -/
+def SameCls (m : ℕ) (ϖ x : GaussianInt) : Prop :=
+  ∃ ε : GaussianInt, ε.norm = 1 ∧ gπ m (star ϖ) * gπ m x = gπ m ε * gπ m (star x) * gπ m ϖ
+
+/-- Some exchange `ϖ → ϖ̄` in `z` multiplies `z` by the class of `x̄/x`. -/
+def Good1 (m n : ℕ) (z x : GaussianInt) : Prop := ∃ ϖ, FlipAt m n z ϖ ∧ SameCls m ϖ x
+
+theorem Good1_congr (m n : ℕ) {z x x' : GaussianInt} (h : gπ m x = gπ m x')
+    (hG : Good1 m n z x) : Good1 m n z x' := by
+  obtain ⟨ϖ, hF, ε, hε, hC⟩ := hG
+  exact ⟨ϖ, hF, ε, hε, by rw [← h, ← gπ_star m h]; exact hC⟩
+
+theorem sameCls_of_splitExact (m n q : ℕ) [NeZero m] (x : GaussianInt) (hx : gunit m x)
+    (h : SplitExact m n q (ratio m (gred m x))) :
+    q.Prime ∧ ¬ q ∣ m ∧ q ∣ n ∧ ¬ q ^ 2 ∣ n ∧ ∃ ϖ : GaussianInt, ϖ.norm = q ∧ SameCls m ϖ x := by
+  obtain ⟨hq, -, hqm, hqn, hq2, a, b, hab, hor⟩ := h
+  refine ⟨hq, hqm, hqn, hq2, ⟨a, b⟩, by rw [gint_norm]; exact hab, ?_⟩
+  rw [orbit, Finset.mem_image] at hor
+  obtain ⟨ε, hε, hεr⟩ := hor
+  obtain ⟨E, hE, rfl⟩ := (unitsO_eq m ε).mp hε
+  refine ⟨⟨E.1, E.2⟩, by rw [gint_norm]; exact units4_norm hE, ?_⟩
+  rw [← map_mul, ← map_mul, ← map_mul, gπ_eq_iff, gred_mul, gred_mul, gred_mul, gred_star,
+    gred_star]
+  have hX : gnorm m (gred m x) * (gnorm m (gred m x))⁻¹ = 1 :=
+    ZMod.mul_inv_of_unit _ (by rw [gnorm_gred]; exact hx)
+  have hP : gnorm m ((a : ZMod m), (b : ZMod m)) * (gnorm m ((a : ZMod m), (b : ZMod m)))⁻¹ = 1 := by
+    apply ZMod.mul_inv_of_unit
+    have : gnorm m ((a : ZMod m), (b : ZMod m)) = ((q : ℕ) : ZMod m) := by
+      simp only [gnorm]; exact_mod_cast congrArg (Int.cast : ℤ → ZMod m) hab
+    rw [this]
+    exact (ZMod.isUnit_iff_coprime q m).mpr ((Nat.Prime.coprime_iff_not_dvd hq).mpr hqm)
+  exact pair_rel m (gred m x) ((a : ZMod m), (b : ZMod m)) _ hX hP hεr
+
+theorem prime_of_norm_prime {ϖ : GaussianInt} {q : ℕ} (hN : ϖ.norm = q) (hq : q.Prime) :
+    Prime ϖ := by
+  rw [← irreducible_iff_prime]
+  refine ⟨fun hu => ?_, fun a b hab => ?_⟩
+  · have := Zsqrtd.norm_eq_one_iff.mpr hu
+    rw [hN] at this
+    simp only [Int.natAbs_natCast] at this
+    exact hq.ne_one this
+  · have h := congrArg Zsqrtd.norm hab
+    rw [hN, Zsqrtd.norm_mul] at h
+    have h' : q = a.norm.natAbs * b.norm.natAbs := by
+      rw [← Int.natAbs_mul, ← h]; simp
+    rcases (Nat.prime_mul_iff.mp (h' ▸ hq)) with ⟨-, h1⟩ | ⟨-, h1⟩
+    · exact Or.inr (Zsqrtd.norm_eq_one_iff.mp h1)
+    · exact Or.inl (Zsqrtd.norm_eq_one_iff.mp h1)
+
+theorem dvd_or_star_dvd {n q : ℕ} {z ϖ : GaussianInt} (hz : z.norm = n) (hN : ϖ.norm = q)
+    (hq : q.Prime) (hqn : q ∣ n) : ϖ ∣ z ∨ star ϖ ∣ z := by
+  have hP := prime_of_norm_prime hN hq
+  have h1 : ϖ ∣ z * star z := by
+    rw [← Zsqrtd.norm_eq_mul_conj, hz]
+    obtain ⟨c, rfl⟩ := hqn
+    refine ⟨star ϖ * c, ?_⟩
+    have := Zsqrtd.norm_eq_mul_conj ϖ
+    rw [hN] at this
+    push_cast at this ⊢
+    rw [this]; ring
+  rcases hP.dvd_or_dvd h1 with h | ⟨c, hc⟩
+  · exact Or.inl h
+  · refine Or.inr ⟨star c, ?_⟩
+    have := congrArg star hc
+    simpa using this
+
+theorem sameCls_transfer (m : ℕ) [NeZero m] (ϖ ϖ' ϖy η x y : GaussianInt)
+    (hη : star ϖ = ϖy * η) (hη1 : η.norm = 1) (hC : SameCls m ϖ x) (hC' : SameCls m ϖ' x)
+    (hCy : SameCls m ϖy y) (hux : gunit m x) (huy : gunit m ϖy) : SameCls m (star ϖ') y := by
+  obtain ⟨ε1, h1n, h1⟩ := hC
+  obtain ⟨ε2, h2n, h2⟩ := hC'
+  obtain ⟨εy, hyn, hy⟩ := hCy
+  have hϖ : ϖ = star ϖy * star η := by
+    have := congrArg star hη
+    simpa using this
+  rw [hη, hϖ] at h1
+  simp only [map_mul] at h1
+  have hH := gπ_mul_star_of_norm_one m hη1
+  have hE2 := gπ_mul_star_of_norm_one m h2n
+  refine ⟨star ε2 * ε1 * εy * star η * star η, by
+    simp [Zsqrtd.norm_mul, Zsqrtd.norm_conj, h1n, h2n, hyn, hη1], ?_⟩
+  rw [star_star]
+  simp only [map_mul]
+  have hU : IsUnit (gπ m ϖy * gπ m η * gπ m (star ϖy) * gπ m (star x)) :=
+    (((isUnit_gπ m huy).mul (IsUnit.of_mul_eq_one _ hH)).mul
+      (isUnit_gπ m (gunit_star m huy))).mul (isUnit_gπ m (gunit_star m hux))
+  have key : (gπ m ϖ' * gπ m y - gπ m (star ε2) * gπ m ε1 * gπ m εy * gπ m (star η)
+      * gπ m (star η) * gπ m (star y) * gπ m (star ϖ'))
+      * (gπ m ϖy * gπ m η * gπ m (star ϖy) * gπ m (star x)) = 0 := by
+    linear_combination (gπ m ϖ' * gπ m ϖy * gπ m η * gπ m (star x)) * hy
+      + (gπ m (star ε2) * gπ m εy * gπ m (star η) * gπ m (star y) * gπ m (star ϖ') * gπ m ϖy
+        * gπ m η) * h1
+      - (gπ m (star ε2) * gπ m εy * gπ m (star η) * gπ m (star y) * gπ m ϖy * gπ m η * gπ m ϖy
+        * gπ m η) * h2
+      - (gπ m η * gπ m (star η) * (gπ m εy * gπ m (star y) * gπ m ϖy * gπ m ϖy * gπ m η
+        * gπ m (star x) * gπ m ϖ')) * hE2
+      - (gπ m εy * gπ m (star y) * gπ m ϖy * gπ m ϖy * gπ m η * gπ m (star x) * gπ m ϖ') * hH
+  exact sub_eq_zero.mp ((hU.mul_left_eq_zero).mp key)
+
+/-- The classes of `x̄/x` that no single exchange in `z` produces. -/
+def Bad (m n : ℕ) (z : GaussianInt) : Set (ZMod m × ZMod m) :=
+  {p | gunit m (glift m p) ∧ ¬ Good1 m n z (glift m p)}
+
+theorem gπ_glift_gred (m : ℕ) [NeZero m] (x : GaussianInt) :
+    gπ m (glift m (gred m x)) = gπ m x := by
+  rw [gπ_eq_iff, gred_glift]
+
+theorem gunit_glift_gred (m : ℕ) [NeZero m] {x : GaussianInt} :
+    gunit m (glift m (gred m x)) ↔ gunit m x := by
+  unfold gunit
+  rw [← gnorm_gred, ← gnorm_gred, gred_glift]
+
+theorem flip_step (m n : ℕ) [NeZero m] (ht : Typical m n) (z : GaussianInt) (hz : z.norm = n)
+    (x : GaussianInt) (hx : gunit m x) (hxG : ¬ Good1 m n z x) :
+    ∃ z1 ϖ : GaussianInt, z1.norm = n ∧ gunit m ϖ ∧
+      gπ m z * gπ m ϖ = gπ m (star ϖ) * gπ m z1 ∧
+      Good1 m n z1 x ∧ ∀ y, Good1 m n z y → Good1 m n z1 y := by
+  have hu : ratio m (gred m x) ∈ Um m := by
+    rw [Um]
+    exact Finset.mem_image_of_mem _ (Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, ZMod.mul_inv_of_unit _ (by rw [gnorm_gred]; exact hx)⟩)
+  obtain ⟨q, q', hqq, hs, hs'⟩ := ht _ hu
+  obtain ⟨hq, hqm, hqn, hq2, ϖ, hN, hC⟩ := sameCls_of_splitExact m n q x hx hs
+  obtain ⟨hq', hqm', hqn', hq2', ϖ', hN', hC'⟩ := sameCls_of_splitExact m n q' x hx hs'
+  have hnd : ¬ ϖ ∣ z := fun h => hxG ⟨ϖ, ⟨q, hq, hqm, hq2, hN, h⟩, hC⟩
+  have hnd' : ¬ ϖ' ∣ z := fun h => hxG ⟨ϖ', ⟨q', hq', hqm', hq2', hN', h⟩, hC'⟩
+  obtain ⟨t, ht⟩ : star ϖ ∣ z := (dvd_or_star_dvd hz hN hq hqn).resolve_left hnd
+  have hd' : star ϖ' ∣ z := (dvd_or_star_dvd hz hN' hq' hqn').resolve_left hnd'
+  have hNs' : (star ϖ').norm = q' := by rw [Zsqrtd.norm_conj]; exact hN'
+  have hPs : Prime (star ϖ') := prime_of_norm_prime hNs' hq'
+  have hd't : star ϖ' ∣ t := by
+    rw [ht] at hd'
+    refine (hPs.dvd_or_dvd hd').resolve_left ?_
+    rintro ⟨c, hc⟩
+    have h := congrArg Zsqrtd.norm hc
+    rw [Zsqrtd.norm_conj, hN, Zsqrtd.norm_mul, hNs'] at h
+    have hdv : q' ∣ q := by
+      have : (q' : ℤ) ∣ (q : ℤ) := ⟨_, h⟩
+      exact_mod_cast this
+    exact hqq ((Nat.prime_dvd_prime_iff_eq hq' hq).mp hdv).symm
+  refine ⟨ϖ * t, ϖ, ?_, gunit_of_norm_prime m hN hq hqm, ?_,
+    ⟨ϖ, ⟨q, hq, hqm, hq2, hN, dvd_mul_right _ _⟩, hC⟩, ?_⟩
+  · rw [← hz, ht, Zsqrtd.norm_mul, Zsqrtd.norm_mul, Zsqrtd.norm_conj]
+  · rw [ht]; simp only [map_mul]; ring
+  · rintro y ⟨ϖy, ⟨qy, hqy, hqym, hqy2, hNy, hdy⟩, hCy⟩
+    have hPy := prime_of_norm_prime hNy hqy
+    rw [ht] at hdy
+    rcases hPy.dvd_or_dvd hdy with h | h
+    · obtain ⟨η, hη⟩ := h
+      have hnorm : (q : ℤ) = qy * η.norm := by
+        have := congrArg Zsqrtd.norm hη
+        rwa [Zsqrtd.norm_conj, hN, Zsqrtd.norm_mul, hNy] at this
+      have hqe : qy = q := by
+        have hdv : qy ∣ q := by
+          have : (qy : ℤ) ∣ (q : ℤ) := ⟨_, hnorm⟩
+          exact_mod_cast this
+        exact (Nat.prime_dvd_prime_iff_eq hqy hq).mp hdv
+      subst hqe
+      have hη1 : η.norm = 1 := by
+        have h0 : (qy : ℤ) ≠ 0 := by exact_mod_cast hqy.ne_zero
+        have : (qy : ℤ) * η.norm = qy * 1 := by linarith
+        exact mul_left_cancel₀ h0 this
+      exact ⟨star ϖ', ⟨q', hq', hqm', hq2', hNs', dvd_mul_of_dvd_right hd't _⟩,
+        sameCls_transfer m ϖ ϖ' ϖy η x y hη hη1 hC hC' hCy hx
+          (gunit_of_norm_prime m hNy hqy hqym)⟩
+    · exact ⟨ϖy, ⟨qy, hqy, hqym, hqy2, hNy, dvd_mul_of_dvd_right h _⟩, hCy⟩
+
+theorem exists_oriented (m n : ℕ) [NeZero m] (ht : Typical m n) :
+    ∀ (k : ℕ) (z : GaussianInt), z.norm = n → (Bad m n z).ncard ≤ k →
+      ∃ z0 v ε : GaussianInt, z0.norm = n ∧ gunit m v ∧ ε.norm = 1 ∧
+        gπ m z * gπ m v = gπ m ε * gπ m (star v) * gπ m z0 ∧
+        ∀ x, gunit m x → Good1 m n z0 x := by
+  have step : ∀ z : GaussianInt, z.norm = n → (¬ ∀ x, gunit m x → Good1 m n z x) →
+      ∃ z1 ϖ : GaussianInt, z1.norm = n ∧ gunit m ϖ ∧
+        gπ m z * gπ m ϖ = gπ m (star ϖ) * gπ m z1 ∧ (Bad m n z1).ncard < (Bad m n z).ncard := by
+    intro z hz hall
+    push Not at hall
+    obtain ⟨x, hx, hxG⟩ := hall
+    obtain ⟨z1, ϖ, hz1, hϖ, hrel, hG1, hmono⟩ := flip_step m n ht z hz x hx hxG
+    refine ⟨z1, ϖ, hz1, hϖ, hrel, Set.ncard_lt_ncard ⟨?_, ?_⟩ (Set.toFinite _)⟩
+    · rintro p ⟨hp1, hp2⟩
+      exact ⟨hp1, fun h => hp2 (hmono _ h)⟩
+    · intro hsub
+      have hmem : gred m x ∈ Bad m n z :=
+        ⟨gunit_glift_gred m |>.mpr hx, fun h => hxG (Good1_congr m n (gπ_glift_gred m x) h)⟩
+      exact (hsub hmem).2 (Good1_congr m n (gπ_glift_gred m x).symm hG1)
+  intro k
+  induction k with
+  | zero =>
+    intro z hz hk
+    by_cases hall : ∀ x, gunit m x → Good1 m n z x
+    · exact ⟨z, 1, 1, hz, gunit_one m, by simp, by simp, hall⟩
+    · obtain ⟨z1, ϖ, -, -, -, hlt⟩ := step z hz hall
+      omega
+  | succ k ih =>
+    intro z hz hk
+    by_cases hall : ∀ x, gunit m x → Good1 m n z x
+    · exact ⟨z, 1, 1, hz, gunit_one m, by simp, by simp, hall⟩
+    · obtain ⟨z1, ϖ, hz1, hϖ, hrel, hlt⟩ := step z hz hall
+      obtain ⟨z0, v, ε, hz0, hv, hε, hrel', hgood⟩ := ih z1 hz1 (by omega)
+      refine ⟨z0, ϖ * v, ε, hz0, gunit_mul m hϖ hv, hε, ?_, hgood⟩
+      simp only [map_mul, star_mul']
+      linear_combination (gπ m v) * hrel + (gπ m (star ϖ)) * hrel'
+
 /-! ## The local-global theorem (Theorem `ds:thm:LG`) -/
 
 /-- The number of norms `n ≤ X` of `ℤ[i]` with the property `P`. -/
@@ -1074,6 +1518,69 @@ modulo `m` of the elements of norm `1` of `Ô_m`, is `Rloc Md 1`. -/
 theorem lem_units (ρ : Md.Roots) : crt ρ '' (Uplus Md.m : Set Md.Om) = Rloc Md 1 :=
   Set.Subset.antisymm (Uplus_subset_Rloc ρ) (Rloc_subset_Uplus ρ)
 
+/-- `Rloc` in terms of Gaussian integers: a class that represents `N` locally is, at every prime
+and every level, the class of a `ξ ∈ ℤ[i]` with `N(ξ) ≡ N`. -/
+theorem Rloc_int (ρ : Md.Roots) {N : ℤ} {d : Lam Md.L Md.k} (hd : d ∈ Rloc Md N) (j : ℕ)
+    (i : Fin r) :
+    ∃ ξ : GaussianInt, ((Md.p i ^ (Md.k i + j) : ℕ) : ℤ) ∣ ξ.norm - N ∧
+      gred (Md.p i ^ Md.k i) ξ = pmap (Md.fi i) ((crt ρ).symm d) := by
+  obtain ⟨x, hx, hN⟩ := hd j
+  obtain ⟨z, hz⟩ : ∃ z, z = locInv (Md.p i) (ρ.ι i) (Md.k i + j) (x i) := ⟨_, rfl⟩
+  have hxz : x i = locMap (Md.p i) (ρ.ι i) (Md.k i + j) z := by
+    rw [hz, locMap_locInv _ _ (ρ.sq i)]
+  have hz1 : z.1 ^ 2 + z.2 ^ 2 = (N : ZMod (Md.p i ^ (Md.k i + j))) := by
+    have h := congrFun hN i
+    change (gaussFactor (Md.p i)).norm _ (x i) = PadicInt.toZModPow _ ((N : ℤ) : ℤ_[Md.p i]) at h
+    rw [hxz, norm_locMap _ _ (ρ.sq i)] at h
+    simpa using h
+  have hz2 : pmap (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j))
+      (ZMod (Md.p i ^ Md.k i))) z = pmap (Md.fi i) ((crt ρ).symm d) := by
+    have h1 : crt ρ ((crt ρ).symm d) i = d i := by rw [AddEquiv.apply_symm_apply]
+    have h2 : d i = locMap (Md.p i) (ρ.ι i) (Md.k i)
+        (pmap (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j))
+          (ZMod (Md.p i ^ Md.k i))) z) := by
+      rw [← hx]
+      have h := cast_locMap (Md.p i) (ρ.ι i) (Nat.le_add_right (Md.k i) j) z
+      rw [← hxz] at h
+      exact h
+    have h3 := congrArg (locInv (Md.p i) (ρ.ι i) (Md.k i)) (h1.trans h2).symm
+    rw [crt_apply', locInv_locMap _ _ (ρ.sq i), locInv_locMap _ _ (ρ.sq i)] at h3
+    exact h3
+  obtain ⟨α, β⟩ := z
+  obtain ⟨A, rfl⟩ := ZMod.intCast_surjective α
+  obtain ⟨B, rfl⟩ := ZMod.intCast_surjective β
+  refine ⟨⟨A, B⟩, ?_, ?_⟩
+  · rw [gint_norm, ← ZMod.intCast_eq_intCast_iff_dvd_sub]
+    push_cast
+    linear_combination -hz1
+  · rw [← hz2]
+    simp [gred, pmap]
+
+/-- The converse of `Rloc_int` for `N = 1`. -/
+theorem mem_Rloc_one_of_int (ρ : Md.Roots) (Y : Md.Om)
+    (h : ∀ j i, ∃ η : GaussianInt, ((Md.p i ^ (Md.k i + j) : ℕ) : ℤ) ∣ η.norm - 1 ∧
+      gred (Md.p i ^ Md.k i) η = pmap (Md.fi i) Y) : crt ρ Y ∈ Rloc Md 1 := by
+  intro j
+  choose η h1 h2 using h j
+  refine ⟨fun i => locMap (Md.p i) (ρ.ι i) (Md.k i + j) (gred (Md.p i ^ (Md.k i + j)) (η i)),
+    ?_, ?_⟩
+  · funext i
+    show (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j)) (ZMod (Md.p i ^ Md.k i))
+        (locMap (Md.p i) (ρ.ι i) (Md.k i + j) _).1,
+      ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j)) (ZMod (Md.p i ^ Md.k i))
+        (locMap (Md.p i) (ρ.ι i) (Md.k i + j) _).2) = crt ρ _ i
+    rw [cast_locMap _ _ (Nat.le_add_right _ _), crt_apply', ← h2 i]
+    simp [gred]
+  · funext i
+    show (gaussFactor (Md.p i)).norm _ (locMap _ _ _ _)
+      = PadicInt.toZModPow _ (((1 : ℤ) : ℤ_[Md.p i]))
+    rw [norm_locMap _ _ (ρ.sq i)]
+    have := (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mpr (h1 i)
+    rw [gint_norm] at this
+    push_cast at this
+    simp only [gred, Int.cast_one, map_one]
+    exact this.symm
+
 /-- Proof of Theorem `ds:thm:LG`(a), **the local side** (`ds:eq:localfibre`): for `n ∈ 𝒩`,
 `∏_{p ∣ m} R_p(n) = ⋃_ζ ζ z₀' U_m⁺`. In the form used: every class that represents `n` locally is
 `u · z mod m` for some `z ∈ ℤ[i]` of norm `n` and some `u ∈ U_m⁺`. (By unique factorisation `z`
@@ -1083,9 +1590,118 @@ theorem LG_a_local (ρ : Md.Roots) {n : ℕ} (hn : n ∈ normSet gaussLattice) {
     (hd : d ∈ Rloc Md n) :
     ∃ a b : ℤ, a ^ 2 + b ^ 2 = n ∧ ∃ u ∈ Uplus Md.m,
       (crt ρ).symm d = gmul Md.m u ((a : ZMod Md.m), (b : ZMod Md.m)) := by
-  -- PART-II: ds:thm:LG (a), local side, algebraic (unique factorisation in ℤ[i], the patterns
-  -- `ζ` at the split primes of `m`, then `lem_units`); not formalized
-  sorry
+  obtain ⟨hn1, a0, b0, hab0⟩ := mem_normSet_gauss.mp hn
+  have hn0 : n ≠ 0 := by omega
+  have hfac : ∀ i, ∃ e n' : ℕ, ¬ Md.p i ∣ n' ∧ n = Md.p i ^ e * n' := fun i =>
+    Nat.exists_eq_pow_mul_and_not_dvd hn0 (Md.p i) (Md.hp i).out.ne_one
+  choose e n' hn' hne using hfac
+  have hppos : ∀ i, (0 : ℤ) < (Md.p i : ℤ) := fun i => by exact_mod_cast (Md.hp i).out.pos
+  have he : ∀ i, e i < n := fun i => by
+    have h1 : e i < Md.p i ^ e i := Nat.lt_pow_self (Md.hp i).out.one_lt
+    have h2 : Md.p i ^ e i ≤ Md.p i ^ e i * n' i :=
+      Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun h => hn' i (h ▸ dvd_zero _))
+    have h3 := hne i
+    omega
+  have hnn : ∀ i, (n : ℤ) = (Md.p i : ℤ) ^ e i * n' i := fun i => by exact_mod_cast hne i
+  obtain ⟨D, hD⟩ : ∃ D, D = (crt ρ).symm d := ⟨_, rfl⟩
+  rw [← hD]
+  obtain ⟨S, hSdef⟩ : ∃ S : ℕ → Md.Om × Md.Om → Prop, S = fun j t =>
+    (∃ z : GaussianInt, z.norm = n ∧ gred Md.m z = t.1) ∧ D = gmul Md.m t.2 t.1 ∧
+      ∀ i, ∃ η : GaussianInt, ((Md.p i ^ (Md.k i + j) : ℕ) : ℤ) ∣ η.norm - 1 ∧
+        gred (Md.p i ^ Md.k i) η = pmap (Md.fi i) t.2 := ⟨_, rfl⟩
+  have hS : ∀ j, ∃ t, S j t := by
+    intro j
+    have hξ : ∀ i, ∃ ξ : GaussianInt,
+        ((Md.p i ^ (Md.k i + (j + n)) : ℕ) : ℤ) ∣ ξ.norm - (n : ℤ) ∧
+        gred (Md.p i ^ Md.k i) ξ = pmap (Md.fi i) D := fun i => hD ▸ Rloc_int ρ hd (j + n) i
+    choose ξ hξ1 hξ2 using hξ
+    have hξ3 : ∀ i, ∃ s : ℤ, (ξ i).norm = (Md.p i : ℤ) ^ e i * n' i
+        + (Md.p i : ℤ) ^ e i * (Md.p i : ℤ) ^ (Md.k i + j) * ((Md.p i : ℤ) * s) := by
+      intro i
+      obtain ⟨c, hc⟩ := hξ1 i
+      refine ⟨(Md.p i : ℤ) ^ (n - e i - 1) * c, ?_⟩
+      have hpow : ((Md.p i ^ (Md.k i + (j + n)) : ℕ) : ℤ) = (Md.p i : ℤ) ^ e i
+          * (Md.p i : ℤ) ^ (Md.k i + j) * ((Md.p i : ℤ) * (Md.p i : ℤ) ^ (n - e i - 1)) := by
+        push_cast
+        rw [← pow_succ', ← pow_add, ← pow_add]
+        congr 1
+        have := he i
+        omega
+      rw [hpow] at hc
+      linear_combination hc + hnn i
+    choose s hs using hξ3
+    have hcop : ∀ i, IsCoprime (n' i : ℤ) (Md.p i : ℤ) := fun i =>
+      (Nat.isCoprime_iff_coprime.mpr
+        ((Nat.Prime.coprime_iff_not_dvd (Md.hp i).out).mpr (hn' i))).symm
+    have hz : ∀ T : Finset (Fin r), ∃ z : GaussianInt, z.norm = n ∧
+        ∀ i ∈ T, (((Md.p i : ℤ) ^ e i : ℤ) : GaussianInt) ∣ ξ i * star z := by
+      intro T
+      induction T using Finset.induction_on with
+      | empty =>
+        exact ⟨⟨a0, b0⟩, by rw [gint_norm]; exact hab0.symm, by simp⟩
+      | insert i0 T hi0 ih =>
+        obtain ⟨z, hz1, hz2⟩ := ih
+        obtain ⟨z', hz'1, hz'2, hz'3⟩ := exists_adjust z (ξ i0) ((Md.p i0 : ℤ) ^ e i0) (n' i0)
+          ((n' i0 : ℤ) + (Md.p i0 : ℤ) * ((Md.p i0 : ℤ) ^ (Md.k i0 + j) * s i0))
+          (pow_pos (hppos i0) _) (by rw [hz1]; exact hnn i0) ((hcop i0).pow_right)
+          (by rw [hs i0]; ring) ((hcop i0).add_mul_left_left _).pow_right
+        refine ⟨z', hz'1.trans hz1, fun i hi => ?_⟩
+        rcases Finset.mem_insert.mp hi with rfl | hi
+        · exact hz'2
+        · have hne' : Md.p i ≠ Md.p i0 := fun h => hi0 (Md.inj h ▸ hi)
+          have hc : IsCoprime ((Md.p i : ℤ) ^ e i) ((Md.p i0 : ℤ) ^ e i0) :=
+            (Nat.isCoprime_iff_coprime.mpr
+              ((Nat.coprime_primes (Md.hp i).out (Md.hp i0).out).mpr hne')).pow
+          exact hz'3 _ _ hc (hz2 i hi)
+    obtain ⟨z, hz1, hz2⟩ := hz Finset.univ
+    have hη : ∀ i, ∃ η : GaussianInt, ((Md.p i : ℤ) ^ (Md.k i + j)) ∣ η.norm - 1 ∧
+        (((Md.p i : ℤ) ^ (Md.k i + j) : ℤ) : GaussianInt) ∣ η * z - ξ i := by
+      intro i
+      obtain ⟨c, b, hcb⟩ : IsCoprime (n' i : ℤ) ((Md.p i : ℤ) ^ (Md.k i + j)) :=
+        (hcop i).pow_right
+      exact exists_eta z (ξ i) ((Md.p i : ℤ) ^ e i) _ (n' i) c (-b) ((Md.p i : ℤ) * s i)
+        (pow_ne_zero _ (hppos i).ne') (by rw [hz1]; exact hnn i) (by linear_combination hcb)
+        (hs i) (hz2 i (Finset.mem_univ i))
+    choose η hη1 hη2 using hη
+    obtain ⟨Y, hY⟩ : ∃ Y : Md.Om, Y = (Md.e.symm fun i => ((η i).re : ZMod (Md.p i ^ Md.k i)),
+      Md.e.symm fun i => ((η i).im : ZMod (Md.p i ^ Md.k i))) := ⟨_, rfl⟩
+    have hYi : ∀ i, pmap (Md.fi i) Y = gred (Md.p i ^ Md.k i) (η i) := by
+      intro i
+      rw [hY]
+      ext
+      · show Md.e (Md.e.symm fun i => ((η i).re : ZMod (Md.p i ^ Md.k i))) i = _
+        rw [RingEquiv.apply_symm_apply]; rfl
+      · show Md.e (Md.e.symm fun i => ((η i).im : ZMod (Md.p i ^ Md.k i))) i = _
+        rw [RingEquiv.apply_symm_apply]; rfl
+    refine ⟨(gred Md.m z, Y), ?_⟩
+    rw [hSdef]
+    refine ⟨⟨z, hz1, rfl⟩, ?_, fun i => ⟨η i, ?_, (hYi i).symm⟩⟩
+    · apply pmap_fi_injective
+      intro i
+      have hzi : pmap (Md.fi i) (gred Md.m z) = gred (Md.p i ^ Md.k i) z := by simp [pmap, gred]
+      show pmap (Md.fi i) D = pmap (Md.fi i) (gmul Md.m Y (gred Md.m z))
+      rw [← gmul_pmap, hYi, ← hξ2 i, hzi, ← gred_mul, eq_comm, gred_eq_iff]
+      refine dvd_trans ⟨(((Md.p i : ℤ) ^ j : ℤ) : GaussianInt), ?_⟩ (hη2 i)
+      push_cast
+      ring
+    · exact_mod_cast hη1 i
+  have anti : ∀ j j' t, j ≤ j' → S j' t → S j t := by
+    intro j j' t hjj
+    rw [hSdef]
+    rintro ⟨h1, h2, h3⟩
+    refine ⟨h1, h2, fun i => ?_⟩
+    obtain ⟨η, hη1, hη2⟩ := h3 i
+    exact ⟨η, dvd_trans (Int.natCast_dvd_natCast.mpr (pow_dvd_pow (Md.p i) (by omega))) hη1, hη2⟩
+  obtain ⟨⟨Z, Y⟩, hZY⟩ := exists_forall_of_antitone S anti hS
+  rw [hSdef] at hZY
+  obtain ⟨⟨z, hz1, hz2⟩, hDY, -⟩ := hZY 0
+  have hY : crt ρ Y ∈ Rloc Md 1 := mem_Rloc_one_of_int ρ Y fun j i => (hZY j).2.2 i
+  obtain ⟨Y', hY', hYY⟩ := Rloc_subset_Uplus ρ hY
+  have hYe : Y' = Y := (crt ρ).injective hYY
+  subst hYe
+  refine ⟨z.re, z.im, by rw [← gint_norm]; exact hz1, Y', hY', ?_⟩
+  rw [hDY, ← hz2]
+  rfl
 
 /-- Proof of Theorem `ds:thm:LG`(a), **the global side**: if `n` is `m`-typical and `N(z) = n`,
 then `R(n) ⊃ z U_m⁺`: for every `u ∈ U_m⁺` there is `z'` with `N(z') = n` and `z' ≡ u z` modulo `m`.
@@ -1096,9 +1712,52 @@ theorem LG_a_global (m : ℕ) [NeZero m] {n : ℕ} (ht : Typical m n) {a b : ℤ
     (h : a ^ 2 + b ^ 2 = n) {u : ZMod m × ZMod m} (hu : u ∈ Uplus m) :
     ∃ a' b' : ℤ, a' ^ 2 + b' ^ 2 = n ∧
       ((a' : ZMod m), (b' : ZMod m)) = gmul m u ((a : ZMod m), (b : ZMod m)) := by
-  -- PART-II: ds:thm:LG (a), global side, algebraic (the parametrisation `ds:eq:fibreparam` of the
-  -- fibre by unique factorisation in ℤ[i], and the orientation argument); not formalized
-  sorry
+  rw [Uplus, Finset.mem_biUnion] at hu
+  obtain ⟨u0, hu0, hu⟩ := hu
+  rw [orbit, Finset.mem_image] at hu
+  obtain ⟨E, hE, rfl⟩ := hu
+  rw [Um, Finset.mem_image] at hu0
+  obtain ⟨W, hW, rfl⟩ := hu0
+  have hW' : gnorm m W * (gnorm m W)⁻¹ = 1 := (Finset.mem_filter.mp hW).2
+  obtain ⟨E', hE', rfl⟩ := (unitsO_eq m E).mp hE
+  obtain ⟨z, hzdef⟩ : ∃ z : GaussianInt, z = ⟨a, b⟩ := ⟨_, rfl⟩
+  have hz : z.norm = n := by rw [hzdef, gint_norm]; exact h
+  obtain ⟨x, hxdef⟩ : ∃ x : GaussianInt, x = glift m W := ⟨_, rfl⟩
+  have hxW : gred m x = W := by rw [hxdef, gred_glift]
+  have hx : gunit m x := by
+    unfold gunit
+    rw [← gnorm_gred, hxW]
+    exact IsUnit.of_mul_eq_one _ hW'
+  obtain ⟨z0, v, ε0, hz0, hv, hε0, hrel, hgood⟩ := exists_oriented m n ht _ z hz le_rfl
+  obtain ⟨ϖ, ⟨q, hq, hqm, hq2, hN, ⟨t, ht'⟩⟩, ε1, hε1, hC⟩ := hgood (x * v) (gunit_mul m hx hv)
+  obtain ⟨εg, hεg⟩ : ∃ εg : GaussianInt, εg = ⟨E'.1, E'.2⟩ := ⟨_, rfl⟩
+  have hεgn : εg.norm = 1 := by rw [hεg, gint_norm]; exact units4_norm hE'
+  obtain ⟨z2, hz2def⟩ : ∃ z2 : GaussianInt, z2 = εg * ε0 * star ε1 * (star ϖ * t) := ⟨_, rfl⟩
+  have hz2 : z2.norm = n := by
+    rw [hz2def, ← hz0, ht']
+    simp [Zsqrtd.norm_mul, Zsqrtd.norm_conj, hεgn, hε0, hε1]
+  have hrel2 : gπ m z2 * gπ m x = gπ m εg * gπ m (star x) * gπ m z := by
+    have hE1 := gπ_mul_star_of_norm_one m hε1
+    have hU : IsUnit (gπ m v * gπ m ϖ) :=
+      (isUnit_gπ m hv).mul (isUnit_gπ m (gunit_of_norm_prime m hN hq hqm))
+    rw [ht'] at hrel
+    simp only [map_mul, star_mul'] at hrel hC
+    have key : (gπ m z2 * gπ m x - gπ m εg * gπ m (star x) * gπ m z) * (gπ m v * gπ m ϖ) = 0 := by
+      rw [hz2def]
+      simp only [map_mul]
+      linear_combination (gπ m εg * gπ m ε0 * gπ m (star ε1) * gπ m t * gπ m ϖ) * hC
+        + (gπ m εg * gπ m ε0 * gπ m t * gπ m ϖ * gπ m (star x) * gπ m (star v) * gπ m ϖ) * hE1
+        - (gπ m εg * gπ m (star x) * gπ m ϖ) * hrel
+    exact sub_eq_zero.mp ((hU.mul_left_eq_zero).mp key)
+  refine ⟨z2.re, z2.im, by rw [← gint_norm]; exact hz2, ?_⟩
+  rw [← map_mul, ← map_mul, ← map_mul, gπ_eq_iff, gred_mul, gred_mul, gred_mul, gred_star, hxW]
+    at hrel2
+  apply gmul_right_cancel m _ _ W hW'
+  have e1 : gred m z2 = ((z2.re : ZMod m), (z2.im : ZMod m)) := rfl
+  have e2 : gred m z = ((a : ZMod m), (b : ZMod m)) := by rw [hzdef]; rfl
+  have e3 : gred m εg = ((E'.1 : ZMod m), (E'.2 : ZMod m)) := by rw [hεg]; rfl
+  rw [← e1, ← e2, ← e3, hrel2, ← gmul_ratio m W hW']
+  ext <;> simp only [gmul] <;> ring
 
 /-- **Theorem `ds:thm:LG`(a)**: if `n ∈ 𝒩` is `m`-typical then `R(n) = ∏_{p ∣ m} R_p(n)`. The
 inclusion `⊂` is `image_Rglob_subset` (proved, for every `n`); the inclusion `⊃` is proved here
@@ -1499,7 +2158,8 @@ all levels `p^{k+j}`, and at the nonsplit primes the infimum is not attained (th
 levels `j = 0, 1, 2, …` are `2, 1, 1, 7/8, 13/16, 25/32, …` for the first row). Each value needs
 the number of norms of `𝒪_p` modulo `p^K` for every `K` (`LocalFactor.lem_local_a`, open in
 `NormKneser.lean`). The values were checked numerically at the levels `j ≤ 5` (`j ≤ 7` for
-`p = 2`). The first row of the table (ideals) is `prop_equality_a_ideal` of `NormKneser.lean`. -/
+`p = 2`). The first row of the table (ideals) is `prop_equality_a_ideal` of `Equality.lean`.
+Rows 3 and 6 (`μ = 1`) are proved; rows 2, 4, 5 and `ex_sqrt2` are open. -/
 
 /-- The modulus `m = p^k`. -/
 def Modulus.single (p : ℕ) [hp : Fact p.Prime] (k : ℕ) : Modulus 1 :=
@@ -1510,6 +2170,17 @@ instance : Fact (Nat.Prime 5) := ⟨by norm_num⟩
 open scoped Pointwise
 
 open Modulus
+
+/-- `μ_m(𝒪/m) = 1`: the whole ring is an ideal (`prop_equality_a_ideal`). -/
+theorem Modulus.mu_univ {r : ℕ} {Md : Modulus r} (ρ : Md.Roots) : mu ρ (univ : Finset Md.Om) = 1 := by
+  unfold mu
+  rw [Finset.image_univ_of_surjective (crt ρ).surjective]
+  have h : Saturated Md.L Md.k univ := prop_equality_a_ideal Md.L Md.valid Md.k univ
+    ⟨⟨mem_univ _, fun _ _ _ _ => mem_univ _⟩, fun _ _ _ => ⟨mem_univ _, mem_univ _⟩⟩
+  rw [h]
+  unfold haarL
+  rw [Finset.card_univ]
+  exact div_self (by exact_mod_cast Fintype.card_ne_zero)
 
 /-- Table, row 2: `ℤ + 2iℤ`, `A = {0, 1}` modulo `2`: `μ_2(A - A) = 3/4`. -/
 theorem ex_Z_add_2iZ (ρ : (single 2 1).Roots) :
@@ -1522,8 +2193,30 @@ theorem ex_Z_add_2iZ (ρ : (single 2 1).Roots) :
 theorem ex_not_one_add_i (ρ : (single 2 1).Roots) :
     let A : Finset (single 2 1).Om := univ.filter fun z => z ≠ (1, 1)
     mu ρ (A - A) = 1 := by
-  -- PART-II: ds:sec:examples, row 3; needs the norms of ℤ_2[i] modulo 2^K for all K
-  sorry
+  intro A
+  have hm : (single 2 1).m = 2 := by simp [Modulus.m, single]
+  have h2 : ((2 : ℕ) : ZMod (single 2 1).m) = 0 := (ZMod.natCast_eq_zero_iff 2 _).mpr (by rw [hm])
+  have : Fact (1 < (single 2 1).m) := ⟨by rw [hm]; norm_num⟩
+  have h01 : ((0 : ZMod (single 2 1).m), (0 : ZMod (single 2 1).m)) ≠ (1, 1) := fun h =>
+    zero_ne_one (congrArg Prod.fst h)
+  have hAA : A - A = univ := by
+    ext z
+    simp only [mem_univ, iff_true]
+    rw [Finset.mem_sub]
+    by_cases hz : z = (1, 1)
+    · refine ⟨(1, 0), ?_, (0, 1), ?_, ?_⟩
+      · exact Finset.mem_filter.mpr ⟨mem_univ _, fun h => zero_ne_one (congrArg Prod.snd h)⟩
+      · exact Finset.mem_filter.mpr ⟨mem_univ _, fun h => zero_ne_one (congrArg Prod.fst h)⟩
+      · rw [hz]
+        push_cast at h2
+        ext
+        · simp
+        · show (0 : ZMod (single 2 1).m) - 1 = 1
+          linear_combination -h2
+    · exact ⟨z, Finset.mem_filter.mpr ⟨mem_univ _, hz⟩, 0, Finset.mem_filter.mpr ⟨mem_univ _, h01⟩,
+        sub_zero z⟩
+  rw [hAA]
+  exact mu_univ ρ
 
 /-- Table, row 4: `3ℤ + iℤ`, `A = {0, i, 2i}` modulo `3`: `μ_3(A - A) = 5/9`. -/
 theorem ex_3Z_add_iZ (ρ : (single 3 1).Roots) :
@@ -1544,8 +2237,78 @@ theorem ex_5Z_add_iZ (ρ : (single 5 1).Roots) :
 theorem ex_two_classes_mod_two_add_i (ρ : (single 5 1).Roots) :
     let A : Finset (single 5 1).Om := univ.filter fun z => z.1 - 2 * z.2 = 0 ∨ z.1 - 2 * z.2 = 1
     mu ρ (A - A) = 1 := by
-  -- PART-II: ds:sec:examples, row 6; a count in (ℤ/5^K)² for all K (split prime), not done
-  sorry
+  intro A
+  rw [← mu_univ ρ]
+  unfold mu nuNorm
+  refine iInf_congr fun j => ?_
+  suffices himg : (lift (single 5 1).L (single 5 1).k j ((A - A).image (crt ρ))).image
+      (normL (single 5 1).L _) = (lift (single 5 1).L (single 5 1).k j
+        ((univ : Finset (single 5 1).Om).image (crt ρ))).image (normL (single 5 1).L _) by
+    rw [himg]
+  apply Finset.Subset.antisymm
+  · exact Finset.image_subset_image fun x _ => (mem_lift _ _ _ _ _).mpr
+      (Finset.mem_image.mpr ⟨(crt ρ).symm _, mem_univ _, AddEquiv.apply_symm_apply _ _⟩)
+  · intro t _
+    rw [Finset.mem_image]
+    have hι : PadicInt.toZModPow 1 (ρ.ι 0) = 2 ∨ PadicInt.toZModPow 1 (ρ.ι 0) = 3 := by
+      have h := congrArg (PadicInt.toZModPow 1) (ρ.sq 0 (by decide))
+      rw [map_pow, map_neg, map_one] at h
+      revert h
+      generalize PadicInt.toZModPow 1 (ρ.ι 0) = y
+      revert y
+      change ∀ y : ZMod (5 ^ 1), y ^ 2 = -1 → y = 2 ∨ y = 3
+      decide
+    have hk : ∀ i, ((single 5 1).L i).kind = .split := fun i => by simp [gaussKind, single]
+    -- it is enough to find `x` above a class `z` with `z.1 - 2 z.2 = 1` and with norm `t`
+    suffices h : ∃ x : Lam (single 5 1).L (fun i => (single 5 1).k i + j),
+        (∀ i, ((locInv 5 (ρ.ι i) 1 (red (single 5 1).L (single 5 1).k j x i)).1
+          - 2 * (locInv 5 (ρ.ι i) 1 (red (single 5 1).L (single 5 1).k j x i)).2
+            : ZMod (5 ^ 1)) = 1) ∧
+        normL (single 5 1).L _ x = t by
+      obtain ⟨x, hx1, hx2⟩ := h
+      refine ⟨x, (mem_lift _ _ _ _ _).mpr ?_, hx2⟩
+      rw [Finset.mem_image]
+      refine ⟨(crt ρ).symm (red _ _ j x), ?_, AddEquiv.apply_symm_apply _ _⟩
+      have h0 : (0 : (single 5 1).Om) ∈ A := Finset.mem_filter.mpr ⟨mem_univ _, Or.inl (by simp)⟩
+      have hz : (crt ρ).symm (red _ _ j x) ∈ A := by
+        refine Finset.mem_filter.mpr ⟨mem_univ _, Or.inr ?_⟩
+        apply (single 5 1).e.injective
+        funext i
+        rw [map_sub, map_mul, map_one, map_ofNat]
+        show (single 5 1).e ((single 5 1).e.symm _) i - 2 * (single 5 1).e ((single 5 1).e.symm _) i = 1
+        rw [RingEquiv.apply_symm_apply, RingEquiv.apply_symm_apply]
+        exact hx1 i
+      have := Finset.sub_mem_sub hz h0
+      rwa [sub_zero] at this
+    rcases hι with hι | hι
+    · refine ⟨fun i => (t i, 1), fun i => ?_, ?_⟩
+      · obtain rfl : i = 0 := Subsingleton.elim _ _
+        show ((locInv 5 (ρ.ι 0) 1 (ZMod.castHom _ _ (t 0), ZMod.castHom _ _ 1)).1
+          - 2 * (locInv 5 (ρ.ι 0) 1 (ZMod.castHom _ _ (t 0), ZMod.castHom _ _ 1)).2 : ZMod (5 ^ 1)) = 1
+        unfold locInv
+        simp only [show (5 : ℕ) % 4 = 1 from rfl, ite_true, map_one]
+        have key : ∀ u y v : ZMod (5 ^ 1), v = 3 → y = 2 →
+            (u + 1) * v - 2 * ((1 - u) * v * y) = 1 := by decide
+        exact key _ _ _ (zmod_inv_eq 2 3 (by decide)) hι
+      · funext i
+        show ((single 5 1).L i).norm _ (t i, 1) = t i
+        unfold LocalFactor.norm
+        rw [hk i]
+        simp
+    · refine ⟨fun i => (1, t i), fun i => ?_, ?_⟩
+      · obtain rfl : i = 0 := Subsingleton.elim _ _
+        show ((locInv 5 (ρ.ι 0) 1 (ZMod.castHom _ _ 1, ZMod.castHom _ _ (t 0))).1
+          - 2 * (locInv 5 (ρ.ι 0) 1 (ZMod.castHom _ _ 1, ZMod.castHom _ _ (t 0))).2 : ZMod (5 ^ 1)) = 1
+        unfold locInv
+        simp only [show (5 : ℕ) % 4 = 1 from rfl, ite_true, map_one]
+        have key : ∀ u y v : ZMod (5 ^ 1), v = 3 → y = 3 →
+            (1 + u) * v - 2 * ((u - 1) * v * y) = 1 := by decide
+        exact key _ _ _ (zmod_inv_eq 2 3 (by decide)) hι
+      · funext i
+        show ((single 5 1).L i).norm _ (1, t i) = t i
+        unfold LocalFactor.norm
+        rw [hk i]
+        simp
 
 /-- Example `ds:ex:sqrt2`: `𝒪 = ℤ[√-2]`, `m = 2`, `A = {0, 1}`: `μ_2(A - A) = 1/2 = |A| / m²`,
 although `A` is not a coset of an ideal. (Compare `prop_equality_c_example` in
