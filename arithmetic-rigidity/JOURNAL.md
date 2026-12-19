@@ -28,7 +28,7 @@ lattice has n ~ (2/sqrt3) pi R^2 points and its squared distances are Loeschian 
 D ~ 0.6389 * 4R^2 / sqrt(log(4R^2)) = 0.7045 n / sqrt(log n). Hence g(k)-extremizers have
 D(P) <= (0.7045 + o(1)) n/sqrt(log n) < n/sqrt(L) for large k, and Assertion A applies to every
 sufficiently large extremizer: it would give Target 1 (algebraic) with degree <= 100 (log log 2n)^2.
-(Square-lattice disc: 0.7642 * 4/pi = 0.973, also below 1; square grid proper: 1.53, above.)
+(Square-lattice disc: 0.7642 * 4/pi = 0.973, also below 1; square grid proper: above 1, see the correction in the log of 19 Dec 01:10.)
 
 **Structure of the field [PROOF-DRAFT, easy].** Normalize 0, 1 in P, K = Q(P, conj P), F = K ∩ R.
 For z in P: |z|^2, |z-1|^2 in F give Re z in E := Q(squared-distance ratios); Im z * Im w in E for all
@@ -101,7 +101,7 @@ beats 0.7045 (or 1).
     needed for degree >= 4 (room of a factor 2.2); theta about 0.724 for Q(i) versus Q(sqrt-3).
   - Plan for phase 3: finish Document 1 (fold in the audits), independent final read, review copy;
     audit Theorem B2 and the c_K results; complete the rigorous proof of the c_K formula.
-- 19 Dec 01:15 UTC. **Phase 3 done** (notes: `journal/R-phase3-*.md`, `journal/C-phase3-subsets.md`; Document 1
+- 19 Dec 00:40 UTC. **Phase 3 done** (notes: `journal/R-phase3-*.md`, `journal/C-phase3-subsets.md`; Document 1
   revised, 41 pages).
   - Box audit (R4): Theorem B2 signed as an implication, with fixes: circumcentre statement for x in P \ S
     only; size |S| >= (1-s) c0 n with T* = T*(s) -> infinity as c -> theta c0; all constants
@@ -120,3 +120,24 @@ beats 0.7045 (or 1).
     Not enough for Target 4 (theta decays with delta). MS4 isolated as the weakest sufficient form.
     g(k-1) < g(k) is not known to us; statements are phrased with "at most k distances".
   - Plan for phase 4: independent final read of Document 1 and review copy; audit Theorem S; Document 2.
+- 19 Dec 01:10 UTC. **Phase 4 done** (notes: `journal/R-phase4-*.md`, `journal/P-audit-*.md`,
+  `journal/C-phase4-cK-theorem.md`).
+  - Document 1 passed an independent final read (10 small fixes applied; see R-phase4-doc1-final-read.md).
+    Correction to §0 above: the square grid has D sqrt(L)/n about 1.14-1.15 for m up to 6000; 1.53 is only an
+    upper bound, not the limit.
+  - First-pass referee audit of the rest of the manuscript, five readers, one per segment: §§9-11, §§12-17,
+    §§18-22, §§23-25, Part IV (§§27-33). **No error and no unrepairable gap found in any segment.**
+    Subjective per-segment "correct as written": 0.75, 0.80, 0.65, 0.85, 0.75. The distance hypothesis
+    always enters as D <= n/sqrt(L) for the current set (Cauchy–Schwarz, number of colours, points on a
+    line), never as epsilon -> 0, except for persistence on (1-o(1))n subsets (l. 6224, 7120). Claims
+    (a), (b), (c) behind Theorem B2 confirmed by the segment readers: any fixed c1 < 1; c0 = 0.9 - o(1)
+    (even 1 - 1/5770); any theta < 1. The sieve is a block-truncated Brun sieve with a large-sieve
+    remainder; the reciprocal sum uses only -zeta_K'/zeta_K(s) <= 1/(s-1) + (1/2) log D_K + O(d), no
+    zero-free region. Thresholds are astronomically large and several constants non-effective.
+    Caveat: each segment has had one reader; this is not a verification of the main theorem.
+  - Theorem S audit: correct, constant 0.10 (not 0.105), valid for delta >= 2.6e-6 explicitly; "ring of
+    integers" not "order"; Erdős–Fishburn define g(k) with exactly k distances, so "at most k" versions
+    coincide with theirs only when g(k-1) < g(k): say so. Not found in the literature (keyword search).
+  - c_K (C4): Theorems A (norms in boxes, any CM field, any ideal), B (D(M) ~ c_K n/sqrt(log n)),
+    C (every CM field other than Q(sqrt-3), Q(i) has c_K >= 1.066, all degrees, via Chevalley's genus
+    bound and Louboutin's residue bound; no g_0). [PROOF-DRAFT until reviewed.]

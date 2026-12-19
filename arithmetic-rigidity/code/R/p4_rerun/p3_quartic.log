@@ -1,0 +1,35 @@
+K = Q(zeta_12): full model sets (baseline curve); formula limit c_K = 1.5513, n ~ (pi^2/3) R^4
+  model set R = 3  (volume count 266)                            n=   267 D=    153  D sqrt(log n)/n = 1.3545
+  model set R = 4  (volume count 842)                            n=   867 D=    487  D sqrt(log n)/n = 1.4610
+  model set R = 5  (volume count 2056)                           n=  2059 D=   1137  D sqrt(log n)/n = 1.5253
+  model set R = 6  (volume count 4264)                           n=  4395 D=   2294  D sqrt(log n)/n = 1.5117
+  model set R = 7  (volume count 7899)                           n=  7947 D=   4032  D sqrt(log n)/n = 1.5204
+  model set R = 8  (volume count 13475)                          n= 13527 D=   6713  D sqrt(log n)/n = 1.5306
+  model set R = 9.5  (volume count 26796)                        n= 26941 D=  12994  D sqrt(log n)/n = 1.5405
+
+Subsets of the model set with R = 9.5:
+  sub-window |z|,|sz| <= R/sqrt2                                 n=  6685 D=   3457  D sqrt(log n)/n = 1.5347   ratio to M-curve at same n: 1.011
+  unbalanced sub-window |z| <= R, |sz| <= R/2                    n=  6697 D=   3411  D sqrt(log n)/n = 1.5117   ratio to M-curve at same n: 0.996
+  ideal above 13: a0+2a1+4a2+8a3 = 0 mod 13                      n=  2053 D=   1076  D sqrt(log n)/n = 1.4474   ratio to M-curve at same n: 0.949
+  ideal (1+i) (norm 4): a1=a2, a0+a3=a1 mod 2                    n=  6685 D=   3457  D sqrt(log n)/n = 1.5347   ratio to M-curve at same n: 1.011
+  ideal (2): all a_k even                                        n=  1681 D=    901  D sqrt(log n)/n = 1.4607   ratio to M-curve at same n: 0.967
+  random subset density 1/2                                      n= 13598 D=  12994  D sqrt(log n)/n = 2.9480   ratio to M-curve at same n: 1.926
+  non-ideal sublattice Z[w] + 2i Z[w] (a1, a3 even)              n=  6781 D=   5599  D sqrt(log n)/n = 2.4524   ratio to M-curve at same n: 1.615
+  non-ideal sublattice Z[i] + 2w Z[i] (a1 even, a2 even)         n=  6749 D=   8084  D sqrt(log n)/n = 3.5567   ratio to M-curve at same n: 2.343
+  union of two cosets of the ideal above 13                      n=  4127 D=  12647  D sqrt(log n)/n = 8.8421   ratio to M-curve at same n: 5.845
+  half window Re z >= 0                                          n= 13471 D=  12650  D sqrt(log n)/n = 2.8956   ratio to M-curve at same n: 1.892
+  N(z) totally small: |z|^2 + |sz|^2 <= R^2 (ball window)        n= 13429 D=   6473  D sqrt(log n)/n = 1.4861   ratio to M-curve at same n: 0.971
+
+Subfield sets and their thickenings (not of positive density in a model set; compare with c_0 = 0.7045):
+  A = Z[w]-disc radius 20 (subfield set, a1 = a3 = 0)            n=  1459 D=    422  D sqrt(log n)/n = 0.7807
+  A + i B, B = Z[w]-disc radius 1 (7 points)                     n= 10213 D=   9107  D sqrt(log n)/n = 2.7093
+  A + i B, B = Z[w]-disc radius 2 (19 points)                    n= 27721 D=  27864  D sqrt(log n)/n = 3.2149
+  A + i B, B = Z[w]-disc radius 3 (37 points)                    n= 53983 D=  55582  D sqrt(log n)/n = 3.3987
+  A + i{0,1}                                                     n=  2918 D=   3336  D sqrt(log n)/n = 3.2293
+  A + 3i{0,1,w',1+w'} (sparse thickening)                        n=  5836 D=   6196  D sqrt(log n)/n = 3.1264
+  A = Z[w]-disc radius 40 (subfield set, a1 = a3 = 0)            n=  5815 D=   1512  D sqrt(log n)/n = 0.7655
+  A + i B, B = Z[w]-disc radius 1 (7 points)                     n= 40705 D=  36272  D sqrt(log n)/n = 2.9031
+  A + i B, B = Z[w]-disc radius 2 (19 points)                    n=110485 D= 113184  D sqrt(log n)/n = 3.4910
+  A + i B, B = Z[w]-disc radius 3 (37 points)                    n=215155 D= 230231  D sqrt(log n)/n = 3.7497
+  A + i{0,1}                                                     n= 11630 D=  13137  D sqrt(log n)/n = 3.4561
+  A + 3i{0,1,w',1+w'} (sparse thickening)                        n= 23260 D=  24655  D sqrt(log n)/n = 3.3611

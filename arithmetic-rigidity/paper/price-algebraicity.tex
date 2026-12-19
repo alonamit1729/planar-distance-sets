@@ -163,7 +163,7 @@ Section~\ref{sec:audit}.
 (A, C; reviewed by R and \Rthree). The entropy obstruction (Sections 3 and 4 of
 \cite{price}) and its use in Section~8.7 were re-derived by A and, independently, by
 \Rtwo; its compactness argument and the measure-theoretic parts of its rigidity lemma were
-verified by \Rtwo{} alone. No error was found anywhere.
+verified by \Rtwo{} alone. No error was found in any part that was read.
 \item \emph{What remains.} Sections 5 to 8.6 of \cite{price} rest on a single reading (B),
 which verified some steps and found others only plausible; the bookkeeping of its Sections
 7.3 and 7.4 was audited by nobody. The threshold $n_0$ and the constant of the entropy
@@ -204,7 +204,9 @@ So Assertion~A says nothing about any set one could write down or compute with.
 It does not bound the degree by a constant; it gives no information on the discriminant of
 $F$, on denominators, or on the shape of $P$ inside $F$; it does not say that $F$ is a CM
 field; and it says nothing when $D(P)>n/\sqrt L$, for instance for the $m\times m$ square
-grid, where $D\sqrt L/n\to 1.53$, or for sets with $D(P)\asymp n$ such as regular polygons
+grid, where $D\sqrt L/n$ lies between $1.13$ and $1.16$ for $100\le m\le6000$ (computed for
+this review; the upper limit is at most $2\cdot0.7642=1.53$, by Landau's count \cite{landau}
+of the sums of two squares up to $2n$, and we did not determine the limit), or for sets with $D(P)\asymp n$ such as regular polygons
 (degree $\varphi(n)$) or discs in a lattice $\Z+\Z\tau$ with transcendental $\tau$
 (transcendental coordinates, $D(P)\le(2+o(1))n$). No hypothesis of the form $D(P)\le Cn$
 with $C>\frac12$ can give algebraicity (Remark~\ref{rem:lattice}); the saving of a factor
@@ -220,11 +222,11 @@ fields) are the subject of the second document of this project and are not treat
 
 The manuscript reduces its main theorem to four assertions A, B, C, D. Assertion~A turns a
 set with few distances into a subset of a number field of slowly growing degree. Assertions
-B and C place most of the points in a ``box'' in the Minkowski space of that field and
-shrink the parameters of the box; Assertion~D is a sieve count in a box. We examine only
+B and C place a positive proportion of the points in a ``box'' in the Minkowski space of
+that field and then improve the parameter of the box while keeping most of these points; Assertion~D is a sieve count in a box. We examine only
 Assertion~A. It is logically the first step and does not use the later parts. The same
 entropy obstruction (Proposition~\ref{prop:graphs} below) is used a second time in
-Section~28 of \cite{price}, inside a box, where it gives a degree bound
+Section~29 of \cite{price}, inside a box, where it gives a degree bound
 $\ll\log T$ for a box of parameter $T$. We did not examine that section.
 
 \subsection{Why it matters for the Erd\H{o}s--Fishburn problem}\label{sub:ef}
@@ -546,8 +548,11 @@ $w\ge0$,
 (Apply Gibbs to $p$ and the probability $w\,q/\E_qw$.)
 
 \emph{Chain rule:} $\KL(p_{XY}\Vert q_{XY})=\KL(p_X\Vert q_X)+\E_{p_X}\KL(p_{Y\mid X}\Vert
-q_{Y\mid X})$. \emph{Data processing:} applying the same map or the same random kernel to
-$p$ and $q$ does not increase $\KL$ \cite[Section~2.8 and Theorem~2.6.3]{cover-thomas}.
+q_{Y\mid X})$ \cite[Theorem~2.5.3]{cover-thomas}. \emph{Data processing:} applying the same
+map or the same random kernel to $p$ and $q$ does not increase $\KL$. (Let $Y$ be the
+output; the chain rule in the two orders gives $\KL(p_{XY}\Vert q_{XY})=\KL(p_X\Vert q_X)$,
+because the kernel is the same, and $\KL(p_{XY}\Vert q_{XY})\ge\KL(p_Y\Vert q_Y)$. Compare
+\cite[Section~2.8]{cover-thomas} for mutual information.)
 \emph{Pinsker's inequality:} the total variation distance between probabilities satisfies
 $\|p-q\|_{\mathrm{TV}}\le\sqrt{\KL(p\Vert q)/2}$.
 
@@ -657,12 +662,13 @@ $P\subset E$ and $F\subseteq E$.
 For a large extremal set, $2D(P)\le1.41\,n/\sqrt{\log n}$ by Proposition~\ref{prop:ef}.
 Corollary~\ref{cor:robust} then says that any subset containing a fraction
 $1.5/\sqrt{\log n}$ of the points already generates the (conjugation-closed) field of the
-whole set. This holds for every $n$ and uses nothing from the manuscript.
+whole set, once the set is normalized by two points of the subset.
+Corollary~\ref{cor:robust} itself holds for every $n$ and uses nothing from the manuscript.
 
 \subsection{Rich $E$-lines}
 
 \begin{lemma}\label{lem:rich-lines}
-\Sproved{} given Theorem~\ref{thm:ST}. There is an absolute constant $C_1$ with the
+\Sproved{} given Theorem~\ref{thm:ST}. There is an absolute constant $C_1\ge1$ with the
 following property. Let $P\subset\C$ have $n$ points and let $E\subset\C$ be a subfield.
 For $j\ge2$, the number of affine $E$-lines containing at least $j$ points of $P$ is at
 most $C_1(n^2/j^3+n/j)$. Consequently, if every affine $E$-line contains at most $T$
@@ -674,7 +680,7 @@ an affine $E$-line containing more than $J$ points of $P$ is at most $8C_1(n^2/J
 Fix $p_0\in P$ and let $V_E\subset\C$ be the $E$-vector space spanned by the differences
 $p-p_0$, of finite dimension $m$. Every affine $E$-line through two points of $P$ lies in
 $p_0+V_E$ and is an affine line of this $m$-dimensional affine space over $E$. If $m=1$
-there is one such line and the claim is clear. Let $m\ge2$ and choose a basis, so that
+there is one such line and the claim is clear, since $j\le n$. Let $m\ge2$ and choose a basis, so that
 $P$ becomes a subset of $E^m\subset\C^m$. Three points of $E^m$ are collinear over $E$ if
 and only if they are collinear over $\C$, because collinearity is the vanishing of the
 $2\times2$ minors of the matrix of two difference vectors. A generic $\C$-linear map
@@ -703,7 +709,7 @@ $4C_1(2n^2/J+2nT)$.
 
 \begin{theorem}[Generation by multipliers of rich motions]\label{thm:field}
 \Sproved{} given Theorems~\ref{thm:GK} and~\ref{thm:ST}. There is an absolute constant
-$C_2\ge1$ with the following property. Let $P\subset\C$ be a normalized $n$-point set,
+$C_2\ge2$ with the following property. Let $P\subset\C$ be a normalized $n$-point set,
 $F=\Q(P)$, and let $K\ge2$ be a real number. If
 \begin{equation}\label{eq:field-hyp}
     D(P)\ \le\ \frac{n}{C_2\log(2K)} ,
@@ -742,7 +748,7 @@ $D(P)\ge n/\big(16(64C_1+8C_{\mathrm{GK}}\log 2K)\big)$. This contradicts
 \eqref{eq:field-hyp} if $C_2>16(64C_1/\log4+8C_{\mathrm{GK}})$. Hence $E=F$.
 
 Finally, if $F\subset\R$ then $P$ is collinear and $D(P)\ge n-1\ge n/2$, contradicting
-\eqref{eq:field-hyp}.
+\eqref{eq:field-hyp}, since $C_2\log(2K)\ge2\log4>2$.
 \end{proof}
 
 \begin{remark}[Relation to the manuscript; minimal hypotheses]\label{rem:field}
@@ -1514,7 +1520,7 @@ This is Section~4 of \cite{price} \src{l.~1470--1769}. It combines Sections
 
 Let $\Pi$ be a law on comparisons with middle-range motions ($K_0=\exp(L^{0.15})$) and
 cost at most $A$ in the sense of \eqref{eq:cost}, and let $S\subseteq P$ contain all
-endpoints used by $\Pi$. Let $Q,V$ be real parameters and $r,J$ integers with
+endpoints used by $\Pi$. Let $Q,V,J$ be real parameters and $r$ an integer with
 \begin{equation}\label{eq:params}
    Q^{30}\le V\le L^{0.08},\qquad r\le10\,Q^2,\qquad Q^{12}\le J\le2Q^{12}.
 \end{equation}
@@ -1542,7 +1548,7 @@ for $a\in S_g^*$
 \]
 with constants $b_{g,i}$ and real-linear maps $A_{g,i}$.
 \item[(H3)] \emph{Full entropy between two scales.} There are two nested cubic grids on
-$\R^{2d}$ of sides $e^{J}$ and $e^{-J}$; let $C_+$, $C_-$ be the cells containing
+$\R^{2d}$ of sides $e^{J}$ and $e^{-J}$, with $e^{J}$ a power of two; let $C_+$, $C_-$ be the cells containing
 $Z=Z_a$ for the random first match $a$. The probability that $Z$ is within $e^{J/2}$ of the
 boundary of its coarse cell is at most $e^{-J/4}$. There is a finite-valued function
 $V_0=V_0(g)$ that determines $T_g$ up to $O(e^{-J})$ in projector norm, and
@@ -1847,9 +1853,9 @@ addition enters a problem about distances. The ``popular sums'' proposition of t
 manuscript's Section~5 \Sverified{} (B) converts it into: after discarding few points, the
 set $X$ of occupied grid cells has small doubling, $|X-X|\le T^{O(1)}|X|$, and all cells
 have comparable populations. No Balog--Szemer\'edi--Gowers theorem is used. The hypothesis
-$D(P)\le n/\sqrt L$ enters here, and everywhere in this half, in one way: by
-Lemma~\ref{lem:pi0}(iii),(iv), a family of $\epsilon n^2$ segments has at least
-$\epsilon^2n^3\sqrt L$ comparisons among its members, so any family of segments whose
+$D(P)\le n/\sqrt L$ enters here, and everywhere in this half, in one way: by the
+Cauchy--Schwarz inequality, as in \eqref{eq:CS}, a family of $\epsilon n^2$ segments has at
+least $\epsilon^2n^3\sqrt L$ comparisons among its members, so any family of segments whose
 internal comparisons can be bounded by $n^3L^{1/2-c}$ is small.
 
 \subsection{One coordinate, then many}
@@ -2129,8 +2135,8 @@ middle-range comparisons, that is, a lower bound $\cQ(P)\gg n^3L$ for the set at
 Lattice sets have this, but it is not known for a general set with $D(P)\le n/\sqrt L$:
 the hypothesis yields only $\cQ(P)\ge n^3\sqrt L\,(1-o(1))$, by \eqref{eq:CS}. Since
 every law on comparisons has cost $A\ge\log(n^3L/\cQ(P))$, the cost that the method can
-guarantee is $\frac12W+O(1)$ and nothing smaller. This lower bound
-$A\ge\frac12W-O(1)$ is the floor of the method: the budget inequality
+guarantee from the hypothesis is $\frac12W+O(1)$ and nothing smaller. This guaranteed
+value is the floor of the method as it stands: the budget inequality
 \eqref{eq:budget} then allows a number of blocks proportional to $W$, so
 Proposition~\ref{prop:CW} is the end of this road, whatever the value of $C_*$. Changing
 the constant in the hypothesis changes $A$ by $O(1)$ only.
@@ -2138,7 +2144,7 @@ the constant in the hypothesis changes $A$ by $O(1)$ only.
 with losses that are powers of $L$, which keeps $\log V\gtrsim\log W$.
 \end{enumerate}
 In the manuscript, bounded-type degree bounds appear only after a box has been found
-(Section~28 of \cite{price}: degree $\ll\log T$ in a box of parameter $T$) \Snot.
+(Section~29 of \cite{price}: degree $\ll\log T$ in a box of parameter $T$) \Snot.
 
 \emph{A cruder entropy inequality cannot replace the sharp one.} The contradiction compares
 $s\ge\frac12h+\Sigma-O(A+\log V)$ with $s\le\frac12h+\Sigma+\frac12\sum I_i-c_\beta r$,
