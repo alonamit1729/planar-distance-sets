@@ -336,3 +336,19 @@ referee report by ChatGPT on the four drafts (text in `sources/chatgpt-referee-r
   `cache.mathlib.org` allowed by Alon). The deductions of Theorem D and Corollary E from
   the inputs are machine-checked; Price, Goel and the paper's long proofs are `sorry` with
   tags; see `lean/README.md`.
+
+## Phase 23 (19 Dec, 12:10 to 13:30 UTC): Lean, Theorem C and Goel
+
+- `lean/PriceDeduction.lean`: Theorem C deduced from the Price hypothesis, no `sorry`.
+  `Constants.lean`: `0 < c_tri < c_sq < 1.066` proved.
+- Goel's Lean library (Apache-2.0, commit d90cd7f of v3) is a pinned lake dependency; it
+  builds unchanged under our versions. Never run `lake update` (it pulls his older pins).
+  His library proves Theorem 4.10 from his Propositions 3.9, 4.5 and Theorem 6.1 from the
+  projection data of Theorems 5.2, 5.6.
+- `GoelBridge.lean`: our `GoelHypothesis` from those inputs. `GoelEveryPoint.lean`
+  (2,699 lines): Goel's Theorem 5.2 proved in full; no gap found in his printed proof.
+- Remaining `sorry`s (7): Price (2: `price_P1`, `price_P2_P3`), Price as modified by Goel
+  (1: `goel_inputs_a`, his Propositions 3.9 and 4.5), Goel (1: `goel_input_56`, tail bounds
+  of his Theorem 5.6; needs Mertens-type estimates for prime ideals, not in Mathlib), our
+  Parts II to IV (3).
+- PRs 4 and 5 merged to main (Alon: merge directly).
