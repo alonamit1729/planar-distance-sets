@@ -1,0 +1,5 @@
+import ArithmeticRigidity.Defs
+import ArithmeticRigidity.Inputs
+import ArithmeticRigidity.Geometry
+import ArithmeticRigidity.Main
+import ArithmeticRigidity.ErdosFishburn
