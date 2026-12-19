@@ -63,11 +63,16 @@ Lean (`Constants.lean`); they are no longer part of the `Gap` input.
   `partII_main_eisenstein`, both `sorry`); proved: it implies the `DenseSubsetBound` instances at
   `ℚ(i)` and `ℚ(ω)` (`denseSubsetBound_at_Qi_Qω`), the boxes of these fields are the lattice discs,
   and the elementary facts of Section 2. Lemmas `ds:lem:red` and `ds:lem:HR` are stated only.
-- `NormKneser.lean`: Section 3. Definitions level by level (finite quotients). Proved: the induction
-  of the norm Kneser inequality `ds:thm:NK`, the split local count, parts of the equality statement.
-  Open (tagged `PART-II`): the local counts of norms modulo `p^K` at inert and ramified primes
-  (`lem_local_a`, `lem_local_b`, `lem_local_c`), the remaining equality cases, and the archimedean
-  inequality (needs Brunn–Minkowski, not in Mathlib).
+- `NormKneser.lean`, `NormKneserAux.lean`: Section 3. Definitions level by level (finite quotients).
+  Proved with no `sorry`: the local counts of norms modulo `p^K` (`lem_local_a`, `lem_local_b`,
+  `lem_local_c`, `lem_L`) and the norm Kneser inequality `thm_NK`, `cor_NK`. Open: the pushforward
+  form `lem_local_b_pushforward`, and the archimedean inequality `lem_Linf` (needs Brunn–Minkowski,
+  not in Mathlib).
+- `Equality.lean`: the equality cases of Section 3 under primed names; five of seven proved
+  (the unprimed statements in `NormKneser.lean` are still `sorry` and are to be rewired).
+- `LocalGlobal.lean`: Section 4 for `ℤ[i]`. Proved: the CRT identification of `𝒪/m` with the product
+  of local levels, the local conditions for norms, `thm_P_ge`. Stated with `sorry`: the analytic
+  parts of the local-global theorem (Hecke ray classes, Delange, Halberstam–Richert) and the examples.
 
 Still to do, with the Mathlib gaps: Section 4 (norms in progressions: Tauberian theorem with
 characters), the counting function of norms (Landau, Halberstam–Richert), Section 5 (fundamental

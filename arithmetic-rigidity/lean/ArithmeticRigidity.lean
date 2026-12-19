@@ -10,3 +10,5 @@ import ArithmeticRigidity.GoelBridge
 import ArithmeticRigidity.GoelEveryPoint
 import ArithmeticRigidity.PartII.Reduction
 import ArithmeticRigidity.PartII.NormKneser
+import ArithmeticRigidity.PartII.Equality
+import ArithmeticRigidity.PartII.LocalGlobal

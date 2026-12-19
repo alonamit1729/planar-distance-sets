@@ -352,3 +352,12 @@ referee report by ChatGPT on the four drafts (text in `sources/chatgpt-referee-r
   of his Theorem 5.6; needs Mertens-type estimates for prime ideals, not in Mathlib), our
   Parts II to IV (3).
 - PRs 4 and 5 merged to main (Alon: merge directly).
+
+## Phase 24 (19 Dec, 17:00 to 17:55 UTC): Lean, Part II started
+
+Alon chose our Part II over Goel's Theorem 5.6. `lean/ArithmeticRigidity/PartII/`:
+Reduction (main statement, link to the inputs, Section 2 elementary facts), NormKneser +
+NormKneserAux (Section 3: norm Kneser inequality proved in full), Equality (5 of 7 cases),
+LocalGlobal (Section 4 for Z[i]: algebra proved, analysis stated). No false statement of the
+paper found; one proof gap noted in `ds:prop:equality`(b) (openness of N^{-1}(N(H)) needs an
+argument), recorded in the ISSUES block of NormKneser.lean. About 10,500 lines of Lean in total.

@@ -1,4 +1,5 @@
 import Mathlib
+import ArithmeticRigidity.PartII.NormKneserAux
 
 /-!
 # Part II, Section 3: local norm types, the measure, and the norm Kneser inequality
@@ -27,8 +28,9 @@ weights), with the two properties `TwoSet` (Lemma `ds:lem:L`) and `OneSet` (Theo
 
 ## Statements (paper label → Lean name)
 
-* `ds:lem:local` → `lem_local_a_split` (proved), `lem_local_a`, `lem_local_b`,
-  `lem_local_b_pushforward`, `lem_local_c` (sorry), `lem_local_b_consequence` (from `lem_local_b`).
+* `ds:lem:local` → `lem_local_a_split`, `lem_local_a`, `lem_local_b` (= `fibre_bound`),
+  `lem_local_c`, `lem_local_b_consequence` (all proved; the counting of solutions of quadratic
+  congruences modulo `p^K` is in `NormKneserAux.lean`), `lem_local_b_pushforward` (sorry).
 * `ds:lem:L` → `LocalFactor.lem_L`; the split case is proved in full (`split_card`, for any finite
   ring whose divisibility is total), the inert and ramified cases from `lem_local_b`.
 * `ds:thm:NK` → `thm_NK_level` (every level), `thm_NK` (with `ν` as an infimum); the induction is
@@ -709,24 +711,116 @@ theorem lem_local_a_split (h : L.kind = .split) (K : ℕ) : Function.Surjective 
   refine ⟨(s, 1), ?_⟩
   simp [norm, h]
 
+/-- The bound of Lemma `ds:lem:local`(b) (see `lem_local_b`), placed here because
+`lem_local_a` uses it. The counting is done in `NormKneserAux.lean` (`inert_fibre_bound`,
+`ramified_fibre_bound`). -/
+theorem fibre_bound (hv : L.Valid) (h : L.kind ≠ .split) (K : ℕ) (s : ZMod (L.p ^ K)) :
+    ((univ.filter fun z => L.norm K z = s).card : ℝ) * L.density ≤ (L.p : ℝ) ^ K := by
+  have hp0 : (0 : ℝ) < L.p := by exact_mod_cast L.hp.out.pos
+  have hk : L.kind = .inert ∨ L.kind = .ramified := by
+    cases hkk : L.kind <;> simp_all
+  have e : (univ.filter fun z => L.norm K z = s) = univ.filter fun z : ZMod (L.p ^ K) × ZMod (L.p ^ K) =>
+      z.1 ^ 2 + (L.t : ZMod (L.p ^ K)) * z.1 * z.2 + (L.n : ZMod (L.p ^ K)) * z.2 ^ 2 = s := by
+    refine Finset.filter_congr fun z _ => ?_
+    rcases hk with hk | hk <;> simp only [norm, hk]
+  rw [e]
+  rcases hk with hk | hk
+  · have hv' : ∀ x : ZMod L.p, x ^ 2 - (L.t : ZMod L.p) * x + (L.n : ZMod L.p) ≠ 0 := by
+      simpa only [Valid, hk] using hv
+    have key := NormKneserAux.inert_fibre_bound L.p L.t L.n hv' K s
+    have key' : (L.p : ℝ) * ((univ.filter fun z : ZMod (L.p ^ K) × ZMod (L.p ^ K) =>
+        z.1 ^ 2 + (L.t : ZMod (L.p ^ K)) * z.1 * z.2 + (L.n : ZMod (L.p ^ K)) * z.2 ^ 2 = s).card : ℝ)
+        ≤ ((L.p : ℝ) + 1) * (L.p : ℝ) ^ K := by exact_mod_cast key
+    have hd : L.density = (L.p : ℝ) / (L.p + 1) := by simp only [density, hk]
+    rw [hd, ← mul_div_assoc, div_le_iff₀ (by positivity)]
+    linarith
+  · obtain ⟨c, h1, h2, h3⟩ : ∃ c : ℤ, (L.p : ℤ) ∣ 2 * c - L.t ∧ (L.p : ℤ) ∣ c ^ 2 - L.t * c + L.n ∧
+        ¬ (L.p : ℤ) ^ 2 ∣ c ^ 2 - L.t * c + L.n := by
+      simpa only [Valid, hk] using hv
+    have key := NormKneserAux.ramified_fibre_bound L.p L.t L.n c h1 h2 h3 K s
+    have key' : ((univ.filter fun z : ZMod (L.p ^ K) × ZMod (L.p ^ K) =>
+        z.1 ^ 2 + (L.t : ZMod (L.p ^ K)) * z.1 * z.2 + (L.n : ZMod (L.p ^ K)) * z.2 ^ 2 = s).card : ℝ)
+        ≤ 2 * (L.p : ℝ) ^ K := by exact_mod_cast key
+    have hd : L.density = 1 / 2 := by simp only [density, hk]
+    rw [hd]
+    linarith
+
 /-- Lemma `ds:lem:local`(a): `λ(N(Λ))` is `1`, `p/(p+1)`, `1/2` in the split, inert, ramified
 case. As `N(Λ)` is closed, `λ(N(Λ))` is the limit of `#(N(Λ) mod p^K) / p^K`; the statement
 gives this with an explicit error term. -/
 theorem lem_local_a (hv : L.Valid) (K : ℕ) :
     L.density * (L.p : ℝ) ^ K ≤ (univ.image (L.norm K)).card ∧
       ((univ.image (L.norm K)).card : ℝ) ≤ L.density * (L.p : ℝ) ^ K + 2 := by
-  -- PART-II: ds:lem:local (a), counting the norms modulo p^K (inert and ramified: structure of
-  -- the unit group of Λ/p^K, index of the norm group) is not formalized
-  sorry
+  -- The lower bound follows from the bound for the fibres (`fibre_bound`); the upper bounds are
+  -- `NormKneserAux.inert_image_bound`, `NormKneserAux.ramified_image_bound`.
+  have hp0 : (0 : ℝ) < L.p := by exact_mod_cast L.hp.out.pos
+  have hpK : (0 : ℝ) < (L.p : ℝ) ^ K := by positivity
+  have hd0 := L.density_pos
+  by_cases h : L.kind = .split
+  · have himg : univ.image (L.norm K) = univ :=
+      Finset.image_univ_of_surjective (L.lem_local_a_split h K)
+    have hdens : L.density = 1 := by simp [density, h]
+    rw [himg, hdens, Finset.card_univ, ZMod.card]
+    push_cast
+    constructor <;> linarith
+  refine ⟨?_, ?_⟩
+  · have hsum : (univ : Finset (ZMod (L.p ^ K) × ZMod (L.p ^ K))).card
+        = ∑ t ∈ univ.image (L.norm K), (univ.filter fun z => L.norm K z = t).card :=
+      Finset.card_eq_sum_card_image _ _
+    have hcard : ((univ : Finset (ZMod (L.p ^ K) × ZMod (L.p ^ K))).card : ℝ)
+        = (L.p : ℝ) ^ K * (L.p : ℝ) ^ K := by
+      rw [Finset.card_univ, Fintype.card_prod, ZMod.card]; push_cast; ring
+    have hle : ((univ : Finset (ZMod (L.p ^ K) × ZMod (L.p ^ K))).card : ℝ) * L.density
+        ≤ ((univ.image (L.norm K)).card : ℝ) * (L.p : ℝ) ^ K := by
+      rw [hsum]
+      push_cast
+      rw [Finset.sum_mul, ← nsmul_eq_mul, ← Finset.sum_const]
+      exact Finset.sum_le_sum fun t _ => L.fibre_bound hv h K t
+    rw [hcard] at hle
+    have : (L.p : ℝ) ^ K * (L.density * (L.p : ℝ) ^ K)
+        ≤ (L.p : ℝ) ^ K * ((univ.image (L.norm K)).card : ℝ) := by linarith
+    exact le_of_mul_le_mul_left this hpK
+  · have hk : L.kind = .inert ∨ L.kind = .ramified := by
+      cases hkk : L.kind <;> simp_all
+    have e : univ.image (L.norm K) = univ.image fun z : ZMod (L.p ^ K) × ZMod (L.p ^ K) =>
+        z.1 ^ 2 + (L.t : ZMod (L.p ^ K)) * z.1 * z.2 + (L.n : ZMod (L.p ^ K)) * z.2 ^ 2 := by
+      refine Finset.image_congr fun z _ => ?_
+      rcases hk with hk | hk <;> simp only [norm, hk]
+    rw [e]
+    rcases hk with hk | hk
+    · have hv' : ∀ x : ZMod L.p, x ^ 2 - (L.t : ZMod L.p) * x + (L.n : ZMod L.p) ≠ 0 := by
+        simpa only [Valid, hk] using hv
+      have key := NormKneserAux.inert_image_bound L.p L.t L.n hv' K
+      have key' : ((L.p : ℝ) + 1) * ((univ.image fun z : ZMod (L.p ^ K) × ZMod (L.p ^ K) =>
+          z.1 ^ 2 + (L.t : ZMod (L.p ^ K)) * z.1 * z.2 + (L.n : ZMod (L.p ^ K)) * z.2 ^ 2).card : ℝ)
+          ≤ (L.p : ℝ) ^ (K + 1) + ((L.p : ℝ) + 1) := by exact_mod_cast key
+      have hd : L.density = (L.p : ℝ) / (L.p + 1) := by simp only [density, hk]
+      have hq : L.density * (L.p : ℝ) ^ K = (L.p : ℝ) ^ (K + 1) / (L.p + 1) := by
+        rw [hd, pow_succ]; ring
+      rw [hq]
+      have : ((univ.image fun z : ZMod (L.p ^ K) × ZMod (L.p ^ K) =>
+          z.1 ^ 2 + (L.t : ZMod (L.p ^ K)) * z.1 * z.2 + (L.n : ZMod (L.p ^ K)) * z.2 ^ 2).card : ℝ)
+          ≤ (L.p : ℝ) ^ (K + 1) / (L.p + 1) + 1 := by
+        rw [← sub_le_iff_le_add, le_div_iff₀ (by positivity)]
+        linarith
+      linarith
+    · obtain ⟨c, h1, h2, h3⟩ : ∃ c : ℤ, (L.p : ℤ) ∣ 2 * c - L.t ∧ (L.p : ℤ) ∣ c ^ 2 - L.t * c + L.n ∧
+          ¬ (L.p : ℤ) ^ 2 ∣ c ^ 2 - L.t * c + L.n := by
+        simpa only [Valid, hk] using hv
+      have key := NormKneserAux.ramified_image_bound L.p L.t L.n c h1 h2 h3 K
+      have key' : 2 * ((univ.image fun z : ZMod (L.p ^ K) × ZMod (L.p ^ K) =>
+          z.1 ^ 2 + (L.t : ZMod (L.p ^ K)) * z.1 * z.2 + (L.n : ZMod (L.p ^ K)) * z.2 ^ 2).card : ℝ)
+          ≤ (L.p : ℝ) ^ K + 4 := by exact_mod_cast key
+      have hd : L.density = 1 / 2 := by simp only [density, hk]
+      rw [hd]
+      linarith
 
 /-- Lemma `ds:lem:local`(b), the bound that is used: in the inert and the ramified case every
 fibre of the norm `Λ/p^K → ℤ/p^K` has at most `p^K / λ(N(Λ))` elements. (Equivalent to
 `ν(N(Z)) ≥ |Z|` for all compact `Z`, see `lem_local_b_consequence`.) -/
 theorem lem_local_b (hv : L.Valid) (h : L.kind ≠ .split) (K : ℕ) (s : ZMod (L.p ^ K)) :
     ((univ.filter fun z => L.norm K z = s).card : ℝ) * L.density ≤ (L.p : ℝ) ^ K := by
-  -- PART-II: ds:lem:local (b), the number of solutions of a² + t·ab + n·b² = s modulo p^K
-  -- (norm onto the units for inert, index 2 for ramified) is not formalized
-  sorry
+  exact L.fibre_bound hv h K s
 
 /-- Lemma `ds:lem:local`(b), first sentence: in the inert and the ramified case the image of the
 Haar measure of `Λ` under `N` is `ν`. On a residue class `s` modulo `p^k`: the Haar measure of
@@ -738,7 +832,10 @@ theorem lem_local_b_pushforward (hv : L.Valid) (h : L.kind ≠ .split) (k : ℕ)
         fun t => (ZMod.cast t : ZMod (L.p ^ k)) = s).card : ℝ) / (L.density * (L.p : ℝ) ^ K))
       Filter.atTop
       (nhds (((univ.filter fun z => L.norm k z = s).card : ℝ) / ((L.p : ℝ) ^ k * (L.p : ℝ) ^ k))) := by
-  -- PART-II: ds:lem:local (b), the push-forward of Haar measure under the norm, not formalized
+  -- PART-II: ds:lem:local (b), the push-forward of Haar measure under the norm, not formalized.
+  -- What is missing: the exact size `p^K / λ(N(Λ))` of the nonempty fibres of the norm modulo
+  -- `p^K` over all but boundedly many values (`fibre_bound` gives only `≤`; equality fails for
+  -- `p = 2`, ramified, at the values `2^j u` with `K - j ≤ 2`), and then a squeeze.
   sorry
 
 /-- Lemma `ds:lem:local`(b), consequence: `ν(N(Z)) ≥ |Z|` in the inert and the ramified case. -/
@@ -772,8 +869,14 @@ has `(e + 1)(p - 1)p^{K-1}` elements, out of `p^{2K}`, against `λ`-weight `p^{-
 theorem lem_local_c (h : L.kind = .split) (K e : ℕ) (he : e < K) (u : (ZMod (L.p ^ K))ˣ) :
     (univ.filter fun z => L.norm K z = (L.p : ZMod (L.p ^ K)) ^ e * u).card
       = (e + 1) * (L.p - 1) * L.p ^ (K - 1) := by
-  -- PART-II: ds:lem:local (c), counting the factorisations xy = p^e u modulo p^K, not formalized
-  sorry
+  -- The counting is done in `NormKneserAux.lean` (`split_fibre_card`).
+  have hfil : (univ.filter fun z => L.norm K z = (L.p : ZMod (L.p ^ K)) ^ e * u)
+      = univ.filter fun z : ZMod (L.p ^ K) × ZMod (L.p ^ K) =>
+        z.1 * z.2 = (L.p : ZMod (L.p ^ K)) ^ e * u := by
+    refine Finset.filter_congr fun z _ => ?_
+    simp only [norm, h]
+  rw [hfil]
+  exact NormKneserAux.split_fibre_card L.p K e he u
 
 /-- Lemma `ds:lem:L` at level `K`: `ν(N(X - Y)) ≥ min(|X|, |Y|)`. The split case is proved in
 full (`split_card`); the inert and ramified cases use `lem_local_b`. -/
