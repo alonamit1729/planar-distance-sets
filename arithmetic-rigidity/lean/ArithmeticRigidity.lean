@@ -25,3 +25,9 @@ import ArithmeticRigidity.PartII.FibreSums
 import ArithmeticRigidity.PartII.Fibres
 import ArithmeticRigidity.PartII.MainProof
 import ArithmeticRigidity.PartII.Final
+import ArithmeticRigidity.PartII.Eis.Plan
+import ArithmeticRigidity.PartI.Lattice
+import ArithmeticRigidity.PartI.ExactKProof
+import ArithmeticRigidity.PartI.ExactKPaper
+import ArithmeticRigidity.PartI.TheoremDFull
+import ArithmeticRigidity.PartI.CorollaryEFull

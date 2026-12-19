@@ -424,3 +424,17 @@ Provenance; seven hand edits to Part II (`tools/edits-ds.txt`, marked v2). No th
 or hypothesis changed. Compiles with pdflatex, three passes, no errors, no undefined references.
 Package: `hexagon/arithmetic-rigidity-v2-hexagon.zip`, `hexagon/hexagon-metadata.txt` (with the
 proposed author comments).
+
+## Phase 29 (19 Dec, 21:05 to 22:35 UTC): extension; v2 corrected; Lean round seven
+
+Alon extended the campaign to 20 Dec 22:45 UTC (continue the Lean formalization, assuming Price)
+and reset the usage limit. v2 package corrected after an independent reading (PR 13). Lean:
+`mainTheoremGauss_of_literature` (Part II for Z[i] from ten classical statements only); Part I
+statements (exact-k lemma from Bernays, full Theorem D and Corollary E deductions); Z[omega]
+port of Sections 2 to 6. Paper findings: (1) the list of changes for Z[omega] omits the box
+count `ds:eq:boxcount` of Section 7, which for the triangular lattice has rows sqrt(3)/2 apart
+(the conclusion stands with the normalisation already listed); (2) Lemma `qr:lem:exactk` is
+"unconditional" only in the sense of not using Price or Goel: its Step 5 uses Bernays's theorem;
+(3) Lean proofs of the two type I estimates and of Step 6 of Proposition F follow different
+routes from the paper (good/bad split instead of packing and dyadic summation; induction over
+primes for the complete sum; orbit argument with explicit Hilbert 90).
