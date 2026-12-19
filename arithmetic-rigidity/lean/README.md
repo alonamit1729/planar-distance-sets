@@ -86,5 +86,17 @@ Lean (`Constants.lean`); they are no longer part of the `Gap` input.
   `step1_Hk_tendsto`, `step2_muhat`. Two `sorry`s: `step0_le` (a weak limit is at most Haar measure)
   and `step1_transfer`; both need `[Ô : MÔ] = M²` and lattice-point counts in boxes.
 
+State after round four (19 December, 19:20 UTC), which supersedes the per-file notes above where they
+differ: `MainProof.lean`, `MainProofAux.lean`, `MainProofCounting.lean` have no `sorry`
+(`mainTheoremGauss_of_sections` depends only on its stated hypotheses; `MainProofCounting.lean` proves
+`[Ô : MÔ] = M²` and the box counts). `LocalGlobalAnalytic.lean` and its new companions
+`LocalGlobalHecke.lean`, `LocalDensity.lean`, `GaussDensity.lean`, `LocalDensityScale.lean` have no
+`sorry`: parts (b), (c), (d) of the local-global theorem and both corollaries of Theorem P follow from
+the classical hypotheses alone. `FibresProofs.lean` (no `sorry`) proves `FibrePropsA` to `FibrePropsD`
+and reduces `PropositionN` to `NormKneserLevel` and `LemmaT` to `ClassCount` and `RegVar`, three
+bridging statements not yet connected to Sections 3 and 4. The `sorry`s still listed in
+`LocalGlobal.lean` (analytic parts) and `Fibres.lean` (fibre properties) are older direct statements
+of results now proved in these files; only four examples, `prop_F`, and the bridges are open there.
+
 Each file has an ISSUES block recording modelling choices and points where the paper had to be
 made precise.

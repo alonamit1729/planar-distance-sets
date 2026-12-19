@@ -374,3 +374,14 @@ proved, with weak compactness from Mathlib's Prokhorov theorem. `lake build` pas
 `sorry` count: FibreSums 8, Fibres 7, LocalGlobal 9, LocalGlobalAnalytic 3, MainProof 2,
 NormKneser 1, Reduction 2. No error found in the paper. Remarks: in Section 7 the L^1 forms of
 `ds:eq:starcont` and of F_k -> F suffice; "total masses bounded" needs R_j >= 1.
+
+## Phase 26 (19 Dec, 18:50 to 19:20 UTC): Lean, Part II, round four
+
+Section 7 has no `sorry` left (index [O^:MO^] = M^2, box counts, Riemann sums in
+MainProofCounting.lean). The analytic part of Section 4 is proved from the classical hypotheses
+(Hecke => Mertens for split primes; our density equals Prachar's constant; reduction to coprime
+classes). Section 6: fibre properties (a) to (d) proved; Proposition N and Lemma T reduced to
+three bridging statements. Paper remark: in the proof of `ds:lem:normsAP` the product formula
+for nu_M omits the unit factor n_0/p^{e_p}; harmless (the density of a unit class does not
+depend on the unit at split and inert primes, and at 2 the unit is 1 mod 4 when relevant), but
+the wording should be tightened. `lake build` passes; about 17,000 lines in PartII.

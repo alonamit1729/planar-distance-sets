@@ -15,6 +15,12 @@ import ArithmeticRigidity.PartII.LocalGlobal
 import ArithmeticRigidity.PartII.Classical
 import ArithmeticRigidity.PartII.LocalGlobalAnalytic
 import ArithmeticRigidity.PartII.MainProofAux
+import ArithmeticRigidity.PartII.MainProofCounting
+import ArithmeticRigidity.PartII.LocalGlobalHecke
+import ArithmeticRigidity.PartII.LocalDensity
+import ArithmeticRigidity.PartII.GaussDensity
+import ArithmeticRigidity.PartII.LocalDensityScale
+import ArithmeticRigidity.PartII.FibresProofs
 import ArithmeticRigidity.PartII.FibreSums
 import ArithmeticRigidity.PartII.Fibres
 import ArithmeticRigidity.PartII.MainProof

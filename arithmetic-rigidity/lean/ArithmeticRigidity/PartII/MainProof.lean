@@ -1,5 +1,6 @@
 import ArithmeticRigidity.PartII.FibreSums
 import ArithmeticRigidity.PartII.MainProofAux
+import ArithmeticRigidity.PartII.MainProofCounting
 import ArithmeticRigidity.PartII.Fibres
 import ArithmeticRigidity.PartII.Classical
 import ArithmeticRigidity.Constants
@@ -30,15 +31,19 @@ through Theorem E and Proposition F.
   `step0_compact` (proved: weak compactness, by Mathlib's Prokhorov theorem and the
   Lévy–Prokhorov metric, after completing `λ_j` to a probability measure by a point mass far
   away), `limit_supp` (proved: the limit is carried by `B̄ × Ô`), `exists_density` (proved:
-  Radon–Nikodym, `λ ≤ m` gives `λ = F dm`, `0 ≤ F ≤ 1`) and `step0_le` (**sorry**: `λ ≤ m`, from
-  the box count `ds:eq:boxcount`). `step0_star` (proved, in `MainProofAux.lean`): `H = F ⋆ F̃` is
+  Radon–Nikodym, `λ ≤ m` gives `λ = F dm`, `0 ≤ F ≤ 1`) and `step0_le` (proved: `λ ≤ m`, from
+  the box count `ds:eq:boxcount` in the form `lam_le_integral` of `MainProofCounting.lean`).
+  `step0_star` (proved, in `MainProofAux.lean`): `H = F ⋆ F̃` is
   continuous and bounded. Proved: `H` vanishes for `|w| > 2` (`star_eq_zero`), hence
   `Ψ_H(t, ·) = 0` for `t > 4` (`Psi_eq_zero`).
 * **Step 1** (smoothing at level `k`). `eta k = 2^{-k}`, `M_k = k!`, `Bk`, `Fk`, `Hk`
   (`MainProofAux.lean`), and on the side of the integers `boxJK`, `muJK`, `FJK`.
   `step1_Hk_props`, `step1_Hk_tendsto` (`ds:eq:Hk`): proved in `MainProofAux.lean` (continuity of
   translation in `L¹(G)`; the sets `B_k` are a neighbourhood base at `0`).
-  `step1_transfer` (Lemma `ds:lem:transfer`): **sorry**.
+  `step1_transfer` (Lemma `ds:lem:transfer`): proved (`transfer1`, `transfer2`), from
+  `uniform_weak` (weak convergence is uniform over the translates of a continuous function with
+  compact support), `uniform_box` (hence over the boxes `x - B_k`), and `riemann_sum`
+  (`MainProofCounting.lean`: Riemann sums over `ℤ[i]` in `G` with an explicit error).
 * **Step 2** (the parameters). `step2_c0` (proved): the constant `c₀` from Proposition N.
   `step2_muhat` (proved): the verification of `ds:eq:muhat`. `main_liminf`
   (proved) makes the choices in the paper's order `F → c₀ → ε → (Q, K) → k → j`.
@@ -47,10 +52,10 @@ through Theorem E and Proposition F.
   all large `j`, for every `c' > 0`.
 * **The constant**: `constant_step` (proved), and the final theorem (proved from the above).
 
-The two `sorry`s of this file are `step0_le` and `step1_transfer`; each is a self-contained
-lemma. Both need the same two facts, which are not formalized: `m(I × (a + MÔ)) = |I| / M²`
-(that is, `[Ô : MÔ] = M²`: the classes of `ℤ[i]` modulo `M` exhaust `Ô / MÔ`), and the count of
-the points of `a + Mℤ[i]` in a rectangle (`ds:eq:boxcount`, Riemann sums).
+This file has no `sorry`. The two arithmetic facts behind Steps 0 and 1 are proved in
+`MainProofCounting.lean`: `m(I × (a + MÔ)) = |I| / M²` (`haar_MO`, `mG_Box`: the classes of `ℤ[i]`
+modulo `M` are exactly the classes of `Ô / MÔ`), and the count of the points of `a + Mℤ[i]` in a
+square from above and from below (`card_filter_Bk_le`, `card_filter_Bk_ge`).
 
 ## ISSUES (Section 7 of the paper)
 
@@ -85,9 +90,33 @@ the points of `a + Mℤ[i]` in a rectangle (`ds:eq:boxcount`, Riemann sums).
     `R_j > 0` the mass `R_j⁻² |S_j|` of `S_j = {0}` is unbounded); harmless, since `R_j → ∞`.
     `step0_compact` discards the first terms.
 11. Step 0 is split: `step0_limit` is proved from `step0_compact`, `limit_supp`,
-    `exists_density` and the one remaining statement `step0_le` (`λ ≤ m`). The statements of
-    `step0_limit` and of the other step lemmas are unchanged. No error was found in the paper's
-    Steps 0 to 2.
+    `exists_density` and `step0_le` (`λ ≤ m`). No error was found in the paper's Steps 0 to 2.
+12. Step 0, `λ ≤ m`. The paper goes through `λ(U) ≤ m(U)` for products of open rectangles and
+    cosets, a decomposition of open sets into such products, and outer regularity. Here
+    (`step0_le`): for continuous `g ≥ 0` with compact support, `g` varies by at most `ε` over
+    translates of some `B_k` (uniform continuity), so averaging `g` over the boxes
+    `(z/R, z) + B_k` and using that a point lies in at most `(η_k R / M_k + 1)²` of them
+    (`ds:eq:boxcount`) gives `∫ g dλ_j ≤ (1 + M_k/(η_k R_j))² ∫ g dm + 25ε`; hence
+    `∫ g dλ ≤ ∫ g dm`, then `λ(K) ≤ m(K)` for compact `K` (Urysohn, outer regularity of `m`) and
+    `λ ≤ m` (inner regularity of the finite measure `λ`). Same ingredients, no decomposition of
+    open sets.
+13. Lemma `ds:lem:transfer`, first statement. The paper uses pointwise convergence
+    `λ_j(x - B_k) → λ(x - B_k)` (portmanteau) on a finite net and equicontinuity from
+    `ds:eq:boxcount`. Here: `1_{B_k}` is put between two continuous functions `ψ⁻ ≤ 1_{B_k} ≤ ψ⁺`
+    of level `M_k` with `∫ (ψ⁺ - ψ⁻) dm` small (`tentBox`), and the weak convergence is uniform
+    over the translates of a continuous function with compact support (`uniform_weak`: finite
+    net, uniform continuity, bounded masses). This needs `m(B_k) = η_k² / M_k²` exactly and
+    `|B_{j,k}| / R_j² → m(B_k)` (`card_boxJK`).
+14. Lemma `ds:lem:transfer`, second statement. The paper's Riemann sum
+    `∑_{u ≡ a (M_k)} g_{a,d}(u/R_j) = (R_j/M_k)² ∫ g_{a,d} + O_k(R_j)` uses that `g_{a,d}` is
+    Lipschitz. Here the sum over all `u ∈ ℤ[i]` of `g(u/R_j, u)`, `g(y) = F_k(y) F_k(y - x)`, is
+    compared with `∫ g dm` directly on `G` (`riemann_sum`): if `g ≥ 0` varies by at most `ε`
+    over translates of `B_{k'}`, then averaging over the boxes `(u/R, u) + B_{k'}`, each point
+    of `G` being in at least `⌊η R/M⌋²` and at most `(η R/M + 1)²` of them, gives
+    `|R⁻² ∑_u g(u/R, u) - ∫ g dm| ≤ 3 (M/(ηR)) ∫ g + ε (2ρ + 1)²`. Only the uniform continuity
+    of `F_k` is used (`Fk_modulus`, from the continuity of translation in `L¹`), not a Lipschitz
+    bound, and the level `k'` of the averaging boxes is finer than `k`. The error is uniform in
+    `d` because the bound is explicit. No gap was found in the paper's argument.
 -/
 
 open MeasureTheory Filter Topology
@@ -329,9 +358,73 @@ theorem step0_le {R : ℕ → ℝ} {S : ℕ → Finset ℂ} (hR : Tendsto R atTo
     (hS : ∀ j, (S j : Set ℂ) ⊆ latticeDisc gaussLattice (R j)) {μ : Measure G} [IsFiniteMeasure μ]
     (hμ : ∀ g : G → ℝ, Continuous g →
       Tendsto (fun j => lam (R j) (S j) g) atTop (𝓝 (∫ x, g x ∂μ))) : μ ≤ mG := by
-  sorry -- PART-II: ds:sec:proof Step 0, `λ ≤ m`: the box count ds:eq:boxcount (needs
-        -- `m(I × (a + MÔ)) = |I| / M²`, i.e. `[Ô : MÔ] = M²`), the decomposition of open sets
-        -- into boxes, and outer regularity of `m`
+  classical
+  have hS' : ∀ j, ∀ z ∈ S j, z ∈ gaussLattice := fun j z hz => (hS j hz).1
+  -- `∫ g dλ ≤ ∫ g dm` for continuous `g ≥ 0` with compact support
+  have c1 : ∀ g : G → ℝ, Continuous g → HasCompactSupport g → (∀ x, 0 ≤ g x) →
+      ∫ x, g x ∂μ ≤ ∫ x, g x ∂mG := by
+    intro g hgc hgs hg0
+    have hgi : Integrable g mG := hgc.integrable_of_hasCompactSupport hgs
+    refine le_of_forall_pos_le_add fun ε hε => ?_
+    obtain ⟨k, hk⟩ : ∃ k, ∀ x, ∀ u ∈ Bk k, g x ≤ g (x + u) + ε / 25 := by
+      have huc := hgs.uniformContinuous_of_continuous hgc
+      have h1 : {p : G × G | dist (g p.1) (g p.2) < ε / 25} ∈ uniformity G :=
+        huc (Metric.dist_mem_uniformity (by linarith : (0 : ℝ) < ε / 25))
+      rw [uniformity_eq_comap_nhds_zero G] at h1
+      obtain ⟨W, hW, hWs⟩ := Filter.mem_comap.mp h1
+      obtain ⟨k, hk⟩ := (Bk_subset_eventually hW).exists
+      refine ⟨k, fun x u hu => ?_⟩
+      have h2 : (x, x + u) ∈ {p : G × G | dist (g p.1) (g p.2) < ε / 25} :=
+        hWs (by simpa using hk hu)
+      have h3 : |g x - g (x + u)| < ε / 25 := by simpa [Real.dist_eq] using h2
+      linarith [(abs_lt.mp h3).2]
+    have hev : ∀ᶠ j in atTop, lam (R j) (S j) g
+        ≤ (1 + k.factorial / (eta k * R j)) ^ 2 * ∫ x, g x ∂mG + ε := by
+      filter_upwards [hR.eventually_ge_atTop 1] with j hj
+      have h1 := lam_le_integral (by linarith) k (S j) (hS' j) hg0 hgi hk
+      have hc : ((S j).card : ℝ) ≤ 25 * R j ^ 2 := by
+        refine (card_le_of_subset_latticeDisc boxCoords_gauss (by linarith) (hS j)).trans ?_
+        nlinarith
+      have hc' : (R j ^ 2)⁻¹ * (S j).card ≤ 25 := by
+        rw [inv_mul_le_iff₀ (by positivity)]; linarith
+      unfold lam
+      nlinarith
+    have hlim : Tendsto (fun j => (1 + k.factorial / (eta k * R j)) ^ 2 * ∫ x, g x ∂mG + ε) atTop
+        (𝓝 ((1 + 0) ^ 2 * ∫ x, g x ∂mG + ε)) := by
+      have h0 : Tendsto (fun j => (k.factorial : ℝ) / (eta k * R j)) atTop (𝓝 0) :=
+        tendsto_const_nhds.div_atTop (hR.const_mul_atTop (eta_pos k))
+      exact (((tendsto_const_nhds.add h0).pow 2).mul_const _).add_const _
+    have := le_of_tendsto_of_tendsto (hμ g hgc) hlim hev
+    simpa using this
+  -- compact sets
+  have c2 : ∀ K : Set G, IsCompact K → μ K ≤ mG K := by
+    intro K hK
+    rw [Set.measure_eq_iInf_isOpen K mG]
+    refine le_iInf fun U => le_iInf fun hKU => le_iInf fun hU => ?_
+    obtain ⟨f, hf1, hf0, hfs, hf01⟩ := exists_continuous_one_zero_of_isCompact hK hU.isClosed_compl
+      (Set.disjoint_compl_right_iff_subset.mpr hKU)
+    have hfi : Integrable f mG := f.continuous.integrable_of_hasCompactSupport hfs
+    have hfμ : Integrable f μ := f.continuous.integrable_of_hasCompactSupport hfs
+    have h1 := c1 f f.continuous hfs (fun x => (hf01 x).1)
+    calc μ K = ∫⁻ x, K.indicator 1 x ∂μ := (lintegral_indicator_one hK.measurableSet).symm
+      _ ≤ ∫⁻ x, ENNReal.ofReal (f x) ∂μ := lintegral_mono fun x => by
+          by_cases hx : x ∈ K
+          · simp [hx, hf1 hx]
+          · simp [hx]
+      _ = ENNReal.ofReal (∫ x, f x ∂μ) :=
+          (ofReal_integral_eq_lintegral_ofReal hfμ (ae_of_all _ fun x => (hf01 x).1)).symm
+      _ ≤ ENNReal.ofReal (∫ x, f x ∂mG) := ENNReal.ofReal_le_ofReal h1
+      _ = ∫⁻ x, ENNReal.ofReal (f x) ∂mG :=
+          ofReal_integral_eq_lintegral_ofReal hfi (ae_of_all _ fun x => (hf01 x).1)
+      _ ≤ ∫⁻ x, U.indicator 1 x ∂mG := lintegral_mono fun x => by
+          by_cases hx : x ∈ U
+          · simpa [hx] using (hf01 x).2
+          · simp [hx, hf0 hx]
+      _ = mG U := lintegral_indicator_one hU.measurableSet
+  rw [Measure.le_iff]
+  intro s hs
+  rw [hs.measure_eq_iSup_isCompact_of_ne_top (measure_ne_top μ s)]
+  exact iSup_le fun K => iSup_le fun hKs => iSup_le fun hK => (c2 K hK).trans (measure_mono hKs)
 
 /-- Step 0: a sequence of subsets of the discs of radii `R_j → ∞` has a subsequence with a limit
 object. -/
@@ -421,6 +514,662 @@ theorem step1_Hk_tendsto {F : G → ℝ} (hmeas : Measurable F) (h0 : ∀ x, 0 �
     ∀ᶠ k : ℕ in atTop, ∀ x, |Hk F k x - starConv F x| ≤ c :=
   Hk_tendsto (adm_of_supp hmeas h0 h1 hsupp) hsupp hc
 
+/-! ### Lemma `ds:lem:transfer`: preparations -/
+
+theorem lam_mono {R : ℝ} {S : Finset ℂ} {g1 g2 : G → ℝ} (h : ∀ y, g1 y ≤ g2 y) :
+    lam R S g1 ≤ lam R S g2 :=
+  mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun z _ => h _) (by positivity)
+
+theorem lam_sub_le {R : ℝ} {S : Finset ℂ} {g1 g2 : G → ℝ} {e : ℝ} (h : ∀ y, |g1 y - g2 y| ≤ e) :
+    |lam R S g1 - lam R S g2| ≤ e * ((R ^ 2)⁻¹ * S.card) := by
+  unfold lam
+  rw [← mul_sub, ← Finset.sum_sub_distrib, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (R ^ 2)⁻¹)]
+  have : |∑ z ∈ S, (g1 (emb R z) - g2 (emb R z))| ≤ S.card * e := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    refine (Finset.sum_le_sum fun z _ => h _).trans ?_
+    rw [Finset.sum_const, nsmul_eq_mul]
+  calc _ ≤ (R ^ 2)⁻¹ * (S.card * e) := mul_le_mul_of_nonneg_left this (by positivity)
+    _ = _ := by ring
+
+theorem lam_card_le {R : ℝ} (hR : 1 ≤ R) {S : Finset ℂ}
+    (hS : (S : Set ℂ) ⊆ latticeDisc gaussLattice R) : (R ^ 2)⁻¹ * S.card ≤ 25 := by
+  have hc : (S.card : ℝ) ≤ 25 * R ^ 2 := by
+    refine (card_le_of_subset_latticeDisc boxCoords_gauss (by linarith) hS).trans ?_
+    nlinarith
+  rw [inv_mul_le_iff₀ (by positivity)]; linarith
+
+theorem emb_norm_le {R : ℝ} (hR : 0 < R) {S : Finset ℂ}
+    (hS : (S : Set ℂ) ⊆ latticeDisc gaussLattice R) : ∀ z ∈ S, ‖(emb R z).1‖ ≤ 1 := by
+  intro z hz
+  show ‖z / (R : ℂ)‖ ≤ 1
+  rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hR.le]
+  exact (div_le_one hR).mpr (hS hz).2
+
+theorem conv_int {F : G → ℝ} (hF : Adm F) {ψ : G → ℝ} (hψm : Measurable ψ) {C : ℝ}
+    (hψb : ∀ x, |ψ x| ≤ C) (x : G) : Integrable (fun y => ψ (x - y) * F y) mG := by
+  refine (hF.int.const_mul C).mono'
+    ((hψm.comp (measurable_const_sub x)).mul hF.meas).aestronglyMeasurable (ae_of_all _ fun y => ?_)
+  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hF.nonneg y)]
+  exact mul_le_mul_of_nonneg_right (hψb _) (hF.nonneg y)
+
+/-- The weak convergence `λ_j → F dm` is uniform over the translates of a continuous function
+with compact support. -/
+theorem uniform_weak {R : ℕ → ℝ} {S : ℕ → Finset ℂ} {F : G → ℝ} (hR : Tendsto R atTop atTop)
+    (hS : ∀ j, (S j : Set ℂ) ⊆ latticeDisc gaussLattice (R j)) (hlim : IsLimit R S F)
+    {ψ : G → ℝ} (hψc : Continuous ψ) (hψs : HasCompactSupport ψ) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ j in atTop, ∀ x : G,
+      |lam (R j) (S j) (fun y => ψ (x - y)) - ∫ y, ψ (x - y) * F y ∂mG| ≤ ε := by
+  classical
+  have hF : Adm F := adm_of_supp hlim.meas hlim.nonneg hlim.le_one hlim.supp
+  set CF : ℝ := ∫ x, F x ∂mG with hCF
+  have hCF0 : 0 ≤ CF := integral_nonneg hlim.nonneg
+  set ε' : ℝ := ε / (26 + CF) with hε'
+  have hε'0 : 0 < ε' := by positivity
+  obtain ⟨C, hC⟩ := hψc.bounded_above_of_compact_support hψs
+  have hCb : ∀ x, |ψ x| ≤ C := fun x => by simpa [Real.norm_eq_abs] using hC x
+  have hint : ∀ x, Integrable (fun y => ψ (x - y) * F y) mG := conv_int hF hψc.measurable hCb
+  obtain ⟨W, hW, hWs⟩ : ∃ W ∈ 𝓝 (0 : G), ∀ a b : G, b - a ∈ W → |ψ a - ψ b| ≤ ε' := by
+    have huc := hψs.uniformContinuous_of_continuous hψc
+    have h1 : {p : G × G | dist (ψ p.1) (ψ p.2) < ε'} ∈ uniformity G :=
+      huc (Metric.dist_mem_uniformity hε'0)
+    rw [uniformity_eq_comap_nhds_zero G] at h1
+    obtain ⟨W, hW, hWs⟩ := Filter.mem_comap.mp h1
+    refine ⟨W, hW, fun a b hab => ?_⟩
+    have h2 : (a, b) ∈ {p : G × G | dist (ψ p.1) (ψ p.2) < ε'} := hWs hab
+    have h3 : |ψ a - ψ b| < ε' := by simpa [Real.dist_eq] using h2
+    exact h3.le
+  obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, ∀ x : G, ρ < ‖x.1‖ → ψ x = 0 := by
+    obtain ⟨ρ, hρ⟩ := (hψs.isCompact.image (f := fun x : G => ‖x.1‖) (by fun_prop)).bddAbove
+    refine ⟨ρ, fun x hx => ?_⟩
+    by_contra h
+    have : ‖x.1‖ ≤ ρ := hρ ⟨x, subset_tsupport _ h, rfl⟩
+    linarith
+  set K : Set G := Metric.closedBall (0 : ℂ) (ρ + 1) ×ˢ (Set.univ : Set Ohat) with hK
+  have hKc : IsCompact K := (isCompact_closedBall _ _).prod isCompact_univ
+  obtain ⟨t, -, ht⟩ := hKc.elim_nhds_subcover (fun x => {y : G | y - x ∈ W}) (fun x _ => by
+    have hc : ContinuousAt (fun y : G => y - x) x := by fun_prop
+    exact hc.preimage_mem_nhds (by simpa using hW))
+  have hev : ∀ᶠ j in atTop, ∀ i ∈ t,
+      |lam (R j) (S j) (fun y => ψ (i - y)) - ∫ y, ψ (i - y) * F y ∂mG| ≤ ε' := by
+    rw [Filter.eventually_all_finset]
+    intro i _
+    have h1 := hlim.tendsto (fun y => ψ (i - y)) (by fun_prop)
+    filter_upwards [(Metric.tendsto_nhds.mp h1) ε' hε'0] with j hj
+    rw [Real.dist_eq] at hj; exact hj.le
+  filter_upwards [hev, hR.eventually_ge_atTop 1] with j hj hRj
+  intro x
+  have hR0 : 0 < R j := by linarith
+  by_cases hx : x ∈ K
+  · obtain ⟨i, hi, hxi⟩ : ∃ i ∈ t, x - i ∈ W := by
+      have := ht hx
+      simpa only [Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] using this
+    have hd : ∀ y, |ψ (x - y) - ψ (i - y)| ≤ ε' := fun y => by
+      rw [abs_sub_comm]
+      exact hWs _ _ (by rw [show x - y - (i - y) = x - i by abel]; exact hxi)
+    have h1 := lam_sub_le (R := R j) (S := S j) hd
+    have h2 := lam_card_le hRj (hS j)
+    have h3 : |∫ y, ψ (x - y) * F y ∂mG - ∫ y, ψ (i - y) * F y ∂mG| ≤ ε' * CF := by
+      rw [← integral_sub (hint x) (hint i), hCF, ← integral_const_mul, ← Real.norm_eq_abs]
+      refine norm_integral_le_of_norm_le (hF.int.const_mul ε') (ae_of_all _ fun y => ?_)
+      rw [Real.norm_eq_abs, ← sub_mul, abs_mul, abs_of_nonneg (hF.nonneg y)]
+      exact mul_le_mul_of_nonneg_right (hd y) (hF.nonneg y)
+    have h4 := hj i hi
+    have h5 : ε' * 26 + ε' * CF = ε := by rw [hε']; field_simp
+    have h6 : ε' * ((R j ^ 2)⁻¹ * (S j).card) ≤ ε' * 25 := mul_le_mul_of_nonneg_left h2 hε'0.le
+    rw [abs_le] at h1 h3 h4 ⊢
+    constructor <;> linarith
+  · have hx' : ρ + 1 < ‖x.1‖ := by
+      by_contra h
+      exact hx ⟨by rw [Metric.mem_closedBall, dist_zero_right]; push Not at h; exact h, trivial⟩
+    have h1 : lam (R j) (S j) (fun y => ψ (x - y)) = 0 := by
+      unfold lam
+      rw [Finset.sum_eq_zero, mul_zero]
+      intro z hz
+      apply hρ
+      have := emb_norm_le hR0 (hS j) z hz
+      have h2 : ‖x.1‖ - ‖(emb (R j) z).1‖ ≤ ‖(x - emb (R j) z).1‖ := norm_sub_norm_le _ _
+      linarith
+    have h2 : ∫ y, ψ (x - y) * F y ∂mG = 0 := by
+      refine integral_eq_zero_of_ae (ae_of_all _ fun y => ?_)
+      by_cases hy : 1 < ‖y.1‖
+      · simp [hlim.supp y hy]
+      · have h2 : ‖x.1‖ - ‖y.1‖ ≤ ‖(x - y).1‖ := norm_sub_norm_le _ _
+        have : ψ (x - y) = 0 := hρ _ (by push Not at hy; linarith)
+        simp [this]
+    rw [h1, h2]; simpa using hε.le
+
+/-- `λ_j(x - B_k) → λ(x - B_k)` uniformly in `x`. -/
+theorem uniform_box {R : ℕ → ℝ} {S : ℕ → Finset ℂ} {F : G → ℝ} (hR : Tendsto R atTop atTop)
+    (hS : ∀ j, (S j : Set ℂ) ⊆ latticeDisc gaussLattice (R j)) (hlim : IsLimit R S F)
+    (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ j in atTop, ∀ x : G,
+      |lam (R j) (S j) (fun y => (Bk k).indicator 1 (x - y))
+        - ∫ y, (Bk k).indicator 1 (x - y) * F y ∂mG| ≤ ε := by
+  have hF : Adm F := adm_of_supp hlim.meas hlim.nonneg hlim.le_one hlim.supp
+  have hη := eta_pos k
+  set M : ℕ := k.factorial with hMdef
+  have hM1 : 1 ≤ M := Nat.factorial_pos k
+  have hM : (0 : ℝ) < M := by exact_mod_cast hM1
+  set δ : ℝ := min (eta k / 4) (ε * (M : ℝ) ^ 2 / (16 * eta k)) with hδ
+  have hδ0 : 0 < δ := lt_min (by positivity) (by positivity)
+  have hδ1 : δ ≤ eta k / 4 := min_le_left _ _
+  have hδ2 : 8 * eta k * δ / (M : ℝ) ^ 2 ≤ ε / 2 := by
+    have h1 : δ ≤ ε * (M : ℝ) ^ 2 / (16 * eta k) := min_le_right _ _
+    rw [div_le_iff₀ (by positivity)]
+    rw [le_div_iff₀ (by positivity)] at h1
+    nlinarith
+  set ψp : G → ℝ := tentBox (eta k / 2) δ M with hψp
+  set ψm : G → ℝ := tentBox (eta k / 2 - δ) δ M with hψm
+  have hp := uniform_weak hR hS hlim (tentBox_continuous (eta k / 2) δ hM1)
+    (tentBox_compact (eta k / 2) hδ0 M) (half_pos hε)
+  have hm := uniform_weak hR hS hlim (tentBox_continuous (eta k / 2 - δ) δ hM1)
+    (tentBox_compact (eta k / 2 - δ) hδ0 M) (half_pos hε)
+  have hle1 : ∀ x, ψm x ≤ (Bk k).indicator 1 x := by
+    intro x
+    by_cases hx : x ∈ Bk k
+    · rw [Set.indicator_of_mem hx]; exact tentBox_le_one _ _ _ _
+    · rw [Set.indicator_of_notMem hx]
+      refine (tentBox_of_notMem hδ0 ?_).le
+      rw [sub_add_cancel, ← Bk_eq_Box]; exact hx
+  have hle2 : ∀ x, (Bk k).indicator 1 x ≤ ψp x := by
+    intro x
+    by_cases hx : x ∈ Bk k
+    · rw [Set.indicator_of_mem hx, hψp, tentBox_of_mem hδ0 (by rw [← Bk_eq_Box]; exact hx)]; rfl
+    · rw [Set.indicator_of_notMem hx]; exact tentBox_nonneg _ _ _ _
+  have hipm : Integrable ψp mG := tentBox_integrable _ hδ0 hM1
+  have himm : Integrable ψm mG := tentBox_integrable _ hδ0 hM1
+  have hΔ : ∫ x, ψp x ∂mG - ∫ x, ψm x ∂mG ≤ ε / 2 := by
+    have h1 := integral_tentBox_le (a := eta k / 2) hδ0 hM1
+    have h2 := le_integral_tentBox (a := eta k / 2 - δ) hδ0 hM1
+    rw [mG_Box (by linarith) hM1, ENNReal.toReal_ofReal (by positivity)] at h1
+    rw [mG_Box (by linarith) hM1, ENNReal.toReal_ofReal (by positivity)] at h2
+    have h3 : (2 * (eta k / 2 + δ)) ^ 2 / (M : ℝ) ^ 2 - (2 * (eta k / 2 - δ)) ^ 2 / (M : ℝ) ^ 2
+        = 8 * eta k * δ / (M : ℝ) ^ 2 := by ring
+    linarith
+  have hb1 : ∀ (a : ℝ) (x : G), |tentBox a δ M x| ≤ 1 := fun a x =>
+    abs_le.mpr ⟨by linarith [tentBox_nonneg a δ M x], tentBox_le_one _ _ _ _⟩
+  have hb2 : ∀ x : G, |(Bk k).indicator (1 : G → ℝ) x| ≤ 1 := fun x => by
+    by_cases hx : x ∈ Bk k <;> simp [hx]
+  filter_upwards [hp, hm] with j hpj hmj
+  intro x
+  have a1 : lam (R j) (S j) (fun y => (Bk k).indicator 1 (x - y))
+      ≤ lam (R j) (S j) (fun y => ψp (x - y)) := lam_mono fun y => hle2 _
+  have a2 : lam (R j) (S j) (fun y => ψm (x - y))
+      ≤ lam (R j) (S j) (fun y => (Bk k).indicator 1 (x - y)) := lam_mono fun y => hle1 _
+  have hintp := conv_int hF (tentBox_continuous (eta k / 2) δ hM1).measurable (hb1 _) x
+  have hintm := conv_int hF (tentBox_continuous (eta k / 2 - δ) δ hM1).measurable (hb1 _) x
+  have hinti : Integrable (fun y => (Bk k).indicator (1 : G → ℝ) (x - y) * F y) mG :=
+    conv_int hF (measurable_const.indicator (Bk_closed k).measurableSet) hb2 x
+  have l1 : ∫ y, (Bk k).indicator 1 (x - y) * F y ∂mG ≤ ∫ y, ψp (x - y) * F y ∂mG :=
+    integral_mono hinti hintp fun y => mul_le_mul_of_nonneg_right (hle2 _) (hF.nonneg y)
+  have l2 : ∫ y, ψm (x - y) * F y ∂mG ≤ ∫ y, (Bk k).indicator 1 (x - y) * F y ∂mG :=
+    integral_mono hintm hinti fun y => mul_le_mul_of_nonneg_right (hle1 _) (hF.nonneg y)
+  have l3 : ∫ y, ψp (x - y) * F y ∂mG - ∫ y, ψm (x - y) * F y ∂mG
+      ≤ ∫ y, ψp y ∂mG - ∫ y, ψm y ∂mG := by
+    rw [← integral_sub hintp hintm, ← integral_sub hipm himm,
+      ← integral_sub_left_eq_self (fun y => ψp y - ψm y) mG x]
+    refine integral_mono (hintp.sub hintm) ((hipm.sub himm).comp_sub_left x) fun y => ?_
+    show ψp (x - y) * F y - ψm (x - y) * F y ≤ ψp (x - y) - ψm (x - y)
+    have : 0 ≤ ψp (x - y) - ψm (x - y) := by linarith [hle1 (x - y), hle2 (x - y)]
+    nlinarith [hF.nonneg y, hF.le_one y]
+  have h1 := hpj x
+  have h2 := hmj x
+  rw [abs_le] at h1 h2 ⊢
+  constructor <;> linarith
+
+theorem sub_mem_gauss {z s : ℂ} (hz : z ∈ gaussLattice) (hs : s ∈ gaussLattice) :
+    z - s ∈ gaussLattice := by
+  obtain ⟨a, b, rfl⟩ := hz
+  obtain ⟨a', b', rfl⟩ := hs
+  exact ⟨a - a', b - b', by push_cast; ring⟩
+
+theorem emb_sub_gauss (R : ℝ) {z s : ℂ} (hz : z ∈ gaussLattice) (hs : s ∈ gaussLattice) :
+    emb R z - emb R s = emb R (z - s) := by
+  obtain ⟨a, b, rfl⟩ := hz
+  obtain ⟨a', b', rfl⟩ := hs
+  have e : ((a : ℂ) + b * Complex.I) - ((a' : ℂ) + b' * Complex.I)
+      = (((a - a' : ℤ)) : ℂ) + ((b - b' : ℤ) : ℂ) * Complex.I := by push_cast; ring
+  refine Prod.ext ?_ ?_
+  · show _ / (R : ℂ) - _ / (R : ℂ) = (_ - _) / (R : ℂ)
+    ring
+  · show diag _ - diag _ = diag _
+    rw [e, diag_gauss, diag_gauss, diag_gauss]
+    funext p
+    refine Prod.ext ?_ ?_ <;> simp [dg]
+
+/-- `B_{j,k}` is the set of the Gaussian integers `t` with `(t/R_j, t) ∈ B_k`. -/
+theorem mem_boxJK_iff {R : ℝ} (hR : 0 < R) (k : ℕ) (a b : ℤ) :
+    (a : ℂ) + b * Complex.I ∈ boxJK R k ↔ emb R ((a : ℂ) + b * Complex.I) ∈ Bk k := by
+  set M : ℕ := k.factorial with hMdef
+  have hM : (0 : ℝ) < M := by exact_mod_cast Nat.factorial_pos k
+  have hη := eta_pos k
+  set n : ℤ := ⌊eta k * R / (2 * M)⌋ with hn
+  have e1 : (emb R ((a : ℂ) + b * Complex.I)).1.re = a / R := by
+    show (((a : ℂ) + b * Complex.I) / (R : ℂ)).re = _
+    simp [Complex.div_ofReal_re]
+  have e2 : (emb R ((a : ℂ) + b * Complex.I)).1.im = b / R := by
+    show (((a : ℂ) + b * Complex.I) / (R : ℂ)).im = _
+    simp [Complex.div_ofReal_im]
+  have e3 : (emb R ((a : ℂ) + b * Complex.I)).2 = dg a b := diag_gauss a b
+  rw [MO_eq, e1, e2, e3]
+  have key : ∀ c t : ℤ, c = M * t → (|(c : ℝ) / R| ≤ eta k / 2 ↔ (-n ≤ t ∧ t ≤ n)) := by
+    intro c t hc
+    have hcr : (c : ℝ) = M * t := by exact_mod_cast congrArg (Int.cast (R := ℝ)) hc
+    rw [abs_div, abs_of_pos hR, div_le_iff₀ hR, abs_le, hcr]
+    have hx : ∀ s : ℤ, (s ≤ n ↔ (M : ℝ) * s ≤ eta k / 2 * R) := by
+      intro s
+      rw [hn, Int.le_floor, le_div_iff₀ (by positivity)]
+      constructor <;> intro h <;> nlinarith
+    constructor
+    · rintro ⟨h1, h2⟩
+      refine ⟨?_, (hx t).mpr h2⟩
+      have := (hx (-t)).mpr (by push_cast; linarith)
+      omega
+    · rintro ⟨h1, h2⟩
+      have h3 := (hx t).mp h2
+      have h4 := (hx (-t)).mp (by omega)
+      push_cast at h4
+      constructor <;> linarith
+  constructor
+  · intro h
+    obtain ⟨t, ht, hte⟩ := Finset.mem_image.mp h
+    rw [Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at ht
+    have hre := congrArg Complex.re hte
+    have him := congrArg Complex.im hte
+    simp only [Complex.mul_re, Complex.natCast_re, Complex.add_re, Complex.intCast_re,
+      Complex.I_re, mul_zero, Complex.intCast_im, Complex.I_im, mul_one, sub_self, add_zero,
+      Complex.natCast_im, Complex.add_im, Complex.mul_im, zero_add, zero_mul, sub_zero] at hre him
+    have ha : a = M * t.1 := by exact_mod_cast hre.symm
+    have hb : b = M * t.2 := by exact_mod_cast him.symm
+    refine ⟨(key a t.1 ha).mpr ht.1, (key b t.2 hb).mpr ht.2, ⟨dg t.1 t.2, ?_⟩⟩
+    show M • dg t.1 t.2 = dg a b
+    rw [nsmul_dg, ha, hb]
+  · rintro ⟨h1, h2, h3⟩
+    have h0 : dg a b - dg 0 0 ∈ MO M := by
+      have : dg a b - dg 0 0 = dg a b := by
+        funext p
+        refine Prod.ext ?_ ?_ <;> simp [dg]
+      rw [this]; exact h3
+    have h00 : dg a b - dg a b ∈ MO M := ⟨0, by simp⟩
+    obtain ⟨⟨t1, ht1⟩, ⟨t2, ht2⟩⟩ := dvd_of_dg_sub_mem h00 h0
+    rw [sub_zero] at ht1 ht2
+    refine Finset.mem_image.mpr ⟨(t1, t2), ?_, ?_⟩
+    · rw [Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc]
+      exact ⟨(key a t1 ht1).mp h1, (key b t2 ht2).mp h2⟩
+    · show (M : ℂ) * ((t1 : ℂ) + (t2 : ℂ) * Complex.I) = (a : ℂ) + b * Complex.I
+      rw [ht1, ht2]; push_cast; ring
+
+open _root_.Classical in
+theorem FJK_eq' (R : ℝ) (S : Finset ℂ) (k : ℕ) (z : ℂ) : FJK R S k z
+    = ((boxJK R k).card : ℝ)⁻¹ * (((boxJK R k).filter fun w => z - w ∈ S).card : ℝ) := by
+  unfold FJK smooth muJK
+  rw [Finsupp.sum_of_support_subset _ Finsupp.support_onFinset_subset _ (by simp),
+    Finset.card_filter]
+  push_cast
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun w hw => ?_
+  by_cases h : z - w ∈ S <;> simp [h, hw]
+
+theorem FJK_nonneg (R : ℝ) (S : Finset ℂ) (k : ℕ) (z : ℂ) : 0 ≤ FJK R S k z := by
+  rw [FJK_eq']; positivity
+
+theorem FJK_le_one (R : ℝ) (S : Finset ℂ) (k : ℕ) (z : ℂ) : FJK R S k z ≤ 1 := by
+  classical
+  rw [FJK_eq']
+  have h1 : (((boxJK R k).filter fun w => z - w ∈ S).card : ℝ) ≤ (boxJK R k).card := by
+    exact_mod_cast Finset.card_filter_le _ _
+  rcases Nat.eq_zero_or_pos (boxJK R k).card with h | h
+  · simp [h]
+  · have h' : (0 : ℝ) < (boxJK R k).card := by exact_mod_cast h
+    rw [inv_mul_le_iff₀ h', mul_one]; exact h1
+
+/-- `F_{j,k}(z) = R_j² λ_j(x - B_k) / |B_{j,k}|`, `x = (z/R_j, z)`. -/
+theorem FJK_eq {R : ℝ} (hR : 0 < R) {S : Finset ℂ} (hS : ∀ s ∈ S, s ∈ gaussLattice) (k : ℕ)
+    {z : ℂ} (hz : z ∈ gaussLattice) :
+    FJK R S k z = ((boxJK R k).card : ℝ)⁻¹
+      * (R ^ 2 * lam R S (fun y => (Bk k).indicator 1 (emb R z - y))) := by
+  classical
+  have h1 : R ^ 2 * lam R S (fun y => (Bk k).indicator 1 (emb R z - y))
+      = ((S.filter fun s => z - s ∈ boxJK R k).card : ℝ) := by
+    unfold lam
+    rw [← mul_assoc, mul_inv_cancel₀ (by positivity), one_mul, Finset.card_filter]
+    push_cast
+    refine Finset.sum_congr rfl fun s hs => ?_
+    rw [emb_sub_gauss R hz (hS s hs)]
+    obtain ⟨a, b, hab⟩ := sub_mem_gauss hz (hS s hs)
+    rw [hab]
+    by_cases h : (a : ℂ) + b * Complex.I ∈ boxJK R k
+    · rw [if_pos h, Set.indicator_of_mem ((mem_boxJK_iff hR k a b).mp h)]; rfl
+    · rw [if_neg h, Set.indicator_of_notMem (fun h' => h ((mem_boxJK_iff hR k a b).mpr h'))]
+  have h2 := FJK_eq' R S k z
+  have h3 : ((boxJK R k).filter fun w => z - w ∈ S).card
+      = (S.filter fun s => z - s ∈ boxJK R k).card := by
+    refine Finset.card_nbij' (fun w => z - w) (fun s => z - s) ?_ ?_ ?_ ?_
+    · intro x hx
+      simp only [Finset.coe_filter, Set.mem_ofPred_eq, sub_sub_cancel] at hx ⊢
+      exact ⟨hx.2, hx.1⟩
+    · intro x hx
+      simp only [Finset.coe_filter, Set.mem_ofPred_eq, sub_sub_cancel] at hx ⊢
+      exact ⟨hx.2, hx.1⟩
+    · intro x _; simp
+    · intro x _; simp
+  rw [h2, h3, h1]
+
+/-- `F_k(x) = λ(x - B_k) / m(B_k)`. -/
+theorem Fk_eq_conv (F : G → ℝ) (k : ℕ) (x : G) :
+    Fk F k x = (mG (Bk k)).toReal⁻¹ * ∫ y, (Bk k).indicator 1 (x - y) * F y ∂mG := by
+  unfold Fk
+  congr 1
+  rw [← integral_indicator (Bk_closed k).measurableSet,
+    ← integral_sub_left_eq_self (fun y => (Bk k).indicator 1 (x - y) * F y) mG x]
+  refine integral_congr_ae (ae_of_all _ fun u => ?_)
+  show (Bk k).indicator (fun u => F (x - u)) u = (Bk k).indicator 1 (x - (x - u)) * F (x - u)
+  rw [sub_sub_cancel]
+  by_cases hu : u ∈ Bk k <;> simp [hu]
+
+/-- `|B_{j,k}| = (2⌊η_k R_j / (2M_k)⌋ + 1)²`. -/
+theorem card_boxJK {R : ℝ} (hR : 0 ≤ R) (k : ℕ) :
+    ((boxJK R k).card : ℝ) = (2 * (⌊eta k * R / (2 * k.factorial)⌋ : ℝ) + 1) ^ 2 := by
+  have hη := eta_pos k
+  have hinj : Function.Injective
+      fun t : ℤ × ℤ => (k.factorial : ℂ) * ((t.1 : ℂ) + (t.2 : ℂ) * Complex.I) := by
+    intro t t' h
+    have hM' : (k.factorial : ℂ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos k).ne'
+    have h1 := mul_left_cancel₀ hM' h
+    have hre := congrArg Complex.re h1
+    have him := congrArg Complex.im h1
+    simp at hre him
+    exact Prod.ext hre him
+  unfold boxJK
+  rw [Finset.card_image_of_injective _ hinj, Finset.card_product, Int.card_Icc]
+  have h0 : 0 ≤ ⌊eta k * R / (2 * k.factorial)⌋ := Int.floor_nonneg.mpr (by positivity)
+  set n : ℤ := ⌊eta k * R / (2 * k.factorial)⌋ with hn
+  have h2 : (((n + 1 - -n).toNat : ℤ) : ℝ) = 2 * (n : ℝ) + 1 := by
+    rw [Int.toNat_of_nonneg (by omega)]; push_cast; ring
+  have h3 : ((n + 1 - -n).toNat : ℝ) = 2 * (n : ℝ) + 1 := by exact_mod_cast h2
+  push_cast
+  rw [h3]; ring
+
+theorem card_boxJK_le {R : ℝ} (hR : 0 < R) (k : ℕ) :
+    ((boxJK R k).card : ℝ) ≤ (eta k * R / k.factorial + 1) ^ 2 := by
+  have hη := eta_pos k
+  have hM : (0 : ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
+  rw [card_boxJK hR.le]
+  have h0 : (0 : ℝ) ≤ ⌊eta k * R / (2 * k.factorial)⌋ := by
+    exact_mod_cast Int.floor_nonneg.mpr (by positivity : (0 : ℝ) ≤ eta k * R / (2 * k.factorial))
+  have h1 := Int.floor_le (eta k * R / (2 * k.factorial))
+  have e : eta k * R / k.factorial = 2 * (eta k * R / (2 * k.factorial)) := by field_simp
+  exact pow_le_pow_left₀ (by linarith) (by rw [e]; linarith) 2
+
+theorem card_boxJK_ge {R : ℝ} (hR : 0 < R) (k : ℕ) (h : 1 ≤ eta k * R / k.factorial) :
+    (eta k * R / k.factorial - 1) ^ 2 ≤ ((boxJK R k).card : ℝ) := by
+  have hη := eta_pos k
+  have hM : (0 : ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
+  rw [card_boxJK hR.le]
+  have h1 := Int.lt_floor_add_one (eta k * R / (2 * k.factorial))
+  have e : eta k * R / k.factorial = 2 * (eta k * R / (2 * k.factorial)) := by field_simp
+  exact pow_le_pow_left₀ (by linarith) (by rw [e]; linarith) 2
+
+/-- Lemma `ds:lem:transfer`, first statement. -/
+theorem transfer1 {R : ℕ → ℝ} {S : ℕ → Finset ℂ} {F : G → ℝ} (hR : Tendsto R atTop atTop)
+    (hS : ∀ j, (S j : Set ℂ) ⊆ latticeDisc gaussLattice (R j)) (hlim : IsLimit R S F)
+    (k : ℕ) {c : ℝ} (hc : 0 < c) :
+    ∀ᶠ j in atTop, ∀ z ∈ gaussLattice, |FJK (R j) (S j) k z - Fk F k (emb (R j) z)| ≤ c := by
+  have hη := eta_pos k
+  have hM : (0 : ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
+  set b : ℝ := (mG (Bk k)).toReal with hb
+  have hbe : b = eta k ^ 2 / (k.factorial : ℝ) ^ 2 := mG_Bk_toReal k
+  have hb0 : 0 < b := by rw [hbe]; positivity
+  have hinvR : Tendsto (fun j => (R j)⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero.comp hR
+  have hlo : Tendsto (fun j => (eta k / k.factorial - (R j)⁻¹) ^ 2) atTop (𝓝 b) := by
+    have := ((tendsto_const_nhds (x := eta k / (k.factorial : ℝ))).sub hinvR).pow 2
+    rw [hbe]; convert this using 2; ring
+  have hhi : Tendsto (fun j => (eta k / k.factorial + (R j)⁻¹) ^ 2) atTop (𝓝 b) := by
+    have := ((tendsto_const_nhds (x := eta k / (k.factorial : ℝ))).add hinvR).pow 2
+    rw [hbe]; convert this using 2; ring
+  have hℓev : ∀ᶠ j in atTop, 1 ≤ R j ∧ 1 ≤ eta k * R j / k.factorial := by
+    filter_upwards [hR.eventually_ge_atTop 1, hR.eventually_ge_atTop (k.factorial / eta k)]
+      with j h1 h2
+    refine ⟨h1, ?_⟩
+    rw [le_div_iff₀ hM, one_mul]
+    rw [div_le_iff₀ hη] at h2; linarith
+  have hβ : Tendsto (fun j => ((boxJK (R j) k).card : ℝ) / R j ^ 2) atTop (𝓝 b) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo hhi ?_ ?_
+    · filter_upwards [hℓev] with j hj
+      have hR0 : 0 < R j := by linarith [hj.1]
+      rw [le_div_iff₀ (by positivity)]
+      refine le_trans (le_of_eq ?_) (card_boxJK_ge hR0 k hj.2)
+      field_simp
+    · filter_upwards [hℓev] with j hj
+      have hR0 : 0 < R j := by linarith [hj.1]
+      rw [div_le_iff₀ (by positivity)]
+      refine le_trans (card_boxJK_le hR0 k) (le_of_eq ?_)
+      field_simp
+  have hq := hβ.inv₀ hb0.ne'
+  have hqev : ∀ᶠ j in atTop, |(((boxJK (R j) k).card : ℝ) / R j ^ 2)⁻¹ - b⁻¹| ≤ c / 50 := by
+    filter_upwards [(Metric.tendsto_nhds.mp hq) (c / 50) (by positivity)] with j hj
+    rw [Real.dist_eq] at hj; exact hj.le
+  have hub := uniform_box hR hS hlim k (ε := c * b / 2) (by positivity)
+  filter_upwards [hqev, hub, hℓev] with j hq hu hj z hz
+  have hR1 := hj.1
+  have hR0 : 0 < R j := by linarith
+  rw [FJK_eq hR0 (fun s hs => (hS j hs).1) k hz, Fk_eq_conv]
+  have hu' := hu (emb (R j) z)
+  set A : ℝ := lam (R j) (S j) (fun y => (Bk k).indicator 1 (emb (R j) z - y)) with hA
+  set L : ℝ := ∫ y, (Bk k).indicator 1 (emb (R j) z - y) * F y ∂mG with hL
+  have hA0 : 0 ≤ A :=
+    mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => Set.indicator_nonneg (fun _ _ => zero_le_one) _)
+  have hA25 : A ≤ 25 := by
+    have h1 : A ≤ lam (R j) (S j) (fun _ => 1) := lam_mono fun y => by
+      by_cases h : emb (R j) z - y ∈ Bk k <;> simp [h]
+    have h2 : lam (R j) (S j) (fun _ => 1) = (R j ^ 2)⁻¹ * (S j).card := by unfold lam; simp
+    linarith [lam_card_le hR1 (hS j)]
+  have e : ((boxJK (R j) k).card : ℝ)⁻¹ * (R j ^ 2 * A)
+      = (((boxJK (R j) k).card : ℝ) / R j ^ 2)⁻¹ * A := by
+    rw [inv_div]; ring
+  rw [e]
+  set q : ℝ := (((boxJK (R j) k).card : ℝ) / R j ^ 2)⁻¹ with hqdef
+  have e2 : q * A - b⁻¹ * L = (q - b⁻¹) * A + b⁻¹ * (A - L) := by ring
+  rw [e2]
+  calc |(q - b⁻¹) * A + b⁻¹ * (A - L)| ≤ |(q - b⁻¹) * A| + |b⁻¹ * (A - L)| := abs_add_le _ _
+    _ ≤ c / 50 * 25 + b⁻¹ * (c * b / 2) := by
+        rw [abs_mul, abs_mul, abs_of_nonneg hA0, abs_of_nonneg (inv_nonneg.mpr hb0.le)]
+        exact add_le_add (mul_le_mul hq hA25 hA0 (by positivity))
+          (mul_le_mul_of_nonneg_left hu' (inv_nonneg.mpr hb0.le))
+    _ = c := by field_simp; ring
+
+/-- `F_k` is uniformly continuous: its oscillation over the translates of `B_{k'}` is small. -/
+theorem Fk_modulus {F : G → ℝ} (hF : Adm F) (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ k' : ℕ, ∀ x, ∀ u ∈ Bk k', |Fk F k (x + u) - Fk F k x| ≤ ε := by
+  have ht := tendsto_translate hF.int
+  set b : ℝ := (mG (Bk k)).toReal with hb
+  have hb0 : 0 < b := ENNReal.toReal_pos (Bk_pos k).ne' (Bk_fin k).ne
+  have hW : {u : G | ∫ x, |F (u + x) - F x| ∂mG < ε * b} ∈ 𝓝 (0 : G) :=
+    ht.eventually (gt_mem_nhds (by positivity))
+  obtain ⟨k', hk'⟩ := (Bk_subset_eventually hW).exists
+  refine ⟨k', fun x u hu => ?_⟩
+  have h1 : ∫ y, |F (u + y) - F y| ∂mG < ε * b := hk' hu
+  have hi : Integrable (fun v => |F (x + u - v) - F (x - v)|) mG :=
+    ((hF.int.comp_sub_left (x + u)).sub (hF.int.comp_sub_left x)).abs
+  have h2 : |∫ v in Bk k, (F (x + u - v) - F (x - v)) ∂mG| ≤ ∫ y, |F (u + y) - F y| ∂mG := by
+    calc |∫ v in Bk k, (F (x + u - v) - F (x - v)) ∂mG|
+        ≤ ∫ v in Bk k, |F (x + u - v) - F (x - v)| ∂mG := abs_integral_le_integral_abs
+      _ ≤ ∫ v, |F (x + u - v) - F (x - v)| ∂mG :=
+          setIntegral_le_integral hi (ae_of_all _ fun v => abs_nonneg _)
+      _ = ∫ y, |F (u + y) - F y| ∂mG := by
+          rw [← integral_sub_left_eq_self (fun y => |F (u + y) - F y|) mG x]
+          refine integral_congr_ae (ae_of_all _ fun v => ?_)
+          show |F (x + u - v) - F (x - v)| = |F (u + (x - v)) - F (x - v)|
+          rw [show x + u - v = u + (x - v) by abel]
+  unfold Fk
+  rw [← mul_sub, abs_mul, abs_of_nonneg (inv_nonneg.mpr hb0.le),
+    ← integral_sub (avg_intOn (Bk_fin k) hF (x + u)) (avg_intOn (Bk_fin k) hF x),
+    inv_mul_le_iff₀ hb0]
+  linarith
+
+theorem prod_diff_le {a b a' b' e : ℝ} (ha : |a - a'| ≤ e) (hb : |b - b'| ≤ e) (hb1 : |b| ≤ 1)
+    (ha1 : |a'| ≤ 1) : |a * b - a' * b'| ≤ 2 * e := by
+  calc |a * b - a' * b'| = |(a - a') * b + a' * (b - b')| := by ring_nf
+    _ ≤ |a - a'| * |b| + |a'| * |b - b'| := by
+        rw [← abs_mul, ← abs_mul]; exact abs_add_le _ _
+    _ ≤ e * 1 + 1 * e := add_le_add (mul_le_mul ha hb1 (abs_nonneg _) ((abs_nonneg _).trans ha))
+        (mul_le_mul ha1 hb (abs_nonneg _) zero_le_one)
+    _ = 2 * e := by ring
+
+/-- `F_{j,k}` vanishes outside the Gaussian integers of the square `[-3R, 3R]²`. -/
+theorem FJK_supp {R : ℝ} (hR : 1 ≤ R) {S : Finset ℂ}
+    (hS : (S : Set ℂ) ⊆ latticeDisc gaussLattice R) (k : ℕ) {u : ℂ} (h : FJK R S k u ≠ 0) :
+    u ∈ sq R 3 := by
+  classical
+  have hR0 : 0 < R := by linarith
+  rw [FJK_eq'] at h
+  have h1 : (((boxJK R k).filter fun w => u - w ∈ S).card : ℝ) ≠ 0 := right_ne_zero_of_mul h
+  have hne : ((boxJK R k).filter fun w => u - w ∈ S).Nonempty :=
+    Finset.card_pos.mp (Nat.pos_of_ne_zero (by exact_mod_cast h1))
+  obtain ⟨w, hw⟩ := hne
+  rw [Finset.mem_filter] at hw
+  obtain ⟨a, b, hs⟩ := (hS hw.2).1
+  have hnorm : ‖u - w‖ ≤ R := (hS hw.2).2
+  obtain ⟨t, -, hte⟩ := Finset.mem_image.mp hw.1
+  have hwe : w = (((k.factorial : ℤ) * t.1 : ℤ) : ℂ) + (((k.factorial : ℤ) * t.2 : ℤ) : ℂ) * Complex.I := by
+    rw [← hte]; push_cast; ring
+  have hwb := hw.1
+  rw [hwe, mem_boxJK_iff hR0, MO_eq] at hwb
+  obtain ⟨hb1, hb2, -⟩ := hwb
+  have e1 : ∀ a' b' : ℤ, (emb R ((a' : ℂ) + b' * Complex.I)).1.re = a' / R := fun a' b' => by
+    show (((a' : ℂ) + b' * Complex.I) / (R : ℂ)).re = _
+    simp [Complex.div_ofReal_re]
+  have e2 : ∀ a' b' : ℤ, (emb R ((a' : ℂ) + b' * Complex.I)).1.im = b' / R := fun a' b' => by
+    show (((a' : ℂ) + b' * Complex.I) / (R : ℂ)).im = _
+    simp [Complex.div_ofReal_im]
+  rw [e1] at hb1
+  rw [e2] at hb2
+  have hη1 := eta_le_one k
+  have key : ∀ c : ℤ, |(c : ℝ) / R| ≤ eta k / 2 → |(c : ℝ)| ≤ R / 2 := by
+    intro c hc
+    rw [abs_div, abs_of_pos hR0, div_le_iff₀ hR0] at hc
+    nlinarith
+  have ha : |(a : ℝ)| ≤ R := by
+    have := Complex.abs_re_le_norm (u - w)
+    rw [hs] at this
+    simp at this
+    rw [hs] at hnorm
+    linarith
+  have hb : |(b : ℝ)| ≤ R := by
+    have := Complex.abs_im_le_norm (u - w)
+    rw [hs] at this
+    simp at this
+    rw [hs] at hnorm
+    linarith
+  have hu : u = ((a + (k.factorial : ℤ) * t.1 : ℤ) : ℂ)
+      + ((b + (k.factorial : ℤ) * t.2 : ℤ) : ℂ) * Complex.I := by
+    have : u = (u - w) + w := by ring
+    rw [this, hs, hwe]; push_cast; ring
+  rw [hu]
+  refine mem_sq ?_ ?_
+  · push_cast
+    have := key _ hb1
+    push_cast at this
+    exact (abs_add_le _ _).trans (by linarith)
+  · push_cast
+    have := key _ hb2
+    push_cast at this
+    exact (abs_add_le _ _).trans (by linarith)
+
+/-- Lemma `ds:lem:transfer`, second statement. -/
+theorem transfer2 {R : ℕ → ℝ} {S : ℕ → Finset ℂ} {F : G → ℝ} (hR : Tendsto R atTop atTop)
+    (hS : ∀ j, (S j : Set ℂ) ⊆ latticeDisc gaussLattice (R j)) (hlim : IsLimit R S F)
+    (k : ℕ) {c : ℝ} (hc : 0 < c) :
+    ∀ᶠ j in atTop, ∀ d ∈ gaussLattice,
+      |(R j ^ 2)⁻¹ * autoConv (FJK (R j) (S j) k) d - Hk F k (emb (R j) d)| ≤ c := by
+  classical
+  have hF : Adm F := adm_of_supp hlim.meas hlim.nonneg hlim.le_one hlim.supp
+  have hFk : Adm (Fk F k) := Fk_adm hF hlim.supp k
+  have hFks : ∀ x : G, 1 + 1 < ‖x.1‖ → Fk F k x = 0 := Fk_supp hlim.supp k
+  set C : ℝ := ∫ x, Fk F k x ∂mG with hC
+  have hC0 : 0 ≤ C := integral_nonneg hFk.nonneg
+  obtain ⟨k', hk'⟩ := Fk_modulus hF k (ε := c / 400) (by positivity)
+  have hη' := eta_pos k'
+  have hM' : (0 : ℝ) < k'.factorial := by exact_mod_cast Nat.factorial_pos k'
+  have ht : Tendsto (fun j => (k'.factorial : ℝ) / (eta k' * R j)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (hR.const_mul_atTop hη')
+  have htev : ∀ᶠ j in atTop,
+      (k'.factorial : ℝ) / (eta k' * R j) ≤ min 1 (c / (12 * (C + 1))) :=
+    ht.eventually (ge_mem_nhds (lt_min one_pos (by positivity)))
+  have h1ev := transfer1 hR hS hlim k (c := c / 400) (by positivity)
+  filter_upwards [htev, h1ev, hR.eventually_ge_atTop 1] with j htj h1j hR1 d hd
+  have hR0 : 0 < R j := by linarith
+  set g : G → ℝ := fun y => Fk F k y * Fk F k (y - emb (R j) d) with hg
+  have hg0 : ∀ y, 0 ≤ g y := fun y => mul_nonneg (hFk.nonneg _) (hFk.nonneg _)
+  have hgi : Integrable g mG := hFk.prod_int hFk _
+  have hgI : ∫ y, g y ∂mG = Hk F k (emb (R j) d) := rfl
+  have hgC : ∫ y, g y ∂mG ≤ C := by
+    rw [hgI]; exact (le_abs_self _).trans (hFk.star_abs_le _)
+  have hgmod : ∀ x, ∀ u ∈ Bk k', |g (x + u) - g x| ≤ c / 200 := by
+    intro x u hu
+    have h1 := hk' x u hu
+    have h2 := hk' (x - emb (R j) d) u hu
+    have e : x + u - emb (R j) d = x - emb (R j) d + u := by abel
+    show |Fk F k (x + u) * Fk F k (x + u - emb (R j) d) - Fk F k x * Fk F k (x - emb (R j) d)| ≤ _
+    rw [e]
+    have := prod_diff_le h1 h2 (hFk.abs_le _) (hFk.abs_le _)
+    linarith
+  have hgsupp : ∀ v, g v ≠ 0 → |v.1.re| ≤ 3 - 1 ∧ |v.1.im| ≤ 3 - 1 := by
+    intro v hv
+    have h1 : ¬ (1 + 1 < ‖v.1‖) := fun h => hv (by simp [hg, hFks v h])
+    push Not at h1
+    exact ⟨(Complex.abs_re_le_norm _).trans (by linarith),
+      (Complex.abs_im_le_norm _).trans (by linarith)⟩
+  have hriem := riemann_sum hR1 k' (ρ := 3) (by norm_num) hg0 hgi (ε := c / 200) (by positivity)
+    hgmod hgsupp (htj.trans (min_le_left _ _))
+  set t : ℝ := (k'.factorial : ℝ) / (eta k' * R j) with htdef
+  have ht0 : 0 ≤ t := by positivity
+  have hterm : 3 * t * ∫ y, g y ∂mG ≤ c / 4 := by
+    have h1 : t ≤ c / (12 * (C + 1)) := htj.trans (min_le_right _ _)
+    have h2 : 3 * t * ∫ y, g y ∂mG ≤ 3 * t * (C + 1) :=
+      mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    have h3 : 3 * t * (C + 1) ≤ 3 * (c / (12 * (C + 1))) * (C + 1) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 (by norm_num)) (by positivity)
+    have h4 : 3 * (c / (12 * (C + 1))) * (C + 1) = c / 4 := by field_simp; ring
+    linarith
+  have hsupp : Function.support (fun u => FJK (R j) (S j) k u * FJK (R j) (S j) k (u - d))
+      ⊆ ↑(sq (R j) 3) := by
+    intro u hu
+    exact FJK_supp hR1 (hS j) k (left_ne_zero_of_mul hu)
+  have hauto : autoConv (FJK (R j) (S j) k) d
+      = ∑ u ∈ sq (R j) 3, FJK (R j) (S j) k u * FJK (R j) (S j) k (u - d) := by
+    unfold autoConv; exact finsum_eq_sum_of_support_subset _ hsupp
+  have hdiff : |(R j ^ 2)⁻¹ * autoConv (FJK (R j) (S j) k) d
+      - (R j ^ 2)⁻¹ * ∑ z ∈ sq (R j) 3, g (emb (R j) z)| ≤ c / 4 := by
+    rw [hauto, ← mul_sub, ← Finset.sum_sub_distrib, abs_mul,
+      abs_of_nonneg (by positivity : (0 : ℝ) ≤ (R j ^ 2)⁻¹)]
+    have h1 : |∑ u ∈ sq (R j) 3, (FJK (R j) (S j) k u * FJK (R j) (S j) k (u - d) - g (emb (R j) u))|
+        ≤ (sq (R j) 3).card * (2 * (c / 400)) := by
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      refine (Finset.sum_le_sum fun u hu => ?_).trans (by rw [Finset.sum_const, nsmul_eq_mul])
+      have hug := sq_gauss u hu
+      have hud := sub_mem_gauss hug hd
+      show |FJK (R j) (S j) k u * FJK (R j) (S j) k (u - d)
+        - Fk F k (emb (R j) u) * Fk F k (emb (R j) u - emb (R j) d)| ≤ _
+      rw [emb_sub_gauss (R j) hug hd]
+      exact prod_diff_le (h1j u hug) (h1j (u - d) hud)
+        (abs_le.mpr ⟨by linarith [FJK_nonneg (R j) (S j) k (u - d)], FJK_le_one _ _ _ _⟩)
+        (hFk.abs_le _)
+    have h2 : ((sq (R j) 3).card : ℝ) ≤ 49 * R j ^ 2 := by
+      refine (card_sq_le (by positivity)).trans ?_
+      nlinarith
+    calc (R j ^ 2)⁻¹ * |∑ u ∈ sq (R j) 3,
+          (FJK (R j) (S j) k u * FJK (R j) (S j) k (u - d) - g (emb (R j) u))|
+        ≤ (R j ^ 2)⁻¹ * (49 * R j ^ 2 * (2 * (c / 400))) :=
+          mul_le_mul_of_nonneg_left (h1.trans (mul_le_mul_of_nonneg_right h2 (by positivity)))
+            (by positivity)
+      _ = 49 * (2 * (c / 400)) := by field_simp
+      _ ≤ c / 4 := by linarith
+  rw [← hgI]
+  have h3 := abs_sub_le ((R j ^ 2)⁻¹ * autoConv (FJK (R j) (S j) k) d)
+    ((R j ^ 2)⁻¹ * ∑ z ∈ sq (R j) 3, g (emb (R j) z)) (∫ y, g y ∂mG)
+  linarith
+
 /-- Step 1, Lemma `ds:lem:transfer`: for fixed `k`, as `j → ∞`,
 `sup_z |F_{j,k}(z) - F_k(z/R_j, z)| → 0` and
 `sup_d |R_j⁻² (F_{j,k} * F̃_{j,k})(d) - H_k(d/R_j, d)| → 0`. -/
@@ -430,14 +1179,7 @@ theorem step1_transfer {R : ℕ → ℝ} {S : ℕ → Finset ℂ} {F : G → ℝ
     (∀ᶠ j in atTop, ∀ z ∈ gaussLattice, |FJK (R j) (S j) k z - Fk F k (emb (R j) z)| ≤ c) ∧
     (∀ᶠ j in atTop, ∀ d ∈ gaussLattice,
       |(R j ^ 2)⁻¹ * autoConv (FJK (R j) (S j) k) d - Hk F k (emb (R j) d)| ≤ c) := by
-  sorry -- PART-II: ds:sec:proof Step 1, Lemma ds:lem:transfer: weak convergence on the boxes
-        -- `x - B_k` (portmanteau; the boundary is `m`-null), equicontinuity from ds:eq:boxcount,
-        -- Riemann sums of the Lipschitz functions `g_{a,d}`. Missing: `m(B_k) = η_k² / M_k²`
-        -- (`[Ô : MÔ] = M²`; `MÔ` is a neighbourhood of `0` by `range_nsmul_mem_nhds`, so its
-        -- indicator is continuous), `|B_{j,k}| = R_j² m(B_k) (1 + o(1))`, and the Riemann sums.
-        -- The first statement can be had without ds:eq:boxcount by testing `λ_j → F dm` against
-        -- Lipschitz functions `φ(w - ·) 1_{a + MÔ}` above and below `1_{x - B_k}` (the family is
-        -- equicontinuous in `w` because the masses of `λ_j` are bounded, and `F ≤ 1`).
+  exact ⟨transfer1 hR hS hlim k hc, transfer2 hR hS hlim k hc⟩
 
 /-! ## Step 2: the parameters -/
 
