@@ -13,6 +13,8 @@ import ArithmeticRigidity.PartII.NormKneser
 import ArithmeticRigidity.PartII.Equality
 import ArithmeticRigidity.PartII.LocalGlobal
 import ArithmeticRigidity.PartII.Classical
+import ArithmeticRigidity.PartII.LocalGlobalAnalytic
+import ArithmeticRigidity.PartII.MainProofAux
 import ArithmeticRigidity.PartII.FibreSums
 import ArithmeticRigidity.PartII.Fibres
 import ArithmeticRigidity.PartII.MainProof

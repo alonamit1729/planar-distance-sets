@@ -1,0 +1,1198 @@
+import ArithmeticRigidity.PartII.LocalGlobal
+import ArithmeticRigidity.PartII.Classical
+import ArithmeticRigidity.PartII.Equality
+
+/-!
+# Part II, Section 4: the analytic statements, deduced from the classical theorems
+
+The statements `thm_LG_b`, `thm_LG_c` (= `lem_normsAP`), `thm_LG_d`, `thm_P_lower`, `thm_P_ratio`
+of `LocalGlobal.lean` (Theorem `ds:thm:LG`(b), (c), (d), Lemma `ds:lem:normsAP`, Theorem `ds:thm:P`
+of `hexagon/part2.tex`), with the classical theorems of `Classical.lean` and `Reduction.lean` as
+explicit hypotheses. No `axiom`. `LocalGlobal.lean` and `Classical.lean` are not changed.
+
+| theorem | hypotheses | status |
+|---|---|---|
+| `thm_LG_d_of_bc` | conclusion of (c) for all moduli (`LGcStatement`), non-typical norms negligible | proved (uses `thm_LG_a`) |
+| `thm_P_lower_of_d` | `LandauTheorem`, `LatticePointsInClasses`, conclusion of (d) for `A - A` | proved |
+| `thm_P_ratio_of_d` | `LandauTheorem`, conclusion of (d) for `A - A` | proved |
+| `thm_LG_b_of_mertens` | `SplitPrimesMertens m`, `HalberstamRichertLemma` | proved |
+| `nonTypical_negligible` | conclusion of (b) | proved |
+| `thm_LG_b_of` | `HeckeMertensRayClasses`, `HalberstamRichertLemma` | 1 `sorry`: `splitPrimesMertens_of_hecke` |
+| `thm_LG_c_of` | `PracharTheorem`, `LandauTheorem` | 2 `sorry`: `nuClass_coprime`, `LGc_of_coprime` |
+| `thm_LG_d_of`, `thm_P_lower_of`, `thm_P_ratio_of` | the classical theorems | no `sorry` of their own |
+
+## Remaining `sorry` (three, each tagged `PART-II`)
+
+* `splitPrimesMertens_of_hecke`: `HeckeMertensRayClasses → SplitPrimesMertens m`. Algebraic
+  counting: the fibres of `w ↦ w̄/w 𝒪^×` on `(𝒪/m)^×` have `φ/u_m` elements.
+* `nuClass_coprime`: `ν_M(c + M Ẑ_M)` equals Prachar's constant for `c` prime to `M` (local
+  computation of the norm classes above a unit class at every level; checked numerically).
+* `LGc_of_coprime`: the paper's reduction of a general class to classes prime to the modulus.
+
+## New hypothesis
+
+* `SplitPrimesMertens m` (a `def … : Prop`, not a classical theorem in a new form but the
+  intermediate statement of the paper's proof of (b)): for `u ∈ U_m`,
+  `∑_{q ∈ 𝒫_u, q ≤ x} 1/q ≥ (1/(2u_m)) log log x - C`. It follows from `HeckeMertensRayClasses`
+  (see its doc-comment); that deduction is the `sorry` `splitPrimesMertens_of_hecke`.
+
+## ISSUES
+
+1. (d), the paper's "weak convergence + null boundary" in the level-by-level model. Upper bound:
+   `R(n) ∩ B ≠ ∅ ⟹ n mod ∏ p^{k+j} ∈ E_j`, and each class has limit proportion `≤ weight`.
+   Lower bound: the proportions of all classes of a level sum to `1` (they partition `𝒩`), a class
+   that is not a norm class has proportion `0`, and there are at most `(1 + ε_j)/weight` norm
+   classes (`lem_local_a`); so the classes of `E_j` have total proportion `≥ |E_j| weight - ε_j`.
+   No lower bound for the measure of a single class is needed. The Hensel step is used at a
+   finite level (`mem_typeSetL_of_level`): a class of `E_j` with `n ≢ 0 (mod p_i^V)` and
+   `j ≥ V + k_i + 4` consists of elements of `T(d)` for the same `d`; no compactness argument.
+   The norms divisible by some `p_i^V` are bounded by (c) for the modulus `p_i^V`, class `0`.
+2. (d) uses (b) only as "the non-typical norms have relative density `0`", which needs `u_m ≥ 1`
+   (`uBar_pos`).
+3. (b): the paper's `∑_{q ∈ 𝒫_g, q ≤ x} 1/q ≥ (2/(5u_m)) log log x - C_m` is used with the constant
+   `1/(2u_m)`, which gives the exponent `1/(4u_m)`, and `(log X)^{-1/(4u_m)} ≤ (log X)^{-1/(5u_m)}`
+   for `X ≥ 3`. The constant `C₁` of `HalberstamRichertLemma` is not assumed nonnegative (`|C₁|` is
+   used). `∑ 1/(2p²)` is bounded by `½ ∑ 1/n²`.
+4. `ds:thm:P`: the disc is the case `A = 𝒪/m` (any `m`), where the condition
+   `R(n) ∩ (A - A) ≠ ∅` is empty; `thm_LG_d` is not needed for it.
+5. The classical hypotheses were compared with the literature statements; `PracharTheorem`'s
+   constant was checked against `ν` for small moduli. No false hypothesis was found.
+-/
+
+open Finset Filter
+open scoped Pointwise
+
+namespace ArithmeticRigidity.PartII.LocalGlobal
+
+open ArithmeticRigidity.PartII.NormKneser
+
+noncomputable section
+
+/-! ## Elementary limits -/
+
+/-- `(u + L)/(v + L) → 1` if `u`, `v` converge and `L → ∞`. -/
+theorem tendsto_ratio_one {ι : Type*} {l : Filter ι} {u v L : ι → ℝ} {a b : ℝ}
+    (hu : Tendsto u l (nhds a)) (hv : Tendsto v l (nhds b)) (hL : Tendsto L l atTop) :
+    Tendsto (fun x => (u x + L x) / (v x + L x)) l (nhds 1) := by
+  have h1 : Tendsto (fun x => u x / L x) l (nhds 0) := hu.div_atTop hL
+  have h2 : Tendsto (fun x => v x / L x) l (nhds 0) := hv.div_atTop hL
+  have h3 : Tendsto (fun x => (u x / L x + 1) / (v x / L x + 1)) l (nhds ((0 + 1) / (0 + 1))) :=
+    (h1.add_const 1).div (h2.add_const 1) (by norm_num)
+  rw [show ((0 : ℝ) + 1) / (0 + 1) = 1 by norm_num] at h3
+  refine h3.congr' ?_
+  filter_upwards [hL.eventually_gt_atTop 0] with x hx
+  rw [show u x / L x + 1 = (u x + L x) / L x by field_simp,
+    show v x / L x + 1 = (v x + L x) / L x by field_simp, div_div_div_cancel_right₀ hx.ne']
+
+theorem landau_const_pos : 0 < Real.pi / 4 * cSq := by
+  have := cTri_pos.trans cTri_lt_cSq
+  positivity
+
+/-- From Landau's theorem: `𝒩(X) > 0` for large `X`. -/
+theorem normCount_pos_of_landau (hL : Classical.LandauTheorem) :
+    ∀ᶠ X : ℝ in atTop, (0 : ℝ) < normCount gaussLattice X := by
+  have h := hL.eventually (lt_mem_nhds landau_const_pos)
+  filter_upwards [h] with X hX
+  rcases (Nat.cast_nonneg (normCount gaussLattice X) : (0 : ℝ) ≤ _).eq_or_lt with h0 | h0
+  · rw [← h0] at hX; simp at hX
+  · exact h0
+
+/-- From Landau's theorem: `𝒩(αX) ∼ α 𝒩(X)` for fixed `α > 0`. -/
+theorem landau_scale (hL : Classical.LandauTheorem) {α : ℝ} (hα : 0 < α) :
+    Tendsto (fun X : ℝ => (normCount gaussLattice (α * X) : ℝ) / normCount gaussLattice X) atTop
+      (nhds α) := by
+  have hb := landau_const_pos
+  have hαX : Tendsto (fun X : ℝ => α * X) atTop atTop := tendsto_id.const_mul_atTop hα
+  have hg := hL.comp hαX
+  have hq := hg.div hL hb.ne'
+  rw [div_self hb.ne'] at hq
+  have hlog : Tendsto (fun X : ℝ => (0 + Real.log X) / (Real.log α + Real.log X)) atTop (nhds 1) :=
+    tendsto_ratio_one tendsto_const_nhds tendsto_const_nhds Real.tendsto_log_atTop
+  have hsq := (Real.continuous_sqrt.tendsto 1).comp hlog
+  rw [Real.sqrt_one] at hsq
+  have hall := (hq.mul hsq).const_mul α
+  rw [mul_one, mul_one] at hall
+  refine hall.congr' ?_
+  filter_upwards [normCount_pos_of_landau hL, eventually_gt_atTop 1,
+    hαX.eventually_gt_atTop 1] with X hN hX hX'
+  have hX0 : 0 < X := by linarith
+  have hl : 0 < Real.log X := Real.log_pos hX
+  have hl' : 0 < Real.log (α * X) := Real.log_pos hX'
+  have hs : 0 < Real.sqrt (Real.log X) := Real.sqrt_pos.mpr hl
+  have hs' : 0 < Real.sqrt (Real.log (α * X)) := Real.sqrt_pos.mpr hl'
+  simp only [Function.comp_apply, Pi.div_apply]
+  rw [zero_add, ← Real.log_mul hα.ne' hX0.ne', Real.sqrt_div hl.le]
+  field_simp
+
+namespace Modulus
+
+variable {r : ℕ} {Md : Modulus r}
+
+/-! ## Theorem `ds:thm:P`, second display -/
+
+/-- For `A = 𝒪/m` the condition `R(n) ∩ (A - A) ≠ ∅` is empty. -/
+theorem countN_univ (X : ℝ) :
+    countN (fun n => ∃ d ∈ (univ : Finset Md.Om) - univ, d ∈ Rglob Md n) X
+      = normCount gaussLattice X := by
+  unfold countN normCount
+  congr 1
+  ext n
+  constructor
+  · rintro ⟨h1, h2, -⟩
+    exact ⟨h1, h2⟩
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, h2, ?_⟩
+    obtain ⟨-, a, b, hab⟩ := mem_normSet_gauss.mp h1
+    refine ⟨((a : ZMod Md.m), (b : ZMod Md.m)), ?_, a, b, hab.symm, rfl⟩
+    have := Finset.sub_mem_sub (Finset.mem_univ ((a : ZMod Md.m), (b : ZMod Md.m)))
+      (Finset.mem_univ (0 : Md.Om))
+    rwa [sub_zero] at this
+
+theorem periodicFinset_univ (R : ℝ) : periodicFinset Md univ R = discFinset R := by
+  ext z
+  simp only [periodicFinset, discFinset, Set.Finite.mem_toFinset, periodicSet, latticeDisc,
+    gaussLattice, Set.mem_ofPred_eq, Finset.mem_univ, and_true]
+  constructor
+  · rintro ⟨a, b, h1, h2⟩
+    exact ⟨⟨a, b, h1⟩, h2⟩
+  · rintro ⟨⟨a, b, h1⟩, h2⟩
+    exact ⟨a, b, h1, h2⟩
+
+/-- The disc: `D(𝒪 ∩ {|z| ≤ R}) ∼ 𝒩(4R²)` (the case `m = 1` of the first display). -/
+theorem D_disc_asymptotic (hL : Classical.LandauTheorem) :
+    Tendsto (fun R : ℝ => (D (discFinset R) : ℝ) / normCount gaussLattice (4 * R ^ 2)) atTop
+      (nhds 1) := by
+  obtain ⟨Md⟩ : Nonempty (Modulus 0) := ⟨⟨Fin.elim0, fun i => i.elim0, fun i => i.elim0, Fin.elim0⟩⟩
+  have hd1 : Tendsto (fun X : ℝ => (countN (fun n => ∃ d ∈ (univ : Finset Md.Om) - univ,
+      d ∈ Rglob Md n) X : ℝ) / normCount gaussLattice X) atTop (nhds 1) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [normCount_pos_of_landau hL] with X hX
+    rw [countN_univ, div_self hX.ne']
+  have h := thm_P_asymptotic_of (sqrtLittleO_of_landau hL) (univ : Finset Md.Om) 1 hd1
+  simpa only [periodicFinset_univ] using h
+
+/-- **Theorem `ds:thm:P`**, second display, second part, from Landau's theorem and the conclusion
+of Theorem `ds:thm:LG`(d) for `B = A - A`. -/
+theorem thm_P_ratio_of_d (hL : Classical.LandauTheorem) (ρ : Md.Roots) (A : Finset Md.Om)
+    (hA : A.Nonempty)
+    (hd : Tendsto (fun X : ℝ => (countN (fun n => ∃ d ∈ A - A, d ∈ Rglob Md n) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (mu ρ (A - A)))) :
+    Tendsto (fun R : ℝ => (D (periodicFinset Md A R) : ℝ)
+      / D (discFinset (R * Real.sqrt A.card / Md.m))) atTop
+      (nhds (mu ρ (A - A) / ((A.card : ℝ) / (Md.m : ℝ) ^ 2))) := by
+  have hm : (0 : ℝ) < Md.m := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne Md.m)
+  have hc : (0 : ℝ) < A.card := by exact_mod_cast hA.card_pos
+  set α : ℝ := (A.card : ℝ) / (Md.m : ℝ) ^ 2 with hα
+  have hα0 : 0 < α := by positivity
+  have h4 : Tendsto (fun R : ℝ => 4 * R ^ 2) atTop atTop :=
+    Tendsto.const_mul_atTop (by norm_num) (tendsto_pow_atTop two_ne_zero)
+  have hR' : Tendsto (fun R : ℝ => R * Real.sqrt A.card / Md.m) atTop atTop := by
+    have : Tendsto (fun R : ℝ => (Real.sqrt A.card / Md.m) * R) atTop atTop :=
+      tendsto_id.const_mul_atTop (by positivity)
+    refine this.congr fun R => by ring
+  have h1 := thm_P_asymptotic_of_landau hL ρ A hd
+  have h2 := (D_disc_asymptotic hL).comp hR'
+  have h3 := (landau_scale hL hα0).comp h4
+  have hall := h1.div (h2.mul h3) (by rw [one_mul]; exact hα0.ne')
+  rw [one_mul] at hall
+  refine hall.congr' ?_
+  filter_upwards [h4.eventually (normCount_pos_of_landau hL),
+    (h4.comp hR').eventually (normCount_pos_of_landau hL)] with R hN hN'
+  have e : 4 * (R * Real.sqrt A.card / Md.m) ^ 2 = α * (4 * R ^ 2) := by
+    rw [hα, div_pow, mul_pow, Real.sq_sqrt hc.le]; ring
+  simp only [Function.comp_apply, Pi.div_apply] at hN' ⊢
+  rw [e] at hN' ⊢
+  generalize (normCount gaussLattice (α * (4 * R ^ 2)) : ℝ) = n2 at hN' ⊢
+  generalize (normCount gaussLattice (4 * R ^ 2) : ℝ) = n1 at hN ⊢
+  field_simp
+
+/-! ## Theorem `ds:thm:P`, second display, first part -/
+
+/-- `a + bi ↦ (a, b)` is injective. -/
+theorem gauss_coord_injective :
+    Function.Injective (fun z : ℤ × ℤ => ((z.1 : ℂ) + (z.2 : ℂ) * Complex.I)) := by
+  intro z w h
+  have h1 := congrArg Complex.re h
+  have h2 := congrArg Complex.im h
+  simp at h1 h2
+  exact Prod.ext (by exact_mod_cast h1) (by exact_mod_cast h2)
+
+theorem norm_gauss_le_iff (a b : ℤ) {R : ℝ} (hR : 0 ≤ R) :
+    ‖((a : ℂ) + (b : ℂ) * Complex.I)‖ ≤ R ↔ (a : ℝ) ^ 2 + (b : ℝ) ^ 2 ≤ R ^ 2 := by
+  rw [← N_gauss, N_eq]
+  exact (sq_le_sq₀ (norm_nonneg _) hR).symm
+
+/-- `|S_R|` is the sum over `w ∈ A` of the numbers of lattice points of the class `w` in the
+disc. -/
+theorem card_periodicFinset (A : Finset Md.Om) {R : ℝ} (hR : 0 ≤ R) :
+    (periodicFinset Md A R).card = ∑ w ∈ A,
+      {z : ℤ × ℤ | ((z.1 : ℝ)) ^ 2 + (z.2 : ℝ) ^ 2 ≤ R ^ 2 ∧
+        ((z.1 : ZMod Md.m), (z.2 : ZMod Md.m)) = w}.ncard := by
+  classical
+  set φ : ℤ × ℤ → ℂ := fun z => ((z.1 : ℂ) + (z.2 : ℂ) * Complex.I) with hφ
+  have hfin : (φ ⁻¹' (periodicSet Md A R)).Finite :=
+    (periodicSet_finite A R).preimage gauss_coord_injective.injOn
+  have hmem : ∀ z : ℤ × ℤ, z ∈ hfin.toFinset ↔ ((z.1 : ℝ)) ^ 2 + (z.2 : ℝ) ^ 2 ≤ R ^ 2 ∧
+      ((z.1 : ZMod Md.m), (z.2 : ZMod Md.m)) ∈ A := by
+    intro z
+    rw [Set.Finite.mem_toFinset, Set.mem_preimage]
+    constructor
+    · rintro ⟨a, b, h1, h2, h3⟩
+      have : z = (a, b) := gauss_coord_injective h1
+      subst this
+      exact ⟨(norm_gauss_le_iff _ _ hR).mp h2, h3⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨z.1, z.2, rfl, (norm_gauss_le_iff _ _ hR).mpr h1, h2⟩
+  have himg : periodicFinset Md A R = hfin.toFinset.image φ := by
+    ext z
+    rw [periodicFinset, Set.Finite.mem_toFinset, Finset.mem_image]
+    constructor
+    · rintro ⟨a, b, h1, h2, h3⟩
+      refine ⟨(a, b), ?_, h1.symm⟩
+      rw [Set.Finite.mem_toFinset]
+      exact ⟨a, b, rfl, by show ‖((a : ℂ) + (b : ℂ) * Complex.I)‖ ≤ R; rw [← h1]; exact h2, h3⟩
+    · rintro ⟨w, hw, rfl⟩
+      exact (Set.Finite.mem_toFinset hfin).mp hw
+  rw [himg, Finset.card_image_of_injective _ gauss_coord_injective,
+    Finset.card_eq_sum_card_fiberwise (f := fun z : ℤ × ℤ => ((z.1 : ZMod Md.m), (z.2 : ZMod Md.m)))
+      (t := A) (fun z hz => ((hmem z).mp hz).2)]
+  refine Finset.sum_congr rfl fun w hw => ?_
+  rw [← Set.ncard_coe_finset]
+  congr 1
+  ext z
+  simp only [Finset.coe_filter, Set.mem_ofPred_eq, hmem]
+  constructor
+  · rintro ⟨⟨h1, -⟩, h3⟩
+    exact ⟨h1, h3⟩
+  · rintro ⟨h1, h3⟩
+    exact ⟨⟨h1, h3 ▸ hw⟩, h3⟩
+
+/-- `|S_R| ∼ π R² |A| / m²`. -/
+theorem card_periodicFinset_asymptotic (hLP : Classical.LatticePointsInClasses) (A : Finset Md.Om) :
+    Tendsto (fun R : ℝ => ((periodicFinset Md A R).card : ℝ) / R ^ 2) atTop
+      (nhds (Real.pi * ((A.card : ℝ) / (Md.m : ℝ) ^ 2))) := by
+  have h : Tendsto (fun R : ℝ => ∑ w ∈ A,
+      ({z : ℤ × ℤ | ((z.1 : ℝ)) ^ 2 + (z.2 : ℝ) ^ 2 ≤ R ^ 2 ∧
+        ((z.1 : ZMod Md.m), (z.2 : ZMod Md.m)) = w}.ncard : ℝ) / R ^ 2) atTop
+      (nhds (∑ _w ∈ A, Real.pi / (Md.m : ℝ) ^ 2)) :=
+    tendsto_finsetSum _ fun w _ => hLP Md.m w
+  rw [Finset.sum_const, nsmul_eq_mul] at h
+  have e : (A.card : ℝ) * (Real.pi / (Md.m : ℝ) ^ 2) = Real.pi * ((A.card : ℝ) / (Md.m : ℝ) ^ 2) := by
+    ring
+  rw [e] at h
+  refine h.congr' ?_
+  filter_upwards [eventually_ge_atTop 0] with R hR
+  rw [card_periodicFinset A hR, ← Finset.sum_div]
+  push_cast
+  rfl
+
+/-- **Theorem `ds:thm:P`**, second display, first part, from Landau's theorem, the lattice point
+count and the conclusion of Theorem `ds:thm:LG`(d) for `B = A - A`. -/
+theorem thm_P_lower_of_d (hL : Classical.LandauTheorem) (hLP : Classical.LatticePointsInClasses)
+    (ρ : Md.Roots) (A : Finset Md.Om) (hA : A.Nonempty)
+    (hd : Tendsto (fun X : ℝ => (countN (fun n => ∃ d ∈ A - A, d ∈ Rglob Md n) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (mu ρ (A - A)))) :
+    ∀ τ : ℝ, 0 < τ → ∃ R₀ : ℝ,
+    ∀ R : ℝ, R₀ ≤ R → (1 - τ) * cSq * (periodicFinset Md A R).card
+      / Real.sqrt (Real.log (periodicFinset Md A R).card) ≤ D (periodicFinset Md A R) := by
+  intro τ hτ
+  have hm : (0 : ℝ) < Md.m := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne Md.m)
+  have hc : (0 : ℝ) < A.card := by exact_mod_cast hA.card_pos
+  have hcSq : 0 < cSq := cTri_pos.trans cTri_lt_cSq
+  set α : ℝ := (A.card : ℝ) / (Md.m : ℝ) ^ 2 with hα
+  have hα0 : 0 < α := by positivity
+  have hπα : 0 < Real.pi * α := by positivity
+  have hμ : α ≤ mu ρ (A - A) := thm_P_ge ρ A hA
+  have h4 : Tendsto (fun R : ℝ => 4 * R ^ 2) atTop atTop :=
+    Tendsto.const_mul_atTop (by norm_num) (tendsto_pow_atTop two_ne_zero)
+  have hsq : Tendsto (fun R : ℝ => R ^ 2) atTop atTop := tendsto_pow_atTop two_ne_zero
+  have h1 := thm_P_asymptotic_of_landau hL ρ A hd
+  have h2 := hL.comp h4
+  have h3 := card_periodicFinset_asymptotic hLP A
+  -- `|S_R| → ∞`
+  have hS : Tendsto (fun R : ℝ => ((periodicFinset Md A R).card : ℝ)) atTop atTop := by
+    have := h3.pos_mul_atTop hπα hsq
+    refine this.congr' ?_
+    filter_upwards [eventually_gt_atTop 0] with R hR
+    field_simp
+  -- `log |S_R| / log (4R²) → 1`
+  have hlog : Tendsto (fun R : ℝ =>
+      (Real.log (((periodicFinset Md A R).card : ℝ) / R ^ 2) + Real.log (R ^ 2))
+        / (Real.log 4 + Real.log (R ^ 2))) atTop (nhds 1) :=
+    tendsto_ratio_one ((Real.continuousAt_log hπα.ne').tendsto.comp h3) tendsto_const_nhds
+      (Real.tendsto_log_atTop.comp hsq)
+  have hsqrt := (Real.continuous_sqrt.tendsto 1).comp hlog
+  rw [Real.sqrt_one] at hsqrt
+  have h3' : Tendsto (fun R : ℝ => 4 / (((periodicFinset Md A R).card : ℝ) / R ^ 2)) atTop
+      (nhds (4 / (Real.pi * α))) := tendsto_const_nhds.div h3 hπα.ne'
+  have hall := ((h1.mul h2).mul h3').mul hsqrt
+  have hlim : (1 - τ) * cSq
+      < mu ρ (A - A) * (Real.pi / 4 * cSq) * (4 / (Real.pi * α)) * 1 := by
+    have e : mu ρ (A - A) * (Real.pi / 4 * cSq) * (4 / (Real.pi * α)) * 1
+        = cSq * (mu ρ (A - A) / α) := by
+      field_simp
+    rw [e]
+    have : 1 ≤ mu ρ (A - A) / α := (one_le_div hα0).mpr hμ
+    nlinarith
+  have hev := hall.eventually (lt_mem_nhds hlim)
+  have hfin : ∀ᶠ R : ℝ in atTop, (1 - τ) * cSq * (periodicFinset Md A R).card
+      / Real.sqrt (Real.log (periodicFinset Md A R).card) ≤ D (periodicFinset Md A R) := by
+    filter_upwards [hev, hS.eventually_gt_atTop 1, eventually_gt_atTop 1,
+      h4.eventually (normCount_pos_of_landau hL)] with R hR hS1 hR1 hN
+    have hR0 : 0 < R := by linarith
+    have hR2 : 0 < R ^ 2 := by positivity
+    have hS0 : (0 : ℝ) < (periodicFinset Md A R).card := by linarith
+    have h4R : 1 < 4 * R ^ 2 := by nlinarith
+    have hl4 : 0 < Real.log (4 * R ^ 2) := Real.log_pos h4R
+    have hlS : 0 < Real.log ((periodicFinset Md A R).card : ℝ) := Real.log_pos hS1
+    have hs4 : 0 < Real.sqrt (Real.log (4 * R ^ 2)) := Real.sqrt_pos.mpr hl4
+    have hsS : 0 < Real.sqrt (Real.log ((periodicFinset Md A R).card : ℝ)) := Real.sqrt_pos.mpr hlS
+    have e1 : Real.log (((periodicFinset Md A R).card : ℝ) / R ^ 2) + Real.log (R ^ 2)
+        = Real.log ((periodicFinset Md A R).card : ℝ) := by
+      rw [← Real.log_mul (by positivity) hR2.ne']
+      congr 1
+      field_simp
+    have e2 : Real.log 4 + Real.log (R ^ 2) = Real.log (4 * R ^ 2) :=
+      (Real.log_mul (by norm_num) hR2.ne').symm
+    simp only [Function.comp_apply] at hR
+    rw [e1, e2, Real.sqrt_div hlS.le] at hR
+    have e3 : (D (periodicFinset Md A R) : ℝ) / normCount gaussLattice (4 * R ^ 2)
+          * ((normCount gaussLattice (4 * R ^ 2) : ℝ) * Real.sqrt (Real.log (4 * R ^ 2))
+            / (4 * R ^ 2))
+          * (4 / (((periodicFinset Md A R).card : ℝ) / R ^ 2))
+          * (Real.sqrt (Real.log ((periodicFinset Md A R).card : ℝ))
+            / Real.sqrt (Real.log (4 * R ^ 2)))
+        = (D (periodicFinset Md A R) : ℝ) * Real.sqrt (Real.log ((periodicFinset Md A R).card : ℝ))
+          / (periodicFinset Md A R).card := by
+      field_simp
+    rw [e3, lt_div_iff₀ hS0] at hR
+    rw [div_le_iff₀ hsS]
+    exact hR.le
+  obtain ⟨R₀, hR₀⟩ := eventually_atTop.mp hfin
+  exact ⟨R₀, hR₀⟩
+
+end Modulus
+
+/-! ## Theorem `ds:thm:LG`(d) from (a), (b), (c) -/
+
+/-- `𝒩(X) ≥ 1` for `X ≥ 1` (no classical input). -/
+theorem normCount_pos {X : ℝ} (hX : 1 ≤ X) : 0 < normCount gaussLattice X := by
+  unfold normCount
+  refine (Set.ncard_pos (finite_norms_le gaussLattice X)).mpr ⟨1, ?_, by simpa using hX⟩
+  exact mem_normSet_gauss.mpr ⟨le_refl 1, 1, 0, by norm_num⟩
+
+theorem countN_mono {P Q : ℕ → Prop} (h : ∀ n, n ∈ normSet gaussLattice → P n → Q n) (X : ℝ) :
+    countN P X ≤ countN Q X :=
+  Set.ncard_le_ncard (fun n hn => ⟨hn.1, hn.2.1, h n hn.1 hn.2.2⟩)
+    ((finite_norms_le gaussLattice X).subset fun _ hn => ⟨hn.1, hn.2.1⟩)
+
+theorem countN_eq_card (P : ℕ → Prop) [DecidablePred P] (X : ℝ) :
+    countN P X = ((finite_norms_le gaussLattice X).toFinset.filter P).card := by
+  unfold countN
+  rw [← Set.ncard_coe_finset]
+  congr 1
+  ext n
+  simp [and_assoc]
+
+theorem countN_or_le (P Q : ℕ → Prop) (X : ℝ) :
+    countN (fun n => P n ∨ Q n) X ≤ countN P X + countN Q X := by
+  classical
+  rw [countN_eq_card P, countN_eq_card Q, countN_eq_card (fun n => P n ∨ Q n), Finset.filter_or]
+  exact Finset.card_union_le _ _
+
+theorem countN_exists_le {ι : Type} [Fintype ι] (P : ι → ℕ → Prop) (X : ℝ) :
+    countN (fun n => ∃ i, P i n) X ≤ ∑ i, countN (P i) X := by
+  classical
+  have e : ∀ i, countN (P i) X = ((finite_norms_le gaussLattice X).toFinset.filter (P i)).card :=
+    fun i => countN_eq_card (P i) X
+  rw [countN_eq_card (fun n => ∃ i, P i n), Finset.sum_congr rfl fun i _ => e i]
+  have : (finite_norms_le gaussLattice X).toFinset.filter (fun n => ∃ i, P i n)
+      ⊆ Finset.univ.biUnion fun i => (finite_norms_le gaussLattice X).toFinset.filter (P i) := by
+    intro n hn
+    obtain ⟨h1, i, hi⟩ := Finset.mem_filter.mp hn
+    exact Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ _, Finset.mem_filter.mpr ⟨h1, hi⟩⟩
+  exact (Finset.card_le_card this).trans Finset.card_biUnion_le
+
+theorem countN_fiber {T : Type} [DecidableEq T] (f : ℕ → T) (E : Finset T) (X : ℝ) :
+    countN (fun n => f n ∈ E) X = ∑ t ∈ E, countN (fun n => f n = t) X := by
+  classical
+  have e : ∀ t, countN (fun n => f n = t) X
+      = ((finite_norms_le gaussLattice X).toFinset.filter (fun n => f n = t)).card :=
+    fun t => countN_eq_card _ X
+  rw [countN_eq_card (fun n => f n ∈ E), Finset.sum_congr rfl fun t _ => e t,
+    Finset.card_eq_sum_card_fiberwise (f := f) (t := E)
+      (s := (finite_norms_le gaussLattice X).toFinset.filter (fun n => f n ∈ E))
+      (fun n hn => (Finset.mem_filter.mp hn).2)]
+  refine Finset.sum_congr rfl fun t ht => ?_
+  congr 1
+  ext n
+  simp only [Finset.mem_filter]
+  exact ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, h.2 ▸ ht⟩, h.2⟩⟩
+
+theorem countN_true (X : ℝ) : countN (fun _ => True) X = normCount gaussLattice X := by
+  unfold countN normCount
+  congr 1
+  ext n
+  simp
+
+theorem density_ge_half (L : LocalFactor) : 1 / 2 ≤ L.density := by
+  have hp : (1 : ℝ) ≤ L.p := by exact_mod_cast L.hp.out.one_lt.le
+  unfold LocalFactor.density
+  split
+  · norm_num
+  · rw [div_le_div_iff₀ (by norm_num) (by linarith)]; linarith
+  · exact le_refl _
+
+/-- The number of norm classes at level `K`, in `ν`-weight, is at most
+`∏ (1 + 2 / (λ(N(Λ_i)) p_i^{K_i}))` (`lem_local_a`). -/
+theorem norm_classes_bound {r : ℕ} (L : Fin r → LocalFactor) (hv : ∀ i, (L i).Valid)
+    (K : Fin r → ℕ) :
+    ((univ.image (normL L K)).card : ℝ) * weight L K
+      ≤ ∏ i, (1 + 2 / ((L i).density * ((L i).p : ℝ) ^ K i)) := by
+  have e : univ.image (normL L K)
+      = Fintype.piFinset fun i => univ.image ((L i).norm (K i)) := by
+    ext t
+    simp only [Finset.mem_image, Fintype.mem_piFinset, mem_univ, true_and]
+    constructor
+    · rintro ⟨w, rfl⟩ i
+      exact ⟨w i, rfl⟩
+    · intro h
+      choose w hw using h
+      exact ⟨w, funext hw⟩
+  rw [e, Fintype.card_piFinset]
+  push_cast
+  unfold weight
+  rw [← Finset.prod_mul_distrib]
+  apply Finset.prod_le_prod₀
+  · intro i _
+    have := (L i).density_pos
+    have hp0 : (0 : ℝ) < (L i).p := by exact_mod_cast (L i).hp.out.pos
+    positivity
+  · intro i _
+    have hd := (L i).density_pos
+    have hp0 : (0 : ℝ) < (L i).p := by exact_mod_cast (L i).hp.out.pos
+    have hpK : (0 : ℝ) < ((L i).p : ℝ) ^ K i := by positivity
+    have h := ((L i).lem_local_a (hv i) (K i)).2
+    rw [mul_one_div, div_le_iff₀ (by positivity)]
+    have e2 : (1 + 2 / ((L i).density * ((L i).p : ℝ) ^ K i)) * ((L i).density * ((L i).p : ℝ) ^ K i)
+        = (L i).density * ((L i).p : ℝ) ^ K i + 2 := by field_simp
+    rw [e2]; exact h
+
+theorem redLe_surjective {r : ℕ} (L : Fin r → LocalFactor) (k : Fin r → ℕ) {j j' : ℕ}
+    (hjj : j ≤ j') : Function.Surjective (redLe L k hjj) := by
+  intro y
+  have h1 : ∀ i, ∃ a : ZMod ((L i).p ^ (k i + j')), ZMod.castHom
+      (pow_dvd_pow (L i).p (Nat.add_le_add_left hjj (k i))) (ZMod ((L i).p ^ (k i + j))) a
+        = (y i).1 := fun i => ZMod.ringHom_surjective _ _
+  have h2 : ∀ i, ∃ a : ZMod ((L i).p ^ (k i + j')), ZMod.castHom
+      (pow_dvd_pow (L i).p (Nat.add_le_add_left hjj (k i))) (ZMod ((L i).p ^ (k i + j))) a
+        = (y i).2 := fun i => ZMod.ringHom_surjective _ _
+  choose a ha using h1
+  choose b hb using h2
+  exact ⟨fun i => (a i, b i), funext fun i => Prod.ext (ha i) (hb i)⟩
+
+namespace Modulus
+
+variable {r : ℕ} {Md : Modulus r}
+
+/-- The modulus `∏ p_i^{k_i + j}`. -/
+def lev (Md : Modulus r) (j : ℕ) : Modulus r := ⟨Md.p, Md.hp, Md.inj, fun i => Md.k i + j⟩
+
+/-- The image of an integer in `∏ ℤ/p_i^{k_i + j}`. -/
+def resid (Md : Modulus r) (j : ℕ) (n : ℤ) : Tgt Md.L (fun i => Md.k i + j) :=
+  fun i => PadicInt.toZModPow (Md.k i + j) ((n : ℤ) : ℤ_[Md.p i])
+
+theorem resid_apply (j : ℕ) (n : ℤ) (i : Fin r) :
+    resid Md j n i = ((n : ℤ) : ZMod (Md.p i ^ (Md.k i + j))) := map_intCast _ n
+
+theorem lev_e_intCast (j : ℕ) (n : ℤ) :
+    (Md.lev j).e ((n : ℤ) : ZMod (Md.lev j).m) = resid Md j n := by
+  funext i
+  rw [map_intCast, resid_apply]
+  rfl
+
+theorem resid_eq_iff (j : ℕ) (n c : ℤ) :
+    ((n : ℤ) : ZMod (Md.lev j).m) = ((c : ℤ) : ZMod (Md.lev j).m) ↔ resid Md j n = resid Md j c := by
+  rw [← lev_e_intCast, ← lev_e_intCast]
+  exact (Md.lev j).e.injective.eq_iff.symm
+
+theorem resid_surjective (j : ℕ) (t : Tgt Md.L (fun i => Md.k i + j)) : ∃ c : ℤ, resid Md j c = t := by
+  obtain ⟨c, hc⟩ := ZMod.intCast_surjective ((Md.lev j).e.symm t)
+  refine ⟨c, ?_⟩
+  rw [← lev_e_intCast, hc]
+  exact (Md.lev j).e.apply_symm_apply t
+
+/-- `ν_M(c + M Ẑ_M)` is at most the weight of one class. -/
+theorem nuClass_le_weight (Md : Modulus r) (c : ℤ) : Md.nuClass c ≤ weight Md.L Md.k := by
+  unfold nuClass nuNorm
+  refine (ciInf_le (nuNorm_bddBelow Md.L Md.k _) 0).trans ?_
+  have hw : weight Md.L (fun i => Md.k i + 0) = weight Md.L Md.k := rfl
+  rw [hw]
+  have hcard : ((lift Md.L Md.k 0 (univ.filter fun z => normL Md.L Md.k z
+      = fun _ => ((c : ℤ) : ZMod _))).image (normL Md.L _)).card ≤ 1 := by
+    refine Finset.card_le_one.mpr ?_
+    intro a ha b hb
+    obtain ⟨z1, hz1, rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨z2, hz2, rfl⟩ := Finset.mem_image.mp hb
+    rw [NormKneser.mem_lift, Finset.mem_filter] at hz1 hz2
+    funext i
+    have e1 := congrFun hz1.2 i
+    have e2 := congrFun hz2.2 i
+    have inj : Function.Injective (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) 0))
+        (ZMod (Md.p i ^ Md.k i))) :=
+      ZMod.castHom_injective (n := Md.p i ^ Md.k i) (ZMod (Md.p i ^ Md.k i))
+    apply inj
+    have n1 := (Md.L i).norm_castHom (Nat.le_add_right (Md.k i) 0) (z1 i)
+    have n2 := (Md.L i).norm_castHom (Nat.le_add_right (Md.k i) 0) (z2 i)
+    exact n1.symm.trans (e1.trans (e2.symm.trans n2))
+  have hw0 := weight_nonneg Md.L Md.k
+  calc _ ≤ (1 : ℝ) * weight Md.L Md.k :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) hw0
+    _ = _ := one_mul _
+
+/-- `ν_M(c + M Ẑ_M) = 0` if `c` is not a norm modulo `M`. -/
+theorem nuClass_eq_zero (Md : Modulus r) (c : ℤ)
+    (h : ∀ z : Lam Md.L Md.k, normL Md.L Md.k z ≠ fun _ => ((c : ℤ) : ZMod _)) :
+    Md.nuClass c = 0 := by
+  unfold nuClass
+  have hZ : (univ.filter fun z => normL Md.L Md.k z = fun _ => ((c : ℤ) : ZMod _)) = ∅ :=
+    Finset.filter_eq_empty_iff.mpr fun z _ => h z
+  rw [hZ]
+  apply le_antisymm
+  · refine (ciInf_le (nuNorm_bddBelow Md.L Md.k _) 0).trans ?_
+    simp [lift]
+  · exact le_ciInf fun j => mul_nonneg (Nat.cast_nonneg _) (weight_nonneg _ _)
+
+/-- The conclusion of Theorem `ds:thm:LG`(c), for all moduli. -/
+def LGcStatement : Prop :=
+  ∀ {r : ℕ} (Md : Modulus r) (c : ℤ),
+    Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (Md.nuClass c))
+
+/-- (c) at the level `k + j`, for a class `t` of `∏ ℤ/p_i^{k_i+j}`: the proportion of norms in the
+class has a limit `v ≤ weight`, and `v = 0` if the class is not a norm class. -/
+theorem class_limit (HC : LGcStatement) (j : ℕ) (t : Tgt Md.L (fun i => Md.k i + j)) :
+    ∃ v : ℝ, Tendsto (fun X : ℝ => (countN (fun n => resid Md j n = t) X : ℝ)
+        / normCount gaussLattice X) atTop (nhds v) ∧
+      v ≤ weight Md.L (fun i => Md.k i + j) ∧
+      (t ∉ univ.image (normL Md.L (fun i => Md.k i + j)) → v = 0) := by
+  obtain ⟨c, hc⟩ := resid_surjective j t
+  refine ⟨(Md.lev j).nuClass c, ?_, nuClass_le_weight (Md.lev j) c, ?_⟩
+  · refine (HC (Md.lev j) c).congr fun X => ?_
+    have : (fun n : ℕ => ((n : ℤ) : ZMod (Md.lev j).m) = ((c : ℤ) : ZMod (Md.lev j).m))
+        = fun n : ℕ => resid Md j n = t := by
+      funext n
+      rw [← hc]
+      exact propext (resid_eq_iff j n c)
+    rw [this]
+  · intro ht
+    apply nuClass_eq_zero
+    intro z hz
+    apply ht
+    refine Finset.mem_image.mpr ⟨z, Finset.mem_univ _, ?_⟩
+    rw [← hc]
+    exact hz.trans (funext fun i => (resid_apply j c i).symm)
+
+/-- `p^V ∣ n`, as a residue class condition for the modulus `p^V`. -/
+def divP (p : ℕ) [Fact p.Prime] (V : ℕ) (n : ℕ) : Prop :=
+  ((n : ℤ) : ZMod (Modulus.single p V).m) = ((0 : ℤ) : ZMod (Modulus.single p V).m)
+
+theorem single_m (p : ℕ) [Fact p.Prime] (V : ℕ) : (Modulus.single p V).m = p ^ V := by
+  simp [Modulus.single, Modulus.m]
+
+theorem toZModPow_ne_zero_of_not_divP {p : ℕ} [hp : Fact p.Prime] {V n : ℕ} (h : ¬ divP p V n) :
+    PadicInt.toZModPow V (((n : ℤ) : ℤ_[p])) ≠ 0 := by
+  intro h0
+  apply h
+  have : NeZero (p ^ V) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
+  rw [map_intCast, ZMod.intCast_zmod_eq_zero_iff_dvd] at h0
+  unfold divP
+  rw [Int.cast_zero, ZMod.intCast_zmod_eq_zero_iff_dvd, single_m]
+  exact h0
+
+/-- (c) for the class `0` modulo `p^V`: the proportion of norms divisible by `p^V` has a limit
+`≤ 2 / 2^V`. -/
+theorem divP_limit (HC : LGcStatement) (p : ℕ) [hp : Fact p.Prime] (V : ℕ) :
+    ∃ β : ℝ, Tendsto (fun X : ℝ => (countN (divP p V) X : ℝ) / normCount gaussLattice X) atTop
+      (nhds β) ∧ β ≤ 2 / 2 ^ V := by
+  refine ⟨(Modulus.single p V).nuClass 0, HC (Modulus.single p V) 0, ?_⟩
+  refine (nuClass_le_weight _ 0).trans ?_
+  unfold weight
+  rw [Fin.prod_univ_one]
+  have hd := density_ge_half ((Modulus.single p V).L 0)
+  have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.out.two_le
+  have hpow : (2 : ℝ) ^ V ≤ (p : ℝ) ^ V := pow_le_pow_left₀ (by norm_num) hp2 V
+  have h2V : (0 : ℝ) < 2 ^ V := by positivity
+  show 1 / (((Modulus.single p V).L 0).density * (p : ℝ) ^ V) ≤ 2 / 2 ^ V
+  rw [div_le_div_iff₀ (by have := ((Modulus.single p V).L 0).density_pos; positivity) h2V]
+  nlinarith
+
+/-- The Hensel step of Theorem `ds:thm:LG`(d): if `x` of level `k + j` lies above `d₀` and
+`N(x) ≡ t'` modulo `p_i^{k_i + j}`, where `t'_i ≢ 0` modulo `p_i^V` and `k_i + j ≥ V + 2k_i + 4`,
+then `t' ∈ T(d₀)`. (The finite-level form of `typeSetL_of_congr`.) -/
+theorem mem_typeSetL_of_level (d0 : Lam Md.L Md.k) (j V : ℕ)
+    (hj : ∀ i, V + 2 * Md.k i + 4 ≤ Md.k i + j)
+    (x : Lam Md.L (fun i => Md.k i + j)) (hx : red Md.L Md.k j x = d0) (t' : ∀ i, ℤ_[Md.p i])
+    (hN : normL Md.L (fun i => Md.k i + j) x = fun i => PadicInt.toZModPow (Md.k i + j) (t' i))
+    (hV : ∀ i, PadicInt.toZModPow V (t' i) ≠ 0) : t' ∈ typeSetL Md d0 := by
+  intro j''
+  have hjJ : j ≤ max j j'' := le_max_left _ _
+  have hj''J : j'' ≤ max j j'' := le_max_right _ _
+  generalize max j j'' = J at hjJ hj''J
+  obtain ⟨x', hx'⟩ := redLe_surjective Md.L Md.k hjJ x
+  have ht : ∀ i, ∃ t : ℤ_[Md.p i], PadicInt.toZModPow (Md.k i + J) t = normL Md.L _ x' i :=
+    fun i => ZMod.ringHom_surjective _ _
+  choose t ht using ht
+  have hs : ∀ i, ∃ s : ℤ_[Md.p i], PadicInt.toZModPow (Md.k i) s = 1 ∧ t' i = s ^ 2 * t i := by
+    intro i
+    have hcong : PadicInt.toZModPow (Md.k i + j) (t i) = PadicInt.toZModPow (Md.k i + j) (t' i) := by
+      have h1 : PadicInt.toZModPow (Md.k i + j) (t i)
+          = ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.add_le_add_left hjJ (Md.k i)))
+            (ZMod (Md.p i ^ (Md.k i + j))) (PadicInt.toZModPow (Md.k i + J) (t i)) := by
+        rw [← PadicInt.zmod_cast_comp_toZModPow _ _ (Nat.add_le_add_left hjJ (Md.k i))]; rfl
+      rw [h1, ht i]
+      have := normL_redLe Md.L Md.k hjJ x' i
+      rw [hx', hN] at this
+      exact this.symm
+    refine exists_sq_mul_eq (Md.p i) (Md.k i) V (t i) (t' i) ?_ ?_
+    · rw [toZModPow_eq_mono (by have := hj i; omega : V ≤ Md.k i + j) (t' i) (t i) hcong]
+      exact hV i
+    · exact toZModPow_eq_mono (hj i) (t i) (t' i) hcong.symm
+  choose s hs1 hs2 using hs
+  set y : Lam Md.L (fun i => Md.k i + J) := fun i =>
+    (PadicInt.toZModPow (Md.k i + J) (s i) * (x' i).1,
+      PadicInt.toZModPow (Md.k i + J) (s i) * (x' i).2) with hy
+  have hy1 : red Md.L Md.k J y = d0 := by
+    rw [← hx, ← hx', red_redLe]
+    funext i
+    have hc : ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) J))
+        (ZMod (Md.p i ^ Md.k i)) (PadicInt.toZModPow (Md.k i + J) (s i)) = 1 := by
+      rw [← hs1 i, ← PadicInt.zmod_cast_comp_toZModPow _ _ (Nat.le_add_right (Md.k i) J)]; rfl
+    show (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) J)) (ZMod (Md.p i ^ Md.k i))
+        (PadicInt.toZModPow (Md.k i + J) (s i) * (x' i).1),
+      ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) J)) (ZMod (Md.p i ^ Md.k i))
+        (PadicInt.toZModPow (Md.k i + J) (s i) * (x' i).2)) = _
+    rw [map_mul, map_mul, hc, one_mul, one_mul]
+    rfl
+  have hy2 : normL Md.L (fun i => Md.k i + J) y
+      = fun i => PadicInt.toZModPow (Md.k i + J) (t' i) := by
+    funext i
+    show (Md.L i).norm (Md.k i + J) _ = _
+    rw [norm_scal (Md.L i) (Md.k i + J) (PadicInt.toZModPow (Md.k i + J) (s i)) (x' i).1 (x' i).2]
+    show _ * (Md.L i).norm (Md.k i + J) (x' i) = _
+    have : (Md.L i).norm (Md.k i + J) (x' i) = PadicInt.toZModPow (Md.k i + J) (t i) :=
+      (ht i).symm
+    rw [this, hs2 i, map_mul, map_pow]
+  refine ⟨redLe Md.L Md.k hj''J y, ?_, ?_⟩
+  · rw [red_redLe, hy1]
+  · funext i
+    rw [normL_redLe, hy2,
+      ← PadicInt.zmod_cast_comp_toZModPow _ _ (Nat.add_le_add_left hj''J (Md.k i))]
+    rfl
+
+/-- `E_j`: the classes `N(x)` modulo `p_i^{k_i + j}`, `x` above `B`. -/
+def Elev (ρ : Md.Roots) (B : Finset Md.Om) (j : ℕ) : Finset (Tgt Md.L (fun i => Md.k i + j)) :=
+  (lift Md.L Md.k j (B.image (crt ρ))).image (normL Md.L _)
+
+/-- Upper bound: `R(n) ∩ B ≠ ∅` implies `n mod ∏ p_i^{k_i+j} ∈ E_j`. -/
+theorem resid_mem_Elev (ρ : Md.Roots) (B : Finset Md.Om) (j : ℕ) {n : ℕ}
+    (h : ∃ d ∈ B, d ∈ Rglob Md n) : resid Md j n ∈ Elev ρ B j := by
+  obtain ⟨d, hdB, hd⟩ := h
+  obtain ⟨x, hx, hN⟩ := crt_mem_Rloc ρ hd j
+  exact Finset.mem_image.mpr ⟨x, (NormKneser.mem_lift _ _ _ _ _).mpr (hx ▸ Finset.mem_image_of_mem _ hdB), hN⟩
+
+/-- Lower bound: for a typical norm `n` not divisible by any `p_i^V`, if `n mod ∏ p_i^{k_i+j}`
+lies in `E_j` and `j ≥ V + k_i + 4`, then `R(n) ∩ B ≠ ∅` (by (a) and the Hensel step). -/
+theorem exists_mem_Rglob_of_resid (ρ : Md.Roots) (B : Finset Md.Om) (j V : ℕ)
+    (hj : ∀ i, V + 2 * Md.k i + 4 ≤ Md.k i + j) {n : ℕ} (hn : n ∈ normSet gaussLattice)
+    (ht : Typical Md.m n) (hE : resid Md j n ∈ Elev ρ B j) (hV : ∀ i, ¬ divP (Md.p i) V n) :
+    ∃ d ∈ B, d ∈ Rglob Md n := by
+  obtain ⟨x, hx, hN⟩ := Finset.mem_image.mp hE
+  obtain ⟨d, hdB, hd⟩ := Finset.mem_image.mp ((NormKneser.mem_lift _ _ _ _ _).mp hx)
+  have hmem : diag Md n ∈ typeSetL Md (crt ρ d) :=
+    mem_typeSetL_of_level (crt ρ d) j V hj x hd.symm (diag Md n) hN
+      fun i => toZModPow_ne_zero_of_not_divP (hV i)
+  have hR : crt ρ d ∈ Rloc Md n := hmem
+  rw [← thm_LG_a ρ hn ht] at hR
+  obtain ⟨d', hd', hdd⟩ := hR
+  exact ⟨d, hdB, (crt ρ).injective hdd ▸ hd'⟩
+
+/-- **Theorem `ds:thm:LG`(d)**, from (a) (`thm_LG_a`), the conclusion of (c) for all moduli, and
+the consequence of (b) that is used: the norms that are not `m`-typical have relative density `0`. -/
+theorem thm_LG_d_of_bc (HC : LGcStatement)
+    (HB : Tendsto (fun X : ℝ => (countN (fun n => ¬ Typical Md.m n) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds 0))
+    (ρ : Md.Roots) (B : Finset Md.Om) :
+    Tendsto (fun X : ℝ => (countN (fun n => ∃ d ∈ B, d ∈ Rglob Md n) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (mu ρ B)) := by
+  classical
+  set T : ℕ → ℝ := fun j => ((Elev ρ B j).card : ℝ) * weight Md.L (fun i => Md.k i + j) with hT
+  have hmu : mu ρ B = ⨅ j, T j := rfl
+  have hTlim : Tendsto T atTop (nhds (mu ρ B)) := by
+    rw [hmu]
+    exact tendsto_atTop_ciInf (fun a b hab => nuNorm_term_mono Md.L Md.k hab _)
+      (nuNorm_bddBelow Md.L Md.k _)
+  have hcl := fun (j : ℕ) (t : Tgt Md.L (fun i => Md.k i + j)) => class_limit (Md := Md) HC j t
+  choose v hv1 hv2 hv3 using hcl
+  set ε : ℕ → ℝ := fun j =>
+    ∏ i, (1 + 2 / ((Md.L i).density * ((Md.L i).p : ℝ) ^ (Md.k i + j))) - 1 with hε
+  have hεlim : Tendsto ε atTop (nhds 0) := by
+    have h1 : Tendsto (fun j : ℕ =>
+        ∏ i, (1 + 2 / ((Md.L i).density * ((Md.L i).p : ℝ) ^ (Md.k i + j)))) atTop
+        (nhds (∏ _i : Fin r, (1 : ℝ))) := by
+      refine tendsto_finsetProd _ fun i _ => ?_
+      have hp1 : (1 : ℝ) < (Md.L i).p := by exact_mod_cast (Md.L i).hp.out.one_lt
+      have h2 : Tendsto (fun j : ℕ => 2 / ((Md.L i).density * ((Md.L i).p : ℝ) ^ (Md.k i + j)))
+          atTop (nhds 0) :=
+        tendsto_const_nhds.div_atTop (Tendsto.const_mul_atTop (Md.L i).density_pos
+          ((tendsto_pow_atTop_atTop_of_one_lt hp1).comp
+            (tendsto_atTop_mono (fun j => Nat.le_add_left j (Md.k i)) tendsto_id)))
+      simpa using tendsto_const_nhds.add h2
+    simpa using h1.sub_const 1
+  -- the limits of the sums over classes
+  have hsum : ∀ (j : ℕ) (E : Finset (Tgt Md.L (fun i => Md.k i + j))),
+      Tendsto (fun X : ℝ => (countN (fun n => resid Md j n ∈ E) X : ℝ)
+        / normCount gaussLattice X) atTop (nhds (∑ t ∈ E, v j t)) := by
+    intro j E
+    refine (tendsto_finsetSum E fun t _ => hv1 j t).congr fun X => ?_
+    rw [countN_fiber, ← Finset.sum_div]
+    push_cast
+    rfl
+  have hone : ∀ j, ∑ t, v j t = 1 := by
+    intro j
+    refine tendsto_nhds_unique (hsum j univ) (tendsto_const_nhds.congr' ?_)
+    filter_upwards [eventually_ge_atTop 1] with X hX
+    have h0 : (0 : ℝ) < normCount gaussLattice X := by exact_mod_cast normCount_pos hX
+    simp only [Finset.mem_univ]
+    rw [countN_true, div_self h0.ne']
+  set S : ℕ → ℝ := fun j => ∑ t ∈ Elev ρ B j, v j t with hS
+  have hST : ∀ j, S j ≤ T j := by
+    intro j
+    have := Finset.sum_le_card_nsmul (Elev ρ B j) (v j) _ fun t _ => hv2 j t
+    rwa [nsmul_eq_mul] at this
+  have hTS : ∀ j, T j - ε j ≤ S j := by
+    intro j
+    set Nj := univ.image (normL Md.L (fun i => Md.k i + j)) with hNj
+    have hEN : Elev ρ B j ⊆ Nj := fun t ht => by
+      obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp ht
+      exact Finset.mem_image_of_mem _ (Finset.mem_univ _)
+    have h1 : ∑ t ∈ Nj, v j t = 1 := by
+      rw [← hone j]
+      exact Finset.sum_subset (Finset.subset_univ _) fun t _ ht => hv3 j t ht
+    have h2 := Finset.sum_sdiff (f := v j) hEN
+    have h3 : ∑ t ∈ Nj \ Elev ρ B j, v j t
+        ≤ ((Nj \ Elev ρ B j).card : ℝ) * weight Md.L (fun i => Md.k i + j) := by
+      have := Finset.sum_le_card_nsmul (Nj \ Elev ρ B j) (v j) _ fun t _ => hv2 j t
+      rwa [nsmul_eq_mul] at this
+    have h4 : ((Nj \ Elev ρ B j).card : ℝ) = (Nj.card : ℝ) - (Elev ρ B j).card := by
+      rw [Finset.card_sdiff_of_subset hEN, Nat.cast_sub (Finset.card_le_card hEN)]
+    have h5 := norm_classes_bound Md.L Md.valid (fun i => Md.k i + j)
+    rw [← hNj] at h5
+    simp only [hT, hε, hS]
+    rw [h4] at h3
+    nlinarith
+  rw [tendsto_order]
+  constructor
+  · -- lower bound
+    intro a ha
+    set δ : ℝ := mu ρ B - a with hδ
+    have hδ0 : 0 < δ := by linarith
+    obtain ⟨V, hV⟩ : ∃ V : ℕ, (r : ℝ) * (2 / 2 ^ V) < δ / 3 := by
+      have h1 : Tendsto (fun V : ℕ => (r : ℝ) * (2 / 2 ^ V)) atTop (nhds ((r : ℝ) * 0)) :=
+        (tendsto_const_nhds.div_atTop
+          (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2))).const_mul _
+      rw [mul_zero] at h1
+      exact (h1.eventually (gt_mem_nhds (by linarith : (0 : ℝ) < δ / 3))).exists
+    obtain ⟨j, hj1, hj2⟩ : ∃ j : ℕ, V + 2 * (∑ i, Md.k i) + 4 ≤ j ∧ ε j < δ / 3 :=
+      ((eventually_ge_atTop _).and
+        (hεlim.eventually (gt_mem_nhds (by linarith : (0 : ℝ) < δ / 3)))).exists
+    have hj : ∀ i, V + 2 * Md.k i + 4 ≤ Md.k i + j := by
+      intro i
+      have := Finset.single_le_sum (f := fun i => Md.k i) (fun _ _ => Nat.zero_le _)
+        (Finset.mem_univ i)
+      omega
+    have hβ := fun i : Fin r => divP_limit HC (Md.p i) V
+    choose β hβ1 hβ2 using hβ
+    have hbad : Tendsto (fun X : ℝ => ∑ i, (countN (divP (Md.p i) V) X : ℝ)
+        / normCount gaussLattice X) atTop (nhds (∑ i, β i)) :=
+      tendsto_finsetSum _ fun i _ => hβ1 i
+    have hlow := ((hsum j (Elev ρ B j)).sub hbad).sub HB
+    have hβsum : ∑ i, β i ≤ (r : ℝ) * (2 / 2 ^ V) := by
+      have := Finset.sum_le_card_nsmul (univ : Finset (Fin r)) β _ fun i _ => hβ2 i
+      simpa using this
+    have hlim : a < S j - ∑ i, β i - 0 := by
+      have := hTS j
+      have := ciInf_le (nuNorm_bddBelow Md.L Md.k (B.image (crt ρ))) j
+      have hTj : mu ρ B ≤ T j := this
+      linarith
+    filter_upwards [hlow.eventually (lt_mem_nhds hlim)] with X hX
+    refine lt_of_lt_of_le hX ?_
+    have hN0 : (0 : ℝ) ≤ normCount gaussLattice X := Nat.cast_nonneg _
+    rw [← Finset.sum_div, ← sub_div, ← sub_div]
+    refine div_le_div_of_nonneg_right ?_ hN0
+    have hcount : countN (fun n => resid Md j n ∈ Elev ρ B j) X
+        ≤ countN (fun n => ∃ d ∈ B, d ∈ Rglob Md n) X
+          + (∑ i, countN (divP (Md.p i) V) X + countN (fun n => ¬ Typical Md.m n) X) := by
+      refine le_trans (countN_mono (Q := fun n => (∃ d ∈ B, d ∈ Rglob Md n)
+        ∨ ((∃ i, divP (Md.p i) V n) ∨ ¬ Typical Md.m n)) ?_ X) ?_
+      · intro n hn hE
+        by_cases h1 : ∃ i, divP (Md.p i) V n
+        · exact Or.inr (Or.inl h1)
+        by_cases h2 : Typical Md.m n
+        · exact Or.inl (exists_mem_Rglob_of_resid ρ B j V hj hn h2 hE (not_exists.mp h1))
+        · exact Or.inr (Or.inr h2)
+      · refine (countN_or_le _ _ X).trans (Nat.add_le_add_left ?_ _)
+        exact (countN_or_le _ _ X).trans (Nat.add_le_add_right (countN_exists_le _ X) _)
+    have hcount' : (countN (fun n => resid Md j n ∈ Elev ρ B j) X : ℝ)
+        ≤ countN (fun n => ∃ d ∈ B, d ∈ Rglob Md n) X
+          + (∑ i, (countN (divP (Md.p i) V) X : ℝ) + countN (fun n => ¬ Typical Md.m n) X) := by
+      exact_mod_cast hcount
+    linarith
+  · -- upper bound
+    intro a ha
+    obtain ⟨j, hj⟩ := (hTlim.eventually (gt_mem_nhds ha)).exists
+    have hlim : S j < a := lt_of_le_of_lt (hST j) hj
+    filter_upwards [(hsum j (Elev ρ B j)).eventually (gt_mem_nhds hlim)] with X hX
+    refine lt_of_le_of_lt ?_ hX
+    refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _)
+    exact_mod_cast countN_mono (fun n _ h => resid_mem_Elev ρ B j h) X
+
+end Modulus
+
+/-! ## Theorem `ds:thm:LG`(b) from Hecke's theorem and the Halberstam–Richert lemma -/
+
+section PartB
+
+variable (m : ℕ) [NeZero m]
+
+/-- `𝒫_u`: the split primes `q ∤ m` with a prime `ϖ ∣ q` such that `g(ϖ) = u 𝒪^×`. -/
+def splitPrimes (u : ZMod m × ZMod m) : Set ℕ :=
+  {q | q.Prime ∧ q % 4 = 1 ∧ ¬ q ∣ m ∧
+    ∃ a b : ℤ, a ^ 2 + b ^ 2 = q ∧ ratio m ((a : ZMod m), (b : ZMod m)) ∈ orbit m u}
+
+open _root_.Classical in
+/-- The form of the prime ideal theorem that the paper's proof of `ds:thm:LG`(b) uses ("`𝒫_g` has
+density at least `1/(2u_m)` among the rational primes", in Mertens' form): for every `u ∈ U_m`,
+`∑_{q ∈ 𝒫_u, q ≤ x} 1/q ≥ (1/(2u_m)) log log x - C`. It follows from `HeckeMertensRayClasses`:
+the units `w` with `w̄/w ∈ u 𝒪^×` are a coset of the kernel of the homomorphism `w ↦ w̄/w 𝒪^×` of
+`(𝒪/m)^×` onto `Ū_m`, so there are `φ/u_m` of them, and a prime `q` has at most `8` representations
+`q = a² + b²`. -/
+def SplitPrimesMertens : Prop :=
+  ∀ u ∈ Um m, ∃ C : ℝ, ∀ x : ℝ, 3 ≤ x →
+    1 / (2 * (uBar m : ℝ)) * Real.log (Real.log x) - C
+      ≤ ∑ q ∈ (Finset.range (⌊x⌋₊ + 1)).filter (fun q => q ∈ splitPrimes m u), 1 / (q : ℝ)
+
+/-- Step 2 of the chain of `thm_LG_b`: `SplitPrimesMertens` from Hecke's theorem. -/
+theorem splitPrimesMertens_of_hecke (hH : Classical.HeckeMertensRayClasses) :
+    SplitPrimesMertens m := by
+  -- PART-II: ds:thm:LG (b), algebraic counting step, not formalized: the fibres of
+  -- `w ↦ orbit (ratio w)` on the units of `(ℤ/m)[i]` have `φ/u_m` elements (it is a homomorphism
+  -- onto `Ū_m`); sum `HeckeMertensRayClasses` over the fibre of `u`; each prime `q` has at most
+  -- `8` representations, and a representation in a unit class has `q ∤ m`.
+  sorry -- PART-II: ds:thm:LG (b), fibre count of `w ↦ w̄/w 𝒪^×` and sum of HeckeMertensRayClasses
+
+variable {m}
+
+/-- A norm that is not `m`-typical has `ω*_{𝒫_u}(n) ≤ 1` for some `u ∈ U_m`. -/
+theorem exists_omegaStar_le_of_not_typical {n : ℕ} (hn : n ≠ 0) (h : ¬ Typical m n) :
+    ∃ u ∈ Um m, omegaStarP (splitPrimes m u) n ≤ 1 := by
+  classical
+  by_contra hcon
+  push Not at hcon
+  apply h
+  intro u hu
+  obtain ⟨q, hq, q', hq', hne⟩ := Finset.one_lt_card.mp (hcon u hu)
+  have key : ∀ q ∈ n.primeFactors.filter (fun p => p ∈ splitPrimes m u ∧ n.factorization p = 1),
+      SplitExact m n q u := by
+    intro q hq
+    obtain ⟨h1, ⟨hp, h4, hm, hab⟩, h3⟩ := Finset.mem_filter.mp hq
+    refine ⟨hp, h4, hm, Nat.dvd_of_mem_primeFactors h1, ?_, hab⟩
+    intro h2
+    have := (hp.pow_dvd_iff_le_factorization hn).mp h2
+    omega
+  exact ⟨q, q', hne, key q hq, key q' hq'⟩
+
+theorem countN_le_sum (P : ℕ → Prop) (g : ℕ → ℝ) (hg : ∀ n, 0 ≤ g n)
+    (h : ∀ n, n ∈ normSet gaussLattice → P n → 1 ≤ g n) {X : ℝ} (hX : 0 ≤ X) :
+    (countN P X : ℝ) ≤ ∑ n ∈ normsUpTo gaussLattice X, g n := by
+  classical
+  have e : countN P X = ((normsUpTo gaussLattice X).filter P).card := by
+    unfold countN
+    rw [← Set.ncard_coe_finset]
+    congr 1
+    ext n
+    simp only [normsUpTo, Finset.coe_filter, Finset.mem_filter, Finset.mem_range,
+      Set.mem_ofPred_eq]
+    constructor
+    · rintro ⟨h1, h2, h3⟩
+      exact ⟨⟨by have := (Nat.le_floor_iff hX).mpr h2; omega, h1⟩, h3⟩
+    · rintro ⟨⟨h1, h2⟩, h3⟩
+      exact ⟨h2, (Nat.le_floor_iff hX).mp (by omega), h3⟩
+  rw [e, Finset.card_filter]
+  push_cast
+  refine Finset.sum_le_sum fun n hn => ?_
+  split_ifs with hP
+  · exact h n (Finset.mem_filter.mp hn).2 hP
+  · exact hg n
+
+open _root_.Classical in
+/-- Steps 3 and 4 of the chain of `thm_LG_b`: from the Halberstam–Richert lemma,
+`#{n ≤ X : n ∈ 𝒩, ω*_𝒫(n) ≤ 1} ≤ C 𝒩(X) exp(-½ ∑_{q ∈ 𝒫, q ≤ X} 1/q)`, uniformly in `𝒫`. -/
+theorem count_omegaStar_le (hHR : HalberstamRichertLemma) : ∃ C₁ : ℝ, 0 ≤ C₁ ∧
+    ∀ (P : Set ℕ) (X : ℝ), (∀ p ∈ P, p.Prime ∧ p % 4 = 1) → 2 ≤ X →
+      (countN (fun n => omegaStarP P n ≤ 1) X : ℝ) ≤ C₁ * normCount gaussLattice X *
+        Real.exp (-(1 / 2) * ∑ p ∈ (Finset.range (⌊X⌋₊ + 1)).filter (fun p => p ∈ P),
+          1 / (p : ℝ)) := by
+  obtain ⟨C, hC⟩ := hHR
+  set c₂ : ℝ := 1 / 2 * ∑' n : ℕ, 1 / (n : ℝ) ^ 2 with hc₂
+  refine ⟨2 * |C| * Real.exp c₂, by positivity, fun P X hP hX => ?_⟩
+  have h := (hC P 1 X hP (by norm_num) (by norm_num) hX).2
+  set F := (Finset.range (⌊X⌋₊ + 1)).filter (fun p => p ∈ P) with hF
+  have hN0 : (0 : ℝ) ≤ normCount gaussLattice X := Nat.cast_nonneg _
+  -- the product
+  have hfac0 : ∀ p : ℕ, 0 ≤ 1 - 1 / (2 * (p : ℝ)) + 1 / (2 * (p : ℝ) ^ 2) := by
+    intro p
+    have e : 1 - 1 / (2 * (p : ℝ)) + 1 / (2 * (p : ℝ) ^ 2)
+        = 1 - (1 / (p : ℝ)) / 2 + (1 / (p : ℝ)) ^ 2 / 2 := by ring
+    rw [e]
+    nlinarith [sq_nonneg (1 / (p : ℝ) - 1 / 2)]
+  have hprod : ∏ p ∈ F, (1 - 1 / (2 * (p : ℝ)) + 1 / (2 * (p : ℝ) ^ 2))
+      ≤ Real.exp (-(1 / 2) * ∑ p ∈ F, 1 / (p : ℝ) + c₂) := by
+    calc ∏ p ∈ F, (1 - 1 / (2 * (p : ℝ)) + 1 / (2 * (p : ℝ) ^ 2))
+        ≤ ∏ p ∈ F, Real.exp (-(1 / (2 * (p : ℝ))) + 1 / (2 * (p : ℝ) ^ 2)) := by
+          apply Finset.prod_le_prod₀
+          · exact fun p _ => hfac0 p
+          · intro p _
+            have := Real.add_one_le_exp (-(1 / (2 * (p : ℝ))) + 1 / (2 * (p : ℝ) ^ 2))
+            linarith
+      _ = Real.exp (∑ p ∈ F, (-(1 / (2 * (p : ℝ))) + 1 / (2 * (p : ℝ) ^ 2))) :=
+          (Real.exp_sum _ _).symm
+      _ ≤ Real.exp (-(1 / 2) * ∑ p ∈ F, 1 / (p : ℝ) + c₂) := by
+          refine Real.exp_le_exp.mpr ?_
+          have e : ∑ p ∈ F, (-(1 / (2 * (p : ℝ))) + 1 / (2 * (p : ℝ) ^ 2))
+              = -(1 / 2) * ∑ p ∈ F, 1 / (p : ℝ) + 1 / 2 * ∑ p ∈ F, 1 / (p : ℝ) ^ 2 := by
+            rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+            exact Finset.sum_congr rfl fun p _ => by ring
+          have hts : ∑ p ∈ F, 1 / (p : ℝ) ^ 2 ≤ ∑' n : ℕ, 1 / (n : ℝ) ^ 2 :=
+            (Real.summable_one_div_nat_pow.mpr one_lt_two).sum_le_tsum F
+              (fun _ _ => by positivity)
+          rw [e, hc₂]
+          linarith
+  have hprod0 : 0 ≤ ∏ p ∈ F, (1 - 1 / (2 * (p : ℝ)) + 1 / (2 * (p : ℝ) ^ 2)) :=
+    Finset.prod_nonneg fun p _ => hfac0 p
+  have hcount : (countN (fun n => omegaStarP P n ≤ 1) X : ℝ)
+      ≤ ∑ n ∈ normsUpTo gaussLattice X, 2 * (2 : ℝ)⁻¹ ^ omegaStarP P n := by
+    refine countN_le_sum _ _ (fun n => by positivity) (fun n _ hn => ?_) (by linarith)
+    have : omegaStarP P n = 0 ∨ omegaStarP P n = 1 := by omega
+    rcases this with h0 | h1
+    · rw [h0]; norm_num
+    · rw [h1]; norm_num
+  rw [← Finset.mul_sum] at hcount
+  calc (countN (fun n => omegaStarP P n ≤ 1) X : ℝ)
+      ≤ 2 * (C * normCount gaussLattice X
+          * ∏ p ∈ F, (1 - 1 / (2 * (p : ℝ)) + 1 / (2 * (p : ℝ) ^ 2))) := by linarith
+    _ ≤ 2 * (|C| * normCount gaussLattice X
+          * ∏ p ∈ F, (1 - 1 / (2 * (p : ℝ)) + 1 / (2 * (p : ℝ) ^ 2))) := by
+        have := mul_le_mul_of_nonneg_right (le_abs_self C) (mul_nonneg hN0 hprod0)
+        nlinarith
+    _ ≤ 2 * (|C| * normCount gaussLattice X
+          * Real.exp (-(1 / 2) * ∑ p ∈ F, 1 / (p : ℝ) + c₂)) := by
+        have := mul_le_mul_of_nonneg_left hprod (mul_nonneg (abs_nonneg C) hN0)
+        linarith
+    _ = _ := by rw [Real.exp_add]; ring
+
+/-- **Theorem `ds:thm:LG`(b)**, from the Mertens form of the prime ideal theorem for the sets
+`𝒫_u` and the Halberstam–Richert lemma. -/
+theorem thm_LG_b_of_mertens (hM : SplitPrimesMertens m) (hHR : HalberstamRichertLemma) :
+    ∃ C : ℝ, ∀ X : ℝ, 3 ≤ X →
+    (countN (fun n => ¬ Typical m n) X : ℝ)
+      ≤ C * normCount gaussLattice X * Real.log X ^ (-(1 / (5 * (uBar m : ℝ)))) := by
+  classical
+  obtain ⟨C₁, hC0, hC₁⟩ := count_omegaStar_le hHR
+  have hK : ∀ u : {u // u ∈ Um m}, ∃ C : ℝ, ∀ x : ℝ, 3 ≤ x →
+      1 / (2 * (uBar m : ℝ)) * Real.log (Real.log x) - C
+        ≤ ∑ q ∈ (Finset.range (⌊x⌋₊ + 1)).filter (fun q => q ∈ splitPrimes m u.1), 1 / (q : ℝ) :=
+    fun u => hM u.1 u.2
+  choose K hK using hK
+  refine ⟨∑ u : {u // u ∈ Um m}, C₁ * Real.exp (K u / 2), fun X hX => ?_⟩
+  have hN0 : (0 : ℝ) ≤ normCount gaussLattice X := Nat.cast_nonneg _
+  have hlog1 : 1 ≤ Real.log X := by
+    rw [Real.le_log_iff_exp_le (by linarith)]
+    have := Real.exp_one_lt_d9
+    linarith
+  have hL0 : 0 ≤ Real.log (Real.log X) := Real.log_nonneg hlog1
+  have hu : 1 / (5 * (uBar m : ℝ)) ≤ 1 / (2 * (uBar m : ℝ)) / 2 := by
+    rcases Nat.eq_zero_or_pos (uBar m) with h0 | h0
+    · simp [h0]
+    · have : (0 : ℝ) < uBar m := by exact_mod_cast h0
+      rw [div_div, one_div_le_one_div (by positivity) (by positivity)]
+      linarith
+  have h1 : countN (fun n => ¬ Typical m n) X
+      ≤ ∑ u : {u // u ∈ Um m}, countN (fun n => omegaStarP (splitPrimes m u.1) n ≤ 1) X := by
+    refine le_trans (countN_mono (Q := fun n => ∃ u : {u // u ∈ Um m},
+      omegaStarP (splitPrimes m u.1) n ≤ 1) ?_ X) (countN_exists_le _ X)
+    intro n hn hnt
+    have hn0 : n ≠ 0 := by have := (mem_normSet_gauss.mp hn).1; omega
+    obtain ⟨u, hu, h⟩ := exists_omegaStar_le_of_not_typical hn0 hnt
+    exact ⟨⟨u, hu⟩, h⟩
+  have h1' : (countN (fun n => ¬ Typical m n) X : ℝ)
+      ≤ ∑ u : {u // u ∈ Um m},
+        (countN (fun n => omegaStarP (splitPrimes m u.1) n ≤ 1) X : ℝ) := by
+    exact_mod_cast h1
+  refine h1'.trans ?_
+  rw [Finset.sum_mul, Finset.sum_mul]
+  refine Finset.sum_le_sum fun u _ => ?_
+  have h2 := hC₁ (splitPrimes m u.1) X (fun p hp => ⟨hp.1, hp.2.1⟩) (by linarith)
+  refine h2.trans ?_
+  have h3 := hK u X hX
+  have hexp : Real.exp (-(1 / 2) * ∑ p ∈ (Finset.range (⌊X⌋₊ + 1)).filter
+        (fun p => p ∈ splitPrimes m u.1), 1 / (p : ℝ))
+      ≤ Real.exp (K u / 2) * Real.log X ^ (-(1 / (5 * (uBar m : ℝ)))) := by
+    rw [Real.rpow_def_of_pos (by linarith), ← Real.exp_add]
+    refine Real.exp_le_exp.mpr ?_
+    nlinarith
+  calc C₁ * normCount gaussLattice X * Real.exp (-(1 / 2) * ∑ p ∈ (Finset.range (⌊X⌋₊ + 1)).filter
+        (fun p => p ∈ splitPrimes m u.1), 1 / (p : ℝ))
+      ≤ C₁ * normCount gaussLattice X
+        * (Real.exp (K u / 2) * Real.log X ^ (-(1 / (5 * (uBar m : ℝ))))) :=
+        mul_le_mul_of_nonneg_left hexp (mul_nonneg hC0 hN0)
+    _ = _ := by ring
+
+variable (m)
+
+theorem uBar_pos : 0 < uBar m := by
+  unfold uBar Ubar
+  refine Finset.card_pos.mpr (Finset.Nonempty.image ⟨ratio m (1, 0), ?_⟩ _)
+  unfold Um
+  refine Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩)
+  simp [gnorm]
+
+/-- The consequence of (b) used in (d): the norms that are not `m`-typical have relative
+density `0`. -/
+theorem nonTypical_negligible (hb : ∃ C : ℝ, ∀ X : ℝ, 3 ≤ X →
+    (countN (fun n => ¬ Typical m n) X : ℝ)
+      ≤ C * normCount gaussLattice X * Real.log X ^ (-(1 / (5 * (uBar m : ℝ))))) :
+    Tendsto (fun X : ℝ => (countN (fun n => ¬ Typical m n) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds 0) := by
+  obtain ⟨C, hC⟩ := hb
+  have hpos : (0 : ℝ) < 1 / (5 * (uBar m : ℝ)) := by
+    have : (0 : ℝ) < uBar m := by exact_mod_cast uBar_pos m
+    positivity
+  have h1 : Tendsto (fun X : ℝ => C * Real.log X ^ (-(1 / (5 * (uBar m : ℝ))))) atTop
+      (nhds (C * 0)) :=
+    ((tendsto_rpow_neg_atTop hpos).comp Real.tendsto_log_atTop).const_mul C
+  rw [mul_zero] at h1
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h1 ?_ ?_
+  · exact Eventually.of_forall fun X => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  · filter_upwards [eventually_ge_atTop 3] with X hX
+    have h0 : (0 : ℝ) < normCount gaussLattice X := by
+      exact_mod_cast normCount_pos (by linarith : (1 : ℝ) ≤ X)
+    rw [div_le_iff₀ h0]
+    have := hC X hX
+    linarith
+
+/-- **Theorem `ds:thm:LG`(b)** from Hecke's theorem and the Halberstam–Richert lemma. -/
+theorem thm_LG_b_of (hH : Classical.HeckeMertensRayClasses) (hHR : HalberstamRichertLemma) :
+    ∃ C : ℝ, ∀ X : ℝ, 3 ≤ X →
+    (countN (fun n => ¬ Typical m n) X : ℝ)
+      ≤ C * normCount gaussLattice X * Real.log X ^ (-(1 / (5 * (uBar m : ℝ)))) :=
+  thm_LG_b_of_mertens (splitPrimesMertens_of_hecke m hH) hHR
+
+end PartB
+
+/-! ## Theorem `ds:thm:LG`(c) = Lemma `ds:lem:normsAP`, from Prachar's and Landau's theorems -/
+
+/-- Prachar's constant: the relative density of the norms `≡ c (mod M)`, `c` prime to `M`. -/
+def pracharDelta (M : ℕ) (c : ℤ) : ℝ :=
+  if 4 ∣ M ∧ ¬ (4 : ℤ) ∣ c - 1 then 0 else
+    (Nat.gcd 4 M : ℝ) / (Nat.gcd 2 M * M)
+      * ∏ p ∈ M.primeFactors.filter (fun p => p % 4 = 3), (1 + 1 / (p : ℝ))
+
+namespace Modulus
+
+variable {r : ℕ}
+
+/-- Step 1 of the chain of `thm_LG_c`: classes prime to the modulus, with Prachar's constant.
+This is `PracharTheorem` itself. -/
+theorem normsAP_coprime_of (hP : Classical.PracharTheorem) (Md : Modulus r) (c : ℤ)
+    (hc : IsCoprime c (Md.m : ℤ)) :
+    Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (pracharDelta Md.m c)) :=
+  hP Md.m c (Nat.pos_of_ne_zero (NeZero.ne Md.m)) hc
+
+/-- Step 5 of the chain of `thm_LG_c`, for classes prime to the modulus: `ν_M(c + M Ẑ_M)` is
+Prachar's constant. (Checked numerically at the levels `j ≤ 3` for the moduli
+`2, 4, 8, 3, 9, 5, 12, 15, 14` and with some `k_i = 0`.) -/
+theorem nuClass_coprime (Md : Modulus r) (c : ℤ) (hc : IsCoprime c (Md.m : ℤ)) :
+    Md.nuClass c = pracharDelta Md.m c := by
+  -- PART-II: ds:lem:normsAP, local computation, not formalized: for a unit `c` the norm classes
+  -- modulo `p^{k+j}` above `c mod p^k` are all `p^j` classes (`p` split, or `p` inert: units are
+  -- norms, Hensel), all of them if `p = 2`, `k ≥ 2`, `c ≡ 1 (mod 4)`, half of them if `p = 2`,
+  -- `k = 1`, none if `p = 2`, `k ≥ 2`, `c ≡ 3 (mod 4)`; for `k_i = 0` the factor is
+  -- `lim #N(𝒪_p / p^j) / (λ(N(𝒪_p)) p^j) = 1` (`lem_local_a`); and the infimum of the product is
+  -- the product of the limits (`nuNorm_term_mono`).
+  sorry -- PART-II: ds:lem:normsAP, `nuClass` of a unit class = Prachar's constant (local computation)
+
+/-- Steps 2–5 of the chain of `thm_LG_c`: the paper's reduction of an arbitrary class to the
+classes prime to the modulus (first two paragraphs of the proof of `ds:lem:normsAP` and the
+comparison of constants at the end). -/
+theorem LGc_of_coprime (hL : Classical.LandauTheorem)
+    (h : ∀ {r : ℕ} (Md : Modulus r) (c : ℤ), IsCoprime c (Md.m : ℤ) →
+      Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+        / normCount gaussLattice X) atTop (nhds (Md.nuClass c))) :
+    LGcStatement := by
+  -- PART-II: ds:lem:normsAP, reduction to classes prime to the modulus, not formalized:
+  -- (i) if `p^k ∥ M`, `p^k ∣ c`: the class is the class modulo `M/p^k` minus the classes `c'`
+  --     with `v_p(c') < k` (induction on the number of such primes; both sides additive);
+  -- (ii) if `v_p(c) < v_p(M)` for all `p`: `n = n₀ n₁`, `n₁ ≡ c/n₀ (mod M/n₀)` prime to `M`,
+  --     `n ∈ 𝒩 ⟺ n₁ ∈ 𝒩` and `v_p(c)` even at the inert `p` (`mem_normSet_gauss_iff_even`), and
+  --     `𝒩(X/n₀) ∼ 𝒩(X)/n₀` (`landau_scale`, proved above);
+  -- (iii) `nuClass` of such a class is `n₀⁻¹` times `nuClass` of `c/n₀` modulo `M/n₀` (or `0`):
+  --     multiplication by `π₀^e`, `p^{e/2}`, and the count `lem_local_c` at the split primes.
+  sorry -- PART-II: ds:lem:normsAP, reduction of a general class to classes prime to the modulus
+
+/-- **Theorem `ds:thm:LG`(c)** (= Lemma `ds:lem:normsAP`) from Prachar's and Landau's theorems. -/
+theorem thm_LG_c_of (hP : Classical.PracharTheorem) (hL : Classical.LandauTheorem)
+    (Md : Modulus r) (c : ℤ) :
+    Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (Md.nuClass c)) :=
+  LGc_of_coprime hL (fun Md c hc => by
+    rw [nuClass_coprime Md c hc]; exact normsAP_coprime_of hP Md c hc) Md c
+
+variable {Md : Modulus r}
+
+/-! ## The statements of `LocalGlobal.lean` from the classical theorems -/
+
+/-- **Theorem `ds:thm:LG`(d)** from the classical theorems. -/
+theorem thm_LG_d_of (hP : Classical.PracharTheorem) (hL : Classical.LandauTheorem)
+    (hH : Classical.HeckeMertensRayClasses) (hHR : HalberstamRichertLemma)
+    (ρ : Md.Roots) (B : Finset Md.Om) :
+    Tendsto (fun X : ℝ => (countN (fun n => ∃ d ∈ B, d ∈ Rglob Md n) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (mu ρ B)) :=
+  thm_LG_d_of_bc (fun Md c => thm_LG_c_of hP hL Md c)
+    (nonTypical_negligible Md.m (thm_LG_b_of Md.m hH hHR)) ρ B
+
+/-- **Theorem `ds:thm:P`**, second display, first part, from the classical theorems. -/
+theorem thm_P_lower_of (hP : Classical.PracharTheorem) (hL : Classical.LandauTheorem)
+    (hH : Classical.HeckeMertensRayClasses) (hHR : HalberstamRichertLemma)
+    (hLP : Classical.LatticePointsInClasses) (A : Finset Md.Om) (hA : A.Nonempty) :
+    ∀ τ : ℝ, 0 < τ → ∃ R₀ : ℝ,
+    ∀ R : ℝ, R₀ ≤ R → (1 - τ) * cSq * (periodicFinset Md A R).card
+      / Real.sqrt (Real.log (periodicFinset Md A R).card) ≤ D (periodicFinset Md A R) := by
+  obtain ⟨ρ⟩ := Md.exists_roots
+  exact thm_P_lower_of_d hL hLP ρ A hA (thm_LG_d_of hP hL hH hHR ρ (A - A))
+
+/-- **Theorem `ds:thm:P`**, second display, second part, from the classical theorems. -/
+theorem thm_P_ratio_of (hP : Classical.PracharTheorem) (hL : Classical.LandauTheorem)
+    (hH : Classical.HeckeMertensRayClasses) (hHR : HalberstamRichertLemma)
+    (ρ : Md.Roots) (A : Finset Md.Om) (hA : A.Nonempty) :
+    Tendsto (fun R : ℝ => (D (periodicFinset Md A R) : ℝ)
+      / D (discFinset (R * Real.sqrt A.card / Md.m))) atTop
+      (nhds (mu ρ (A - A) / ((A.card : ℝ) / (Md.m : ℝ) ^ 2))) :=
+  thm_P_ratio_of_d hL ρ A hA (thm_LG_d_of hP hL hH hHR ρ (A - A))
+
+end Modulus
+
+end
+
+end ArithmeticRigidity.PartII.LocalGlobal

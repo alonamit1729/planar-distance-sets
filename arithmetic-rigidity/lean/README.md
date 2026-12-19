@@ -68,12 +68,23 @@ Lean (`Constants.lean`); they are no longer part of the `Gap` input.
 - `Classical.lean`: the classical theorems used, as `Prop` hypotheses (Landau, Prachar, Delange,
   Hecke-Mertens in ray classes, lattice points in classes). Nothing there is proved.
 - `LocalGlobal.lean`: Section 4 for `ℤ[i]`. Proved: CRT identification, local conditions, `lem_units`,
-  `lem_Tboundary`, `thm_P_ge`, Theorem P's asymptotic from Landau. Open: the global inclusion of
-  `thm_LG_a` (two lemmas), the analytic parts (b), (c), (d), the examples.
+  `lem_Tboundary`, `thm_P_ge`, Theorem P's asymptotic from Landau, and part (a) of the local-global
+  theorem in full (`thm_LG_a`, no `sorry`), with two of the six examples. The direct statements of
+  (b), (c), (d) and the two corollaries of Theorem P stay `sorry` there; see the next file.
+- `LocalGlobalAnalytic.lean`: the analytic parts as deductions from the classical hypotheses:
+  `thm_LG_b_of`, `thm_LG_c_of`, `thm_LG_d_of`, `thm_P_lower_of`, `thm_P_ratio_of`. Proved in full:
+  (d) from (a), (c) and "non-typical norms have density 0" (`thm_LG_d_of_bc`); (b) from the
+  Halberstam-Richert lemma and `SplitPrimesMertens m` (`thm_LG_b_of_mertens`); both corollaries of
+  Theorem P from (d). Three `sorry`s: `splitPrimesMertens_of_hecke`, `Modulus.nuClass_coprime`
+  (our constant equals Prachar's on classes prime to `m`), `Modulus.LGc_of_coprime` (reduction of a
+  general class to a coprime one).
 - `FibreSums.lean`, `Fibres.lean`: Sections 5 and 6, statements only (Theorem E, Proposition F, ...).
-- `MainProof.lean`: Section 7. `mainTheoremGauss_of_sections` deduces the Main Theorem for `ℤ[i]` from
-  Theorem E, Propositions F and N, Lemma T, the fibre properties, the reduction lemma and Landau's
-  theorem; six step lemmas (weak limits, smoothing, one elementary bound) are still `sorry`.
+- `MainProof.lean`, `MainProofAux.lean`: Section 7. `mainTheoremGauss_of_sections` deduces the Main
+  Theorem for `ℤ[i]` from Theorem E, Propositions F and N, Lemma T, the fibre properties, the
+  reduction lemma and Landau's theorem. Proved: weak compactness (`step0_compact`, by Prokhorov),
+  the support and density of the limit, `step0_star`, the smoothing lemmas `step1_Hk_props` and
+  `step1_Hk_tendsto`, `step2_muhat`. Two `sorry`s: `step0_le` (a weak limit is at most Haar measure)
+  and `step1_transfer`; both need `[Ô : MÔ] = M²` and lattice-point counts in boxes.
 
 Each file has an ISSUES block recording modelling choices and points where the paper had to be
 made precise.
