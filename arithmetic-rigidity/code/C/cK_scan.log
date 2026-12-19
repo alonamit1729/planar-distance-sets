@@ -1,0 +1,41 @@
+--- sextic and mixed-signature fields (B=2000)
+Q(z7)+: F(sqrt-3)=Q(z21)^? deg 6 dK -64827        dF 49      r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=6  E=1.06257  c_K=10.6189  ratio=15.073
+F49(i)                 deg 6 dK -153664       dF 49      r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=4  E=1.17242  c_K=16.9509  ratio=24.061
+F81(i)                 deg 6 dK -419904       dF 81      r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=4  E=1.29861  c_K=18.0416  ratio=25.609
+F81(sqrt-7)            deg 6 dK -2250423      dF 81      r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=2  E=1.15134  c_K=36.5536  ratio=51.885
+F169(sqrt-3)           deg 6 dK -771147       dF 169     r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=6  E=1.19646  c_K=12.9834  ratio=18.429
+F169(i)                deg 6 dK -1827904      dF 169     r=1 (a,l,s)=(2,0,0) hK=3 hF=1 w=4  E=1.15166  c_K=33.5283  ratio=47.591
+F361(sqrt-3) d=-9747   deg 6 dK -3518667      dF 361     r=1 (a,l,s)=(2,0,0) hK=3 hF=1 w=6  E=1.08329  c_K=26.1517  ratio=37.120
+F148(sqrt-3)           deg 6 dK -591408       dF 148     r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=6  E=1.45395  c_K=12.1371  ratio=17.228
+F148(i)                deg 6 dK -350464       dF 148     r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=4  E=2.01984  c_K=15.3722  ratio=21.820
+F229(sqrt-3)           deg 6 dK -1415907      dF 229     r=1 (a,l,s)=(2,0,0) hK=2 hF=1 w=6  E=1.39379  c_K=17.5616  ratio=24.927
+split(x^3-2) s=1       deg 6 dK -34992        dF -108     r=1 (a,l,s)=(0,0,1) hK=1 hF=1 w=6  E=2.12103  c_K=18.6434  ratio=26.463
+split(x^3-x-1) s=1     deg 6 dK -12167        dF -23      r=1 (a,l,s)=(0,0,1) hK=1 hF=1 w=2  E=1.13201  c_K=31.3763  ratio=44.536
+split(x^3-3) s=1?      deg 6 dK -177147       dF -243     r=1 (a,l,s)=(0,0,1) hK=1 hF=1 w=6  E=2.12103  c_K=27.9651  ratio=39.694
+--- quartic CM scan, x^4 + a x^2 + b (B=400); fields listed once, sorted by c_K, first 25
+4496 distinct quartic CM fields scanned
+c_K>=1.5512  dK=144 dF=12 w=12 r=0  x^4 - x^2 + 1
+c_K>=1.8084  dK=125 dF=5 w=10 r=1  x^4 - x^3 + x^2 - x + 1
+c_K>=2.2184  dK=256 dF=8 w=8 r=1  x^4 + 1
+c_K>=2.2929  dK=576 dF=24 w=6 r=0  x^4 - 2*x^2 + 4
+c_K>=2.3193  dK=1089 dF=33 w=6 r=0  x^4 - x^3 - 2*x^2 - 3*x + 9
+c_K>=2.3853  dK=441 dF=21 w=6 r=0  x^4 - x^3 - x^2 - 2*x + 4
+c_K>=2.5320  dK=1521 dF=13 w=6 r=2  x^4 - x^3 + 4*x^2 + 3*x + 9
+c_K>=2.5345  dK=225 dF=5 w=6 r=1  x^4 - x^3 + 2*x^2 + x + 1
+c_K>=2.6099  dK=784 dF=28 w=4 r=0  x^4 - 3*x^2 + 4
+c_K>=2.6288  dK=3249 dF=57 w=6 r=0  x^4 - x^3 - 4*x^2 - 5*x + 25
+c_K>=2.6693  dK=576 dF=8 w=6 r=1  x^4 + 2*x^2 + 4
+c_K>=2.9042  dK=2601 dF=17 w=6 r=1  x^4 - x^3 + 5*x^2 + 4*x + 16
+c_K>=3.0451  dK=16641 dF=129 w=6 r=0  x^4 - x^3 - 10*x^2 - 11*x + 121
+c_K>=3.2734  dK=1936 dF=44 w=4 r=0  x^4 - 5*x^2 + 9
+c_K>=3.3241  dK=40401 dF=201 w=6 r=0  x^4 - x^3 - 16*x^2 - 17*x + 289
+c_K>=3.3822  dK=5776 dF=76 w=4 r=0  x^4 - 9*x^2 + 25
+c_K>=3.5087  dK=2304 dF=24 w=4 r=1  x^4 + 9
+c_K>=3.7763  dK=3600 dF=60 w=6 r=0  x^4 - 5*x^2 + 25
+c_K>=3.8002  dK=6400 dF=40 w=4 r=1  x^4 + 25
+c_K>=3.8311  dK=400 dF=5 w=4 r=1  x^4 + 3*x^2 + 1
+c_K>=3.9108  dK=11025 dF=105 w=6 r=0  x^4 - x^3 - 8*x^2 - 9*x + 81
+c_K>=4.1125  dK=4624 dF=17 w=4 r=2  x^4 + 9*x^2 + 16
+c_K>=4.2362  dK=3600 dF=60 w=4 r=0  x^4 - 7*x^2 + 16
+c_K>=4.3668  dK=2704 dF=13 w=4 r=1  x^4 + 7*x^2 + 9
+c_K>=4.3748  dK=3136 dF=56 w=2 r=0  x^4 - 2*x^3 + 9*x^2 - 8*x + 2

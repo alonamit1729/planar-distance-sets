@@ -1,0 +1,20 @@
+d_F=5  hR=0.4812 X=10.723 Tmin=1.962 T3=3.375  lower bound for c_K^2: 3.0160
+d_F=8  hR=0.8814 X=9.368 Tmin=2.010 T3=3.375  lower bound for c_K^2: 2.6346
+d_F=12  hR=1.3170 X=9.404 Tmin=2.061 T3=2.598  lower bound for c_K^2: 2.0360
+d_F=13  hR=1.1948 X=11.230 Tmin=1.648 T3=1.688  lower bound for c_K^2: 1.5792
+d_F=17  hR=2.0947 X=8.376 Tmin=3.218 T3=3.375  lower bound for c_K^2: 2.3557
+d_F=21  hR=1.5668 X=13.833 Tmin=0.979 T3=2.598  lower bound for c_K^2: 2.9949
+d_F=24  hR=2.2924 X=10.805 Tmin=1.269 T3=2.598  lower bound for c_K^2: 2.3393
+d_F=28  hR=2.7687 X=10.437 Tmin=1.302 T3=1.688  lower bound for c_K^2: 1.4677
+d_F=29  hR=1.6472 X=18.170 Tmin=0.936 T3=3.375  lower bound for c_K^2: 4.2506
+d_F=33  hR=3.8282 X=8.897 Tmin=2.370 T3=2.598  lower bound for c_K^2: 1.9262
+d_F=37  hR=2.4918 X=15.325 Tmin=0.836 T3=1.688  lower bound for c_K^2: 2.1550
+d_F=40  hR=3.6369 X=11.351 Tmin=1.124 T3=1.688  lower bound for c_K^2: 1.5962
+d_F=41  hR=4.1591 X=10.174 Tmin=1.648 T3=3.375  lower bound for c_K^2: 2.8614
+d_F=44  hR=2.9932 X=15.171 Tmin=0.895 T3=3.375  lower bound for c_K^2: 3.3947
+d_F=53  hR=1.9657 X=27.826 Tmin=1.594 T3=3.375  lower bound for c_K^2: 7.8261
+d_F=56  hR=3.4001 X=16.998 Tmin=1.009 T3=3.375  lower bound for c_K^2: 4.2867
+d_F=57  hR=5.7104 X=10.302 Tmin=1.547 T3=2.598  lower bound for c_K^2: 2.2304
+d_F=60  hR=4.1269 X=15.005 Tmin=0.899 T3=2.598  lower bound for c_K^2: 3.2486
+fundamental d_F in [5,500]: 153 fields, 0 with bound < 1; smallest bound 1.3819 at d_F=73
+universal min(Tmin/4, 1/2, T3/12) >= 0.09730;  tail bound at d=500: 1.0934 (increasing in d)

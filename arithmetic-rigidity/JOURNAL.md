@@ -73,3 +73,31 @@ beats 0.7045 (or 1).
   - Plan for phase 2: R2 audits the crux of §3 and reviews C's proofs; A2 drafts Document 1; B2 proves the
     C*W form and examines the box route to Target 2 (combined with field robustness: a subset of size
     > 2D in a field of degree d puts all of P there); C2 computes model-set constants and attacks (E), CM.
+- 19 Dec 00:05 UTC. **Phase 2 done** (notes: `journal/{B,C,R}-phase2-*.md`, draft `paper/price-algebraicity.tex`).
+  - Entropy audit (R2): no error in §3, §4, §8.7. One repairable gap at l. 1445-1462 (the affine
+    normalisation includes a translation; the degree argument works for f(c+x+y)f(c) = f(c+x)f(c+y)).
+    By-product: the identity 2s - h(Y) = E[-log k(U1,U2)] + I(U1;U2|Y) - I(G1;G2), which makes the
+    single-block inequality an entropic optimal-transport statement. Subjective: §§3-4 correct 0.9;
+    manuscript's proof of A correct as written 0.6 (risk now in §§5-8.6); A provable this way 0.8.
+  - Rigidity audit (R3): S1-S7 correct; fixes: Prop. 1.7 side sentence ("each x in P \ S"), Theorem R
+    item 4 ("at least [F:Q] twins"), silent use of g(k-1) < g(k). Bibliography confirmed.
+  - Degree <= C W (B2): goes through, [F:Q] <= 16 ceil(C* W), C* non-effective.
+  - **Theorem B2 [CONDITIONAL]**: (A) + (B'[c1,c0,delta]) + (C_theta) => for D(P) <= c n/sqrt(L),
+    c < theta c0: a subset of size >= (c/theta) n in a box of bounded parameter in a field of bounded
+    degree; by field robustness K(P) itself has bounded degree and lies in a finite list of fields.
+    B's reading (unreviewed) is that the manuscript's proofs give c1 < 1 arbitrary, c0 about 0.9, any
+    theta < 1, which covers c = 0.7045. Parts II-IV of the manuscript are otherwise unread.
+  - **Model-set constants (C2)**: c_K = 2^(1-r) (2/pi)^g sqrt(d_F N disc) sqrt(L(1,chi) E / (pi rho_F)).
+    Table: Q(sqrt-3) 0.7045, Q(i) 0.9730, Q(sqrt-7) 1.221, Q(zeta_12) 1.551 (smallest of 4496 quartic CM
+    fields), Q(zeta_5) 1.809, ... Proved for the formula constant: every quartic CM field has
+    c_K >= 1.045; every imaginary quadratic field other than Q(sqrt-3), Q(i) has c_K >= 1.026.
+    Dense subsets: |S| >= (1-eta)|M| => D(S) >= (1 - 2g(2 eta)^(2/(3g)) - o(1)) D(M).
+    Conjecture MS(theta) and the reduction box theorem + MS => Targets 4-6.
+    Triangle-connected criterion: an edge-connected family of equilateral triangles covering more
+    than 2D(P) - D(S) + 1 points forces P into the triangular lattice.
+  - Coordinator: algebraicity cannot hold under D <= C n: a generic lattice (transcendental modulus) has
+    D about 2n. So the 1/sqrt(log n) saving is exactly the arithmetic (norm coincidences), and no soft
+    argument can give Target 1. The density needed in MS is exp(-T*), tiny, but only theta about 0.46 is
+    needed for degree >= 4 (room of a factor 2.2); theta about 0.724 for Q(i) versus Q(sqrt-3).
+  - Plan for phase 3: finish Document 1 (fold in the audits), independent final read, review copy;
+    audit Theorem B2 and the c_K results; complete the rigorous proof of the c_K formula.

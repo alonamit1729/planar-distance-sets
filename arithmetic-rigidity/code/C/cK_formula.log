@@ -1,0 +1,26 @@
+Q(sqrt-3)              deg 2 dK -3            dF 1       r=1 (a,l,s)=(0,0,0) hK=1 hF=1 w=6  E=2.12107  c_K=0.7045  ratio=1.000
+Q(i)                   deg 2 dK -4            dF 1       r=1 (a,l,s)=(0,0,0) hK=1 hF=1 w=4  E=2.33613  c_K=0.9730  ratio=1.381
+Q(sqrt-7)              deg 2 dK -7            dF 1       r=1 (a,l,s)=(0,0,0) hK=1 hF=1 w=2  E=1.38958  c_K=1.2207  ratio=1.733
+Q(sqrt-2)              deg 2 dK -8            dF 1       r=1 (a,l,s)=(0,0,0) hK=1 hF=1 w=2  E=2.15505  c_K=1.5717  ratio=2.231
+Q(sqrt-11)             deg 2 dK -11           dF 1       r=1 (a,l,s)=(0,0,0) hK=1 hF=1 w=2  E=1.52183  c_K=1.4302  ratio=2.030
+Q(sqrt-15) r=2         deg 2 dK -15           dF 1       r=2 (a,l,s)=(0,0,0) hK=2 hF=1 w=2  E=1.95136  c_K=1.2375  ratio=1.757
+Q(sqrt-5) r=2          deg 2 dK -20           dF 1       r=2 (a,l,s)=(0,0,0) hK=2 hF=1 w=2  E=2.56177  c_K=1.5237  ratio=2.163
+Q(sqrt-23) h=3         deg 2 dK -23           dF 1       r=1 (a,l,s)=(0,0,0) hK=3 hF=1 w=2  E=1.13203  c_K=2.5692  ratio=3.647
+Q(zeta12)              deg 4 dK 144          dF 12      r=0 (a,l,s)=(1,0,0) hK=1 hF=1 w=12 E=1.53553  c_K=1.5513  ratio=2.202
+Q(zeta8)               deg 4 dK 256          dF 8       r=1 (a,l,s)=(1,0,0) hK=1 hF=1 w=8  E=2.10184  c_K=2.2186  ratio=3.149
+Q(zeta5)               deg 4 dK 125          dF 5       r=1 (a,l,s)=(1,0,0) hK=1 hF=1 w=10 E=1.36405  c_K=1.8085  ratio=2.567
+Q(sqrt-3,sqrt5)        deg 4 dK 225          dF 5       r=1 (a,l,s)=(1,0,0) hK=1 hF=1 w=6  E=1.19827  c_K=2.5347  ratio=3.598
+Q(i,sqrt5)             deg 4 dK 400          dF 5       r=1 (a,l,s)=(1,0,0) hK=1 hF=1 w=4  E=1.36897  c_K=3.8315  ratio=5.438
+Q(sqrt-3,sqrt2)        deg 4 dK 576          dF 24      r=0 (a,l,s)=(1,0,0) hK=1 hF=1 w=6  E=1.45994  c_K=2.2931  ratio=3.255
+Q(sqrt-3,sqrt-7)       deg 4 dK 441          dF 21      r=0 (a,l,s)=(1,0,0) hK=1 hF=1 w=6  E=1.23417  c_K=2.3855  ratio=3.386
+Q(i,sqrt-7)            deg 4 dK 784          dF 28      r=0 (a,l,s)=(1,0,0) hK=1 hF=1 w=4  E=1.30542  c_K=2.6101  ratio=3.705
+Q(sqrt-3,sqrt13)       deg 4 dK 1521         dF 13      r=2 (a,l,s)=(1,0,0) hK=2 hF=1 w=6  E=2.28405  c_K=2.5322  ratio=3.594
+nonCM x^4-2            deg 4 dK -2048         dF 8       r=1 (a,l,s)=(0,1,0) hK=1 hF=1 w=2  E=2.07153  c_K=20.5473  ratio=29.165
+nonCM x^4+2x^2-1       deg 4 dK -1024         dF 8       r=1 (a,l,s)=(0,1,0) hK=1 hF=1 w=2  E=2.09279  c_K=13.7218  ratio=19.477
+nonCM x^4+x^2-1        deg 4 dK -400          dF 5       r=1 (a,l,s)=(0,1,0) hK=1 hF=1 w=2  E=1.42863  c_K=10.1072  ratio=14.346
+Q(zeta7)               deg 6 dK -16807        dF 49      r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=14 E=1.19322  c_K=5.2566  ratio=7.461
+Q(zeta9)               deg 6 dK -19683        dF 81      r=1 (a,l,s)=(2,0,0) hK=1 hF=1 w=18 E=1.54420  c_K=4.3154  ratio=6.125
+Q(zeta15)              deg 8 dK 1265625      dF 1125    r=0 (a,l,s)=(3,0,0) hK=1 hF=1 w=30 E=1.06219  c_K=10.6941  ratio=15.179
+Q(zeta16)              deg 8 dK 16777216     dF 2048    r=1 (a,l,s)=(3,0,0) hK=1 hF=1 w=16 E=2.01484  c_K=18.7995  ratio=26.684
+Q(zeta20)              deg 8 dK 4000000      dF 2000    r=0 (a,l,s)=(3,0,0) hK=1 hF=1 w=20 E=1.08131  c_K=13.9745  ratio=19.836
+Q(zeta24)              deg 8 dK 5308416      dF 2304    r=0 (a,l,s)=(3,0,0) hK=1 hF=1 w=24 E=1.34784  c_K=12.7560  ratio=18.106
