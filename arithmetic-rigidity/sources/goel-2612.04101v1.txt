@@ -1,0 +1,1922 @@
+                        PLANAR SETS WITH FEW DISTINCT DISTANCES HAVE NUMBER-FIELD
+                               STRUCTURE, RICH LINES AND SHARP LINE COVERS
+
+                                                                           DAVE GOEL
+
+                                              First version: December 18, 2026.1     This version: December 18, 2026.
+
+
+                                                                                                                     √
+                                Abstract. Erdős showed in 1946 that n points of the square grid determine O(n/ log n) distinct
+                                distances, and conjectured that no set of n points in the plane does better by more than a constant
+                                factor; this was recently proved by Price. Erdős asked in 1986 whether the optimal sets have lattice
+                                                                √
+                                structure, contain of order n points on a line, and can be covered by few lines, and Sheffer posed
+                                the first two questions for all near-optimal sets. We answer the second and third questions, and
+                                the first up to a small exceptional set that cannot be removed, with number-field structure in√place
+hexagon:2612.04101v1
+
+
+
+
+                                of lattice structure. Fix C ≥ 1 and let P be a set of n points determining at most Cn/ log n
+                                distances, with n large. For every fixed ε > 0 and n large in terms of C and ε, after a similarity
+                                all but εn points of P lie in a box of algebraic integers of a single nonreal number field K from
+                                a finite list depending on C, with all conjugates OC,ε (n1/[K:Q] ), and some line contains at least
+                                     √                                                    √
+                                c(C) n points of P . Moreover P is covered by OC ( n) parallel lines in each of two directions,
+                                                                                            √
+                                and every real algebraic curve of degree k contains OC (k n) points of P , which answers a question
+                                of Sheffer without the ε loss. Thus the largest number of collinear points and the least number of
+                                                                      √
+                                lines covering P are both of order n. In these normalized coordinates every point of P lies in the
+                                field of a positive proportion of the set, and the product of its denominator and height is at most
+                                        log 2−1/2+o(1)
+                                (log n)
+                                      √                ; this exponent is sharp. Conversely, every bounded arithmetic box determines
+                                O(n/ log n) distances; for example, a bounded window of Z[ζ5 ] is near-optimal although every
+                                                                                 √
+                                translate of a planar lattice contains only O( n) of its points. To the extent permitted by Mathlib,
+                                the main results are verified in Lean.2
+
+
+                                                                       1. Introduction
+                          Our contributions:
+                                                                   √                                          √
+                             • Rich lines. A planar set with O(n/ log n) distinct distances has a line with Ω( n) of its
+                               points (Erdős 1986; previously even Ω(nε ) was open, Sheffer’s Problem 3). Theorem 4.10.
+
+                          2020 Mathematics Subject Classification. Primary 52C10; Secondary 11R04, 11H06, 11N36.
+                          Key words and phrases. distinct distances, Erdős problems, inverse problems, rich lines, line covers, number fields,
+                       algebraic integers, near-optimal sets.
+                          1
+                            Public chronology (all times UTC).
+                       2026-12-18, 13:05 UTC — v1 (Zenodo / DataCite DOI): Registered doi:10.5281/zenodo.25383257 (latest version at
+                       doi:10.5281/zenodo.25383256); GitHub (tag v1):
+                       https://github.com/david44hello/paper_few-distinct-distances-rich-lines
+                       2026-12-18, 14:20 UTC — v2 (Zenodo / DataCite DOI): Registered doi:10.5281/zenodo.25385698 (GitHub tag v2
+                       adds the Lean 4 formalization; scope and Lean source in footnote 2).
+                       2026-12-18, 15:28 UTC — v3 (this version; Zenodo / DataCite DOI): Registered doi:10.5281/zenodo.25388274
+                       (GitHub tag v3: clearer Lean scope sentence in the Abstract and footnote 2; Lean source unchanged).
+                          2
+                            To the extent permitted by Mathlib, the main results are verified in Lean 4 (zero custom axioms; checked with
+                       lake comparator using nanoda 0.4.32; Lean source:
+                       https://github.com/david44hello/paper_few-distinct-distances-rich-lines/tree/v3/lean). Details:
+                       Theorem 4.10 is proved from Propositions 3.9 and 4.5; Corollary 5.7 and Theorem 5.8 follow from the projection
+                       bounds of Theorem 5.6, and Remark 6.2 from those tail bounds and denominator/height hypotheses; Lemmas 4.8,
+                       4.9, 5.3, 5.4, the field step of Theorem 5.2, the box size of Theorem 7.1, the structural bounds of Example 7.5, and
+                       Remark 7.6 are proved directly.
+                                                                                 1
+2                                             DAVE GOEL
+
+
+     • Arithmetic structure. Such a set is, up to εn points and a similarity, a large subset of
+       a bounded box of algebraic integers in a nonreal number field from a finite list (Erdős’s
+       lattice-structure question of 1986; Sheffer’s Problem 2). Theorems 4.10 and 6.1.
+     • Every point. All points lie in that field, and the product of denominator and height is at
+       most (log n)log 2−1/2+o(1) , with a sharp exponent.√Theorems 5.2 and 5.5, Example 7.7.
+     • Line covers and curves. P is covered by OC ( n) parallel lines in each√of two directions
+       (Erdős’s line-cover question of 1986), and a curve of degree k holds OC (k n) points (Shef-
+                            √ the ε). So both the largest collinear subset and the smallest line
+       fer’s Problem 4 without
+       cover have size ΘC ( n). Theorems 5.6, 5.8 and Corollary 5.7.                         √
+     • Converse and a new extremal family. Bounded arithmetic boxes have O(n/ log n)
+       distances, so the characterization is sharp up to the exceptional set; near-optimal sets need
+       not be close to any lattice (Example 7.5), and the exceptional points can be far away with
+       large denominators (Example 7.7). Theorem 7.1.
+
+Background. For a finite set P ⊂ R2 let D(P ) be the number of distinct  √      √positive distances it
+determines.√ Erdős [1] introduced the problem and observed that a n × n section of Z2 has
+D = O(n/ log n), by the Landau–Ramanujan theorem; he later called the statement that this
+order is minimal “an old and probably very difficult conjecture of mine” [2,    √ p. 147]. Guth and
+Katz [4] proved D(P ) ≫ n/ log n, and Price [5] recently proved D(P ) ≫ n/ log√n, settling Erdős
+Problem #89. Following Sheffer’s survey [7], call P near-optimal if D(P ) = O(n/ log n).√Erdős [2]
+asked whether the optimal sets “have lattice structure”,
+                                                 √         whether they contain of order n points
+on a line, and, as “a stronger result”, whether c n (or n1−ε ) lines contain all the points [2, p. 148].
+Sheffer posed the first two questions for near-optimal sets [7, Problems 2 and 3], the second also in
+the weak form Ω(nε ); Sheffer writes
+                                 √ that “even this weaker variant remains open”. The best known
+lower bound was a line with Ω( log n) points, due to Szemerédi, as stated in [8, p. 2] and [6, p. 1];
+[7, §2] states it as Ω(log n). In the other direction, Sheffer, Zahl and de Zeeuw [8] proved that
+a line contains O(n7/8 ) points of a near-optimal set, later improved to O(n43/52 (log n)−21/52 ) by
+Raz, Roche-Newton and Sharir [6, Theorem 1 and the remark after it]; see [7, §2] for this history.
+Sheffer, Zahl and de Zeeuw conjectured that no line contains Ω(n1/2+ε ) points of a near-optimal
+set [8, Conjecture 1.2], and Sheffer asked whether every constant-degree curve contains O(n1/2+ε )
+points [7, Problem 4]. Sheffer also suggested that “perhaps the near-optimal
+                                                                     √        sets are exactly the
+                                                                                                √ ones
+that could be obtained from the sets Lr ” [7, §2], where Lr = {(i, j r) : i, j ∈ Z, 1 ≤ i, j ≤ n}.
+   Theorems 4.10, 5.2, 5.6, 5.8, 6.1 and 7.1 and Corollary 5.7 answer Problems 3 and 4 and give
+a structural answer to Problem 2 up to εn exceptional points, which cannot be removed (Exam-
+ple 7.7): up to εn points a near-optimal set is a large
+                                                    √ subset of a bounded box of algebraic
+                                                                                        √      integers
+in a nonreal number field, it has a √line with Ω( n) points, it is covered by OC ( n) lines, and
+every curve of degree√k holds OC (k n) of its points. In particular Conjecture 1.2 of [8] holds in
+the strong form OC ( n). The exponent 1/2 is sharp for the square grid. Sheffer’s suggestion is
+too narrow: √ Example 7.5 is a near-optimal window of Z[ζ5 ] that meets every translate of a planar
+lattice in O( n) points.
+                                                                          √
+Method. Price proves his theorem by contradiction. Assuming D(P ) L/n → 0, he places a
+positive proportion of P in a “box” (a bounded region of a lattice of a number field, Definition 1.2
+of [5]), improves the box repeatedly at a summable cost in points, and reaches a contradiction with
+                                                                                                √
+a sieve lower bound for D. We run the same machine at a fixed constant: under D(P ) ≤ Cn/ L
+every step survives with constants depending on C, and the improvement can be iterated down to
+a box of parameter bounded in terms of C (Part I is Section 3, Part II is Section 4). A bounded
+box is, after normalization, a box of algebraic integers of embedding size O(n1/d ), and pigeonhole
+over the lines of two rational directions gives
+                                             √ the rich lines. For the remaining points we use a
+new bisector argument: a point z sees ≫ n L equidistant pairs of the structured core, each pair
+                            PLANAR SETS WITH FEW DISTINCT DISTANCES                                   3
+
+
+forces z onto a perpendicular bisector defined over K, and counting admissible bisector directions
+at the finite and infinite
+                   √       places of the real subfield bounds the product of the denominator and the
+height of z by O( L) (Part III, Sections 5–7). For the sharp covers we take many points of large
+denominator or height with distinct coordinates, and at each split prime we sieve the core by the
+less populated of the two conjugate residue classes. A second-moment argument then finds one
+such point from which the surviving core points have distances of bounded multiplicity, and the
+number of survivors exceeds the distance bound.
+
+             2. Notation, Price’s boxes, and the fixed-constant hypothesis
+  Throughout, C ≥ 1 is fixed, P ⊂ C with |P | = n, L = log(2n), W = log L, and
+                                                          √
+                                 H(C) :      D(P ) ≤ Cn/ L.                                        (1)
+A box of parameter T and degree d is as in Price [5, Definition 1.2].
+
+              3. From a fixed distance bound to the first arithmetic box
+   Recall H(C) and the√conventions of §2. A bound stated with log n implies (1) after increasing
+C by at most a factor 2. The comparison and arithmetic arguments in this section are those of
+Price [5]. We give the quantitative extensions we need. In particular, the small-o hypothesis in his
+Assertion B would exclude the very examples of interest here. We do not apply that assertion.
+   We use the section and equation numbering of [5] when discussing Price’s arguments. Within a
+cited argument we use its local symbols. The fixed coefficient in (1) will be denoted by C∗ when C
+has another local meaning. Implied constants can depend on C∗ , and lower thresholds can increase
+with it. The powers of the scale parameters in the conclusions will be unchanged. When taking
+subsets we keep the reference size n until explicitly relabeling. If we relabel a set of size n′ ≥ αn,
+then                                        p
+                                         ′   log(2n′ )
+                                     D(P )              ≤ C∗ /α.
+                                                n′
+In particular a fixed number of relabelings with total loss o(n) requires at most 2C∗ for large n.
+
+3.1. Length counts, probability and the coordinate field. A segment is an ordered pair of
+distinct points, and a comparison is an ordered pair of segments of the same length. Its direct
+motion g takes the source endpoints in order to the target endpoints. Its multiplier is the quotient
+of target by source displacement. The multiplicity kg counts all point matches. The incidence
+bounds in [5, §§2.1, 2.3–2.4, 2.6], in particular (2.1), (2.2) and (2.6), are independent of (1).
+Lemma 3.1 (Comparison estimates). For any set S of bn2 segments, (1) implies the lower bound
+                                                        √
+                       #{comparisons in S × S} ≥ b2 n3 L/C∗ .
+If N comparisons
+             p are forbidden, then in each nonempty length class one can choose a reference such
+that at most D(P )N segments in total have a forbidden comparison toq  their reference. Under the
+                                                                                  √
+law Π0 of [5, §2.2] an event of N comparisons has probability at most 2 C∗ N/(n3 L).
+
+                                          m2ℓ , giving the first estimate by Cauchy–Schwarz. If Nℓ
+                                         P
+Proof. For class sizes mℓ , the count is
+comparisons in √
+               a class are forbidden, choose the target of least forbidden indegree. Its indegree is at
+most Nℓ /mℓ ≤ Nℓ . Sum and apply Cauchy–Schwarz. For the last assertion, Π0 chooses a uniform
+segment
+P 2
+         and then a uniform segment of its length. With m = n(n − 1) and now using all segments,
+   Π0 = D(P )/m2 by §2.2. Cauchy–Schwarz and m ≥ n2 /2 give the claim. Each segment marginal
+is uniform, and the probability of both segments lying in a fraction ρ of all segments is at least ρ2
+4                                             DAVE GOEL
+
+
+by conditioning on the length. Moreover conditioning Π0 on an event of probability at least 1/2
+contained in the middle range of [5, (2.4)] gives
+                                        X          16C∗    e2W
+                                            Π2 ≤     √ ≤ 3
+                                                   n3 L    n L
+for large n. This verifies (2.4) with its entropy parameter 2W , so the estimates (2.5) still apply.   □
+Lemma 3.2 (Field generation). Suppose 0, 1 ∈ P and (1) holds. For sufficiently large n, F = Q(P )
+is nonreal, stable under conjugation and generated by the multipliers with kg ≥ exp(L0.2 ). For
+distinct embeddings of F into C, after removing OC∗ (n2 L−0.1 ) segments, at most n3 L0.1 comparisons
+between remaining segments have multipliers on which those embeddings agree.
+Proof. We give the argument of [5, Lemma 2.1 and the paragraph following it]. For a proper
+conjugation-stable subfield E ⊂ F , an affine E-line a + bE, b ̸= 0, contains at most 2D(P ) points.
+Indeed, otherwise send this line to E by similarity. For any point outside E, three points in E
+are at equal distance from it. They cannot be collinear. Subtracting the three squared-distance
+equations in pairs gives an invertible linear system for the point and its conjugate over E. Thus all
+points lie on the original affine E-line, which contains 0, 1 and therefore equals E, a contradiction.
+The incidence estimate in [5, §2.5] gives O(n2 /j 3 + n/j) affine E-lines containing at least j ≥ 2
+points. Dyadic summation to the cap 2D(P ) gives O(n2 /J + nD(P )) = OC∗ (n2 L−0.1 ) segments on
+lines with more than J = L0.1 points. For each remaining source there are at most nJ remaining
+targets of the same E-direction.
+   Take E generated by the indicated rich multipliers. They belong to F and conjugation inverts
+them. If E is proper the preceding count bounds the comparisons with these multipliers by n3 J.
+The others cost O(n3 L0.2 ) by [5, (2.1)]. This contradicts Lemma 3.1 on the remaining (1 − o(1))n2
+segments. Hence E = F , and F cannot be real since a collinear set determines at least n − 1
+distances. For the last claim take instead the field generated by all unit-modulus elements on
+which the embeddings agree. This field is proper since it lies in the equalizer of two distinct
+embeddings. It is stable under conjugation since each generator u satisfies u = u−1 . Thus the same
+count applies without any multiplicity restriction.                                                 □
+3.2. Affine coordinates and the degree bound. For use in both this subsection and the spatial
+argument, the extraction in [5, §5.3, (5.6)–(5.7)] has the following input under (1). Keep its
+hypotheses on grids and admissibility. If a0 n2 segments are omitted and at most N comparisons
+among the rest are inadmissible, the fraction violating (5.6) is
+                                         q                 √ 
+                                                         3
+                                 O a0 + C∗ (1 + N/n )/ L .                                 (2)
+
+Indeed all internal comparisons of the remaining violators are among those N or the O(n3 ) admissi-
+ble exceptions in §5.3. Apply Lemma 3.1. Alternatively, suppose p bounds the total Π0 -probability
+of inadmissible comparisons on P ′ , including those involving omitted segments. The same argu-
+ment using both-segment probability then gives O((p + OC∗ (L−1/4 ))1/2 ). The diagonal adds only
+1/n. This supplies the extraction estimates of §5.3. The population and difference-set conclusion
+(5.7) uses only these exceptional fractions. We use the deterministic estimates in [5, §§5.1, 5.2, 5.4]
+with their original hypotheses.
+Lemma 3.3 (Affine estimates with fixed coefficient). In [5, Lemma 6.1 and Proposition 7.1],
+replace the distance hypotheses by (1). Both conclusions hold, including the bound (6.2) for W 3 ≤
+H ≤ L0.01 , the simultaneous normalization (7.1) for at most W 10 embeddings, and the endpoint
+and motion exception probability OC∗ (L−0.01 ).
+                                                                                                 O(n3 W )
+Proof. For the single affine coordinate satisfying (6.1), the chain partition in [5, §6.1] costs √
+comparisons by (2.6). The exceptional oriented segments therefore number OC∗ (n2 L−1/4 W ) by
+                            PLANAR SETS WITH FEW DISTINCT DISTANCES                                    5
+
+
+Lemma 3.1. The maximal deleted subtrees cost n2 L−10 more pairs. For regular segments the dyadic
+multiplier ranges of §6.1 have polynomial cardinality in L. At each level the middle-range cost of
+violating mass comparability is O(n3 ) by (5.5) and the singleton estimate of §6.2. The two ends
+cost O(n3 L0.15 ) by (2.1). Consequently the violating fraction is
+                                     √
+                            OC∗ L−1/4 W + L(0.15−0.5)/2 = OC∗ (L−0.15 ).
+                                                         
+
+The identical bound from (2) applies to the popular sum test at the chosen level. These are
+separate estimates at each level, so no factor counting all levels is needed. This supplies (6.3); the
+grid growth and slope argument of §§6.2–6.3 uses only this grid, its population bounds and the
+comparison upper estimates, giving (6.2).
+    In [5, §6.4], a disk and its enlarged exterior each containing at least nL−0.07 points give at least
+n L0.22 /C∗ comparisons between the crossing segments. The ratio partition there costs O(n3 ) in
+  3
+
+the middle, and adding the ends still costs only O(n3 L0.15 ). This proves the radius restriction. In
+the last disk test of §6.4, failure would cover all slopes comparing ≫ n2 long segments by at most
+e5H disks of the radius in (6.2). Their middle cost    √ is at most n3 e−95H , and the ends again cost
+O(n3 L0.15 ), contradicting the lower bound ≫C∗ n3 L. The point losses, including O(nL−0.07 ) for
+the radius restriction, fit OC∗ (nL−0.06 ).
+    For simultaneous coordinates take the intersection in §7.1. For r ≤ W 10 the initial loss is
+                                                   3
+OC∗ (rnL−0.06 ) points and there are O(rn2 e−W ) irregular segments. The omission of the ends and
+W O(1) further tests each costing O(n3 ) uses O(n3 L0.16 ) comparisons. By (2) the grid loss in §7.1 is
+                         3
+at most OC∗ (n(re−W + L−0.17 )), within the stated O(nL−0.15 ) allowance. For the last hypothesis
+of the row argument in §7.2, n2 L−0.03 segments still have ≫C∗ n3 L0.44 comparisons after discarding
+irregular segments and before the O(n3 L0.16 ) omissions. Thus more than n3 remain. This gives
+(7.6) and the maximum determinant normalization in §7.3.
+    There are two further comparisons in the induction adding an embedding. In the zero-width
+test on Y 2 in §7.4 there remain ≫ n2 L−0.06 segments after irregular and subfield-line exclusions by
+Lemma 3.2. The cost of matching on Y is O(n3 Le−h ), h = W 100 , and the coincident multipliers
+cost O(rn3 L0.1 ) by that lemma. Together with previous omissions these are o(n3 L0.38 ). The lower
+bound is ≫C∗ n3 L0.38 . In the large-coordinate test on A × Y there the same lower bound holds
+and the ratio partition costs only O(n3 ) beyond the matching test and previous omissions. Hence
+both contradictions persist. The deterministic induction of §7.4 now loses at most W O(1) nL−0.03
+further points. The probability cost of O(n3 L0.16 ) comparisons is OC∗ (L−0.17 ). Adding the point
+and irregular-segment losses by uniform marginals gives the required OC∗ (L−0.01 ).                   □
+Proposition 3.4 (Fixed-coefficient Assertion A). For all sufficiently large n satisfying (1), a direct
+similarity puts P in a nonreal conjugation-stable number field of degree at most 100W 2 .
+Proof. Normalize two points to 0, 1 and take F = Q(P ). Lemma 3.2 supplies the involution.
+Suppose there are more than 100W 2 embeddings. In the orbit selection of [5, §8.1], the probability
+loss in Lemma 3.3 is o(η) for η = L−0.006 . The two strict tests in any separated orbit therefore still
+have witnesses. The additional losses for m = ⌈W 2 ⌉ orbits of a nearly compact or nearly real type
+are O(mη). By (6.2) and Lemma 3.1, two prescribed slope disks at parameter W 450 have negligible
+comparison probability. This verifies the last witness test. The real block construction of §§8.2–8.3
+gives (8.2), with r = m or 2m blocks.
+   By the probability form of (2), the fraction of points lost in §8.4 is
+                          OC∗ ((L−0.01 + mη + L−1/4 )1/2 ) = OC∗ (L−0.0025 ).
+The extra O(n3 Le−h ) exclusions have smaller probability. For the projected size test, a fraction
+at least L−0.001 of segments has internal probability at least L−0.002 . Subtracting OC∗ (L−0.0025 )
+exceeds the probability of any n3 comparisons for large √   n, verifying the test of §8.4. For the
+contraction selection in §8.5, the retained count is ≫C∗ n L. The largest of at most e30mH0 bins
+                                                          3
+6                                            DAVE GOEL
+
+
+thus exceeds the O(mn3 e−100mH0 ) forbidden cost. These inputs give the grid estimate (8.8) by
+§§8.5–8.6.
+   Condition on the retained comparisons. Lemma 3.1 permits the parameter 2W in (2.4). The
+entropy error per endpoint in §8.7 is o(1) since OC∗ (L−0.0025 ) times the log label count O(L0.0015 )
+tends to zero, as does the binary entropy of the error. The mutual information costs O(W ) by (2.5).
+Thus the scale selection of §8.7 applies, with 2W + log(L0.08 ) = o(r). The distance-independent
+entropy obstruction [5, Proposition 4.1, using Proposition 3.1 and Lemma 3.2] gives the contra-
+diction. A finitely generated extension of Q of positive transcendence degree has infinitely many
+complex embeddings, by varying a transcendence basis. The bound on embeddings therefore proves
+the proposition.                                                                                   □
+
+3.3. Spread and the difference set.
+Lemma 3.5 (Spatial spread). In [5, Proposition 10.1 and Lemma 10.2], the conclusion (10.1),       √
+the exclusion (10.4), and the reference estimate in §10.9 hold with the distance bound C∗ n/ L
+throughout. In particular, after a similarity and the removal of OC∗ (n/W 4 ) points the remaining
+points lie in the unit disk and each disk of radius n−1/2 ≤ r ≤ 1 contains at most nF0 r1.35 of them,
+where F0 = exp(W 6100 ).
+Proof. The two-orientation estimates in [5, §9, Lemma 9.1 and Proposition 9.2] and the grid impli-
+cation (10.2) in §10.1 do not assume a bound on D(P ). For the initial scales in §10.2 use Lemma 3.3
+on the physical coordinate. The two ends of the multiplicity range cost O(n3 L0.15 ), hence the point
+loss per√grid by (2) and (5.7) is OC∗ (nL−0.175 ), within O(nL−0.15 ). Internal comparisons number
+                                                                                        100
+≫C∗ n3 L, since the set has size (1 − o(1))n. Subtracting the ends and O(n3 Le−W ) for the two
+motion tests preserves this order. Thus (6.2) excludes concentration about 1, −1 and separates two
+rotations in the chosen arc as in §10.2. In particular the mass bound (10.3) follows, the O(W ) grids
+together with the initial restriction costing OC∗ (nL−0.05 ) points.
+   For (10.4) keep n as the reference size even when the working set has size n/W 5 . The mean square
+bound (10.5) and the exclusions in §10.4 use the spatial and cell bounds √    of (10.4), independently
+of its distance inequality. The line cap for every further subset is 1 + C∗ n/ L, by distances from a
+terminal point on the line. Thus at the cutoff J = L0.10 the dyadic count of lines with ≥ j points
+used in §10.5 costs at most
+                                                    √ 
+                             O n2 /J + n(1 + C∗ n/ L) = OC∗ (n2 L−0.10 )
+segments. With these segments removed, the two-order eligibility test (10.7) costs O(n3 L0.10 )
+comparisons by §10.4 and (9.7). Any segment family whose internal comparisons all fail, even with
+another O(n3 ) exclusions, therefore has size at most
+                               O (D(P )n3 L0.10 )1/2 = OC∗ (n2 L−0.20 ).
+                                                    
+
+In §10.5 the extra cost for mismatched cells is O(n3 L−24 ) + o(n3 ). The argument also applies to the
+long pairs failing both popularity tests in §10.6, where the cost is O(n3 ). Restoring the rich-line
+exception gives OC∗ (n2 L−0.10 ) in each case. This is o((n/(10W 5 ))2 ), and the median deletion costs
+OC∗ (nW 5 L−0.10 ) = o(n/W 5 ).
+   The representative-energy and piece extraction in §§10.6–10.8 use these bounds on each union of
+whole cells of size ≥ n/(10W 5 ). They do not sum exceptional sets over extractions. The union of the
+pieces in §10.8 has ≫ √ n/W 5 points, so even after the rich-line deletion it has ≫ n2 /W 10 segments.
+These yield ≫C∗ n3 L/W 20 comparisons, which dominates both the O(n3 L0.10 ) eligibility losses
+and the O(n3 W 200000 ) bound for the small number of arcs in §10.8. This gives the two separated
+motions required there. Then (10.2) forces log |X| ≥ (2 − o(1)) log R against the upper bound
+(1.42 + o(1)) log R there, proving the exclusion. Consequently at each refinement in §10.9 fewer
+than n/W 5 points lie in the cells to be removed, proving (10.1) over the O(W ) refinements. Finally
+                            PLANAR SETS WITH FEW DISTINCT DISTANCES                                   7
+
+
+the reference choice in §10.9 applies to the O(n3 L0.1 ) exclusions by Lemma 3.1, with at most
+OC∗ (n2 L−0.2 ) further exceptional segments.                                               □
+Lemma 3.6 (Unrestricted residue estimates). Under (1) the unrestricted regimes in [5, §§13 and
+15] give the conclusions of Propositions 13.1, 15.1 and 16.1 there, with their other hypotheses
+unchanged. If P lies in a conjugation-stable number field of degree at most 100W 2 , then for each
+fixed 0 < θ < 1/4 there is a subset V of size (1 − o(1))n with
+                                        |V − V | ≤ n exp(Lθ ).
+Proof. For S = L, H = L0.005 , the hypothesis in [5, §11.1] holds even for arbitrary segment sets
+of area at least L−0.02 , where area means cardinality divided by n2 . Indeed Lemma 3.1 gives at
+least n3 L0.46 /C∗ > n3 L0.40 comparisons. This verifies the unrestricted alternative in §13. The local
+estimates of Propositions 11.1 and 12.1, and the deletion tests in Proposition 13.1, use only this
+comparison hypothesis. Lemma 14.1 is independent of the distance count.
+   For Proposition 15.1 intersect the resulting set with the spread set of Lemma 3.5, using the
+similarity only for the incidence estimates. The only additional lower count is in the stopping test
+of §15.4. If the first rule removed nL−0.02 or more points, their internal nonzero segments remaining
+after OC∗ (n2 L−0.1 ) rich-line exclusions would number ≫ n2 L−0.04 . Thus they have ≫C∗ n3 L0.42
+comparisons. The tested range in either orientation contributes O(n3 LS −30 ) by (15.8), the high tail
+O(n3 log S) by (15.3), and the low range in both orientations O(n3 L0.1 ) by §10.9 as proved above.
+The contradiction prevents the stop. The suffix and moment estimates then use (15.8) on the
+completed intervals. In the order allocation argument of Proposition 16.1 the exclusions in §16.1
+cost O(n3 L0.1 ) comparisons per group. The reference choice above costs OC∗ (n2 L−0.2 ) segments per
+group, even after the preceding restrictions. There are only O(W ) groups. In particular this loss
+is OC∗ (n2 L−0.19 ), and the conclusion with some positive power saving follows from the unchanged
+order lists in §16.1. Proposition 17.1 uses the local comparison hypothesis, already verified.
+   We finish the fixed-coefficient form of [5, Proposition 18.1]. In §18.1 the oriented witnesses of
+area
+   √  ρ cost OA (n3 W ) comparisons by (2.6), with A the fixed prime threshold exponent. Hence   √
+ρ2 L ≪A C∗ W , so the simultaneous order and archimedean level lists lose OA,C∗ (n2 L−1/4 W )
+segments. Fix 0 < γ < θ/4. Apply the order bound of Proposition 16.1 with γ and then Proposition
+17.1 as in §18.2. The degree bound gives d ≤ Lγ/10 eventually and the at most d applications of
+the latter have combined loss o(n2 ). The finite orders give at most exp(2Lγ ) choices of principal
+ideal per squared length. The embedding bins and bounded-unit count in §18.2 contribute at most
+exp(OA (dW + d2 )) more as a factor. Since D(P ) ≤ n for large n, the displacement set M on the
+surviving segments in both orders has size ≤ n exp(3Lγ ). As only o(n2 ) segments were deleted, all
+but o(n) vertices of the surviving set U miss at most |U |/4 neighbors. Each difference of these good
+vertices has at least |U |/2 distinct representations in M − M via common neighbors. The asserted
+bound follows from 2|M |2 /|U | ≤ n exp(Lθ ).                                                        □
+
+3.4. Compressing heights and constructing a box.
+Lemma 3.7 (Height compression). Under (1) and the field conclusion of Proposition 3.4, the
+conclusions of [5, Proposition 21.1 and §21.5] hold for each sufficiently small fixed ρ > 0. In
+particular, after a similarity and passage to (1 − o(1))n points, relabeling their size and logarithm
+by n, L, the points are integral in their normalized difference field K, with
+                  max log+ |σz| ≤ exp(Lρ ),      κ = max(1, log(|P − P |/n)) ≤ Lρ .
+                 z∈P,σ
+
+They admit the proper progression and cover of (21.1) in that paper.
+Proof. Use 0 < ξ < min(0.01, ρ/10), ϵ = ξ/10000, and apply Lemma 3.6 with θ < ϵ/100. After
+relabeling, κ ≤ Lϵ/50 and d ≤ 200W 2 . The proper progression estimate [5, (5.3) and §21.4] gives the
+8                                            DAVE GOEL
+
+
+preliminary cover (21.3), since its rank, log size excess and log covering number are O(κ6 log(2 + κ))
+and doubling the widths costs at most the rank times log 2 in log size.
+   In the preliminary assertion of [5, §21.2] allow any fixed distance coefficient. The short-relation
+and moving-factor estimates, Lemmas 19.1 and 20.1 there, and the content test of §21.1 require
+no distance hypothesis. Applied to (21.3), the segment exclusions of §§21.2–21.3 remove o(n2 )
+segments and give the multiplier list (21.6) for the remaining bad segments. In every comparison of
+two of them, at least one orientation uses this list of size exp(O(L2τ )) with 0 < 3τ < 1/2 as chosen
+in §19. For each listed multiplier and orientation the sum of match multiplicities over translations
+is n2 . Thus those with kg < n exp(−L3τ ) cost at most n3 exp(O(L2τ ) − L3τ ) = o(n3 ) in all. For
+larger multiplicities sum (2.1) over the entire range in each orientation, at cost O(n3 (1 + L3τ )).
+Consequently the number B0 of remaining bad segments satisfies
+                               (B0 /n2 )2 ≪ C∗ L−1/2 (1 + L3τ ) = o(1).
+This is the smallness needed in §21.3. Restoring the o(n2 ) exclusions leaves a base point with
+(1 − o(1))n good partners. The common clearing of long coefficients and residual offsets there
+therefore gives the preliminary log-height bound exp(Lξ ).
+   Translate one of these integral points to zero. For a nonzero integral difference α, multiply by
+|NKold /Q (α)|/α. The multiplier is integral and the new points lie in the field generated by the
+difference ratios to α. This field is stable under conjugation by Lemma 3.2 applied to the retained
+points normalized by α. The degree has not increased, and the norm formula bounds the log sizes
+by O((d + 2)(1 + exp(Lξ ))). Subset restriction before the similarity can increase κ by at most o(1).
+Thus a fresh application of (5.3) gives (21.1), including r + | log(|B|/n)| + log(2|A|) ≤ Lρ for the
+progression B and offsets A.
+   Finally let R = La , 0 < a < 0.01, ρ < a/100. The largest width has log M1 ≥ L1−2ρ by the size
+                                                 0.4
+and rank bounds. Freeze all widths below eR and the offsets. The resulting cover has at most
+exp(O(Lρ (1 + R0.4 ))) cosets of β1 K1 , where K1 is generated by the wide coefficient ratios to β1 .
+The square of this number is less than exp(L0.2 ). Two matches of every motion reaching the latter
+threshold therefore have the same pair of source and target cosets. Their differences show that the
+multiplier lies in K1 . Lemma 3.2 gives K1 = K, as required.                                       □
+Proposition 3.8 (Rotation model with fixed coefficient). Assume the hypotheses of [5, Proposition
+22.1], replacing the distance
+                            √ bound    in §22.1 by (1). In particular (22.1)–(22.3) hold, R → ∞,
+        0.01       o(1)
+R ≤ L , d = R , ω L ≥ R , and at least cret ωn2 nonzero passing segments are retained
+                                   0.4
+
+in at most D(P )R0.04 colors refining length, where cret > 0 is fixed. A direct similarity puts ≫ n
+points into a box of parameter R20 in a conjugation-stable subfield of K, with the original n in the
+volume bound. If the first range of (22.2) also has the lower bound c0 ab, c0 > 0 fixed, and at most
+O(ωn2 R−0.04 ) passing pairs are unretained, the loss is O(nR−0.03 ). For fixed counting constants
+the additional threshold on R is at most (A1 C∗ )15 for a sufficiently large A1 depending on those
+constants, including cret .
+Proof. Use the rotation, module and two-witness estimates of [5, §§22.2–22.6]. We spell out the
+interface with the color count. The rotations of small height and the insignificant motions in §22.2
+cost O(ωn3 R0.21 ) comparisons by the passing upper bounds in (22.2). The exceptional pairs of
+rotation and displacement in §22.5 cost o(ωn3 R−100 ) comparisons by the partition and (22.2) in
+§22.6. These bounds and the exceptions allowed in (22.3) do not require the number of colors. With
+E defined in (22.12), all same-color comparisons on retained segments outside E are among those
+exceptions. Let M count these segments. Choose A2 ≥ 1 so that the sum of the preceding excep-
+tional counts, including (22.3), is at most A2 ωn3 R0.21 . Cauchy–Schwarz over at most D(P )R0.04
+colors gives
+                                                   M2       A2 C∗ R0.25
+               M 2 ≤ D(P )R0.04 A2 ωn3 R0.21 ,            ≤     √       ≤ A2 C∗ R−0.15 .
+                                                   ω 2 n4      ω L
+                            PLANAR SETS WITH FEW DISTINCT DISTANCES                                     9
+
+
+The square root is at most min(cret /2, R−0.04 ) for R ≥ (A1 C∗ )15 with A1 ≥ max(A2 , (2/cret )5/3 ),
+since 15(0.15 − 0.08) > 1. Thus E contains at least cret ωn2 /2 passing pairs. In particular the space
+W0 of §22.3, which has a long generator, has dimension one, since the definition makes E empty in
+higher dimension.
+                                                                                          11
+   For clarity, partition by the labels (sp , ψ([xp ])) as in §22.6. There are at most eR labels. By
+                                  0.01
+(22.12) each has at most eO(R ) partner labels in either role, and E is a union of the corresponding
+                                                                          0.32
+products. Those in E with one part of relative size less than e−R              have total area at most
+   O(R 0.01 )−R 0.32
+2e                   , by summing over the opposite part. For such products with both parts of mass at
+             30
+least e−R the second bound of (22.2) makes the passing count o(ωn2 /R). For smaller parts the
+                                         11     30
+last bound gives at most ωn2 RC0 e2R −0.95R in total. The first bound on the remaining products
+now gives |E| ≫ n2 .
+   Under the extra assumptions the passing count outside E is O(ωn2 R−0.04 ), by the estimate for
+                                                                                   0.32
+M and the unretained count. For the union of all parts of mass less than e−R , its product with
+P therefore has passing count O(ωn2 R−0.04 ), including the negligible part inside E. The lower
+bound in (22.2) makes the mass of this union O(R−0.04 ) if it reaches the threshold, and otherwise
+this is automatic. On products of the remaining parts outside E sum the same lower bound. Hence
+|E| ≥ (1 − O(R−0.04 ))n2 . In either case fix a second point with at least the average number of first
+partners. The fractional ideal and radius construction of [5, §22.7] applies to every one of these
+partners via the same translation and division by γ ̸= 0. This proves both conclusions.             □
+Proposition 3.9 (Fixed-coefficient Assertion B). Fix 0 < δ < 0.01. For all sufficiently large n
+under (1) there is a subset of size at least cB (C, δ)n, where one may take cB (C, δ) = 1/5, admitting
+a box in the sense of [5, Definition 1.2] of parameter Lδ and degree at most 100W 2 . The size in the
+volume bound is that of the subset. The logarithms L, W in the parameter and degree bounds refer
+to the original size.
+Proof. Apply Proposition 3.4 and then Lemma 3.7. As in [5, §25], put a = δ/100, η = a/105 ,
+and take 0 < ρ < η/104 sufficiently small for the height lemma. After this restriction use n, L, W
+temporarily for the retained set and take
+                            R = La ,      X = L1−η ,       H∗ = exp(2Lρ ).
+Here C∗ = C denotes the   √ original coefficient, so the new one is at most 2C∗ . The 2field iso(1)
+                                                                                                 nonreal
+because n − 1 > 2C∗ n/ L for large n excludes collinearity. Its degree d ≤ 200W = R                 is no
+larger than its initial degree. The height lemma gives (22.1), log M1 ≥ L1−2ρ , the wide generation
+property, and the required log-height bound H∗ for points, generators and offsets. Indeed the
+generators belong to 2(P − P ), and the offsets belong to A ⊆ P by (21.1). Thus their log sizes are
+at most exp(Lρ ) + log 4 ≤ H∗ . All subsequent size estimates can therefore use [5, Lemmas 23.1–23.3
+and 24.1].
+   In particular the exclusions and lists in [5, §§25.1–25.2] apply without a distance hypothesis.
+They control the joint list at the small primes in (22.3). For the height bound, once at most
+exp(R1.1 ) rotations remain, the cost of those of height exceeding R2 is at most
+                            n3 exp(R1.1 + O(κ) − cR2 /d) = o(ωn3 R−100 )
+by (22.4) on P − P , whenever 1/ω grows at most polynomially in R. Here each source displacement
+and rotation allows at most n2 choices of initial points.
+   When log | disc K| ≥ R0.8 , all pairs pass and ω = 1. In §25.3, the mean O(dW ) for the number
+of eligible hits costs o(n2 ) segments above the ⌈dW 5 ⌉ cutoff. Thus at least n2 /2 nonzero segments
+remain for large n. Color them by length. The small multiplicities in (25.3) cost O(n3 R0.09 )
+comparisons. The large denominator estimate of §25.3 costs at most n3 exp(8κ + O(R0.13 ) − R0.5 ),
+and the list there leaves at              1.1 ) rotations. This verifies the color and exception bounds
+                            √ most exp(R
+of Proposition 3.8, since L ≥ R0.4 .
+10                                             DAVE GOEL
+
+
+  In the other case use the one-sided prime tests of §25.4. Equations (25.4)–(25.5) and the passing
+proportion on rectangles there use only the congruence estimates. In their notation,
+                           µ ≤ log(X/R) + O(1),       ω = (1 + o(1))e−µ/2 .
+                             √                                    √
+Since X ≤ L, this gives ω L ≫ (RL/X)1/2 ≥ R1/2 . Thus ω L ≥ R0.4 eventually and 1/ω is
+polynomially bounded in R, with a fixed. The first range of (22.2) follows from the two-sided
+estimate of §25.4. The trivial count gives both other ranges after increasing the fixed exponent C0 .
+   The step sensitive to the number of lengths is the marking in §25.5. For a given length two seg-
+ments are incompatible if their orders disagree at some prime above p > Y outside the preliminary
+exceptional set S0 , with Y as in §25.2. The preliminary exclusions together with (25.3) bound these
+incompatible comparisons by O(n3 R0.09 ). Choose a reference in every nonempty class and mark
+its incompatible partners as in Lemma 3.1. The marked fraction is
+                            q
+                     ≪ n−2 D(P )n3 R0.09 ≪          2C∗ L−1/4+0.045a ≪C∗ L−0.249 ,
+                                                p
+
+
+since a < 10−4 . Unmarked segments at a length now agree in all these very large prime orders.
+   Choose the avoided sides independently and uniformly. A marked segment with J0 hits as in
+(25.5) passes with probability at most 2−J0 , including the case of a double hit. For any sufficiently
+small fixed t > 0, Hölder’s inequality and (25.5) bound the expected marked passing fraction by
+                                                    −1−t )µ
+                                                                             1/(1+t)
+                       OC∗ (L−0.249t/(1+t) ) e−(1−2            + O(L−100 )              .
+Divide by ω. The error is negligible since µ ≤ W + O(1). The exponent of L in the main term is
+at most
+                                  −0.249t + (1 + t)/2 − 1 + 2−1−t
+                                                                  .
+                                                1+t
+The numerator vanishes at zero and has derivative −0.249 + (1 − log 2)/2 < 0 there. The ratio thus
+tends to zero. Fix sides attaining this bound. The count (25.6) of §25.5 is uniform in the sides,
+since the argument there uses only the congruence tests and prime sums. Hence the fraction of
+passing pairs with more than 10ηW of those hits, in units of all n2 pairs, is at most (1/10 + o(1))ω.
+The preliminary exclusions cost o(ωn2 ) by the estimates of §§25.1–25.2 and ω ≫ L−1/2 . With the
+marking loss this leaves at least ωn2 /2 segments for large n.
+   For primes with eX < p ≤ Y outside S0 , the exclusions leave at most one hit ideal over each
+prime. The squared length vτ v determines the conjugation orbit of that ideal. At a fixed ideal
+the order of v is half the order of vτ v. On a two-element orbit the squared length determines the
+sum of the two orders, and only the choice of the occupied side remains. For p > Y outside S0
+the reference has fixed the orders. In the tested range the avoided side fixes the allocation on each
+exchanged pair. Thus the refinement by allocations in §25.6 uses at most
+                                     D(P ) 210ηW ≤ D(P )R0.04
+colors. This is a relative bound on colors per length. The ratio list of §25.6 has size at most
+exp(R1.1 ), so the preceding height estimate gives (22.3) with the allowed exceptions. Proposition 3.8
+now gives a positive fraction in a box of parameter R20 in both cases.
+   In both cases take cret = 1/2. On the first range of (22.2) the upper factor multiplying ab can
+be taken to be 1 + o(1), trivially in the first case and by §25.4 in the second. Thus the proof of
+Proposition 3.8 gives at least ωn2 /4 passing pairs in E, hence |E| ≥ (1/4 − o(1))n2 after discounting
+the negligible products. Averaging the second endpoint therefore gives at least (1/4 − o(1))n points
+in the box. The relabeling lost o(n) of the original points, leaving at least one fifth of them for
+large n. Changing the volume bound to the actual final size costs OC,δ (1) added to the parameter.
+Since R20 = Lδ/5 , the resulting parameter fits within the original Lδ for sufficiently large n. The
+degree never increased. This proves the assertion.                                                   □
+                            PLANAR SETS WITH FEW DISTINCT DISTANCES                                 11
+
+
+         4. Fixed-constant Assertions C and D, a bounded box, and rich lines
+Conventions. We keep the conventions of√§2: C ≥ 1 is fixed, |P | = n, L = log(2n), W = log L,
+and H(C) is the hypothesis D(P ) ≤ Cn/ L. “Box of parameter T and degree d” is [5, Definition
+1.2]. We cite Price’s statements, sections and displayed equations by his numbering (version 1).
+A1 , A2 , . . . are absolute constants. When a cited proof is used unchanged we say so. Every step
+where Price uses an upper bound on D(P ) is listed and re-proved below. We located these by a
+complete search of [5, §22 and §§26–32]. The direct uses are:
+      • §22: the hypothesis and the color count of Proposition 22.1, and the Cauchy–Schwarz step
+          on colors in §22.6, whose saving is reused at the end of §22.6;
+      • §27: §§27.2–27.3 (color count and the Cauchy–Schwarz step), the reduction at the start of
+          the proof of Proposition 27.1, and its use at the end of §27.3;
+      • §28: the hypothesis of Proposition 28.1, the exclusion of a real box field at the start of its
+          proof, the line cutoff in §28.1, and the final Cauchy–Schwarz step in §28.7;
+      • §30: the common-neighbor bound in §30.3;
+      • §§31–32: the relabelled hypothesis at the start of §31, and the color counts at the start of
+          §32 and in §32.4.
+Further uses inherit these bounds: µ∗ from µ in (28.2), and the rectangle estimate in §29.1 and
+in the proof of Proposition 30.1. The lemmas of §§9–17 called from these sections in the box
+range (Propositions 9.2, 15.1 and 17.1, and §11 under the rectangle hypothesis of §11.1) carry no
+hypothesis on D(P ); the distance hypothesis enters them only in the unrestricted range S = L,
+which is treated in Part I.
+   Price’s Proposition 22.1 at constant C is Proposition 3.8 of Part I.
+
+4.1. Terminal count (Price, Prop. 27.1) at constant C.
+Lemma 4.1. [5, Proposition 27.1] holds as stated, and its proof never needs an upper bound on
+D(P ). In particular (4) below, D(P ) ≥ A−1
+                                         3 nω/T
+                                                  116 (the first inequality of [5, (27.1)]), holds for
+
+every box of parameter T (large) and degree d ≤ (log T )3 with T 112 ≤ L1/2 , as in [5, §26 and
+Proposition 27.1]. If moreover H(C) holds and T ≥ T1 (C) := (A3 C)1/54 , then
+                                 √
+                      ω ≤ T 170 / L,   log L − 341 log T ≤ µ ≤ log L + O(1),                       (3)
+which is [5, (27.2)].
+Proof. Price’s comparison in [5, §27.3] of the lower bound cω 2 n4 /D(P ) with the upper bound
+O(ωn3 T 116 ) gives
+                                     D(P ) ≥ A−13 nωT
+                                                      −116
+                                                           .                                (4)
+
+           √ upper bound on D(P ), so we run it directly and do not make Price’s reduction to
+This uses no
+D(P ) ≤ n/ L at the start of his proof.
+     • The lower bound cω 2 n4 /D(P ) is Cauchy–Schwarz over the ≤ D(P )22/θ colors (§§27.2–27.3).
+     • The upper bound O(ωn3 T 116 ) (§27.3) uses only the box, the degree hypothesis d ≤ (log T )3 ,
+        and §26.
+                                                                 √           √
+Both hold for every D(P ). Under H(C), (4) gives ω ≤ A3 C T 116 / L ≤ T 170 / L once T 54 ≥ A3 C.
+The bounds on µ then follow verbatim from the end of §27.3: log ω = −µ/2 + O(de−X ) gives
+µ ≥ log L − 340 log T − o(1), and the upper bound is from (23.1).                                 □
+
+4.2. Comparisons on rectangles (Price, Prop. 28.1) at constant C.
+                                                                       √
+Lemma 4.2. [5, Proposition 28.1] holds with its   hypothesis D(P ) ≤ n/ L replaced by H(C),
+provided T ≥ T2 (C) := max T1 (C), (A4 C)1/99000 and L ≥ C 4 .
+                                                
+12                                            DAVE GOEL
+
+
+Proof. Four places use the distance hypothesis.
+   (a) The weights. The bound (3) enters µ∗ through [5, (28.2)]. By Lemma 4.1 it holds for
+T ≥ T1 (C). Raising the lower prime cutoff from T 100 to Y = T 1000 loses at most 900 log T + O(1)
+in the reciprocal sum, by (23.1). Since 341 + 900 < 1300, this gives (28.2), and then (28.3) holds
+unchanged.
+   (a′ ) The real case (start of the proof of Proposition
+                                                       √ 28.1). If K ⊂4 R, the n points are collinear
+and give at least n − 1 distances. This exceeds Cn/ L, since L ≥ C and n is large.
+   (b) The line cutoff (§28.1). A line containing
+                                              √    m points of P gives m − 1 distinct distances from
+an extreme point, so m ≤ D(P ) + 1 ≤ Cn/ L + 1 =: m0 . Count ordered pairs on lines with more
+than L0.17 points. By Szemerédi–Trotter, at most A5 (n2 k −3 + nk −1 ) lines contain at least k points.
+Dyadic summation over L0.17 ≤ k ≤ m0 gives at most
+               A6 n2 L−0.17 + nm0 ≤ A6 n2 L−0.17 + Cn2 L−1/2 + n ≤ 2A6 n2 L−0.17
+                                                                     
+
+such pairs, since L0.33 ≥ C and n is large. This is Price’s bound O(n2 L−0.17 ), with the implicit
+constant now 2A6 . The rest of §28.1, and §§28.2–28.6, do not use √  D(P ).           √
+   (c) The final Cauchy–Schwarz step (§28.7). With D(P ) ≤ Cn/ L in place of n/ L,
+                                      √                      3
+                            ρ2 ≤ A7 C L e−µ∗ /2 η 1/5 + e−T + L−0.015 .
+                                                                        
+           √                                               6
+By (28.2), Le−µ∗ /2 ≤ T 650 . Since ρ2 ≥ S −0.04 = T −4·10 , we obtain η 1/5 ≥ S −0.04 /(A7 CT 650 ) −
+    3
+e−T − L−0.015 . For T ≥ (A4 C)1/99000 with A4 ≥ 4A7 , the first term is ≥ 4S −0.041 . The two error
+terms are ≤ S −0.041 , because S ≤ L0.001 gives L−0.015 ≤ S −15 . Hence η ≥ S −0.205 > S −0.60 .     □
+Lemma 4.3. [5, Proposition 29.1] holds under H(C) for T ≥ T2 (C).
+Proof. Its only input that uses the distance bound is the whole-square comparison count from
+Proposition 28.1 (§29.1), which Lemma 4.2 supplies. The lattice inputs of §29 do not involve
+D(P ). With it, the entropy cost is still A = O(log T ) (§29.1). The rest of the proof (§29.2) is
+unchanged.                                                                                     □
+Lemma 4.4. [5, Proposition 30.1] holds under H(C) for T ≥ T2 (C) with T 50 ≥ A8 C.
+                                                           ξ/10        ξ/10
+Proof. The only use of D(P√ ) is in §30.3: |D| ≤ D(P )eT    ≤√nωeT     . By (26.6) with Y = X =
+                     −1 50
+T , we have ω ≥ A8 T / L. So under H(C), D(P ) ≤ Cn/ L ≤ A8 C T −50 nω ≤ nω. All other
+  100
+
+steps of the proof are unchanged; they use the rectangle bound, supplied by Lemma 4.2.        □
+4.3. Assertions C and D at constant C.
+                                                                                                      9
+Proposition 4.5 (Assertion CC ). There are absolute δ0 > 0, C0 , A9 , and T3 (C) := (A9 C)10
+with the following property. Suppose H(C), and that P admits a box of parameter T and degree
+d ≤ (log T )3 , with              δ0        a subset of size at least n(1 − C0 /(log T )4 ) admits a box
+                √ T3 (C) ≤ T ≤ L . Then √
+of parameter T and degree at most (log T )3 . The field of the new box is a conjugation-stable
+subfield K ′ ⊆ K of the field K of the given box. The new coordinates are obtained from the given
+ones by z 7→ (z − q)/γ, with q a point of the subset and γ ∈ K × .
+Proof. Follow Price’s proof of Assertion C in [5, §§31–32], with these changes.
+   (1) §§28–30 are applied to P under H(C). They are valid by Lemmas 4.2–4.4 because T ≥
+       T3 (C) ≥ T2 (C) and T 50 ≥ A8 C. The condition L ≥ C 4 holds because L ≥ T 1/δ0 ≥
+       T3 (C)1/δ0 . After the relabelling below, §§28–30 are not used again. On P ′ only §27
+       (item 3) and Proposition 22.1 (item 4) are applied. In any case, for A9 large, T3 (C) ≥
+       max(T1 (2C), T2 (2C)), so every threshold at constant 2C is covered.
+                                                              12 ) points the new set P ′ has n′ ≥ n/2
+   (2) Relabelling (start of §31). After deleting√O(n/(log T )√
+             ′                ′                            ′
+       and L ≤ L. So D(P ) ≤ D(P ) ≤ Cn/ L ≤ 2Cn / L′ ; that is, H(2C) holds                     ′
+                                                                                      √ for P . (In
+       Price this step is exactly what the slack 1/2 in his hypothesis D(P ) ≤ n/(2 L) is for.)
+                             PLANAR SETS WITH FEW DISTINCT DISTANCES                                 13
+
+
+    (3) §27 afresh at T = 2Told (start of §31). Use Lemma 4.1 with 2C; this needs T ≥ T1 (2C).
+    (4) §32 colors (start of §32 and §32.4). There are at most D(P ′ )R0.04 colors. Proposition 22.1 is
+        applied in the form of Proposition 3.8 with 2C, which needs R = (2Told )1/10000 ≥ (2A1 C)15 .
+        This holds for Told ≥ T3 (C) with A9 ≥ 2A1 .
+    (5) Field. Proposition 3.8 puts the points into a conjugation-stable subfield K ′ ⊆ K, via the
+        coordinate change p 7→ (p − q)/γ of [5, §22.7], with q fixed and γ ̸= 0. For any p ̸= q, we
+        have p − q ∈ K and (p − q)/γ ∈ K ′ ⊆ K, so γ ∈ K × .
+                                                            √
+No other step of §§31–32 involves D(P ). The estimates ω∗ L ≥ R0.4 and ω/ω∗ ≪ T 50 (§32.4) and
+the two-sided passing bounds (§32.3) are independent of D(P ). The conclusion at the end of §32.4
+then follows verbatim, at every fixed Told ≥ T3 (C). The R → ∞ notation of Proposition 22.1 does
+not mean that T must tend to infinity at the stopping index.
+      • Price’s Assertion C is stated for T above an absolute threshold.
+      • The end of §32.4 records that, in the improvement step (where R = (2Told )1/10000 and
+        d ≤ (log Told )3 ), every requirement is either a lower threshold on Told or a consequence of
+        the scale restriction Told ≤ Lδold
+                                         0
+                                           .
+      • Our only additional requirements are the C-dependent thresholds above. All of them are
+        implied by Told ≥ T3 (C).                                                                  □
+                                                                                     √
+Remark 4.6 (Assertion DC ). Price’s Assertion D is the lower bound D(P ) ≥ (n/ L) exp(−T 110 ),
+which he deduces from (27.1). By Lemma 4.1, (27.1) holds for every D(P ), so Assertion D holds
+as stated and needs no change. In the inverse direction, (27.1) is used only to deduce (27.2) under
+H(C).
+4.4. Iteration to a bounded parameter. We use Part I. Proposition 3.9, which includes Propo-
+sition 3.4, gives the following for each fixed 0 < δ < 0.01 and n ≥ nB (C, δ): under H(C), after a
+direct similarity a subset of size ≥ cB n admits a box of parameter Lδ and degree ≤ 100W 2 . Here
+one may take the absolute constant cB = 1/5. We fix δ0 = 10−13 (as Price suggests at the end of
+§32) and δ = δ0 /4.
+Proposition 4.7 (Bounded box). There are T∗ (C) < ∞, an absolute c∗ > 0 and n∗ (C) such that
+the following holds for n ≥ n∗ (C). If H(C) holds, then after a direct similarity a subset P∗ ⊆ P
+with |P∗ | ≥ c∗ n admits a box of parameter T∞ ≤ T∗ (C) and degree ≤ (log T∗ (C))3 . One may take
+c∗ = cB /2 = 1/10 and
+                                                             
+           T∗ (C) = max Tabs , T3 (Cit ), exp (32C0 /15)1/4        ,   Cit := 2C/cB = 10C,
+
+where Tabs is the absolute threshold of Assertion C.
+Proof. Start. Apply Proposition 3.9. This gives P0 with n0 = |P0 | ≥ cB n and a box of parameter
+Lδ . Enlarge the parameter to T0 := (log 2n0 )δ0 /2 ≥ Lδ ; enlarging preserves the box conditions ([5,
+Definition 1.2]). For large n we have 100W 2 ≤ (log T0 )3 = (δ0 /2)3 (log log 2n0 )3 and T0 > T∗ (C).
+   Constants along the iteration. Every set Pi produced below satisfies Pi ⊆ P and ni := |Pi | ≥
+cB n/2. So Li ≤ L and
+                                              √            p             p
+                         D(Pi ) ≤ D(P ) ≤ Cn/ L ≤ Cn/ Li ≤ Cit ni / Li .
+                       for every Pi .
+That is, H(Cit ) holds √
+  Steps. Put Ti+1 = Ti . While Ti > T∗ (C), apply Proposition 4.5 with constant Cit to Pi . Its
+hypotheses hold:
+     • Ti ≥ T3 (Cit ) and Ti is above Price’s absolute threshold;
+     • Ti ≤ T0 ≤ (log 2ni )δ0 for large n;
+     • di ≤ (log Ti )3 , inductively.
+14                                             DAVE GOEL
+
+
+It returns Pi+1 with ni+1 ≥ ni (1 − C0 /(log Ti )4 ), a box of parameter Ti+1 , and degree ≤ (log Ti+1 )3 .
+   Stopping. Stop at the first j with Tj ≤ T∗ (C); it exists because Ti → 1. Since log Ti =
+2j−1−i log Tj−1 and Tj−1 > T∗ (C),
+                             C0              C0                      16C0        1
+                                                           2−4k ≤
+                      X                                X
+                                    4
+                                      ≤              4                        4
+                                                                                ≤ .
+                      i<j
+                          (log T i )    (log T j−1 )   k≥0
+                                                                  15(log T ∗ )   2
+So nj ≥ n0 /2 ≥ cB n/2. This also justifies the inductive claim ni ≥ cB n/2 used above. Take
+P∗ = Pj and T∞ = Tj ≤ T∗ (C).                                                             □
+4.5. Normalization of a bounded box.
+Lemma 4.8. Let V ⊂ C, |V | = m ≥ 2, admit a box of parameter T and degree d with field K.
+Then:
+   (1) K belongs to the finite set F(T ) of conjugation-stable fields K ⊂ C with log | disc K| ≤ T
+       (Hermite–Minkowski).
+   (2) There are M = M (T ) and a direct similarity ϕ(z) = γz + β of C (γ ∈ C× ) such that
+       ϕ(V ) ⊆ OK and |σϕ(z)| ≤ M m1/d for every z ∈ V and every embedding σ : K → C.
+Proof. (1) Price’s Definition 1.2 records the degree d of K. The cutoff d ≤ (log T )3 of Assertions
+C and D is a separate hypothesis, and no separate bound on the degree is needed here. Indeed
+log | disc K| ≤ T and Minkowski’s lower bound | disc K| ≥ (π/4)d (dd /d!)2 (for d ≥ 2), which gives
+d ≪ 1 + T . Hermite’s theorem then leaves finitely many fields, each with finitely many embeddings
+into C. (In our application Proposition 4.7 also supplies d ≤ (log T∗ )3 .)
+   (2) The box comes after a direct similarity (Price’s Definition 1.2), which we include in ϕ. Let
+a and Rσ be the box ideal and radii.
+       • Denominators. Put NT := lcm(1, . . . , ⌊eT ⌋). Then NT z ∈ a for all z ∈ V .
+       • Class representative. Fix, for each K ∈ F(T ), integral representatives of the ideal classes
+         with norm at most the Minkowski bound. Write a = λb with λ ∈ K × and b a fixed
+         representative. Then z 7→ NT z/λ maps V into b ⊆ OK . Here K ⊂ C via the identity
+         embedding, so multiplication by λ−1 is the direct similarity w 7→ λ−1 w of the plane.
+       • Radii. The new radii are Rσ′ = NT Rσ /|σλ|, and
+                                                    Nb
+                                  Rσ′ = NTd
+                               Y            Y
+                                                Rσ       ≤ NTd meT N b,
+                                σ            σ      N  a
+       using |NK/Q λ| = N a/N b and the box volume bound of Price’s Definition 1.2.
+    • Units. Index the archimedean         places v with eP v = 1 for real and ev = 2 for complex
+                            1         ′          ′
+       places. Put tv = d log σ Rσ − log Rv , so that v ev tv = 0. By Dirichlet’s unit theorem
+                                 Q
+                                         ×
+       the vectors (log |σv ε|)v , ε ∈ OK   , form a lattice spanning {x :
+                                                                           P
+                                                                             ev xv = 0}. Choose ε
+       with | log |σv ε| − tv | ≤ cK for all v, where cK is the diameter of a fundamental domain.
+       Multiplication by εQis again a direct similarity of the plane and preserves OK . The radii
+       become Rv′′ ≤ ecK ( σ Rσ′ )1/d .
+    • Conclusion. With ϕ the composite, every z ∈ V satisfies |σϕ(z)| ≤ ecK NT (eT N b)1/d m1/d .
+       Here cK and N b are bounded over the finite set F(T ). This gives M (T ).
+Equality of radii at conjugate embeddings is preserved at every step; it is not needed below.  □
+4.6. Rich lines.
+Lemma 4.9. Let K ⊂ C be a conjugation-stable field with K ̸⊂ R, of degree d, and let τ be complex
+conjugation restricted to K. Let θ ∈ OK \ {0} and s ≥ 1. Let V ⊆ OK satisfy |σz| ≤ s for all
+z ∈ V and all σ. Then:
+                                                                             √
+    (1) The lines of C parallel to θ that meet V number at most Nθ := (1 + 4 d s |θ|K )d/2 , where
+        |θ|K = maxσ |σθ|.
+                             PLANAR SETS WITH FEW DISTINCT DISTANCES                                       15
+                                              √
+    (2) Each such line contains at most (1 + 4 d s)d/2 points of V when θ = 1, and at most Nθ
+        points in general.
+Proof. Let K ± = {y ∈ K : τ y = ±y}. Since τ is an automorphism of order 2 (because K ̸⊂ R),
+dimQ K ± = d/2.
+   (1) Two points z, z ′ lie on a common line parallel to θ iff (z −z ′ )/θ ∈ R. Since θτ θ = |θ|2 > 0, this
+holds iff (z − z ′ )τ θ ∈ R ∩ K = K + . That is, iff ψ(z) = ψ(z ′ ) with ψ(z) := zτ θ − τ (zτ θ) ∈ OK ∩ K − .
+For every σ, |σψ(z)| ≤ 2s|θ|K .
+   Embed K ⊗ R in Rd by the Minkowski map j. Then Λ− := j(OK ∩ K − ) is a lattice of rank d/2
+in the subspace j(K − ⊗ R). Its nonzero vectors have Euclidean norm ≥ 1, since a nonzero    √       algebraic
+integer has maxσ |σy| ≥ |N y|1/d ≥ 1. The values j(ψ(z)) lie in the ball of radius 2 ds|θ|K of that
+subspace. A lattice of rank k with minimum distance ≥ 1 has at most (1 + 2r)k points in a ball of
+radius r (disjoint balls of radius 1/2). Hence there are at most Nθ values of ψ.
+   (2) For θ = 1, the points on one line differ by elements of OK ∩ K + bounded by 2s at every
+embedding. The same packing argument applies in j(K + ⊗ R). For general θ, the points of one
+line are determined by ψ ′ (z) := zτ θ + τ (zτ θ) ∈ OK ∩ K + once ψ(z) is fixed, so the same count
+applies.                                                                                                   □
+4.7. Theorem A.
+Theorem 4.10 (Theorem A). For every C ≥ 1 there are c1 = c1 (C) > 0, M = M (C), and a finite
+set KC of nonrealp conjugation-stable number fields K ⊂ C such that the following holds. If |P | = n
+and D(P ) ≤ Cn/ log(2n), then:
+    (1) After a direct similarity, at least c1 n points of P lie in OK for some K ∈ KC , with every
+        conjugate of modulus at most √  M n1/d (d = [K : Q]).
+    (2) Some line contains at least c1 n points of P .               √
+    (3) For each of√two non-parallel directions there are at least c1 n parallel lines, each containing
+        at least c1 n points of P .
+
+  √ Small n. Take c1 ≤ 1/n∗ (C) and include Q(i) in KC . For n < n∗ (C) we have c1 n < 1 and
+Proof.
+c1 n < 1.
+     • Part 1: translate one point to 0 ∈ OQ(i) ; it has modulus 0 ≤ M n1/2 .
+     • Parts 2 and 3: the horizontal and vertical lines through that point each contain ≥ 1 point.
+Let n ≥ n∗ (C).
+     • Part 1. By Proposition 4.7, a subset P∗ , |P∗ | ≥ c∗ n, admits a box of parameter T∞ ≤ T∗
+       and degree ≤ (log T∗ )3 . Enlarging the parameter to T∗ preserves the box conditions (Price’s
+       Definition 1.2). Lemma 4.8 with m = |P∗ | ≤ n then gives (1), with M = M (T∗ ) and
+                      KC = {K ∈ F(T∗ ) : K ̸⊂ R, [K : Q] ≤ (log T∗ )3 } ∪ {Q(i)},
+        provided the field K of the box is nonreal (next item). Q(i) is needed only for small n.
+      • The field is nonreal. If K ⊂ R, the ≥ c∗ n points of ϕ(P∗ ) are collinear√ and determine at
+        least c∗ n − 1 distances. Enlarging n∗ (C) if necessary, this exceeds Cn/ L for n ≥ n∗ (C).
+      • Parts 2 and 3. Apply Lemma 4.9 to V = ϕ(P∗ ) with s = M n1/d , for θ = 1 and for one
+        fixed nonreal θ ∈ OK (chosen once per K ∈ KC ; finitely many choices). The lines parallel
+        to θ number at most
+                                          √                          √
+                               Nθ ≤ (1 + 4 d M |θ|K )d/2 n1/2 =: Aθ n.
+                                                         √
+        By Lemma   √ 4.9(2) each line holds at most Aθ n points of V . The lines with fewer than
+        c∗ n/(2Aθ n) points of V carry at most c∗ n/2 points in total,√ so the remaining lines carry
+        at√least c∗ n/2 points. Hence there are at least (c∗ n/2)/(Aθ n) of them, each with at least
+        c∗ n/(2Aθ ) points.
+16                                                  DAVE GOEL
+
+
+         The directions 1 and θ are not parallel. Undoing the similarity ϕ maps lines to lines.
+       Take c1 ≤ minK,θ c∗ /(2Aθ ).                                                          □
+Remark 4.11 (Dependence on C). All thresholds in Proposition 3.8, Lemmas 4.1–4.4 and Proposi-
+tion 4.5 are polynomial   in C. Hence T∗ (C) ≪ poly(C) (recall Cit = 10C), and the field degree is
+O (log(2C))3 . The constant c∗ = 1/10 does not depend on C. Any effectivity of c1 (C) is inherited
+              
+
+from the size thresholds of Part I, which we do not make explicit. The size threshold is much larger:
+n∗ (C) ≥ nB (C, δ0 /4). To meet the condition R = Lδ/100 ≥ (A1 ·2C)15 of Proposition 3.8, we choose
+the size threshold so that log(2n) ≥ (2A1 C)1500/δ in the relabelled set. So the choice c1 ≤ 1/n∗ (C)
+makes c1 (C) very small, although it is still positive.
+
+                 5. Every point of P : denominators, heights and curves
+
+   √ keep the conventions of §2: C ≥ 1 is fixed, P ⊂ C has n points, L = log(2n), and D(P ) ≤
+  We
+Cn/ L. We assume the conclusion of Theorem 4.10: after a direct similarity there are a field
+K ∈ KC and a set U ⊆ P ∩ OK with
+          |U | ≥ c1 n,      |σx| ≤ M B        (x ∈ U, σ : K → C),                  B = n1/d , d = [K : Q],   (5)
+where c1 > 0 and M ≥ 1 depend only on C. All implied constants below may depend on C and on
+K; since KC is finite they depend on C alone. We write A ≪ B or A ≲ B for A ≤ c B with such a
+constant, and A ≍ B for A ≪ B ≪ A.
+
+5.1. Coordinates. Complex conjugation τ maps K to itself and is nontrivial on K because K ̸⊂ R.
+Its fixed field is F = K ∩ R, so [K : F ] = 2 and m := [F : Q] = d/2. Fix ω = ωK ∈ OK \ F ,
+chosen once for each field of the finite list KC , independently of P and n. (This ω is unrelated to
+the passing density ω of Parts I and II.) Then K = F ⊕ F ω, and we write
+                         z = z1 + z2 ω,           φ(z) = (z1 , z2 ) ∈ F 2           (z ∈ K).
+The OF -module φ(OK ) contains OF2 with finite index f0 , so f0 φ(OK ) ⊆ OF2 . Replacing P by f0 P
+(a homothety, which changes neither D(P ) nor the conclusions up to constants) we may and do
+assume φ(U ) ⊆ OF2 , with M replaced by f0 M .
+   The relative norm and its polar form are
+                                           β(z, z ′ ) = 12 z τ z ′ + z ′ τ z         (z, z ′ ∈ K).
+                                                                               
+                    N (z) = z τ z,
+Both take values in F . With t0 = ω + τ ω ∈ OF and ν = ω τ ω ∈ OF the Gram matrix of β in the
+coordinates φ is
+                                        
+                         1   t0 /2                                  t2
+                    G=             ,               det G = ν − 40 = − 14 (ω − τ ω)2 ̸= 0.
+                       t0 /2   ν
+The matrix 2G has entries in OF . At the given embedding K ⊂ C, conjugation is τ , so
+                    |z − z ′ |2 = N (z − z ′ ),      Re z z ′ = β(z, z ′ )           (z, z ′ ∈ K).
+                                                               
+                                                                                                             (6)
+  Let ρ1 , . . . , ρr be the embeddings F → C up toP
+                                                   complex conjugation, with ρ1 the inclusion F ⊂ R.
+Put eρ = 1 if ρ is real and eρ = 2 otherwise, so ρ eρ = m. For z ∈ K write ρz = (ρz1 , ρz2 ) ∈ Fρ2
+with Fρ ∈ {R, C} and ∥ρz∥ = max(|ρz1 |, |ρz2 |). Each ρ has two extensions σ, στ to K, and
+σz = ρz1 + ρz2 σω. Since σω − στ ω = σ(ω − τ ω) ̸= 0, solving this 2 × 2 system gives
+                                                                         
+                                          ∥ρz∥ ≍ max |σz|, |στ z| .                                          (7)
+In particular (5) gives ∥ρx∥ ≪ B for x ∈ U and every ρ.
+Definition 5.1 (Denominator and height). For z ∈ K let d(z) = {a ∈ OF : aφ(z) Q     ∈ OF2 }, an
+integral ideal of OF , and Q(z) = NF/Q d(z). Put hρ (z) = max(1, ∥ρz∥/B) and H(z) = ρ hρ (z)eρ .
+                             PLANAR SETS WITH FEW DISTINCT DISTANCES                                       17
+
+
+Theorem 5.2 (Every point). There are n1 and  √ J depending only on C such that for n ≥ n1 every
+z ∈ P lies in K and satisfies Q(z)H(z) ≤ J L. Here, and in the rest of this section, P is placed
+by the similarity of Theorem 4.10 followed by the homothety of §5.1, and Q, H and the coordinates
+φ refer to the fixed ω = ωK .
+5.2. Two lattice lemmas. For a fractional ideal a of F the covolume of a in F ⊗ R =
+                                                                                                      Q
+                                                                                                      ρ Fρ is
+2−r2 |dF |1/2 N a, where r2 is the number of complex ρ.
+Lemma 5.3 (Counting in a box). There is cF such that for every fractional ideal a ⊇ OF and all
+sρ ≥ 1,
+                         #{λ ∈ a : |ρλ| ≤ sρ for all ρ} ≤ cF (N a)−1
+                                                                          Y
+                                                                              seρρ .
+                                                                          ρ
+
+Proof. Use the sup-norm |λ|∞ = maxρ |ρλ| on F ⊗ R ∼    = Rm , and fix a fundamental domain Π ∋ 0 of
+OF of sup-diameter δF , so every point of Π has sup-norm at most δF . Since a ⊇ OF , the group a is
+the union of [a : OF ] = (N a)−1 cosets λ0 + OF . In one coset the translates λ + Π of the counted λ
+are disjoint and lie in the box with radii sρ + δF ≤ (1 + δF )sρ , so comparing volumes bounds their
+                                         Q e
+number by (1 + δF )m 2r1 (2π)r2 |dF |−1/2 ρ sρρ , where r1 is the number of real ρ. Summing over the
+cosets gives the claim.                                                                           □
+Lemma 5.4 (Balancing by units). There is κF ≥ 1 such that for every nonzero v ∈ F 2 some unit
+η ∈ OF× satisfies
+                                                                          Y               1/m
+              κ−1
+               F R(v) ≤ ∥ρ(ηv)∥ ≤ κF R(v)        for all ρ,     R(v) :=           ∥ρv∥eρ          .
+                                                                              ρ
+
+Proof. R(ηv) = R(v) for units since ρ |ρη|eρ = 1. The vector (log(∥ρv∥/R(v)))ρ lies in the
+                                          Q
+
+hyperplane ρ eρ xρ = 0, and by Dirichlet’s theorem the vectors (log |ρη|)ρ form a lattice of full
+            P
+
+rank in it. Choose η so that (log |ρη| + log(∥ρv∥/R(v)))ρ lies in a fixed fundamental domain.  □
+
+5.3. Proof of Theorem 5.2. Fix z ∈ P .
+   Step 1: many equidistant pairs. Let E(z) be the number of ordered pairs (x, y) ∈ U 2 with x ̸= y
+and |z − x| = |z − y|. The distances |z − x|, x ∈ U , take atP
+                                                             most D(P ) + 1 values (including 0 when
+z ∈ U ). If mℓ is the number of x ∈ U at distance ℓ, then ℓ mℓ = |U | and by Cauchy–Schwarz
+                         X                        |U |2             c2 √
+                E(z) =       mℓ (mℓ − 1) ≥                − |U | ≥ 1 n L        (n ≥ n1 ),            (8)
+                          ℓ
+                                                D(P ) + 1          2C
+                                             √                        √                         √
+because |U |2 /(D(P ) + 1) ≥ c21 n2 /(Cn/ L + 1) = (1 − o(1)) c21 n L/C and |U | ≤ n = o(n L).
+   Step 2: z ∈ K. For a direction, that is a real line ℓ through 0, at most |U | of these pairs have
+y − x ∈ ℓ: given x, the point y is the reflection of x in the line through z perpendicular to ℓ. By (8),
+E(z) > |U | for large n, so there are equidistant pairs (x, y), (x′ , y ′ ) whose differences a = y − x
+and b = y ′ − x′ satisfy a/b ∈/ R. The condition |z − x|2 = |z − y|2 reads az̄ + āz = y ȳ − xx̄, and
+                  ′ ′
+similarly for (x , y ). The determinant of this system in (z, z̄) is āb − ab̄ = −2i Im(ab̄) ̸= 0, and all
+coefficients lie in K because K is conjugation-stable. Hence z ∈ K.
+   Step 3: one direction. Write φ also for differences. Every nonzero v ∈ OF2 spans an F -line F v.
+Fix integral representatives b1 , . . . , bh of the ideal classes of F . For each F -line Λ ⊂ F 2 choose
+vΛ ∈ Λ ∩ OF2 whose coordinate ideal c(vΛ ) = vΛ,1 OF + vΛ,2 OF is one of the bi ; this is possible and
+determines vΛ up to a unit. By Lemma 5.4 we choose the unit so that ∥ρvΛ ∥ ≍ RΛ := R(vΛ ) for
+all ρ. Since some coordinate of vΛ is a nonzero element of OF , RΛ ≫ 1.
+   Let (x, y) be an equidistant pair with φ(y −x) ∈ Λ. Then φ(y −x) = λvΛ with λ ∈ c(vΛ )−1 ⊇ OF ,
+and ∥ρ(y − x)∥ ≪ B gives |ρλ| ≪ B/RΛ . As |NF/Q λ| ≥ N c(vΛ )−1 ≫ 1, also RΛ ≪ B. By
+Lemma 5.3 with sρ = max(1, c B/RΛ ) ≪ B/RΛ there are ≪ (B/RΛ )m choices of λ.
+18                                                   DAVE GOEL
+
+
+     Fix λ. Expanding N (z − y) = N (z − x − λvΛ ) with (6) gives
+                2β(z − x, vΛ ) = λN (vΛ ),           equivalently     2β(z, vΛ ) = β(x + y, vΛ ).         (9)
+
+The first form says that φ(x) lies on the affine F -line {ξ : ξ T GvΛ = β(z, vΛ ) − λN (vΛ )/2}. Put
+w = 2GvΛ ∈ OF2 and u = (−w2 , w1 ). Since 2G is integral and invertible, c(w) lies between
+det(2G)c(vΛ ) and c(vΛ ), so N c(u) ≍ 1, and ∥ρu∥ ≍ ∥ρvΛ ∥ ≍ RΛ . Two points of φ(U ) on this line
+differ by an element of F u ∩ OF2 = c(u)−1 u of size ≪ B at every ρ, so Lemma 5.3 bounds the
+number of such x by ≪ (B/RΛ )m . Since y = x + λvΛ , we conclude
+                                                                          −2m
+                   #{(x, y) : equidistant, φ(y − x) ∈ Λ} ≪ (B/RΛ )2m = n RΛ   .                          (10)
+   Step 4: admissible lines. Call Λ admissible if some equidistant pair has φ(y − x) ∈ Λ. By the
+second form of (9), with φ(x + y) ∈ OF2 and 2G integral,
+                           4β(z, vΛ ) ∈ OF ,          |ρ β(z, vΛ )| ≪ BRΛ    for all ρ.                  (11)
+   (a) Finite places. Let Λ ̸= Λ′ be admissible, with representatives v = vΛ , v ′ = vΛ′ . The two
+linear forms ξ 7→ ξ T Gv and ξ 7→ ξ T Gv ′ have matrix A = (v v ′ )T G with det A = det(v, v ′ ) det G ̸= 0.
+By Cramer’s rule φ(z) = adj(A) (β(z, v), β(z, v ′ ))T / det A. The matrix 2 adj(A) is integral and
+4 det G = 4ν − t20 =: ∆ ∈ OF \ {0}, so by (11) g det(v, v ′ ) φ(z) ∈ OF2 with the fixed element
+g = 8 det G = 2∆. Hence g det(v, v ′ ) ∈ d(z) and
+                                           |NF/Q det(v, v ′ )| ≫ Q(z).                                   (12)
+
+   (b) Infinite places. For each ρ put gρ = (ρG)(ρz) ∈ Fρ2 , so ∥gρ ∥ ≍ ∥ρz∥ and ρβ(z, v) = gρT ρv. Let
+kρ = (−gρ,2 , gρ,1 ). For nonzero a, b ∈ Fρ2 let δρ (a, b) = | det(a, b)|/(|a||b|) be the chordal distance of
+[a], [b] in P1 (Fρ ) (Euclidean norms). Then |gρT ρv| = | det(kρ , ρv)|, and (11) gives
+                                          BRΛ
+                      δρ (kρ , ρvΛ ) ≪          ≪ hρ (z)−1           whenever hρ (z) > 1.                (13)
+                                         ∥ρz∥RΛ
+Let c ≥ 1 be the implied constant in (13). So every admissible Λ lies in the product S = ρ Sρ ,
+                                                                                                     Q
+
+where Sρ = P1 (Fρ ) if hρ (z) ≤ c (in particular if ∥ρz∥ < B, which includes ρz = 0), and otherwise
+Sρ ⊆ P1 (Fρ ) is the ball of chordal radius rρ = c/hρ (z) about [kρ ] (here kρ ̸= 0). Put rρ = 1 in the
+first case. These sets do not depend on Λ, and rρ = min(1, c/hρ (z)).
+   (c) Packing. Fix a dyadic R ≥ 1 and let AR be the admissible Λ with R ≤ RΛ < 2R. For
+distinct Λ, Λ′ ∈ AR , (12) and ∥ρv∥ ≍ R give
+                                                     |NF/Q det(vΛ , vΛ′ )|            Q(z)
+                           δρ (ρvΛ , ρvΛ′ )eρ ≥ c′                         ≥ η0 := c′′ 2m
+                      Y
+                                                            R 2m                      R
+                       ρ
+
+with constants c′ , c′′ > Q 0 depending only on C. Indeed,Qfor nonzero a, b we have |ρ det(a, b)| =
+                                                                 e
+δρ (ρa, ρb) |ρa| |ρb|, and ρ (|ρvΛ | |ρvΛ′ |)eρ ≪ R2m . If 2m ρ rρρ < η0 then |AR | ≤ 1, because two
+                                                                                   Q e
+points of S are within 2rρ at every ρ. Otherwise choose t ∈ (0, 1] with 2m tm ρ rρρ = η0 /2 and
+cover each Sρ by O(t−eρ ) balls of radius trρ . This is possible because the chordal metric on P1 (R),
+respectively P1 (C), is up to a constant factor the chord metric of a round circle, respectively a
+round 2-sphere, so a maximal trρ -separated subset of Sρ has O(t−eρ ) elements by comparing areas.
+Each
+Q eρ
+       product cell    contains at most one element of AR , since two elements in one cell would have
+    δ    ≤ 2 m tm Q r eρ = η /2. Since Q r eρ ≪ H(z)−1 , in both cases
+  ρ ρ                ρ ρ      0             ρ ρ
+
+                                                              R2m
+                                            |AR | ≪ 1 +              .                                   (14)
+                                                            H(z)Q(z)
+                            PLANAR SETS WITH FEW DISTINCT DISTANCES                                   19
+
+
+  Step 5: conclusion. Every equidistant pair lies in some admissible Λ, and 1 ≪ RΛ ≪ B. By (10)
+and (14), summing over O(log B) ≤ O(L) dyadic values of R,
+                                 X      R2m  n           nL
+                        E(z) ≪        1+          2m
+                                                     ≪n+          .
+                                R
+                                       H(z)Q(z) R        H(z)Q(z)
+                                         √
+Together with (8) this gives H(z)Q(z) ≤ J L for n ≥ n1 .                                              □
+
+5.4. The sharp logarithmic exponent for individual points.
+Theorem 5.5. Under the hypotheses of Theorem 5.2, with ω = ωK chosen once per field indepen-
+dently of P and n, uniformly in z ∈ P ,
+                                                           √ 
+                             Q(z)H(z) ≤ Llog 2−1/2 exp OC ( W ) .
+The power log 2 − 1/2 is sharp as a general exponent, already for Q(i).
+                                                                               √
+Proof. Fix z and abbreviate Q = Q(z) and H = H(z). We use QH ≪                     L from Theorem 5.2.
+Write ∆ = 4 det G = −(ω − τ ω)2 and
+                                            0 −1
+                                               
+                                 J0 =            ,     RG = J0 (2G).
+                                            1 0
+Since GJ0 G is skew-symmetric and J0T GJ0 = (det G)G−1 , we have β(RG v, v) = 0, N (RG v) =
+∆N (v) and det RG = ∆. For an admissible line use the balanced vector v = vΛ of Step 3 above.
+As RG v spans the β-orthogonal complement of v, each pair with difference in that direction gives
+by (9) unique λ, µ ∈ F with
+              y − x = λv,      x + y − 2z = µRG v,       4N (x − z) = N (v)(λ2 + ∆µ2 ).
+For fixed v, both λ and µ range over translates of fixed bounded-denominator modules. More
+precisely, for a fixed positive integer a0 we have a0 λ, a0 Qµ ∈ OF , and a0 (µ − µ0 ) ∈ OF for any one
+solution µ0 . Indeed c(v) is in a fixed list and c(RG v) ⊇ ∆c(v), so a0 may be chosen in every ∆c(v).
+We used Qφ(z) ∈ OF2 . For R ≤ RΛ < 2R, put S = B/R. For every ρ we have |ρλ|, |ρ(µ − µ0 )| ≪ S
+by taking differences and using ∥ρv∥, ∥ρRG v∥ ≍ R.
+   Primes and a typical first endpoint. Use the split primes p of F in K away from 2a0 Q∆, and
+write q = NF/Q p. For 1 < X ≤ B set
+
+                        YX = X 1/(2000dW ) ,     PX = {p as above : q ≤ YX }.
+For elements s ∈ F integral at these primes writeP    νX (s) for the number of primes in PX where s
+reduces to zero. We use the split-prime estimate q≤y, p split 1/q = 21 log log y + OK (1) for y ≥ 2,
+which follows from Mertens’ theorem in K [3, Theorem 1 (B1)] by separating inert and ramified
+primes (each split prime contributes twice and the inert contribution is bounded). Deleting primes
+dividing any nonzero integral ideal of norm ≤ nO(1) costs at most OK (1+log W ) in this sum. Indeed
+the primes of norm ≤ L2 cost this much by Mertens in F [3, Theorem 1 (B1)] (classical Mertens
+for F = Q), and only O(L) further primes can divide the ideal. This bound applies separately to
+the primes dividing 2a0 Q∆ and to the additional primes dividing N (v) omitted in the second sieve
+below.
+   For x in a full integral coordinate box containing φ(U ), the event p | N (x − z) has residue density
+up = 2/q − 1/q 2 . Indeed the norm form factors into two independent linear forms modulo p, since
+−∆ is a nonzero square there. Here the box is a cube of integer coefficients in an integral basis of
+OF2 , of side ≍ B. For any one or two primes of PB the probabilities differ from the corresponding
+density or product of densities by O(YB2 /B), by tiling the cube by residue cubes of side q or qq ′
+and using the Chinese remainder theorem. Hence the mean of νB (N (x − z)) is at most W + O(1)
+20                                                    DAVE GOEL
+
+
+and the variance is O(W ), since the aggregate error is O(YB4 /B). As U occupies a positive fraction
+of the cube, Chebyshev’s inequality supplies U ′ ⊆ U with |U ′ | ≥ |U |/2 and
+                                                      √
+                           νB (N (x − z)) ≤ W + OC ( W )         (x ∈ U ′ ).
+                                                  √
+The argument of Step 1 applied to U ′ gives ≫ n L ordered equidistant pairs from U ′ .
+   A short sieve. We specify the counting estimate used twice below. Take L4 ≤ X ≤ B, and let
+the ambient points be a coset of an additive subgroup of OF2 containing bOF2 , where b = 1 or Q.
+Thus b is coprime to every marking prime, since PX excludes the prime divisors of Q. Use a real
+parallelepiped in the embedding space of dimension d = 2m, of volume√V , obtained from the unit
+cube by an affine map whose linear part has least singular value ≫ X/ L. Write A for V divided
+by the covolume of the subgroup. For every prime of PX , possibly omitting primes dividing one
+further ideal of norm ≤ nO(1) , mark any 2q − 1 residue pairs modulo p. If r is the number of marks
+at a point, then
+                                       2−r ≪ A W O(1) (log X)−1/2 .
+                                  X
+                                                                                                (15)
+                                  points
+   To prove this, retain each marking prime independently with probability 1/2 and count points
+with no retained mark. Bonferroni’s upper bound at the even order k = 2⌈10W ⌉ ≤ 20W + 2
+after expectation bounds the sum by the alternating sum overQsubsets I of at most k primes of
+(−1/2)|I| times the count marked at all primes of I. Put NI = p∈I q ≤ YXk ≤ X 1/(50d) for large n.
+Each half-open fundamental cell of bNI OF2 has exactly the fraction p∈I up of its ambient points
+                                                                     Q
+
+marked at all these primes. Indeed the subgroup contains bOF2 with b invertible at these primes, so
+reduction Qonto the product of residue spaces is surjective with equal fibres modulo bNI OF2 , since
+NI OF ⊆ p∈I p. The cells have diameter OF (bNI ), so those meeting the boundary have total
+                 √                                                            √
+volume O(V bNI L/X), by pulling back to the unit cube. Since b ≤ Q ≪ L and NI ≤ X 1/50 ,
+bounding each such cell by its full marked count gives
+                                      Y              
+                                                          1 + O(LX −49/50 )
+                                                                          
+                                    A            up
+                                           p∈I
+
+                              up /2 over the marking primes. We have s ≤ W/2 + O(1) and s ≥
+                          P
+for the count. Put s =
+1
+2 log log X − O(1 + log W ) from the split-prime estimate. The latter error includes the primes
+dividing 2a0 Q∆ and any additional omissions allowed above. The lower bound is trivial if YX < 2.
+The total   relative error against A isPO(LX −49/50 es ) = O(L−1 ). The truncated main sum differs
+from (1 − up /2) ≤ e−s by at most j>k sj /j! ≪ L−2 . This proves (15).
+      Q
+
+   Counting pairs with the weight. Restrict first to dyadic R with R, S ≥ L4 . For the possible v
+use the lattice
+                                       {v ∈ OF2 : 4β(z, v) ∈ OF }.
+It contains QOF2 and has index ≫ Q. In fact the image of v 7→ 4β(z, v) mod OF is a finite OF -
+submodule of F/OF , hence of the form b−1 /OF of size N b, with annihilator b. For u ∈ b, 4uGφ(z)
+is integral, hence 2∆u ∈ d(z) by the adjugate of 2G. Thus N b ≫ Q. At each place ∥ρv∥ ≪ R
+and |ρβ(z, v)| ≪ BR by (11). Rotate coordinates unitarily (orthogonally at real places) to align
+one coordinate with the linear functional ρβ(z, ·) when nonzero. The region lies in a box with sides
+of order R and R/hρ (z), repeated
+                             √       twice at complex places. √  Thus V ≪ Rd /H. By Theorem 5.2,
+maxρ hρ (z) ≤ H ≤ QH ≪ L, so the shortest side is ≫ R/ L. Apply (15) with X = R, b = Q,
+marking N (v) = 0 modulo each prime. This gives
+                                                                 Rd W O(1)
+                                           2−νR (N (v)) ≪
+                                    X
+                                                                    √      .
+                                     v                          QH log R
+ For fixed v enclose the integral variables (a0 λ, a0 (µ−µ0 )) in a cube of side ≍ S. Mark λ2 +∆µ2 = 0
+modulo the primes in PS outside those dividing N (v). The excluded ideal (N (v)) has absolute norm
+                            PLANAR SETS WITH FEW DISTINCT DISTANCES                               21
+
+
+≪ Rd and is nonzero. These marks again have density up by the split condition and the invertibility
+of a0 at those primes. Their number r′ satisfies νB (N (x − z)) ≥ νR (N (v)) + r′ by the displayed
+factorization. Each choice of the variables determines at most one pair. Using (15) with X = S,
+b = 1, we conclude that
+                                                                  nW O(1)
+                                           2−νB (N (x−z)) ≪
+                              X
+                                                                 p              .
+                        pairs at scale R
+                                                              QH log R log(B/R)
+              p                                                                       √
+The sum of 1/ log R log(B/R) over these dyadic scales is bounded, by splitting at B and sum-
+ming inverse square roots. The other O(W ) scales contribute O(nW ) pairs even without weights,
+by (10) and (14). Consequently the pairs in U ′ give
+                                 √                     √   nW O(1)
+                               n L ≪ nW + 2W +OC ( W )             ,
+                                                             QH
+which proves the upper bound.
+  For sharpness, Example 7.7 applies to every similarity placing a fixed positive proportion in a
+bounded integral box. It forces K = Q(i).
+                                     √     With ω = i, Q is the least positive integer clearing both
+coordinates, and H(z) ≍ max(1, |z|/ n). For any fixed α, β > 0 with α + β < log 2 − 1/2, the
+example gives points in these coordinates with Q(z) ≫ Lβ and H(z) ≫ Lα simultaneously. Taking
+the sum of the exponents arbitrarily close to log 2 − 1/2 proves the claim.                       □
+5.5. Sharp covers by parallel lines and points on curves.
+Theorem 5.6 (Coordinate projections). Use the coordinates of §5.1, with ω = ωK chosen once
+per field, independently
+                √        of P and n. For sufficiently large n, each of the two coordinates of points
+of P takes OC ( n) distinct values. More precisely, for each such projection π and all X ≥ X0 (C),
+                                                                  √
+                            π({z ∈ P : X ≤ Q(z)H(z) < 2X}) ≤ n/X 2 .                            (16)
+   Here is the idea. For a point z with Q(z)H(z) large, many equal distances to the core require
+many different ways of distributing prime factors between conjugate primes. We restrict the dis-
+tribution at intermediate primes by avoiding one of the two sides. If many such z have distinct
+first coordinates, we can make the choice separately for each z so that enough core points survive
+on average. The large height or denominator then makes the surviving distances have bounded
+multiplicity at a fixed z.
+Proof. Fix either coordinate, denoted by π. It suffices to√prove (16) and sum it over X = 2j X0 (C)
+for j ≥ 0. For bounded Q(z)H(z) there are only O( n) coordinate values, with the constant
+depending also on the bound. Indeed Q(z)π(z) ∈ OF has all conjugates O(B), so use Lemma 5.3
+for each of the boundedly many possible integers Q(z).
+   If no such thresholds for n and X exist, for each integer j ≥ 1 choose a counterexample to (16)
+with n ≥ max(j, n1 ) and X ≥ j. Pass to a√subsequence with the same field, using the finite list in
+      √ 4.10. Then X → ∞ and X ≤ J L by Theorem 5.2. Keep one pin for each of the more
+Theorem
+than n/X 2 distinct projected values and then the most frequent integer Q0 < 2X among their
+denominators Q(z). This gives sets Z ⊂ P such that
+                                                                                     √
+       X ≤ Q(z)H(z) < 2X,         Q(z) = Q0 (z ∈ Z),         π|Z injective,   |Z| ≥ n/X 4 .
+   Step 1. Choose one side for each pin. We specify the order of the choices. With the core data
+D0 = (K, ω, c1 , M ) fixed, take a cube A of integral coefficients in OK of side ≍ B containing U ,
+and write A = |A| ≍ n. Fix κ = 1/(4d). Choose the tolerance ϵ in Step 2 and the slab width r in
+Step 3 small in terms of the core data, then δ > 0 small enough for Step 3. Choose the moment
+order k below and the truncation parameter M0 in Step 2, then take η > 0 small enough for both
+steps. Use split prime ideals p of F with
+                              X δ < q := N p ≤ nη ,           p ∤ Q0 (ω − τ ω)2 .
+22                                                     DAVE GOEL
+
+
+We write P, P for the two primes of K above p. Since p ∤ Q0 , both coordinates of z ∈ Z are integral
+at p. The two residues of z determine its class modulo pOK . In the common residue field the two
+equations for its coordinates have rows (1, ω) and (1, τ ω) reduced modulo P. The determinant
+τ ω − ω is nonzero modulo P since p ∤ (ω − τ ω)2 , so these residues determine Q0 π(z) mod p. The
+finitely many primes dividing (ω − τ ω)2 are below the cutoff for large X.
+    For each z and p choose the side on which the residue of z is less frequent in Z, breaking ties
+arbitrarily. Denote its frequency (a proportion) by mp (z). For independent uniform z, z ′ ∈ Z let
+Ip (z, z ′ ) be the indicator that the chosen sides and residues coincide. We claim
+                                              X                     
+                              Ez,z ′ exp 2              Ip (z, z ′ )/q = 1 + o(1).             (17)
+                                                   p
+
+   In a block Y < q ≤ Y 2 write SY =
+                                                  P                                    P
+                                            Ip /q. Its expectation is at most   Ez mp (z)/q. Here
+   1/q ≪ 1 in the block by Mertens’ theorem for F [3, Theorem 1 (B1)] (classical Mertens for
+P
+
+F = Q). Since we chose the less frequent side, mp (z) > q −1/4 forces both residues of z to have
+frequency greater than q −1/4 . Each side has at most q 1/4 such residues. Project all pairs of
+such residues by the preceding linear map to obtain a set Ep of at most q 1/2 possible values of
+Q0 π(z) mod p. This set depends only on Z and p for the fixed projection. Let bp (z) indicate
+membership in Ep .
+   For any j ≤ k distinct primes used here, with k fixed and ηk < 1/(2d), we have
+                                          j                           j
+                                          Y                           Y −1/2
+                                   Ez           bpi (z) ≪ X 2m+4            qi   .
+                                          i=1                         i=1
+                                         integral coefficient cube of side O(BX 2 ) in OF . Tile a
+In fact Q0 π(z) ranges injectively in an Q
+containing cube by residue cubes of side i qi ≤ B, enlarging by at most one such side at each end.
+                                                           Q −1/2
+The Chinese remainder theorem gives the stated fraction
+                                                     √      i qi   as an upper bound in each cube,
+                                                           2m
+and the number of points in the enlarged cube is O( nX ). Consequently
+                                                            k
+                                                                  ≪k X 2m+4 Y −k/2 .
+                                         X
+                              Ez                  bp (z)/q
+                                       Y <q≤Y 2
+
+Indeed terms with j distinct primes save Y −j/2 from the preceding estimate and Y −(k−j) from
+repeated reciprocal factors. Choose k > 4(2m+4)/δ. For Y ≥ X δ the k-th root is Ok (Y −1/4 ). Since
+mp (z) ≤ q −1/4 + bp (z), this proves ESY ≪k Y −1/4 . Since SY ≪ 1, telescope the exponential over
+                             j
+successive blocks Yj = X δ2 . The expected increment from block j is at most exp(O(j + 1))ESYj .
+Their sum tends to zero, proving (17).
+   Step 2. Count survivors in the full lattice. Call x ∈ OK a survivor at z if it avoids the chosen
+residue at every tested prime. Put Ω = p (1 − 1/q). Then
+                                          Q
+                                                         q
+                                                  Ω≫         log X/L.                          (18)
+Indeed each split prime gives two primes of K of the same norm, so Mertens’ theorem in K [3,
+Theorem 1 (B1)] bounds the sum of 1/q over the list by 12 log(η log n/(δ log X)) + OK (1). The ratio
+|U |/A has a positive lower bound depending only on D0 .
+   We record the elementary sieve estimate we need. For one or two fixed pins, let Ω∗ be the product
+of the local proportions surviving their combined exclusions. The number of points surviving in
+A lies between (1 − ϵ)AΩ∗ and (1 + ϵ)AΩ∗ if η is sufficiently small. The same estimate holds in
+any translate of a fixed full-dimensional parallelepiped dilated by B, with A replaced by its volume
+in integral-basis coordinates. One may also impose a single residue class modulo an ideal of norm
+X O(1) supported away from the tested primes, dividing the main term by its norm.
+   For completeness, use the block inclusion–exclusion of [5, §26.3]. The block 2−j−1 η log n <
+log q ≤ 2−j η log n has sum of local excluded proportions bounded by a constant CK , since each
+                            PLANAR SETS WITH FEW DISTINCT DISTANCES                                    23
+
+
+is at most 2/q. In this block let Uj be the alternating inclusion–exclusion sum through order
+kj = 2(M0 +Q  j), andPEj the           sum of order kj + 1, for an integer M0 . The actual indicator
+                              unsigned Q
+lies between Uj − Ej ℓ̸=j Uℓ and Uj , by Bonferroni and Uj ≥ 0. Under independent uniform
+                          Q
+
+local residues, every block survival probability is bounded below by a positive constant and EEj ≤
+   k +1
+CKj /(kj + 1)!. Taking M0 sufficiently large thus gives both means
+                                                                P within relative error ϵ/2 of Ω∗ .
+                                                                  η       (k +1)2−j
+Every monomial uses primes with product of norms at most n         j≥0 j       = nη(4M0 +6) ≤ n1/(4d)
+by our choice of η. Tile by integral coefficient cubes with this monomial’s product of norms as side,
+multiplied by the extra ideal norm if imposed. Each complete cube gives the exact local density by
+the Chinese remainder theorem, since the rational integer q annihilates the residue fields on both
+sides. Even with the extra residue class, the boundary cubes occupy a fraction
+                        O(n1/(4d) X O(1) /B) = O(n−3/(4d) X O(1) ) = O(n−1/(2d) )
+                                                          √
+of the volume, uniformly in translations, since X ≤ J L. Bounding each by its full count thus
+gives this same relative error per monomial, including    the extra congruence if imposed. The sum
+of unsigned local means is at most O((1 + log log n) p (1 + 2/q)), a power of L, and Ω−1
+                                                     Q
+                                                                                         ∗ is at most
+a power of L as well. This proves the estimate.
+   Let f (x) be the fraction of pins at which x survives. In A its mean is at least (1 − ϵ)Ω. For two
+pins the local survival factor is at most (1 − 1/q)2 unless their chosen side and residue P  coincide,
+when it is 1 − 1/q. Since − log(1 − 1/q) ≤ 2/q, the two-pin product is at most Ω2 exp(2 p Ip /q).
+By (17) the mean square of f is at most (1 + ϵ)(1 + o(1))Ω2 . Hence
+                                  X
+                                        (f (x) − Ω)2 ≤ (3ϵ + o(1))AΩ2 .
+                                  x∈A
+
+By Cauchy–Schwarz, choosing ϵ small, x∈U f (x) ≥ |U |Ω/2.
+                                           P
+
+   Step 3. Discard two exceptional sets. At each pin z we may discard from the survivors all x
+failing
+                      |σ(x − z)| ≍ max(B, |σz|)    for every embedding σ                  (19)
+at a cost of at most |U |Ω/8, with sufficiently generous fixed constants. Indeed for |σz| larger than
+twice the bound for |σx| this is automatic. Otherwise |σ(x − z)| < rB restricts x to a slab in A
+enclosed by a translated parallelepiped of volume O(rn). Apply Step 2 for small fixed r > 0. In
+particular we now have x ̸= z.
+   Each split prime of F outside the test list satisfies q ≤ X δ , p | Q0 , or q > nη . For the first two
+categories let D consist of both primes of K above them. We may also discard those survivors for
+which                         X
+                                  max(0, vP (x − z)) log N P > κ log X                               (20)
+                               P∈D
+at a cost of at most |U |Ω/8, by choosing δ small enough. To see this, truncate each positive
+valuation at ⌈κ log X/ log N P⌉. Exceeding the threshold before truncation implies reaching it after
+truncation. Each exceptional survivor thus contributes at least κ log X to the truncated sum. By
+Markov’s inequality the exceptional count is at most the truncated sum over all survivors divided
+by κ log X. Each condition vP (x − z) ≥ e up to the cutoff is impossible or a single residue class
+modulo Pe of norm X O(1) . Step 2 and summation over e ≥ 1 bound the truncated sum over
+survivors by
+                             X log N P
+                                         ≪ AΩ δ log X + 1 + Oδ (X −δ log X) .
+                                                                            
+                     ≪ AΩ
+                            P∈D
+                                 NP − 1
+Here the small-prime estimate follows from the elementary Chebyshev bound by partial summation,
+and the sum of log N P above divisors of Q0 is O(log X). All constants in the coefficient of δ log X
+are independent of δ, η. This justifies the choice of δ before k and η.
+24                                           DAVE GOEL
+
+
+   Step 4. Bounded multiplicity at one pin. Some z now has at least |U |Ω/4 remaining survivors in
+U . At fixed length |x − z| the element (x − z)τ (x − z) is fixed. Thus the valuation of x − z is fixed
+at primes stable under τ , and the sum of the two valuations is fixed at every split pair. At a tested
+pair the chosen valuation is zero, so both are fixed. There are only Oη (1) possible allocations at
+the split pairs of norm √> nη . Indeed Q0 (x − z) is integral of absolute norm at most nO(1) by (7)
+and Q0 , H(z) ≤ 2X ≪ L. Primes above Q0 have norm at most Qd0 < nη for large n, so at larger
+norms the valuations of Q0 (x − z) and x − z agree. Thus at most O(1/η) factors with multiplicity
+occur in the large pairs, and a pair with total order j has j + 1 ≤ 2j allocations.
+   If two different remaining points x, y have the same length and large-prime allocation, put u =
+(y − z)/(x − z). By (19), |σu| ≪ 1 for all σ. Outside D all valuations of u are zero. At each prime
+of D a negative valuation of x − z or y − z is fixed by z, since x, y are integral. Thus by failure
+of (20) the denominator ideal of u has norm ≤ X κ . The denominator of 1 − u is the same. Since
+1 − u ̸= 0,
+                        X −κ ≤ |NK/Q (1 − u)| ≪ 1,         |σ(1 − u)−1 | ≪ X κ .
+The numerator ideal of 1 − u has norm a ≪ X κ , so a/(1 − u) ∈ OK . The identity z = x + (y −
+x)/(1 − u) gives az ∈ OK and |σz| ≪ BX κ . It follows that Q(z) ≤ (f0 a)m and H(z) ≪ X mκ , hence
+Q(z)H(z) ≪ X 2mκ = X 1/4 , a contradiction. Therefore    p each distance has bounded multiplicity
+among these survivors. By (18) we get D(P ) ≫D0 n log X/L, contradicting H(C) as X → ∞.
+More precisely, for n sufficiently large in terms of C, the
+                                                         √ argument applies uniformly for X above a
+threshold depending only on the core data and X ≤ J L. Comparing the bounds gives log X ≪D0
+C 2 . Thus for C ≥ 1 one may take X0 (C) = exp(A0 C 2 ) with A0 depending on the core data,
+maximized over the finite field list of Theorem 4.10. These data may themselves depend on C, so
+this gives no absolute bound of the form log X0 (C) ≤ const · C 2 .                                   □
+                                                                          √
+Corollary 5.7 (Covering√ by lines). The whole set P is covered by OC ( n) lines parallel to the real
+axis, and also by OC ( n) lines parallel to ω.
+Proof. Use the level sets of the second and first coordinates respectively.                          □
+Theorem 5.8 (Curves). Every  √ nonzero real polynomial of degree at most k in the    √ two plane
+coordinates vanishes at OC (k n) points of P . In particular every line contains OC ( n) points.
+Proof. The real coordinate change (s, t) 7→ s + tω is invertible. In these coordinates at most k
+vertical lines are components
+                     √         of the zero set, since each contributes a distinct linear
+                                                                                      √ factor. Each
+such line holds OC ( n) points by the second projection bound. Each of the OC ( n) remaining
+occupied vertical lines meets the zero set in at most k points by univariate polynomial division. □
+
+                          6. All but εn points in one bounded box
+Theorem 6.1 (Almost all points). For every C ≥ 1 and ε ∈ (0,     √ 1/2] there are n2 and Mε such
+that the following holds for n ≥ n2 . If |P | = n and D(P ) ≤ Cn/ L, then after a direct similarity
+at least (1 − ε)n points of P lie in OK , with every conjugate of modulus at most Mε n1/d , where
+K ∈ KC is the field of Theorem 4.10 and d = [K : Q]. In particular the field does not depend on ε.
+Proof. Step 1: the whole set in a box of parameter O(log L). Apply Theorem 4.10
+                                                                             √ and the homothety
+of §5.1, and then Theorem 5.2: every z ∈ P lies in K and Q(z)H(z) ≤ J L. Since the integer
+Q(z) = |OF /d(z)| annihilates OF√                                            2
+                                                                        √ ∈ OF and Q(z)z ∈ OF +
+                                    /d(z), it lies in d(z); hence Q(z)φ(z)
+OF ω ⊆ OK . √Put mz = Q(z) ≤ J L. By (7) and hρ (z) ≤ H(z) ≤ J L, every      √ conjugate satisfies
+|σz| ≤ cK B J L for a constant cK ≥ 1. Take a = OK , all radii Rσ = cK BJ L, and
+                                                                  √ 
+                               TB = max log | disc K|, d log(cK J L) .
+                     √
+Then σ Rσ = (cK J L)d n ≤ neTB NK a and mz ≤ eTB , so P itself admits a box of parameter TB
+      Q
+
+and degree d in the sense of Price’s Definition 1.2. Note TB ≪C log L.
+                              PLANAR SETS WITH FEW DISTINCT DISTANCES                                        25
+
+
+  Step 2: iteration. Put C1 = 2C and
+                                                                               
+                            Tε = max Tabs , T3 (C1 ), exp (32C0 /(15ε))1/4           ,
+
+with Tabs , T3 , C0 as in Proposition 4.5. Enlarge the parameter of the box of Step 1 to T (0) =
+max(TB , Tε2 ); enlarging preserves the box conditions. Since T (0) = OC,ε (log L + 1), for n large we
+have T (0) ≤ (log(2n′ ))δ0 uniformly for n′ ≥ n/2, so the scale restriction of Proposition√4.5 holds
+for every set P (i) below, and d ≤ (log T (0) )3 . Starting from P (0) = P , put T (i+1) = T (i) and,
+while T (i) > Tε , apply Proposition 4.5 with constant C1 to P (i) . Every         qP
+                                                                                       (i) is a subset of P with
+                                                               √
+|P (i) | ≥ n/2 (shown below), so D(P (i) ) ≤ D(P ) ≤ Cn/ L ≤ C1 |P (i) |/ log(2|P (i) |); that is, H(C1 )
+holds for P (i) . The remaining hypotheses hold as in the proof of Proposition 4.7. Proposition 4.5
+returns P (i+1) ⊆ P (i) with |P (i+1) | ≥ |P (i) |(1 − C0 /(log T (i) )4 ), admitting a box of parameter T (i+1)
+and degree at most (log T (i+1) )3 .
+   Stop at the first j with T (j) ≤ Tε . As in Proposition 4.7,
+                                    X       C0           16 C0       ε
+                                              (i) 4
+                                                    ≤             4
+                                                                    ≤ ,
+                                    i<j
+                                        (log T )      15 (log Tε )   2
+
+so |P (j) | ≥ (1 − ε/2)n ≥ n/2, which also justifies the induction. Thus at least (1 − ε)n points admit
+a box of parameter at most Tε and degree at most (log Tε )3 .
+   Step 3: normalization. Lemma 4.8 applied to P (j) and this box gives a direct similarity ϕ(z) =
+γz + b, a field K ′ with [K ′ : Q] ≤ (log Tε )3 and log | disc K ′ | ≤ Tε , and ϕ(P (j) ) ⊆ OK ′ with
+                                       ′
+all conjugates at most Mε′ |P (j) |1/[K :Q] . By Proposition 4.5, the field of each improved box is a
+conjugation-stable subfield of the field of the box fed into the step, and each coordinate change is
+a similarity with coefficients in that field. By induction on i, K ′ ⊆ K.
+   Step 4: K ′ = K. We may assume ε ≤ c1 /2, since the statement for smaller ε implies it for larger.
+Let U be the core of Theorem 4.10, so |U ∩ P (j) | ≥ c1 n − εn ≥ c1 n/2. The set V = U ∩ P (j) lies
+in the bounded box {x ∈ OK : |σx| ≤ M B}, which meets every proper affine Q-subspace of K in
+O(n(d−1)/d ) points: in a fixed integral basis the coordinates of these points are O(B), and an affine
+subspace of dimension at most d − 1 meets this coordinate box in O(B d−1 ) lattice points. Hence for
+large n the differences x − y, x, y ∈ V , span K over Q. They satisfy γ(x − y) = ϕ(x) − ϕ(y) ∈ K ′ ,
+so γK ⊆ K ′ and [K ′ : Q] ≥ d. With K ′ ⊆ K this gives K ′ = K. Then γ = γ · 1 ∈ K, so ϕ is a
+similarity defined over K, and the normalization of Lemma 4.8 applied in K gives the statement
+with d = [K : Q] and Mε depending on C and ε only.                                                   □
+Remark 6.2 (A shorter route). Theorem 5.6 gives Theorem 6.1 without a second run of the box
+                               X ≥ X0 (C) the points z ∈ P with X ≤ Q(z)H(z) < 2X have both
+iteration. By (16), for dyadic √
+coordinates in sets of at most n/X 2 values, and a point is determined P
+                                                                       by its two coordinates, so
+there are at most n/X 4 such points. Choose a dyadic Xε ≥ X0 (C) with X≥Xε X −4 ≤ ε, the sum
+over dyadic X. Every other point has Q(z) < Xε and H(z) < Xε . With mε = lcm(1, . . . , ⌈Xε ⌉)
+the integer Q(z) divides mε , so mε φ(z) ∈ OF2 and mε z ∈ OK , and |σ(mε z)| ≪ mε Xε B for every
+embedding by (7). This is the conclusion of Theorem 6.1, in the coordinates of Theorem 4.10 and
+in the same field K.
+
+                   7. The converse: arithmetic boxes have few distances
+Theorem 7.1 (Converse). Let K ⊂ C be a nonreal conjugation-stable number field of degree d and
+let M ≥ 1. For N ≥ 2 put
+              BK (N, M ) = {x ∈ OK : |σx| ≤ M N 1/d for every embedding σ : K → C}.
+                                                                                 √
+Then |BK (N, M )| ≍K,M N , and every subset S ⊆ BK (N, M ) satisfies D(S) ≪K,M N/ log N .
+26                                                    DAVE GOEL
+                                                                                              √
+   Together with Theorems 4.10 and 6.1 this gives two implications. (i) If D(P ) ≤ Cn/ L, then
+after a similarity all but εn points of P lie in a box BK (n, Mε ) with K from a finite list (Theo-
+rem 6.1). (ii) Every subset of BK (N, M ) with ≫ N points is near-optimal. The two implications
+treat exceptional points differently. First, (i) cannot in general keep all points of P in a bounded
+integral box: Example 7.7 gives exceptional points that are far from the box and have large denomi-
+nators. Second, (ii) does not allow an unrestricted extra point: a point on none of the perpendicular
+bisectors of pairs of BK (N, M ) sees all points of the box at distinct distances, so adding it gives at
+least |BK (N, M )| ≍ N distances.
+   We keep the notation of §5.1: F = K ∩ R, m = [F : Q] = d/2, N (v) = v τ v the relative norm,
+and ρ the embeddings of F up to conjugation with weights eρ ∈ {1, 2}. A prime p of F is inert if
+pOK is prime.
+
+7.1. Squared distances are restricted norms. For x ̸= y in BK (N, M ) put v = x − y and
+s = N (v) ∈ OF \ {0}. By (6), |x − y|2 = ρ1 (s), so distinct distances give distinct s. If σ extends ρ
+then ρ(s) = σ(v) σ(τ v), hence
+                                  |ρs| ≤ Y := 4M 2 N 2/d                    for every ρ.                                (21)
+If p is inert and P = pOK , then NK/F P = p2 , so vp (s) = 2vP (v) is even. Therefore D(S) ≤ |S(Y )|,
+where
+                 S(Y ) = {s ∈ OF \ {0} : |ρs| ≤ Y ∀ρ, vp (s) even for every inert p}.
+Note Y m = (4M 2 )m N . Theorem 7.1 follows from Proposition 7.4 below with Z = Y m , together
+with the elementary count |BK (N, M )| ≍K,M N . The upper bound is the analogue of Lemma       5.3
+for K. For the lower bound fix an integral basis ω1 , . . . , ωd of OK and put c = 1/ maxσ i |σωi |;
+                                                                                          P
+
+every i ai ωi with ai ∈ Z, |ai | ≤ cN 1/d lies in BK (N, M ), and there are ≫ N of them.
+      P
+
+
+7.2. Counting restricted ideals. Let a be the indicator function of the integral ideals s of OF
+such that vp (s) is even for every inert p. It is multiplicative, and a(pk ) ≤ 1.
+                                                                                                      1/2 for x ≥ 2.
+                                                                   N s≤x a(s)/N s ≪K (log x)
+                                                               P
+Lemma 7.2 (Mertens for the allowed primes).
+
+Proof. By multiplicativity the sum is at most N p≤x k≥0 a(pk )N p−k . Inert primes contribute
+                                                               Q       P
+
+  (1 − N p−2 )−1P≪ 1, and the finitely many
+Q
+                                 −1
+                                             ramified primes contribute O(1). The split primes
+contribute exp p split, N p≤x N p + O(1) . Mertens’ theorem for number fields [3, Theorem 1]
+(classical Mertens when the field is Q) gives N P≤x N P−1 = log log x + OK (1) over primes P of K,
+                                             P
+
+and the same for F . Each split p gives two primes of K ofP
+                                                          norm N p, each inert p one prime of norm
+N p2 , and each ramified p one prime of norm N p. Hence p split, N p≤x N p−1 = 21 log log x + OK (1),
+and the lemma follows.                                                                             □
+Lemma 7.3 (A Halberstam–Richert inequality). For x ≥ 2 let A(x) =
+                                                                                               P
+                                                                                                     N s≤x a(s). Then
+                                                x
+                                  A(x) ≪K √          .
+                                               log x
+Proof. For a prime power put w(pk ) = k log N p. Then log N s = q∥s w(q), the sum over the prime
+                                                                                   P
+
+powers q = pk with pk ∥ s (exactly dividing). For each such q factor s = qs′ with p ∤ s′ . Then
+a(s) = a(q)a(s′ ) ≤ a(s′ ), and
+                                                                                            X a(s′ )
+                                                      a(s′ )
+                    X                        X                     X
+                           a(s) log N s ≤                                   w(q) ≪K x                       ,
+                   N s≤x                    N s′ ≤x            N q≤x/N s′                  N s′ ≤x
+                                                                                                     N s′
+
+where now q runs over all prime powers. Here N q≤y w(q) ≪F y: the terms with k = 1 are
+                                                                 P
+
+≪F y by Landau’s prime ideal theorem, and those with k ≥ 2 contribute ≪F 2≤k≤log2 y k y 1/k ≪
+                                                                        P
+                             PLANAR SETS WITH FEW DISTINCT DISTANCES                                     27
+
+√
+    y(log y)2 . Since log x = log N s + log(x/N s) and log(x/N s) ≤ x/N s,
+                                                 X a(s)
+                              A(x) log x ≪K x              ≪K x(log x)1/2
+                                                N s≤x
+                                                      Ns
+
+by Lemma 7.2.                                                                                            □
+                              √
+Proposition 7.4. |S(Y )| ≪K Z/ log Z for Z = Y m ≥ 2.
+Proof. Each s ∈ S(Y ) generates a principal integral ideal s = (s) with a(s) = 1 and N s =
+|NF/Q s| ≤ Z. Fix such an ideal and one generator s0 . The other generators are ηs0 with η
+a unit, and |ρ(ηs0 )| ≤ Y for all ρ means that the logarithmic       vector (log |ρη|)ρ lies in the set
+{x : xρ ≤ log Y − log |ρs0 |} intersected with the hyperplane
+                                                                  P
+                                                                     eρ xρ = 0. This is a simplex of
+diameter ≪ 1 + log(Z/N s), so by Dirichlet’s theorem it contains ≪F (1 + log(Z/N s))r−1 unit
+vectors, where r is the number of ρ; each vector comes from at most two units, ±η, since F ⊂ R.
+Hence
+                                                          Z Z
+                               X                Z r−1                 Z r−1
+                 |S(Y )| ≪          a(s) 1 + log        =      1 + log         dA(t).
+                              N s≤Z
+                                                 Ns        1−            t
+                                            RZ                  r−2 dt/t. Split the integral at t =
+                                                                                                    √
+Integrating by√parts, this
+                        √  is A(Z)+(r−1)     1 A(t)(1+log(Z/t))
+                                                          √                                           Z.
+                                    r
+The part t ≤ Z is ≪ Z(log Z) by A(t) ≪ t. For t > Z Lemma 7.3 gives A(t)/t ≪ (log Z)                −1/2 ,
+                                                         √
+and 1Z (1 + log(Z/t))r−2 dt ≪ Z. Both parts are ≪ Z/ log Z.
+    R
+                                                                                                       □
+
+7.3. Examples.
+Example 7.5 (A near-optimal set far from every lattice).       √     Let K = Q(ζ5 ), embedded with ζ5 =
+e 2πi/5 ; it is conjugation-stable of degree 4√and F = Q( 5). For large N the set B = BK (N, 1) has
+≍ N points and, by Theorem 7.1, O(N/ log N ) distinct distances. Multiplication by ζ5 maps B
+to itself. In the integral basis 1, ζ5 , ζ52 , ζ53 of OK the coordinates of x are fixed linear combinations
+of the four conjugates σx, so for x ∈ B they are integers of size O(N 1/4 ). Consequently:
+    (a) every affine Q-subspace V ⊆ K of dimension k meets B in O(N k/4 ) points, uniformly in V :
+        some k of the coordinates restrict to an injective map on V ;
+    (b) for every subgroup Γ ⊂ C√of rank at most two (in particular every planar lattice) and every
+        t ∈ C, |B ∩ (t + Γ)| = O( N ). Indeed, for a fixed x0 ∈ B ∩ (t + Γ) the differences x − x0 lie
+        in Γ ∩ K, whose Q-span has√ dimension at most two, so (a) applies with k = 2;
+    (c) every line ℓ meets B in O( N ) points. Indeed, if x ̸= y lie in B ∩ ℓ, then every z ∈ B ∩ ℓ
+        has (z − x)/(y − x) ∈ K ∩ R = F , so B ∩ ℓ ⊆ x + F (y − x), and (a) applies with k = 2.
+                                           √
+By (b), B is not a union of fewer than c N translated pieces of planar lattices. In particular,
+if being “obtained from the sets Lr ” [7, §2] is read as allowing similarities, subsets and bounded
+unions (our reading; the survey does not specify the operations), then B is not obtained in this
+way.
+Remark 7.6. The argument of (c) applies to every box: for x ̸= y in BK (N, M ) the line through
+them meets the box inside x + F (y − x), an affine Q-subspace of dimension  √ d/2 whose points have
+integral coordinates of size OK,M (N 1/d ). Hence every line contains OK,M ( N√) points of BK (N, M ).
+So for P = BK (N, M ), or any subset of it with n ≫ N points, the bound c n of Theorem 4.10 is
+sharp up to the constant.
+Example 7.7 (Exceptional points are necessary). Fix α, β > 0 with α + β < log 2 − 1/2. There are
+near-optimal sets P of arbitrarily large size n with the following property. Fix c > 0 and M ≥ 1.
+For all sufficiently large members of the sequence, if a direct similarity ϕ sends at least cn points
+28                                           DAVE GOEL
+
+
+into BK (n,
+          √M ) for any nonreal conjugation-stable number field K, then K = Q(i) and at least
+(1 − o(1)) log log n points z ∈ P satisfy both
+                          √
+             |ϕ(z)| ≫c,M n (log n)α ,      min{q ∈ Z>0 : qϕ(z) ∈ Z[i]} ≫c,M (log n)β .
+Thus even a bounded number of exceptions would not suffice in Theorem 6.1.
+                                                                 √
+Proof. For a large integer N put ℓ = log N , w = log ℓ, h = ⌊ log log N ⌋, j0 = ⌈ℓα ⌉, and take a
+power of two b ≍ ℓβ . Start with the grid G = {0, . . . , N − 1} + i{0, . . . , N − 1} and the h points
+zj = jN + 1/b for j0 ≤ j < j0 + h. We delete o(N 2 ) points of G.
+   Choose 0 < δ < 1 with (1 − δ) log 2 > 1/2 + α + β. For uniform x ∈ G let Xj (x) count the
+distinct primes p ≤ N 1/10 , p ≡ 1 mod 4, dividing sj (x) = |b(x − zj )|2 . Modulo such a prime
+the zero set is a union of two distinct intersecting lines, since b is invertible and −1 is a square.
+Thus the probability is up + O(1/N ) with up = (2p − 1)/p2 . For distinct p, p′ the joint probability
+is up up′ + O(1/N ) by the Chinese remainder theorem. Indeed for modulus a = p or pp′ there
+are O(a) residue pairs to count, each contributing (N/a)2 + O(N/a) grid points. The split-prime
+reciprocal sum for Q(i)/Q gives EXj = w + O(1), and summing the variances and covariances gives
+Var Xj ≪ w + N 1/5 /N . Delete x if any Xj (x) < (1 − δ)w. Chebyshev’s inequality and the union
+bound remove Oδ (hN 2 /w) = o(N 2 ) points.
+   Every remaining value s = sj (x) has at least 2(1−δ)w representations s = u2 + v 2 in integers.
+Indeed, in the Gaussian factorization each split prime dividing s allows its full exponent to be
+placed on either prime above it in u + iv, independently. All these representations satisfy
+                        p
+                            u2 + v 2 − bjN ≤ 3bN,      u2 + v 2 ≡ 1   (mod b).
+There are O(b) residue pairs modulo b satisfying the congruence. Choose the even coordinate first.
+The odd coordinate has at most four choices. Indeed, if r, t are odd and b | (r − t)(r + t), exactly
+one of r − t, r + t is 2 modulo 4 and the other is divisible by b/2. Thus r ≡ ±t mod (b/2). In each
+residue class the annulus contains O(j0 N 2 ) points, by placing disjoint squares of side b at them and
+enlarging the annulus by 2b. Its enlarged area is O(b2 j0 N 2 ), since h = o(j0 ). Distinct values of s
+have disjoint representations. Thus all the zj together give at most
+                                                                    √
+                                 O hbj0 N 2 2−(1−δ)w + h2 = o(N 2 / ℓ)
+                                                         
+                                                                                  √
+distances involving an added point. The remaining grid distances are O(N 2 / ℓ) by Theorem 7.1
+applied to BQ(i) (N 2 , 2). Thus n ∼ N 2 and P is near-optimal.
+   Write ϕ(x) = ax + t. Among the grid points sent into the box there is a row with ≫c N points
+and also a column with ≫c N points. Horizontal and vertical differences give a, ia ∈ K. On the
+row one gap k satisfies 1 ≤ k ≪c 1, so ka is a nonzero algebraic integer. The full span of the row is
+≫c N , whence |σa| ≪c,M n1/d /N for every embedding. Since i ∈ K, the degree d is even. If d ≥ 4,
+every conjugate of ka has modulus Oc,M (n1/4 /N ) = Oc,M (N −1/2 ) < 1 uniformly in d for large N .
+This contradicts |NK/Q (ka)| ≥ 1. Thus K = Q(i), |a| ≍c,M 1, and t ∈ Q(i) with |t| ≪c,M N .
+Consequently |ϕ(zj )| ≫c,M j0 N . If qϕ(zj ) ∈ Z[i], choose a grid point x sent into the box. Then
+qka(zj − x) ∈ Z[i]. Since ka ∈ Z[i] and zj − x√− 1/b ∈ Z[i], we have qka/b ∈ Z[i] \ {0} and q ≫c,M b.
+This holds for all h added points, with h ∼ log log n since n ∼ N 2 .                                 □
+
+             Appendix A. Uses of the distance hypothesis in Price’s proof
+                                                                                        √
+   Parts I and II rerun the argument of [5] under the fixed bound H(C) in place of D(P ) L/n → 0.
+The two tables below list every place where that argument uses an upper bound for D(P ), by
+section, proposition and equation number of [5]. Each row gives the original use, the estimate that
+replaces it under H(C), and the threshold on n, T or R that makes the replacement valid. All
+other inputs from [5] are used with unchanged hypotheses; they are listed after each table.
+                           PLANAR SETS WITH FEW DISTINCT DISTANCES                                              29
+
+
+                  Table 1: Uses of√the distance hypothesis in [5, §§1–25]. Here H(C)
+                  is D(P ) ≤ Cn/ L with fixed C ≥ 1. The thresholds supplement
+                  the large-n hypotheses of Part I. Here A is a sufficiently large abso-
+                  lute constant, and A1 , A2 depend on the fixed counting constants
+                  of Proposition 3.8.
+
+Price location    Original use                    Replacement under H(C)                Threshold
+                                                                 √
+§1.1, §2.2,       The length count gives          Count ≥ b2 n3 L/C. For N              16C ≤ L3/2
+(2.4)–(2.5)       ≥ M 2 /D(P ) comparisons        comparisons √ the mass is
+                  on M = bn2 segments. The        ≤ 2(CN/(n3 L))1/2 .
+                  probability √
+                              estimate uses       Conditioning on mass ≥ 1/2
+                  D(P ) ≤ n/ L.                   permits 2W in (2.4)
+                                                  (Lemma 3.1).
+§2.5,             a proper affine subfield-line   line loss O(n2 /J + nD(P ));          L0.3 ≥ AC, n large
+Lemma 2.1         holds ≤ 2D(P ) points;          surviving
+                                                         √ comparisons
+                                                       3
+and the           nonreal field from              ≫ n L/C against
+paragraph         n − 1 > D(P )                   O(n3 L0.2 ); nonreal
+                                                                √      since
+after it                                          n − 1 > Cn/ L (Lemma 3.2)
+                                                                √
+§5.3,             Loss ≪ a0 + v with√             Loss ≪ a0 + C v. For total            none
+(5.6)–(5.7)       v 2 = (1 + N/n3 )/ L            excluded√probability p, loss
+                                                  ≪ (p + CL−1/4 )1/2 .
+                                                                 √
+§§6.1–6.2         Bad segments and mass           List loss O(n2 √ CW L−1/4 ).          CW ≤ L0.2 ,
+                  tests at a fixed level          Ends add O(n CL−0.175 ).
+                                                                 2                      C ≤ L0.05 suffice for
+                                                                                        loss O(n2 L−0.15 )
+§6.4              Centre and disc tests           Lower√counts n3 L0.22 /C and          L0.07 ≥ AC
+                  against O(n3 L0.15 )            ≫ n3 L/C (Lemma 3.3)
+§7, Prop. 7.1     comparison lower bounds in      lower powers 0.44, 0.38, 0.38         L0.22 ≥ AC,
+                  the row and induction tests     of L, divided by C, against           C ≤ L0.04 for the
+                                                  losses of power ≤ 0.16;               grid loss in §7.1
+                                                  excluded motion probability
+                                                  OC (L−0.17 ) (Lemma 3.3)
+§§8.1, 8.4–8.5,   witness masses L−0.006 ,        first loss OC (L−0.01 ), later        n ≥ nA (C)
+8.7;              L−0.002 against the losses;     OC (L√ −0.0025
+                                                                 + L−1/4 );
+Assertion A       contraction bin; entropy             3
+                                                  ≫ n L/C comparisons
+                  parameter A = 2W                before binning; parameter
+                                                  ≤ W/2 + log C + O(1) ≤ 2W ;
+                                                  degree cap 100W 2 unchanged
+                                                  (Proposition 3.4)
+                                                                 √
+§10,              real-line cap D(P ) + 1;        cap 1 + Cn/ L with the                L0.4 ≥ ACW 20 ,
+Prop. 10.1,       sparse-grid hypothesis on       reference n; rich-line discard        W 200000 ≤ L0.1
+                                                       2 −0.1
+Lemma 10.2        subsets; final union bound;     O(n √L       + Cn2 L−1/2 + n);
+                  §10.2 initial scales; §10.5     n L/(CW 20 ) against
+                                                    3
+
+                  exclusions and median           O(n3 L  0.1
+                                                         √ ) and O(n W
+                                                                       3    200000
+                                                                                   );
+                  deletion; §10.9 reference            3
+                                                  ≫ n L/C comparisons
+                  choice                          before angle binning (§10.2);
+                                                  exclusions
+                                                      √       cost
+                                                  O( C n2 L−0.2 ) segments and
+                                                  the median loss is
+                                                  OC (nW 5 L−0.1 ) (§10.5);
+                                                  reference choice OC (n2 L−0.2 )
+                                                  (§10.9) (Lemma 3.5)
+30                                                    DAVE GOEL
+
+
+     Price location    Original use                     Replacement under H(C)            Threshold
+     §11.1; §§13,      comparison premise in the        n3 L0.46 /C > n3 L0.40 ;          L0.06 ≥ AC
+     15–17             unrestricted range S = L;        stopping test n3 L0.42 /C
+                       stopping test                    against O(n3 L0.10 ); reference
+                                                        loss OC (n2 L−0.2 ) per group
+                                                        (Lemma 3.6)
+                                                           √                                     √
+     §18, Prop. 18.1   level-list bound in the          ρ2 L ≪A CW for the prime          CW = o( L)
+                       simultaneous step                cutoff exponent A of §18.1.
+                                                        Sum over D(P ) ≤ n lengths
+                                                        in §18.2 (Lemma 3.6)
+     Prop. 21.1,       hypothesis √                     (B0 /n2 )2 ≪                      C = o(L1/2−3τ ),
+     §§21.2–21.5       D(P ) = o(n/ L);                 C(1 + L3τ )L−1/2 = o(1);          3τ < 1/2
+                       bad-segment bound                relabelled constant 2C
+                                                        (Lemma 3.7)
+                                              √
+     Prop. 22.1:       hypothesis D(P ) ≤ n/ L;         colour count unchanged            R ≥ (A1 C)15
+     §22.1             ≤ D(P )R0.04 colours;            (relative to D(P
+                                                                      √ ));
+     hypotheses;       colour Cauchy–Schwarz;           M/(ωn2 ) ≤ A2 C R−0.075 ≤
+     §22.6             reuse of the saving for the      R−0.04 , also ≤ cret /2
+                       loss O(nR−0.03 )                 (Proposition 3.8)
+     §25 (start),      relabelled hypothesis and        coefficient ≤ 2C after            0 < δ < 0.01,
+     §25.3,            noncollinearity (start of        relabelling; nonreal
+                                                                       √      since       Lδ/100 ≥ (2A1 C)15
+     §§25.5–25.6;      §25); large discriminant:        n − 1 > 2Cn/ L; colours           for relabelled L, and
+     Assertion B       colours are lengths (§25.3);     ≤ D(P ) ≤ D(P )R0.04 with         n large in C, δ
+                       marking in the                   ω = 1 (§25.3);√ marked
+                       small-discriminant case;         segments O( C n2 L−0.249 );
+                       colour inequality                Hölder adds a factor C O(t) to
+                                                        the relative error for a fixed
+                                                        small t; at least ωn2 /2
+                                                        segments remain. First-range
+                                                        factor 1 + o(1) gives cB = 1/5
+                                                        (Proposition 3.9)
+     §1.2, final       Assertion D against ε → 0        not used: the improvement is      T∗ (C) of
+     contradiction                                      iterated to a bounded             Proposition 4.7 with
+                                                        parameter and stopped             Cit = 10C
+                                                        (Proposition 4.7)
+
+   We use Propositions 3.1, 4.1, 9.2, 11.1, 12.1, 13.1 and 17.1 of [5] with unchanged hypotheses,
+supplying the unrestricted comparison premise of §11.1 where needed. The same applies to Lemmas
+3.2, 9.1, 14.1, 19.1, 20.1, 23.1–23.3 and 24.1.
+                       Table 2: Uses of the√distance hypothesis in [5, §§26–32]. Here
+                       H(C) is D(P ) ≤ Cn/ L with C ≥ 1. Constants Ai are absolute.
+
+     Price location    Original use                     Replacement under H(C)            Threshold
+     §26               none                             §26 is used unchanged             none
+                                                √
+     Prop. 27.1,       reduction to D(P ) ≤ n/ L        not made: (27.1) is proved        none
+     start of proof    (else the proposition is         directly for every D(P )
+                       immediate)                       (Lemma 4.1)
+                           PLANAR SETS WITH FEW DISTINCT DISTANCES                                           31
+
+
+Price location    Original use                    Replacement under H(C)           Threshold
+§§27.2–27.3       colors: ≤ D(P )22/θ ;           unchanged; both are valid for    none
+                  Cauchy–Schwarz gives            every D(P )
+                  ≥ c ω 2 n4 /D(P )
+                  comparisons
+                                                              116
+                                                                   √
+end of §27.3;     (27.1)                          ω ≤ A√ 3C T     / L≤             T ≥ T1 (C) =
+(27.2)            D(P ) ≥ A−1 3√nωT
+                                    −116
+                                           with   T 170 / L; the bounds on µ       (A3 C)1/54
+                  D(P ) ≤ n/√ L gives             follow as before (Lemma 4.1)
+                  ω ≤ T 170 / L
+                                √       110
+Assertion D       D(P ) ≥ (n/ L)e−T ,             unchanged; no upper bound        none
+                  deduced from (27.1)             on D(P ) is used
+                               √
+Prop. 28.1,       D(P ) ≤ n/ L;                   H(C); (27.2) from                T ≥ T1 (C)
+hypothesis;       µ∗ ≥ log L − 1300 log T via     Lemma 4.1, loss
+(28.2)            (27.2)                          341 + 900 < 1300
+                                                  (Lemma 4.2(a))
+                                                               √
+Prop. 28.1,       a real box field
+                             √ gives              n − 1 > Cn/ L                    L ≥ C 4 , n large
+start of proof    n − 1 > n/ L distances          (Lemma 4.2(a′ ))
+                                                        √
+§28.1, line       a line holds       √            ≤ Cn/ L + 1 points per line;     L0.33 ≥ C
+cutoff            ≤ D(P ) + 1 ≤ n/ L + 1          ≤ 2A6 n2 L−0.17 pairs
+                  points; pairs on lines with     (Lemma 4.2(b))
+                  > L0.17 points:
+                  O(n2 L−0.17 )
+§28.7, final      over lengths,
+                              √ with                        √ C:
+                                                  extra factor                     T ≥ (A4 C)1/99000 ,
+Cauchy–           D(P ) ≤ n/ L                    ρ2 ≤ A7 C L e−µ∗ /2 (η 1/5 +     A4 ≥ 4A7
+                                                      3
+Schwarz                                           e−T + L−0.015 )
+                                                  (Lemma 4.2(c))
+§29.1             whole-square comparison         supplied by Lemma 4.2            T ≥ T2 (C)
+                  count from Prop. 28.1           (Lemma 4.3)
+Prop. 30.1        rectangle bound of §28          supplied by Lemma 4.2            T ≥ T2 (C)
+(proof)                                           (Lemma 4.4)
+                                 ξ/10                          √
+§30.3             |D| ≤ D(P )eT      ≤            D(P ) ≤ Cn/ L ≤                  T 50 ≥ A8 C
+                  nωeT
+                        ξ/10
+                             ,√
+                              using               A8 C T −50 nω ≤ nω
+                  ω ≫ T 50 / L from (26.6)        (Lemma 4.4)
+start of §31,     after deleting                  n′ ≥ n/2, L′ ≤ L, so H(2C)       none
+relabelling       O(n/(log T )12√) points,        holds for P ′ (Prop. 4.5, item
+                  D(P ′ ) ≤ n′ / L′ (the slack    2)
+                  1/2 in Assertion C)
+start of §31,     Prop. 27.1 and (27.2) on P ′    Lemma 4.1 at constant 2C         T ≥ T1 (2C)
+§27 afresh        at T = 2Told
+start of §32;     O(D(P )), then                  same count for P ′ ; it is       none
+§32.4             ≤ D(P )R0.04 colors (length     relative to D(P ′ )
+                  and large-norm allocations)
+                                                                                                    −4
+§32.4, rotation   Prop. 22.1 √ with               Prop. 3.8 at constant 2C; the    R = (2Told )10        ≥
+model             D(P ) ≤ n/ L                    output field is a                (2A1 C)15
+                                                  conjugation-stable subfield of
+                                                  K
+Assertion C,      threshold on T absolute         all rows above hold for          Told ≥ T3 (C)
+                                                                           9
+overall                                           Told ≥ T3 (C) = (A9 C)10
+                                                  (Prop. 4.5)
+32                                                  DAVE GOEL
+
+
+  The following results of [5] are used as black boxes with unchanged hypotheses, since they involve
+no upper bound on D(P ):
+     • the sieve in a box, §26, including (26.6);
+     • the upper bound O(ωn3 T 116 ) and the exclusions of §§27.1–27.3;
+     • §§28.2–28.6;
+     • the lattice and grid-entropy inputs of §29.2;
+     • §§30.1–30.2;
+     • §§31.1–31.3;
+     • the discarding criterion and the two-sided passing estimates of §§32.1–32.3;
+     • the number-field estimates of §23, including (23.1);
+     • Propositions 9.2, 15.1 and 17.1, and §11 under the rectangle hypothesis of §11.1, in the box
+       range.
+Proposition 22.1 is not used as a black box. It is replaced by Proposition 3.8.
+
+                                             Acknowledgments
+  This work was done overwhelmingly by AI models, under author’s supervision and/or steer,
+variously using Anthropic’s Claude, OpenAI’s ChatGPT and Google’s Gemini. The author stands
+behind every result in this paper and assumes full responsibility for its correctness.
+
+                                                  References
+ [1] P. Erdős, On sets of distances of n points, Amer. Math. Monthly 53 (1946), 248–250.
+ [2] P. Erdős, On some metric and combinatorial geometric problems, Discrete Math. 60 (1986), 147–153.
+ [3] S. R. Garcia and E. S. Lee, Unconditional explicit Mertens’ theorems for number fields and Dedekind zeta residue
+     bounds, Ramanujan J. 57 (2022), 1169–1191; arXiv:2007.10313.
+ [4] L. Guth and N. H. Katz, On the Erdős distinct distances problem in the plane, Ann. of Math. 181 (2015),
+     155–190.
+ [5] L. Price, A proof of the planar Erdős distinct distances conjecture, preprint, hexagon:2612.03581v1 (December
+     2026).
+ [6] O. E. Raz, O. Roche-Newton and M. Sharir, Sets with few distinct distances do not have heavy lines, Discrete
+     Math. 338 (2015), 1484–1492.
+ [7] A. Sheffer, Distinct distances: open problems and current bounds, arXiv:1406.1949.
+ [8] A. Sheffer, J. Zahl and F. de Zeeuw, Few distinct distances implies no heavy lines or circles, Combinatorica 36
+     (2016), 349–364.
+

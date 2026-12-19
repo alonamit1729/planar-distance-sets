@@ -1,0 +1,32 @@
+(1) pivot growth
+7 4 {'case': 'D==E', 'max|A+sA|': 7, 'bound': 4.87, '|E|': 7}
+7 5 {'case': 'D==E', 'max|A+sA|': 22, 'bound': 16.55, '|E|': 49}
+7 4 {'case': 'D==E', 'max|A+sA|': 7, 'bound': 4.87, '|E|': 7}
+7 8 {'case': 'D==E', 'max|A+sA|': 42, 'bound': 27.75, '|E|': 49}
+7 3 {'case': 'D==E', 'max|A+sA|': 7, 'bound': 3.94, '|E|': 7}
+7 5 {'case': 'D==E', 'max|A+sA|': 24, 'bound': 16.55, '|E|': 49}
+11 5 {'case': 'D==E', 'max|A+sA|': 11, 'bound': 7.64, '|E|': 11}
+11 6 {'case': 'D==E', 'max|A+sA|': 35, 'bound': 27.75, '|E|': 121}
+11 5 {'case': 'D==E', 'max|A+sA|': 11, 'bound': 7.64, '|E|': 11}
+11 5 {'case': 'D!=E', '|A+sA|': 25, '|A|^2': 25, '|E|': 121}
+11 7 {'case': 'D==E', 'max|A+sA|': 11, 'bound': 8.98, '|E|': 11}
+11 5 {'case': 'D!=E', '|A+sA|': 25, '|A|^2': 25, '|E|': 121}
+13 6 {'case': 'D==E', 'max|A+sA|': 13, 'bound': 9.55, '|E|': 13}
+13 7 {'case': 'D==E', 'max|A+sA|': 48, 'bound': 37.99, '|E|': 169}
+13 5 {'case': 'D==E', 'max|A+sA|': 13, 'bound': 8.55, '|E|': 13}
+13 8 {'case': 'D==E', 'max|A+sA|': 60, 'bound': 46.42, '|E|': 169}
+13 7 {'case': 'D==E', 'max|A+sA|': 13, 'bound': 10.27, '|E|': 13}
+13 5 {'case': 'D!=E', '|A+sA|': 25, '|A|^2': 25, '|E|': 169}
+(2) spectral facts
+ ||E_V E_W a||^2=1.4400 <= p^-2 ||a_marg||^2=1.4400
+ ||E_V E_W a||^2=1.4400 <= p^-2 ||a_marg||^2=1.4400
+ sum_V offdiag=6.0000 <= 7.2000
+ eigenvalue = 1 - #trivial selected directions: True
+(3) Test 3 isotropy / determination
+ isosceles with nonzero legs and isotropic base: 0
+ max #direct maps with same images of a nonisotropic pair: 1
+(4) interval D in F_p: counts of affine maps by correlation level
+ p=2003 |D|=150 |D|^2/p=11.2: #g with |gD∩D|>=3|D|^2/p: 7630 = |D|^1.78 ; #g with >=|D|/3: 3246 = |D|^1.61
+ p=4001 |D|=250 |D|^2/p=15.6: #g with |gD∩D|>=3|D|^2/p: 26170 = |D|^1.84 ; #g with >=|D|/3: 3334 = |D|^1.47
+ p=8009 |D|=400 |D|^2/p=20.0: #g with |gD∩D|>=3|D|^2/p: 62774 = |D|^1.84 ; #g with >=|D|/3: 5334 = |D|^1.43
+all checks passed
