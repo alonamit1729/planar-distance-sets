@@ -24,3 +24,4 @@ import ArithmeticRigidity.PartII.FibresProofs
 import ArithmeticRigidity.PartII.FibreSums
 import ArithmeticRigidity.PartII.Fibres
 import ArithmeticRigidity.PartII.MainProof
+import ArithmeticRigidity.PartII.Final

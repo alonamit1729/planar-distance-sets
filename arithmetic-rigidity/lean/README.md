@@ -86,17 +86,45 @@ Lean (`Constants.lean`); they are no longer part of the `Gap` input.
   `step1_Hk_tendsto`, `step2_muhat`. Two `sorry`s: `step0_le` (a weak limit is at most Haar measure)
   and `step1_transfer`; both need `[Ô : MÔ] = M²` and lattice-point counts in boxes.
 
-State after round four (19 December, 19:20 UTC), which supersedes the per-file notes above where they
-differ: `MainProof.lean`, `MainProofAux.lean`, `MainProofCounting.lean` have no `sorry`
-(`mainTheoremGauss_of_sections` depends only on its stated hypotheses; `MainProofCounting.lean` proves
-`[Ô : MÔ] = M²` and the box counts). `LocalGlobalAnalytic.lean` and its new companions
-`LocalGlobalHecke.lean`, `LocalDensity.lean`, `GaussDensity.lean`, `LocalDensityScale.lean` have no
-`sorry`: parts (b), (c), (d) of the local-global theorem and both corollaries of Theorem P follow from
-the classical hypotheses alone. `FibresProofs.lean` (no `sorry`) proves `FibrePropsA` to `FibrePropsD`
-and reduces `PropositionN` to `NormKneserLevel` and `LemmaT` to `ClassCount` and `RegVar`, three
-bridging statements not yet connected to Sections 3 and 4. The `sorry`s still listed in
-`LocalGlobal.lean` (analytic parts) and `Fibres.lean` (fibre properties) are older direct statements
-of results now proved in these files; only four examples, `prop_F`, and the bridges are open there.
+State after round five (19 December, 20:20 UTC), which supersedes the per-file notes above where they
+differ. `Final.lean` has the headline:
+
+```lean
+theorem mainTheoremGauss_final
+    (hR : FibreSums.LemmaR) (hF : Fibres.PropositionF)
+    (hL : Classical.LandauTheorem) (hP : Classical.PracharTheorem)
+    (hH : Classical.HeckeMertensRayClasses)
+    (hHRI : HRProof.HalberstamRichertInequality) (hM : HRProof.MertensOneModFour) :
+    MainTheoremGauss
+```
+
+with `#print axioms` giving only `propext`, `Classical.choice`, `Quot.sound`. So the Main Theorem of
+Part II for `ℤ[i]` (constant `c_□`) is machine-checked from: two results of the paper not yet
+formalized, Lemma R (`ds:lem:R`, the sieve estimate of Section 5) and Proposition F (`ds:prop:F`,
+which rests on Hecke's equidistribution theorem); and five classical statements (Landau; Prachar;
+Mertens for ray classes of `ℚ(i)`, lower bound; Mertens for primes `≡ 1 mod 4`, upper bound; the
+Halberstam-Richert inequality in the form of Hall-Tenenbaum, *Divisors*, Theorem 01). The classical
+statements are transcribed from the paper's quotations and were not compared with the books.
+
+New files of rounds four and five, none with a `sorry`:
+- `MainProofCounting.lean`: `[Ô : MÔ] = M²`, box counts, Riemann sums; Section 7 is complete.
+- `LocalGlobalHecke.lean`, `LocalDensity.lean`, `GaussDensity.lean`, `LocalDensityScale.lean`: parts
+  (b), (c), (d) of the local-global theorem and the corollaries of Theorem P, from the classical
+  hypotheses.
+- `FibresProofs.lean`: fibre properties (a) to (d); Proposition N and Lemma T modulo bridges.
+- `Assembly.lean`: the bridges (`nuHat` against `nuClass`, the adelic norm Kneser inequality from
+  the level-wise one) and `mainTheoremGauss_assembled`.
+- `FibreSumsProofs.lean`: Section 5 except Lemma R: window lemma, majorant, Cauchy-Schwarz
+  inequality, `ds:eq:EV`, Lemma X, and Theorem E from Lemma R.
+- `ReductionProofs.lean`: the reduction lemma `ds:lem:red` in full; Lemma `ds:lem:HR` from the
+  Halberstam-Richert inequality, Mertens and Landau.
+- `BrunnMinkowski.lean`: Brunn-Minkowski for compact sets in the plane, proved from scratch
+  (Hadwiger-Ohmann); Mathlib has neither it nor Prekopa-Leindler.
+
+The `sorry`s still present in `Reduction.lean`, `NormKneser.lean`, `LocalGlobal.lean`,
+`FibreSums.lean`, `Fibres.lean` are the older direct statements; all of them except `lem_R`,
+`prop_F`, four examples of Section 4 and the `ℤ[ω]` main theorem are now proved in the files above
+(under the classical hypotheses where those apply). Not started: Section 8 (`ℤ[ω]`), Parts III, IV.
 
 Each file has an ISSUES block recording modelling choices and points where the paper had to be
 made precise.

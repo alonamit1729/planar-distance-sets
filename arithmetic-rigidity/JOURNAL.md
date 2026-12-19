@@ -385,3 +385,27 @@ three bridging statements. Paper remark: in the proof of `ds:lem:normsAP` the pr
 for nu_M omits the unit factor n_0/p^{e_p}; harmless (the density of a unit class does not
 depend on the unit at split and inert primes, and at 2 the unit is 1 mod 4 when relevant), but
 the wording should be tightened. `lake build` passes; about 17,000 lines in PartII.
+
+## Phase 27 (19 Dec, 19:20 to 20:20 UTC): Lean, Part II, round five; the 1996 paper
+
+Lean: `PartII/Final.lean`, `mainTheoremGauss_final`: the Main Theorem of Part II for Z[i] from
+Lemma R, Proposition F and five classical statements (Landau, Prachar, Hecke-Mertens lower
+bound, Mertens 1 mod 4 upper bound, Halberstam-Richert inequality); axioms propext, choice,
+Quot.sound only. Proved this round: the bridges between Sections 3, 4 and 6 (no normalization
+mismatch found), Section 5 except Lemma R, the reduction lemma, Lemma HR from the literature
+statements, Brunn-Minkowski in the plane from scratch. About 22,600 lines in PartII.
+Paper remarks from the Lean work (for v2): Lemma X is stated for X >= P_2^4 but the lower bound
+in `eq:Nbounds` holds for X >= X_1 only, so the constant must absorb the range in between (true,
+one line to add); `ds:eq:rn` r(m) = 4*2^omega(m) is used without proof (only >= is needed); the
+hypotheses 0 < R, 1 <= Q, 1 <= K of `ds:lem:red` are not used.
+
+Erdos-Fishburn 1996 (PDF from Alon, 19:27 UTC), read in full. Their g(k) is the maximum number of
+points determining exactly k distances (our g_=). Conjecture 1: for every k >= 3 some g(k)-point
+subset of the triangular lattice has exactly k distances; for k >= 7 every g(k)-point planar set
+that determines k distances is similar to a subset of it; similarity includes reflections. This
+is exactly the statement in our introduction and Corollary E(i). For v2: remove the "could not
+consult" caveats (introduction, Section on extremal sets, novelty remark); cite their remark
+that the evidence "suggests that c_triangle < c_square" and their observation of about 26% fewer
+distances for the triangular lattice (exact: 1 - c_tri/c_sq = 27.6%); say that their closing
+questions (g(k) = g(k+1) for some k? regular hexagons maximum? a point with all k distances?
+f(n+1) <= f(n)+1?) stay open. Odoni 1978 still not seen.
