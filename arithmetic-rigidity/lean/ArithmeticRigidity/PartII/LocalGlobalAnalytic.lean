@@ -1,6 +1,9 @@
 import ArithmeticRigidity.PartII.LocalGlobal
 import ArithmeticRigidity.PartII.Classical
 import ArithmeticRigidity.PartII.Equality
+import ArithmeticRigidity.PartII.LocalGlobalHecke
+import ArithmeticRigidity.PartII.GaussDensity
+import ArithmeticRigidity.PartII.LocalDensityScale
 
 /-!
 # Part II, Section 4: the analytic statements, deduced from the classical theorems
@@ -17,24 +20,30 @@ explicit hypotheses. No `axiom`. `LocalGlobal.lean` and `Classical.lean` are not
 | `thm_P_ratio_of_d` | `LandauTheorem`, conclusion of (d) for `A - A` | proved |
 | `thm_LG_b_of_mertens` | `SplitPrimesMertens m`, `HalberstamRichertLemma` | proved |
 | `nonTypical_negligible` | conclusion of (b) | proved |
-| `thm_LG_b_of` | `HeckeMertensRayClasses`, `HalberstamRichertLemma` | 1 `sorry`: `splitPrimesMertens_of_hecke` |
-| `thm_LG_c_of` | `PracharTheorem`, `LandauTheorem` | 2 `sorry`: `nuClass_coprime`, `LGc_of_coprime` |
-| `thm_LG_d_of`, `thm_P_lower_of`, `thm_P_ratio_of` | the classical theorems | no `sorry` of their own |
+| `thm_LG_b_of` | `HeckeMertensRayClasses`, `HalberstamRichertLemma` | proved (`splitPrimesMertens_of_hecke`, in `LocalGlobalHecke.lean`) |
+| `thm_LG_c_of` | `PracharTheorem`, `LandauTheorem` | proved (`nuClass_coprime`, `LGc_of_coprime`) |
+| `thm_LG_d_of`, `thm_P_lower_of`, `thm_P_ratio_of` | the classical theorems | proved |
 
-## Remaining `sorry` (three, each tagged `PART-II`)
+No `sorry` in this file or in the files it adds (`LocalGlobalHecke.lean`, `LocalDensity.lean`,
+`GaussDensity.lean`, `LocalDensityScale.lean`); the `sorry`s it still depends on are those of
+`LocalGlobal.lean`, `NormKneser.lean`, `Reduction.lean` and `Inputs.lean`.
 
-* `splitPrimesMertens_of_hecke`: `HeckeMertensRayClasses → SplitPrimesMertens m`. Algebraic
-  counting: the fibres of `w ↦ w̄/w 𝒪^×` on `(𝒪/m)^×` have `φ/u_m` elements.
-* `nuClass_coprime`: `ν_M(c + M Ẑ_M)` equals Prachar's constant for `c` prime to `M` (local
-  computation of the norm classes above a unit class at every level; checked numerically).
-* `LGc_of_coprime`: the paper's reduction of a general class to classes prime to the modulus.
+* `splitPrimesMertens_of_hecke`: `HeckeMertensRayClasses → SplitPrimesMertens m`. The fibres of
+  `w ↦ w̄/w 𝒪^×` on `(𝒪/m)^×` have at least `φ/u_m` elements, and a prime has at most `8`
+  representations `a² + b²` (`LocalGlobalHecke.lean`).
+* `nuClass_coprime`: `ν_M(c + M Ẑ_M)` equals Prachar's constant for `c` prime to `M`.
+  `ν` of a residue class is the product of the local densities `locDens` (`LocalDensity.lean`),
+  and the local density of a unit class is `gaussLocal` (`GaussDensity.lean`).
+* `LGc_of_coprime`: the paper's reduction of a general class to classes prime to the modulus:
+  inclusion-exclusion at the primes with `p^k ∣ c` (`LGc_step`), then `n = n₀ n₁` with
+  `n₀ = gcd(c, M)` (`LGc_good`), with the local densities of `LocalDensityScale.lean`.
 
 ## New hypothesis
 
 * `SplitPrimesMertens m` (a `def … : Prop`, not a classical theorem in a new form but the
   intermediate statement of the paper's proof of (b)): for `u ∈ U_m`,
   `∑_{q ∈ 𝒫_u, q ≤ x} 1/q ≥ (1/(2u_m)) log log x - C`. It follows from `HeckeMertensRayClasses`
-  (see its doc-comment); that deduction is the `sorry` `splitPrimesMertens_of_hecke`.
+  (`splitPrimesMertens_of_hecke`).
 
 ## ISSUES
 
@@ -55,7 +64,12 @@ explicit hypotheses. No `axiom`. `LocalGlobal.lean` and `Classical.lean` are not
    used). `∑ 1/(2p²)` is bounded by `½ ∑ 1/n²`.
 4. `ds:thm:P`: the disc is the case `A = 𝒪/m` (any `m`), where the condition
    `R(n) ∩ (A - A) ≠ ∅` is empty; `thm_LG_d` is not needed for it.
-5. The classical hypotheses were compared with the literature statements; `PracharTheorem`'s
+5. `ds:lem:normsAP`: the formula `ν_M(c + M Ẑ_M) = ∏_p ν_p(p^{e_p}(c₁ + p^{j_p} ℤ_p))` leaves out
+   the unit `n₀/p^{e_p}` at each `p`. It is harmless: at split and inert primes the density of a
+   unit class does not depend on the unit, and at `p = 2` the unit is `≡ 1 (mod 4)` when all inert
+   exponents of `n₀` are even (otherwise both sides vanish). The proof here carries the unit
+   (`gaussLocal_congr`). A `Modulus` may have exponents `k_i = 0`; such a factor is `1`.
+6. The classical hypotheses were compared with the literature statements; `PracharTheorem`'s
    constant was checked against `ν` for small moduli. No false hypothesis was found.
 -/
 
@@ -882,14 +896,13 @@ def SplitPrimesMertens : Prop :=
     1 / (2 * (uBar m : ℝ)) * Real.log (Real.log x) - C
       ≤ ∑ q ∈ (Finset.range (⌊x⌋₊ + 1)).filter (fun q => q ∈ splitPrimes m u), 1 / (q : ℝ)
 
+open _root_.Classical in
 /-- Step 2 of the chain of `thm_LG_b`: `SplitPrimesMertens` from Hecke's theorem. -/
 theorem splitPrimesMertens_of_hecke (hH : Classical.HeckeMertensRayClasses) :
     SplitPrimesMertens m := by
-  -- PART-II: ds:thm:LG (b), algebraic counting step, not formalized: the fibres of
-  -- `w ↦ orbit (ratio w)` on the units of `(ℤ/m)[i]` have `φ/u_m` elements (it is a homomorphism
-  -- onto `Ū_m`); sum `HeckeMertensRayClasses` over the fibre of `u`; each prime `q` has at most
-  -- `8` representations, and a representation in a unit class has `q ∤ m`.
-  sorry -- PART-II: ds:thm:LG (b), fibre count of `w ↦ w̄/w 𝒪^×` and sum of HeckeMertensRayClasses
+  intro u hu
+  exact splitMertens_of_hecke m hH hu (fun q => q ∈ splitPrimes m u)
+    (fun q h1 h2 h3 h4 => ⟨h1, h2, h3, h4⟩)
 
 variable {m}
 
@@ -1125,13 +1138,512 @@ Prachar's constant. (Checked numerically at the levels `j ≤ 3` for the moduli
 `2, 4, 8, 3, 9, 5, 12, 15, 14` and with some `k_i = 0`.) -/
 theorem nuClass_coprime (Md : Modulus r) (c : ℤ) (hc : IsCoprime c (Md.m : ℤ)) :
     Md.nuClass c = pracharDelta Md.m c := by
-  -- PART-II: ds:lem:normsAP, local computation, not formalized: for a unit `c` the norm classes
-  -- modulo `p^{k+j}` above `c mod p^k` are all `p^j` classes (`p` split, or `p` inert: units are
-  -- norms, Hensel), all of them if `p = 2`, `k ≥ 2`, `c ≡ 1 (mod 4)`, half of them if `p = 2`,
-  -- `k = 1`, none if `p = 2`, `k ≥ 2`, `c ≡ 3 (mod 4)`; for `k_i = 0` the factor is
-  -- `lim #N(𝒪_p / p^j) / (λ(N(𝒪_p)) p^j) = 1` (`lem_local_a`); and the infimum of the product is
-  -- the product of the limits (`nuNorm_term_mono`).
-  sorry -- PART-II: ds:lem:normsAP, `nuClass` of a unit class = Prachar's constant (local computation)
+  unfold nuClass pracharDelta
+  rw [nuNorm_normClass Md.L Md.valid Md.k, ← Md.prod_gaussLocal c]
+  refine Finset.prod_congr rfl fun i _ => locDens_gauss (Md.p i) (Md.k i) c ?_
+  intro hk hd
+  have hpm : ((Md.p i : ℕ) : ℤ) ∣ (Md.m : ℤ) := by
+    exact_mod_cast dvd_trans (dvd_pow_self (Md.p i) hk)
+      (Finset.dvd_prod_of_mem (fun j => Md.p j ^ Md.k j) (Finset.mem_univ i))
+  exact (Nat.prime_iff_prime_int.mp (Md.hp i).out).not_isUnit (hc.isUnit_of_dvd' hd hpm)
+
+/-! ### Reduction of a general class to the classes prime to the modulus
+
+The paper's proof of Lemma `ds:lem:normsAP`, first two paragraphs and the comparison of constants.
+`LGc_step`: if `p^k ∥ M` and `p^k ∣ c`, the class of `c` modulo `M` is the class modulo `M/p^k`
+minus the classes `c'` with `v_p(c') < k` (induction on the number of such primes, `badSet`).
+`LGc_good`: if `v_p(c) < v_p(M)` for all `p ∣ M`, then `n = n₀ n₁` with `n₁ ≡ c/n₀ (mod M/n₀)`
+prime to `M/n₀`. The measure `ν` is computed by `nuNorm_normClass` (product of local densities). -/
+
+theorem countN_and_fiber {T : Type} [DecidableEq T] [Fintype T] (Q : ℕ → Prop) (f : ℕ → T)
+    (X : ℝ) : countN Q X = ∑ t, countN (fun n => Q n ∧ f n = t) X := by
+  classical
+  rw [countN_eq_card Q, Finset.card_eq_sum_card_fiberwise (f := f) (t := univ)
+    (fun _ _ => Finset.mem_univ _)]
+  refine Finset.sum_congr rfl fun t _ => ?_
+  rw [countN_eq_card, Finset.filter_filter]
+
+theorem mem_normSet_iff_mult {n : ℕ} :
+    n ∈ normSet gaussLattice ↔
+      1 ≤ n ∧ ∀ q : ℕ, q.Prime → q % 4 = 3 → Even (multiplicity q n) := by
+  rw [mem_normSet_gauss_iff_even]
+  refine and_congr_right fun hn => ⟨fun h q hq h3 => ?_, fun h q hq h3 => ?_⟩
+  · by_cases hd : q ∣ n
+    · have := h q (Nat.mem_primeFactors.mpr ⟨hq, hd, by omega⟩) h3
+      rwa [Nat.padicValNat_def] at this
+    · rw [multiplicity_eq_zero_of_not_dvd hd]
+      exact ⟨0, rfl⟩
+  · rw [Nat.padicValNat_def]
+    exact h q (Nat.prime_of_mem_primeFactors hq) h3
+
+theorem cls_iff (Md : Modulus r) (n c : ℤ) :
+    ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m) ↔
+      ∀ i, ((n : ℤ) : ZMod (Md.p i ^ Md.k i)) = ((c : ℤ) : ZMod (Md.p i ^ Md.k i)) := by
+  rw [← Md.e.injective.eq_iff]
+  constructor
+  · intro h i
+    have := congrFun h i
+    rw [map_intCast, map_intCast] at this
+    exact this
+  · intro h
+    funext i
+    rw [map_intCast, map_intCast]
+    exact h i
+
+theorem cls_iff' (Md : Modulus r) (n c : ℤ) :
+    ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m) ↔ ∀ i, (Md.p i : ℤ) ^ Md.k i ∣ n - c := by
+  rw [cls_iff]
+  refine forall_congr' fun i => ?_
+  rw [eq_comm, ZMod.intCast_eq_intCast_iff_dvd_sub]
+  push_cast
+  rfl
+
+theorem exists_int_resid (Md : Modulus r) (t : ∀ i, ZMod (Md.p i ^ Md.k i)) :
+    ∃ c : ℤ, ∀ i, ((c : ℤ) : ZMod (Md.p i ^ Md.k i)) = t i := by
+  obtain ⟨c, hc⟩ := ZMod.intCast_surjective (Md.e.symm t)
+  refine ⟨c, fun i => ?_⟩
+  have := congrFun (congrArg Md.e hc) i
+  rw [map_intCast, RingEquiv.apply_symm_apply] at this
+  exact this
+
+theorem nuClass_eq_prod (Md : Modulus r) (c : ℤ) :
+    Md.nuClass c = ∏ i, locDens (Md.L i) (Md.k i) ((c : ℤ) : ZMod ((Md.L i).p ^ Md.k i)) :=
+  nuNorm_normClass Md.L Md.valid Md.k _
+
+theorem nuClass_congr (Md : Modulus r) {c c' : ℤ}
+    (h : ∀ i, ((c : ℤ) : ZMod (Md.p i ^ Md.k i)) = ((c' : ℤ) : ZMod (Md.p i ^ Md.k i))) :
+    Md.nuClass c = Md.nuClass c' := by
+  rw [nuClass_eq_prod, nuClass_eq_prod]
+  exact Finset.prod_congr rfl fun i _ => congrArg _ (h i)
+
+/-- The primes `p_i` with `k_i ≥ 1` and `p_i^{k_i} ∣ c`. -/
+def badSet (Md : Modulus r) (c : ℤ) : Finset (Fin r) :=
+  univ.filter fun i => Md.k i ≠ 0 ∧ ((c : ℤ) : ZMod (Md.p i ^ Md.k i)) = 0
+
+/-- The modulus `M / p_{i₀}^{k_{i₀}}`. -/
+def dropAt (Md : Modulus r) (i0 : Fin r) : Modulus r :=
+  ⟨Md.p, Md.hp, Md.inj, Function.update Md.k i0 0⟩
+
+/-- The induction step: a prime with `p^k ∥ M`, `p^k ∣ c`. -/
+theorem LGc_step (Md : Modulus r) (c : ℤ) (i0 : Fin r) (hi0 : i0 ∈ badSet Md c)
+    (ih : ∀ (Md' : Modulus r) (c' : ℤ), (badSet Md' c').card < (badSet Md c).card →
+      Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md'.m) = (c' : ZMod Md'.m)) X : ℝ)
+        / normCount gaussLattice X) atTop (nhds (Md'.nuClass c'))) :
+    Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (Md.nuClass c)) := by
+  classical
+  obtain ⟨hk0, hc0⟩ := (Finset.mem_filter.mp hi0).2
+  have hrep : ∀ a : ZMod ((Md.L i0).p ^ Md.k i0), ∃ ca : ℤ, ∀ i,
+      ((ca : ℤ) : ZMod (Md.p i ^ Md.k i))
+        = Function.update (fun i => ((c : ℤ) : ZMod (Md.p i ^ Md.k i))) i0 a i :=
+    fun a => exists_int_resid Md _
+  choose ca hca using hrep
+  have hca0 : ∀ a, ((ca a : ℤ) : ZMod (Md.p i0 ^ Md.k i0)) = a := fun a => by
+    rw [hca a i0, Function.update_self]
+  have hcane : ∀ a i, i ≠ i0 →
+      ((ca a : ℤ) : ZMod (Md.p i ^ Md.k i)) = ((c : ℤ) : ZMod (Md.p i ^ Md.k i)) := fun a i hi => by
+    rw [hca a i, Function.update_of_ne hi]
+  have hkne : ∀ i, i ≠ i0 → (Md.dropAt i0).k i = Md.k i := fun i hi =>
+    Function.update_of_ne hi _ _
+  have hk00 : (Md.dropAt i0).k i0 = 0 := Function.update_self _ _ _
+  -- the class of `c` modulo `M / p^k`
+  have hcls' : ∀ n : ℤ, ((n : ℤ) : ZMod (Md.dropAt i0).m) = (c : ZMod (Md.dropAt i0).m) ↔
+      ∀ i, i ≠ i0 → ((n : ℤ) : ZMod (Md.p i ^ Md.k i)) = ((c : ℤ) : ZMod (Md.p i ^ Md.k i)) := by
+    intro n
+    rw [cls_iff]
+    constructor
+    · intro h i hi
+      exact (intCast_eq_congr_exp (Md.p i) (hkne i hi) n c).mp (h i)
+    · intro h i
+      by_cases hi : i = i0
+      · have hsub : Subsingleton (ZMod (Md.p i ^ 0)) := subsingleton_zmod_pow_zero _
+        exact (intCast_eq_congr_exp (Md.p i)
+          (show (Md.dropAt i0).k i = 0 by rw [hi]; exact hk00) n c).mpr (Subsingleton.elim _ _)
+      · exact (intCast_eq_congr_exp (Md.p i) (hkne i hi) n c).mpr (h i hi)
+  have hcount : ∀ X : ℝ,
+      countN (fun n => ((n : ℤ) : ZMod (Md.dropAt i0).m) = (c : ZMod (Md.dropAt i0).m)) X
+        = ∑ a : ZMod ((Md.L i0).p ^ Md.k i0),
+          countN (fun n => ((n : ℤ) : ZMod Md.m) = ((ca a : ℤ) : ZMod Md.m)) X := by
+    intro X
+    rw [countN_and_fiber _ (fun n : ℕ => (((n : ℤ)) : ZMod ((Md.L i0).p ^ Md.k i0)))]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    refine congrArg (fun P => countN P X) (funext fun n => propext ?_)
+    rw [hcls', cls_iff]
+    constructor
+    · rintro ⟨h1, h2⟩ i
+      by_cases hi : i = i0
+      · rw [hi, hca0]; exact h2
+      · rw [hcane a i hi]; exact h1 i hi
+    · intro h
+      refine ⟨fun i hi => ?_, ?_⟩
+      · rw [← hcane a i hi]; exact h i
+      · have := h i0
+        rw [hca0] at this
+        exact this
+  -- the measures
+  set PiR := ∏ i ∈ univ.erase i0, locDens (Md.L i) (Md.k i) ((c : ℤ) : ZMod ((Md.L i).p ^ Md.k i))
+    with hPiR
+  have hnu' : (Md.dropAt i0).nuClass c = PiR := by
+    rw [nuClass_eq_prod, ← Finset.mul_prod_erase univ _ (Finset.mem_univ i0)]
+    have h1 : locDens ((Md.dropAt i0).L i0) ((Md.dropAt i0).k i0)
+        ((c : ℤ) : ZMod (((Md.dropAt i0).L i0).p ^ (Md.dropAt i0).k i0)) = 1 :=
+      (locDens_congr_exp (Md.L i0) hk00 c).trans (locDens_zero _ _)
+    rw [h1, one_mul]
+    exact Finset.prod_congr rfl fun i hi =>
+      locDens_congr_exp (Md.L i) (hkne i (Finset.ne_of_mem_erase hi)) c
+  have hnua : ∀ a : ZMod ((Md.L i0).p ^ Md.k i0),
+      Md.nuClass (ca a) = locDens (Md.L i0) (Md.k i0) a * PiR := by
+    intro a
+    rw [nuClass_eq_prod, ← Finset.mul_prod_erase univ _ (Finset.mem_univ i0)]
+    congr 1
+    · exact congrArg _ (hca0 a)
+    · exact Finset.prod_congr rfl fun i hi =>
+        congrArg _ (hcane a i (Finset.ne_of_mem_erase hi))
+  have hsum1 : ∑ a : ZMod ((Md.L i0).p ^ Md.k i0), locDens (Md.L i0) (Md.k i0) a = 1 :=
+    sum_locDens (Md.L i0) (Md.k i0)
+  have hc_eq : ∀ i, ((c : ℤ) : ZMod (Md.p i ^ Md.k i)) = ((ca 0 : ℤ) : ZMod (Md.p i ^ Md.k i)) := by
+    intro i
+    by_cases hi : i = i0
+    · rw [hi, hca0]; exact hc0
+    · rw [hcane 0 i hi]
+  -- the induction hypothesis applies
+  have hbad' : (badSet (Md.dropAt i0) c).card < (badSet Md c).card := by
+    refine (Finset.card_le_card ?_).trans_lt (Finset.card_erase_lt_of_mem hi0)
+    intro i hi
+    obtain ⟨hk, hc⟩ := (Finset.mem_filter.mp hi).2
+    have hne : i ≠ i0 := by
+      rintro rfl
+      exact hk hk00
+    refine Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ?_⟩⟩
+    · rw [← hkne i hne]; exact hk
+    · exact (intCast_eq_zero_congr_exp (Md.p i) (hkne i hne) c).mp hc
+  have hbada : ∀ a : ZMod ((Md.L i0).p ^ Md.k i0), a ≠ 0 →
+      (badSet Md (ca a)).card < (badSet Md c).card := by
+    intro a ha
+    refine (Finset.card_le_card ?_).trans_lt (Finset.card_erase_lt_of_mem hi0)
+    intro i hi
+    obtain ⟨hk, hc⟩ := (Finset.mem_filter.mp hi).2
+    have hne : i ≠ i0 := by
+      rintro rfl
+      rw [hca0] at hc
+      exact ha hc
+    refine Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hk, ?_⟩⟩
+    rw [← hcane a i hne]; exact hc
+  have hlim' := ih (Md.dropAt i0) c hbad'
+  have hlimsum := tendsto_finsetSum (univ.erase (0 : ZMod ((Md.L i0).p ^ Md.k i0)))
+    fun a ha => ih Md (ca a) (hbada a (Finset.ne_of_mem_erase ha))
+  have hfinal := hlim'.sub hlimsum
+  have hval : (Md.dropAt i0).nuClass c
+      - ∑ a ∈ univ.erase (0 : ZMod ((Md.L i0).p ^ Md.k i0)), Md.nuClass (ca a) = Md.nuClass c := by
+    rw [nuClass_congr Md hc_eq, hnu', hnua 0,
+      Finset.sum_congr rfl fun a _ => hnua a, ← Finset.sum_mul]
+    have h2 := Finset.add_sum_erase univ (fun a => locDens (Md.L i0) (Md.k i0) a)
+      (Finset.mem_univ (0 : ZMod ((Md.L i0).p ^ Md.k i0)))
+    rw [hsum1] at h2
+    linear_combination (-PiR) * h2
+  rw [hval] at hfinal
+  refine hfinal.congr fun X => ?_
+  have hthis : (fun n : ℕ => ((n : ℤ) : ZMod Md.m) = ((ca 0 : ℤ) : ZMod Md.m))
+      = (fun n : ℕ => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) := by
+    funext n
+    refine propext ?_
+    rw [cls_iff, cls_iff]
+    exact forall_congr' fun i => by rw [hc_eq i]
+  rw [hcount X, ← Finset.add_sum_erase univ _ (Finset.mem_univ (0 : ZMod ((Md.L i0).p ^ Md.k i0))),
+    hthis, ← Finset.sum_div]
+  push_cast
+  ring
+
+theorem even_mult_prod (Md : Modulus r) (e : Fin r → ℕ)
+    (hE : ∀ i, Md.p i % 4 = 3 → Even (e i)) (q : ℕ) (hq : q.Prime) (hq3 : q % 4 = 3)
+    (s : Finset (Fin r)) : Even (multiplicity q (∏ i ∈ s, Md.p i ^ e i)) := by
+  classical
+  haveI := Fact.mk hq
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha, Nat.multiplicity_mul (pow_ne_zero _ (Md.hp a).out.ne_zero)
+      (Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (Md.hp i).out.ne_zero)]
+    refine Even.add ?_ ih
+    rw [Nat.multiplicity_pow]
+    by_cases h : Md.p a = q
+    · exact (hE a (h ▸ hq3)).mul_right _
+    · rw [multiplicity_primes (fun h' => h h'.symm)]
+      simp
+
+/-- Classes with `v_p(c) < v_p(M)` for all `p ∣ M`. -/
+theorem LGc_good (hL : Classical.LandauTheorem)
+    (h : ∀ {r : ℕ} (Md : Modulus r) (c : ℤ), IsCoprime c (Md.m : ℤ) →
+      Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+        / normCount gaussLattice X) atTop (nhds (Md.nuClass c)))
+    (Md : Modulus r) (c : ℤ) (hbad : badSet Md c = ∅) :
+    Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+      / normCount gaussLattice X) atTop (nhds (Md.nuClass c)) := by
+  classical
+  have hpp : ∀ i, Prime ((Md.p i : ℕ) : ℤ) := fun i => Nat.prime_iff_prime_int.mp (Md.hp i).out
+  have hnd : ∀ i, Md.k i ≠ 0 → ¬ ((Md.p i : ℤ) ^ Md.k i) ∣ c := by
+    intro i hk hd
+    have : i ∈ badSet Md c := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hk, by
+      rw [ZMod.intCast_zmod_eq_zero_iff_dvd]; exact_mod_cast hd⟩
+    rw [hbad] at this
+    exact absurd this (Finset.notMem_empty _)
+  -- the exponents `e_i = v_{p_i}(c)` (`0` if `k_i = 0`)
+  have hex : ∀ i, ∃ e : ℕ, (Md.k i = 0 → e = 0) ∧ e ≤ Md.k i ∧ (Md.k i ≠ 0 → e < Md.k i) ∧
+      ((Md.p i : ℤ) ^ e ∣ c) ∧ (Md.k i ≠ 0 → ¬ (Md.p i : ℤ) ^ (e + 1) ∣ c) := by
+    intro i
+    by_cases hk : Md.k i = 0
+    · exact ⟨0, fun _ => rfl, Nat.zero_le _, fun h => absurd hk h, by simp, fun h => absurd hk h⟩
+    · have hkk : ¬ (Md.p i : ℤ) ^ (Md.k i - 1 + 1) ∣ c := by
+        rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero hk)]; exact hnd i hk
+      have hex : ∃ e : ℕ, ¬ (Md.p i : ℤ) ^ (e + 1) ∣ c := ⟨Md.k i - 1, hkk⟩
+      have hmin := Nat.find_min' hex hkk
+      refine ⟨Nat.find hex, fun h => absurd h hk, by omega, fun _ => by omega, ?_,
+        fun _ => Nat.find_spec hex⟩
+      rcases Nat.eq_zero_or_pos (Nat.find hex) with h0 | h0
+      · rw [h0, pow_zero]; exact one_dvd _
+      · have := Nat.find_min hex (show Nat.find hex - 1 < Nat.find hex by omega)
+        rw [Nat.sub_add_cancel h0] at this
+        exact not_not.mp this
+  choose e he0 hek hek' hdvd hndvd using hex
+  set n0 : ℕ := ∏ i, Md.p i ^ e i with hn0
+  have hn0pos : 0 < n0 := Finset.prod_pos fun i _ => pow_pos (Md.hp i).out.pos _
+  have hn0R : (0 : ℝ) < n0 := by exact_mod_cast hn0pos
+  have hn0Z : (n0 : ℤ) = ∏ i, (Md.p i : ℤ) ^ e i := by rw [hn0]; push_cast; rfl
+  have hcopij : ∀ i j, i ≠ j → ∀ a b : ℕ, IsCoprime ((Md.p i : ℤ) ^ a) ((Md.p j : ℤ) ^ b) := by
+    intro i j hij a b
+    apply IsCoprime.pow
+    exact Nat.isCoprime_iff_coprime.mpr
+      ((Nat.coprime_primes (Md.hp i).out (Md.hp j).out).mpr fun h => hij (Md.inj h))
+  have hn0c : (n0 : ℤ) ∣ c := by
+    rw [hn0Z]
+    exact Finset.prod_dvd_of_coprime (fun i _ j _ hij => hcopij i j hij _ _) (fun i _ => hdvd i)
+  obtain ⟨c1, hc1⟩ := hn0c
+  have hpn0 : ∀ i, (Md.p i : ℤ) ^ e i ∣ (n0 : ℤ) := fun i => by
+    rw [hn0Z]
+    exact Finset.dvd_prod_of_mem (fun i => (Md.p i : ℤ) ^ e i) (Finset.mem_univ i)
+  have hc1nd : ∀ i, Md.k i ≠ 0 → ¬ (Md.p i : ℤ) ∣ c1 := by
+    intro i hk hd
+    apply hndvd i hk
+    rw [hc1, pow_succ]
+    exact mul_dvd_mul (hpn0 i) hd
+  -- the modulus `M / n₀`
+  set Md2 : Modulus r := ⟨Md.p, Md.hp, Md.inj, fun i => Md.k i - e i⟩ with hMd2
+  have hcop : IsCoprime c1 (Md2.m : ℤ) := by
+    show IsCoprime c1 ((∏ i, Md.p i ^ (Md.k i - e i) : ℕ) : ℤ)
+    push_cast
+    refine IsCoprime.prod_right fun i _ => ?_
+    by_cases hk : Md.k i = 0
+    · have : Md.k i - e i = 0 := by omega
+      rw [this, pow_zero]
+      exact isCoprime_one_right
+    · exact (((hpp i).irreducible.coprime_iff_not_dvd).2 (hc1nd i hk)).symm.pow_right
+  -- `n₀ = p_i^{e_i} R_i`
+  set Rf : Fin r → ℤ := fun i => ∏ j ∈ Finset.univ.erase i, (Md.p j : ℤ) ^ e j with hRf
+  have hR : ∀ i, (n0 : ℤ) = (Md.p i : ℤ) ^ e i * Rf i := fun i => by
+    rw [hn0Z]
+    exact (Finset.mul_prod_erase Finset.univ (fun j => (Md.p j : ℤ) ^ e j) (Finset.mem_univ i)).symm
+  have hRc : ∀ i, IsCoprime ((Md.p i : ℤ)) (Rf i) := fun i => by
+    refine IsCoprime.prod_right fun j hj => ?_
+    have := hcopij i j (Finset.ne_of_mem_erase hj).symm 1 (e j)
+    rwa [pow_one] at this
+  -- `n ≡ c (M)` if and only if `n = n₀ n₁`, `n₁ ≡ c₁ (M/n₀)`
+  have hK1 : ∀ n : ℕ, (((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) ↔
+      ∃ n1 : ℕ, n = n0 * n1 ∧ ((n1 : ℤ) : ZMod Md2.m) = (c1 : ZMod Md2.m) := by
+    intro n
+    rw [cls_iff']
+    constructor
+    · intro hn
+      have hn0n : (n0 : ℤ) ∣ (n : ℤ) := by
+        rw [hn0Z]
+        refine Finset.prod_dvd_of_coprime (fun i _ j _ hij => hcopij i j hij _ _) (fun i _ => ?_)
+        have h1 : (Md.p i : ℤ) ^ e i ∣ (n : ℤ) - c := dvd_trans (pow_dvd_pow _ (hek i)) (hn i)
+        have := dvd_add h1 (hdvd i)
+        simpa using this
+      obtain ⟨n1, hn1⟩ := Int.natCast_dvd_natCast.mp hn0n
+      refine ⟨n1, hn1, ?_⟩
+      rw [cls_iff']
+      intro i
+      show (Md.p i : ℤ) ^ (Md.k i - e i) ∣ (n1 : ℤ) - c1
+      have h2 : (Md.p i : ℤ) ^ e i * (Md.p i : ℤ) ^ (Md.k i - e i)
+          ∣ (Md.p i : ℤ) ^ e i * (Rf i * ((n1 : ℤ) - c1)) := by
+        have := hn i
+        rw [← pow_add, Nat.add_sub_cancel' (hek i)]
+        convert this using 1
+        rw [hn1, hc1]
+        push_cast
+        rw [hR i]
+        ring
+      have h3 := (mul_dvd_mul_iff_left (pow_ne_zero _ (hpp i).ne_zero)).mp h2
+      exact ((hRc i).pow_left).dvd_of_dvd_mul_left h3
+    · rintro ⟨n1, rfl, hn1⟩
+      rw [cls_iff'] at hn1
+      intro i
+      have h1 : (Md.p i : ℤ) ^ (Md.k i - e i) ∣ (n1 : ℤ) - c1 := hn1 i
+      have := mul_dvd_mul (hpn0 i) h1
+      rw [← pow_add, Nat.add_sub_cancel' (hek i)] at this
+      convert this using 1
+      rw [hc1]
+      push_cast
+      ring
+  by_cases hEv : ∀ i, Md.p i % 4 = 3 → Even (e i)
+  · -- `n₀` is a norm
+    have hmult : ∀ q : ℕ, q.Prime → q % 4 = 3 → Even (multiplicity q n0) := fun q hq hq3 =>
+      even_mult_prod Md e hEv q hq hq3 Finset.univ
+    have hK2 : ∀ n1 : ℕ, (n0 * n1 ∈ normSet gaussLattice ↔ n1 ∈ normSet gaussLattice) := by
+      intro n1
+      rw [mem_normSet_iff_mult, mem_normSet_iff_mult]
+      rcases Nat.eq_zero_or_pos n1 with rfl | h1
+      · simp
+      · have h01 : 1 ≤ n0 * n1 := Nat.mul_pos hn0pos h1
+        refine and_congr ⟨fun _ => h1, fun _ => h01⟩
+          (forall_congr' fun q => forall_congr' fun hq => forall_congr' fun hq3 => ?_)
+        haveI := Fact.mk hq
+        rw [Nat.multiplicity_mul hn0pos.ne' h1.ne', Nat.even_add]
+        exact ⟨fun h => h.mp (hmult q hq hq3), fun h => ⟨fun _ => h, fun _ => hmult q hq hq3⟩⟩
+    have hcount : ∀ X : ℝ, countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X
+        = countN (fun n => ((n : ℤ) : ZMod Md2.m) = (c1 : ZMod Md2.m)) (X / n0) := by
+      intro X
+      unfold countN
+      have himg : {n : ℕ | n ∈ normSet gaussLattice ∧ (n : ℝ) ≤ X
+            ∧ ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)}
+          = (fun n1 : ℕ => n0 * n1) '' {n1 : ℕ | n1 ∈ normSet gaussLattice ∧ (n1 : ℝ) ≤ X / n0
+            ∧ ((n1 : ℤ) : ZMod Md2.m) = (c1 : ZMod Md2.m)} := by
+        ext n
+        constructor
+        · rintro ⟨h1, h2, h3⟩
+          obtain ⟨n1, rfl, hn1⟩ := (hK1 n).mp h3
+          refine ⟨n1, ⟨(hK2 n1).mp h1, ?_, hn1⟩, rfl⟩
+          rw [le_div_iff₀ hn0R]
+          push_cast at h2
+          linarith
+        · rintro ⟨n1, ⟨h1, h2, h3⟩, rfl⟩
+          refine ⟨(hK2 n1).mpr h1, ?_, (hK1 _).mpr ⟨n1, rfl, h3⟩⟩
+          rw [le_div_iff₀ hn0R] at h2
+          push_cast
+          linarith
+      rw [himg, Set.ncard_image_of_injective _ (fun a b hab => Nat.eq_of_mul_eq_mul_left hn0pos hab)]
+    -- `R_i ≡ 1 (mod 4)` at `p_i = 2`
+    have hR4 : ∀ i, Md.p i = 2 → (4 : ℤ) ∣ Rf i - 1 := by
+      intro i hp2
+      have h1 : ((Rf i : ℤ) : ZMod 4) = 1 := by
+        rw [hRf]
+        push_cast
+        refine Finset.prod_eq_one fun j hj => ?_
+        have hj2 : Md.p j ≠ 2 := fun h =>
+          (Finset.ne_of_mem_erase hj) (Md.inj (h.trans hp2.symm))
+        have hodd := (Md.hp j).out.eq_two_or_odd
+        have h4 : Md.p j % 4 = 1 ∨ Md.p j % 4 = 3 := by omega
+        rw [← ZMod.natCast_mod (Md.p j) 4]
+        rcases h4 with h | h
+        · rw [h]; simp
+        · obtain ⟨t, ht⟩ := hEv j h
+          have h9 : ((3 : ℕ) : ZMod 4) ^ 2 = 1 := by decide
+          rw [h, ht, ← two_mul, pow_mul, h9, one_pow]
+      have h2 : ((1 : ℤ) : ZMod 4) = ((Rf i : ℤ) : ZMod 4) := by rw [h1]; simp
+      exact_mod_cast (ZMod.intCast_eq_intCast_iff_dvd_sub 1 (Rf i) 4).mp h2
+    -- the local densities
+    have hloc : ∀ i, locDens (Md.L i) (Md.k i) ((c : ℤ) : ZMod ((Md.L i).p ^ Md.k i))
+        = locDens (Md2.L i) (Md2.k i) ((c1 : ℤ) : ZMod ((Md2.L i).p ^ Md2.k i))
+          / (Md.p i : ℝ) ^ e i := by
+      intro i
+      have hcu : c = (Md.p i : ℤ) ^ e i * (Rf i * c1) := by rw [hc1, hR i]; ring
+      have hu : Md.k i ≠ 0 → ¬ (Md.p i : ℤ) ∣ Rf i * c1 := by
+        intro hk hd
+        rcases (hpp i).dvd_or_dvd hd with h1 | h1
+        · exact (hpp i).not_isUnit ((hRc i).isUnit_of_dvd' dvd_rfl h1)
+        · exact hc1nd i hk h1
+      have h1 := locDens_scale (Md.p i) (Md.k i) (e i) (Rf i * c1) (hek i) (hek' i) hu (hEv i)
+      rw [← hcu] at h1
+      have h2 : gaussLocal (Md.p i) (Md.k i - e i) (Rf i * c1)
+          = gaussLocal (Md.p i) (Md.k i - e i) c1 := by
+        refine gaussLocal_congr _ _ _ _ fun hp2 => ?_
+        have e1 : Rf i * c1 - 1 = (Rf i - 1) * c1 + (c1 - 1) := by ring
+        rw [e1]
+        exact dvd_add_right (Dvd.dvd.mul_right (hR4 i hp2) c1)
+      have h3 : locDens (Md2.L i) (Md2.k i) ((c1 : ℤ) : ZMod ((Md2.L i).p ^ Md2.k i))
+          = gaussLocal (Md.p i) (Md.k i - e i) c1 :=
+        locDens_gauss (Md.p i) (Md.k i - e i) c1 fun hk => hc1nd i (by omega)
+      rw [h2, ← h3] at h1
+      exact h1
+    have hnu : Md.nuClass c = Md2.nuClass c1 / n0 := by
+      rw [nuClass_eq_prod, nuClass_eq_prod, Finset.prod_congr rfl fun i _ => hloc i,
+        Finset.prod_div_distrib]
+      congr 1
+      rw [hn0]
+      push_cast
+      rfl
+    have hα : (0 : ℝ) < 1 / n0 := by positivity
+    have hdiv : Tendsto (fun X : ℝ => X / n0) atTop atTop := tendsto_id.atTop_div_const hn0R
+    have h1 := (h Md2 c1 hcop).comp hdiv
+    have h2 := landau_scale hL hα
+    have h3 := h1.mul h2
+    rw [hnu, div_eq_mul_one_div]
+    refine h3.congr' ?_
+    filter_upwards [hdiv.eventually_ge_atTop 1] with X hX
+    have hpos : (0 : ℝ) < normCount gaussLattice (X / n0) := by exact_mod_cast normCount_pos hX
+    have hne := hpos.ne'
+    simp only [Function.comp_apply]
+    rw [hcount X, show 1 / (n0 : ℝ) * X = X / n0 by ring]
+    generalize (countN (fun n => ((n : ℤ) : ZMod Md2.m) = (c1 : ZMod Md2.m)) (X / n0) : ℝ) = A
+    generalize (normCount gaussLattice (X / n0) : ℝ) = B at hne
+    generalize (normCount gaussLattice X : ℝ) = D
+    by_cases hD : D = 0
+    · simp [hD]
+    · field_simp
+  · -- an inert prime with odd exponent: no norm in the class
+    push Not at hEv
+    obtain ⟨i, hi3, hodd⟩ := hEv
+    replace hodd : ¬ Even (e i) := Nat.not_even_iff_odd.mpr hodd
+    have hk : Md.k i ≠ 0 := fun hk => hodd (by rw [he0 i hk]; exact ⟨0, rfl⟩)
+    have hnone : ∀ n : ℕ, n ∈ normSet gaussLattice →
+        ¬ (((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) := by
+      intro n hn hcl
+      rw [cls_iff'] at hcl
+      have hki := hcl i
+      have h1 : (Md.p i : ℤ) ^ e i ∣ (n : ℤ) := by
+        have := dvd_add (dvd_trans (pow_dvd_pow _ (hek i)) hki) (hdvd i)
+        simpa using this
+      have h2 : ¬ (Md.p i : ℤ) ^ (e i + 1) ∣ (n : ℤ) := by
+        intro h
+        apply hndvd i hk
+        have := dvd_sub h (dvd_trans (pow_dvd_pow _ (hek' i hk)) hki)
+        simpa using this
+      have hn1 := mem_normSet_iff_mult.mp hn
+      have hne : n ≠ 0 := by omega
+      have h1' : Md.p i ^ e i ∣ n := by exact_mod_cast h1
+      have h2' : ¬ Md.p i ^ (e i + 1) ∣ n := fun h => h2 (by exact_mod_cast h)
+      rw [multiplicity_dvd_iff_le hne] at h1' h2'
+      have hme : multiplicity (Md.p i) n = e i := by omega
+      exact hodd (hme ▸ hn1.2 (Md.p i) (Md.hp i).out hi3)
+    have hzero : ∀ X : ℝ, countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X = 0 := by
+      intro X
+      unfold countN
+      have : {n : ℕ | n ∈ normSet gaussLattice ∧ (n : ℝ) ≤ X
+          ∧ ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)} = ∅ :=
+        Set.eq_empty_iff_forall_notMem.mpr fun n hn => hnone n hn.1 hn.2.2
+      rw [this, Set.ncard_empty]
+    have hnu : Md.nuClass c = 0 := by
+      rw [nuClass_eq_prod]
+      exact Finset.prod_eq_zero (Finset.mem_univ i) (locDens_inert_odd (Md.p i) hi3 (Md.k i) (e i) c
+        (hek' i hk) hodd (hdvd i) (hndvd i hk))
+    rw [hnu]
+    refine tendsto_const_nhds.congr fun X => ?_
+    rw [hzero X]
+    simp
+
+theorem LGc_all (hgood : ∀ (Md : Modulus r) (c : ℤ), badSet Md c = ∅ →
+      Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+        / normCount gaussLattice X) atTop (nhds (Md.nuClass c))) :
+    ∀ (N : ℕ) (Md : Modulus r) (c : ℤ), (badSet Md c).card = N →
+      Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
+        / normCount gaussLattice X) atTop (nhds (Md.nuClass c)) := by
+  intro N
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro Md c hN
+    rcases Finset.eq_empty_or_nonempty (badSet Md c) with h0 | ⟨i0, hi0⟩
+    · exact hgood Md c h0
+    · exact LGc_step Md c i0 hi0 fun Md' c' hlt => ih _ (hN ▸ hlt) Md' c' rfl
 
 /-- Steps 2–5 of the chain of `thm_LG_c`: the paper's reduction of an arbitrary class to the
 classes prime to the modulus (first two paragraphs of the proof of `ds:lem:normsAP` and the
@@ -1140,16 +1652,8 @@ theorem LGc_of_coprime (hL : Classical.LandauTheorem)
     (h : ∀ {r : ℕ} (Md : Modulus r) (c : ℤ), IsCoprime c (Md.m : ℤ) →
       Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
         / normCount gaussLattice X) atTop (nhds (Md.nuClass c))) :
-    LGcStatement := by
-  -- PART-II: ds:lem:normsAP, reduction to classes prime to the modulus, not formalized:
-  -- (i) if `p^k ∥ M`, `p^k ∣ c`: the class is the class modulo `M/p^k` minus the classes `c'`
-  --     with `v_p(c') < k` (induction on the number of such primes; both sides additive);
-  -- (ii) if `v_p(c) < v_p(M)` for all `p`: `n = n₀ n₁`, `n₁ ≡ c/n₀ (mod M/n₀)` prime to `M`,
-  --     `n ∈ 𝒩 ⟺ n₁ ∈ 𝒩` and `v_p(c)` even at the inert `p` (`mem_normSet_gauss_iff_even`), and
-  --     `𝒩(X/n₀) ∼ 𝒩(X)/n₀` (`landau_scale`, proved above);
-  -- (iii) `nuClass` of such a class is `n₀⁻¹` times `nuClass` of `c/n₀` modulo `M/n₀` (or `0`):
-  --     multiplication by `π₀^e`, `p^{e/2}`, and the count `lem_local_c` at the split primes.
-  sorry -- PART-II: ds:lem:normsAP, reduction of a general class to classes prime to the modulus
+    LGcStatement := fun Md c =>
+  LGc_all (fun Md c hb => LGc_good hL @h Md c hb) _ Md c rfl
 
 /-- **Theorem `ds:thm:LG`(c)** (= Lemma `ds:lem:normsAP`) from Prachar's and Landau's theorems. -/
 theorem thm_LG_c_of (hP : Classical.PracharTheorem) (hL : Classical.LandauTheorem)
