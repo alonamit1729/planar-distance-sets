@@ -19,10 +19,12 @@ self-contained fundamental lemma of Brun--Hooley type), the exponential sums ove
 ideal lattices with frequencies in a $2g$-dimensional torus, the equidistribution of norm
 fibres on a torus of $g$ angles and in residue classes, the norm Kneser inequality with
 $g$ archimedean places, and the compactness argument. The proof uses two results on norms
-in boxes from Part~\ref{part:I}, which we state as named inputs. As a consequence, the
+in boxes, which we state as named inputs; they are proved in Part~\ref{part:I}, and again,
+independently of Part~\ref{part:I} and of this part, in Part~\ref{part:IV}
+(Theorem~\ref{nc:thm:EQ}). As a consequence, the
 hypothesis $\mathrm{MS}^*(K_0,\kappa_0)$ of the conditional main theorem of
 Part~\ref{part:I} (Theorem~\ref{qr:thm:main}) holds for every CM field
-$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.9730$.
+$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.97303\ldots$\,.
 
 \section{Introduction}\label{cm:sec:intro}
 
@@ -49,7 +51,7 @@ be the constant of Theorems~\ref{qr:thm:A} and \ref{qr:thm:B}: there $r$ is the 
 primes of $F$ ramified in $K$, $\chi$ the quadratic Hecke character of $K/F$, $\rho_F$ the
 residue of $\zeta_F$ at $1$ and $E$ an explicit Euler product. By
 Theorem~\ref{qr:thm:B}, $D(M(\fa,R))=(c_K+o(1))\,n/\sqrt{\log n}$ with $n=|M(\fa,R)|$, as
-$\prod_jR_j\to\infty$. One has $c_{\Q(\sqrt{-3})}=0.7045\ldots$, $c_{\Q(i)}=0.9730\ldots$,
+$\prod_jR_j\to\infty$. One has $c_{\Q(\sqrt{-3})}=0.70449\ldots$, $c_{\Q(i)}=0.97303\ldots$,
 and $c_K\ge1.066$ for every other CM field (Theorem~\ref{qr:thm:C}).
 
 \begin{theorem}[$\MSCM$]\label{cm:thm:main}
@@ -79,8 +81,8 @@ $R_j$ may be small and others large.
 Let $K_0$ be a CM field. Then the statement $\mathrm{MS}^*(K_0,\kappa)$ of
 Definition~\ref{qr:def:MSstar} holds for every $\kappa<c_{K_0}$. In particular, given
 Theorem~\ref{qr:thm:C}, $\mathrm{MS}^*(K_0,\kappa_0)$ holds for \emph{every} CM field
-$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.97304\ldots$; for instance for
-$\kappa_0=0.97$, which exceeds the value $0.7045/0.9=0.783$ needed in
+$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.97303\ldots$; for instance for
+$\kappa_0=0.97$, which exceeds the value $c_{\Q(\sqrt{-3})}/0.9=0.78277\ldots$ needed in
 Theorem~\ref{qr:thm:main}.
 \end{corollary}
 
@@ -102,8 +104,16 @@ Section~\ref{qr:sec:modelsets}.
 respect to the local norm measures). Its proof runs through the Dirichlet series
 machinery of Section~\ref{qr:sec:modelsets}.
 \end{itemize}
-For CM fields both inputs are also contained in Theorem~\ref{nc:thm:EQ} of
-Part~\ref{part:IV}; see the beginning of Section~\ref{nc:sec:EQ}.
+Both inputs are proved a second time in Part~\ref{part:IV}: they are contained in
+Theorem~\ref{nc:thm:EQ}, as is explained at the beginning of Section~\ref{nc:sec:EQ}. The
+proof of Theorem~\ref{nc:thm:EQ} uses the classical theorems only; it uses no statement
+of Part~\ref{part:I} and, from this part, only Definition~\ref{cm:def:local}. So
+Theorem~\ref{cm:thm:main} can be read without the subsection of Part~\ref{part:I} on norms in
+boxes with local conditions. Moreover Theorem~\ref{nc:thm:main} is stated for every
+signature; for a CM field it is Theorem~\ref{cm:thm:main}, and its proof cites lemmas of this
+part but neither the two inputs nor Theorem~\ref{cm:thm:main} or
+Corollary~\ref{cm:cor:MSstar}. There is therefore no circularity between this part and
+Part~\ref{part:IV}.
 Corollary~\ref{cm:cor:MSstar} in its uniform form also uses Theorem~\ref{qr:thm:C}
 ($c_K\ge1.066$ for CM fields other than $\Q(i)$, $\Q(\sqrt{-3})$).
 
@@ -1856,7 +1866,7 @@ $\prod_\sigma R_\sigma=\prod_jR_j^2$, and the hypothesis on $S\subseteq M(\fa,R)
 $|S|\ge\max(n_1,\delta'\prod_jR_j^2/N\fa)$. Apply Theorem~\ref{cm:thm:main} with
 $\delta=\delta'\sqrt{|d_{K_0}|}/(2\pi)^g$ and $\tau_0=1-\kappa/c_{K_0}$:
 $D(S)\ge\kappa|S|/\sqrt{\log|S|}$ for $|S|\ge n_1(K_0,[\fa],\delta,\tau_0)$. This is
-$\mathrm{MS}^*(K_0,\kappa)$. By Theorem~\ref{qr:thm:C}, $c_{K_0}\ge0.97304$ for every CM
+$\mathrm{MS}^*(K_0,\kappa)$. By Theorem~\ref{qr:thm:C}, $c_{K_0}\ge c_{\Q(i)}$ for every CM
 field $K_0\ne\Q(\sqrt{-3})$, which gives the second statement.
 \end{proof}
 

@@ -123,8 +123,8 @@ answers the questions on the cases of equality and on two sets that we had left 
 and it corrects the last sentence of Proposition~\ref{prop:equality}(b) as it stood in
 that draft. The note says that its arguments adapt sections of a parallel draft of its
 =======
-\emph{A note on the cases of equality.} A research note by another AI system,
-ChatGPT-Astra \cite{astra}, was written in response to an earlier version of this part
+\emph{A note on the cases of equality.} A research note by
+ChatGPT-Astra \cite{astra} was written in response to an earlier version of this part
 (see Section~\ref{sec:astra}). It answers the questions on the cases of equality and on
 two sets that we had left open, and it corrected the last sentence of
 Proposition~\ref{prop:equality}(b) as it stood in that version. The note says that its
@@ -345,7 +345,7 @@ which replaces a use of unique factorisation.
 =======
 squared distances are relative norms $N_{\kk/\kk_0}(z-z')$. By
 \cite[Theorems~7.2 and 7.3]{QR}, $D(M_R)\sim c_{\kk}|M_R|/\sqrt{\log|M_R|}$ with an explicit
-constant $c_{\kk}$, equal to $0.7045$ for $\Q(\sqrt{-3})$, to $0.9730$ for $\Q(i)$, and at
+constant $c_{\kk}$, equal to $0.70449\ldots$ for $\Q(\sqrt{-3})$, to $0.97303\ldots$ for $\Q(i)$, and at
 least $1.066$ for every other CM field.
 
 The analogue of Theorem~\ref{thm:main} for subsets of positive density of $M_R$, with the
@@ -487,13 +487,14 @@ $D(P)\le c\,n/\sqrt{\log2n}$ satisfies $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ i
 a subset of the triangular lattice.
 
 The role of this part is the following. For $\kk=\Q(i)$ every fractional ideal
-is principal, so MS$^*$ for this field with every $\kappa_0<0.9730$ is
+is principal, so MS$^*$ for this field with every $\kappa_0<c_{\Q(i)}=0.97303\ldots$ is
 Theorem~\ref{thm:main}. For the other CM fields MS$^*$ with every $\kappa_0<c_{\kk}$ is
-Corollary~\XREF{cm:cor:MSstar}, and $c_{\kk}\ge0.9730$ for all CM fields other than
+Corollary~\XREF{cm:cor:MSstar}, and $c_{\kk}\ge c_{\Q(i)}$ for all CM fields other than
 $\Q(\sqrt{-3})$ by \cite[Theorem~7.3]{QR}. For conjugation-stable fields that are not CM,
 MS$^*$ is Corollary~\XREF{nc:cor:MSstar}. With the readings of \cite{price} adopted in
 \cite{QR} (any $c_1<1$, $c_0=0.9-o(1)$, any $\theta<1$) this gives the threshold
-$c<0.9\times0.9730=0.8757$, which exceeds $0.7045$. The constant $0.9730$ is sharp for a
+$c<0.9\,c_{\Q(i)}=0.87573\ldots$, which exceeds $c_{\Q(\sqrt{-3})}=0.70449\ldots$. The constant
+$c_{\Q(i)}$ is sharp for a
 statement of this kind, since discs of $\Z[i]$ attain it. What is missing for an
 unconditional result is the verification of Price's assertions.
 >>>>>>>
@@ -519,4 +520,46 @@ computation. An independent computation reproduced the logs for $X=10^5$ exactly
 \subsection{Checks made in the referee pass}
 =======
 \subsection{Further checks}
+>>>>>>>
+
+### Referee report, numerical precision: $c_{\Z[\omega]}=0.70449843\ldots$, so "0.7045..." is not a truncation; Balaji et al.'s conjecture stated with the constant itself
+<<<<<<<
+\begin{equation}\label{eq:cO}
+D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad
+c_{\Z[i]}=0.9730\ldots,\quad c_{\Z[\omega]}=0.7045\ldots .
+\end{equation}
+Neither the constants nor \eqref{eq:cO} are new: both asymptotic formulas are proved by
+Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji},
+who conjecture that $0.7045\,n/\sqrt{\log n}$ is the minimum number of distances of $n$
+=======
+\begin{equation}\label{eq:cO}
+D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad
+c_{\Z[i]}=0.97303\ldots,\quad c_{\Z[\omega]}=0.70449\ldots .
+\end{equation}
+Neither the constants nor \eqref{eq:cO} are new: both asymptotic formulas are proved by
+Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji},
+who conjecture that $c_{\Z[\omega]}\,n/\sqrt{\log n}$ is the minimum number of distances of $n$
+>>>>>>>
+
+### Referee report, numerical precision (related work): the constants are named, the rounded values are marked as rounded
+<<<<<<<
+$0.9730$ and $0.7045$, and conjecture \cite[Conjecture~4.1]{balaji} that
+$0.7045\,n/\sqrt{\log n}$ is the asymptotic minimum of the number of distances over all
+=======
+$c_{\Z[i]}$ and $c_{\Z[\omega]}$ (rounded: $0.9730$ and $0.7045$), and conjecture
+\cite[Conjecture~4.1]{balaji} that
+$c_{\Z[\omega]}\,n/\sqrt{\log n}$ is the asymptotic minimum of the number of distances over all
+>>>>>>>
+
+### Referee report, numerical precision: truncation of $c_{\Z[\omega]}$
+<<<<<<<
+\[
+\cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad
+\frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0.7045\ldots .
+\]
+=======
+\[
+\cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad
+\frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0.70449\ldots .
+\]
 >>>>>>>

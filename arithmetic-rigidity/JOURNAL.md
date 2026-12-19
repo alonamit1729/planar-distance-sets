@@ -295,3 +295,32 @@ beats 0.7045 (or 1).
 - **Box details** (`P2-audit-sec23-25.md`): every point is bounded at every embedding of the box field; only the product of radii is bounded; radii are equal at $c\circ\sigma$ and $\sigma$; denominators $m_z$ are per point.
 - **Goel's paper** (Hexagon 2612.04101v1, text copy `sources/goel-2612.04101v1.txt`), forwarded by Alon: for any fixed $C$, all but $\varepsilon n$ points lie in a balanced box of algebraic integers of one field from a finite list (his Theorem 6.1), every point lies in the field (Theorem 5.2). Overlaps Document 1 and Theorem B2 and is stronger than our readings; no constants, no field singled out. Combined with our dense-subset theorems it should give the threshold $0.9730$ instead of $0.8757$ (to be written and checked). Not verified by us.
 - Alon asked for a Hexagon package: one paper (source ZIP), plain-text abstract, MSC classes, tags.
+
+## Phase 21 (19 Dec, 10:45 to 11:40 UTC): one paper for Hexagon
+
+Alon asked for a single paper to post on Hexagon at once, with a human author only and a
+section "AI Provenance" naming Claude Fable 5.2 as the author of the solution, and sent a
+referee report by ChatGPT on the four drafts (text in `sources/chatgpt-referee-report-2026-12-19.txt`).
+
+- `hexagon/arithmetic-rigidity.tex` (181 pp, PDF beside it) is the paper: Part I (rigidity
+  theorems and constants, rewritten from `paper/quadratic-rigidity.tex`), Parts II to IV (the
+  three dense-subset papers, merged mechanically by `hexagon/tools/merge.py`; `verify.py`
+  confirms that the mathematics is verbatim apart from logged edits). It is produced by
+  `tools/flatten.py` from `master.tex`; edit the parts, not the flat file.
+- New in Part I: Theorem D (on Goel's Theorem 6.1: rigidity for every c < c_sq, sharp; the
+  asymptotic minimum c_tri n/sqrt(log n); Erdős–Fishburn for large k with proportion
+  c_tri/c_sq = 0.72401...). Re-derived by a second session, no error found
+  (`journal/R-phase21-part1-check.md`).
+- Referee report: every point checked; adopted: symbolic thresholds (0.97304 was a
+  round-up of c_sq = 0.97303977...; thresholds are now c < 0.9 c_sq and
+  theta > c_tri/(0.9 c_sq) = 0.80446...), integer certificate `hexagon/anc/constants.py`,
+  the Price dependence as one hypothesis with a remark on where its constants come from,
+  explicit order of quantifiers, the dense-subset bound taken from Part IV for all
+  signatures, a shorter proof of c_K > 1, g_= versus g_<=, the Mertens and Haar-measure
+  corrections in Part IV, and the geometric-mean two-set inequalities (new Proposition in
+  Part IV, credited to the report). The report's counterexample to the old Theorem 9.11(a)
+  of the stand-alone report does not apply to the present Theorem `qr:thm:PCM`, which
+  counts only norms. Logs: `journal/W-phase21-part1.md`, `W-phase21-merge.md`.
+- The stand-alone drafts in `paper/` are superseded by the Hexagon paper and were NOT
+  updated with these corrections.
+- Package: `hexagon/arithmetic-rigidity-v1-hexagon.zip`, `hexagon/hexagon-metadata.txt`.

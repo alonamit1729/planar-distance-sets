@@ -1,7 +1,7 @@
 \iffalse % the front matter is for the master file; it is skipped when part1.tex is input
 %%FRONTMATTER-BEGIN
 \title{Arithmetic rigidity of planar sets\\ with few distinct distances}
-\author{Alon Amit and Claude (Anthropic)}
+\author{Alon Amit}
 \date{19 December 2026}
 \begin{abstract}
 A planar $n$-point set $P$ has at least $c\,n/\sqrt{\log n}$ distinct distances according
@@ -12,18 +12,20 @@ constants attached to these fields. Unconditionally: for every number field
 $K\subset\mathbb{C}$ that is stable under complex conjugation and not real, every subset
 $S$ of positive density of a box of $K$ has
 $D(S)\ge(1-o(1))\,\kappa_K\,|S|/\sqrt{\log|S|}$, with an explicit constant $\kappa_K$
-that is attained; $\kappa_K=0.7045$ for $\mathbb{Q}(\sqrt{-3})$, $0.9730$ for
-$\mathbb{Q}(i)$, and $\kappa_K\ge1.066$ for every other field. Conditionally on Goel's
-structure theorem: every sufficiently large planar set with
-$D(P)\le c\,n/\sqrt{\log n}$, $c<0.9730$, is similar to a subset of the triangular
-lattice, and this threshold is sharp; the minimum number of distinct distances of $n$
-points is $(0.7045+o(1))\,n/\sqrt{\log n}$; and for all large $k$ every planar set with
-$k$ distinct distances and the largest possible number of points is similar to a subset
-of the triangular lattice, as Erd\H{o}s and Fishburn conjectured. Conditionally on
-three assertions read from Price's manuscript alone we obtain the same conclusions for
-$c<0.8757$. The thresholds are ineffective. The conditional results rest on unrefereed
-manuscripts. This paper was written by an AI model and has not been verified by a human
-reader.
+that is attained; $\kappa_K=c_\triangle=0.70449\ldots$ for $\mathbb{Q}(\sqrt{-3})$,
+$\kappa_K=c_\square=0.97303\ldots$ for $\mathbb{Q}(i)$, and $\kappa_K\ge1.066$ for every
+other field. Conditionally on Goel's structure theorem: every sufficiently large planar
+set with $D(P)\le c\,n/\sqrt{\log n}$, $c<c_\square$, is similar to a subset of the
+triangular lattice, and no constant larger than $c_\square$ has this property; the
+minimum number of distinct distances of $n$ points is
+$(c_\triangle+o(1))\,n/\sqrt{\log n}$; and for all large $k$ every planar set with
+exactly $k$ distinct distances and the largest possible number of points is similar to a
+subset of the triangular lattice, as Erd\H{o}s and Fishburn conjectured. Conditionally
+on one explicit hypothesis read from the proofs in Price's manuscript alone we obtain
+the same rigidity and the same statement on extremal sets for
+$c<0.9\,c_\square=0.87573\ldots$\,. The thresholds are ineffective. The conditional
+results rest on unrefereed manuscripts. The proofs were produced by an AI model, Claude
+Fable 5.2, and have been checked only by AI models; see the section AI Provenance.
 \end{abstract}
 %%FRONTMATTER-END
 \fi
@@ -48,17 +50,22 @@ asked whether every planar set has $D(P)\ge c\,n/\sqrt{\log n}$. Guth and Katz
 The inverse problem asks which sets have few distances. In its sharpest form it is due
 to Erd\H{o}s and Fishburn \cite{erdos-fishburn}. For $k\ge1$ let
 \[
-   g(k)=\max\{|P|:\ P\subset\C\ \text{finite},\ D(P)\le k\},\qquad
-   g_=(k)=\max\{|P|:\ P\subset\C\ \text{finite},\ D(P)=k\},
+   g_=(k)=\max\{|P|:\ P\subset\C\ \text{finite},\ D(P)=k\},\qquad
+   g_\le(k)=\max\{|P|:\ P\subset\C\ \text{finite},\ D(P)\le k\},
 \]
-so that $g(k)=\max_{j\le k}g_=(j)$. Let $\omega=e^{2\pi i/3}$ and call $\Z[\omega]$ the
+so that $g_\le(k)=\max_{j\le k}g_=(j)$. The function of Erd\H{o}s and Fishburn is
+$g_=$, with exactly $k$ distances; $g_\le$ is the more convenient function, and where a
+bare $g(k)$ occurs below it means $g_\le(k)$. Let $\omega=e^{2\pi i/3}$ and call $\Z[\omega]$ the
 \emph{triangular lattice}. A \emph{similarity} is a map $z\mapsto az+b$ or
 $z\mapsto a\bar z+b$ with $a\ne0$; the first kind is \emph{direct}. Erd\H{o}s and
 Fishburn conjectured that for every $k\ge3$ some set with exactly $k$ distances and
 $g_=(k)$ points is similar to a subset of the triangular lattice, and that for every
 $k\ge7$ every such set is. We could not consult the paper \cite{erdos-fishburn}; the
 wording is taken from Balaji et al.\ \cite{balaji}, from Bao and Yu \cite{bao-yu} and
-from Wei \cite{wei}. The values $g(1),\dots,g(6)=3,5,7,9,12,13$ are known (\cite{shinohara},
+from Wei \cite{wei}. The referee report \cite{chatgpt-report} states that the paper defines its
+function with exactly $k$ distances on its p.~115, which agrees with these sources; we
+have not seen the page ourselves. The values $g_=(1),\dots,g_=(6)=3,5,7,9,12,13$ are
+known (\cite{shinohara},
 \cite{wei} for $k=5,6$), and for $k=2,3,4,6$ regular polygons are among the extremal
 sets, so the restriction to large $k$ is necessary.
 
@@ -71,7 +78,16 @@ has $D\sim\csq\,n/\sqrt{\log n}$, where
 $C_3=0.638909\ldots$ is the constant in Bernays's theorem \cite{bernays} that the number
 of integers up to $x$ of the form $u^2+uv+v^2$ is $(C_3+o(1))\,x/\sqrt{\log x}$, and
 $b=2^{-1/2}\prod_{p\equiv3\,(4)}(1-p^{-2})^{-1/2}=0.764223\ldots$ is the
-Landau--Ramanujan constant. Both asymptotics, and the conjecture that
+Landau--Ramanujan constant. Rigorous enclosures are
+\begin{equation}\label{qr:eq:enclosures}
+  0.70449843<\ctri<0.70449847,\qquad 0.97303977<\csq<0.97303983,
+\end{equation}
+so that $0.9\,\csq=0.87573\ldots$ and $\ctri/\csq=0.72401\ldots$\,; they are certified
+in integer arithmetic by the script \texttt{anc/constants.py}, which is the certificate
+proposed in the referee report \cite{chatgpt-report} (Section~\ref{qr:sec:provenance}).
+Thresholds below are stated in terms of $\ctri$ and $\csq$; decimals are given for
+information only, rounded in the direction that keeps the statement true. Both
+asymptotics, and the conjecture that
 $\ctri\,n/\sqrt{\log n}$ is the asymptotic minimum of $D$ over all planar $n$-point
 sets, are in Balaji et al.\ \cite[Section~4.3 and Conjecture~4.1]{balaji}; the constants
 are $4/\pi$ times the ``Erd\H{o}s numbers'' of the two lattices computed by Moree and
@@ -167,15 +183,18 @@ The quantity $\prod_\sigma R_\sigma/N\fa$ is, up to a factor depending only on $
 volume of the window divided by the covolume of $\fa$, and for radii of comparable size
 it is comparable to $|M(\fa,R)|$; so the hypothesis says that $S$ is large and has
 density at least about $\delta$ in the box. No condition is put on the shape of $R$.
-Theorem~\ref{qr:thm:introA} is unconditional. It is proved in Parts II to IV: for
-$\Q(i)$ and $\Q(\sqrt{-3})$ in Part~II (Theorem~\ref{ds:thm:main}), for CM fields in
-Part~III (Theorem~\ref{cm:thm:main}), and for the other fields in Part~IV
-(Theorem~\ref{nc:thm:main}); the deduction in the present form is
-Theorem~\ref{qr:thm:MSall}. The proofs use theorems of Hecke on Gr\"ossencharacters, a
-Tauberian theorem of Delange and Hasse's norm theorem, and a compactness argument that
-makes them ineffective. Part~I contributes the constant for CM fields
+Theorem~\ref{qr:thm:introA} is unconditional. Its lower bound is
+Theorem~\ref{nc:thm:main} of Part~IV, which is stated and proved for every signature,
+the CM case $l=s=0$ included; the deduction in the present form is
+Theorem~\ref{qr:thm:MSall}. For $\Q(i)$ and $\Q(\sqrt{-3})$ the lower bound is also
+proved in Part~II (Theorem~\ref{ds:thm:main}), and for CM fields in Part~III
+(Theorem~\ref{cm:thm:main}); Section~\ref{qr:sub:depends} says which proof uses what.
+The proofs use theorems of Hecke on Gr\"ossencharacters, a Tauberian theorem of Delange
+and Hasse's norm theorem, and a compactness argument that makes them ineffective.
+Part~I contributes the constant for CM fields and its sharpness
 (Theorems~\ref{qr:thm:A} and~\ref{qr:thm:B}) and an equidistribution theorem for
-relative norms in residue classes (Theorem~\ref{qr:thm:PCM}) on which Part~III rests.
+relative norms in residue classes (Theorem~\ref{qr:thm:PCM}), which is an input of
+Part~III only.
 
 \begin{theorem}[Theorem B: the gap]\label{qr:thm:introB}
 With $\ctri$ and $\csq$ as in \eqref{qr:eq:twoconstants},
@@ -207,16 +226,15 @@ ratios $(p-q)/(r-s)$ of differences of points of $P$ and their complex conjugate
 statements about the field of an extremal set. The next two theorems are conditional.
 
 \begin{theorem}[Theorem C: rigidity on Price's assertions]\label{qr:thm:introC}
-Assume Hypothesis~\ref{qr:hyp:P}: Price's assertions \textup{(A)},
-\textup{(B$'$)} and \textup{(C$_\theta$)} of Hypothesis~\ref{qr:hyp:BC}, with the
-constants that we read from the proofs in \cite{Price} \textup{(}every $c_1<1$, every
-$c_0<0.9$, every $\theta<1$\textup{)}. Let $c<0.8757$. Then there is $n_0=n_0(c)$ such
-that every planar set $P$ with $n\ge n_0$ points and
+Assume Hypothesis~\ref{qr:hyp:P}, which states three assertions of \cite{Price} with
+the constants that we read from its proofs \textup{(}every $c_1<1$, every
+$c_0<0.9$, every $\theta<1$\textup{)}. Let $c<0.9\,\csq$. Then there is $n_0=n_0(c)$
+such that every planar set $P$ with $n\ge n_0$ points and
 \[
    D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}
 \]
 has $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ is similar to a subset of the triangular
-lattice $\Z[\omega]$. Moreover, for every $c'$ with $c/\csq<c'<0.9$ there are constants
+lattice $\Z[\omega]$. Moreover, for every $c'<0.9$ there are constants
 $T_*$ and $C$, depending only on $c$ and $c'$, such that for $n\ge n_0(c,c')$ there are
 a similarity $\varphi$ with $\varphi(P)\subset\Q(\omega)$, an integer
 $1\le M\le\exp(1.04\,e^{T_*})$ and a subset $S\subseteq P$ with $|S|\ge c'n$ for which
@@ -226,10 +244,11 @@ $\varphi(x)\in\frac1m\Z[\omega]$ for an integer $1\le m\le C\,n^2$. The threshol
 not effective.
 \end{theorem}
 
-The number $0.8757$ is $0.9\,\csq=0.87573\ldots$ rounded down: $0.9$ is the proportion of
-points that the first box of \cite{Price} contains, by our reading of its proof, and
-$\csq$ is the second smallest of the constants $\kappa_K$. Theorem~\ref{qr:thm:introC}
-is Theorem~\ref{qr:thm:headline}.
+Here $0.9\,\csq=0.87573\ldots$ by \eqref{qr:eq:enclosures}, so the theorem applies in
+particular to every $c\le0.8757$. The number $0.9$ is the proportion of points that the
+first box of \cite{Price} contains, by our reading of its proof
+(Remark~\ref{qr:rem:readings}), and $\csq$ is the second smallest of the constants
+$\kappa_K$. Theorem~\ref{qr:thm:introC} is Theorem~\ref{qr:thm:headline}.
 
 \begin{theorem}[Theorem D: rigidity on Goel's structure theorem]\label{qr:thm:introD}
 Assume Hypothesis~\ref{qr:hyp:G}, that is, Theorem~6.1 of Goel \cite{Goel}. Let
@@ -245,7 +264,9 @@ $C=C(c,\varepsilon)$ and $n_0(c,\varepsilon)$ such that for $n\ge n_0(c,\varepsi
 there is a similarity $\varphi$ with $\varphi(P)\subset\Q(\omega)$ that maps all but at
 most $\varepsilon n$ points of $P$ into a disc of $\Z[\omega]$ containing at most $C\,n$
 lattice points. The constant $\csq$ cannot be replaced by a larger one: the sets
-$\{z\in\Z[i]:|z|\le\varrho\}$ have $D\sim\csq\,n/\sqrt{\log n}$ and $K(P)=\Q(i)$.
+$\{z\in\Z[i]:|z|\le\varrho\}$ have $D\sim\csq\,n/\sqrt{\log n}$ and $K(P)=\Q(i)$, so
+the conclusion fails for every $c>\csq$. The leading asymptotic alone does not decide
+the case $c=\csq$.
 
 More generally, on the same hypothesis, for every $c>0$ there is $n_0(c)$ such that
 every planar set $P$ with $n\ge n_0(c)$ points and $D(P)\le c\,n/\sqrt{\log 2n}$ has a
@@ -259,9 +280,9 @@ set if $c<\ctri$: for every $\varepsilon>0$ and all $n\ge n_0(\varepsilon)$,
    (\ctri-\varepsilon)\,\frac{n}{\sqrt{\log n}}\ \le\
    \min_{|P|=n}D(P)\ \le\ (\ctri+\varepsilon)\,\frac{n}{\sqrt{\log n}},
    \qquad\text{and}\qquad
-   g(k)=\Bigl(\frac1{\ctri}+o(1)\Bigr)\,k\sqrt{\log k}.
+   g_\le(k)=\Bigl(\frac1{\ctri}+o(1)\Bigr)\,k\sqrt{\log k},
 \]
-The thresholds are not effective.
+and $g_=(k)$ has the same asymptotic. The thresholds are not effective.
 \end{theorem}
 
 Theorem~\ref{qr:thm:introD} is proved in Section~\ref{qr:sub:goelmain}
@@ -282,21 +303,23 @@ every $k\ge k_0$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
 \item every planar set with exactly $k$ distinct distances and the largest possible
 number $g_=(k)$ of points is similar to a subset of the triangular lattice;
-\item every planar set with at most $k$ distinct distances and $g(k)$ points is similar
-to a subset of the triangular lattice;
-\item $g(k)$ and $g_=(k)$ are attained by subsets of the triangular lattice.
+\item every planar set with at most $k$ distinct distances and $g_\le(k)$ points is
+similar to a subset of the triangular lattice;
+\item $g_\le(k)$ and $g_=(k)$ are attained by subsets of the triangular lattice.
 \end{enumerate}
 The proportion $\ctri/\csq$ cannot be replaced by a smaller one. If
 Hypothesis~\ref{qr:hyp:P} is assumed in place of Hypothesis~\ref{qr:hyp:G}, the same
-statements hold for every $\vartheta\ge0.805$. The threshold $k_0$ is not effective.
+statements hold for every $\vartheta>\ctri/(0.9\,\csq)=0.80446\ldots$\,, in particular
+for every $\vartheta\ge0.805$. The threshold $k_0$ is not effective.
 \end{corollary}
 
 Statement (i) is the strong conjecture of Erd\H{o}s and Fishburn for all sufficiently
 large $k$, in the wording that we have from secondary sources, and it implies their weak
 conjecture for these $k$. Corollary~\ref{qr:cor:introE} is proved in
 Section~\ref{qr:sub:EF} (Corollaries~\ref{qr:cor:extremizers} and~\ref{qr:cor:exactk}).
-It does not determine $g(k)$ beyond the asymptotic of Theorem~\ref{qr:thm:introD}, and it
-does not say which subsets of the lattice are extremal.
+It does not determine $g_=(k)$ or $g_\le(k)$ beyond the asymptotic of
+Theorem~\ref{qr:thm:introD}, it does not show that $g_=(k)=g_\le(k)$, and it does not
+say which subsets of the lattice are extremal (Section~\ref{qr:sub:gap}).
 
 \subsection{What depends on what}\label{qr:sub:depends}
 
@@ -308,16 +331,52 @@ and~\ref{qr:sec:dense} and in Parts II to IV. These results use classical theore
 (Hecke, Delange, Hasse, the analytic class number formula, Chevalley's formula,
 Louboutin's bounds, the Brunn--Minkowski inequality), which we quote with references
 that we did not check against the printed sources (Section~\ref{qr:sec:produced}).
+The rigidity theorems use two things from this layer, the lower bound of
+Theorem~\ref{qr:thm:introA} for every field and the gap of
+Theorem~\ref{qr:thm:introB}, and their logical dependence inside the paper is as
+follows.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \emph{The lower bound, all fields.} Theorem~\ref{nc:thm:main} of Part~IV is
+stated for every signature $(e,l,s)$, the CM case $l=s=0$ included. Its proof contains
+its own count of relative norms by type and local class (Theorem~\ref{nc:thm:EQ}) and
+imports from Parts~II and~III only the lemmas listed in Section~\ref{nc:sub:status}
+(sieve, lattice, local and compactness lemmas). It does not use
+Theorem~\ref{qr:thm:PCM} of Section~\ref{qr:sub:EQ}, and where Part~III uses
+Theorem~\ref{qr:thm:A} it uses Theorem~\ref{nc:thm:EQ}. This is
+the route by which Theorem~\ref{qr:thm:MSall} is proved, following the referee report
+\cite{chatgpt-report}.
+\item \emph{The lower bound, CM fields, second proof.} Theorem~\ref{cm:thm:main} of
+Part~III proves the same bound for CM fields from two inputs taken from Part~I:
+Theorem~\ref{qr:thm:A} and the equidistribution statement of
+Theorem~\ref{qr:thm:PCM}(a). So Section~\ref{qr:sub:EQ} is needed for Part~III and for
+nothing else, and no rigidity theorem depends on it.
+\item \emph{The lower bound, the two quadratic fields, third proof.}
+Theorem~\ref{ds:thm:main} of Part~II treats $\Q(i)$ and $\Q(\sqrt{-3})$ with elementary
+inputs and is independent of Parts~III and~IV and of Section~\ref{qr:sec:modelsets}
+(Remark~\ref{qr:rem:quadraticMS}). The field $\Q(i)$ is the one that determines the
+thresholds.
+\item \emph{Sharpness of $\kappa_K$.} For CM fields this is Theorem~\ref{qr:thm:B},
+which rests on Theorem~\ref{qr:thm:A}; for the other fields it is
+Proposition~\ref{nc:prop:D}. The rigidity theorems use sharpness only for $\Q(i)$ and
+$\Q(\sqrt{-3})$, where it is the classical count of sums of two squares and of
+Loeschian numbers in a disc.
+\item \emph{The gap.} For the exclusion of all fields other than $\Q(\sqrt{-3})$ one
+needs $\kappa_K\ge\csq$ for them. For CM fields this follows from $c_K>1$, which
+Remark~\ref{qr:rem:shortgap} proves without the numerical tables behind the sharper
+bound $1.066$ of Theorem~\ref{qr:thm:C}; for the other fields it is
+Theorem~\ref{nc:thm:kappa}.
+\end{itemize}
 \item \emph{Conditional on Goel's Theorem~6.1} \cite{Goel}: Theorem~\ref{qr:thm:introD}
 and Corollary~\ref{qr:cor:introE}. We use the statement of his theorem exactly as he
 states it and nothing else from his paper. His proof applies and extends the arguments
 of Price's manuscript; both are unrefereed, and we have not verified either.
-\item \emph{Conditional on three assertions read from Price's manuscript}
-\cite{Price}: Theorem~\ref{qr:thm:introC} and the last sentence of
-Corollary~\ref{qr:cor:introE}. Assertion (A) is stated in \cite{Price}. Assertions
-(B$'$) and (C$_\theta$) with the constants we need are not statements of \cite{Price};
-they are what we believe its proofs give (Remark~\ref{qr:rem:readings}). They are
-formulated as explicit hypotheses in Section~\ref{qr:sub:hyp}.
+\item \emph{Conditional on Hypothesis~\ref{qr:hyp:P}}, three assertions read from
+Price's manuscript \cite{Price}: Theorem~\ref{qr:thm:introC} and the last sentence of
+Corollary~\ref{qr:cor:introE}. The first assertion is stated in \cite{Price}. The
+second and the third, with the constants we need, are not statements of \cite{Price},
+and the Assertions A, B and C that are stated there do not imply them; they are what we
+believe its proofs give (Remark~\ref{qr:rem:readings}). The hypothesis is one
+self-contained statement in Section~\ref{qr:sub:hyp}.
 \end{enumerate}
 The implications from the hypotheses of layers 2 and 3 to the conclusions are proved
 here in full. Layer 3 is logically weaker than layer 2 and is kept because it does not
@@ -330,8 +389,11 @@ possible, is due to Goel \cite{Goel}. The constants $\ctri$ and $\csq$ and the
 conjecture that $\ctri$ is optimal are in \cite{balaji} and \cite{moree-osburn}. In
 Part~II, the two-set form of the norm Kneser inequality with the geometric mean and the
 classification of its cases of equality are due to ChatGPT-Astra \cite{astra}, a note of
-19 December 2026 communicated to us by A.~Amit; they are quoted there with credit, are
-not used in the proofs of the theorems above, and corrected one of our statements. What
+19 December 2026; they are quoted there with credit, are
+not used in the proofs of the theorems above, and corrected one of our statements. A
+referee report on earlier drafts by ChatGPT \cite{chatgpt-report} led to the corrections listed
+in Section~\ref{qr:sec:provenance}. The solution presented in this paper was produced
+by an AI model; Section~\ref{qr:sec:provenance} says who did what. What
 we claim is Theorems~\ref{qr:thm:introA} and~\ref{qr:thm:introB} and the deductions of
 Theorems~\ref{qr:thm:introC} and~\ref{qr:thm:introD} and
 Corollary~\ref{qr:cor:introE} from the stated hypotheses, subject to the remarks on
@@ -351,7 +413,8 @@ distinguishes them is the constant: by Theorem~\ref{qr:thm:introA} a positive pr
 of $P$ inside a box of $K$ forces $D(P)\ge(\kappa_K-o(1))\cdot(\text{proportion})\cdot
 n/\sqrt{\log n}$, and by Theorem~\ref{qr:thm:introB} the constants are well separated:
 \[
-   \ctri=0.7045\ <\ \csq=0.9730\ <\ 1.066\ \le\ \kappa_K\quad\text{for all other }K.
+   \ctri=0.70449\ldots\ <\ \csq=0.97303\ldots\ <\ 1.066\ \le\ \kappa_K
+   \quad\text{for all other }K.
 \]
 The lower bound must hold for arbitrary subsets of positive density, since a set with
 few distances is known to fill only a positive proportion of its box, and for these the
@@ -374,7 +437,8 @@ to IV in the form needed and deduces Theorems~\ref{qr:thm:introA}
 and~\ref{qr:thm:introB}. Section~\ref{qr:sec:main} proves
 Theorems~\ref{qr:thm:introC} and~\ref{qr:thm:introD} and
 Corollary~\ref{qr:cor:introE}. Section~\ref{qr:sec:lit} discusses earlier work and open
-problems, and Section~\ref{qr:sec:produced} says how the paper was produced and checked.
+problems, and Section~\ref{qr:sec:provenance} says how the paper was produced and
+checked.
 
 Logarithms are natural. For a set $P$ of $n$ points we write $L=\log(2n)$ and
 $W=\log L$. Norms of ideals written $N\fa$ without a subscript are absolute norms.
@@ -730,7 +794,41 @@ box set of Part~IV.
 
 \subsection{The assertions taken from Price's manuscript}\label{qr:sub:hyp}
 
-\begin{hypothesis}\label{qr:hyp:BC}
+Everything that Theorem~\ref{qr:thm:introC} takes from \cite{Price} is contained in the
+following statement. Recall that $L=\log(2n)$ and $W=\log L$ for a set of $n$ points,
+and that boxes are those of Definition~\ref{qr:def:box}.
+
+\begin{hypothesis}[Price's assertions with the constants read from the proofs]
+\label{qr:hyp:P}
+There is a constant $\delta_0>0$ for which the following three assertions hold.
+\begin{itemize}[leftmargin=3.4em,itemsep=2pt]
+\item[\textup{(P1)}] \emph{Degree.} There is $n_A$ such that for every $n\ge n_A$ and
+every $n$-point set $P\subset\C$ with $D(P)\le n/\sqrt L$, normalized so that
+$0,1\in P$, the field $\Q(P)$ is a number field, stable under complex conjugation, of
+degree at most $100W^2$.
+\item[\textup{(P2)}] \emph{The first box.} For every $c_1<1$ and every $c_0<0.9$ there
+are $\delta\in(0,\delta_0/3)$ and $n_1$ such that every set $P\subset\C$ with $n\ge n_1$
+points and $D(P)\le c_1\,n/\sqrt L$ that lies, after a similarity, in a number field
+that is stable under complex conjugation and of degree at most $100W^2$, has a subset
+with at least $c_0n$ points that admits a box of parameter $L^\delta$ and degree at most
+$100W^2$. Here $L$ and $W$ are those of $P$.
+\item[\textup{(P3)}] \emph{Improving a box.} For every $\theta<1$ there are $C_0$ and
+$T_\theta$ such that every finite set $P\subset\C$ with $n$ points and
+$D(P)\le\theta\,n/\sqrt L$ that admits a box of parameter $T$ and degree
+$d\le(\log T)^3$, where $T_\theta\le T\le L^{\delta_0}$, has a subset with at least
+$n\,(1-C_0/(\log T)^4)$ points that admits a box of parameter $\sqrt T$ and degree at
+most $(\log\sqrt T)^3$.
+\end{itemize}
+\end{hypothesis}
+
+In the proofs it is convenient to name the constants. The next statement introduces
+the three assertions with parameters; it is notation and adds nothing to
+Hypothesis~\ref{qr:hyp:P}, which says: \textup{(A)} holds; for every $\theta<1$ there
+are $C_0$ and $T_\theta$ for which \textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} holds;
+and for every $c_1<1$ and $c_0<0.9$ there is $\delta\in(0,\delta_0/3)$ for which
+\textup{(B$'[c_1,c_0,\delta]$)} holds.
+
+\begin{hypothesis}[The assertions with named constants]\label{qr:hyp:BC}
 Let $c_1,c_0,\delta,\theta,\delta_0,C_0,T_\theta$ be positive constants.
 \begin{itemize}[leftmargin=3.4em,itemsep=2pt]
 \item[\textup{(A)}] There is $n_A$ such that for every $n\ge n_A$ and every $n$-point
@@ -750,53 +848,87 @@ We write \textup{(C$_\theta$)} for \textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} 
 other constants are understood.
 \end{hypothesis}
 
-\begin{hypothesis}[Price's assertions with the constants read from the proofs]
-\label{qr:hyp:P}
-Assertion \textup{(A)} holds. There is $\delta_0>0$ such that for every $\theta<1$ there
-are $C_0$ and $T_\theta$ for which \textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} holds; and
-for every $c_1<1$ and every $c_0<0.9$ there is $\delta\in(0,\delta_0/3)$ for which
-\textup{(B$'[c_1,c_0,\delta]$)} holds.
-\end{hypothesis}
-
-\begin{remark}[The relation to the text of \cite{Price}]\label{qr:rem:readings}
-Assertion (A) is Assertion~A of \cite{Price} as stated there. The manuscript states
-(C) with $\theta=\frac12$ and $\delta_0=10^{-13}$ (its Assertion~C), and it states its
+\begin{remark}[What Hypothesis~\ref{qr:hyp:P} rests on in \cite{Price}]
+\label{qr:rem:readings}
+\emph{The stated assertions of \cite{Price} do not give these constants.} Assertion
+(P1) is Assertion~A of \cite{Price} as stated there. The manuscript states its
 Assertion~B only along sequences with $D(P)=o(n/\sqrt L)$, for every $\delta>0$, with a
-subset of size $\gg_\delta n$. The literal Assertion~B implies
+subset of size $\gg_\delta n$, and it states its Assertion~C under the hypothesis
+$D(P)\le n/(2\sqrt L)$, with $\delta_0=10^{-13}$. The literal Assertion~B implies
 \textup{(B$'[c_1,c_0,\delta]$)} for some $c_1=c_1(\delta)>0$ and $c_0=c_0(\delta)>0$ by a
 formal argument (otherwise sets $P_j$ with $D(P_j)\le n_j/(j\sqrt{L_j})$ and no such
-subset would form a sequence contradicting it); these constants are not explicit. With
-them Theorem~\ref{qr:thm:B2} below holds for $c<\min(c_1,c_0/2)$, a range that may
-contain no sets at all. Hypothesis~\ref{qr:hyp:P} is therefore not a statement of
-\cite{Price}. It records three readings of the proofs in \cite{Price}:
+subset would form a sequence contradicting it), but these constants are not explicit.
+With them and with $\theta=\frac12$, Theorem~\ref{qr:thm:B2} below holds for
+$c<\min(c_1,c_0/2)$, a range that may contain no sets at all, and no rigidity statement
+follows. Even the truth of the final bound $D(P)\ge c\,n/\sqrt{\log n}$ of \cite{Price}
+would leave this open. Hypothesis~\ref{qr:hyp:P} is therefore \emph{not} a statement of
+\cite{Price}. It is our reading of what the proofs in \cite{Price} give when the losses
+are followed: Assertion~B at every fixed $c_1<1$ with retention $c_0<0.9$, and
+Assertion~C at every fixed $\theta<1$.
+
+\emph{Where the margins come from.} The following account combines our own readings of
+\cite{Price} with the independent reading in the referee report \cite{chatgpt-report}, which
+examined the same passages and agrees with ours; section numbers are those of
+\cite{Price}, version~1.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
-\item In the proof of Assertion~B the hypothesis on distances is used only in the form
-$D(P')\le n'/\sqrt{L'}$ for the current set $P'$ (in applications of the Cauchy--Schwarz
-inequality over lengths, in the number of colours, and in the number of points on a
-line), each time with room to spare; the hypothesis $D(P)=o(n/\sqrt L)$ serves only to
-preserve this under the passage to subsets of $(1-o(1))n$ points, and a fixed $c_1<1$
-does that as well.
-\item The proposition of \cite{Price} that builds the first box has, by its proof, a
-quantitative form: if the retained collection contains a proportion $c_{\mathrm{ret}}$ of
-the passing pairs, the box contains at least $(c_{\mathrm{ret}}-o(1))n$ points; and in
-the construction a proportion at most $\frac1{10}+o(1)$ of the passing pairs is dropped,
-by a Markov bound with the constant $10$. This gives $c_0=0.9-o(1)$. The constant $10$ is
-a parameter of the construction, and a larger choice would give a $c_0$ closer to $1$;
-we do not use this.
-\item In the proof of Assertion~C the hypothesis $D(P)\le n/(2\sqrt L)$ is used only as
-$D(P)\le n/\sqrt L$ for the current set, and the factor $2$ is consumed once, in a
-relabelling after the deletion of $O(n/(\log T)^{12})$ points; so any $\theta<1$ works,
-with a threshold $T_\theta$.
+\item \emph{\textup{(P2)}, the distance hypothesis \textup{(}Sections 18 and
+21\textup{)}.} In the proof of Assertion~B the hypothesis on distances is used only in
+the form $D(P')\le n'/\sqrt{L'}$ for the current set $P'$: in applications of the
+Cauchy--Schwarz inequality over lengths, in the number of colours, and in the number of
+points on a line. The successive large subsets still have $(1-o(1))n$ points, so at
+each relabelling $D(P')\sqrt{L'}/n'\le c_1n/n'<1$ for large $n$ when $c_1<1$ is fixed.
+The hypothesis $D(P)=o(n/\sqrt L)$ serves only to preserve the inequality under these
+passages, and a fixed margin does that as well; in particular the bound for bad pairs
+in Section~21 and the temporary allowance in the degree are not affected.
+\item \emph{\textup{(P2)}, the retention $0.9$ \textup{(}Section 25\textup{)}.} With the
+parameters $a=\delta/100$, $R=L^a$, $\eta=a/10^5$ of Section~25, the passing pairs have
+density $(1+o(1))\omega$ on every product of two sets that are not too small, the
+preliminary exceptional pairs cost $o(\omega n^2)$, and the pairs with more than
+$10\,\eta W$ hits are discarded. By the estimate for the sum of the hits and Markov's
+inequality the discarded pairs are at most $(\frac1{10}+o(1))\,\omega n^2$. So a
+proportion at least $0.9-o(1)$ of the passing pairs is retained.
+\item \emph{\textup{(P2)}, from retained pairs to points \textup{(}Section
+22\textup{)}.} This is the step where a hidden constant could spoil the conclusion.
+Proposition~22.1 of \cite{Price}, as stated, yields a subset of size $\gg n$; its
+stronger alternative carries a further small-loss hypothesis. What is needed is the
+following refinement, read from its proof: the retained passing pairs outside the
+relation $E$ that the proof constructs number $o(\omega n^2)$; the relation $E$ is a
+disjoint union of products of label classes; the products with one small side
+contribute $o(\omega n^2)$; and on the other products the upper bound
+$(1+o(1))\omega$ for the density of passing pairs holds uniformly, so that
+\[
+   (0.9-o(1))\,\omega n^2\ \le\ (1+o(1))\,\omega\,|E| ,
+\]
+with no error multiplied by the number of labels. A point with at least the average
+number of partners in $E$ then has at least $(0.9-o(1))n$ partners, and these form the
+set that is put in a box, of parameter within the allowance $L^\delta$. The leading
+coefficient one in this passage, that is, the uniform density $(1+o(1))\omega$ on large
+products, is essential: a bound $C\omega$ with $C>1$ would give $c_0=0.9/C$.
+\item \emph{\textup{(P3)} \textup{(}Sections 28 to 32\textup{)}.} In the proof of
+Assertion~C the hypothesis $D(P)\le n/(2\sqrt L)$ is used only as $D(P)\le n/\sqrt L$
+for the current set. The reduction of the degree and the deletion leave
+$n'\ge n(1-O((\log T)^{-12}))$ points, and the factor $2$ is consumed once, in the
+relabelling after this deletion; for a fixed $\theta<1$ one has $\theta n/n'<1$ as soon
+as $T\ge T_\theta$, and the rest of the argument is unchanged.
 \end{enumerate}
-These readings were made and cross-checked by us, each by two readers
-(Section~\ref{qr:sec:produced}); they are assertions about an unrefereed text, and we
-state Theorem~\ref{qr:thm:introC} as conditional on them. Goel \cite{Goel} carries out
-versions of all three steps in detail, with a constant $C\ge1$ in place of $c_1$ and
-$\theta$ (his Propositions~3.9 and~4.5). The constants that he states for the first box
-(a proportion $\frac15$ in his Proposition~3.9, and $\frac1{10}$ in the proof of his
-Theorem~4.10)
-are introduced with the words ``one may take'' and are not optimised, so they neither
-confirm nor contradict reading (b); he recovers the proportion $1-\varepsilon$
+\emph{Status.} These are assertions about the proofs of an unrefereed manuscript. Neither
+we nor the referee verified the proof of \cite{Price}; the readings above say only that,
+if the estimates in \cite{Price} are valid, they give the constants of
+Hypothesis~\ref{qr:hyp:P}. Theorem~\ref{qr:thm:introC} is conditional on
+Hypothesis~\ref{qr:hyp:P} as stated, and on nothing else from \cite{Price}.
+
+\emph{Retention closer to one.} The cutoff $10\,\eta W$ in \textup{(b)} is tied to other
+parameters of Section~25, so the constant $10$ cannot simply be enlarged. The referee
+report \cite{chatgpt-report} proposes a retuning of those parameters that would give every
+retention $c_0<1$, and hence Theorem~\ref{qr:thm:introC} for every $c<\csq$; we have not
+verified this suggestion and do not use it. Goel's theorem
+(Hypothesis~\ref{qr:hyp:G}), if correct, gives the same conclusion
+(Theorem~\ref{qr:thm:introD}). Goel \cite{Goel} carries out versions of the steps above
+in detail, with a constant $C\ge1$ in place of $c_1$ and $\theta$ (his
+Propositions~3.9 and~4.5). The constants that he states for the first box (a proportion
+$\frac15$ in his Proposition~3.9, and $\frac1{10}$ in the proof of his Theorem~4.10) are
+introduced with the words ``one may take'' and are not optimised, so they neither
+confirm nor contradict reading \textup{(b)}; he recovers the proportion $1-\varepsilon$
 afterwards, in his Theorems~5.2 and~6.1.
 \end{remark}
 
@@ -868,8 +1000,14 @@ $|\sigma z|\le2\cdot8^de^{(6d+2)T_*}n^2R_\sigma$ for all $\sigma$, where $d=[K_0
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Choose $T_*\ge\max(T_\theta,e)$ with $\frac{16}{15}C_0/(\log T_*)^4\le s$. All conditions
-``$n$ large'' below are of the form $n\ge n_0(T_*,c_0,\delta,\delta_0)$.
+\emph{Order of the choices.} The constants $c_1,c_0,\delta,\theta,\delta_0,C_0,T_\theta$,
+$c$ and $s$ are fixed. First choose $T_*\ge\max(T_\theta,e)$ with
+$\frac{16}{15}C_0/(\log T_*)^4\le s$; it depends on $s$, $C_0$ and $T_\theta$ only. Only
+then is $n$ taken large: all conditions ``$n$ large'' below are of the form
+$n\ge n_0(T_*,c_0,\delta,\delta_0)$. The field of the box varies with $P$ and with the
+step of the iteration, and no uniformity in the field is needed, because
+\textup{(B$'$)} and \textup{(C)} are assumed for all sets and all boxes with the stated
+parameters.
 
 \emph{Step 0.} Since $c\le1$, (A) puts $P$ in a conjugation-stable number field of degree
 at most $100W^2$. Since $c\le c_1$, (B$'$) gives $P_0\subseteq P$ with
@@ -889,7 +1027,8 @@ For every $l<j$ we have $T_l>T_*$, and $\log T_{j-1-m}=2^m\log T_{j-1}>2^m\log T
    \sum_{l<j}\frac{C_0}{(\log T_l)^4}\le\frac{C_0}{(\log T_*)^4}\sum_{m\ge0}2^{-4m}
    =\frac{16}{15}\cdot\frac{C_0}{(\log T_*)^4}\le s .
 \]
-Hence $n_i\ge(1-s)n'_0\ge(1-s)c_0n$ throughout. Suppose the claim holds for some $i<j$,
+Hence $n_i\ge(1-s)n'_0\ge\alpha n$ throughout, where $\alpha=(1-s)c_0$; the hypothesis
+on $s$ says $c/\alpha\le\theta$. Suppose the claim holds for some $i<j$,
 and write $L_i=\log 2n_i\le L$. Then
 \[
    D(P_i)\le D(P)\le\frac{c\,n}{\sqrt L}\le\frac{c}{c_0(1-s)}\cdot\frac{n_i}{\sqrt{L_i}}
@@ -1085,7 +1224,8 @@ $c_K\ge1.066$ if $g=3$, $c_K\ge1.19$ if $g\ge4$; for $g\ge2$,
 where $w$ is the number of roots of unity of $K$; and
 $c_K\ge0.227\,(8/\pi)^{g/2}/g\to\infty$ as $g\to\infty$. Consequently
 \[
-   c_K\ \ge\ 1.066\ >\ 1\ >\ c_{\Q(i)}=0.9730\ >\ c_{\Q(\sqrt{-3})}=0.7045=\ctri,
+   c_K\ \ge\ 1.066\ >\ 1\ >\ c_{\Q(i)}=\csq=0.97303\ldots\ >\
+   c_{\Q(\sqrt{-3})}=\ctri=0.70449\ldots,
 \]
 and by Theorem~\ref{qr:thm:B}, among all model sets of ideals of maximal orders of CM fields
 with polydisc or Reinhardt windows, only those of the triangular and the square lattice
@@ -1826,6 +1966,71 @@ Osburn \cite{moree-osburn}: in their normalization the constant is $\frac\pi4c$,
 below $\frac\pi4$ only for discriminants $-3$ and $-4$.
 \end{remark}
 
+\begin{remark}[A shorter proof that $c_K>1$]\label{qr:rem:shortgap}
+The rigidity theorems need only $c_K\ge\csq$ for the CM fields other than
+$\Q(\sqrt{-3})$ and $\Q(i)$, and $\csq<1$. The following argument, proposed in the
+referee report \cite{chatgpt-report} and checked by us, proves $c_K>1$ for all these fields. It
+uses the residue bound of Lemma~\ref{nc:lem:residue} of Part~IV \textup{(}which rests on
+the monotonicity of the completed zeta function on $[1,\infty)$, item \textup{($\Xi$)}
+of Section~\ref{nc:sub:cited}\textup{)} in place of \textup{(L1)} and \textup{(L2)}, and
+it uses neither the nine certified cyclotomic values nor any other computation.
+
+\emph{The inequality.} For every CM field $K$ of degree $2g$,
+\begin{equation}\label{qr:eq:shortgap}
+   c_K^2\ \ge\ \frac{(48/\pi^2)^g}{\pi\,w}\;T\,J,\qquad
+   T=\prod_{\fp\in\Ram}t'(\fp)\ \ge1,\qquad
+   J=\frac{\zeta(2)^g}{\zeta_F(2)}\,E_{\mathrm{in}}\ \ge1 ,
+\end{equation}
+with $t'(\fp)$ as in Lemma~\ref{qr:lem:52}. Indeed, Lemma~\ref{qr:lem:52} can be
+sharpened to $h^-\ge Q\,2^{r-1}$: if $Q=2$ there is a unit $\varepsilon$ of $K$ outside
+$\mu_KU$, and $N(\varepsilon)=\varepsilon\bar\varepsilon\in U$ is not a square in $U$
+\textup{(}if $N(\varepsilon)=u^2$ then $\varepsilon/u$ has absolute value $1$ at every
+embedding, so it is a root of unity\textup{)}; hence
+$[U:U\cap N(K^\times)]\le2^g/Q$ in \textup{(Ch)}. So
+$T'(K)=4\cdot2^{-r}h^-T\ge2QT$, and the unit index cancels in
+Lemma~\ref{qr:lem:51}. By Lemma~\ref{nc:lem:residue} for the totally real field $F$,
+$\rho_F\le2\sqrt{d_F}\,\zeta_F(2)/\pi^g$, that is,
+$\sqrt{d_F}/\rho_F\ge\pi^g/(2\zeta_F(2))$. Substituting both in
+Lemma~\ref{qr:lem:51} and using $\zeta(2)=\pi^2/6$,
+\[
+  c_K^2\ \ge\ \frac{2T}{w}\cdot\frac1\pi\Big(\frac8\pi\Big)^g\cdot
+  \frac{\pi^g}{2\,\zeta_F(2)}\cdot E_{\mathrm{in}}
+  =\frac{8^g\,T\,E_{\mathrm{in}}}{\pi\,w\,\zeta_F(2)}
+  =\frac{(48/\pi^2)^g}{\pi\,w}\,T\,J .
+\]
+Here $T\ge1$ because every $t'(\fp)\ge3\sqrt3/4>1$, and $J\ge1$ because the Euler
+factor of $\zeta_F(2)$ at a rational prime $p$ is at most $(1-p^{-2})^{-g}$. More
+precisely, when $g=2$ the factor of $\zeta(2)^2/\zeta_F(2)$ at $p$ is $p^2/(p^2-1)$ if
+$p$ ramifies in $F$, $(p^2+1)/(p^2-1)$ if $p$ is inert, and $1$ if $p$ splits.
+
+\emph{The cases.} Recall that $w$ is even, $\varphi(w)\mid2g$, and $K=\Q(\zeta_w)$ if
+$\varphi(w)=2g$; and $48/\pi^2=4.8634\ldots$\,.
+For $g=1$ and $K\ne\Q(\sqrt{-3}),\Q(i)$ the proof of Theorem~\ref{qr:thm:C} gives
+$c_K^2\ge1.2510$ directly. For $g=3$ one has $w\le18$ and \eqref{qr:eq:shortgap} gives
+$c_K^2\ge115.03/(18\pi)>2.03$. For $g=4$, $w\le30$ and $c_K^2\ge559.4/(30\pi)>5.93$. For
+$g\ge5$, $w\le2\varphi(w)^2\le8g^2$ and $c_K^2\ge(48/\pi^2)^g/(8\pi g^2)$, which is
+greater than $4.33$ at $g=5$ and increases with $g$, since
+$(48/\pi^2)\,g^2/(g+1)^2>1$. For $g=2$, $(48/\pi^2)^2/\pi=7.5289\ldots$ and
+$w\in\{2,4,6,8,10,12\}$:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$w$ & $F$ & lower bound for $J$ & lower bound for $c_K^2$\\
+\midrule
+$2,4,6$ & any & $1$ & $7.5289/6>1.254$\\
+$8$ & $\Q(\sqrt2)$ & $\frac43$ \ ($2$ ramified) & $7.5289\cdot\frac43/8>1.254$\\
+$10$ & $\Q(\sqrt5)$ & $\frac53$ \ ($2$ inert) & $7.5289\cdot\frac53/10>1.254$\\
+$12$ & $\Q(\sqrt3)$ & $\frac43\cdot\frac98\cdot\frac{26}{24}$ \ ($2,3$ ramified, $5$ inert)
+ & $7.5289\cdot1.625/12>1.019$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last three rows $K=\Q(\zeta_w)$. So $c_K>1>\csq$ for every CM field other than
+$\Q(\sqrt{-3})$ and $\Q(i)$. This argument does not give the bound $1.066$ of
+Theorem~\ref{qr:thm:C} when $g=2$ and $w=12$, and it does not attempt the numerical
+ranking of Section~\ref{qr:sub:values}.
+\end{remark}
+
 \subsection{Values of \texorpdfstring{$c_K$}{cK}}\label{qr:sub:values}
 
 Table~\ref{qr:tab:cK} lists $c_K$ for some CM fields, by two methods. The column
@@ -1884,7 +2089,8 @@ $\Q(\zeta_{20})$; $\Q(\zeta_{16})$ & 8 & 2000; 2048 & 0; 1 & 20; 16 & -- & -- & 
 The two methods agree to between $0.2\%$ and $1.5\%$ at $n=10^6$ for the seven quartic
 CM fields that were enumerated, including cases with $r=0$ and $r=2$, which test the
 factor $2^{1-r}$. The quadratic rows show the known slow drift in $1/\log n$: the
-triangular lattice has $0.7383$ at $n=10^6$ against the limit $0.7045$. A scan of the
+triangular lattice has $0.7383$ at $n=10^6$ against the limit $\ctri=0.70449\ldots$\,.
+A scan of the
 $4496$ quartic CM fields $\Q\big(\sqrt{-(a\pm\sqrt{a^2-4b})/2}\big)$ with $1\le a\le40$
 found no value below $c_{\Q(\zeta_{12})}=1.5513$, and among $3898$ sextic CM fields over
 the totally real cubic fields with $d_F\le3000$ the smallest value is
@@ -2353,10 +2559,17 @@ Theorem~\ref{qr:thm:A} it has no rate. (2) For $V=\emptyset$ the theorem is
 Theorem~\ref{qr:thm:A}. (3) A consequence, which is not used in this paper: for a
 nonzero integral ideal $\fm$ of $F$ and a set $A$ of residue classes of $\fa$ modulo
 $\fm\fa$, the subset $S_R=\{z\in M(\fa,R):z\bmod\fm\fa\in A\}$ of a model set has
-$D(S_R)\ge(1-o(1))\,c_K\,|S_R|/\sqrt{\log|S_R|}$ as $\prod_jR_j\to\infty$. This follows
-from the theorem and the norm Kneser inequality (Theorem~\ref{cm:thm:NK}); it is the
-special case of Theorem~\ref{cm:thm:main} for periodic sets, and historically it came
-first.
+$D(S_R)\ge(1-o(1))\,c_K\,|S_R|/\sqrt{\log|S_R|}$ as $\prod_jR_j\to\infty$. This is the
+special case of Theorem~\ref{cm:thm:main} for periodic sets. A direct proof from the
+theorem and the norm Kneser inequality (Theorem~\ref{cm:thm:NK}) needs in addition a
+local--global statement: outside an exceptional set of norms $\delta$ of relative size
+$o(1)$, every tuple of residue classes modulo $\fm\fa$ that contains local solutions of
+$N_{K/F}(z)=\delta$ at the primes dividing $\fm$ contains a solution $z\in\fa$. That
+statement is false for all $\delta\in B(X)$ without the restriction to norms (for
+$K=\Q(i)$, $\fm=(5)$, take $\delta\equiv3\pmod 9$ and $\delta\equiv1\pmod5$); we do not
+use it and do not prove it here. Theorem~\ref{qr:thm:PCM} itself concerns only the
+elements $\nu$ that are norms, and makes no assertion about residue classes of
+solutions.
 \end{remark}
 \section{The constants \texorpdfstring{$\kappa_K$}{kappa K} and dense subsets of model sets}
 \label{qr:sec:dense}
@@ -2430,24 +2643,29 @@ fails for every $\kappa>\kappa_{K_0}$. In particular Theorem~\ref{qr:thm:introA}
 Let $\fa$, $\delta'$ and $\kappa<\kappa_{K_0}$ be given, and put
 $\tau_0=1-\kappa/\kappa_{K_0}$.
 
-\emph{$K_0$ is a CM field of degree $2g$.} The radii are equal at conjugate embeddings,
-so $\prod_\sigma R_\sigma=\prod_{j\le g}R_j^2$ in the notation of
-Section~\ref{qr:sec:modelsets}. Theorem~\ref{cm:thm:main} of Part~III states the
-conclusion $D(S)\ge(1-\tau_0)c_{K_0}|S|/\sqrt{\log|S|}$ for all
-$S\subseteq M(\fa,R)$ with
-$|S|\ge\max\big(n_1,\delta\,(2\pi)^g\prod_jR_j^2/(\sqrt{|d_{K_0}|}\,N\fa)\big)$; apply it
-with $\delta=\delta'\sqrt{|d_{K_0}|}/(2\pi)^g$. (This deduction is
-Corollary~\ref{cm:cor:MSstar}.)
-
-\emph{$K_0$ is not CM.} Theorem~\ref{nc:thm:main} of Part~IV states the conclusion
+\emph{The lower bound, every signature.} Theorem~\ref{nc:thm:main} of Part~IV is stated
+for every signature $(e,l,s)$, the CM case $l=s=0$ included. It gives the conclusion
 $D(S)\ge(1-\tau_0)\kappa_{K_0}|S|/\sqrt{\log|S|}$ for all $S\subseteq M(\fa,R)$ with
 $|S|\ge\max(n_1,\delta\,\vol\mathsf B(R)/\operatorname{covol}(\fa))$, where
 $\mathsf B(R)$ is the window in $K_0\otimes\R$. Here
 $\vol\mathsf B(R)=\pi^{e+2s}4^l\prod_\sigma R_\sigma$ (a disc at each Euclidean place,
 two intervals at each Lorentzian place, two discs at each complex place) and
 $\operatorname{covol}(\fa)=2^{-e-2s}\sqrt{|d_{K_0}|}\,N\fa$. Apply the theorem with
-$\delta=\delta'\sqrt{|d_{K_0}|}\,(2\pi)^{-e-2s}4^{-l}$. (This deduction is part of
-Corollary~\ref{nc:cor:MSstar}.)
+$\delta=\delta'\sqrt{|d_{K_0}|}\,(2\pi)^{-e-2s}4^{-l}$. (For fields that are not CM this
+deduction is part of Corollary~\ref{nc:cor:MSstar}.)
+
+\emph{CM fields, a second proof.} Let $K_0$ be a CM field of degree $2g$. The radii are
+equal at conjugate embeddings, so $\prod_\sigma R_\sigma=\prod_{j\le g}R_j^2$ in the
+notation of Section~\ref{qr:sec:modelsets}, and the conversion above reads
+$\delta=\delta'\sqrt{|d_{K_0}|}/(2\pi)^g$. Theorem~\ref{cm:thm:main} of Part~III states
+the same conclusion, $D(S)\ge(1-\tau_0)c_{K_0}|S|/\sqrt{\log|S|}$ for all
+$S\subseteq M(\fa,R)$ with
+$|S|\ge\max\big(n_1,\delta\,(2\pi)^g\prod_jR_j^2/(\sqrt{|d_{K_0}|}\,N\fa)\big)$
+(Corollary~\ref{cm:cor:MSstar}). Its proof takes Theorems~\ref{qr:thm:A}
+and~\ref{qr:thm:PCM}(a) as inputs; the proof of Theorem~\ref{nc:thm:main} does not use
+Theorem~\ref{qr:thm:PCM} (Section~\ref{qr:sub:depends}). The lower bound for CM fields
+is thus proved twice, and the present theorem does not depend on
+Section~\ref{qr:sub:EQ}.
 
 \emph{Sharpness.} Let $\kappa>\kappa_{K_0}$ and take $\fa=\cO_{K_0}$ and all radii equal
 to $\varrho\to\infty$. If $K_0$ is CM, then by Theorem~\ref{qr:thm:B}(a) the set
@@ -2472,7 +2690,8 @@ every $\kappa_0<\csq$ and every CM field $K_0\ne\Q(\sqrt{-3})$.
 \end{corollary}
 \begin{proof}
 The first sentence is a case of Theorem~\ref{qr:thm:MSall}, and
-$c_{K_0}\ge\csq$ for every CM field $K_0\ne\Q(\sqrt{-3})$ by Theorem~\ref{qr:thm:C}.
+$c_{K_0}\ge\csq$ for every CM field $K_0\ne\Q(\sqrt{-3})$ by Theorem~\ref{qr:thm:C}, or
+by Remark~\ref{qr:rem:shortgap}.
 \end{proof}
 
 \begin{remark}[The two quadratic fields]\label{qr:rem:quadraticMS}
@@ -2514,7 +2733,11 @@ $\kappa_K=\frac2\pi\sqrt3\,\sqrt{E/(3\sqrt3)}=\frac{2\sqrt3}{\pi}\cdot
 2^{-1/2}3^{-1/4}\prod_{p\equiv2\,(3)}(1-p^{-2})^{-1/2}$. For $K=\Q(i)$: $N\fd=4$, $r=1$,
 $L(1,\chi)=\pi/4$, $E=2\prod_{p\equiv3\,(4)}(1-p^{-2})^{-1}$, and
 $\kappa_K=\frac2\pi\cdot2\cdot\sqrt{E/4}=\frac4\pi\cdot2^{-1/2}\prod_{p\equiv3\,(4)}
-(1-p^{-2})^{-1/2}$. The numerical values are $0.704498\ldots$ and $0.973039\ldots$\,.
+(1-p^{-2})^{-1/2}$. The numerical values are $0.704498\ldots$ and $0.973039\ldots$\,;
+the enclosures \eqref{qr:eq:enclosures} are certified by the script
+\texttt{anc/constants.py}, which bounds the two Euler products over $p\le10^7$ in
+integer arithmetic with outward rounding and the omitted factors by
+$\prod_{j>N}(1-j^{-2})^{-1}=(N+1)/N$.
 (b) is Theorem~\ref{qr:thm:C}. (c) is Theorem~\ref{nc:thm:kappa} of Part~IV.
 \end{proof}
 
@@ -2565,7 +2788,9 @@ $K(P)=K(S)\subseteq K_0$ and $\varphi(P)\subset K_0$. The field $K_0$ is stable 
 conjugation by the definition of a box. It is not real: $\varphi(S)\subset K_0$, and
 $S$ is not collinear, since a collinear set of $|S|$ points has at least
 $|S|-1>D(P)$ distances for large $n$. By the Hermite--Minkowski theorem $K_0$ belongs to
-a finite set $\cL(T_*)$ of fields, because $\log|\disc K_0|\le T_*$.
+a finite set $\cL(T_*)$ of subfields of $\C$, because $\log|\disc K_0|\le T_*$: there
+are finitely many number fields of bounded discriminant, and each has finitely many
+embeddings in $\C$. The set $\cL(T_*)$ is determined before $n$ is taken large.
 
 \emph{The box set is a dense subset of a model set.} By Lemma~\ref{qr:lem:boxMS}, with
 $M=\operatorname{lcm}(1,\dots,\lfloor e^{T_*}\rfloor)\le\exp(1.04\,e^{T_*})$,
@@ -2577,7 +2802,10 @@ $\fa_1=M^{-1}\fa$ and $d=[K_0:\Q]$,
 Since $d\le(\log T_*)^3$, the number $\delta'$ is bounded below in terms of $T_*$ alone.
 The ideal class of $\fa_1$ is one of the $h_{K_0}$ classes of a field $K_0\in\cL(T_*)$.
 Let $n_1^*$ be the maximum of the numbers $n_1(K_0,[\fa_1],\delta',\kappa_0)$ of
-$\mathrm{MS}^*(K_0,\kappa_0)$ over these finitely many data.
+$\mathrm{MS}^*(K_0,\kappa_0)$ over these finitely many data: the fields of $\cL(T_*)$
+other than $\Q(\sqrt{-3})$ that are not real, their ideal classes, and the finitely many
+values of $\delta'=e^{-T_*}M^{-d}$, $d\le(\log T_*)^3$ (a smaller $\delta'$ is a weaker
+hypothesis on $S$, so one may also take the smallest of them).
 
 \emph{Contradiction unless $K_0=\Q(\sqrt{-3})$.} Suppose $K_0\ne\Q(\sqrt{-3})$ and
 $n\ge\max(n_0',\,n_1^*/((1-s)c_0))$, so that $|S|\ge n_1^*$. By
@@ -2628,14 +2856,16 @@ $c<c_0\kappa_0$ and apply Remark~\ref{qr:rem:mainremarks}(3) with $\mathcal F$ t
 of CM fields other than $\Q(\sqrt{-3})$.
 \end{proof}
 
-Corollary~\ref{qr:cor:CMcase} uses only Part~III and
-Section~\ref{qr:sec:modelsets}, and for the weaker conclusion $K(P)\ne\Q(i)$, with
-$\mathcal F=\{\Q(i)\}$, only Part~II (Remark~\ref{qr:rem:quadraticMS}). The next theorem
-uses Part~IV as well and has no exceptional fields. It is
-Theorem~\ref{qr:thm:introC}.
+Corollary~\ref{qr:cor:CMcase} can be obtained from Part~III and
+Section~\ref{qr:sec:modelsets} alone, and the weaker conclusion $K(P)\ne\Q(i)$, with
+$\mathcal F=\{\Q(i)\}$, from Part~II alone (Remark~\ref{qr:rem:quadraticMS}). The next
+theorem has no exceptional fields; it uses Theorem~\ref{nc:thm:main} of Part~IV for all
+fields, through Theorem~\ref{qr:thm:MSall}. It is Theorem~\ref{qr:thm:introC}.
 
 \begin{theorem}[Theorem C]\label{qr:thm:headline}
-Assume Hypothesis~\ref{qr:hyp:P}, and let $c<0.8757$. There is $n_0=n_0(c)$ such that
+Assume Hypothesis~\ref{qr:hyp:P}, and let $c<0.9\,\csq$ \textup{(}by
+\eqref{qr:eq:enclosures}, $0.9\,\csq=0.87573\ldots$\,, so every $c\le0.8757$ is
+allowed\textup{)}. There is $n_0=n_0(c)$ such that
 every planar set $P$ with $n\ge n_0$ points and
 \[
    D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}
@@ -2643,7 +2873,7 @@ every planar set $P$ with $n\ge n_0$ points and
 has $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ is similar to a subset of the triangular
 lattice $\Z[\omega]$.
 
-Moreover, let $c'$ be any number with $c/\csq<c'<0.9$. There are constants $T_*$ and $C$,
+Moreover, let $c'$ be any number with $c'<0.9$. There are constants $T_*$ and $C$,
 depending only on $c$ and $c'$, such that for $n\ge n_0(c,c')$ there are a similarity
 $\varphi$ with $\varphi(P)\subset\Q(\omega)$, an integer $1\le M\le\exp(1.04\,e^{T_*})$
 and a subset $S\subseteq P$ with $|S|\ge c'n$ for which $\varphi(S)$ lies in a disc of
@@ -2653,11 +2883,23 @@ $1\le m\le C\,n^2$. The thresholds are not effective.
 \end{theorem}
 
 \begin{proof}
-We have $0.9\,\csq=0.87573\ldots>0.8757$, and we may assume $c>0$. Choose $c_0<0.9$ and
-$\kappa_0<\csq$ with $c<c_0\kappa_0$, then $\theta<1$ with $c<c_0\theta$, and
-$c_1\in(c,1)$. By Hypothesis~\ref{qr:hyp:P} there are $\delta_0$, $C_0$, $T_\theta$ and
+We may assume $c>0$. \emph{The constants.} Since $c<0.9\,\csq$ and $\csq<1$ we can
+choose, in this order, numbers $\kappa_0$, $\alpha$, $c_0$, $\theta$, $c_1$ with
+\begin{equation}\label{qr:eq:constants}
+   \kappa_0<\csq,\qquad \frac{c}{\kappa_0}<\alpha<c_0<0.9,\qquad
+   \frac c\alpha<\theta<1,\qquad c<c_1<1 ,
+\end{equation}
+so that $c<\alpha\min(\theta,\kappa_0)$. \textup{(}For instance, for every
+$c\le0.8755$: $\kappa_0=0.9730$, $\alpha=0.89995$, $c_0=0.89999$, $\theta=0.99$,
+$c_1=0.95$, since $0.9730\cdot0.89995=0.87565\ldots$\,.\textup{)} By
+Hypothesis~\ref{qr:hyp:P} there are $\delta_0$, $C_0$, $T_\theta$ and
 $\delta<\delta_0/3$ such that \textup{(A)}, \textup{(B$'[c_1,c_0,\delta]$)} and
-\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} hold. The statement
+\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} hold. Put $s=1-\alpha/c_0\in(0,1)$, so that
+$(1-s)c_0=\alpha$, $s\le1-c/(\theta c_0)$ and $c<\kappa_0(1-s)c_0$; this $s$ is an
+admissible choice in the proof of Theorem~\ref{qr:thm:main}. After the constants, the
+number $T_*$ is chosen \textup{(}in Theorem~\ref{qr:thm:B2}, in terms of $s$, $C_0$,
+$T_\theta$\textup{)}, then the finite list $\cL(T_*)$ of fields and the thresholds of
+$\mathrm{MS}^*$ for them, and only then is $n$ taken large. The statement
 $\mathrm{MS}^*(\kappa_0)$ holds: for every number field $K_0\subset\C$ that is stable
 under conjugation, not real and different from $\Q(\sqrt{-3})$ we have
 $\kappa_{K_0}\ge\csq>\kappa_0$ by Theorem~\ref{qr:thm:gap}, and then
@@ -2665,12 +2907,14 @@ $\mathrm{MS}^*(K_0,\kappa_0)$ holds by Theorem~\ref{qr:thm:MSall}. So all hypoth
 Theorem~\ref{qr:thm:main} hold, with $0<c\le\min(c_1,1)$ and
 $c<c_0\min(\theta,\kappa_0)$, and its item~1 is the first assertion.
 
-\emph{The second paragraph.} Let $c/\csq<c'<0.9$. Make the choices above more
-specifically: $c_0\in(c',0.9)$; $\kappa_0<\csq$ with $c<\kappa_0c'$, which is possible
-because $c/c'<\csq$, and then also $c<c_0\kappa_0$; $\theta<1$ with $c\le\theta c'$; and
-$c_1\in(c,1)$. Put $s=1-c'/c_0\in(0,1)$. Then $s\le1-c/(\theta c_0)$ and
-$c<\kappa_0(1-s)c_0$, so $s$ is an admissible choice in the proof of
-Theorem~\ref{qr:thm:main}, and $(1-s)c_0=c'$. Items 2 and 3 of that theorem, with this
+\emph{The second paragraph.} Let $c'<0.9$. Make the choices
+\eqref{qr:eq:constants} with the additional requirement $\alpha>c'$, that is,
+\[
+   \max\Bigl(c',\frac c{\kappa_0}\Bigr)<\alpha<c_0<0.9 ,
+\]
+which is possible because $c/\kappa_0<0.9$ for $\kappa_0<\csq$ close to $\csq$. With
+$s=1-\alpha/c_0$ as above, the set $S$ of Theorem~\ref{qr:thm:main} has
+$|S|\ge(1-s)c_0n=\alpha n\ge c'n$. Items 2 and 3 of that theorem, with this
 $s$ and with $C$ the larger of the constants that occur, are the assertion. In item~3
 the integer is $m=m_1M$, where $m_1\le8^de^{(6d+5)T_*}n^2$ is the integer of
 Theorem~\ref{qr:thm:B2}, item~3, with $d=2$: after the normalisation
@@ -2681,15 +2925,15 @@ $\frac1M\Z[\omega]$, and $m_1(\varphi(x)-\varphi(s_1))\in\Z[\omega]$.
 \begin{remark}[The numbers]\label{qr:rem:thresholds}
 (1) The proof needs $c<c_0\kappa_0$ with $c_0<0.9$ and $\kappa_0$ below the constants
 $\kappa_K$ of all fields other than $\Q(\sqrt{-3})$. The smallest of these is
-$\csq=0.97303\ldots$\,, so the admissible range is $c<0.9\,\csq=0.87573\ldots$\,, and
-``$c<0.8757$'' is this range with the bound rounded down. The number $0.9$ is a reading
+$\csq=0.97303\ldots$\,, so the admissible range is $c<0.9\,\csq=0.87573\ldots$\,; it
+contains every $c\le0.8757$. The number $0.9$ is a reading
 of \cite{Price} (Remark~\ref{qr:rem:readings}(b)). The number $\theta$ is not binding,
 since every $\theta<1$ is allowed. The binding field is $\Q(i)$; the fields that are not
 CM play no role in the constant, but they must be excluded, and this needs
 $\kappa_K\ge\csq$ for them, which Theorem~\ref{qr:thm:gap}(c) gives with a margin of a
 factor $1.38$ in $\kappa_K^2$.
 
-(2) For $c<0.9\,\ctri=0.634$ the theorem is true and, by Remark~\ref{qr:rem:lower},
+(2) For $c<0.9\,\ctri=0.63404\ldots$ the theorem is true and, by Remark~\ref{qr:rem:lower},
 empty for large $n$. For $K_0=\Q(\sqrt{-3})$ the proof yields no contradiction, as it
 must be: discs of $\Z[\omega]$ satisfy the hypothesis for every $c>\ctri$.
 
@@ -2707,9 +2951,9 @@ Assume Hypothesis~\ref{qr:hyp:P}. Then for every $\varepsilon>0$ every sufficien
 large planar set has
 \[
    D(P)\ \ge\ (0.9\,\ctri-\varepsilon)\,\frac{n}{\sqrt{\log n}},\qquad
-   0.9\,\ctri=0.634\ldots .
+   0.9\,\ctri=0.63404\ldots .
 \]
-Indeed, fix $c$ with $0.9\,\ctri<c<0.8757$, and let $c'<0.9$ with $c'>c/\csq$ be given.
+Indeed, fix $c$ with $0.9\,\ctri<c<0.9\,\csq$, and let $c'<0.9$ be given.
 If $D(P)>c\,n/\sqrt{\log 2n}$ there is nothing to prove for large $n$. Otherwise the
 proof of Theorem~\ref{qr:thm:headline} gives a subset $S$ with $|S|\ge c'n$ and
 $|S|\ge\delta'\prod_\sigma R_\sigma/N\fa_1$ inside a model set $M(\fa_1,R)$ of
@@ -2831,7 +3075,7 @@ $|\varphi(z)|\le M_\varepsilon\sqrt n$. A disc of radius $\varrho\ge1$ contains 
 $9\varrho^2$ points of $\Z[\omega]$ (the open discs of radius $\frac12$ about them are
 disjoint and lie in the disc of radius $\varrho+\frac12\le\frac32\varrho$; compare
 areas), so $C=9M_\varepsilon^2$ serves, with
-$M_\varepsilon=M_\varepsilon(\max(c,1))$.
+$M_\varepsilon=M_\varepsilon(\max(c,1))$, which we may assume to be at least $1$.
 
 \emph{Sharpness.} The set $P_\varrho$ has $n=\pi\varrho^2+O(\varrho)$ points, and its
 squared distances are the positive integers up to $4\varrho^2$ that are sums of two
@@ -2935,9 +3179,11 @@ $1/\ctri=1.41944\ldots$\,.
 \begin{proposition}[Large sets with at most $k$ distances have few distances]
 \label{qr:prop:applies}
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
-\item $g(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$ as $k\to\infty$.
-\item Fix $\vartheta>0$. Every planar set $P$ with $D(P)\le k$ and
-$n=|P|\ge\vartheta\,g(k)$ points satisfies
+\item $g_\le(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$ as $k\to\infty$.
+\item Fix $\vartheta>0$, and let $\gamma(k)$ be a function with
+$k+1\le\gamma(k)$ and $\gamma(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$, for instance
+$\gamma=g_\le$. Every planar set $P$ with $D(P)\le k$ and
+$n=|P|\ge\vartheta\,\gamma(k)$ points satisfies
 \[
    D(P)\ \le\ \Bigl(\frac{\ctri}{\vartheta}+o(1)\Bigr)\frac{n}{\sqrt{\log 2n}},
 \]
@@ -2949,54 +3195,68 @@ $n\ge\vartheta(k+1)$.
 (a) Let $x_k$ be the largest integer with $B(x_k)\le k$ and $\varrho=\sqrt{x_k}/2$. The
 disc $\{z\in\Z[\omega]:|z|\le\varrho\}$ has $(2\pi/\sqrt3)\varrho^2+O(\varrho)$ points,
 and its squared distances are Loeschian numbers not exceeding $4\varrho^2=x_k$. So it
-has at most $k$ distances, and $g(k)\ge(\pi/(2\sqrt3))\,x_k(1+o(1))$. Since
+has at most $k$ distances, and $g_\le(k)\ge(\pi/(2\sqrt3))\,x_k(1+o(1))$. Since
 $B(x_k+1)>k$, Bernays's theorem gives $x_k\ge(1/C_3-o(1))\,k\sqrt{\log x_k}$ and
 $\log x_k\sim\log k$. (The construction and the constant are those of
 \cite[Section~4.3]{balaji}.)
 
-(b) First $g(k)\ge k+1$, because $k+1$ equally spaced points on a line have $k$
-distances; so $n\ge\vartheta(k+1)$. From $n\ge\vartheta g(k)$ and (a),
-$D(P)\le k\le(\ctri/\vartheta+o(1))\,n/\sqrt{\log k}$. On the other side
-$k\ge D(P)\ge c'\,n/\log n$ by the theorem of Guth and Katz \cite{guth-katz}, so
-$n\le C\,k\log k$. Therefore $\log n=\log k+O(\log\log k)$, with constants depending on
-$\vartheta$ only, and $\sqrt{\log k}/\sqrt{\log 2n}\to1$ uniformly.
+(b) First $g_\le(k)\ge k+1$, because $k+1$ equally spaced points on a line have $k$
+distances; so $\gamma=g_\le$ is admissible by (a), and $n\ge\vartheta(k+1)$ for every
+admissible $\gamma$. The function $t\mapsto\sqrt{\log(2t)}/t$ is decreasing for
+$t\ge1$, hence
+\[
+   \frac{D(P)\sqrt{\log 2n}}{n}\ \le\ \frac{k\sqrt{\log 2n}}{n}\ \le\
+   \frac{k\sqrt{\log(2m)}}{m}\qquad\text{for every real }m\text{ with }1\le m\le n .
+\]
+By the hypothesis on $\gamma$ there are numbers $\epsilon_k\to0$, depending on $\gamma$
+and $\vartheta$ only, such that $n\ge\vartheta\,\gamma(k)\ge m(k):=
+(\vartheta/\ctri-\epsilon_k)\,k\sqrt{\log k}$, and $m(k)\ge1$ for large $k$. Take
+$m=m(k)$. Then $\log(2m)=\log k+O(\log\log k)$, and the right-hand side is
+$(\ctri/\vartheta+o(1))\sqrt{\log(2m)/\log k}=\ctri/\vartheta+o(1)$. The bound depends
+on $k$, $\gamma$ and $\vartheta$ only, so it is uniform in $P$. \textup{(}An earlier form of this
+proof bounded $n$ from above by the theorem of Guth and Katz; as the referee report
+\cite{chatgpt-report} observed, the monotonicity makes this unnecessary.\textup{)}
 \end{proof}
 
 The convergence in (a) is slow. For discs of $\Z[\omega]$ the ratio
 $D\sqrt{\log n}/n$ is $0.795$, $0.789$, $0.772$, $0.766$ at $n=367$, $1075$, $3259$,
-$5815$, and $0.738$ at $n=10^6$, against the limit $0.7045$; for discs of $\Z[i]$ the
-limit is $0.9730$ and the value at $n=10^6$ is $1.014$.
+$5815$, and $0.738$ at $n=10^6$, against the limit $\ctri=0.70449\ldots$\,; for discs of
+$\Z[i]$ the limit is $\csq=0.97303\ldots$ and the value at $n=10^6$ is $1.014$.
 
-\begin{corollary}[Large sets with $g(k)$ points]\label{qr:cor:extremizers}
+\begin{corollary}[Large sets with $g_\le(k)$ points]\label{qr:cor:extremizers}
 Assume Hypothesis~\ref{qr:hyp:G} and let $\vartheta>\ctri/\csq=0.72401\ldots$\,; or
-assume Hypothesis~\ref{qr:hyp:P} and let $\vartheta\ge0.805$. There is
+assume Hypothesis~\ref{qr:hyp:P} and let
+$\vartheta>\ctri/(0.9\,\csq)=0.80446\ldots$\,, for instance $\vartheta\ge0.805$. There is
 $k_0=k_0(\vartheta)$ such that for every $k\ge k_0$ every planar set $P$ with at most $k$
-distinct distances and at least $\vartheta\,g(k)$ points has $K(P)=\Q(\sqrt{-3})$, that
-is, is similar to a subset of the triangular lattice $\Z[\omega]$. In particular this
-holds for the sets with at most $k$ distances and $g(k)$ points, and $g(k)$ is attained
-by a subset of $\Z[\omega]$. The threshold is not effective.
+distinct distances and at least $\vartheta\,g_\le(k)$ points has $K(P)=\Q(\sqrt{-3})$,
+that is, is similar to a subset of the triangular lattice $\Z[\omega]$. In particular
+this holds for the sets with at most $k$ distances and $g_\le(k)$ points, and
+$g_\le(k)$ is attained by a subset of $\Z[\omega]$. The threshold is not effective.
 \end{corollary}
 \begin{proof}
 On Hypothesis~\ref{qr:hyp:G} fix $c$ with $\ctri/\vartheta<c<\csq$; on
-Hypothesis~\ref{qr:hyp:P} put $c=0.8755$ and note that $\ctri/\vartheta\le
-0.704499/0.805<0.8752$. By Proposition~\ref{qr:prop:applies}(b) there is $k_1$ such that
+Hypothesis~\ref{qr:hyp:P} fix $c$ with $\ctri/\vartheta<c<0.9\,\csq$ \textup{(}for
+$\vartheta\ge0.805$ one can take $c=0.8755$, since by \eqref{qr:eq:enclosures}
+$\ctri/0.805<0.87516$ and $0.9\,\csq>0.87573$\textup{)}. By
+Proposition~\ref{qr:prop:applies}(b) with $\gamma=g_\le$ there is $k_1$ such that
 for $k\ge k_1$ every such $P$ has $D(P)\le c\,n/\sqrt{\log 2n}$. Let $n_0=n_0(c)$ be the
 threshold of Theorem~\ref{qr:thm:goelmain}, respectively of
 Theorem~\ref{qr:thm:headline}, and let $k_0\ge k_1$ be such that
 $\vartheta(k_0+1)\ge n_0$. For $k\ge k_0$ the set $P$ has $n\ge\vartheta(k+1)\ge n_0$
 points, and that theorem gives $K(P)=\Q(\sqrt{-3})$. A set with at most $k$ distances
-and $g(k)$ points exists, and it is similar to a subset of $\Z[\omega]$, with the same
+and $g_\le(k)$ points exists, and it is similar to a subset of $\Z[\omega]$, with the same
 number of points and of distances.
 \end{proof}
 
 Erd\H{o}s and Fishburn consider sets with exactly $k$ distances. We do not know that
-$g$ is strictly increasing, so $g_=(k)$ could be smaller than $g(k)$ for some $k$, and
+$g_\le$ is strictly increasing, so $g_=(k)$ could be smaller than $g_\le(k)$ for some
+$k$, and
 then Corollary~\ref{qr:cor:extremizers} would not cover the sets with exactly $k$
 distances and $g_=(k)$ points. The next lemma closes this gap. It is unconditional. Let
 $g^\Lambda_=(k)$ be the largest size of a subset of $\Z[\omega]$ with exactly $k$
 distinct distances. Both $g_=(k)$ and $g^\Lambda_=(k)$ are defined for every $k\ge1$,
 since $k+1$ equally spaced points on a line of the lattice have exactly $k$ distances;
-so $g(k)\ge g_=(k)\ge g^\Lambda_=(k)\ge k+1$.
+so $g_\le(k)\ge g_=(k)\ge g^\Lambda_=(k)\ge k+1$.
 
 \begin{lemma}[Subsets of the triangular lattice with exactly $k$ distances]
 \label{qr:lem:exactk}
@@ -3125,11 +3385,15 @@ The truncation of the disc in the direction of the real axis is what makes Step 
 possible: a point just outside a full disc is far from many points near the opposite
 end of the disc, and adding it creates up to about $\sqrt r$ new distances at once; a
 point on the real axis outside the truncated disc is far from none of its points. The
-lemma does not show that $g$ or $g_=$ is strictly increasing.
+lemma does not show that $g_\le$ or $g_=$ is strictly increasing, and it does not show
+that $g_=(k)=g_\le(k)$; it bridges the two extremal problems only to first order, which
+is what Corollary~\ref{qr:cor:exactk} needs. No eventual strict increase of either
+function is used.
 
 \begin{corollary}[Corollary E]\label{qr:cor:exactk}
 Assume Hypothesis~\ref{qr:hyp:G} and let $\vartheta>\ctri/\csq=0.72401\ldots$\,; or
-assume Hypothesis~\ref{qr:hyp:P} and let $\vartheta\ge0.805$. There is
+assume Hypothesis~\ref{qr:hyp:P} and let
+$\vartheta>\ctri/(0.9\,\csq)=0.80446\ldots$\,, for instance $\vartheta\ge0.805$. There is
 $k_0=k_0(\vartheta)$ such that for every $k\ge k_0$ every planar set $P$ with at most $k$
 distinct distances and at least $\vartheta\,g_=(k)$ points has $K(P)=\Q(\sqrt{-3})$, that
 is, is similar to a subset of the triangular lattice $\Z[\omega]$. In particular, for
@@ -3137,35 +3401,34 @@ every $k\ge k_0$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
 \item every planar set with exactly $k$ distinct distances and $g_=(k)$ points is
 similar to a subset of the triangular lattice;
-\item every planar set with at most $k$ distinct distances and $g(k)$ points is similar
-to a subset of the triangular lattice;
-\item $g(k)$ and $g_=(k)$ are attained by subsets of the triangular lattice, and
+\item every planar set with at most $k$ distinct distances and $g_\le(k)$ points is
+similar to a subset of the triangular lattice;
+\item $g_\le(k)$ and $g_=(k)$ are attained by subsets of the triangular lattice, and
 $g_=(k)=g^\Lambda_=(k)$.
 \end{enumerate}
 On Hypothesis~\ref{qr:hyp:G} the proportion $\ctri/\csq$ cannot be replaced by a smaller
 one: for every $\vartheta<\ctri/\csq$ and every large $k$ there is a subset of $\Z[i]$
-with at most $k$ distinct distances and at least $\vartheta\,g(k)\ge\vartheta\,g_=(k)$
+with at most $k$ distinct distances and at least
+$\vartheta\,g_\le(k)\ge\vartheta\,g_=(k)$
 points that contains $0$, $1$ and $i$, and so is not similar to a subset of $\Z[\omega]$.
 The threshold $k_0$ is not effective.
 \end{corollary}
 
 \begin{proof}
 The statement for a number $\vartheta>1$ is contained in the statement for
-$\vartheta=1$, so we assume $\vartheta\le1$. Let $P$ have at most $k$ distances and $n=|P|\ge\vartheta\,g_=(k)$ points. By
-Lemma~\ref{qr:lem:exactk}, $g_=(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$, so
-\[
-   D(P)\ \le\ k\ \le\ (\ctri+o(1))\,\frac{g_=(k)}{\sqrt{\log k}}\ \le\
-   \Bigl(\frac{\ctri}{\vartheta}+o(1)\Bigr)\frac{n}{\sqrt{\log k}} .
-\]
-Moreover $n\ge\vartheta\,g_=(k)\ge\vartheta(k+1)$, and $n\le C\,k\log k$ by the theorem
-of Guth and Katz, as in the proof of Proposition~\ref{qr:prop:applies}(b); so
-$\log 2n\sim\log k$ uniformly, and $D(P)\le(\ctri/\vartheta+o(1))\,n/\sqrt{\log 2n}$.
+$\vartheta=1$, so we assume $\vartheta\le1$. Let $P$ have at most $k$ distances and
+$n=|P|\ge\vartheta\,g_=(k)$ points. By Lemma~\ref{qr:lem:exactk},
+$g_=(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$, and $g_=(k)\ge k+1$. So
+Proposition~\ref{qr:prop:applies}(b) applies with $\gamma=g_=$ and gives
+$D(P)\le(\ctri/\vartheta+o(1))\,n/\sqrt{\log 2n}$, uniformly in $P$, and
+$n\ge\vartheta(k+1)$. The theorem of Guth and Katz is not needed.
 From here the proof is that of Corollary~\ref{qr:cor:extremizers}, with the same choice
 of $c$: for $k\ge k_0$ the set $P$ satisfies the hypothesis of
 Theorem~\ref{qr:thm:goelmain}, respectively of Theorem~\ref{qr:thm:headline}, and
 $K(P)=\Q(\sqrt{-3})$.
 
-(i) Such a set has at most $k$ distances and $g_=(k)\ge\vartheta\,g_=(k)$ points. (ii) Such a set has $g(k)\ge g_=(k)$ points. (iii) Sets as in (i)
+(i) Such a set has at most $k$ distances and $g_=(k)\ge\vartheta\,g_=(k)$ points.
+(ii) Such a set has $g_\le(k)\ge g_=(k)$ points. (iii) Sets as in (i)
 and (ii) exist, and their similar copies in $\Z[\omega]$ have the same numbers of points
 and of distances; so $g^\Lambda_=(k)\ge g_=(k)$, and the reverse inequality is trivial.
 
@@ -3175,38 +3438,44 @@ the largest integer with $r_2(y_k)\le k$ and $\varrho=\sqrt{y_k}/2$. As in the p
 Proposition~\ref{qr:prop:applies}(a), the disc $\{z\in\Z[i]:|z|\le\varrho\}$ has at most
 $k$ distances and $(\pi/4)\,y_k(1+o(1))=(\pi/(4b)+o(1))\,k\sqrt{\log k}=
 (1/\csq+o(1))\,k\sqrt{\log k}$ points. On Hypothesis~\ref{qr:hyp:G},
-$g(k)=(1/\ctri+o(1))\,k\sqrt{\log k}$ by Corollary~\ref{qr:cor:sharpconstant}(c). So the
-number of points of this disc is $(\ctri/\csq+o(1))\,g(k)$, which exceeds
-$\vartheta\,g(k)$ for large $k$ if $\vartheta<\ctri/\csq$.
+$g_\le(k)=(1/\ctri+o(1))\,k\sqrt{\log k}$ by
+Corollary~\ref{qr:cor:sharpconstant}(c). So the
+number of points of this disc is $(\ctri/\csq+o(1))\,g_\le(k)$, which exceeds
+$\vartheta\,g_\le(k)$ for large $k$ if $\vartheta<\ctri/\csq$.
 \end{proof}
 
-Corollary~\ref{qr:cor:exactk} is Corollary~\ref{qr:cor:introE}. Since $g_=(k)\le g(k)$,
+Corollary~\ref{qr:cor:exactk} is Corollary~\ref{qr:cor:introE}. Since
+$g_=(k)\le g_\le(k)$,
 it contains Corollary~\ref{qr:cor:extremizers}. With the wording of the conjectures that
 we have from secondary sources (a maximum $k$-distance set is a planar set with exactly
 $k$ distances and the largest possible number of points), statement (i) is the strong
 conjecture of Erd\H{o}s and Fishburn for every $k\ge k_0$, and the weak conjecture
-follows for these $k$, since such sets exist. This should be compared with the original
-paper \cite{erdos-fishburn} before it is relied on.
+follows for these $k$, since such sets exist. The referee report \cite{chatgpt-report}
+confirms from p.~115 of \cite{erdos-fishburn} that the function there is $g_=$; we have
+not seen the paper, and the wording should be compared with it before it is relied on.
 
 \begin{remark}[The proportions]\label{qr:rem:proportions}
 (1) On Hypothesis~\ref{qr:hyp:G} the picture is complete at the level of proportions: a
-set with at most $k$ distances and more than $\ctri/\csq=72.4\%$ of the maximal number
+set with at most $k$ distances and more than the proportion $\ctri/\csq$ (about
+$72.4\%$) of the maximal number
 of points lies in the triangular lattice, and below that proportion sets in the square
 lattice appear. By Corollary~\ref{qr:cor:sharpconstant}(a) and the same argument, a set
-with at most $k$ distances and at least $\vartheta\,g(k)$ points, where
-$\vartheta>\ctri/1.066=0.661$, lies in the triangular lattice or in a square lattice.
-We do not know what happens at the proportion $\ctri/\csq$ itself.
+with at most $k$ distances and at least $\vartheta\,g_\le(k)$ points, where
+$\vartheta>\ctri/1.066=0.6608\ldots$\,, lies in the triangular lattice or in a square
+lattice. We do not know what happens at the proportion $\ctri/\csq$ itself.
 
-(2) On Hypothesis~\ref{qr:hyp:P} the proportion is $\ctri/(0.9\,\csq)=0.80447\ldots$\,,
-which we state as $0.805$. For the corollary to hold on that hypothesis at all one needs
-$\ctri<0.9\,\csq$, and more generally a reading $c_0>\ctri/\csq=0.7241$ in place of
-$0.9$ in Hypothesis~\ref{qr:hyp:P} would suffice for the sets with $g_=(k)$ points.
+(2) On Hypothesis~\ref{qr:hyp:P} the proportion is $\ctri/(0.9\,\csq)=0.80446\ldots$\,,
+so every $\vartheta\ge0.805$ is allowed. For the corollary to hold on that hypothesis
+for the sets with $g_=(k)$ points one needs $\ctri<0.9\,\csq$; more generally a
+retention $c_0$ in \textup{(P2)} with a strict margin over $\ctri/\csq=0.72401\ldots$
+would suffice for these sets, and the claim for $\vartheta=0.805$ needs retention above
+$\ctri/(0.805\,\csq)=0.8994\ldots$\,, together with $\theta$ close enough to $1$.
 
-(3) The asymptotic value of $g(k)$ is determined on
+(3) The asymptotic value of $g_\le(k)$ and of $g_=(k)$ is determined on
 Hypothesis~\ref{qr:hyp:G} (Corollary~\ref{qr:cor:sharpconstant}); on
 Hypothesis~\ref{qr:hyp:P}, Remark~\ref{qr:rem:lower} gives
-$g(k)\le(1/(0.9\,\ctri)+o(1))\,k\sqrt{\log k}$, so $g(k)/(k\sqrt{\log k})$ lies between
-$1.419$ and $1.578$ for large $k$.
+$g_\le(k)\le(1/(0.9\,\ctri)+o(1))\,k\sqrt{\log k}$, so $g_\le(k)/(k\sqrt{\log k})$ and
+$g_=(k)/(k\sqrt{\log k})$ lie between $1.419$ and $1.578$ for large $k$.
 \end{remark}
 
 \subsection{What the theorems do not say}\label{qr:sub:gap}
@@ -3218,7 +3487,9 @@ proportion $0.73$ of a large disc of the triangular lattice. The theorems put ev
 set in the triangular lattice. They should not be read as a description of extremal
 sets.
 \begin{itemize}[leftmargin=2em,itemsep=2pt]
-\item \emph{No finite $k$.} The thresholds are not effective, for several independent
+\item \emph{No finite $k$, and no explicit threshold.} The results give no explicit
+value of $n_0$ or $k_0$, and no conclusion for every $k\ge7$. The thresholds are not
+effective, for several independent
 reasons: the dense-subset theorems of Parts II to IV are proved through a limit object;
 the thresholds of Hypothesis~\ref{qr:hyp:G} are not specified; and in \cite{Price} the
 first box is obtained by a compactness argument, and the thresholds that are explicit
@@ -3226,9 +3497,17 @@ there are beyond $\exp\exp(10^{42})$. The theorems say nothing about any particu
 For small $k$ the extremal sets are known, and for $k=2,3,4,6$ some of them are not in
 any lattice.
 \item \emph{No exact extremal sets.} Even for large $k$ the results do not determine
-$g(k)$ beyond the asymptotic of Corollary~\ref{qr:cor:sharpconstant}, do not say which
-subsets of the triangular lattice attain it, and do not say that they resemble discs.
-They reduce the determination of $g(k)$ to a problem inside one lattice, which is open.
+$g_=(k)$ or $g_\le(k)$ beyond the asymptotic of Corollary~\ref{qr:cor:sharpconstant},
+do not classify the extremal sets inside the triangular lattice, and do not say that
+they resemble discs. They reduce the determination of $g_=(k)$ and $g_\le(k)$ to a
+problem inside one lattice, which is open.
+\item \emph{No equality $g_=(k)=g_\le(k)$.} The two rigidity statements of
+Corollary~\ref{qr:cor:exactk}, for exactly $k$ and for at most $k$ distances, do not by
+themselves prove that $g_=(k)=g_\le(k)$ for large $k$, nor that either function is
+strictly increasing. Lemma~\ref{qr:lem:exactk} compares the two functions only to first
+order.
+\item \emph{The threshold constant itself.} Square discs show that rigidity fails for
+every $c>\csq$. The case $c=\csq$ is not decided by the leading asymptotic.
 \item \emph{No bounded structure for all points.} In Theorem~\ref{qr:thm:headline} the
 points outside $S$ may have denominators up to $Cn^2$ relative to the lattice of $S$,
 and in Theorem~\ref{qr:thm:goelmain} nothing is said about the position of the
@@ -3264,22 +3543,22 @@ passage from few distances to number fields, and the boxes are due to Price
 from a finite list, all but $\varepsilon n$ points in a bounded box of its integers,
 every point in the field, rich lines, line covers, and the converse for boxes) is due to
 Goel \cite{Goel}. Our Theorem~\ref{qr:thm:B2} is a weaker statement of the same kind,
-obtained from three assertions read from \cite{Price}; it was written before we saw
-\cite{Goel}, it is superseded by Goel's Theorem~6.1, and we claim nothing for it. Our
+obtained from three assertions read from \cite{Price}; it is superseded by Goel's
+Theorem~6.1, and we claim nothing for it. Our
 field robustness theorem (Theorem~\ref{qr:thm:robust}) gives another proof of the
 statement of Goel's Theorem~5.2 that all points lie in the field, once most of them do.
 Neither manuscript contains sharp constants, a comparison of fields, or a statement
 about the triangular lattice; Goel's Example~7.5 points out that windows of
 $\Z[\zeta_5]$ are near-optimal, and our results add that their constant is $1.8085$
-against $0.7045$.
+against $\ctri=0.70449\ldots$\,.
 
 \paragraph{Published, and not claimed here.}
 \begin{itemize}[leftmargin=2em,itemsep=2pt]
-\item \emph{The constants $0.7045$ and $0.9730$, and the conjecture that $0.7045$ is
+\item \emph{The constants $\ctri$ and $\csq$, and the conjecture that $\ctri$ is
 optimal.} Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite{balaji}
 compute the number of distances of discs of the triangular and the square lattice and
 conjecture (their Conjecture~4.1) that the minimum number of distances of $n$ points in
-the plane is $(0.7045+o(1))\,n/\sqrt{\log n}$. Our
+the plane is $(\ctri+o(1))\,n/\sqrt{\log n}$. Our
 Corollary~\ref{qr:cor:sharpconstant}(b) is their conjecture, conditionally on
 \cite{Goel}.
 \item \emph{The constant $c_K$ for imaginary quadratic fields, and the optimality of the
@@ -3335,8 +3614,8 @@ units of Part~IV no search was made; lower bounds for relative regulators exist 
 literature, and we make no claim of novelty for these tools. These are reports of a
 search of a few hours.
 
-\paragraph{A related note.} The note \cite{astra} of ChatGPT-Astra (19 December 2026,
-communicated by A.~Amit) proves the two-set form of the norm Kneser inequality of
+\paragraph{A related note.} The note \cite{astra} of ChatGPT-Astra (19 December 2026)
+proves the two-set form of the norm Kneser inequality of
 Part~II with the geometric mean, classifies the cases of equality, also with split
 factors and with repeated primes, and gives the corresponding statements for measurable
 sets. It found that a sentence about repeated primes in an earlier form of our
@@ -3346,8 +3625,11 @@ Section~\ref{qr:sub:results} do not use them.
 
 \paragraph{On the function $g$.} A paper of Ahmed and Snevily (Electron.\ J. Combin.\
 20(4) (2013), P33) is reported, from a paraphrase of its abstract only, to relate the
-strong conjecture for $k\ge7$ to the monotonicity of $g$. We could not check this. It is
-a further reason to read both that paper and \cite{erdos-fishburn} before relying on
+strong conjecture for $k\ge7$ to the monotonicity of $g$. We could not check this. The
+referee report \cite{chatgpt-report} states that Erd\H{o}s and Fishburn define their function
+with exactly $k$ distances \textup{(}p.~115 of \cite{erdos-fishburn}\textup{)}, so that
+Corollary~\ref{qr:cor:introE}(i) addresses their question directly. We still have not
+seen either paper, and both should be read before relying on
 the identification of Corollary~\ref{qr:cor:introE}(i) with the conjecture as
 Erd\H{o}s and Fishburn stated it.
 
@@ -3371,17 +3653,20 @@ thresholds of \cite{Price} that are explicit are beyond $\exp\exp(10^{42})$. So 
 conjecture of Erd\H{o}s and Fishburn for any particular $k\ge7$ is untouched; the known
 values end at small $k$.
 \item \emph{The exact extremal sets inside the lattice.} For large $k$ the determination
-of $g(k)$ and of the extremal sets is reduced, conditionally, to a question about
-subsets of $\Z[\omega]$: which subsets with at most $k$ distances have the most points?
-Corollary~\ref{qr:cor:sharpconstant} gives $g(k)\sim k\sqrt{\log k}/\ctri$, which discs
-attain to first order. We do not know whether extremal sets are close to discs in any
-sense, whether $g$ is strictly increasing, or the second term of $g(k)$. Theorem
+of $g_=(k)$, of $g_\le(k)$ and of the extremal sets is reduced, conditionally, to a
+question about subsets of $\Z[\omega]$: which subsets with exactly, or with at most, $k$
+distances have the most points?
+Corollary~\ref{qr:cor:sharpconstant} gives $g_\le(k)\sim k\sqrt{\log k}/\ctri$, which
+discs attain to first order. We do not know whether extremal sets are close to discs in
+any sense, whether $g_\le$ is strictly increasing, whether $g_==g_\le$ for large $k$, or
+the second term of $g_\le(k)$. Theorem
 \ref{ds:thm:main} of Part~II bounds the number of distances of dense subsets of a disc
 from below and shows that dense subsets cannot beat the disc to first order; a stability
 version (a subset with nearly the minimal number of distances is nearly a disc of a
 sublattice) is open.
 \item \emph{The equality $\vartheta=\ctri/\csq$, and the next levels.} What are the sets
-with at most $k$ distances and about $0.724\,g(k)$ points? What is the third smallest
+with at most $k$ distances and about $(\ctri/\csq)\,g_\le(k)$ points? Does rigidity hold
+at $c=\csq$ in Theorem~\ref{qr:thm:introD}? What is the third smallest
 value of $\kappa_K$ (Remark~\ref{qr:rem:spectrum}), and is
 Conjecture~\ref{qr:conj:zeta12} true?
 \item \emph{An unconditional finiteness statement.} Prove without
@@ -3396,34 +3681,87 @@ field through the relative norm of a quadratic extension. We have not considered
 distances in $\R^3$ or other norm forms.
 \end{enumerate}
 
-\section{How this paper was produced and checked}\label{qr:sec:produced}
+\section{AI Provenance}\label{qr:sec:produced}\label{qr:sec:provenance}
 
-This section is meant to let the reader judge how much weight the paper can bear.
+This section says who produced what, and lets the reader judge how much weight the
+paper can bear.
 
-\emph{Production.} The mathematics in the four parts of this paper was developed by
-Claude, an AI model made by Anthropic, in a campaign of about 24 hours on 18 and 19
-December 2026, directed by Alon Amit. The work was divided among many separate
-instances of the model: some wrote proofs, some computed, some read the manuscript
-\cite{Price}, and some were asked only to find errors. Alon Amit posed the problem,
-chose the direction at each stage, supplied the manuscripts \cite{Price} and
-\cite{Goel} and the note \cite{astra}, and decided what to announce. The text of the
-paper was written by the model.
+\emph{The solution.} The solution presented in this paper, meaning the statements, the
+proofs, the computations and the text of all four parts, was produced by Claude
+Fable~5.2, an AI model of Anthropic. The model is the author of the solution.
 
-\emph{Checking.} Every proof in the paper was derived again at least once by an
-instance of the same model that had not written it and was instructed to look for
-errors. These readings found and repaired mistakes, among them a wrong statement of an
-equality case and several gaps. Some proofs in this part were written or rewritten in their present form
-during the final assembly and have had no second reading in that form: the proof of
-Theorem~\ref{qr:thm:PCM} as typeset in Section~\ref{qr:sub:EQ}, and the deductions of
-Section~\ref{qr:sub:goelmain} from Goel's theorem, which could only be made after
-\cite{Goel} appeared. Independent instances of one model can share the same blind
-spots, so this checking is weaker than a reading by a second mathematician.
-\emph{No human has verified the proofs line by line.}
+\emph{The human contribution.} Alon Amit proposed the problem and the plan: to study
+Price's manuscript \cite{Price} as a statement about arithmetic rigidity, and to aim at
+the conjectures of Erd\H{o}s and Fishburn. He directed the work, supplied the
+manuscripts \cite{Price} and \cite{Goel}, the note \cite{astra} and the referee report
+\cite{chatgpt-report}, and takes responsibility for posting the paper. He did not write or
+verify the proofs.
+
+\emph{When.} The work was done on 18 and 19 December 2026.
+
+\emph{Checks.} The checks were made by further sessions of the same model, which had
+not written the proof in question and derived the statements again independently, and
+by numerical tests. These readings found and repaired mistakes.
+%%STATUS-OF-CHECKS
+Two passages of this part were written in their present form at the end and then read by
+a second session. The proofs of Theorem~D, of Theorem~\ref{qr:thm:spectrum}, of
+Corollary~\ref{qr:cor:sharpconstant} and of the part of Corollary~E that assumes Goel's
+theorem were re-derived line by line by a second session, which also compared
+Hypothesis~\ref{qr:hyp:G} with the text of Theorems~4.10 and~6.1 of \cite{Goel} and
+recomputed the constants $\ctri$, $\csq$ and their ratio; no error was found. The proof of
+Theorem~\ref{qr:thm:PCM} was checked line by line by a second session, which confirmed
+that the counterexample of the referee report \cite{chatgpt-report} to an earlier
+formulation does not apply to the present statement, and tested the statement by exact
+enumeration up to $2\cdot10^7$ for five quadratic forms in four imaginary quadratic fields
+with moduli up to $840$; the observed distributions agree with the local measures within
+$1.4\%$ to $2.5\%$ in total variation for norms from $K^\times$, and more slowly for a
+single ideal class of $\Q(\sqrt{-23})$.
+%%STATUS-OF-CHECKS-END
+The passages changed after the referee report (listed below) were written by one
+session and have not had a second reading either. Independent sessions of one model can
+share the same blind spots, so this checking is weaker than a reading by a
+mathematician. \emph{No human has verified the proofs.}
+
+\emph{Contributions of ChatGPT \textup{(}OpenAI\textup{)}.} \textup{(a)} The note
+``Products of local norm maps'' \cite{astra}, whose results are quoted with credit in
+Part~II. \textup{(b)} A referee report on the earlier drafts of the four parts, dated
+19 December 2026 \cite{chatgpt-report}. It recommended a major revision and found no
+obstruction to the main conditional theorems. Its corrections are incorporated; in
+Part~I these are the following.
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Thresholds are stated with the constants $\ctri$ and $\csq$ themselves, and not
+with rounded decimals \textup{(}an earlier draft used $0.97304$, which is slightly
+larger than $\csq$\textup{)}; the enclosures \eqref{qr:eq:enclosures} are certified by
+the integer computation that the report proposed.
+\item The dependence on \cite{Price} is one self-contained statement,
+Hypothesis~\ref{qr:hyp:P}, and Remark~\ref{qr:rem:readings} says that the stated
+assertions of \cite{Price} do not imply it and where its constants come from, including
+the passage from retained pairs to points.
+\item The order of the choices in the proofs of Theorems~\ref{qr:thm:B2},
+\ref{qr:thm:main} and~\ref{qr:thm:headline} is explicit: constants, then $T_*$ and the
+finite list of fields, then $n$. The second paragraph of Theorem~\ref{qr:thm:headline}
+is stated for every $c'<0.9$.
+\item The lower bound for dense subsets is taken from Theorem~\ref{nc:thm:main} of
+Part~IV for all signatures, so that the rigidity theorems do not depend on
+Section~\ref{qr:sub:EQ} \textup{(}Section~\ref{qr:sub:depends}\textup{)}.
+\item Remark~\ref{qr:rem:shortgap} gives the report's shorter proof that $c_K>1$ for
+the CM fields other than $\Q(\sqrt{-3})$ and $\Q(i)$, without numerical tables.
+\item The functions $g_=$ and $g_\le$ are distinguished from the start; the theorem of
+Guth and Katz is no longer used in Section~\ref{qr:sub:EF}; and
+Section~\ref{qr:sub:gap} says that the results do not prove $g_==g_\le$, give no
+explicit threshold and do not classify the extremal sets inside the lattice.
+\end{itemize}
+The report also proposed a retuning of the first box in \cite{Price}
+\textup{(}Remark~\ref{qr:rem:readings}\textup{)} and a sharpening of two inequalities of
+Part~IV; these are its author's, and neither is used in Part~I. The report did not
+verify the proof in \cite{Price}, and it states that it checked the chain of the
+argument and specific estimates, not every auxiliary statement, computation or cited
+paper.
 
 \emph{Computations.} The numerical values in the paper (Table~\ref{qr:tab:cK}, the
 constants $\ctri$ and $\csq$, the nine certified cyclotomic values in the proof of
 Theorem~\ref{qr:thm:C}, the enumerations of model sets) can be reproduced from the
-programs and data at
+ancillary file \texttt{anc/constants.py} and from the programs and data at
 \begin{center}
 \url{https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity}
 \end{center}
@@ -3442,9 +3780,10 @@ and would affect the results that use it.
 
 \emph{Conditional results.} Theorems~\ref{qr:thm:introC} and~\ref{qr:thm:introD} and
 Corollary~\ref{qr:cor:introE} rest on the manuscripts \cite{Price} and \cite{Goel},
-which were posted on 18 December 2026 and are not refereed. Instances of the model read
-\cite{Price} in full and recorded both gaps that they could not close and their
-judgement that the gaps looked repairable; this is not a verification. Of \cite{Goel}
+which were posted on 18 December 2026 and are not refereed. Sessions of the model read
+\cite{Price} in full and recorded gaps that they could not close; this is not a
+verification, and the referee report \cite{chatgpt-report} did not verify \cite{Price}
+either. Of \cite{Goel}
 we use one statement, quoted as Hypothesis~\ref{qr:hyp:G}; we
 read its statements and not its proofs. The constants in
 Hypothesis~\ref{qr:hyp:P} are our readings of proofs in \cite{Price}

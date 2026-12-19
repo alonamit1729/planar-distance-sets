@@ -28,6 +28,8 @@ large subsets of $\Z^N$}, Comment. Math. Helv. 92 (2017), 621--640."""),
 ('bsz', r"""J.~Bourgain, P.~Sarnak and T.~Ziegler, \emph{Disjointness of Moebius from
 horocycle flows}, in: From Fourier Analysis and Number Theory to Radon Transforms and
 Geometry, Dev. Math. 28, Springer, 2013, 67--83."""),
+('chatgpt-report', r"""ChatGPT (OpenAI), referee report on the drafts of this paper,
+19 December 2026."""),
 ('chevalley', r"""C.~Chevalley, \emph{Sur la th\'eorie du corps de classes dans les
 corps finis et les corps locaux}, J. Fac. Sci. Univ. Tokyo 2 (1933), 365--476."""),
 ('croot', r"""E.~Croot, J.~Mao, C.~Pohoata, A.~Sheffer and C.~H.~Yip, \emph{A

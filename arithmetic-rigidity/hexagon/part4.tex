@@ -136,6 +136,20 @@ sharp constants of two inequalities for pairs of compact sets
 (Theorem~\ref{nc:lem:twoset}); weaker forms of these inequalities give the theorem with
 $m_K$ in place of $\kappa_K$.
 
+The theorem includes the CM fields ($l=s=0$). For a CM field it is
+Theorem~\ref{cm:thm:main}: there the lower bound for $|S|$ is written with the same
+quantity, the volume of the window divided by the covolume of $\fa$. The proof given in
+this part does not use Inputs~\ref{cm:in:A} and \ref{cm:in:EQ}, and it uses neither
+Theorem~\ref{cm:thm:main} nor Corollary~\ref{cm:cor:MSstar}. The count of relative norms that
+it needs is Theorem~\ref{nc:thm:EQ}, which is proved in Section~\ref{nc:sec:EQ} from the
+classical theorems alone. The statements of Part~\ref{part:III} that are cited
+(Section~\ref{nc:sub:status} lists them) are lemmas whose proofs do not use the two inputs;
+where a proof in Part~\ref{part:III} does use the asymptotic count of norms, the step is replaced
+here (Lemma~\ref{nc:lem:count}, the last line of the proof of Lemma~\ref{nc:lem:X}, Step~7 of
+the proof of Proposition~\ref{nc:prop:F}). From Part~\ref{part:I} this part takes the definitions of
+$m_K$ and of $\mathrm{MS}^*$ and no theorem. So for a CM field the present part proves
+Theorem~\ref{cm:thm:main} without the theorems of Part~\ref{part:I} on norms in boxes.
+
 For CM fields the full model set has $D(M)\sim c_K\,n/\sqrt{\log n}$, so the full model
 set is extremal there. For fields that are not CM the full model set is not extremal,
 and the extremal sets are diamonds.
@@ -294,8 +308,8 @@ the statement, not a substitute for a source.
 
 \paragraph{Open.} Any rate or effective $n_1$; windows that are not boxes; orders that
 are not maximal; the classification of the extremal sets in
-Theorem~\ref{nc:lem:twoset}(b), (c), and the form of these inequalities with
-$\sqrt{|W|\,|W'|}$ in place of $\min(|W|,|W'|)$ (Remark~\ref{nc:rem:sharp}); the true
+Theorem~\ref{nc:lem:twoset}(b), (c), and in Proposition~\ref{nc:prop:geomean}
+(Remark~\ref{nc:rem:sharp}); the true
 infimum of $\kappa_K$ over the fields that are not CM (the bound $1.143$ is below
 the smallest value found, $\sqrt{7.596}=2.756$, in the quartic field of discriminant
 $-507$).
@@ -511,8 +525,14 @@ trivial on $1+\fp_v^{f_v}$ for some $f_v\ge1$; $\eta_v=\sgn$ at Euclidean places
 $\prod_v\eta_v(a)=1$ for $a\in F^\times$; and $a\in N(K^\times)$ if and only if
 $\eta_v(a)=1$ for all $v$. Source: Neukirch \cite[Ch.~V, VI]{neukirch}.
 \item[(M) Mertens' theorem for $K$.] $\sum_{N\fP\le y}1/N\fP=\log\log y+O_K(1)$,
-$y\ge3$; and \textbf{(M$_\Q$)}: $\sum_{p\le y}1/p=\log\log y+O(1)$,
-$\prod_{p\le y}(1-1/p)\ge c/\log y$.
+$y\ge3$; and \textbf{(M$_\Q$)}: $\sum_{p\le y}1/p=\log\log y+B+O(1/\log y)$ with a constant
+$B$, and
+$\prod_{p\le y}(1-1/p)\ge c/\log y$, for $y\ge2$. This is the form stated in
+Section~\ref{cm:sub:cited}. The remainder $O(1/\log y)$ is needed, and a remainder $O(1)$
+would not be enough: the block sieve (Lemmas~\ref{cm:lem:comb} to \ref{cm:lem:splitsieve}), which is used in
+Section~\ref{nc:sec:sieve}, chooses its constant $w_0$ so that
+$\sum_{w\le p\le w^2}1/p+6/\sqrt w\le1$ for all $w\ge w_0$, and this is possible because
+the sum tends to $\log2<1$ as $w\to\infty$.
 \item[(RB), (LC), (H90), (WA)] as in Section~\ref{cm:sub:cited}: reduced bases of
 lattices; for a quadratic extension of nonarchimedean local fields the norm group has
 index $2$, and the norm is onto on units in the unramified case; Hilbert's Theorem~90
@@ -583,12 +603,30 @@ statement is to be checked at a source.} Source, as remembered: Stark
 
 \section{Norms by type}\label{nc:sec:EQ}
 
-This section proves the count of relative norms that the rest of this part uses. For
-CM fields it contains Inputs~\ref{cm:in:A} and \ref{cm:in:EQ}; the proof follows
-Section~\ref{qr:sec:modelsets}, with the cone of totally positive elements replaced by a compact
+This section proves the count of relative norms that the rest of this part uses. The
+proof is modelled on Section~\ref{qr:sec:modelsets}, with the cone of totally positive elements
+replaced by a compact
 group that remembers signs and arguments, and with local conditions at finite places.
 It uses (H) for $F$ and for class characters of $K$, (D), (N), (P), (WA) and nothing
-else.
+else; in particular it uses no statement of Part~\ref{part:I} or of Part~\ref{part:III}.
+
+For CM fields Theorem~\ref{nc:thm:EQ} contains Inputs~\ref{cm:in:A} and \ref{cm:in:EQ}. The theorem
+is stated for balanced radii and the inputs for boxes of every shape, so we say how one
+passes from one to the other. Let $K$ be a CM field. For the cell $\cD=\prod_\rho(0,1]$
+the condition $t_R(\nu)\in\cD$ says that $\nu$ lies in the box with sides $X_\rho(R)$.
+The theorem with $\Omega=\hnM$ is the first input for balanced radii
+\textup{(}$\covol(\fn_0)=\sqrt{|d_F|}\,N\fa$\textup{)}, and dividing the count for $\Omega$
+by the count for $\hnM$ gives the second input for balanced radii. For arbitrary radii
+$R$ choose a unit $\epsilon\in\cO_K^\times$ with $R=\epsilon R'$ and $R'$ balanced
+(Section~\ref{nc:sub:units}). Multiplication by $N(\epsilon)$ maps $\cN_\fa$ onto itself, the
+box with sides $X_\rho(R')$ onto the box with sides $X_\rho(R)$, and $\Omega$ onto
+$N(\epsilon)\Omega$. The set $N(\epsilon)\Omega$ is compact and open, and
+$\sn_M(N(\epsilon)\Omega)=\sn_M(\Omega)$, because at every $v\mid M$ multiplication by the
+unit $N(\epsilon)$ preserves the Haar measure of $\fn_{0,v}$ and the set $N(\fa_v)$. A
+compact open set $\Omega$ is a finite union of cosets of $M^j\hnM$ for some $j\ge1$, so
+$N(\epsilon)\Omega$ depends only on the class of $N(\epsilon)$ modulo $M^j$, and only finitely
+many sets $N(\epsilon)\Omega$ occur. Applying the theorem to each of them gives both inputs
+uniformly in the shape of the box.
 
 \subsection{Statement}
 
@@ -2196,10 +2234,62 @@ two distribution functions, and in \textup{(c)} to \eqref{nc:eq:cx3} for two sta
 plane sets; this is why the diamond is extremal among all compact sets, convex or not.
 (3) The hyperbolic coordinates of Step~4 give a second proof of \textup{(b)} (with
 $|W|=\int_{G}dx\,dy$ and the weight $q$ in place of $4q^3$); we do not write it out.
-(4) The inequalities are proved with $\min(|W|,|W'|)$, which is the form that
-Theorem~\ref{nc:thm:NKinf} needs. We do not know whether they hold with
-$\sqrt{|W|\,|W'|}$; the proofs above do not give this.
+(4) The inequalities are stated with $\min(|W|,|W'|)$, which is the form that
+Theorem~\ref{nc:thm:NKinf} needs. They also hold with $\sqrt{|W|\,|W'|}$; see
+Proposition~\ref{nc:prop:geomean}.
 \end{remark}
+
+\begin{proposition}[Geometric mean form]\label{nc:prop:geomean}
+Let $W,W'$ be nonempty compact sets as in Theorem~\ref{nc:lem:twoset}. Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $W,W'\subset\C$, then
+$\Leb\{|w-w'|^2:\ w\in W,\ w'\in W'\}\ge\frac4\pi\sqrt{|W|\,|W'|}$;
+\item if $W,W'\subset\R^2$, then
+$\Leb\{(x-x')(y-y'):\ (x,y)\in W,\ (x',y')\in W'\}\ge\sqrt{|W|\,|W'|}$;
+\item if $W,W'\subset\C^2$, then the planar measure of
+$\{(z_1-z'_1)(z_2-z'_2):\ z\in W,\ z'\in W'\}$ is at least $\frac6\pi\sqrt{|W|\,|W'|}$.
+\end{enumerate}
+The constants are best possible, by the examples of Theorem~\ref{nc:lem:twoset}, in which
+$W=W'$.
+\end{proposition}
+
+Parts (b) and (c) are due to the referee report \cite{chatgpt-report}, which observed that the proofs of
+Theorem~\ref{nc:lem:twoset}(b), (c) give them if the weighted sum of the two measures is
+kept until the last step. Since $\min(|W|,|W'|)\le\sqrt{|W|\,|W'|}$, the proposition
+contains Theorem~\ref{nc:lem:twoset}. It concerns the local inequalities only: a theorem on
+the distances between two different dense subsets of a box set would need its own
+transfer argument, which we do not give.
+
+\begin{proof}
+We may assume $|W|>0$ and $|W'|>0$, and we write $A=|W|$, $B=|W'|$. Both sides of each
+inequality are unchanged when $W$ and $W'$ are exchanged.
+
+(a) By Lemma~\ref{ds:lem:Linf} the measure is at least
+$\frac1\pi(\sqrt A+\sqrt B)^2\ge\frac4\pi\sqrt{AB}$.
+
+(b) We use the notation of the proof of Theorem~\ref{nc:lem:twoset}(b), with $h_a\le h_b$
+and $\lambda=h_a/h_b$. Step~3 of that proof gives $A+\lambda B\le2M$ if $\lambda=1$, and
+\[
+   A+\lambda B\ \le\ 2M\,\frac{\lambda x}{1-\lambda}\qquad(\lambda=e^{-x}<1,\ x>0).
+\]
+By the inequality of arithmetic and geometric means, $A+\lambda B\ge2\sqrt{\lambda AB}$. For
+$\lambda=1$ this gives $\sqrt{AB}\le M$. For $\lambda<1$ it gives
+\[
+   \sqrt{AB}\ \le\ M\,\frac{x\sqrt\lambda}{1-\lambda}=M\,\frac{x}{e^{x/2}-e^{-x/2}}
+   =M\,\frac{x/2}{\sinh(x/2)}\ <\ M
+\]
+by Lemma~\ref{nc:lem:hyp}.
+
+(c) We use the notation of the proof of Theorem~\ref{nc:lem:twoset}(c), with $q_b\le q_a$,
+$\kappa=q_b/q_a$ and $c^2=\pi M$. By \eqref{nc:eq:cx7}, $A+\kappa^{-4}B\le c^2I(\kappa)$, and
+$A+\kappa^{-4}B\ge2\kappa^{-2}\sqrt{AB}$. For $\kappa=1$ we have $I(1)=\frac13$, so
+$2\sqrt{AB}\le\pi M/3$. For $\kappa=e^{-x}<1$ the value of $I(\kappa)$ found in Step~6 gives
+\[
+   2e^{2x}\sqrt{AB}\ \le\ \pi M\,\frac{e^{2x}(x\cosh x-\sinh x)}{\sinh^3x},\qquad
+   \sqrt{AB}\ \le\ \frac{\pi M}2\cdot\frac{x\cosh x-\sinh x}{\sinh^3x}\ <\ \frac{\pi M}6
+\]
+by Lemma~\ref{nc:lem:hyp}. In both cases $M\ge\frac6\pi\sqrt{AB}$.
+\end{proof}
 
 \subsection{The inequality}
 
@@ -2463,8 +2553,14 @@ finite, $\kappa(U^1)$ is a discrete subgroup of $\Gamma^+$ with compact quotient
 a compact abelian group. Let $\gamma^+$ be the product of $\mathrm{Haar}^1$
 (Section~\ref{nc:sub:fibre}) and the uniform probability measure of $\Gamma_f$. A
 fundamental domain of $\kappa(U^1)$ in $\Gamma^+$ is $\mathsf D\times\Gamma_f$ with
-$\mathsf D$ a fundamental domain of $U^1$ in $K^1_\R$, so it has $\gamma^+$-measure $1$:
-the Haar probability measure of $\Gamma_{\rm nc}$ is the image of $\gamma^+$, and for
+$\mathsf D$ a measurable fundamental domain of $U^1$ in $K^1_\R$, so it has
+$\gamma^+$-measure $1$. The Haar probability measure of $\Gamma_{\rm nc}$ is the image,
+under the quotient map, of the restriction of $\gamma^+$ to $\mathsf D\times\Gamma_f$:
+this image has mass $1$, and it is invariant because $\gamma^+$ is invariant and every
+translate of $\mathsf D\times\Gamma_f$ is again a fundamental domain. (The image of
+$\gamma^+$ itself is not a probability measure; it has infinite mass when $k\ge1$.) The
+translates $(\mathsf D\times\Gamma_f)\kappa(u)$, $u\in U^1$, are disjoint and cover
+$\Gamma^+$. Summing the integrals of $h_0$ over these translates we get, for
 every continuous function $h$ on $\Gamma^+$ of the form
 $h(\gamma)=\sum_{u\in U^1}h_0(\gamma\kappa(u))$ with $h_0$ continuous of compact support,
 \begin{equation}\label{nc:eq:unfold}
@@ -3067,7 +3163,7 @@ $\kappa_K^2=4^l36^sm_K^2\ge0.1344\cdot2.4317^{\,e}\cdot4^{\,l}\cdot5.733^{\,s}\g
 \end{enumerate}
 \end{theorem}
 
-The number to beat is $0.9730^2=0.94673$ (Corollary~\ref{nc:cor:MSstar} and the paragraph
+The number to beat is $0.9730^2=0.946729<0.94673$ (Corollary~\ref{nc:cor:MSstar} and the paragraph
 after it). The proof has three parts. Section~\ref{nc:sub:cnf} writes $m_K^2$, by the class
 number formula, as a product of an explicit factor for each place of $F$, the quantity
 $\Psi_F$ and the relative regulator, and bounds $\Psi_F$ from below
@@ -3716,7 +3812,8 @@ the planar problem of \eqref{nc:eq:cx3} for pairs of star-shaped sets with $3$ t
 knots stays above the bound by a factor $1.0036$ for equal sets and $1.025$ for
 different sets. The integral $I(\kappa)$ was computed in three ways to $2\cdot10^{-23}$
 at eight values of $\kappa$. With $\sqrt{|W|\,|W'|}$ in place of the minimum the
-optimiser found no ratio below $1.0078$ in $\R^2$; this form is not proved.
+optimiser found no ratio below $1.0078$ in $\R^2$, in agreement with
+Proposition~\ref{nc:prop:geomean}(b).
 
 \paragraph{The lower bound for $\kappa_K$.} We computed, in PARI, for $1347$ fields $K=F(\sqrt d)$ with $l=0$
 or $l=1$, of degree up to $24$ and with $w_K$ up to $30$ (scripts and logs in

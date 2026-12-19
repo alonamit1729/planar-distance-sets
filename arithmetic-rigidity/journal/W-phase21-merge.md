@@ -168,26 +168,26 @@ through the paper. A few small overfull boxes come from the sources.
 Part I must define each of these (the label of `paper/quadratic-rigidity.tex` with the prefix `qr:`,
 and `\label{part:I}` on its `\part`). Locations are lines of the generated files.
 
-- `part:I`: hand edit in part2.tex; hand edit in part3.tex; hand edit in part4.tex; whole part (part2.tex line~2176); whole part (part2.tex line~2397); whole part (part2.tex line~2403); whole part (part2.tex line~2433); whole part (part3.tex line~224); whole part (part3.tex line~42); whole part (part3.tex line~69)
-- `qr:cor:CMcase`: thm 11.3 (part3.tex line~1843)
-- `qr:def:MSstar`: hand edit in part4.tex; thm 10.1 (part3.tex line~1827); thm 10.1 (part3.tex line~54); thm 10.1 (part4.tex line~125); thm 10.1 (part4.tex line~3548)
+- `part:I`: hand edit in part2.tex; hand edit in part3.tex; hand edit in part4.tex; whole part (part2.tex line~2177); whole part (part2.tex line~2398); whole part (part2.tex line~2404); whole part (part2.tex line~2434); whole part (part3.tex line~232); whole part (part3.tex line~42); whole part (part3.tex line~69); whole part (part4.tex line~106); whole part (part4.tex line~108); whole part (part4.tex line~568)
+- `qr:cor:CMcase`: thm 11.3 (part3.tex line~1851)
+- `qr:def:MSstar`: hand edit in part4.tex; thm 10.1 (part3.tex line~1835); thm 10.1 (part3.tex line~54); thm 10.1 (part4.tex line~139); thm 10.1 (part4.tex line~3644)
 - `qr:eq:mK`: eq 12.1 (part4.tex line~57)
-- `qr:rem:mainremarks`: thm 11.2 (part3.tex line~1842)
-- `qr:sec:main`: sec 11 (part3.tex line~1837); sec 11 (part3.tex line~1839)
-- `qr:sec:modelsets`: sec 7 (part3.tex line~1809); sec 7 (part3.tex line~73); sec 7 (part3.tex line~77); sec 7 (part4.tex line~545)
-- `qr:sub:cited`: sec 7.3 (part3.tex line~269)
-- `qr:thm:A`: thm 7.1 (part3.tex line~1807); thm 7.1 (part3.tex line~22); thm 7.1 (part3.tex line~244); thm 7.1 (part3.tex line~71)
-- `qr:thm:B`: thm 7.2 (part2.tex line~2140); thm 7.2 (part3.tex line~22); thm 7.2 (part3.tex line~25); thm 7.2 (part3.tex line~48)
-- `qr:thm:C`: thm 7.3 (part2.tex line~2140); thm 7.3 (part2.tex line~2431); thm 7.3 (part3.tex line~1833); thm 7.3 (part3.tex line~27); thm 7.3 (part3.tex line~55); thm 7.3 (part3.tex line~81)
-- `qr:thm:NCA`: thm 12.5 (part4.tex line~603)
-- `qr:thm:PCM`: thm 9.11 (part3.tex line~260); thm 9.11 (part3.tex line~74)
-- `qr:thm:main`: hand edit in part3.tex; thm 11.1 (part2.tex line~2396); thm 11.1 (part2.tex line~2423); thm 11.1 (part3.tex line~1848); thm 11.1 (part3.tex line~1855); thm 11.1 (part3.tex line~58); thm 11.1 (part3.tex line~62); thm 11.1 (part4.tex line~153); thm 11.1 (part4.tex line~159)
+- `qr:rem:mainremarks`: thm 11.2 (part3.tex line~1850)
+- `qr:sec:main`: sec 11 (part3.tex line~1845); sec 11 (part3.tex line~1847)
+- `qr:sec:modelsets`: sec 7 (part3.tex line~1817); sec 7 (part3.tex line~73); sec 7 (part3.tex line~77); sec 7 (part4.tex line~564)
+- `qr:sub:cited`: sec 7.3 (part3.tex line~277)
+- `qr:thm:A`: thm 7.1 (part3.tex line~1815); thm 7.1 (part3.tex line~22); thm 7.1 (part3.tex line~252); thm 7.1 (part3.tex line~71)
+- `qr:thm:B`: thm 7.2 (part2.tex line~2141); thm 7.2 (part3.tex line~22); thm 7.2 (part3.tex line~25); thm 7.2 (part3.tex line~48)
+- `qr:thm:C`: thm 7.3 (part2.tex line~2141); thm 7.3 (part2.tex line~2432); thm 7.3 (part3.tex line~1841); thm 7.3 (part3.tex line~27); thm 7.3 (part3.tex line~55); thm 7.3 (part3.tex line~89)
+- `qr:thm:NCA`: thm 12.5 (part4.tex line~641)
+- `qr:thm:PCM`: thm 9.11 (part3.tex line~268); thm 9.11 (part3.tex line~74)
+- `qr:thm:main`: hand edit in part3.tex; thm 11.1 (part2.tex line~2397); thm 11.1 (part2.tex line~2424); thm 11.1 (part3.tex line~1856); thm 11.1 (part3.tex line~1863); thm 11.1 (part3.tex line~58); thm 11.1 (part3.tex line~62); thm 11.1 (part4.tex line~167); thm 11.1 (part4.tex line~173)
 
 ## 7. Report of tools/merge.py (without the list of leftover candidates)
 
 ```
 == ds dense-subsets.tex body chars 161849
-hand edits: 41
+hand edits: 44
 \status blocks removed: 0
 \tbc removed: 0
 \mem removed: 0
@@ -196,24 +196,24 @@ Appendix~\ref -> Section~\ref: 4
 label/ref keys prefixed: 402
 companion citations: whole paper 4, with locator 4 (of these 0 put in parentheses)
 == cm dense-subsets-cm.tex body chars 109609
-hand edits: 12
+hand edits: 15
 \status blocks removed: 0
 \tbc removed: 6
 \mem removed: 0
 \appendix removed: 0
 Appendix~\ref -> Section~\ref: 0
-label/ref keys prefixed: 235
+label/ref keys prefixed: 240
 companion citations: whole paper 6, with locator 36 (of these 4 put in parentheses)
 == nc dense-subsets-nc.tex body chars 230999
-hand edits: 34
+hand edits: 41
 \status blocks removed: 0
 \tbc removed: 0
 \mem removed: 10
 \appendix removed: 0
 Appendix~\ref -> Section~\ref: 0
 rename \E -> \ncE 9
-label/ref keys prefixed: 512
-companion citations: whole paper 15, with locator 70 (of these 9 put in parentheses)
+label/ref keys prefixed: 534
+companion citations: whole paper 21, with locator 78 (of these 10 put in parentheses)
 == unresolved
 == qr labels needed
 
@@ -225,37 +225,111 @@ names of code folders such as `R/phase9/`, and the neutral remarks on sources:
 
 ```
 LEFT [literal statement number] part2.tex:243: ...ma of sieve theory in the form of \cite[Lemma~6.3]{iwaniec-kowalski}; the inequality of H...
-LEFT [literal statement number] part2.tex:277: ...730$ and $0.7045$, and conjecture \cite[Conjecture~4.1]{balaji} that $0.7045\,n/\sqrt{\log n}$...
-LEFT [literal statement number] part2.tex:1385: ...ma of sieve theory in the form of \cite[Lemma~6.3]{iwaniec-kowalski}: \emph{for $\kappa_0...
-LEFT [literal section number] part2.tex:60: ...charo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji}, who conjecture that $0.7045...
-LEFT [process word] part2.tex:293: ...lues of binary quadratic forms; we know this paper by its title and bibliographic record o...
-LEFT [process word] part2.tex:355: ... arguments adapt sections of a parallel draft of its own project and that it makes no...
-LEFT [process word] part2.tex:357: ...h their source; they are not results of this paper, and the proof of Theorem~\ref{ds:thm:m...
-LEFT [process word] part2.tex:2304: ...:sec:NK}. \emph{They are not results of this paper.} We do not reproduce the proofs. The n...
-LEFT [process word] part2.tex:2470: ...de/} of the repository that accompanies this paper; every number quoted in this part is pr...
-LEFT [process word] part2.tex:2595: ...ked on $400$ random cases (\texttt{R/p7/audit\_tests.py}).  \begin{table}[ht] \center...
-LEFT [process word] part2.tex:2634: ...tion{Further checks}  Scripts \texttt{R/phase9/checks.py} and \texttt{R/phase9/eisenst...
-LEFT [process word] part2.tex:2634: ...exttt{R/phase9/checks.py} and \texttt{R/phase9/eisenstein\_checks.py}, with logs of th...
-LEFT [literal statement number] part3.tex:259: ...ced basis has $C_n=2^{n(n-1)/4}$, \cite[Proposition~1.6]{lll}). \item[(BM)] The Brunn--Minkowsk...
-LEFT [literal statement number] part4.tex:557: ...ey \cite{chevalley}; Lang \cite[Ch.~13, Lemma~4.1]{lang-cyc}; Gras \cite{gras}. \emph{The...
-LEFT [process word] part4.tex:3619: ...conditions.} A script in \texttt{code/N/phase13/} (\texttt{eq\_check.gp}, log \texttt{e...
-LEFT [process word] part4.tex:3708: ...(c) (scripts and logs in \texttt{code/R/phase16/}). In $\R^2$: an optimiser over pairs ...
-LEFT [process word] part4.tex:3723: ...30$ (scripts and logs in \texttt{code/R/phase17/}): the group $U^1$, the lattice $\Lamb...
-LEFT [process word] part4.tex:3744: ... CM (scripts and logs in \texttt{code/R/phase19/}: \texttt{chev.gp}, \texttt{scan.gp}, ...
+LEFT [literal statement number] part2.tex:278: ...30$ and $0.7045$), and conjecture \cite[Conjecture~4.1]{balaji} that $c_{\Z[\omega]}\,n/\sqrt{...
+LEFT [literal statement number] part2.tex:1386: ...ma of sieve theory in the form of \cite[Lemma~6.3]{iwaniec-kowalski}: \emph{for $\kappa_0...
+LEFT [literal section number] part2.tex:60: ...charo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji}, who conjecture that $c_{\Z[...
+LEFT [process word] part2.tex:294: ...lues of binary quadratic forms; we know this paper by its title and bibliographic record o...
+LEFT [process word] part2.tex:356: ... arguments adapt sections of a parallel draft of its own project and that it makes no...
+LEFT [process word] part2.tex:358: ...h their source; they are not results of this paper, and the proof of Theorem~\ref{ds:thm:m...
+LEFT [process word] part2.tex:2305: ...:sec:NK}. \emph{They are not results of this paper.} We do not reproduce the proofs. The n...
+LEFT [process word] part2.tex:2472: ...de/} of the repository that accompanies this paper; every number quoted in this part is pr...
+LEFT [process word] part2.tex:2597: ...ked on $400$ random cases (\texttt{R/p7/audit\_tests.py}).  \begin{table}[ht] \center...
+LEFT [process word] part2.tex:2636: ...tion{Further checks}  Scripts \texttt{R/phase9/checks.py} and \texttt{R/phase9/eisenst...
+LEFT [process word] part2.tex:2636: ...exttt{R/phase9/checks.py} and \texttt{R/phase9/eisenstein\_checks.py}, with logs of th...
+LEFT [literal statement number] part3.tex:269: ...ced basis has $C_n=2^{n(n-1)/4}$, \cite[Proposition~1.6]{lll}). \item[(BM)] The Brunn--Minkowsk...
+LEFT [literal statement number] part4.tex:577: ...ey \cite{chevalley}; Lang \cite[Ch.~13, Lemma~4.1]{lang-cyc}; Gras \cite{gras}. \emph{The...
+LEFT [process word] part4.tex:2256: ...tion}  Parts (b) and (c) are due to the referee report \cite{chatgpt-report}, which obs...
+LEFT [process word] part4.tex:3715: ...conditions.} A script in \texttt{code/N/phase13/} (\texttt{eq\_check.gp}, log \texttt{e...
+LEFT [process word] part4.tex:3804: ...(c) (scripts and logs in \texttt{code/R/phase16/}). In $\R^2$: an optimiser over pairs ...
+LEFT [process word] part4.tex:3820: ...30$ (scripts and logs in \texttt{code/R/phase17/}): the group $U^1$, the lattice $\Lamb...
+LEFT [process word] part4.tex:3841: ... CM (scripts and logs in \texttt{code/R/phase19/}: \texttt{chev.gp}, \texttt{scan.gp}, ...
 ```
 
 ## 8. Report of tools/verify.py
 
 ```
-== part2.tex: 2727 source lines, 2629 generated lines, 60 differing hunks, 41 hand edits, 41 edits seen in the diff, 0 hunks not explained
-   mathematics: 3244 pieces in the generated body, 1 not verbatim in the source
+== part2.tex: 2727 source lines, 2631 generated lines, 64 differing hunks, 44 hand edits, 44 edits seen in the diff, 0 hunks not explained
+   mathematics: 3246 pieces in the generated body, 14 not verbatim in the source
+     (in the new text of a hand edit) \begin{equation}\label{eq:cO} D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad c_{\Z[i]}=0.97303\ldots,\quad c_{\Z[\om
+     (in the new text of a hand edit) $c_{\Z[\omega]}\,n/\sqrt{\log n}$
+     (in the new text of a hand edit) $c_{\Z[i]}$
+     (in the new text of a hand edit) $c_{\Z[\omega]}$
+     (in the new text of a hand edit) $c_{\Z[\omega]}\,n/\sqrt{\log n}$
+     (in the new text of a hand edit) \[ \cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad \frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0
+     (in the new text of a hand edit) $0.70449\ldots$
+     (in the new text of a hand edit) $0.97303\ldots$
      (in the new text of a hand edit) $M_R$
-   opening paragraph: 18 pieces of mathematics, 0 not verbatim in the source (abstract)
-== part3.tex: 1975 source lines, 1874 generated lines, 19 differing hunks, 12 hand edits, 12 edits seen in the diff, 0 hunks not explained
-   mathematics: 2224 pieces in the generated body, 0 not verbatim in the source
-   opening paragraph: 28 pieces of mathematics, 0 not verbatim in the source (abstract)
-== part4.tex: 4019 source lines, 3766 generated lines, 40 differing hunks, 34 hand edits, 34 edits seen in the diff, 0 hunks not explained
-   mathematics: 4407 pieces in the generated body, 0 not verbatim in the source
+     (in the new text of a hand edit) $\kappa_0<c_{\Q(i)}=0.97303\ldots$
+     (in the new text of a hand edit) $c_{\kk}\ge c_{\Q(i)}$
+     (in the new text of a hand edit) $c<0.9\,c_{\Q(i)}=0.87573\ldots$
+     (in the new text of a hand edit) $c_{\Q(\sqrt{-3})}=0.70449\ldots$
+     (in the new text of a hand edit) $c_{\Q(i)}$
+   opening paragraph: 18 pieces of mathematics, 1 not verbatim in the source (abstract)
+     $c_{\Z[\omega]}=0.70449\ldots$
+== part3.tex: 1975 source lines, 1882 generated lines, 22 differing hunks, 15 hand edits, 15 edits seen in the diff, 0 hunks not explained
+   mathematics: 2224 pieces in the generated body, 5 not verbatim in the source
+     (in the new text of a hand edit) $c_{\Q(\sqrt{-3})}=0.70449\ldots$
+     (in the new text of a hand edit) $c_{\Q(i)}=0.97303\ldots$
+     (in the new text of a hand edit) $\kappa_0<c_{\Q(i)}=0.97303\ldots$
+     (in the new text of a hand edit) $c_{\Q(\sqrt{-3})}/0.9=0.78277\ldots$
+     (in the new text of a hand edit) $c_{K_0}\ge c_{\Q(i)}$
+   opening paragraph: 28 pieces of mathematics, 1 not verbatim in the source (abstract)
+     $\kappa_0<c_{\Q(i)}=0.97303\ldots$
+== part4.tex: 4019 source lines, 3863 generated lines, 48 differing hunks, 41 hand edits, 40 edits seen in the diff, 0 hunks not explained
+   edits not seen as a hunk of their own (no line-level difference): [35]
+   mathematics: 4500 pieces in the generated body, 52 not verbatim in the source
+     (in the new text of a hand edit) $\sum_{p\le y}1/p=\log\log y+B+O(1/\log y)$
+     (in the new text of a hand edit) $B$
+     (in the new text of a hand edit) $O(1/\log y)$
+     (in the new text of a hand edit) $O(1)$
+     (in the new text of a hand edit) $w_0$
+     (in the new text of a hand edit) $\sum_{w\le p\le w^2}1/p+6/\sqrt w\le1$
+     (in the new text of a hand edit) $w\ge w_0$
+     (in the new text of a hand edit) $\log2<1$
+     (in the new text of a hand edit) $w\to\infty$
+     (in the new text of a hand edit) $\cD=\prod_\rho(0,1]$
+     (in the new text of a hand edit) $X_\rho(R)$
+     (in the new text of a hand edit) $\Omega=\hnM$
+     (in the new text of a hand edit) $\covol(\fn_0)=\sqrt{|d_F|}\,N\fa$
+     (in the new text of a hand edit) $R=\epsilon R'$
+     (in the new text of a hand edit) $N(\epsilon)$
+     (in the new text of a hand edit) $X_\rho(R')$
+     (in the new text of a hand edit) $X_\rho(R)$
+     (in the new text of a hand edit) $N(\epsilon)\Omega$
+     (in the new text of a hand edit) $N(\epsilon)\Omega$
+     (in the new text of a hand edit) $\sn_M(N(\epsilon)\Omega)=\sn_M(\Omega)$
+     (in the new text of a hand edit) $N(\epsilon)$
+     (in the new text of a hand edit) $M^j\hnM$
+     (in the new text of a hand edit) $j\ge1$
+     (in the new text of a hand edit) $N(\epsilon)\Omega$
+     (in the new text of a hand edit) $N(\epsilon)$
+     (in the new text of a hand edit) $M^j$
+     (in the new text of a hand edit) $N(\epsilon)\Omega$
+     (in the new text of a hand edit) $\Leb\{|w-w'|^2:\ w\in W,\ w'\in W'\}\ge\frac4\pi\sqrt{|W|\,|W'|}$
+     (in the new text of a hand edit) $\Leb\{(x-x')(y-y'):\ (x,y)\in W,\ (x',y')\in W'\}\ge\sqrt{|W|\,|W'|}$
+     (in the new text of a hand edit) $\{(z_1-z'_1)(z_2-z'_2):\ z\in W,\ z'\in W'\}$
+     (in the new text of a hand edit) $\frac6\pi\sqrt{|W|\,|W'|}$
+     (in the new text of a hand edit) $\min(|W|,|W'|)\le\sqrt{|W|\,|W'|}$
+     (in the new text of a hand edit) $A=|W|$
+     (in the new text of a hand edit) $B=|W'|$
+     (in the new text of a hand edit) $\frac1\pi(\sqrt A+\sqrt B)^2\ge\frac4\pi\sqrt{AB}$
+     (in the new text of a hand edit) $\lambda=h_a/h_b$
+     (in the new text of a hand edit) $A+\lambda B\le2M$
+     (in the new text of a hand edit) \[ A+\lambda B\ \le\ 2M\,\frac{\lambda x}{1-\lambda}\qquad(\lambda=e^{-x}<1,\ x>0). \]
+     (in the new text of a hand edit) $A+\lambda B\ge2\sqrt{\lambda AB}$
+     (in the new text of a hand edit) $\sqrt{AB}\le M$
+     (in the new text of a hand edit) \[ \sqrt{AB}\ \le\ M\,\frac{x\sqrt\lambda}{1-\lambda}=M\,\frac{x}{e^{x/2}-e^{-x/2}} =M\,\frac{x/2}{\sinh(x/2)}\ <\ M \]
+     (in the new text of a hand edit) $\kappa=q_b/q_a$
+     (in the new text of a hand edit) $c^2=\pi M$
+     (in the new text of a hand edit) $A+\kappa^{-4}B\le c^2I(\kappa)$
+     (in the new text of a hand edit) $A+\kappa^{-4}B\ge2\kappa^{-2}\sqrt{AB}$
+     (in the new text of a hand edit) $I(1)=\frac13$
+     (in the new text of a hand edit) $2\sqrt{AB}\le\pi M/3$
+     (in the new text of a hand edit) $\kappa=e^{-x}<1$
+     (in the new text of a hand edit) \[ 2e^{2x}\sqrt{AB}\ \le\ \pi M\,\frac{e^{2x}(x\cosh x-\sinh x)}{\sinh^3x},\qquad \sqrt{AB}\ \le\ \frac{\pi M}2\cdot\frac{x\cosh x-\sinh x}{\sinh^3x}\ <\ \frac{
+     (in the new text of a hand edit) $M\ge\frac6\pi\sqrt{AB}$
+     (in the new text of a hand edit) $(\mathsf D\times\Gamma_f)\kappa(u)$
+     (in the new text of a hand edit) $0.9730^2=0.946729<0.94673$
    opening paragraph: 42 pieces of mathematics, 0 not verbatim in the source (abstract)
 ```
 
@@ -540,8 +614,8 @@ that draft. The note says that its arguments adapt sections of a parallel draft 
 After:
 
 ```latex
-\emph{A note on the cases of equality.} A research note by another AI system,
-ChatGPT-Astra \cite{astra}, was written in response to an earlier version of this part
+\emph{A note on the cases of equality.} A research note by
+ChatGPT-Astra \cite{astra} was written in response to an earlier version of this part
 (see Section~\ref{sec:astra}). It answers the questions on the cases of equality and on
 two sets that we had left open, and it corrected the last sentence of
 Proposition~\ref{prop:equality}(b) as it stood in that version. The note says that its
@@ -886,7 +960,7 @@ After:
 ```latex
 squared distances are relative norms $N_{\kk/\kk_0}(z-z')$. By
 \cite[Theorems~7.2 and 7.3]{QR}, $D(M_R)\sim c_{\kk}|M_R|/\sqrt{\log|M_R|}$ with an explicit
-constant $c_{\kk}$, equal to $0.7045$ for $\Q(\sqrt{-3})$, to $0.9730$ for $\Q(i)$, and at
+constant $c_{\kk}$, equal to $0.70449\ldots$ for $\Q(\sqrt{-3})$, to $0.97303\ldots$ for $\Q(i)$, and at
 least $1.066$ for every other CM field.
 
 The analogue of Theorem~\ref{thm:main} for subsets of positive density of $M_R$, with the
@@ -1128,13 +1202,14 @@ $D(P)\le c\,n/\sqrt{\log2n}$ satisfies $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ i
 a subset of the triangular lattice.
 
 The role of this part is the following. For $\kk=\Q(i)$ every fractional ideal
-is principal, so MS$^*$ for this field with every $\kappa_0<0.9730$ is
+is principal, so MS$^*$ for this field with every $\kappa_0<c_{\Q(i)}=0.97303\ldots$ is
 Theorem~\ref{thm:main}. For the other CM fields MS$^*$ with every $\kappa_0<c_{\kk}$ is
-Corollary~\XREF{cm:cor:MSstar}, and $c_{\kk}\ge0.9730$ for all CM fields other than
+Corollary~\XREF{cm:cor:MSstar}, and $c_{\kk}\ge c_{\Q(i)}$ for all CM fields other than
 $\Q(\sqrt{-3})$ by \cite[Theorem~7.3]{QR}. For conjugation-stable fields that are not CM,
 MS$^*$ is Corollary~\XREF{nc:cor:MSstar}. With the readings of \cite{price} adopted in
 \cite{QR} (any $c_1<1$, $c_0=0.9-o(1)$, any $\theta<1$) this gives the threshold
-$c<0.9\times0.9730=0.8757$, which exceeds $0.7045$. The constant $0.9730$ is sharp for a
+$c<0.9\,c_{\Q(i)}=0.87573\ldots$, which exceeds $c_{\Q(\sqrt{-3})}=0.70449\ldots$. The constant
+$c_{\Q(i)}$ is sharp for a
 statement of this kind, since discs of $\Z[i]$ attain it. What is missing for an
 unconditional result is the verification of Price's assertions.
 ```
@@ -1183,6 +1258,69 @@ After:
 \subsection{Further checks}
 ```
 
+#### ds-42. Referee report, numerical precision: $c_{\Z[\omega]}=0.70449843\ldots$, so "0.7045..." is not a truncation; Balaji et al.'s conjecture stated with the constant itself
+
+Before:
+
+```latex
+\begin{equation}\label{eq:cO}
+D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad
+c_{\Z[i]}=0.9730\ldots,\quad c_{\Z[\omega]}=0.7045\ldots .
+\end{equation}
+Neither the constants nor \eqref{eq:cO} are new: both asymptotic formulas are proved by
+Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji},
+who conjecture that $0.7045\,n/\sqrt{\log n}$ is the minimum number of distances of $n$
+```
+
+After:
+
+```latex
+\begin{equation}\label{eq:cO}
+D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad
+c_{\Z[i]}=0.97303\ldots,\quad c_{\Z[\omega]}=0.70449\ldots .
+\end{equation}
+Neither the constants nor \eqref{eq:cO} are new: both asymptotic formulas are proved by
+Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji},
+who conjecture that $c_{\Z[\omega]}\,n/\sqrt{\log n}$ is the minimum number of distances of $n$
+```
+
+#### ds-43. Referee report, numerical precision (related work): the constants are named, the rounded values are marked as rounded
+
+Before:
+
+```latex
+$0.9730$ and $0.7045$, and conjecture \cite[Conjecture~4.1]{balaji} that
+$0.7045\,n/\sqrt{\log n}$ is the asymptotic minimum of the number of distances over all
+```
+
+After:
+
+```latex
+$c_{\Z[i]}$ and $c_{\Z[\omega]}$ (rounded: $0.9730$ and $0.7045$), and conjecture
+\cite[Conjecture~4.1]{balaji} that
+$c_{\Z[\omega]}\,n/\sqrt{\log n}$ is the asymptotic minimum of the number of distances over all
+```
+
+#### ds-44. Referee report, numerical precision: truncation of $c_{\Z[\omega]}$
+
+Before:
+
+```latex
+\[
+\cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad
+\frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0.7045\ldots .
+\]
+```
+
+After:
+
+```latex
+\[
+\cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad
+\frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0.70449\ldots .
+\]
+```
+
 
 #### Opening paragraph of the part (tools/opening-ds.tex), written from the abstract
 
@@ -1191,7 +1329,7 @@ This part treats the Gaussian and the Eisenstein integers. Let $\cO$ be the ring
 Gaussian integers $\Z[i]$ or the ring of Eisenstein integers $\Z[\omega]$, and let
 $c_{\cO}$ be the constant for which the lattice points of a disc determine
 $(c_{\cO}+o(1))\,n/\sqrt{\log n}$ distinct distances, $n$ being the number of points;
-$c_{\Z[i]}=0.9730\ldots$ and $c_{\Z[\omega]}=0.7045\ldots$. We prove that a subset of
+$c_{\Z[i]}=0.9730\ldots$ and $c_{\Z[\omega]}=0.70449\ldots$. We prove that a subset of
 positive density of a lattice disc cannot do better: for every $\delta>0$, every set $S$
 of at least a proportion $\delta$ of the points of $\cO$ in a disc of radius $R$
 determines at least $(1-o_\delta(1))\,c_{\cO}\,|S|/\sqrt{\log|S|}$ distinct distances as
@@ -1365,8 +1503,16 @@ elements of $\fa$ in a box, uniformly in the shape). Its proof is in
 respect to the local norm measures). Its proof runs through the Dirichlet series
 machinery of \cite[Section~7]{QR}.
 \end{itemize}
-For CM fields both inputs are also contained in Theorem~\XREF{nc:thm:EQ} of
-Part~\XREF{part:IV}; see the beginning of Section~\XREF{nc:sec:EQ}.
+Both inputs are proved a second time in Part~\XREF{part:IV}: they are contained in
+Theorem~\XREF{nc:thm:EQ}, as is explained at the beginning of Section~\XREF{nc:sec:EQ}. The
+proof of Theorem~\XREF{nc:thm:EQ} uses the classical theorems only; it uses no statement
+of Part~\XREF{part:I} and, from this part, only Definition~\ref{def:local}. So
+Theorem~\ref{thm:main} can be read without the subsection of Part~\XREF{part:I} on norms in
+boxes with local conditions. Moreover Theorem~\XREF{nc:thm:main} is stated for every
+signature; for a CM field it is Theorem~\ref{thm:main}, and its proof cites lemmas of this
+part but neither the two inputs nor Theorem~\ref{thm:main} or
+Corollary~\ref{cor:MSstar}. There is therefore no circularity between this part and
+Part~\XREF{part:IV}.
 Corollary~\ref{cor:MSstar} in its uniform form also uses \cite[Theorem~7.3]{QR}
 ($c_K\ge1.066$ for CM fields other than $\Q(i)$, $\Q(\sqrt{-3})$).
 
@@ -1577,6 +1723,50 @@ major arcs for sifted sums in $\Q(\zeta_{12})$, the pattern equidistribution in
 $\Q(\sqrt{-23})$) were made and are not reproduced here. None of these computations is part of a proof.
 ```
 
+#### cm-13. Referee report, numerical precision: truncations of $c_{\Q(\sqrt{-3})}=0.70449843\ldots$ and $c_{\Q(i)}=0.97303977\ldots$
+
+Before:
+
+```latex
+$\prod_jR_j\to\infty$. One has $c_{\Q(\sqrt{-3})}=0.7045\ldots$, $c_{\Q(i)}=0.9730\ldots$,
+```
+
+After:
+
+```latex
+$\prod_jR_j\to\infty$. One has $c_{\Q(\sqrt{-3})}=0.70449\ldots$, $c_{\Q(i)}=0.97303\ldots$,
+```
+
+#### cm-14. Referee report, numerical precision (Corollary cm:cor:MSstar): $0.97304$ exceeds $c_{\Q(i)}$; the value needed is $c_{\Q(\sqrt{-3})}/0.9$
+
+Before:
+
+```latex
+$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.97304\ldots$; for instance for
+$\kappa_0=0.97$, which exceeds the value $0.7045/0.9=0.783$ needed in
+```
+
+After:
+
+```latex
+$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.97303\ldots$; for instance for
+$\kappa_0=0.97$, which exceeds the value $c_{\Q(\sqrt{-3})}/0.9=0.78277\ldots$ needed in
+```
+
+#### cm-15. Referee report, numerical precision (proof of Corollary cm:cor:MSstar): the bound of Theorem qr:thm:C is $c_{K_0}\ge c_{\Q(i)}$, and $0.97304>c_{\Q(i)}$
+
+Before:
+
+```latex
+$\mathrm{MS}^*(K_0,\kappa)$. By \cite[Theorem~7.3]{QR}, $c_{K_0}\ge0.97304$ for every CM
+```
+
+After:
+
+```latex
+$\mathrm{MS}^*(K_0,\kappa)$. By \cite[Theorem~7.3]{QR}, $c_{K_0}\ge c_{\Q(i)}$ for every CM
+```
+
 
 #### Opening paragraph of the part (tools/opening-cm.tex), written from the abstract
 
@@ -1598,10 +1788,12 @@ self-contained fundamental lemma of Brun--Hooley type), the exponential sums ove
 ideal lattices with frequencies in a $2g$-dimensional torus, the equidistribution of norm
 fibres on a torus of $g$ angles and in residue classes, the norm Kneser inequality with
 $g$ archimedean places, and the compactness argument. The proof uses two results on norms
-in boxes from Part~\XREF{part:I}, which we state as named inputs. As a consequence, the
+in boxes, which we state as named inputs; they are proved in Part~\XREF{part:I}, and again,
+independently of Part~\XREF{part:I} and of this part, in Part~\XREF{part:IV}
+(Theorem~\XREF{nc:thm:EQ}). As a consequence, the
 hypothesis $\mathrm{MS}^*(K_0,\kappa_0)$ of the conditional main theorem of
 Part~\XREF{part:I} (Theorem~\XREF{qr:thm:main}) holds for every CM field
-$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.9730$.
+$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.97303\ldots$\,.
 ```
 
 ### Hand edits applied to paper/dense-subsets-nc.tex (source text before label prefixing)
@@ -1929,18 +2121,46 @@ After:
 All statements in this subsection are quoted as we remember them; none was checked at a source.
 ```
 
-#### nc-11. "the rest of the paper"
+#### nc-11. "the rest of the paper"; referee report: the section is independent of Parts I and III, and the passage from balanced boxes to the boxes of Inputs cm:in:A, cm:in:EQ is written out
 
 Before:
 
 ```latex
 This section proves the count of relative norms that the rest of the paper uses. For
+CM fields it contains \cite[Inputs~2.1 and 2.2]{DSCM}; the proof follows
+\cite[Section~7]{QR}, with the cone of totally positive elements replaced by a compact
+group that remembers signs and arguments, and with local conditions at finite places.
+It uses (H) for $F$ and for class characters of $K$, (D), (N), (P), (WA) and nothing
+else.
 ```
 
 After:
 
 ```latex
-This section proves the count of relative norms that the rest of this part uses. For
+This section proves the count of relative norms that the rest of this part uses. The
+proof is modelled on \cite[Section~7]{QR}, with the cone of totally positive elements
+replaced by a compact
+group that remembers signs and arguments, and with local conditions at finite places.
+It uses (H) for $F$ and for class characters of $K$, (D), (N), (P), (WA) and nothing
+else; in particular it uses no statement of \cite{QR} or of \cite{DSCM}.
+
+For CM fields Theorem~\ref{thm:EQ} contains \cite[Inputs~2.1 and 2.2]{DSCM}. The theorem
+is stated for balanced radii and the inputs for boxes of every shape, so we say how one
+passes from one to the other. Let $K$ be a CM field. For the cell $\cD=\prod_\rho(0,1]$
+the condition $t_R(\nu)\in\cD$ says that $\nu$ lies in the box with sides $X_\rho(R)$.
+The theorem with $\Omega=\hnM$ is the first input for balanced radii
+\textup{(}$\covol(\fn_0)=\sqrt{|d_F|}\,N\fa$\textup{)}, and dividing the count for $\Omega$
+by the count for $\hnM$ gives the second input for balanced radii. For arbitrary radii
+$R$ choose a unit $\epsilon\in\cO_K^\times$ with $R=\epsilon R'$ and $R'$ balanced
+(Section~\ref{sub:units}). Multiplication by $N(\epsilon)$ maps $\cN_\fa$ onto itself, the
+box with sides $X_\rho(R')$ onto the box with sides $X_\rho(R)$, and $\Omega$ onto
+$N(\epsilon)\Omega$. The set $N(\epsilon)\Omega$ is compact and open, and
+$\sn_M(N(\epsilon)\Omega)=\sn_M(\Omega)$, because at every $v\mid M$ multiplication by the
+unit $N(\epsilon)$ preserves the Haar measure of $\fn_{0,v}$ and the set $N(\fa_v)$. A
+compact open set $\Omega$ is a finite union of cosets of $M^j\hnM$ for some $j\ge1$, so
+$N(\epsilon)\Omega$ depends only on the class of $N(\epsilon)$ modulo $M^j$, and only finitely
+many sets $N(\epsilon)\Omega$ occur. Applying the theorem to each of them gives both inputs
+uniformly in the shape of the box.
 ```
 
 #### nc-12. "Theorem NC-A of the notes"
@@ -2441,6 +2661,199 @@ After:
 counts of norms in signed boxes (signatures $(1,1,0)$ and $(2,1,0)$, $r=0,1,2$, both signs).
 ```
 
+#### nc-35. Referee report ("Which result is needed?"): the theorem includes CM fields, and its proof does not use the inputs of Part III or any theorem of Part I
+
+Before:
+
+```latex
+For CM fields the full model set has $D(M)\sim c_K\,n/\sqrt{\log n}$, so the full model
+set is extremal there.
+```
+
+After:
+
+```latex
+The theorem includes the CM fields ($l=s=0$). For a CM field it is
+\cite[Theorem~1.1]{DSCM}: there the lower bound for $|S|$ is written with the same
+quantity, the volume of the window divided by the covolume of $\fa$. The proof given in
+this part does not use \cite[Inputs~2.1 and 2.2]{DSCM}, and it uses neither
+\cite[Theorem~1.1]{DSCM} nor \cite[Corollary~1.2]{DSCM}. The count of relative norms that
+it needs is Theorem~\ref{thm:EQ}, which is proved in Section~\ref{sec:EQ} from the
+classical theorems alone. The statements of \cite{DSCM} that are cited
+(Section~\ref{sub:status} lists them) are lemmas whose proofs do not use the two inputs;
+where a proof in \cite{DSCM} does use the asymptotic count of norms, the step is replaced
+here (Lemma~\ref{lem:count}, the last line of the proof of Lemma~\ref{lem:X}, Step~7 of
+the proof of Proposition~\ref{prop:F}). From \cite{QR} this part takes the definitions of
+$m_K$ and of $\mathrm{MS}^*$ and no theorem. So for a CM field the present part proves
+\cite[Theorem~1.1]{DSCM} without the theorems of \cite{QR} on norms in boxes.
+
+For CM fields the full model set has $D(M)\sim c_K\,n/\sqrt{\log n}$, so the full model
+set is extremal there.
+```
+
+#### nc-36. Referee report (rational Mertens estimate): the full form is restated, since the choice of $w_0$ in the block sieve of Part III needs the limit $\log2$ of the block sums
+
+Before:
+
+```latex
+$y\ge3$; and \textbf{(M$_\Q$)}: $\sum_{p\le y}1/p=\log\log y+O(1)$,
+$\prod_{p\le y}(1-1/p)\ge c/\log y$.
+```
+
+After:
+
+```latex
+$y\ge3$; and \textbf{(M$_\Q$)}: $\sum_{p\le y}1/p=\log\log y+B+O(1/\log y)$ with a constant
+$B$, and
+$\prod_{p\le y}(1-1/p)\ge c/\log y$, for $y\ge2$. This is the form stated in
+\cite[Section~2.2]{DSCM}. The remainder $O(1/\log y)$ is needed, and a remainder $O(1)$
+would not be enough: the block sieve \cite[Lemmas~4.1 to 4.3]{DSCM}, which is used in
+Section~\ref{sec:sieve}, chooses its constant $w_0$ so that
+$\sum_{w\le p\le w^2}1/p+6/\sqrt w\le1$ for all $w\ge w_0$, and this is possible because
+the sum tends to $\log2<1$ as $w\to\infty$.
+```
+
+#### nc-37. Referee report (measure correction in Step 1 of the proof of Proposition nc:prop:F): the Haar probability measure of the quotient is the image of the restriction of $\gamma^+$ to a fundamental domain; identity (nc:eq:unfold) is unchanged
+
+Before:
+
+```latex
+$\mathsf D$ a fundamental domain of $U^1$ in $K^1_\R$, so it has $\gamma^+$-measure $1$:
+the Haar probability measure of $\Gamma_{\rm nc}$ is the image of $\gamma^+$, and for
+every continuous function $h$ on $\Gamma^+$ of the form
+```
+
+After:
+
+```latex
+$\mathsf D$ a measurable fundamental domain of $U^1$ in $K^1_\R$, so it has
+$\gamma^+$-measure $1$. The Haar probability measure of $\Gamma_{\rm nc}$ is the image,
+under the quotient map, of the restriction of $\gamma^+$ to $\mathsf D\times\Gamma_f$:
+this image has mass $1$, and it is invariant because $\gamma^+$ is invariant and every
+translate of $\mathsf D\times\Gamma_f$ is again a fundamental domain. (The image of
+$\gamma^+$ itself is not a probability measure; it has infinite mass when $k\ge1$.) The
+translates $(\mathsf D\times\Gamma_f)\kappa(u)$, $u\in U^1$, are disjoint and cover
+$\Gamma^+$. Summing the integrals of $h_0$ over these translates we get, for
+every continuous function $h$ on $\Gamma^+$ of the form
+```
+
+#### nc-38. Referee report, page 9, item 1: the question of Remark nc:rem:twoset(4) is answered; the geometric-mean form is stated as Proposition nc:prop:geomean with the proof of the report, which was checked against Step 3 of the proof of (b), (nc:eq:cx7), the value of $I(\kappa)$ and Lemma nc:lem:hyp
+
+Before:
+
+```latex
+(4) The inequalities are proved with $\min(|W|,|W'|)$, which is the form that
+Theorem~\ref{thm:NKinf} needs. We do not know whether they hold with
+$\sqrt{|W|\,|W'|}$; the proofs above do not give this.
+\end{remark}
+```
+
+After:
+
+```latex
+(4) The inequalities are stated with $\min(|W|,|W'|)$, which is the form that
+Theorem~\ref{thm:NKinf} needs. They also hold with $\sqrt{|W|\,|W'|}$; see
+Proposition~\ref{prop:geomean}.
+\end{remark}
+
+\begin{proposition}[Geometric mean form]\label{prop:geomean}
+Let $W,W'$ be nonempty compact sets as in Theorem~\ref{lem:twoset}. Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $W,W'\subset\C$, then
+$\Leb\{|w-w'|^2:\ w\in W,\ w'\in W'\}\ge\frac4\pi\sqrt{|W|\,|W'|}$;
+\item if $W,W'\subset\R^2$, then
+$\Leb\{(x-x')(y-y'):\ (x,y)\in W,\ (x',y')\in W'\}\ge\sqrt{|W|\,|W'|}$;
+\item if $W,W'\subset\C^2$, then the planar measure of
+$\{(z_1-z'_1)(z_2-z'_2):\ z\in W,\ z'\in W'\}$ is at least $\frac6\pi\sqrt{|W|\,|W'|}$.
+\end{enumerate}
+The constants are best possible, by the examples of Theorem~\ref{lem:twoset}, in which
+$W=W'$.
+\end{proposition}
+
+Parts (b) and (c) are due to the referee report \cite{chatgpt-report}, which observed that the proofs of
+Theorem~\ref{lem:twoset}(b), (c) give them if the weighted sum of the two measures is
+kept until the last step. Since $\min(|W|,|W'|)\le\sqrt{|W|\,|W'|}$, the proposition
+contains Theorem~\ref{lem:twoset}. It concerns the local inequalities only: a theorem on
+the distances between two different dense subsets of a box set would need its own
+transfer argument, which we do not give.
+
+\begin{proof}
+We may assume $|W|>0$ and $|W'|>0$, and we write $A=|W|$, $B=|W'|$. Both sides of each
+inequality are unchanged when $W$ and $W'$ are exchanged.
+
+(a) By \cite[Lemma~3.7]{DS} the measure is at least
+$\frac1\pi(\sqrt A+\sqrt B)^2\ge\frac4\pi\sqrt{AB}$.
+
+(b) We use the notation of the proof of Theorem~\ref{lem:twoset}(b), with $h_a\le h_b$
+and $\lambda=h_a/h_b$. Step~3 of that proof gives $A+\lambda B\le2M$ if $\lambda=1$, and
+\[
+   A+\lambda B\ \le\ 2M\,\frac{\lambda x}{1-\lambda}\qquad(\lambda=e^{-x}<1,\ x>0).
+\]
+By the inequality of arithmetic and geometric means, $A+\lambda B\ge2\sqrt{\lambda AB}$. For
+$\lambda=1$ this gives $\sqrt{AB}\le M$. For $\lambda<1$ it gives
+\[
+   \sqrt{AB}\ \le\ M\,\frac{x\sqrt\lambda}{1-\lambda}=M\,\frac{x}{e^{x/2}-e^{-x/2}}
+   =M\,\frac{x/2}{\sinh(x/2)}\ <\ M
+\]
+by Lemma~\ref{lem:hyp}.
+
+(c) We use the notation of the proof of Theorem~\ref{lem:twoset}(c), with $q_b\le q_a$,
+$\kappa=q_b/q_a$ and $c^2=\pi M$. By \eqref{eq:cx7}, $A+\kappa^{-4}B\le c^2I(\kappa)$, and
+$A+\kappa^{-4}B\ge2\kappa^{-2}\sqrt{AB}$. For $\kappa=1$ we have $I(1)=\frac13$, so
+$2\sqrt{AB}\le\pi M/3$. For $\kappa=e^{-x}<1$ the value of $I(\kappa)$ found in Step~6 gives
+\[
+   2e^{2x}\sqrt{AB}\ \le\ \pi M\,\frac{e^{2x}(x\cosh x-\sinh x)}{\sinh^3x},\qquad
+   \sqrt{AB}\ \le\ \frac{\pi M}2\cdot\frac{x\cosh x-\sinh x}{\sinh^3x}\ <\ \frac{\pi M}6
+\]
+by Lemma~\ref{lem:hyp}. In both cases $M\ge\frac6\pi\sqrt{AB}$.
+\end{proof}
+```
+
+#### nc-39. Open problems of the introduction: the geometric-mean form is no longer open (Proposition nc:prop:geomean)
+
+Before:
+
+```latex
+Theorem~\ref{lem:twoset}(b), (c), and the form of these inequalities with
+$\sqrt{|W|\,|W'|}$ in place of $\min(|W|,|W'|)$ (Remark~\ref{rem:sharp}); the true
+```
+
+After:
+
+```latex
+Theorem~\ref{lem:twoset}(b), (c), and in Proposition~\ref{prop:geomean}
+(Remark~\ref{rem:sharp}); the true
+```
+
+#### nc-40. Numerical checks: "this form is not proved" replaced by the reference to Proposition nc:prop:geomean
+
+Before:
+
+```latex
+optimiser found no ratio below $1.0078$ in $\R^2$; this form is not proved.
+```
+
+After:
+
+```latex
+optimiser found no ratio below $1.0078$ in $\R^2$, in agreement with
+Proposition~\ref{prop:geomean}(b).
+```
+
+#### nc-41. Referee report, numerical precision: $0.9730^2=0.946729$ exactly; $0.94673$ is an upper bound for it
+
+Before:
+
+```latex
+The number to beat is $0.9730^2=0.94673$ (Corollary~\ref{cor:MSstar} and the paragraph
+```
+
+After:
+
+```latex
+The number to beat is $0.9730^2=0.946729<0.94673$ (Corollary~\ref{cor:MSstar} and the paragraph
+```
+
 
 #### Opening paragraph of the part (tools/opening-nc.tex), written from the abstract
 
@@ -2485,3 +2898,158 @@ function) whose statements were not checked at a source; see
 Section~\XREF{nc:sub:status}.
 ```
 
+## 10. Revision after the referee report
+
+Date: 19 December 2026. The report is `sources/chatgpt-referee-report-2026-12-19.txt` (ChatGPT, on QR, ST, CM,
+NC). It was read as a colleague's report: each point about ST, CM or NC was located in the sources, checked,
+and applied only where it is right. All changes are entries of `tools/edits-{ds,cm,nc}.txt` (new entries at
+the end of each file, or changed new texts of earlier entries) and of `tools/opening-{ds,cm}.tex`; the parts
+were regenerated with `merge.py`. `part1.tex`, `part1-bib.tex`, `preamble.tex`, `master.tex` and `paper/` were
+not touched. Part II now has 44 hand edits, Part III 15, Part IV 41 (sections 7 to 9 above are regenerated).
+
+### 10.1 Rational Mertens estimate (report p. 5, "CM §4 and NC §§5-7")
+
+Checked: NC item (M$_\Q$) read $\sum_{p\le y}1/p=\log\log y+O(1)$, while the block sieve of Part III
+(before Lemma cm:lem:comb) chooses $w_0$ with $\sum_{w\le p\le w^2}1/p+6/\sqrt w\le1$ for $w\ge w_0$, which
+needs the block sum to tend to $\log2$; a remainder $O(1)$ does not give this. The report is right. Part IV
+uses that block sieve by citation (Lemma nc:lem:R, item 0).
+Changed (nc): item (M$_\Q$) of "Cited theorems" now states $\log\log y+B+O(1/\log y)$, as in Part III, and
+says why the remainder is needed.
+
+### 10.2 Measure in Step 1 of the proof of Proposition nc:prop:F (report p. 6, "NC §9")
+
+Checked: the text said that the Haar probability measure of $\Gamma_{\rm nc}=\Gamma^+/\kappa(U^1)$ is the image
+of $\gamma^+$. The image of $\gamma^+$ has infinite mass when $l+s\ge1$ (and mass $w_K$ when $l=s=0$). The
+report is right. With $\mathsf D$ a measurable fundamental domain, the image of the restriction of $\gamma^+$
+to $\mathsf D\times\Gamma_f$ is an invariant measure of mass 1, and
+$\int_{\Gamma_{\rm nc}}h=\sum_u\int_{(\mathsf D\times\Gamma_f)\kappa(u)}h_0\,d\gamma^+=\int_{\Gamma^+}h_0\,d\gamma^+$,
+which is identity (nc:eq:unfold) as printed. The identity is the only thing used later (in Step 6 of the same proof),
+so nothing downstream changes.
+Changed (nc): the sentence before (nc:eq:unfold).
+
+### 10.3 Numerical precision (report pp. 7, 8)
+
+- $1296\cdot0.9262/(4\pi^4)$: Part IV already has $0.92625$ in the proof of the bound
+  ($b^2\ge0.92625\cdot2^{-2-e/s}$, $1296\cdot0.92625/(4\pi^4)=3.08087\ldots\ge3.0808$). No change. The
+  constant $0.9262$ is in QR (Part I), not in Parts II to IV. The neighbouring decimals were recomputed:
+  $12/\pi^2=1.215854$, $7776(\log2)^2/\pi^7=1.23696$, $\frac1\pi1.2158^3\cdot3.0808=1.7624$,
+  $\frac1\pi1.2158\cdot3.0808^2=3.673$, $1.143^2=1.3064<1.307$; all are rounded in the safe direction.
+- $c_\square=c_{\Q(i)}=0.97303977\ldots$ and $c_\triangle=c_{\Q(\sqrt{-3})}=0.70449843\ldots$ (values of the
+  report; they agree with $0.973040$, $0.704498$ in the numerical section of Part II). Wrong or unsafe uses
+  found and changed:
+  - cm, proof of Corollary cm:cor:MSstar ("CM p. 28"): "$c_{K_0}\ge0.97304$" was false for $K_0=\Q(i)$; now
+    "$c_{K_0}\ge c_{\Q(i)}$".
+  - cm, Corollary cm:cor:MSstar: "$c_{\Q(i)}=0.97304\ldots$" now "$0.97303\ldots$"; "$0.7045/0.9=0.783$" now
+    "$c_{\Q(\sqrt{-3})}/0.9=0.78277\ldots$".
+  - cm, introduction and opening paragraph; ds, (ds:eq:cO), the display at the end of the Eisenstein section and
+    the opening paragraph: "$0.7045\ldots$" (not a truncation) now "$0.70449\ldots$", "$0.9730\ldots$" now
+    "$0.97303\ldots$" (as in Part I).
+  - ds, CM subsection and the Erdős–Fishburn section: the constants are named; the threshold is
+    "$c<0.9\,c_{\Q(i)}=0.87573\ldots$".
+  - ds, two statements of the conjecture of Balaji et al.: "$c_{\Z[\omega]}\,n/\sqrt{\log n}$" in place of
+    "$0.7045\,n/\sqrt{\log n}$"; where their rounded values are quoted they are marked "rounded".
+  - nc: "$0.9730^2=0.94673$" now "$0.9730^2=0.946729<0.94673$" (the later comparisons with $0.94673$ are
+    comparisons from above or of numbers far from it, and stay).
+- Left as they are: "$\kappa_0<0.9730$", "$\kappa=0.9730$", "$c<c_0\min(\theta,0.9730)$" (here $0.9730$ is a
+  lower bound of $c_{\Q(i)}$, which is the safe direction), and limits quoted in the numerical sections.
+
+### 10.4 Geometric-mean form of the two-set inequalities (report p. 9, item 1)
+
+Checked against the proof of Theorem nc:lem:twoset. (b): Step 3 gives $A+\lambda B\le2M\lambda x/(1-\lambda)$
+($\lambda=e^{-x}$), with $A=|W|$, $B=|W'|$, after the exchange that makes $h_a\le h_b$, which does not change
+$\sqrt{AB}$ or the image; with $A+\lambda B\ge2\sqrt{\lambda AB}$ this is
+$\sqrt{AB}\le M(x/2)/\sinh(x/2)<M$. (c): (nc:eq:cx7) gives $A+\kappa^{-4}B\le\pi M\,I(\kappa)$ with
+$I(\kappa)=e^{2x}(x\cosh x-\sinh x)/\sinh^3x$; with $A+\kappa^{-4}B\ge2e^{2x}\sqrt{AB}$ and Lemma nc:lem:hyp
+this is $\sqrt{AB}<\pi M/6$. The cases $\lambda=1$, $\kappa=1$ are direct. Both derivations of the report are
+correct. The Euclidean case is immediate from Lemma ds:lem:Linf, which has $(\sqrt A+\sqrt B)^2/\pi$.
+Changed (nc): Remark nc:rem:twoset(4) now points to the new Proposition nc:prop:geomean (statement, proof,
+attribution to the report, `\cite{chatgpt-report}`); the "Open" paragraph of the introduction and the last
+sentence of the numerical paragraph on the two-set inequalities no longer call this form open. The
+proposition says that it concerns the local inequalities only (no theorem on two different dense sets is
+claimed). `tools/build_bib.py`: new item `chatgpt-report` (42 items). Part I cites the same report with the
+key `referee`, which `part1-bib.tex` did not define when this was written: the integrator should keep one
+key (if `chatgpt-report` moves to `part1-bib.tex`, remove it from `ITEMS` in `build_bib.py`).
+
+### 10.5 Points that the report confirms, and whether Part IV says them explicitly
+
+- Order of the choices in the proof of Proposition nc:prop:limit ("NC §§8 and 10"): stated before the proof
+  ("the limit function $F$; the constants $c_0$ and $\eta_0$; $\eps$; $(Q,\sK)$; the smoothing level $k$; the
+  index $i$") and in Step 2. No change.
+- "The window is fixed before letting the box grow": Step 5 of the proof of Theorem nc:thm:E ("the order of
+  the choices": $\eps_1$, then the window, then $Q$, $\sK$, $x_0$) and Remark nc:rem:Eremarks(1). No change.
+- Exceptional characters in Section nc:sec:EQ (twists of the form $N^{it}$ are isolated; weak approximation
+  leaves the trivial and the quadratic character): written out there. No change.
+- The factor $2^{1-r}$: the identity $2^{-r}2^{1[r\ge1]}(1+1[r=0])=2^{1-r}$ is in the proof of Theorem
+  nc:thm:EQ. No change.
+- The covolume conversion: (nc:eq:covolratio) and the last display of the proof of Theorem nc:thm:main. No
+  change.
+- New sentence (nc, beginning of Section nc:sec:EQ): how Theorem nc:thm:EQ, stated for balanced radii, gives
+  Inputs cm:in:A and cm:in:EQ for boxes of every shape (multiply by the norm of a unit; a compact open set is
+  a union of cosets of $M^j\hat{\mathfrak n}_{0,M}$, so only finitely many sets $N(\epsilon)\Omega$ occur). This
+  is the argument that the report gives under "Which result is needed?".
+
+### 10.6 Dependence between the parts (report p. 5, "Which result is needed?")
+
+Checked by listing every reference to a label `qr:` in the generated parts and every use of Inputs cm:in:A,
+cm:in:EQ.
+
+- Part II: no statement of Part I is used in a proof. `qr:thm:B`, `qr:thm:C` occur in the survey subsection
+  on CM fields and `qr:thm:main`, `qr:thm:C` in the section on the Erdős–Fishburn problem.
+- Part III: the proof of Theorem cm:thm:main uses Input cm:in:A $=$ `qr:thm:A` (in the proofs of Lemma
+  cm:lem:X, of Proposition cm:prop:F, Step 7, of Lemma cm:lem:T and in the final computation of the constant)
+  and Input cm:in:EQ $=$ `qr:thm:PCM`(a) (in the proof of Lemma cm:lem:T). Corollary cm:cor:MSstar uses
+  `qr:def:MSstar` (a definition) and, for the uniform statement, `qr:thm:C`. `qr:thm:B` is used for the
+  definition of $c_K$ and in remarks; `qr:sec:modelsets`, `qr:sub:cited`, `qr:sec:main`, `qr:rem:mainremarks`,
+  `qr:cor:CMcase`, `qr:thm:main` occur in comments on the consequences.
+- Part IV: no theorem of Part I is used. `qr:eq:mK` and `qr:def:MSstar` are definitions; `qr:sec:modelsets`
+  (the model of the proof of Theorem nc:thm:EQ), `qr:thm:NCA` (a special case, for comparison) and
+  `qr:thm:main` (the application) are not used in proofs. Part IV cites lemmas of Part III; where the proof in
+  Part III uses Input cm:in:A the step is replaced in Part IV (Lemma nc:lem:count; the last line of the proof
+  of Lemma nc:lem:X; Step 7 of Proposition nc:prop:F), and the count of norms is Theorem nc:thm:EQ, whose proof
+  cites nothing from Parts I and III except Definition cm:def:local. Theorem nc:thm:main is stated for every
+  signature, and for $l=s=0$ it is Theorem cm:thm:main.
+- So the main theorem of Part IV for a CM field does not depend on the subsection `qr:sub:EQ` of Part I
+  ("Norms in boxes with local conditions"), nor on `qr:thm:A`. The report is right on this point. There is no
+  circularity: Part IV uses neither Theorem cm:thm:main, nor Corollary cm:cor:MSstar, nor the two inputs.
+- Changed (cm): the subsection "Inputs and classical theorems" and the opening paragraph now say that the two
+  inputs are proved in Part I and again, independently, in Part IV, and that there is no circularity.
+  Changed (nc): a paragraph after Theorem nc:thm:main states the same from the side of Part IV; the first
+  paragraph of Section nc:sec:EQ says that the proof uses no statement of Parts I and III.
+- Not checked line by line: that every lemma of Part IV remains correct in the degenerate case $l=s=0$
+  (empty products over the places that are not Euclidean). The statement of Theorem nc:thm:main, the last
+  sentence of its proof and the report all include this case.
+
+### 10.7 Authorship and provenance wording
+
+Part II: "A research note by another AI system, ChatGPT-Astra" now "A research note by ChatGPT-Astra". No
+other sentence about authorship, sessions, phases, journal files or probabilities was found in the generated
+parts (search for session, probabilit, AI, agent, Claude, author, campaign, journal/, audit, referee, reviewer,
+working notes, draft, phase). Kept on purpose: names of code folders (`R/phase9/`, `code/R/phase17/`, ...),
+the remarks that classical theorems are "quoted as we remember them" and were not checked at a source, and
+"an earlier version of this part" in the two places of Part II that describe the note of ChatGPT-Astra.
+The sentence of section 5b above, "the paper's authors include Claude", describes the earlier state; with a
+human author line "we" needs no change in Parts II to IV.
+
+### 10.8 Report points not adopted, or outside Parts II to IV
+
+- Pages 1 to 4 and 8 (the dependence on Price, the reduction, QR Theorem 9.11(a), QR Lemma 11.11, the
+  corrections to QR pp. 20, 66, 69, 71, 75), the shorter separation argument for CM fields (p. 7) and item 2
+  of p. 9 concern Part I. Nothing was changed for them here.
+- "Use NC Theorem 1.1 for all signatures" (p. 1, item 2): Part III keeps its own proof with the two inputs
+  from Part I; the independent route through Part IV is now stated in both parts. Removing the inputs from
+  Part III would be a rewriting of its proofs, which was not asked.
+- The other confirmations on NC §§3, 5 to 7, 9, 10 and 12 (p. 5 to 7) call for no change.
+
+### 10.9 Tools and compilation
+
+`merge.py` unchanged. `build_bib.py`: one new item. `write_journal.py`: appends this file
+(`tools/journal-revision.md`). `verify.py`: 0 hunks not explained in the three parts; every piece of
+mathematics that is not verbatim in the sources lies in the new text of a hand edit (14, 5 and 52 pieces) or in
+an opening paragraph (2 pieces, the two truncated constants). In Part IV edit 35 (the paragraph after Theorem
+nc:thm:main) is reported as "not seen as a hunk of its own" because it is adjacent to edit 3.
+Compilation of `master.tex` (output directory `/tmp/agentB`): 179 pages; no multiply defined label; no
+undefined reference to a label `ds:`, `cm:`, `nc:`; no undefined citation of Parts II to IV. The errors and
+warnings that remain come from Part I as it stood during this revision: `\csq` is used in `part1.tex` and is
+not defined in `preamble.tex` (72 errors, all of this kind; with `\providecommand{\csq}{c_{\square}}` the
+compilation has no error), the citation `referee` and the label `qr:sec:provenance` are undefined.
+The labels of Part I that Parts II to IV reference (section 6) are unchanged.

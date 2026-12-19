@@ -151,8 +151,16 @@ elements of $\fa$ in a box, uniformly in the shape). Its proof is in
 respect to the local norm measures). Its proof runs through the Dirichlet series
 machinery of \cite[Section~7]{QR}.
 \end{itemize}
-For CM fields both inputs are also contained in Theorem~\XREF{nc:thm:EQ} of
-Part~\XREF{part:IV}; see the beginning of Section~\XREF{nc:sec:EQ}.
+Both inputs are proved a second time in Part~\XREF{part:IV}: they are contained in
+Theorem~\XREF{nc:thm:EQ}, as is explained at the beginning of Section~\XREF{nc:sec:EQ}. The
+proof of Theorem~\XREF{nc:thm:EQ} uses the classical theorems only; it uses no statement
+of Part~\XREF{part:I} and, from this part, only Definition~\ref{def:local}. So
+Theorem~\ref{thm:main} can be read without the subsection of Part~\XREF{part:I} on norms in
+boxes with local conditions. Moreover Theorem~\XREF{nc:thm:main} is stated for every
+signature; for a CM field it is Theorem~\ref{thm:main}, and its proof cites lemmas of this
+part but neither the two inputs nor Theorem~\ref{thm:main} or
+Corollary~\ref{cor:MSstar}. There is therefore no circularity between this part and
+Part~\XREF{part:IV}.
 Corollary~\ref{cor:MSstar} in its uniform form also uses \cite[Theorem~7.3]{QR}
 ($c_K\ge1.066$ for CM fields other than $\Q(i)$, $\Q(\sqrt{-3})$).
 
@@ -361,5 +369,49 @@ $(0,200)$. Further numerical checks (the window
 identity with principal and non-principal primes, Lemma~\ref{lem:G}, coordinatewise
 major arcs for sifted sums in $\Q(\zeta_{12})$, the pattern equidistribution in
 $\Q(\sqrt{-23})$) were made and are not reproduced here. None of these computations is part of a proof.
+```
+
+## cm-13. Referee report, numerical precision: truncations of $c_{\Q(\sqrt{-3})}=0.70449843\ldots$ and $c_{\Q(i)}=0.97303977\ldots$
+
+Before:
+
+```latex
+$\prod_jR_j\to\infty$. One has $c_{\Q(\sqrt{-3})}=0.7045\ldots$, $c_{\Q(i)}=0.9730\ldots$,
+```
+
+After:
+
+```latex
+$\prod_jR_j\to\infty$. One has $c_{\Q(\sqrt{-3})}=0.70449\ldots$, $c_{\Q(i)}=0.97303\ldots$,
+```
+
+## cm-14. Referee report, numerical precision (Corollary cm:cor:MSstar): $0.97304$ exceeds $c_{\Q(i)}$; the value needed is $c_{\Q(\sqrt{-3})}/0.9$
+
+Before:
+
+```latex
+$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.97304\ldots$; for instance for
+$\kappa_0=0.97$, which exceeds the value $0.7045/0.9=0.783$ needed in
+```
+
+After:
+
+```latex
+$K_0\ne\Q(\sqrt{-3})$ and every $\kappa_0<c_{\Q(i)}=0.97303\ldots$; for instance for
+$\kappa_0=0.97$, which exceeds the value $c_{\Q(\sqrt{-3})}/0.9=0.78277\ldots$ needed in
+```
+
+## cm-15. Referee report, numerical precision (proof of Corollary cm:cor:MSstar): the bound of Theorem qr:thm:C is $c_{K_0}\ge c_{\Q(i)}$, and $0.97304>c_{\Q(i)}$
+
+Before:
+
+```latex
+$\mathrm{MS}^*(K_0,\kappa)$. By \cite[Theorem~7.3]{QR}, $c_{K_0}\ge0.97304$ for every CM
+```
+
+After:
+
+```latex
+$\mathrm{MS}^*(K_0,\kappa)$. By \cite[Theorem~7.3]{QR}, $c_{K_0}\ge c_{\Q(i)}$ for every CM
 ```
 

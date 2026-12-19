@@ -245,3 +245,58 @@ multline*, align*, table, tabular.
 8. Section 7 says that Theorem B2 "was written before we saw Goel": true of Doc 2 (phase 3 to 8
    against Goel's posting); the integrator may prefer a more neutral wording.
 9. Length: 50 pages in the standalone build, the upper end of the range asked for.
+
+## Revision after the referee report
+
+Source: `sources/chatgpt-referee-report-2026-12-19.txt` (ChatGPT, OpenAI, 19 December 2026), treated
+as a colleague's report; each point was checked before use. Edited: `hexagon/part1.tex` (outside
+Sections 4.13 `qr:sub:EQ` and 6.2 `qr:sub:goelmain`, which another session reviews) and
+`hexagon/part1-bib.tex`; new file `hexagon/anc/constants.py`. Statement numbers are those of the
+standalone build of Part I after the revision (54 pages, no errors, no undefined `qr:` reference, no
+overfull box).
+
+### Owner's instructions
+- Author in the front matter: Alon Amit only. Abstract: last sentences replaced ("The proofs were
+  produced by an AI model, Claude Fable 5.2, and have been checked only by AI models; see the section
+  AI Provenance"); constants in the abstract written as c_triangle, c_square with truncated decimals.
+- Section 8 is now "AI Provenance" (labels `qr:sec:produced` and `qr:sec:provenance`): who produced
+  the solution, the human contribution, the dates, the checks, the two contributions of ChatGPT
+  (note \cite{astra}; referee report \cite{referee}) with the list of corrections made in Part I, no
+  human verification. The sentence on the two subsections without a second reading sits between the
+  comment lines `%%STATUS-OF-CHECKS` and `%%STATUS-OF-CHECKS-END`.
+- Campaign history outside Section 8 removed: "each by two readers" (Remark 3.8), "written before we
+  saw Goel" (Section 7.1), "communicated by A. Amit" (Sections 1.4, 7.1 and the bib item astra). No
+  subjective probabilities, phase numbers or journal file names were present in Part I.
+
+### Report points
+
+| Report | Verified | Change in Part I |
+|---|---|---|
+| p.1 verdict, pp.8,10 constants | `anc/constants.py` run: lo/hi of both Euler products equal the report's integers; enclosures 0.70449843 < c_tri < 0.70449847, 0.97303977 < c_sq < 0.97303983 (pi by Machin, sqrt 3 by squaring, all in integers); 0.9 c_sq in (0.87573579, 0.87573585); c_tri/c_sq in (0.72401807, 0.7241); c_tri/0.805 < 0.87516 | New display (1.2) `qr:eq:enclosures`, cited in Theorem 5.6(a). Thresholds symbolic: Theorem 1.3 and Theorem 6.4 "c < 0.9 c_sq" (was c < 0.8757), with "in particular every c <= 0.8757"; Corollaries 1.5, 6.12, 6.14 on Hypothesis 3.6: "theta > c_tri/(0.9 c_sq) = 0.80446..., in particular theta >= 0.805" (the draft printed 0.80447, a rounding up; corrected); 0.7045/0.9730 used as values replaced by c_tri, c_sq with truncations; "0.724 g(k)" replaced. 0.97304 did not occur in Part I. 0.9262 does not occur in Part I. 1.066 is a proved lower bound (sqrt 1.138 = 1.0668), unchanged. |
+| pp.1-2, point 1: Price dependence | Section numbers and the parameters a = delta/100, R = L^a, eta = a/10^5, cutoff 10 eta W, the three-range density hypothesis of Section 22 were located in `/tmp/price/src/89-proof.tex` (Sections 22, 25). The estimates themselves were not re-derived. | Hypothesis 3.6 `qr:hyp:P` is now one self-contained statement (P1), (P2), (P3) with all quantifiers; Hypothesis 3.7 `qr:hyp:BC` is kept as notation for the proofs. Remark 3.8 `qr:rem:readings` rewritten: the stated Assertions A, B, C do not give the constants; where the margins come from (Sections 18, 21; 25; 22 with the inequality (0.9 - o(1)) omega n^2 <= (1 + o(1)) omega |E| and the role of the leading coefficient one; 28 to 32); neither we nor the referee verified Price. |
+| p.3: order of quantifiers | The proof of Theorem 3.10 already chose T_* before n; the constants of the report correspond to alpha = (1 - s) c_0. | "Order of the choices" paragraph in the proof of Theorem 3.10; in Theorem 6.1 the list L(T_*) (subfields of C, all embeddings) and the finite data for n_1^* are spelled out; proof of Theorem 6.4 starts from (6.1) `qr:eq:constants`: kappa_0 < c_sq, c/kappa_0 < alpha < c_0 < 0.9, c/alpha < theta < 1, c < c_1 < 1, with the report's numerical example. M = lcm(1..floor e^{T_*}) and "a real box field is impossible" were already in Lemma 3.5 and Theorem 6.1. |
+| p.8: second paragraph of the main theorem | The report's choice max(c', c/kappa) < alpha < c_0 < 0.9 works for every c' < 0.9. | Theorems 1.3 and 6.4: "for every c' < 0.9" (was c/c_sq < c' < 0.9; the old statement is the special case). Remark 6.6 adjusted. |
+| point 2, p.5: which dense-subset theorem | `nc:thm:main` is stated for every signature. In Part III, Input EQ (`qr:thm:PCM`(a)) is used only in Lemma `cm:lem:T`, which is not among the lemmas that Part IV imports (list in `nc:sub:status`); Part IV has its own count `nc:thm:EQ`. The density conversion delta = delta' sqrt|d_K| (2 pi)^{-e-2s} 4^{-l} reduces to the CM conversion at l = s = 0. | Proof of Theorem 5.3 `qr:thm:MSall` now cites `nc:thm:main` for all signatures and gives Part III as a second proof for CM fields. Section 1.4 `qr:sub:depends` has a five-item account of the dependence (Part IV all fields; Part III second proof, the only user of Section 4.13; Part II third proof for the two quadratic fields; sharpness; gap). Section 1.3 and the text before Theorem 6.4 adjusted. |
+| p.4: Theorem 9.11(a) false as stated | Not examined here: it concerns `qr:sub:EQ`, reserved for the other session. | None. With the change above no rigidity theorem depends on Section 4.13. |
+| p.7: shorter separation argument | Verified in full: h^- >= Q 2^{r-1} (if Q = 2, N(eps) is not a square in U, so the unit index in Chevalley's formula is at most 2^g/Q); residue bound = Lemma `nc:lem:residue` of Part IV; inequality c_K^2 >= (48/pi^2)^g T J/(pi w); numbers 2.034, 5.936, 4.330 for g = 3, 4, 5 and monotone after; table for g = 2 (1.2548 for w <= 10, 1.0195 for w = 12; 2 ramified in Q(sqrt 2), 2 inert in Q(sqrt 5), 2 and 3 ramified and 5 inert in Q(sqrt 3)). | New Remark 4.19 `qr:rem:shortgap` with (4.7) `qr:eq:shortgap`. It gives c_K > 1, not 1.066; Theorem 4.3 is unchanged. Corollary 5.4 cites it as an alternative. "0.9262 -> 0.92625": the computation is in Part IV only, which already has 0.92625. |
+| p.8: exact k versus at most k | Lemma 6.13 compared with the report's summary step by step (caps, rotation by a unit, rounding 1/sqrt 3, rectangle 8 by 8 sqrt R, 104 sqrt R, points y and w_t, margin eps R/4 >= 4 + 104 sqrt(3R), area loss): agreement, no change needed. Guth-Katz: the monotonicity of sqrt(log 2t)/t for t >= 1 gives the bound directly. | g_= and g_<= from Section 1.1 on (the reserved Section 6.2 still writes g(k); Section 1.1 says that a bare g means g_<=). Proposition 6.11(b) restated for a general function gamma and reproved without Guth-Katz; Corollary 6.14 uses it with gamma = g_=. Section 6.4: new items (no explicit threshold; no classification; no proof of g_= = g_<=; c = c_sq undecided). Remark 6.15(2): retention above 0.8994 needed for 0.805. |
+| p.8: Erdos-Fishburn p.115 | Not verifiable here (paper not available). | Sections 1.1, 6.3, 7.1 say that the report states this and that we have not seen the paper. |
+| p.9 item 1: geometric mean | Concerns Part IV. | One clause in Section 8 only. |
+| p.9 item 2: retuning of Price Section 25 | Not verified. | One sentence in Remark 3.8, as a suggestion of the referee that we did not verify and do not use; Goel's theorem gives the same conclusion. The old sentence "a larger choice [of the constant 10] would give c_0 closer to 1" was removed, since the report points out that the cutoff is tied to other parameters. |
+| p.10: two unrelated edits | Condition (T) and the automorphism discussion of QR Sections 5 are not in Part I. Section 2.2 defines the normalized Heron number with squared sides relative to a unit segment, which is the normalization the report asks for. | None. |
+| point 4: history and probabilities | See "Owner's instructions". | Section 8 rewritten. |
+| pp.5-6: NC Sections 3 to 10, measure correction | Parts II to IV. | None here. |
+
+### Not adopted
+- The retuning of Price's Section 25 (p.9 item 2) as a result: unverified, mentioned only.
+- No change to the bound 1.066 of Theorem 4.3: the shorter argument gives only c_K > 1 at g = 2,
+  w = 12, so both are kept.
+
+### For Parts II to IV (not edited here)
+- `part3.tex` line 1859 has "c_{K_0} >= 0.97304" (rounded up; should be c_square or 0.9730), and
+  line 82 has "0.97304..." as a truncation (should be 0.97303...). `part2.tex` line 2638 has
+  c_{Z[i]} = 0.973040 (a rounding; harmless if marked as rounded).
+- Part IV presents itself as the part for fields that are not CM, while Theorem `nc:thm:main` is
+  stated for every signature and Part I now relies on that for CM fields too. Its opening should say
+  that the proof covers l = s = 0.
+- Section 6.2 (reserved) still writes g(k) for g_<=(k).

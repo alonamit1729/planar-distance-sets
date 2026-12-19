@@ -30,5 +30,7 @@ out.append('new text are resolved by the script like the citations of the source
 for p in ('ds', 'cm', 'nc'):
     out.append(rd('edit-log-%s.md' % p).replace('\n# ', '\n### ').replace('# Hand edits', '### Hand edits', 1).replace('\n## ', '\n#### '))
     out.append('#### Opening paragraph of the part (tools/opening-%s.tex), written from the abstract\n\n```latex\n%s\n```\n' % (p, rd('opening-%s.tex' % p).rstrip('\n')))
+if os.path.exists(os.path.join(HERE, 'journal-revision.md')):
+    out.append(rd('journal-revision.md').rstrip('\n'))
 open(JOURNAL, 'w').write('\n'.join(out) + '\n')
 print('wrote', JOURNAL, sum(len(x) for x in out))

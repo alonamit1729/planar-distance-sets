@@ -10,6 +10,15 @@ has checked any of it.** Each document says, statement by statement, whether it 
 proved here and independently audited, a proof draft, conditional on Price's unrefereed manuscript, computed, or
 conjectural. External theorems were mostly confirmed from secondary sources only.
 
+## The paper (19 December 2026)
+
+**`hexagon/arithmetic-rigidity.tex` / `.pdf`** (181 pages) is the single paper prepared for
+Hexagon, "Arithmetic rigidity of planar sets with few distinct distances". It supersedes the
+five drafts in `paper/`, which are kept as they were and do not contain the corrections made
+after the referee report of 19 December. Upload package: `hexagon/arithmetic-rigidity-v1-hexagon.zip`;
+title, abstract, MSC classes and tags: `hexagon/hexagon-metadata.txt`. The flat file is generated
+(`python3 hexagon/tools/flatten.py`) from `hexagon/master.tex` and the part files.
+
 ## Documents (`paper/`)
 
 | file | what it is |
