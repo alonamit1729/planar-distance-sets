@@ -409,3 +409,18 @@ that the evidence "suggests that c_triangle < c_square" and their observation of
 distances for the triangular lattice (exact: 1 - c_tri/c_sq = 27.6%); say that their closing
 questions (g(k) = g(k+1) for some k? regular hexagons maximum? a point with all k distances?
 f(n+1) <= f(n)+1?) stay open. Odoni 1978 still not seen.
+
+## Phase 28 (19 Dec, 20:20 to 21:40 UTC): Lean round six; Hexagon v2 package
+
+Alon posted v1 as Hexagon 2612.04304v1 and asked for a v2 package. Lean: `LemmaRProof.lean`,
+`PropFProof.lean`, `Final.mainTheoremGauss_classical` (Main Theorem for Z[i] from ten classical
+statements and three unformalized steps: TypeIBound, SmallTypeI, FibreFourier). Findings of the
+round: the fundamental lemma as quoted fails for prime n >= Delta (correct for n composed of
+primes below the level, which is how it is used); the exceptional set of Proposition F must be
+inside the norms; Step 3 of that proof needs the prime ideal theorem. v2 of the paper
+(`hexagon/`, 182 pp): abstract opens with Erdos-Fishburn; caveats about the 1996 paper removed
+after reading it; new paragraphs "Formalization in Lean" and "Changes in version 2" in AI
+Provenance; seven hand edits to Part II (`tools/edits-ds.txt`, marked v2). No theorem, constant
+or hypothesis changed. Compiles with pdflatex, three passes, no errors, no undefined references.
+Package: `hexagon/arithmetic-rigidity-v2-hexagon.zip`, `hexagon/hexagon-metadata.txt` (with the
+proposed author comments).

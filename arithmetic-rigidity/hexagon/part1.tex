@@ -4,7 +4,11 @@
 \author{Alon Amit}
 \date{19 December 2026}
 \begin{abstract}
-A planar $n$-point set $P$ has at least $c\,n/\sqrt{\log n}$ distinct distances according
+Conditionally on recent manuscripts of Price and Goel, we prove the conjecture of
+Erd\H{o}s and Fishburn for all sufficiently large $k$: every planar set with exactly $k$
+distinct distances and the largest possible number of points is similar to a subset of the
+triangular lattice. In detail:
+a planar $n$-point set $P$ has at least $c\,n/\sqrt{\log n}$ distinct distances according
 to a recent manuscript of Price, and by a paper of Goel that builds on it every set with
 $D(P)\le C\,n/\sqrt{\log n}$ lies, up to $\varepsilon n$ points, in a bounded box of
 algebraic integers of a number field $K$ from a finite list. We determine the sharp
@@ -18,9 +22,8 @@ other field. Conditionally on Goel's structure theorem: every sufficiently large
 set with $D(P)\le c\,n/\sqrt{\log n}$, $c<c_\square$, is similar to a subset of the
 triangular lattice, and no constant larger than $c_\square$ has this property; the
 minimum number of distinct distances of $n$ points is
-$(c_\triangle+o(1))\,n/\sqrt{\log n}$; and for all large $k$ every planar set with
-exactly $k$ distinct distances and the largest possible number of points is similar to a
-subset of the triangular lattice, as Erd\H{o}s and Fishburn conjectured. Conditionally
+$(c_\triangle+o(1))\,n/\sqrt{\log n}$; and the statement on extremal
+sets above holds for all large $k$. Conditionally
 on one explicit hypothesis read from the proofs in Price's manuscript alone we obtain
 the same rigidity and the same statement on extremal sets for
 $c<0.9\,c_\square=0.87573\ldots$\,. The thresholds are ineffective. The conditional
@@ -60,11 +63,14 @@ bare $g(k)$ occurs below it means $g_\le(k)$. Let $\omega=e^{2\pi i/3}$ and call
 $z\mapsto a\bar z+b$ with $a\ne0$; the first kind is \emph{direct}. Erd\H{o}s and
 Fishburn conjectured that for every $k\ge3$ some set with exactly $k$ distances and
 $g_=(k)$ points is similar to a subset of the triangular lattice, and that for every
-$k\ge7$ every such set is. We could not consult the paper \cite{erdos-fishburn}; the
-wording is taken from Balaji et al.\ \cite{balaji}, from Bao and Yu \cite{bao-yu} and
-from Wei \cite{wei}. The referee report \cite{chatgpt-report} states that the paper defines its
-function with exactly $k$ distances on its p.~115, which agrees with these sources; we
-have not seen the page ourselves. The values $g_=(1),\dots,g_=(6)=3,5,7,9,12,13$ are
+$k\ge7$ every such set is \cite[Conjecture~1]{erdos-fishburn}; their notion of similarity
+allows reflections, as ours does, and their function $g$ is defined with exactly $k$
+distances. They also write that their evidence ``suggests that'' the constant of the
+triangular lattice is smaller than that of the square lattice, and observe from a table
+that the triangular lattice needs about $26\%$ fewer distances; Theorem~\ref{qr:thm:introB}
+gives the exact figure $1-\ctri/\csq=27.6\%$. (The first version of this paper was written
+without access to \cite{erdos-fishburn}; the statements have now been compared with it and
+agree. See also \cite{balaji}, \cite{bao-yu}, \cite{wei}.) The values $g_=(1),\dots,g_=(6)=3,5,7,9,12,13$ are
 known (\cite{shinohara},
 \cite{wei} for $k=5,6$), and for $k=2,3,4,6$ regular polygons are among the extremal
 sets, so the restriction to large $k$ is necessary.
@@ -314,7 +320,7 @@ for every $\vartheta\ge0.805$. The threshold $k_0$ is not effective.
 \end{corollary}
 
 Statement (i) is the strong conjecture of Erd\H{o}s and Fishburn for all sufficiently
-large $k$, in the wording that we have from secondary sources, and it implies their weak
+large $k$ \textup{(}the second part of \cite[Conjecture~1]{erdos-fishburn}\textup{)}, and it implies the first part of that
 conjecture for these $k$. Corollary~\ref{qr:cor:introE} is proved in
 Section~\ref{qr:sub:EF} (Corollaries~\ref{qr:cor:extremizers} and~\ref{qr:cor:exactk}).
 It does not determine $g_=(k)$ or $g_\le(k)$ beyond the asymptotic of
@@ -3446,13 +3452,17 @@ $\vartheta\,g_\le(k)$ for large $k$ if $\vartheta<\ctri/\csq$.
 
 Corollary~\ref{qr:cor:exactk} is Corollary~\ref{qr:cor:introE}. Since
 $g_=(k)\le g_\le(k)$,
-it contains Corollary~\ref{qr:cor:extremizers}. With the wording of the conjectures that
-we have from secondary sources (a maximum $k$-distance set is a planar set with exactly
-$k$ distances and the largest possible number of points), statement (i) is the strong
-conjecture of Erd\H{o}s and Fishburn for every $k\ge k_0$, and the weak conjecture
-follows for these $k$, since such sets exist. The referee report \cite{chatgpt-report}
-confirms from p.~115 of \cite{erdos-fishburn} that the function there is $g_=$; we have
-not seen the paper, and the wording should be compared with it before it is relied on.
+it contains Corollary~\ref{qr:cor:extremizers}. In \cite{erdos-fishburn} the function
+$g(k)$ is the maximum number of points in the plane that determine exactly $k$ distances,
+which is $g_=$, and Conjecture~1 there has two parts: for every $k\ge3$ some $g(k)$-point
+subset of the triangular lattice has exactly $k$ distances, and for $k\ge7$ every
+$g(k)$-point planar set that determines $k$ distances is similar to a subset of the
+triangular lattice, where similarity allows reflections. Statement (i) is the second part
+for every $k\ge k_0$, and the first part follows for these $k$, since such sets exist.
+The questions at the end of \cite{erdos-fishburn} are not answered by our results: whether
+$g(k)=g(k+1)$ for some $k$, whether $g(k+1)-g(k)\to\infty$, whether the regular hexagonal
+pieces of the triangular lattice are maximum sets, and whether in every maximum set some
+point has all $k$ distances to the others.
 
 \begin{remark}[The proportions]\label{qr:rem:proportions}
 (1) On Hypothesis~\ref{qr:hyp:G} the picture is complete at the level of proportions: a
@@ -3527,10 +3537,9 @@ Theorem~\ref{qr:thm:MSall}).
 We searched for earlier statements of the results of this paper with full-text search
 of preprints, bibliographic databases, web searches and publisher pages. MathSciNet was
 not available to us. A search can show that something exists; it cannot show that it
-does not. \emph{Two sources that matter could not be consulted: the paper of
-Erd\H{o}s and Fishburn \cite{erdos-fishburn} \textup{(}Discrete Math.\ 160 \textup{(}1996\textup{)}\textup{)},
-and Odoni's paper on relative norms from full modules \cite{odoni3}
-\textup{(}J. Number Theory 10 \textup{(}1978\textup{)}, 324--333\textup{)}.} The second
+does not. \emph{One source that matters could not be consulted: Odoni's paper on
+relative norms from full modules \cite{odoni3}
+\textup{(}J. Number Theory 10 \textup{(}1978\textup{)}, 324--333\textup{)}.} It
 is, by its title, the first place to look for the count of relative norms in
 Theorem~\ref{qr:thm:A}. Until it has been read we make no claim of novelty for
 Theorem~\ref{qr:thm:A} or for the existence of the asymptotic in
@@ -3625,13 +3634,11 @@ Section~\ref{qr:sub:results} do not use them.
 
 \paragraph{On the function $g$.} A paper of Ahmed and Snevily (Electron.\ J. Combin.\
 20(4) (2013), P33) is reported, from a paraphrase of its abstract only, to relate the
-strong conjecture for $k\ge7$ to the monotonicity of $g$. We could not check this. The
-referee report \cite{chatgpt-report} states that Erd\H{o}s and Fishburn define their function
+strong conjecture for $k\ge7$ to the monotonicity of $g$. We could not check this.
+Erd\H{o}s and Fishburn define their function
 with exactly $k$ distances \textup{(}p.~115 of \cite{erdos-fishburn}\textup{)}, so that
-Corollary~\ref{qr:cor:introE}(i) addresses their question directly. We still have not
-seen either paper, and both should be read before relying on
-the identification of Corollary~\ref{qr:cor:introE}(i) with the conjecture as
-Erd\H{o}s and Fishburn stated it.
+Corollary~\ref{qr:cor:introE}(i) addresses their conjecture directly; since the first
+version of this paper we have read \cite{erdos-fishburn} and compared the statements.
 
 \subsection{Open problems}\label{qr:sec:open}
 
@@ -3674,8 +3681,7 @@ Hypothesis~\ref{qr:hyp:G} that for every $c$ only finitely many fields have
 $\kappa_K<c$ (Remark~\ref{qr:rem:spectrum}). The bounds of Theorem~\ref{qr:thm:C} and of
 Part~IV are uniform lower bounds; we have not examined whether their proofs give bounds
 that tend to infinity with the discriminant.
-\item \emph{The sources.} Compare Theorem~\ref{qr:thm:A} with \cite{odoni3} and the
-wording of Corollary~\ref{qr:cor:introE} with \cite{erdos-fishburn}.
+\item \emph{The sources.} Compare Theorem~\ref{qr:thm:A} with \cite{odoni3}.
 \item \emph{Higher dimensions and other norms.} The method attaches a constant to a
 field through the relative norm of a quadratic extension. We have not considered
 distances in $\R^3$ or other norm forms.
@@ -3757,6 +3763,44 @@ Part~IV; these are its author's, and neither is used in Part~I. The report did n
 verify the proof in \cite{Price}, and it states that it checked the chain of the
 argument and specific estimates, not every auxiliary statement, computation or cited
 paper.
+
+\emph{Formalization in Lean \textup{(}added in version 2\textup{)}.} After the first
+version was posted, the model formalized parts of the paper in Lean~4 with Mathlib; the
+files are in the folder \texttt{lean} of the repository named below, and its
+\texttt{README} lists exactly what is checked and what is assumed. In summary:
+\textup{(a)} the deductions of Theorems C and D and of Corollary~E from
+Hypotheses~\ref{qr:hyp:P} and~\ref{qr:hyp:G} and from the statements of
+Theorems A and B are machine-checked; the hypotheses, Theorem~A and Theorem~B enter as
+assumptions. \textup{(b)} For Part~II and the ring $\Z[i]$, the main theorem
+\textup{(}Theorem~\ref{ds:thm:main} with the constant $\csq$\textup{)} is machine-checked as a deduction from ten
+classical statements \textup{(}the theorems of Landau and Prachar, three forms of
+Mertens' theorem, the Halberstam--Richert inequality, the fundamental lemma of the sieve,
+a bound for a Bessel integral, Hecke's equidistribution theorem and the prime ideal
+theorem for $\Q(i)$\textup{)} and from three steps of the paper that are not yet
+formalized: the two exponential-sum estimates in the proof of Lemma~\ref{ds:lem:R} that
+do not involve the sieve, and Steps 1, 2, 5 and 6 of the proof of
+Proposition~\ref{ds:prop:F}. Everything else in Sections 2 to 7 of Part~II is checked,
+including the norm Kneser inequality with its equality cases, the local--global theorem,
+and the Brunn--Minkowski inequality in the plane. \textup{(c)} The ring $\Z[\omega]$,
+which is the case that the rigidity theorems use for the triangular lattice, and Parts III
+and~IV are \emph{not} formalized. The classical statements were typed in as hypotheses
+from the paper's quotations or from the model's recollection and were not compared with
+the printed sources. The formalization found no false statement in the paper. It found
+the following slips, corrected in this version: the fundamental lemma was quoted for all
+$n>1$, where it holds for $n$ composed of primes below the level; the exceptional set in
+the proof of Proposition~\ref{ds:prop:F} must be taken inside the set of norms; that proof
+uses the prime ideal theorem in addition to Hecke's theorem; a product formula in the proof
+of the local--global theorem omitted unit factors, which do not change its value; the
+proof of the equality case \textup{(}b\textup{)} of the norm Kneser inequality did not say
+why a set is open; and Lemma~\ref{ds:lem:X} needed a remark for small $X$. None of these
+changes a statement of a theorem.
+
+\emph{Changes in version 2.} The abstract names the conjecture of Erd\H{o}s and Fishburn
+at the start. The paper \cite{erdos-fishburn} has now been read, and the statements of
+Section~\ref{qr:sub:problem} and of Corollary~\ref{qr:cor:introE} were compared with it;
+the remarks that it had not been consulted are removed. The paragraph on the
+formalization is new, and the slips listed there are corrected. No theorem, constant or
+hypothesis has changed.
 
 \emph{Computations.} The numerical values in the paper (Table~\ref{qr:tab:cK}, the
 constants $\ctri$ and $\csq$, the nine certified cyclotomic values in the proof of

@@ -1010,3 +1010,118 @@ After:
 \end{longtable}
 ```
 
+## ds-47. v2: fundamental lemma, the range of n (found by the Lean formalization: as quoted it fails for a prime n >= Delta)
+
+Before:
+
+```latex
+$\sum_{d\mid n}\lambda_d^-\le0\le\sum_{d\mid n}\lambda_d^+$ for all integers $n>1$, such
+```
+
+After:
+
+```latex
+$\sum_{d\mid n}\lambda_d^-\le0\le\sum_{d\mid n}\lambda_d^+$ for all integers $n>1$ all of
+whose prime factors are smaller than $\Delta$ (the only $n$ to which we apply it), such
+```
+
+## ds-48. v2: Mertens for the split primes, not for all primes
+
+Before:
+
+```latex
+By Mertens' theorem $V_{\cQ}\ge
+```
+
+After:
+
+```latex
+By Mertens' theorem for the primes $p\equiv1\ (\mathrm{mod}\ 4)$, $V_{\cQ}\ge
+```
+
+## ds-49. v2: Lemma X, the range P_2^4 <= X < X_1
+
+Before:
+
+```latex
+$\sum_{p\ge P_1}\cN(X/p^2)\ll\sum_{p\ge P_1}X/(p^2\sqrt{\log X})\ll\cN(X)/P_1$.
+```
+
+After:
+
+```latex
+$\sum_{p\ge P_1}\cN(X/p^2)\ll\sum_{p\ge P_1}X/(p^2\sqrt{\log X})\ll\cN(X)/P_1$.
+(The last step uses the lower bound of \eqref{eq:Nbounds}, which holds for $X\ge X_1$; for
+$P_2^4\le X<X_1$ the count is at most $X_1$ and $\cN(X)/P_1\ge P_2^{-1}\ge X_1^{-1/4}$, so
+the bound holds after enlarging $C_2$ by an absolute constant.)
+```
+
+## ds-50. v2: Proposition F, Step 3: the density of the split primes is a separate classical input
+
+Before:
+
+```latex
+off $\cP_\xi$ and $\re\psi_\xi\ge-1$ on it, and the split primes have density $\frac12$,
+```
+
+After:
+
+```latex
+off $\cP_\xi$ and $\re\psi_\xi\ge-1$ on it, and the split primes have density $\frac12$
+among the primes (the prime ideal theorem for $K$, equivalently the prime number theorem
+for the residue classes of the split primes; this is not a case of Hecke's theorem for
+nontrivial $\psi$),
+```
+
+## ds-51. v2: Proposition F, Step 4: the exceptional set consists of norms
+
+Before:
+
+```latex
+characters $\xi=(k,\chi)$ with $|k|\le k_0$. Let $\mathcal E$ be the set of $n$ for which
+```
+
+After:
+
+```latex
+characters $\xi=(k,\chi)$ with $|k|\le k_0$. Let $\mathcal E$ be the set of $n\in\cN$ for which
+```
+
+## ds-52. v2: equality case (b): why N^{-1}(N(H)) is open
+
+Before:
+
+```latex
+Equality also forces $|N^{-1}(N(H))|=|H|$, that is, $H=N^{-1}(N(H))$, since both sets are
+compact open. Then $H$ is stable
+```
+
+After:
+
+```latex
+Equality also forces $|N^{-1}(N(H))|=|H|$, that is, $H=N^{-1}(N(H))$, since both sets are
+compact open ($N^{-1}(N(H))$ is the union of the sets $uH$ over the tuples $u$ of units
+of norm $1$ of the factors, because the factors are domains; so it is open, and it is
+closed as the preimage of a compact set). Then $H$ is stable
+```
+
+## ds-53. v2: local-global theorem (c): the unit factors of n_0 at each prime
+
+Before:
+
+```latex
+modulo $M$. It remains to compare with $\nu_M(c+M\hZ_M)=\prod_p\nu_p(p^{e_p}(c_1+p^{j_p}\Z_p))$,
+$j_p=v_p(M')\ge1$. At a split prime
+```
+
+After:
+
+```latex
+modulo $M$. It remains to compare with $\nu_M(c+M\hZ_M)=\prod_p\nu_p(p^{e_p}u_p(c_1+p^{j_p}\Z_p))$,
+$j_p=v_p(M')\ge1$, where $u_p=n_0p^{-e_p}$ is a unit of $\Z_p$. The unit $u_p$ does not
+change $\nu_p$ of the class: at a split or inert prime $N(\cO_p^\times)=\Z_p^\times$, and
+at $p_0$ we have $\chi(u_{p_0})=\prod_{p\ne p_0}\chi(p)^{e_p}=1$ when all $e_p$ at inert
+primes are even (otherwise both sides vanish), so that $u_{p_0}\in N(\cO_{p_0}^\times)$.
+At a split prime
+```
+

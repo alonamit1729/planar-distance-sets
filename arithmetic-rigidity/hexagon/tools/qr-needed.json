@@ -1,13 +1,13 @@
 {
  "qr:thm:B": [
-  "thm 7.2 (part2.tex line~2139)",
+  "thm 7.2 (part2.tex line~2152)",
   "thm 7.2 (part3.tex line~22)",
   "thm 7.2 (part3.tex line~25)",
   "thm 7.2 (part3.tex line~48)"
  ],
  "qr:thm:C": [
-  "thm 7.3 (part2.tex line~2139)",
-  "thm 7.3 (part2.tex line~2430)",
+  "thm 7.3 (part2.tex line~2152)",
+  "thm 7.3 (part2.tex line~2443)",
   "thm 7.3 (part3.tex line~1841)",
   "thm 7.3 (part3.tex line~27)",
   "thm 7.3 (part3.tex line~55)",
@@ -17,10 +17,10 @@
   "hand edit in part2.tex",
   "hand edit in part3.tex",
   "hand edit in part4.tex",
-  "whole part (part2.tex line~2175)",
-  "whole part (part2.tex line~2396)",
-  "whole part (part2.tex line~2402)",
-  "whole part (part2.tex line~2432)",
+  "whole part (part2.tex line~2188)",
+  "whole part (part2.tex line~2409)",
+  "whole part (part2.tex line~2415)",
+  "whole part (part2.tex line~2445)",
   "whole part (part3.tex line~232)",
   "whole part (part3.tex line~42)",
   "whole part (part3.tex line~69)",
@@ -30,8 +30,8 @@
  ],
  "qr:thm:main": [
   "hand edit in part3.tex",
-  "thm 11.1 (part2.tex line~2395)",
-  "thm 11.1 (part2.tex line~2422)",
+  "thm 11.1 (part2.tex line~2408)",
+  "thm 11.1 (part2.tex line~2435)",
   "thm 11.1 (part3.tex line~1856)",
   "thm 11.1 (part3.tex line~1863)",
   "thm 11.1 (part3.tex line~58)",
