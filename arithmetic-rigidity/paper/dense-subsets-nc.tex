@@ -137,9 +137,10 @@ independent referee sessions (AI agents), who found no error. The proofs of the 
 two-set inequalities and of the lower bound for $\kappa_K$ were written first as notes;
 each note was audited once by an independent session, which found no error. The present
 text of Sections~\ref{sub:twoset} and \ref{sec:kappa}, and all changes made to state the
-sharp constant, were typeset afterwards by one editor session and \emph{have not been
-read by anyone else}. The classical theorems are still to be checked at a source. No
-human has read the paper. Details are in Section~\ref{sub:status}.}
+sharp constant, were typeset afterwards by one editor session and were then read once,
+line by line, by a further independent referee session, which found no error in the
+mathematics and corrected one statement about the numerical searches. The classical
+theorems are still to be checked at a source. No human has read the paper. Details are in Section~\ref{sub:status}.}
 \end{abstract}
 
 \tableofcontents
@@ -288,9 +289,10 @@ Section~\ref{sec:kappa} given three further classical theorems (the analytic cla
 number formula, Chevalley's formula for ambiguous classes, and the monotonicity of the
 completed zeta function on $[1,\infty)$; items (CNF), (Ch), ($\Xi$) of
 Section~\ref{sub:cited}). There is no condition on the degree, the signature or the
-number of roots of unity, and no field is excepted. The bound is far from the truth:
-the smallest value of $\kappa_K^2$ found in a search over $1347$ fields of degree up to
-$24$ is $47.99$ (Section~\ref{sub:numerics}). It is a statement about $\kappa_K$, not
+number of roots of unity, and no field is excepted. The bound is not sharp: the
+smallest value of $\kappa_K^2$ found in searches over about $13\,000$ fields is $7.596$,
+for the quartic field of discriminant $-507$ and signature $(1,1,0)$, and among the
+fields with $l=0$ it is $48.02$ (Section~\ref{sub:numerics}). It is a statement about $\kappa_K$, not
 about $m_K$: in many signatures the proof gives no bound $m_K\ge0.973$, and the factor
 $2^l6^s$ of Theorem~\ref{thm:main} is essential (Remark~\ref{rem:rests}).
 
@@ -418,8 +420,9 @@ not used anywhere; see Remark~\ref{rem:routes}.
 are not maximal; the classification of the extremal sets in
 Theorem~\ref{lem:twoset}(b), (c), and the form of these inequalities with
 $\sqrt{|W|\,|W'|}$ in place of $\min(|W|,|W'|)$ (Remark~\ref{rem:sharp}); the true
-infimum of $\kappa_K$ over the fields that are not CM (the bound $1.143$ is far below
-the smallest value found, $\sqrt{47.99}=6.93$).
+infimum of $\kappa_K$ over the fields that are not CM (the bound $1.143$ is below
+the smallest value found, $\sqrt{7.596}=2.756$, in the quartic field of discriminant
+$-507$).
 
 \paragraph{How this paper was produced.} The first version was written by an AI agent in
 two sittings from the campaign's notes\\ \texttt{journal/N-phase12-ms-nc-dense.md} and
@@ -490,17 +493,34 @@ $0.15925$ in it is not the best the proof gives.
 Proposition~\ref{prop:23} and Lemma~\ref{lem:residue}: audited as statements of the
 notes in \texttt{journal/R-phase10-non-cm-audit.md} (correct; tested on $4924$ pairs
 $(F,q)$).
-\item \emph{Not read by anyone but the editor who typeset it:} the text of
-Section~\ref{sub:twoset} (the proofs of Theorem~\ref{lem:twoset}(b), (c), which follow
-the audited note step by step, with the measure-theoretic details and the evaluation of
-the integral written out); the changes of the constant in Theorem~\ref{thm:NKinf}, in
-Section~\ref{sec:proof} and in Section~\ref{sec:cons}; the new statement and proof of
-Proposition~\ref{prop:D} (equality for the diamond); all of Section~\ref{sec:kappa},
-in particular the proof of Lemma~\ref{lem:reg} (the ratio of regulators), which is
-organised differently from the note (a determinant computation instead of an orthogonal
-decomposition of lattices), and the direct derivation of Lemma~\ref{lem:plus}(b) from
-Lemma~\ref{lem:avoid}; Corollary~\ref{cor:MSstar} in its present form; the abstract,
-this section and Section~\ref{sec:referee}.
+\item \emph{The present text of Section~\ref{sub:twoset} and of
+Section~\ref{sec:kappa}, and the changes made to state the sharp constant}
+(\texttt{journal/R-phase19-nc-paper-new-sections.md}; one reader, on 19 December 2026).
+Read line by line as typeset: Lemmas~\ref{lem:sections} to \ref{lem:hyp}, both proofs
+of Theorem~\ref{lem:twoset}(b), (c) and the proof of optimality; the induction of
+Theorem~\ref{thm:NKinf} (the two-set inequality is used once for each place, for two
+compact sections with unweighted Lebesgue measure, in the form with the minimum); the
+last display of Section~\ref{sec:proof} and the upper bounds of
+Proposition~\ref{prop:D} (both give exactly $\kappa_K=2^l6^sm_K$ with $m_K$ as in
+\eqref{eq:mK}); all of Section~\ref{sec:kappa}, including the determinant computation
+of Lemma~\ref{lem:reg}(b) and the power series bound for the complex factor in
+Theorem~\ref{thm:packing}, the two proofs that are organised differently from the
+notes; and the deduction of Corollary~\ref{cor:MSstar} from
+\cite[Definition~10.1]{QR}. No error or gap was found, and every constant agrees with
+the audited notes. One statement about the numerical searches was wrong and is
+corrected: the smallest value of $\kappa_K^2$ found is $7.596$ (discriminant $-507$,
+$l=1$), not $47.99$, which is the smallest value found with $l=0$. Chevalley's formula
+(Ch), Lemma~\ref{lem:chev}, \eqref{eq:cnf1}, \eqref{eq:23} and
+Theorem~\ref{thm:kappa} were tested on $11\,624$ fields with $h_F>1$, $r$ up to $6$
+and $e$ up to $4$ included, without a failure (Section~\ref{sub:numerics}).
+Probabilities given by this reader: Theorem~\ref{lem:twoset}(b) and (c) true $0.98$
+and $0.97$; Section~\ref{sub:twoset} a complete proof of them, given (BM), $0.96$;
+Section~\ref{sec:kappa} a complete proof of Theorem~\ref{thm:kappa}, given (CNF),
+(Ch), ($\Xi$), (Mk), (Kr), (N), $0.96$; (Ch) correct in the form stated $0.98$;
+Theorem~\ref{thm:kappa} true $0.97$; Corollary~\ref{cor:MSstar} true $0.85$, the
+difference being the risk in Theorem~\ref{thm:main} itself.
+\item \emph{Not read by anyone but the editor who typeset it:} the abstract, this
+section and Section~\ref{sec:referee}, apart from the passages named above.
 \end{itemize}
 What the review did not do: the classical theorems were stated from memory by the
 writers and by the referees and are \emph{still to be checked at a source}: Hecke's
@@ -3923,7 +3943,10 @@ indices over all places with the real places that become complex counted, and th
 index $[\cO_F^\times:\cO_F^\times\cap N(K^\times)]$. An error by a factor $2$ there would
 change \eqref{eq:23} by that factor. The numerical tests of the audits support the form
 used: the inequality of Lemma~\ref{lem:chev} was found to hold with equality in fields
-of every signature tested, and \eqref{eq:23} to hold within $1\%$ of equality. ($\Xi$)
+of every signature tested, and \eqref{eq:23} to hold within $1\%$ of equality. The
+referee of this section has since verified (Ch) itself, in the form stated, by counting
+the classes fixed by $\tau$ in $11\,624$ fields (Section~\ref{sub:numerics}); this is
+evidence for the form of the statement, not a substitute for a source. ($\Xi$)
 is a standard consequence of the Hadamard product; the normalisation at complex places
 is discussed where it is stated. If the true formula were smaller by a factor $2$, the bounds
 $1.307$ and $1.533$ would become $0.653$ and $0.766$, below $0.94673$; so the corollary
@@ -4063,13 +4086,50 @@ of Theorem~\ref{thm:packing} by a factor at least $3.72$; $m_K^2$ exceeds the ri
 side of \eqref{eq:23} by a factor between $1.001$ and $1.008$ at the minimum of each
 family; $\Psi_F$ exceeds the bound of Lemma~\ref{lem:residue} by a factor at least
 $2.49$; and $\kappa_K^2$ exceeds the bound of Theorem~\ref{thm:l0} by a factor at
-least $29.9$. The smallest value of $\kappa_K^2$ found is $47.99$, for $F$ the cubic
-field of discriminant $-87$ and $K=F(\sqrt{-3})$. Class groups were certified for a
+least $29.9$. The smallest value of $\kappa_K^2$ found among these fields is $47.99$,
+for $F$ the cubic field of discriminant $-87$ and $K=F(\sqrt{-3})$ (the Euler product
+over the inert primes was cut off early there; the value is $48.021$). This is the
+smallest value found with $l=0$, not the smallest value found: see the next
+paragraph. Class groups were certified for a
 part of the fields only; in degree $12$ and above they rest on GRH. For $l\ge1$ only
 seven fields were tested there; inequality \eqref{eq:23}, Lemma~\ref{lem:residue} and
 the regulator formula of Lemma~\ref{lem:reg} were tested for $l\ge1$ on $4924$ pairs
 $(F,q)$ of degree $4$ to $12$ in the earlier audit
 \texttt{journal/R-phase10-non-cm-audit.md}.
+
+\paragraph{Chevalley's formula and the lower bound, a second search.} The referee of
+Sections~\ref{sub:twoset} and \ref{sec:kappa} of the present text computed, in PARI, for
+$11\,624$ fields $K=F(\sqrt d)$ that are not CM (scripts and logs in
+\texttt{code/R/phase19/}: \texttt{chev.gp}, \texttt{scan.gp}, \texttt{aggregate.log};
+$F$ real quadratic with $D\le110$, $28$ cubic, $19$ quartic and $8$ quintic fields $F$,
+with $h_F\in\{1,2,3,4,6\}$; $17$ signatures with $e\le4$, $l\le4$, $s\le2$; $r$ from
+$0$ to $6$; class groups certified for $[F:\Q]\le3$, under GRH otherwise):
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item the number of ideal classes of $K$ fixed by $\tau$, from the action of $\tau$ on
+the class group, and the index $[\cO_F^\times:\cO_F^\times\cap N(K^\times)]$, from global
+Hilbert symbols. The formula (Ch), in exactly the form stated in
+Section~\ref{sub:cited} with $t=r+e$, holds in all $11\,624$ fields; they have $t$
+from $2$ to $7$, unit index from $2$ to $32$, and $3\,317$ of them have $h_F>1$.
+\item the index $\iota$ from the norms of the units of $K$: the inequality of
+Lemma~\ref{lem:chev} holds in all fields, with equality in $9\,785$ of them.
+\item $U^1$ as the kernel of the norm on units, $\mathrm{Reg}^1$, and $m_K^2$ from
+\eqref{eq:mK} with both kinds of Euler factors of $E$ (the product over the inert primes
+up to $3000$): \eqref{eq:cnf1}, hence Lemma~\ref{lem:reg}(b), holds to $15$ digits;
+\eqref{eq:23} holds, the smallest ratio of the two sides being $1.0019$; $\Psi_F$ is at
+least $2.22$ times the bound of Lemma~\ref{lem:residue}, and ($\Xi$) in the form
+$\xi_F(1)\le\xi_F(2)$ holds; the bounds for $\covol(\Lambda)$ and $\mathrm{Reg}^1$ in
+the proofs of Theorems~\ref{thm:l0} and \ref{thm:l1} hold, the latter with ratio only
+$1.098$ in the field of discriminant $-507$.
+\item $\kappa_K^2$ against the bound of Theorem~\ref{thm:kappa}. The smallest values
+are: signature $(1,1,0)$, $\kappa_K^2=7.596$ (discriminant $-507$, $F=\Q(\sqrt{13})$;
+then $9.996$ for discriminant $-448$ and $13.25$ for $-1156$), $5.81$ times the bound
+$1.307$; $(2,1,0)$: $49.72$ (discriminant $52441$), ratio $15.6$; $(1,0,1)$: $48.02$
+(discriminant $-22707$), ratio $29.9$; $(1,2,0)$: $203.0$, ratio $38.8$; $(2,0,1)$:
+$375.0$, ratio $245$; $(3,1,0)$: $444.9$, ratio $57.6$; every other signature tested
+has $\kappa_K^2>2000$ and a ratio above $180$. So the smallest value of $\kappa_K^2$
+that we know is $7.596$, and it occurs with $l=1$; the earlier search contained only
+seven fields with $l\ge1$.
+\end{itemize}
 
 \paragraph{How many admissible norms are realised.} In the same field
 (\texttt{norm\_cover.py}) let $U$ be the number of norms whose type lies in the admissible

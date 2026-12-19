@@ -1,0 +1,6 @@
+[0;31m[0;31m  ***   at top-level:[0;35m report()
+[0;31m[0;31m  ***                 ^--------
+[0;31m  ***   in function report: [0;35mmy(K=Mat(mins)[0;35m[,1],z,c,sl);print("fields: ",to
+[0;31m[0;31m  ***                                     ^--------------------------------
+  ***   nonexistent component: index > 0[0m
+... skipping file 'run_cubic.gp'

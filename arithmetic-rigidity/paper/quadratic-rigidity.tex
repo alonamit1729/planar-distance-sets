@@ -74,7 +74,7 @@
 \title{Toward quadratic arithmetic rigidity\\ of extremal planar distance sets\\[4pt]
 \large A research report}
 \author{Alon Amit and Claude (Anthropic)}
-\date{19 December 2026\\[3pt] \textsc{Final report of the campaign (phases 1 to 18). Not read by any human}}
+\date{19 December 2026\\[3pt] \textsc{Final report of the campaign (phases 1 to 19). Not read by any human}}
 
 \begin{document}
 \maketitle
@@ -96,8 +96,10 @@ has $K(P)=\Q(\sqrt{-3})$, that is, is similar to a subset of the triangular latt
 (Theorem~\ref{thm:headline}); and since the triangular lattice has the constant
 $0.7045<0.8757$, for all sufficiently large $k$ every set with at most $k$ distances and
 $g(k)$ points is similar to a subset of the triangular lattice
-(Corollary~\ref{cor:extremizers}), which is the strong conjecture for large $k$. The
-theorem has no exceptional fields. Its proof combines a structure theorem drawn from
+(Corollary~\ref{cor:extremizers}), which is the strong conjecture for large $k$; the
+same holds for the sets with exactly $k$ distances and the largest possible number of
+points (Corollary~\ref{cor:exactk}, added by the last reader and not read by anyone
+else). The theorem has no exceptional fields. Its proof combines a structure theorem drawn from
 the manuscript (few distances force a dense subset of a cut-and-project set of a number
 field from a finite list) with results that do not depend on the manuscript: the
 number of distances $c_K\,n/\sqrt{\log n}$ of cut-and-project sets of CM fields, with
@@ -186,8 +188,13 @@ bound for relative units, each audited once (phases 16 and 17), and in phase 17 
 session checked an external note by ChatGPT-Astra \cite{astra}, which Alon Amit had
 communicated. The present, final version was written by one writer session (phase 18).
 Its changes, among them the proof of Theorem~\ref{thm:headline} in its final form and
-Corollary~\ref{cor:extremizers}, are listed in the last paragraph of
-Section~\ref{sub:unreviewed} and have not been read by a second session.
+Corollary~\ref{cor:extremizers}, are listed in Section~\ref{sub:unreviewed}. One further
+session (the final reader of phase 19; report
+\texttt{journal/R-phase19-doc2-final-read.md}) then re-derived
+Theorem~\ref{thm:headline} and Corollary~\ref{cor:extremizers}, compared the status
+labels and Table~\ref{tab:headline} with the coordinator's log and the audit notes,
+brought the citations of the companion papers up to date, and added
+Lemma~\ref{lem:exactk} and Corollary~\ref{cor:exactk}, which nobody else has read.
 
 \section{Introduction and summary of results}\label{sec:intro}
 
@@ -209,9 +216,10 @@ $c<0.8757$. Then every sufficiently large planar set $P$ with
 \[
    D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}\qquad\text{has}\qquad K(P)=\Q(\sqrt{-3}),
 \]
-that is, $P$ is similar to a subset of the triangular lattice; moreover a proportion
-close to $0.9$ of $P$ lies with bounded density in a disc of a lattice
-$\frac1M\Z[\omega]$. There are no exceptional fields. The number $0.8757$ is
+that is, $P$ is similar to a subset of the triangular lattice; moreover a subset of
+$P$ of proportion $c'$, for any $c'<0.9$ with $c'>c/0.9730$, lies in a disc of a
+triangular lattice in which it has density bounded below. There are no exceptional
+fields. The number $0.8757$ is
 $0.9\times0.9730$: the proportion $0.9$ read off the manuscript, times the constant of
 the square lattice, which is the smallest dense-subset constant after that of the
 triangular lattice.
@@ -225,7 +233,13 @@ This is the strong Erd\H{o}s--Fishburn conjecture for all sufficiently large $k$
 the form with at most $k$ distances; it is the original form, with exactly $k$
 distances, at every $k$ with $g(k-1)<g(k)$, and we do not know whether $g$ is strictly
 increasing (Remark~\ref{rem:exactlyk}). All six targets of Section~\ref{sec:targets}
-follow. The threshold $k_0$ is ineffective.
+follow. The threshold $k_0$ is ineffective. The original form holds for all large $k$
+as well, whether or not $g$ increases (Corollary~\ref{cor:exactk}): for every $k$ there
+is a subset of the triangular lattice with exactly $k$ distances and
+$(1/\ctri-o(1))\,k\sqrt{\log k}$ points (Lemma~\ref{lem:exactk}, which does not depend on
+the manuscript), so the sets with exactly $k$ distances and the largest possible number
+of points are in the regime of the main theorem too. The lemma and this corollary were
+added by the last reader of the report and have not been read by a second session.
 
 \paragraph{(iii) What the proof consists of.} The chain is displayed, with the readers
 and the probabilities recorded for each link, in Table~\ref{tab:headline}.
@@ -284,9 +298,8 @@ subjective and are quoted to show the order of confidence, not to measure it.
 manuscript, and of (B$'$) and (C) with the constants above. Sections 18 to 22 have been
 read twice, independently, with no error found; every other segment of Parts II to IV
 has had one reader (Section~\ref{sub:audit}). (2) The passage from large $k$ to the
-conjecture itself: all $k\ge7$; the form with exactly $k$ distances where $g$ does not
-increase; and which subsets of the triangular lattice are extremal, about which the
-theorem says little (Section~\ref{sub:gap}). (3) Effectivity: the thresholds are
+conjecture itself: all $k\ge7$; and which subsets of the triangular lattice are
+extremal, about which the theorem says little (Section~\ref{sub:gap}). (3) Effectivity: the thresholds are
 ineffective at several places, which are listed, so nothing is said about any
 particular $k$. (4) The classical theorems that the proofs use were quoted from memory
 and have not been checked at the source, and two papers that matter, Odoni
@@ -331,7 +344,9 @@ not refereed). We do not know a proof that $g$ is strictly increasing for all $k
 the natural attempt (add one point that creates only one new distance) fails for general
 sets. All statements below are made for sets with at most $k$ distances and do not use
 strict monotonicity. They coincide with the statements in the sense of Erd\H{o}s and
-Fishburn for every $k$ with $g(k-1)<g(k)$.
+Fishburn for every $k$ with $g(k-1)<g(k)$. The one exception is
+Corollary~\ref{cor:exactk}, which treats the sets with exactly $k$ distances directly,
+for large $k$.
 \end{remark}
 
 Let $\omega=e^{2\pi i/3}$ and call $\Z[\omega]$ the triangular lattice.
@@ -454,16 +469,23 @@ $x^3-2$). Such fields are not excluded by the box structure (Section~\ref{sec:no
 For a field of signature $(e,l,s)$ (Section~\ref{sec:noncm}: $l$ Lorentzian places, $s$
 complex places of the real subfield) $\mathrm{MS}^*(K_0,\kappa)$ holds for every
 $\kappa<\kappa_{K_0}=2^l6^sm_{K_0}$, with $m_K$ as in \eqref{eq:mK}, and this constant is
-sharp. This is Theorem~1.1 of the companion paper \cite{DSNC}
-(Theorem~\ref{thm:MSnc} here; read by two referee sessions, one for each half, R,
-phase 14: no error; probabilities $0.93$ for ``true'', and $0.92$ and $0.88$ for ``the
-written proof is complete'' for the two halves), together with two sharp inequalities
-for pairs of sets in $\R^2$ and $\C^2$ (Theorem~\ref{thm:twoset},
-Corollary~\ref{cor:sharp}; notes of phase 15, audited once, R, phase 16). And
+sharp. This is Theorem~1.1 of the companion paper \cite{DSNC} in its present form
+(Corollary~\ref{cor:sharp} here). It has two parts with different readers: the theorem
+with a constant that depends on two two-set inequalities (Theorem~\ref{thm:MSnc} here;
+this is the form of \cite{DSNC} that was read by two referee sessions, one for each
+half, R, phase 14: no error; probabilities $0.93$ for ``true'', and $0.92$ and $0.88$
+for ``the written proof is complete'' for the two halves), and the two sharp
+inequalities for pairs of sets in $\R^2$ and $\C^2$ (Theorem~\ref{thm:twoset},
+Corollary~\ref{cor:sharp}; notes of phase 15, audited once, R, phase 16; typeset in
+\cite{DSNC}, Section~8.1, in phase 18, and read in that form by one referee session
+at the end of phase 19, which found no error). And
 $\kappa_{K_0}^2\ge1.307$ for every such field: for $l\ge1$ by Theorem~\ref{thm:13b1}
 (audited once, R, phase 14), and for $l=0$ by a packing bound for the lattice of
 relative units (Theorems~\ref{thm:161} and~\ref{thm:162}; notes of phase 16, audited
-once, R, phase 17).
+once, R, phase 17). These bounds are typeset in \cite{DSNC}, Section~12 and
+Corollary~1.3 (phase 18); the typeset text was read by one referee session at the end
+of phase 19 (no error; Chevalley's formula, on which a factor $2$ would matter, was
+verified by direct computation on $11\,624$ fields).
 \end{itemize}
 Consequently, conditionally on Price's three assertions alone, every large near-extremal
 set has $K(P)=\Q(\sqrt{-3})$ (Theorem~\ref{thm:headline}), and every large extremal set
@@ -546,13 +568,15 @@ of box sets, every ideal class, all shapes. The diamond subset has at most
 $(2^l6^sm_K+o(1))\,|S|/\sqrt{\log|S|}$ distances &
 Thm.~\ref{thm:MSnc}, Prop.~\ref{prop:D}; proof in \cite{DSNC}, no hypothesis left, given
 Hecke, Delange, Hasse; read by two referee sessions, one per half (R, phase 14: no
-error; true $0.93$; proof complete $0.92$ and $0.88$ for the two halves); ineffective\\
+error; true $0.93$; proof complete $0.92$ and $0.88$ for the two halves), in the form
+before the sharp constants were entered; ineffective\\
 Sharp two-set inequalities: $\mathrm{Leb}\{(x-x')(y-y')\}\ge\min(|W|,|W'|)$ in $\R^2$ and
 the constant $6/\pi$ in $\C^2$; hence the sharp dense-subset constant
 $\kappa_K=2^l6^sm_K$ and $\mathrm{MS}^*(K,\kappa)$ for $\kappa<\kappa_K$ &
 Thm.~\ref{thm:twoset}, Cor.~\ref{cor:sharp}; notes of N, phase 15; audited once (R,
 phase 16: $0.98$, $0.97$; the corollary $0.95$ given \cite{DSNC}); given
-Brunn--Minkowski\\
+Brunn--Minkowski; typeset in \cite{DSNC}, Theorems 1.1 and 8.1 (phase 18), that text
+unread\\
 $m_K^2\ge0.1344\cdot2.4317^e\cdot0.15925^s$, hence $\kappa_K^2\ge1.307$, for $l\ge1$ &
 Thm.~\ref{thm:13b1}; notes of N, phases 13, 15; audited once (R, phases 14, 16: $0.96$,
 $0.94$)\\
@@ -561,7 +585,8 @@ more lemma) for $l=0$; hence $\kappa_K^2\ge1.307$ for every field that is not CM
 Thms.~\ref{thm:161}, \ref{thm:162}, Cor.~\ref{cor:163}; notes of N, phase 16; audited
 once (R, phase 17: $0.98$, $0.97$; the corollary $0.96$ given its inputs, about $0.90$
 with them; tested on $1347$ fields); given the class number formula, Chevalley's
-formula, monotonicity of $\xi_F$, Kronecker's theorem\\
+formula, monotonicity of $\xi_F$, Kronecker's theorem; typeset in \cite{DSNC},
+Section~12 (phase 18), that text unread\\
 Earlier bounds, not needed for the main theorem: $m_K\ge0.973$ for every field that is
 not CM with $F$ totally real; bounds for $m_K$ when $l=0$, $s=1$; bounds for $\kappa_K$
 through Mahler measures & Thm.~\ref{thm:13A}, Prop.~\ref{prop:13b4},
@@ -587,11 +612,18 @@ $\mathrm{MS}^*(\kappa_0)$; implication audited (R, phase 8)\\
 $c<0.8757$; no exceptional fields} & Thm.~\ref{thm:headline}; on (A), (B$'$),
 (C$_\theta$) only, with our readings of the constants; $\mathrm{MS}^*(\kappa_0)$
 discharged by Cor.~\ref{cor:MSstarCM}, \ref{cor:sharp}, \ref{cor:163}; the deduction as
-written is the writer's (phase 18), unread; ingredients in Table~\ref{tab:headline}\\
+written is the writer's (phase 18), re-derived by the final reader (phase 19);
+ingredients in Table~\ref{tab:headline}\\
 \textbf{For $k\ge k_0$ every set with at most $k$ distances and $g(k)$ points (or at
 least $0.805\,g(k)$ points) lies in the triangular lattice up to similarity; Targets 1
 to 6} & Cor.~\ref{cor:extremizers}; same hypotheses; uses Prop.~\ref{prop:applies}
-(Bernays, Guth--Katz); the deduction is the writer's (phase 18), unread\\
+(Bernays, Guth--Katz); the deduction is the writer's (phase 18), re-derived by the
+final reader (phase 19)\\
+For every $k$ a subset of $\Z[\omega]$ with exactly $k$ distances and
+$(1/\ctri-o(1))k\sqrt{\log k}$ points (not conditional). Hence, on Price's assertions:
+for $k\ge k_0'$ every set with exactly $k$ distances and $g_=(k)$ points lies in the
+triangular lattice up to similarity & Lemma~\ref{lem:exactk}, Cor.~\ref{cor:exactk};
+proved by the final reader (phase 19); read by nobody else\\
 Earlier, weaker forms: $K(P)=\Q(\sqrt{-3})$ or $K(P)$ not CM; two families of fields
 that are not CM excluded & Cor.~\ref{cor:CMcase}, Thm.~\ref{thm:priceonly},
 Cor.~\ref{cor:noncm}\\
@@ -616,8 +648,8 @@ Section~\ref{sub:kappa}; auditor of phase 17\\
 \multicolumn{2}{@{}l}{\textbf{Conjectured or open}}\\
 The correctness of the manuscript \cite{price}, and of our readings of its constants &
 Sections~\ref{sub:reading}, \ref{sub:audit}\\
-All $k$ below the ineffective threshold $k_0$; the form with exactly $k$ distances where
-$g(k-1)=g(k)$; the extremal subsets of the triangular lattice &
+All $k$ below the ineffective threshold $k_0$; whether $g$ is strictly increasing; the
+extremal subsets of the triangular lattice &
 Sections~\ref{sub:gap}, \ref{sub:openproblems}\\
 Dense-subset theorems with density tending to $0$, or effective; stability in the norm
 Kneser inequality; geometric-mean two-set inequalities at archimedean places &
@@ -645,18 +677,28 @@ where a number is given. The companion paper
 \ref{thm:B}, \ref{thm:C} and~\ref{thm:PCM}(a), Definition~\ref{def:MSstar},
 Theorem~\ref{thm:main}, Remark~\ref{rem:mainremarks}(3) and Corollary~\ref{cor:CMcase} by
 number, and these numbers have been kept. The companion paper \cite{DSNC} (phase 13;
-44 pages after the fixes of phase 15) proves the dense-subset theorem for the fields
-that are not CM (Theorem~\ref{thm:MSnc} here). In the form that its referees read, it
-states the theorem with two constants $\varkappa_{\mathrm L}$, $\varkappa_{\mathrm C}$
-whose values it leaves open; they are determined in Theorem~\ref{thm:twoset} here, from
-notes of phase 15. We cite \cite{DSNC} in the form of phase 15; if a later revision
-includes the sharp constants, its statement and Corollary~\ref{cor:sharp} here should
-agree. It cites the present report for
-Definition~\ref{def:MSstar}, Theorem~\ref{thm:main}, formula~\eqref{eq:mK},
-Statement~\ref{thm:N} and Theorem~\ref{thm:N9} by number. These numbers have been kept
+44 pages after the fixes of phase 15; rewritten in phase 18, 59 pages) proves the
+dense-subset theorem for the fields that are not CM. In the form that its referees
+read, it states the theorem with two constants $\varkappa_{\mathrm L}$,
+$\varkappa_{\mathrm C}$ whose values it leaves open; that form is
+Theorem~\ref{thm:MSnc} here. In its present form its Theorem~1.1 has the sharp constant
+$\kappa_K$ (Corollary~\ref{cor:sharp} here), its Proposition~1.2 says that the diamond
+attains it, its Corollary~1.3 says that $\kappa_K^2\ge1.307$ for every field that is not
+CM (Corollary~\ref{cor:163} here), its Section~8.1 proves the sharp two-set inequalities
+(Theorem~\ref{thm:twoset} here) and its Section~12 the bounds for $\kappa_K$
+(Theorems~\ref{thm:13b1}, \ref{thm:161}, \ref{thm:162} here). The statements agree with
+ours; the final reader of phase 19 compared them. The new parts of \cite{DSNC} were
+typeset from the audited notes by one session and have not been read by a second one;
+its writer reports that two proofs of its Section~12 are arranged differently from the
+notes. Where this report says ``Theorem~1.1 of \cite{DSNC}'' for
+Theorem~\ref{thm:MSnc}, and ``Corollary~1.3(a) of \cite{DSNC}'', the form read by the
+referees is meant. The paper cites the present report for
+Definition~\ref{def:MSstar}, Theorem~\ref{thm:main}, formula~\eqref{eq:mK} and
+Theorem~\ref{thm:NCA} by number. These numbers have been kept
 as well. In Section~\ref{sec:noncm}, which was reordered for this final version, this
 means that the numbers of the statements are not in the order of the text; the
-statements added in this version are 9.13, 11.9, 11.10 and 12.14 to 12.19.
+statements added in the version of phase 18 are 9.13, 11.9, 11.10 and 12.14 to 12.19,
+and those added by the final reader of phase 19 are 11.11 and 11.12.
 
 \paragraph{Section numbers of the manuscript.} We number the sections of \cite{price} as
 in its \TeX{} source: Part~I is Sections 2 to 8, Part~II is Sections 9 to 17, Part~III is
@@ -1036,8 +1078,9 @@ give 6\\
 campaign's theorems: for $k\ge k_0$ every set with at most $k$ distances and $g(k)$
 points is similar to a subset of the triangular lattice
 (Corollary~\ref{cor:extremizers}, from Theorem~\ref{thm:headline}). In the original form
-with exactly $k$ distances, at every such $k$ with $g(k-1)<g(k)$
-(Remark~\ref{rem:exactlyk}). The threshold $k_0$ is ineffective\\
+with exactly $k$ distances: at every such $k$ with $g(k-1)<g(k)$
+(Remark~\ref{rem:exactlyk}), and at every large $k$ by Corollary~\ref{cor:exactk}, which
+only its author has read. The thresholds are ineffective\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -4541,8 +4584,8 @@ By Theorem~\ref{thm:MSnc}, $\mathrm{MS}^*(K_0,\kappa)$ holds for every
 conjugation-stable non-real field $K_0$ that is not CM and every $\kappa<m_{K_0}$: the
 quantity $\prod_\sigma R_\sigma/N\fa$ of Definition~\ref{def:MSstar} is a constant
 multiple, depending on $K_0$ only, of the density scale $\vol\mathsf B(R)/\operatorname{covol}\fa$ of
-that theorem (this deduction is Corollary~1.3(a) of \cite{DSNC}, and its first referee
-checked it). By Statement~\ref{thm:N}(a), $m_{K_0}\ge1.3780$ for the fields in (i), and
+that theorem (this deduction is Corollary~1.3(a) of \cite{DSNC} in the form read by its
+referees, and its first referee checked it). By Statement~\ref{thm:N}(a), $m_{K_0}\ge1.3780$ for the fields in (i), and
 by Theorem~\ref{thm:N9}, $m_{K_0}\ge0.983$ for the fields in (ii). Both numbers exceed
 $0.9730$. So $\mathrm{MS}^*(K_0,\kappa_0)$ holds for every $\kappa_0<0.9730$ and every
 $K_0$ in the family $\mathcal F$ consisting of the CM fields other than $\Q(\sqrt{-3})$
@@ -4573,8 +4616,10 @@ readings of the constants are not statements of the manuscript and are not verif
 The theorem is Theorem~\ref{thm:main} together with Corollary~\ref{cor:MSstarCM}
 \textup{(}CM fields\textup{)} and Corollaries~\ref{cor:sharp} and~\ref{cor:163}
 \textup{(}all other fields\textup{)}; the status of each ingredient is in
-Table~\ref{tab:headline}. The deduction as written here is by the writer of phase 18 and
-has not been read by a second session; the coordinator's log and the notes of phase 16
+Table~\ref{tab:headline}. The deduction as written here is by the writer of phase 18;
+it was re-derived by the final reader of phase 19 \textup{(}single independent reader;
+report \texttt{journal/R-phase19-doc2-final-read.md}\textup{)}, who made the second
+paragraph of the statement precise. The coordinator's log and the notes of phase 16
 state the same conclusion.
 
 Assume Price's assertions \textup{(A)}, \textup{(B$'$)}, \textup{(C$_\theta$)} with these
@@ -4588,10 +4633,23 @@ has
    K(P)=\Q(\sqrt{-3}) ;
 \]
 equivalently, $P$ is similar to a subset of the triangular lattice $\Z[\omega]$.
-Moreover items 2 and 3 of Theorem~\ref{thm:main} hold for $P$: a subset of at least
-$(1-s)c_0n$ points of $P$ lies, after a similarity, with bounded density in a disc of a
-lattice $\frac1M\Z[\omega]$, and the remaining points lie in $\frac1m\Z[\omega]$ with
-$m\le C\,n^2$. The threshold $n_0$ is ineffective. There are no exceptional fields.
+
+Moreover items 2 and 3 of Theorem~\ref{thm:main} hold for $P$, in the following form.
+Let $c'$ be any number with $c/0.97304<c'<0.9$. There are constants $T_*$ and $C$,
+depending only on $c$ and $c'$, such that, for $n\ge n_0(c,c')$, there are a similarity
+$\varphi$ with $\varphi(P)\subset\Q(\omega)$, an integer $1\le M\le\exp(1.04\,e^{T_*})$
+and a subset $S\subseteq P$ with $|S|\ge c'n$ for which $\varphi(S)$ lies in a disc of
+the lattice $\frac1M\Z[\omega]$ that contains at most $C\,n$ lattice points; and every
+$x\in P\setminus S$ has $\varphi(x)\in\frac1m\Z[\omega]$ for an integer
+$1\le m\le C\,n^2$. The thresholds are ineffective. There are no exceptional fields.
+
+What is not claimed: the lattice $\frac1M\Z[\omega]$ is similar to $\Z[\omega]$, so the
+second paragraph says that the subset $S$ has density at least $c'/C$ in a disc of a
+triangular lattice. Nothing of this kind is claimed for $P$ as a whole. The lattice
+$\frac1m\Z[\omega]$ of a point outside $S$ depends on the point and may be finer by a
+factor of order $n^2$; so the similarity that maps all of $P$ into $\Z[\omega]$, which
+exists because $P$ is finite and $\varphi(P)\subset\Q(\omega)$, may place $P$ very
+sparsely.
 \end{theorem}
 
 \begin{proof}
@@ -4612,9 +4670,46 @@ $l\ge1$ this is Theorem~\ref{thm:13b1}, and for $l=0$, where $s\ge1$, it is
 Theorem~\ref{thm:162}.)
 
 So all hypotheses of Theorem~\ref{thm:main} hold with these constants, and
-$0<c\le\min(c_1,1)$, $c<c_0\min(\theta,\kappa_0)$. Its items 1, 2 and 3 are the
-assertion.
+$0<c\le\min(c_1,1)$, $c<c_0\min(\theta,\kappa_0)$. Its item 1 is the first assertion.
+
+\emph{The second paragraph.} Let $c/c_{\Q(i)}<c'<0.9$. Make the choices above more
+specifically: $c_0\in(c',0.9)$; $\kappa_0<c_{\Q(i)}$ with $c<\kappa_0c'$, which is
+possible because $c/c'<c_{\Q(i)}$, and then also $c<c_0\kappa_0$; $\theta<1$ with
+$c\le\theta c'$; and $c_1\in(c,1)$. Put $s=1-c'/c_0\in(0,1)$. Then
+$s\le1-c/(\theta c_0)$ and $c<\kappa_0(1-s)c_0$, so $s$ is an admissible choice in the
+proof of Theorem~\ref{thm:main}, and $(1-s)c_0=c'$. Items 2 and 3 of that theorem, with
+this $s$ and with $C$ the larger of its two constants $C(T_*)$, are the assertion. In
+item 3 the integer is $m=m_1M$, where $m_1\le8^de^{(6d+5)T_*}n^2$ is the integer of
+Theorem~\ref{thm:B2}, item 3, with $d=2$: after the normalisation
+$\fa_1=\frac1M\Z[\omega]$ one has $\fa=\Z[\omega]$, the point $\varphi(s_1)$ lies in
+$\frac1M\Z[\omega]$, and $m_1(\varphi(x)-\varphi(s_1))\in\Z[\omega]$.
 \end{proof}
+
+\paragraph{What the final reader of phase 19 checked in this proof.} (1) The box of
+\cite{price} bounds every embedding of $K_0$, real or complex, and its radii are equal
+exactly at complex conjugate embeddings; so $\varphi(S)$ lies in the set $M(\fa_1,R)$ of
+Definition~\ref{def:modelset} for every signature, with independent radii at the two
+real embeddings above a Lorentzian place and at the two pairs of embeddings above a
+complex place of $F$. This is the box set of \cite{DSNC}. (2) The density in
+Definition~\ref{def:MSstar} is measured by $\prod_\sigma R_\sigma/N\fa_1$, and
+$|S|\ge\delta'\prod_\sigma R_\sigma/N\fa_1$ holds with $\delta'=e^{-T_*}M^{-d}$, which
+depends on $T_*$ and $d\le(\log T_*)^3$ only. No lower bound for the single radii is
+needed, because the theorems of \cite{DSCM} and \cite{DSNC} hold for all radii: a unit
+of $K_0$ balances them, and a balanced model set with at least $n_1$ points has a large
+product of radii. (3) The quantity $\vol\mathsf B(R)/\operatorname{covol}\fa$ of
+\cite{DSNC} is $\pi^{e+2s}4^l2^{e+2s}|d_K|^{-1/2}\prod_\sigma R_\sigma/N\fa$, a constant
+multiple of the quantity of Definition~\ref{def:MSstar}. (4) The thresholds
+$n_1(K_0,[\fa_1],\delta',\kappa_0)$ are needed for finitely many data only: the
+subfields $K_0\subset\C$ with $|\disc K_0|\le e^{T_*}$ (Hermite--Minkowski), their ideal
+classes, and the finitely many values of $\delta'$. (5) The arithmetic:
+$D(S)\le D(P)\le c\,n/\sqrt{\log 2n}$ and $|S|\ge(1-s)c_0n$ against
+$D(S)\ge\kappa_0|S|/\sqrt{\log|S|}$ needs $c<\kappa_0(1-s)c_0$ and nothing else; the
+number $\theta$ enters only through $s\le1-c/(\theta c_0)$ and is not binding, since
+every $\theta<1$ is allowed. For $K_0=\Q(\sqrt{-3})$ no contradiction arises, as it must
+be: discs of $\Z[\omega]$ satisfy the hypothesis when $c>\ctri$. For $c<0.9\,\ctri=0.634$
+the theorem is true and, on the hypotheses of Remark~\ref{rem:lower}, empty for large
+$n$. Not checked by
+this reader: the proofs behind ingredients 0 and 3 to 8 of Table~\ref{tab:headline}.
 
 \begin{small}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
@@ -4667,38 +4762,48 @@ $c_{\Q(i)}$ & none recorded\\
 \addlinespace
 5. $\mathrm{MS}_{\mathrm{nc}}$: dense subsets of box sets of fields that are not CM, with
 the constant $m_K(2\varkappa_{\mathrm L})^l(\pi\varkappa_{\mathrm C})^s$
-(Theorem~\ref{thm:MSnc}) & \cite{DSNC}, Theorems~1.1 and~3.2 & two referee sessions, one
-per half (R, phase 14) & Hecke with arbitrary infinity type, Delange, Hasse, and others
+(Theorem~\ref{thm:MSnc}) & \cite{DSNC}, Theorems~1.1 and~3.2; Theorem~1.1 in the form
+that the referees read (its present form has $\kappa_K$ and includes ingredient 6) & two
+referee sessions, one per half (R, phase 14). The fixes entered in phase 15 and the
+rewriting of phase 18 were not read again & Hecke with arbitrary infinity type, Delange, Hasse, and others
 listed in \cite{DSNC}; all from memory. Lemmas of \cite{DSCM}, \cite{DS} cited by number
 & true $0.93$. First half: Theorem~3.2 true $0.97$, proof complete $0.92$. Second half
 complete given the first: $0.88$\\
 \addlinespace
 6. The sharp constants $\varkappa_{\mathrm L}=1$, $\varkappa_{\mathrm C}=6/\pi$, hence
 $\mathrm{MS}^*(K_0,\kappa)$ for $\kappa<\kappa_{K_0}=2^l6^sm_{K_0}$
-(Theorem~\ref{thm:twoset}, Corollary~\ref{cor:sharp}) & notes of N, phase 15 & one
-auditor (R, phase 16) & the Brunn--Minkowski inequality in dimensions $1$ and $2$ &
+(Theorem~\ref{thm:twoset}, Corollary~\ref{cor:sharp}) & notes of N, phase 15; typeset
+in phase 18 as Theorems~1.1 and~8.1 of \cite{DSNC} & one auditor of the notes (R,
+phase 16); the typeset text: nobody & the Brunn--Minkowski inequality in dimensions $1$ and $2$ &
 $0.98$ and $0.97$ for the two inequalities; $0.95$ for the corollary given
 ingredient 5\\
 \addlinespace
 7. $\kappa_{K_0}^2\ge1.307$ for $l\ge1$ (Theorem~\ref{thm:13b1}) & notes of N,
-phases 13 and 15; inequalities \eqref{eq:23} from the notes of phase 9 & R, phase 14
-(the bound for $m_K$); R, phase 16 (the bound for $\kappa_K$); R, phase 10
-(\eqref{eq:23}) & analytic class number formula; Chevalley's formula; monotonicity of
+phases 13 and 15; inequalities \eqref{eq:23} from the notes of phase 9; typeset in
+phase 18 as Theorem~12.13 and Proposition~12.4 of \cite{DSNC} & of the notes: R,
+phase 14 (the bound for $m_K$); R, phase 16 (the bound for $\kappa_K$); R, phase 10
+(\eqref{eq:23}). The typeset text: nobody & analytic class number formula; Chevalley's formula; monotonicity of
 $\xi_F$; none checked at a source & $0.96$; $0.94$ for the bound for $\kappa_K$ given
 the theorem\\
 \addlinespace
 8. $\kappa_{K_0}^2\ge1.2369$ for $l=0$ (Theorems~\ref{thm:161}, \ref{thm:162}), and the
 conclusion for all fields that are not CM (Corollary~\ref{cor:163}) & notes of N,
-phase 16 & one auditor (R, phase 17), who also derived \eqref{eq:23} again for $l=0$ &
+phase 16; typeset in phase 18 as Theorems~12.8, 12.11 and~12.1 of \cite{DSNC}, two
+proofs arranged differently from the notes & one auditor of the notes (R, phase 17),
+who also derived \eqref{eq:23} again for $l=0$. The typeset text: nobody &
 Kronecker's theorem; through \eqref{eq:23}: class number formula, Chevalley's formula,
 monotonicity of $\xi_F$ & $0.98$ and $0.97$ for the two theorems; the corollary: $0.96$
 given ingredients 6 and 7, about $0.90$ with them\\
 \addlinespace
 9. The combination: the proof of Theorem~\ref{thm:headline}, the arithmetic of the
-thresholds, Corollary~\ref{cor:extremizers} & here & nobody (writer, phase 18). For the
-corollary: Proposition~\ref{prop:applies} was reviewed (R, phase 2) & for the
-corollary: Bernays's theorem, as quoted by Moree and Osburn; the Guth--Katz theorem &
-none recorded\\
+thresholds, Corollary~\ref{cor:extremizers} & here (writer, phase 18) & final reader,
+phase 19: each re-derived. For the corollary: Proposition~\ref{prop:applies} was
+reviewed (R, phase 2) & for the corollary: Bernays's theorem, as quoted by Moree and
+Osburn; the Guth--Katz theorem & none recorded\\
+\addlinespace
+10. Not part of the chain to Theorem~\ref{thm:headline}: the form with exactly $k$
+distances (Lemma~\ref{lem:exactk}, Corollary~\ref{cor:exactk}) & here (final reader,
+phase 19) & nobody & Bernays's theorem; the Guth--Katz theorem & none recorded\\
 \bottomrule
 \end{longtable}
 \end{small}
@@ -4720,8 +4825,10 @@ multiplies instead the six single figures of ingredients 6 to 8
 $0.95\times0.93\times0.81=0.71$. For the stronger statement that the written proofs are
 complete as they stand, the figures are $0.85$ for \cite{DSCM} and $0.92$, $0.88$ for the
 two halves of \cite{DSNC}, and the product with $0.90$ is $0.62$. No figure was recorded
-for ingredients 1, 2, 4 and 9; they are short arguments, ingredients 1, 2 and 4 were
-each reviewed, and an error in them would lower all three numbers. All of these numbers
+for ingredients 1, 2, 4 and 9; they are short arguments, each of them has had one
+independent reader, and an error in them would lower all three numbers. The figures for
+ingredients 6 to 8 are those of the audits of the working notes; the typeset form of
+these proofs in \cite{DSNC} (phase 18) has not been read by a second session. All of these numbers
 presuppose that the classical theorems are as we remember them (problem (iv) of
 Section~\ref{sub:openproblems}). In words: the sessions that checked our side consider
 it more likely than not, by a clear margin, that everything on our side is true, and
@@ -4745,7 +4852,7 @@ doubt is the manuscript.
 \end{itemize}
 
 \begin{remark}[The numbers $0.8757$, $0.783$ and $0.7241$]\label{rem:thresholds}
-\status{The writer's arithmetic, phase 18; not read by a second session}
+\status{The writer's arithmetic, phase 18; recomputed by the final reader of phase 19}
 (1) \emph{The number $0.8757$.} The proof needs $c<c_0\kappa_0$ with $c_0<0.9$ and
 $\kappa_0$ below the dense-subset constants of all fields other than $\Q(\sqrt{-3})$. The
 smallest of these is $c_{\Q(i)}=0.97304\ldots$: every other CM field has $c_K\ge1.066$
@@ -4775,7 +4882,9 @@ reading $c_0>0.7241$ would give the corollary.
 \begin{corollary}[Large extremal sets lie in the triangular lattice]
 \label{cor:extremizers}
 \Scond{those of Theorem~\ref{thm:headline}, and nothing else.} The deduction is by the
-writer of phase 18 and has not been read by a second session. It uses
+writer of phase 18 and was re-derived by the final reader of phase 19 \textup{(}single
+independent reader\textup{)}. The statement is about sets with at most $k$ distances;
+the form with exactly $k$ distances is Corollary~\ref{cor:exactk}. It uses
 Theorem~\ref{thm:headline} and Proposition~\ref{prop:applies} \textup{(}reviewed: R,
 phase 2; given Bernays's theorem and the Guth--Katz theorem\textup{)}. In the form
 ``Target~6 holds'' the statement is the last sentence of Theorem~\ref{thm:main}, whose
@@ -4833,22 +4942,26 @@ Target~6, and the other targets follow by Proposition~\ref{prop:implications}.
 
 \begin{remark}[What the corollary says about the Erd\H{o}s--Fishburn conjectures]
 \label{rem:exactlyk}
-\status{The writer's remarks, phase 18; not read by a second session}
-(1) \emph{The conclusion is the strong conjecture for large $k$, in the form with at
-most $k$ distances.} By Corollary~\ref{cor:EF}, $\mathsf E_\forall(k)$ is literally the
-strong statement of Erd\H{o}s and Fishburn at every $k$ with $g(k-1)<g(k)$. We do not
-know that $g$ is strictly increasing (Remark~\ref{rem:exactly}). If $g(k-1)=g(k)$ for
-some $k\ge k_0$, the sets of Erd\H{o}s and Fishburn at that $k$ are the sets with
-exactly $k$ distances and $g_=(k)\le g(k)$ points. The corollary covers them if
-$g_=(k)\ge0.805\,g(k)$, by its second sentence, and says nothing about them otherwise.
-We have no proof that $g_=(k)\ge0.805\,g(k)$ for all large $k$. The discs of
-$\Z[\omega]$ show only that for every large $k$ there is $j\le k$ with
-$j\ge(1-o(1))k$ and $g_=(j)\ge(1-o(1))\,k\sqrt{\log k}/\ctri$; the number of distances of
-a disc can jump when the radius grows, so this does not give every $k$. So the precise
-statement is: on Price's assertions, the strong conjecture holds for all sufficiently
-large $k$ at which $g(k-1)<g(k)$ or $g_=(k)\ge0.805\,g(k)$. The paper
-\cite{erdos-fishburn} was not available to us; the wording of the conjectures is taken
-from secondary sources (Section~\ref{sec:intro}).
+\status{The writer's remarks, phase 18; item \textup{(1)} rewritten by the final reader
+of phase 19, the other items checked by that reader}
+(1) \emph{At most $k$ and exactly $k$ distances.} Corollary~\ref{cor:extremizers} is
+the strong conjecture for large $k$ in the form with at most $k$ distances. By
+Corollary~\ref{cor:EF}, $\mathsf E_\forall(k)$ is literally the strong statement of
+Erd\H{o}s and Fishburn at every $k$ with $g(k-1)<g(k)$. We do not know that $g$ is
+strictly increasing (Remark~\ref{rem:exactly}). If $g(k-1)=g(k)$ for some $k\ge k_0$,
+the sets of Erd\H{o}s and Fishburn at that $k$ are the sets with exactly $k$ distances
+and $g_=(k)\le g(k)$ points, and Corollary~\ref{cor:extremizers} covers them only if
+$g_=(k)\ge0.805\,g(k)$. The form of this report written in phase 18 left the matter
+there, with the remark that the discs of $\Z[\omega]$ give sets with exactly $j$
+distances and about $k\sqrt{\log k}/\ctri$ points only for some $j\le k$ close to $k$,
+because the number of distances of a disc can jump when the radius grows. This gap is
+closed below: Lemma~\ref{lem:exactk} constructs, for every $k$, a subset of $\Z[\omega]$
+with exactly $k$ distances and $(1/\ctri-o(1))\,k\sqrt{\log k}$ points, and
+Corollary~\ref{cor:exactk} deduces the statement for sets with exactly $k$ distances,
+for all sufficiently large $k$, without any assumption on the monotonicity of $g$. The
+lemma and the corollary were proved by the final reader of phase 19 and have not been
+read by a second session. The paper \cite{erdos-fishburn} was not available to us; the
+wording of the conjectures is taken from secondary sources (Section~\ref{sec:intro}).
 
 (2) \emph{The weak conjecture.} For $k\ge k_0$ it follows from the strong one, since
 extremal sets exist.
@@ -4871,6 +4984,189 @@ $k\sqrt{\log k}$ with $c_0=0.9$. It does not determine $g(k)$ or the extremal su
 manuscript's thresholds are explicit, larger than $\exp\exp(10^{42})$. The conjecture
 for $7\le k<k_0$ is untouched.
 \end{remark}
+
+The next lemma does not depend on the manuscript. Recall that $g_=(k)$ is the largest
+size of a planar set with exactly $k$ distinct distances
+(Remark~\ref{rem:exactly}), and let $g^\Lambda_=(k)$ be the largest size of a subset of
+$\Z[\omega]$ with exactly $k$ distinct distances. Both are defined for every $k\ge1$,
+since $k+1$ equally spaced points on a line of the lattice have exactly $k$ distances;
+so $g(k)\ge g_=(k)\ge g^\Lambda_=(k)\ge k+1$. We call a positive integer \emph{Loeschian}
+if it is of the form $a^2+ab+b^2$; the Loeschian numbers are the squared distances
+between distinct points of $\Z[\omega]$, and $B(x)$ of Section~\ref{sec:A} is the number
+of them up to $x$.
+
+\begin{lemma}[Subsets of the triangular lattice with exactly $k$ distances]
+\label{lem:exactk}
+\status{Proved here, by the final reader of phase 19; not read by a second session.
+Given Bernays's theorem, as in Proposition~\ref{prop:applies}}
+As $k\to\infty$,
+\[
+   g_=(k)\ \ge\ g^\Lambda_=(k)\ \ge\ \Big(\frac1{\ctri}-o(1)\Big)\,k\sqrt{\log k} .
+\]
+The sets that show this are of the following kind: for $\varepsilon\in(0,\frac14]$ and
+$k\ge k(\varepsilon)$, a set $Q^*\subset\Z[\omega]$ with exactly $k$ distinct distances
+that consists of the points of $\Z[\omega]$ in a disc $\{|z|\le r\}$ with
+$|\operatorname{Re}z|\le(1-\varepsilon)r$, of some further points of the disc
+$\{|z|\le r+1\}$, and of at most $104\sqrt{r+1}+1$ points outside it.
+\end{lemma}
+
+\begin{proof}
+Fix $\varepsilon\in(0,\frac14]$. For $\rho>0$ let
+$\Omega_\rho=\{z\in\C:|z|\le\rho,\ |\operatorname{Re}z|\le(1-\varepsilon)\rho\}$, a convex
+set symmetric about $0$, and $V_\rho=\Omega_\rho\cap\Z[\omega]$. These sets increase with
+$\rho$. For a finite set $Q\subset\Z[\omega]$ let $\Delta(Q)$ be the set of the squared
+distances $|p-q|^2$, $p\ne q$ in $Q$; its elements are Loeschian numbers, and
+$D(Q)=|\Delta(Q)|$.
+
+\emph{Step 1: all small Loeschian numbers occur.} Let $\rho\ge3$. Then every Loeschian
+number $m\le(2\rho-2)^2$ lies in $\Delta(V_\rho)$. Indeed, $m=|d|^2$ for some
+$d\in\Z[\omega]$. The six numbers $\pm d$, $\pm\omega d$, $\pm\omega^2d$ have the same
+absolute value and their arguments differ by multiples of $60^\circ$, so we may assume
+that the argument of $d$ lies in $[60^\circ,120^\circ]$; then
+$|\operatorname{Re}d|\le|d|/2$. Every point of the plane is within $1/\sqrt3$ of a point
+of $\Z[\omega]$. Choose $z\in\Z[\omega]$ with $|z+d/2|\le1/\sqrt3$. Then $z$ and $z+d$
+are at distance at most $1/\sqrt3$ from $-d/2$ and $d/2$, so both have absolute value at
+most $|d|/2+1/\sqrt3\le\rho-1+0.58<\rho$ and real part of absolute value at most
+$|d|/4+0.58\le\rho/2+0.58\le\frac34\rho\le(1-\varepsilon)\rho$. So $z,z+d\in V_\rho$, and
+$|(z+d)-z|^2=m$.
+
+\emph{Step 2: one more point gives few new distances.} Let $r\ge7$ be an integer,
+$R=r+1$, and let $V_r\subseteq Q\subseteq V_R$ and $p\in V_R\setminus Q$. Then
+\[
+   D(Q\cup\{p\})-D(Q)\ \le\ 104\sqrt R .
+\]
+Indeed, a new squared distance is $|p-q|^2$ for some $q\in Q$, it is a Loeschian number,
+and by Step 1 it is larger than $(2r-2)^2=(2R-4)^2$. We count the points
+$q\in\Z[\omega]$ with $|q|\le R$ and $|q-p|>2R-4$. Since $|q-p|\le|q|+|p|$ and $R\ge8$,
+we have $p\ne0$. Write $q=-s\,e+u\,ie$ with $e=p/|p|$ and real $s,u$, so that
+$s^2+u^2\le R^2$ and $|q-p|^2=(|p|+s)^2+u^2$. If $s<0$ then $(|p|+s)^2\le R^2$ and
+$|q-p|^2\le2R^2<(2R-4)^2$, which is excluded. So $s\ge0$, and
+\[
+   (2R-4)^2<(R+s)^2+R^2-s^2=2R^2+2Rs,\qquad\text{hence}\qquad s>R-8+\frac8R>R-8 .
+\]
+Then $u^2\le R^2-s^2<R^2-(R-8)^2<16R$. So $q$ lies in a rectangle with sides $8$ and
+$8\sqrt R$. The open discs of radius $\frac12$ about the points of $\Z[\omega]$ are
+disjoint, so a rectangle with sides $a$ and $b$ contains at most $4(a+1)(b+1)/\pi$ of
+these points; here this is at most $\frac{36}\pi(8\sqrt R+1)<104\sqrt R$.
+
+\emph{Step 3: a chain of sets.} Let $r_0\ge7$ be an integer, to be chosen in Step 4 in
+terms of $\varepsilon$. List the points of $\Z[\omega]\setminus V_{r_0}$ so that the
+points of $V_{r+1}\setminus V_r$ come before those of $V_{r+2}\setminus V_{r+1}$, for
+every integer $r\ge r_0$, and let $Q_0=V_{r_0}\subset Q_1\subset Q_2\subset\cdots$ be
+obtained by adding the points one at a time in this order. The numbers $D(Q_i)$ do not
+decrease, and they tend to infinity by Step 1. Let $k\ge D(Q_0)$ and let $i$ be the
+largest index with $D(Q_i)\le k$. There is an integer $r\ge r_0$ with
+$V_r\subseteq Q_i\subset Q_{i+1}\subseteq V_{r+1}$, and by Step 2 the number
+$g:=k-D(Q_i)$ satisfies
+\[
+    0\ \le\ g\ <\ D(Q_{i+1})-D(Q_i)\ \le\ 104\sqrt{r+1} .
+\]
+Put $Q=Q_i$.
+
+\emph{Step 4: exactly $g$ more distances.} Let $R=r+1$ as before, and consider the
+points
+\[
+   y=r+2,\qquad w_t=-(r+2)+t\,(1+2\omega)=-(r+2)+t\sqrt3\,i\quad(0\le t\le g-1)
+\]
+of $\Z[\omega]$. They lie outside the disc $\{|z|\le R\}$, hence outside $Q$. We claim
+that for $r\ge r_0(\varepsilon)$ the set $Q^*=Q\cup\{y,w_0,\dots,w_{g-1}\}$ (and $Q^*=Q$
+if $g=0$) has exactly $D(Q)+g=k$ distinct distances.
+
+The largest distance from the point $Y>R$ of the real axis to a point of $\Omega_R$ is
+attained on the boundary of $\Omega_R$. On the two arcs of the circle $|z|=R$ the squared
+distance is $Y^2+R^2-2Y\operatorname{Re}z$ with
+$|\operatorname{Re}z|\le(1-\varepsilon)R$, and on the two vertical segments it is largest
+at the end points, which lie on the arcs. So the largest squared distance is
+$Y^2+R^2+2YR(1-\varepsilon)$. For $Y\le(1+\frac\varepsilon4)R$ this is at most
+\[
+   R^2\Big(\big(1+\tfrac\varepsilon4\big)^2+1+2\big(1+\tfrac\varepsilon4\big)(1-\varepsilon)\Big)
+   =R^2\big(4-\varepsilon-\tfrac7{16}\varepsilon^2\big)\ \le\
+   \Big(2R\big(1-\tfrac\varepsilon8\big)\Big)^2 .
+\]
+Let $r_0=r_0(\varepsilon)$ be so large that for $R\ge r_0+1$ one has $\varepsilon R\ge4$
+and $\frac\varepsilon4R\ge4+104\sqrt{3R}$. Then $Y=r+2=R+1\le(1+\frac\varepsilon4)R$, so
+every point of $\Omega_R$ is at distance at most $2R-\frac\varepsilon4R\le2R-4=2r-2$
+from $y$. By the symmetry of $\Omega_R$ the same holds for $w_0=-y$, and since
+$|w_t-w_0|=\sqrt3\,t<104\sqrt{3R}$, every point of $\Omega_R$ is at distance at most
+$2R-\frac\varepsilon4R+104\sqrt{3R}\le2r-2$ from $w_t$. Moreover
+$|w_t-w_{t'}|=\sqrt3\,|t-t'|<104\sqrt{3R}\le2r-2$. Therefore all the squared distances
+between two points of $Q^*$, other than the numbers $|y-w_t|^2$, are Loeschian numbers
+that are at most $(2R)^2=(2r+2)^2$ if both points are in $Q$ and at most $(2r-2)^2$
+otherwise; those of the second kind lie in $\Delta(V_r)\subseteq\Delta(Q)$ by Step 1.
+The remaining $g$ numbers are
+\[
+   |y-w_t|^2=(2r+4)^2+3t^2\qquad(0\le t\le g-1),
+\]
+which are distinct and larger than $(2r+2)^2$, hence not in $\Delta(Q)$. So
+$\Delta(Q^*)$ is $\Delta(Q)$ together with these $g$ numbers, and $D(Q^*)=D(Q)+g=k$.
+
+\emph{Step 5: the size.} The set $Q^*$ contains $V_r$. The region $\Omega_r$ is the disc
+of radius $r$ without two caps, each contained in a rectangle with sides
+$\varepsilon r$ and $2r\sqrt{2\varepsilon}$; so its area is at least
+$\pi r^2(1-2\varepsilon^{3/2})$, and since it is convex with perimeter at most $2\pi r$,
+\[
+   |Q^*|\ \ge\ |V_r|\ \ge\ \frac{2}{\sqrt3}\,\pi r^2\big(1-2\varepsilon^{3/2}\big)-O(r) .
+\]
+On the other hand $k<D(Q_{i+1})\le D(V_{r+1})\le B(4(r+1)^2)$, because the squared
+distances of $V_{r+1}$ are Loeschian numbers not exceeding $4(r+1)^2$. In particular
+$r\to\infty$ as $k\to\infty$, and $\log k\le\log(4(r+1)^2)$. By Bernays's theorem,
+$k\le(C_3+o(1))\,4r^2/\sqrt{\log(4(r+1)^2)}\le(C_3+o(1))\,4r^2/\sqrt{\log k}$, that is,
+$4r^2\ge(1/C_3-o(1))\,k\sqrt{\log k}$. With $\ctri=C_3\cdot2\sqrt3/\pi$ this gives
+\[
+   g^\Lambda_=(k)\ \ge\ |Q^*|\ \ge\ \big(1-2\varepsilon^{3/2}-o(1)\big)\,
+   \frac{\pi}{2\sqrt3}\cdot4r^2\ \ge\
+   \big(1-2\varepsilon^{3/2}-o(1)\big)\,\frac{k\sqrt{\log k}}{\ctri} .
+\]
+Since $\varepsilon$ is arbitrary, the lemma follows.
+\end{proof}
+
+The truncation of the disc in the direction of the real axis is what makes Step 4
+possible: a point just outside a full disc is far from many points near the opposite
+end of the disc, and adding it creates up to about $\sqrt r$ new distances at once; a
+point on the real axis outside the truncated disc is far from none of its points. The
+lemma does not show that $g$ or $g_=$ is strictly increasing.
+
+\begin{corollary}[Exactly $k$ distances: the form of Erd\H{o}s and Fishburn]
+\label{cor:exactk}
+\Scond{those of Theorem~\ref{thm:headline}, and nothing else.} The deduction is by the
+final reader of phase 19 and has not been read by a second session. It uses
+Theorem~\ref{thm:headline}, Lemma~\ref{lem:exactk} \textup{(}given Bernays's
+theorem\textup{)} and the Guth--Katz theorem.
+
+Assume Price's assertions \textup{(A)}, \textup{(B$'$)}, \textup{(C$_\theta$)} with the
+readings of Theorem~\ref{thm:headline}. There is $k_0'$ such that for every $k\ge k_0'$
+every planar set $P$ with at most $k$ distinct distances and at least $0.805\,g_=(k)$
+points has $K(P)=\Q(\sqrt{-3})$, that is, is similar to a subset of the triangular
+lattice $\Z[\omega]$. In particular, for every $k\ge k_0'$, every planar set with exactly
+$k$ distinct distances and the largest possible number $g_=(k)$ of points is similar to
+a subset of the triangular lattice, and $g_=(k)=g^\Lambda_=(k)$. The threshold $k_0'$ is
+ineffective.
+\end{corollary}
+
+\begin{proof}
+Let $\vartheta=0.805$, and let $P$ have at most $k$ distances and
+$n=|P|\ge\vartheta\,g_=(k)$ points. By Lemma~\ref{lem:exactk},
+$g_=(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$, so
+\[
+   D(P)\ \le\ k\ \le\ (\ctri+o(1))\,\frac{g_=(k)}{\sqrt{\log k}}\ \le\
+   \Big(\frac{\ctri}{\vartheta}+o(1)\Big)\frac{n}{\sqrt{\log k}} .
+\]
+This is Step 1 of the proof of Corollary~\ref{cor:extremizers} with $g_=(k)$ in place of
+$g(k)$. Step 2 holds with $n\ge\vartheta\,g_=(k)\ge\vartheta(k+1)$, and Step 3 is
+unchanged. So $K(P)=\Q(\sqrt{-3})$ for $k\ge k_0'$. A set with exactly $k$ distances and
+$g_=(k)$ points exists; for $k\ge k_0'$ it is similar to a subset of $\Z[\omega]$, which
+has exactly $k$ distances, so $g^\Lambda_=(k)\ge g_=(k)$, and the reverse inequality is
+trivial.
+\end{proof}
+
+Since $g_=(k)\le g(k)$, Corollary~\ref{cor:exactk} contains the first two sentences of
+Corollary~\ref{cor:extremizers}. With the wording of the conjectures that we have from
+secondary sources (a maximum $k$-distance set is a planar set with exactly $k$
+distances and the largest possible number of points), Corollary~\ref{cor:exactk} says:
+on Price's assertions, the strong statement of Erd\H{o}s and Fishburn holds at every
+$k\ge k_0'$ in its original form, and so does the weak one, since maximum $k$-distance
+sets exist. This should be compared with the original paper \cite{erdos-fishburn} before
+it is relied on.
 
 \subsection{What the theorem does not say}\label{sub:gap}
 
@@ -4896,9 +5192,12 @@ lattice, $g(k)=g_\Lambda(k)$ in the notation of Corollary~\ref{cor:EF}, which is
 Remark~\ref{rem:lower} locates $D$ of an extremizer only within the factor $c_0=0.9$.
 \item \emph{No bounded structure for all points.} Item~3 allows points outside $S$ with
 denominators up to $Cn^2$ relative to the lattice of $S$.
-\item \emph{At most $k$ versus exactly $k$.} The statement is for sets with at most $k$
-distances; it coincides with the original formulation of Erd\H{o}s and Fishburn at every
-$k$ with $g(k-1)<g(k)$ (Remarks~\ref{rem:exactly} and~\ref{rem:exactlyk}).
+\item \emph{At most $k$ versus exactly $k$.} Corollary~\ref{cor:extremizers} is for sets
+with at most $k$ distances; it coincides with the original formulation of Erd\H{o}s and
+Fishburn at every $k$ with $g(k-1)<g(k)$ (Remarks~\ref{rem:exactly}
+and~\ref{rem:exactlyk}). The formulation with exactly $k$ distances is
+Corollary~\ref{cor:exactk}, which holds for all large $k$ and has been read by nobody
+but its author.
 \end{itemize}
 
 \section{Fields that are not CM}\label{sec:noncm}
@@ -5226,7 +5525,7 @@ theorem. The display above is a transcription; the exact form, with the class of
 and the measure $\nu_M$, is in \cite{DSNC}.
 
 \begin{theorem}[$\mathrm{MS}_{\mathrm{nc}}$: dense subsets of box sets; Theorem~1.1 of
-\cite{DSNC}]\label{thm:MSnc}
+\cite{DSNC} in the form read by its referees]\label{thm:MSnc}
 \status{Theorem, audited once; full proof in \cite{DSNC}. No hypothesis is left: the
 count of norms by type, which was an unproved input in an earlier form of this theorem,
 is Theorem~3.2 of \cite{DSNC}. Given
@@ -5259,9 +5558,11 @@ that enter Theorem~\ref{thm:NKinf}.
 \end{theorem}
 
 In particular $\mathrm{MS}^*(K,\kappa)$ holds for every $\kappa<m_K$ (Corollary~1.3(a)
-of \cite{DSNC}), and, once the values of $\varkappa_{\mathrm L}$ and
-$\varkappa_{\mathrm C}$ are known, for every $\kappa<2^l6^sm_K$
-(Corollary~\ref{cor:sharp} below). For a CM field the theorem is Theorem~\ref{st:MSCM}. The proof follows
+of \cite{DSNC} in the form read by its referees), and, once the values of
+$\varkappa_{\mathrm L}$ and $\varkappa_{\mathrm C}$ are known, for every
+$\kappa<2^l6^sm_K$ (Corollary~\ref{cor:sharp} below). The present form of \cite{DSNC},
+rewritten in phase 18, states its Theorem~1.1 directly with the constant
+$\kappa_K=2^l6^sm_K$; that statement is Corollary~\ref{cor:sharp} here. For a CM field the theorem is Theorem~\ref{st:MSCM}. The proof follows
 the five steps of Section~\ref{sec:dense}. What changes: the fibre
 $\{d\in\fa:N(d)=\nu\}$ is infinite, a finite union of orbits of $U^1$, and the count is
 normalised by the number of orbits, with the window put into the fibre sum;
@@ -5278,7 +5579,8 @@ referees wrote. Their notes are in the folder \texttt{journal}: the writer's fil
 \texttt{N-phase13-nc-paper.md}, and the referees' files are those named at the beginning
 of this section.
 \begin{itemize}[leftmargin=2em,itemsep=2pt]
-\item \emph{What the paper proves.} Its Theorem~1.1 is the statement above; its
+\item \emph{What the paper proves.} We describe the form that the referees read; the
+changes of phase 18 are in the last item. Its Theorem~1.1 is the statement above; its
 Proposition~1.2 is Proposition~\ref{prop:D} below together with the asymptotic of
 Theorem~\ref{thm:NCB}, which is derived again there from a limit theorem and the count of
 norms by type, without Proposition~\ref{prop:R} and without the inequality of
@@ -5310,7 +5612,19 @@ The writer's own figures before the readings were $0.90$ for ``true'' and $0.65$
 \item \emph{Not done.} Each half had one reader, and no session other than the writer
 has read the paper as a whole. The fixes of both referees were entered in
 phase 15 (\texttt{journal/W-phase15-nc-paper-fixes.md}); the edited paper was not read
-again. The classical theorems were not checked at a source; the first
+again. In phase 18 the paper was rewritten for the sharp constant; it now has 59
+pages, and the editor's notes are the file \texttt{W-phase18-nc-paper-update.md} in the
+folder \texttt{journal}. Its Theorem~1.1 now has
+$\kappa_K$, its Proposition~1.2 is an equality, its Corollary~1.3 is
+Corollary~\ref{cor:163} here with the consequence for $\mathrm{MS}^*$, a new
+Section~8.1 proves Theorem~\ref{thm:twoset}, and a new Section~12 proves the bounds of
+Section~\ref{sub:kappa}. Its Sections 3 to 7, 9 and most of 8 and 10 were not touched.
+The new text was typeset from the audited notes by one session and has been read by
+nobody else; according to its writer two proofs of Section~12 (the relation between the
+regulators, and the bound for the complex factor in the packing theorem) are arranged
+differently from the notes. The final reader of phase 19 compared the statements of its
+Theorem~1.1 and Corollary~1.3 with Corollaries~\ref{cor:sharp} and~\ref{cor:163} here,
+found them in agreement, and did not read the proofs. The classical theorems were not checked at a source; the first
 referee names Hecke's theorem in the generality used (arbitrary infinity type,
 imprimitive characters, non-vanishing on $\operatorname{Re}s=1$) and Delange's theorem
 with exponent $\frac12$ and an additional holomorphic term as the ones to check first.
@@ -5364,7 +5678,8 @@ Theorem~\ref{thm:MSnc} and Proposition~\ref{prop:D} give
 \]
 and the paper \cite{DSNC}, in the form read by its referees, left the values of
 $\varkappa_{\mathrm L}\in[\frac12,1]$ and $\varkappa_{\mathrm C}\in[\frac1\pi,\frac6\pi]$
-open. They were determined in phase 15.
+open. They were determined in phase 15; the proofs are in the notes named below and,
+since phase 18, in Section~8.1 of \cite{DSNC}.
 
 \setcounter{theorem}{13}
 \begin{theorem}[Sharp two-set inequalities at a Lorentzian and at a complex place;
@@ -5435,8 +5750,10 @@ $\kappa^{\mathrm{sub}}_K\le2^l6^sm_K$ is Proposition~\ref{prop:D}. For the last
 statement, the quantity $\prod_\sigma R_\sigma/N\fa$ of Definition~\ref{def:MSstar} is a
 constant multiple, depending on $K$ only, of the density scale
 $\vol\mathsf B(R)/\operatorname{covol}\fa$ of Theorem~\ref{thm:MSnc}; take
-$\tau_0=1-\kappa/\kappa_K$ (this is the argument of Corollary~1.3(a) of \cite{DSNC},
-which its first referee checked).
+$\tau_0=1-\kappa/\kappa_K$ (this is the argument of Corollary~1.3(a) of \cite{DSNC} in
+the form read by its referees, which its first referee checked; the final reader of
+phase 19 recomputed the constant, see the paragraph after the proof of
+Theorem~\ref{thm:headline}).
 \end{proof}
 
 So in Theorem~\ref{thm:main} the quantity to bound from below for a field $K_0$ that is
@@ -5444,10 +5761,10 @@ not CM is $\kappa_{K_0}=2^l6^sm_{K_0}$, and the thresholds are
 $\kappa_{K_0}^2\ge c_{\Q(i)}^2=0.9468$ for the range $c<0.8757$, and
 $\kappa_{K_0}^2>0.6128$ for extremal sets. The factor $4^l36^s$ between $\kappa_K^2$ and
 $m_K^2$ is what closes the fields with a complex place of $F$, which the bounds for
-$m_K$ alone could not reach. The paper \cite{DSNC} in the form of phase 15 states the
-theorem with $\varkappa_{\mathrm L}$, $\varkappa_{\mathrm C}$ and says that their values
-are not known; the two sentences to that effect are superseded by
-Theorem~\ref{thm:twoset}.
+$m_K$ alone could not reach. The paper \cite{DSNC} in the form of phase 15 stated the
+theorem with $\varkappa_{\mathrm L}$, $\varkappa_{\mathrm C}$ and said that their values
+are not known; in its present form (phase 18) it states the corollary above as its
+Theorem~1.1.
 
 \setcounter{theorem}{9}
 \begin{computation}\label{comp:diamond507}
@@ -5481,7 +5798,11 @@ Sources, all in the folder \texttt{journal}: the notes
 \texttt{N-phase16-last-signatures.md} (Theorems 16.1, 16.2 and Corollary 16.3 there)
 with the audit \texttt{R-phase17-packing-audit.md}. Scripts and logs are in
 \texttt{code/N/phase13b}, \texttt{code/N/phase16}, \texttt{code/R/phase14c} and
-\texttt{code/R/phase17}.
+\texttt{code/R/phase17}. Since phase 18 the proofs are also typeset in Section~12 of
+\cite{DSNC} (Proposition~12.4 and Lemma~12.5 there for \eqref{eq:23}, Theorems~12.8,
+12.11, 12.13 and~12.1 for Theorems~\ref{thm:161}, \ref{thm:162}, \ref{thm:13b1} and
+Corollary~\ref{cor:163}); that text has not been read by a second session, and the
+statuses below are those of the notes.
 \end{sloppypar}
 
 Notation. $U^1=\{u\in\cO_K^\times:u\,\tau u=1\}$ is the group of units of relative norm
@@ -6168,8 +6489,10 @@ statement about exactly $k$ distances (Remark~\ref{rem:exactly}).
 
 This is the last version of this report. The mathematical chain behind
 Theorem~\ref{thm:headline} has no open link on the side of the campaign: every
-ingredient is written out, and each one except the short final combination
-(ingredient 9 of Table~\ref{tab:headline}) has been audited once. What is open is of a
+ingredient is written out, and each one has been audited or re-derived once by a
+session other than its author (Table~\ref{tab:headline}); the addition on sets with
+exactly $k$ distances (Lemma~\ref{lem:exactk}, Corollary~\ref{cor:exactk}) has not. What
+is open is of a
 different
 kind: the source of the three assertions, the passage from large $k$ to all $k$, and
 the fact that all checking was done by AI sessions in one day.
@@ -6204,7 +6527,8 @@ of Theorem~\ref{st:MSCM} and has its own audit and referee reading ($0.85$, $0.9
 \item \textbf{The sharp constant and the bounds for $\kappa_K$.}
 Theorem~\ref{thm:twoset}, Corollary~\ref{cor:sharp}, Theorems~\ref{thm:13b1},
 \ref{thm:161}, \ref{thm:162} and Corollary~\ref{cor:163} are proved in working notes,
-not in a paper, and each was audited once. The proofs are short and elementary compared
+and each was audited once in that form. Since phase 18 they are also typeset in
+\cite{DSNC} (Sections~8.1 and~12); that text has not been read by a second session. The proofs are short and elementary compared
 with the dense-subset theorems, the margins are wide ($\kappa_K^2\ge1.2369$ against
 $0.9468$), and the auditors' probabilities are between $0.94$ and $0.98$ for the single
 statements and about $0.90$ for Corollary~\ref{cor:163} with its inputs.
@@ -6213,9 +6537,12 @@ statements of Hecke, Delange and Hasse that were quoted from memory, and
 Theorem~\ref{thm:C} rests on bounds of Louboutin read in secondary sources. None was
 checked at the source (problem (iv) below).
 \item \textbf{The combination.} The proof of Theorem~\ref{thm:headline} in its present
-form, the proof of Corollary~\ref{cor:extremizers}, Table~\ref{tab:headline} and the
-restructuring of Section~\ref{sec:noncm} were written in phase 18 and have not been read
-by a second session. The deductions are short.
+form, the proof of Corollary~\ref{cor:extremizers} and Table~\ref{tab:headline} were
+written in phase 18 and re-derived or compared with the records by one further session
+(final reader, phase 19). The restructured Section~\ref{sec:noncm} was read by that
+session for its statements and statuses, not for its proofs. Lemma~\ref{lem:exactk} and
+Corollary~\ref{cor:exactk} are that session's own and have no second reader. The
+deductions are short.
 \item \textbf{Non-effectivity.} Even if everything above is granted, the thresholds are
 ineffective (problem (iii) below). The chain cannot meet the range of $k$ that
 computation can reach.
@@ -6269,10 +6596,12 @@ Erd\H{o}s and Fishburn itself:
 \item \emph{All $k\ge7$.} The corollary holds for $k\ge k_0$ with an ineffective and
 astronomically large $k_0$. The values $g(k)$ are known for $k\le8$. Nothing connects
 the two ranges.
-\item \emph{Exactly $k$ distances.} The corollary is stated for sets with at most $k$
-distances. It is the original statement at every $k$ with $g(k-1)<g(k)$. Is
-$g(k-1)<g(k)$ for all $k$? If not, is $g_=(k)\ge0.805\,g(k)$ for all large $k$? Either
-would give the original form for all large $k$ (Remark~\ref{rem:exactlyk}).
+\item \emph{Exactly $k$ distances.} Corollary~\ref{cor:extremizers} is stated for sets
+with at most $k$ distances. It is the original statement at every $k$ with
+$g(k-1)<g(k)$. The original form for all large $k$ is Corollary~\ref{cor:exactk}, by a
+construction of lattice sets with exactly $k$ distances (Lemma~\ref{lem:exactk}); both
+need a second reader. Still open: is $g(k-1)<g(k)$ for all $k$? And the wording of the
+conjectures has to be compared with \cite{erdos-fishburn}.
 \item \emph{Which subsets of the lattice.} Determine $g(k)=g_\Lambda(k)$ and the
 extremal subsets of the triangular lattice for large $k$. This is not part of the
 conjecture, and the theorem says little about it: a proportion $(1-s)c_0$ of an
@@ -6348,9 +6677,10 @@ between two people would be.
 model case, checkable by an analytic number theorist in the usual way), \cite{DSCM},
 \cite{DSNC}; a reading of \cite{DSNC} as a whole by one reader; a typeset proof of the
 second input of \cite{DSCM}, the equidistribution statement of
-Theorem~\ref{thm:PCM}(a), which exists only in notes; and a typeset version of
-Section~\ref{sub:kappa} (Theorems~\ref{thm:twoset}, \ref{thm:13b1}, \ref{thm:161},
-\ref{thm:162}), whose proofs exist only in notes.
+Theorem~\ref{thm:PCM}(a), which exists only in notes; and a reading of the typeset
+proofs of Theorems~\ref{thm:twoset}, \ref{thm:13b1}, \ref{thm:161} and~\ref{thm:162} in
+Sections~8.1 and~12 of \cite{DSNC}, which were written in phase 18 from the audited
+notes and have not been read.
 \item \emph{Stability in the norm Kneser inequality.} The cases of equality are now
 classified (Theorem~\ref{thm:astra}, quoted from \cite{astra}). Open: if
 $\nu(N(X-X))\le(1+\epsilon)|X|$, is $X$ close to a translate of $H\times I$, with an
@@ -6399,17 +6729,18 @@ are independent of the manuscript.
 \item \textbf{Read the two sources that could not be consulted,} Odoni \cite{odoni3}
 and Erd\H{o}s and Fishburn \cite{erdos-fishburn}, and check the classical citations of
 problem (iv) at the source.
-\item \textbf{Write Section~\ref{sub:kappa} as a paper,} or as a section of
-\cite{DSNC}: the sharp two-set inequalities, the packing bound for the relative unit
-lattice, and $\kappa_K^2\ge1.307$. A second reading of Theorem~\ref{thm:headline} and
-Corollary~\ref{cor:extremizers} as written here.
+\item \textbf{A reading of the new Sections~8.1 and~12 of \cite{DSNC}}
+(the sharp two-set inequalities, the packing bound for the relative unit
+lattice, and $\kappa_K^2\ge1.307$), with Chevalley's formula checked at a source first,
+because a factor $2$ in it would matter. A second reading of
+Lemma~\ref{lem:exactk} and Corollary~\ref{cor:exactk}.
 \item \textbf{Inside the lattice:} problem (ii)(c).
 \end{enumerate}
 
 \subsection{Who has read what}\label{sub:unreviewed}
 
 This subsection is a record, kept in the order in which the document grew. The last
-paragraph, ``Phases 15 to 18'', describes the final state; Table~\ref{tab:headline}
+two paragraphs, ``Phases 15 to 18'' and ``Phase 19'', describe the final state; Table~\ref{tab:headline}
 gives the readers of each ingredient of the main theorem. No human has read any part of
 this report or of its companion papers.
 
@@ -6447,7 +6778,8 @@ in phases 6 and 7 and re-derived by the referee of \cite{DS}.
 \item The statement of Theorem~\ref{thm:MSQi} was compared with the Main Theorem of
 \cite{DS} and now repeats its wording for $\Z[i]$; the deduction of
 $\mathrm{MS}^*(\Q(i),\kappa)$ from it is written out. The five-step sketch was compared
-with Section~1.3 of \cite{DS} and agrees with it; a sketch is not a proof.
+with the section ``The idea of the proof'' of \cite{DS} (then Section~1.3, now
+Section~1.4) and agrees with it; a sketch is not a proof.
 \item In Section~\ref{sec:noncm}: the identity \eqref{eq:mK2}, and
 Statement~\ref{thm:N}(a) (quartic fields), whose proof was re-derived and whose finite
 computation was rerun with independent code.
@@ -6586,7 +6918,54 @@ Theorems~\ref{thm:twoset}, \ref{thm:161}, \ref{thm:162}, Corollaries~\ref{cor:sh
 \ref{cor:163} and Statement~\ref{st:mahler} are transcriptions from the notes and their
 audits, with the audits' corrections entered; the writer re-derived the arithmetic of
 the constants and none of the proofs. (8) The order and the numbering of
-Section~\ref{sec:noncm}. Nobody has read this version.
+Section~\ref{sec:noncm}. (``Unread'' describes the state at the end of phase 18; see
+the next paragraph.)
+\end{itemize}
+
+\paragraph{Added by the coordinator at the end of phase 19.} After the reading
+described in the next paragraph, a separate referee session read Sections~8.1 and~12 of
+\cite{DSNC} as typeset (\texttt{journal/R-phase19-nc-paper-new-sections.md}). It found
+no mathematical error or gap; all constants agree with the audited notes. It verified
+the form of Chevalley's formula used there, $|\mathrm{Cl}_K^{\tau}|=h_F2^{t}/(2[E_F:E_F\cap
+N K^\times])$, by a direct count of the classes fixed by $\tau$ on $11\,624$ fields that
+are not CM, with no failure, and computed $\kappa_K^2$ from the definition on these
+fields: the smallest value found is $7.596$, for the quartic field of discriminant
+$-507$, against the proved bound $1.307$. Its probabilities: $\kappa_K^2\ge1.307$ true
+$0.97$; Corollary~1.3 of \cite{DSNC} true $0.85$. Where this report says that those two
+sections are unread, or that Chevalley's formula is unchecked, this paragraph
+supersedes it. The formula has still not been compared with a printed source.
+
+\paragraph{Phase 19: the last reading.} One session read the version of phase 18 as a
+referee, with the coordinator's log, the audit notes and the present texts of the
+companion papers at hand. Its report is \texttt{journal/R-phase19-doc2-final-read.md}.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Re-derived:} the proof of Theorem~\ref{thm:B2} and of
+Theorem~\ref{thm:main} once more; the proof of Theorem~\ref{thm:headline}, with the
+points listed after it (the box of the manuscript against the box sets of \cite{DSCM}
+and \cite{DSNC} for every signature, the density, the finiteness of the data, the
+arithmetic of the constants); Remark~\ref{rem:thresholds}; the proof of
+Corollary~\ref{cor:extremizers}, including the number $0.805$ and the direction of
+every inequality; the arithmetic of Theorems~\ref{thm:13b1} and~\ref{thm:162} and of
+the products of probabilities after Table~\ref{tab:headline}. So items (1), (2), (4) of
+the preceding list now have a single independent reader, and item (3) was compared
+with the records.
+\item \emph{Compared with the records:} every row of Table~\ref{tab:headline} and the
+status labels of Sections~\ref{sec:dense}, \ref{sec:main} and~\ref{sec:noncm} with the
+coordinator's log and the audit notes of phases 3 to 17; the credit and the statuses of
+Theorem~\ref{thm:astra} with the audit of the note. No misattribution was found. The
+citations of \cite{DSNC} were out of date, because that paper was rewritten in phase 18
+at the same time as this report, and were corrected: its present Theorem~1.1 and
+Corollary~1.3 contain the sharp constant and the bound $\kappa_K^2\ge1.307$.
+\item \emph{Changed:} the second paragraph of Theorem~\ref{thm:headline}, which named
+constants without saying how they are chosen, is now a precise statement with its
+proof, and says what it does not claim. Nothing in the first paragraph was changed.
+\item \emph{Added, and read by nobody else:} Lemma~\ref{lem:exactk} and
+Corollary~\ref{cor:exactk} (the form with exactly $k$ distances), with the
+corresponding changes in Remark~\ref{rem:exactlyk}, Sections~\ref{sub:onepage},
+\ref{sub:targetstatus}, \ref{sub:gap} and~\ref{sub:openproblems}.
+\item \emph{Not done by this reader:} no proof of the companion papers, of the notes of
+phases 13 to 17, or of the manuscript was read; Sections~\ref{sec:fields}
+to~\ref{sec:periodic} and Section~\ref{sub:signatures} were not read again.
 \end{itemize}
 
 \appendix
@@ -6885,7 +7264,8 @@ triangular lattices determine as many distances as discs}, draft, 19 December 20
 fields}, draft, 19 December 2026; file \texttt{dense-subsets-cm.pdf} next to this
 document. Unrefereed.
 \bibitem{DSNC} A.~Amit and Claude (Anthropic), \emph{Dense subsets of model sets in
-number fields that are not CM}, draft, 19 December 2026; file
+number fields that are not CM}, draft, 19 December 2026, version with the sharp
+constant (phase 18); file
 \texttt{dense-subsets-nc.pdf} next to this document. Unrefereed.
 \bibitem{astra} ChatGPT-Astra, \emph{Products of local norm maps: two-set inequalities and
 the equality cases with split primes}, research note, 19 December 2026 (communicated by

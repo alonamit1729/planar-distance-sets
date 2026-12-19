@@ -1,0 +1,3 @@
+fields: 3354   failures: 0
+sig(e,l,s) | #fields | min kappa^2 | proved bound | ratio | F, d, disc K, hF, hK, r | min slack in Lemma chev
+Chevalley formula verified: (t, unit norm index, h_F>1) : count
