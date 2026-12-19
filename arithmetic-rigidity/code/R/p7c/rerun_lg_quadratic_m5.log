@@ -1,0 +1,112 @@
+# form x^2+0xy+5y^2 (disc -20), m = 2, X = 10000000, local levels p^L: 2^10
+# norms <= X: 1406669; deep (excluded): 26153; violations of R(n) subset Rloc(n): 0
+# LG(a): share of (non-deep) norms n <= x with R(n) = Rloc(n); and mean |R(n)|/|Rloc(n)|
+  x =      10000: norms      1969  complete 0.7627  mean coverage 0.8814
+  x =     100000: norms     17123  complete 0.7748  mean coverage 0.8874
+  x =    1000000: norms    153646  complete 0.7839  mean coverage 0.8919
+  x =   10000000: norms   1406669  complete 0.7911  mean coverage 0.8955
+# sets A, B = A - A: kappa = |A|/m^2; mu = mu_m(B); act = #{n<=x: R(n) meets B}/#norms; pred = same with Rloc;
+#   fin = act(x)/#norms(kappa x)  (finite-size ratio D(S)/D(disc of the same size); limit mu/kappa >= 1)
+  one class                    |A|=  1 kappa=0.2500 mu=0.2515 mu/kappa= 1.006 | x=1e+05: act=0.2706 pred=0.2706 fin=1.000 | x=1e+06: act=0.2661 pred=0.2661 fin=1.000 | x=1e+07: act=0.2631 pred=0.2631 fin=1.000 |
+  {0,1}                        |A|=  2 kappa=0.5000 mu=0.7505 mu/kappa= 1.501 | x=1e+05: act=0.6418 pred=0.7516 fin=1.236 | x=1e+06: act=0.6450 pred=0.7509 fin=1.252 | x=1e+07: act=0.6481 pred=0.7505 fin=1.264 |
+  {0,w}                        |A|=  2 kappa=0.5000 mu=0.7505 mu/kappa= 1.501 | x=1e+05: act=0.6409 pred=0.7516 fin=1.235 | x=1e+06: act=0.6448 pred=0.7509 fin=1.251 | x=1e+07: act=0.6480 pred=0.7505 fin=1.264 |
+  {0,1,w}                      |A|=  3 kappa=0.7500 mu=1.0000 mu/kappa= 1.333 | x=1e+05: act=1.0000 pred=1.0000 fin=1.313 | x=1e+06: act=1.0000 pred=1.0000 fin=1.317 | x=1e+07: act=1.0000 pred=1.0000 fin=1.320 |
+  prime ideal (p=2, w=1)       |A|=  2 kappa=0.5000 mu=0.5010 mu/kappa= 1.002 | x=1e+05: act=0.5191 pred=0.5191 fin=1.000 | x=1e+06: act=0.5152 pred=0.5152 fin=1.000 | x=1e+07: act=0.5126 pred=0.5126 fin=1.000 |
+  random 3 classes             |A|=  3 kappa=0.7500 mu=1.0000 mu/kappa= 1.333 | x=1e+05: act=1.0000 pred=1.0000 fin=1.313 | x=1e+06: act=1.0000 pred=1.0000 fin=1.317 | x=1e+07: act=1.0000 pred=1.0000 fin=1.320 |
+  random 6 classes             |A|=  4 kappa=1.0000 mu=1.0000 mu/kappa= 1.000 | x=1e+05: act=1.0000 pred=1.0000 fin=1.000 | x=1e+06: act=1.0000 pred=1.0000 fin=1.000 | x=1e+07: act=1.0000 pred=1.0000 fin=1.000 |
+  random 2 classes             |A|=  2 kappa=0.5000 mu=0.5010 mu/kappa= 1.002 | x=1e+05: act=0.5191 pred=0.5191 fin=1.000 | x=1e+06: act=0.5152 pred=0.5152 fin=1.000 | x=1e+07: act=0.5126 pred=0.5126 fin=1.000 |
+  all classes                  |A|=  4 kappa=1.0000 mu=1.0000 mu/kappa= 1.000 | x=1e+05: act=1.0000 pred=1.0000 fin=1.000 | x=1e+06: act=1.0000 pred=1.0000 fin=1.000 | x=1e+07: act=1.0000 pred=1.0000 fin=1.000 |
+# form x^2+0xy+5y^2 (disc -20), m = 3, X = 10000000, local levels p^L: 3^6
+# norms <= X: 1406669; deep (excluded): 20916; violations of R(n) subset Rloc(n): 0
+# LG(a): share of (non-deep) norms n <= x with R(n) = Rloc(n); and mean |R(n)|/|Rloc(n)|
+  x =      10000: norms      1969  complete 1.0000  mean coverage 1.0000
+  x =     100000: norms     17123  complete 1.0000  mean coverage 1.0000
+  x =    1000000: norms    153646  complete 1.0000  mean coverage 1.0000
+  x =   10000000: norms   1406669  complete 1.0000  mean coverage 1.0000
+# sets A, B = A - A: kappa = |A|/m^2; mu = mu_m(B); act = #{n<=x: R(n) meets B}/#norms; pred = same with Rloc;
+#   fin = act(x)/#norms(kappa x)  (finite-size ratio D(S)/D(disc of the same size); limit mu/kappa >= 1)
+  one class                    |A|=  1 kappa=0.1111 mu=0.1111 mu/kappa= 1.000 | x=1e+05: act=0.1270 pred=0.1270 fin=1.000 | x=1e+06: act=0.1232 pred=0.1232 fin=1.000 | x=1e+07: act=0.1208 pred=0.1208 fin=1.000 |
+  {0,1}                        |A|=  2 kappa=0.2222 mu=0.4444 mu/kappa= 2.000 | x=1e+05: act=0.4503 pred=0.4503 fin=1.858 | x=1e+06: act=0.4484 pred=0.4484 fin=1.885 | x=1e+07: act=0.4474 pred=0.4474 fin=1.904 |
+  {0,w}                        |A|=  2 kappa=0.2222 mu=0.4444 mu/kappa= 2.000 | x=1e+05: act=0.4492 pred=0.4492 fin=1.853 | x=1e+06: act=0.4480 pred=0.4480 fin=1.883 | x=1e+07: act=0.4473 pred=0.4473 fin=1.904 |
+  {0,1,w}                      |A|=  3 kappa=0.3333 mu=1.0000 mu/kappa= 3.000 | x=1e+05: act=1.0000 pred=1.0000 fin=2.820 | x=1e+06: act=1.0000 pred=1.0000 fin=2.857 | x=1e+07: act=1.0000 pred=1.0000 fin=2.882 |
+  prime ideal (p=3, w=1)       |A|=  3 kappa=0.3333 mu=0.3333 mu/kappa= 1.000 | x=1e+05: act=0.3544 pred=0.3544 fin=0.999 | x=1e+06: act=0.3500 pred=0.3500 fin=1.000 | x=1e+07: act=0.3470 pred=0.3470 fin=1.000 |
+  prime ideal (p=3, w=2)       |A|=  3 kappa=0.3333 mu=0.3333 mu/kappa= 1.000 | x=1e+05: act=0.3544 pred=0.3544 fin=0.999 | x=1e+06: act=0.3500 pred=0.3500 fin=1.000 | x=1e+07: act=0.3470 pred=0.3470 fin=1.000 |
+  random 3 classes             |A|=  3 kappa=0.3333 mu=1.0000 mu/kappa= 3.000 | x=1e+05: act=1.0000 pred=1.0000 fin=2.820 | x=1e+06: act=1.0000 pred=1.0000 fin=2.857 | x=1e+07: act=1.0000 pred=1.0000 fin=2.882 |
+  random 6 classes             |A|=  6 kappa=0.6667 mu=1.0000 mu/kappa= 1.500 | x=1e+05: act=1.0000 pred=1.0000 fin=1.468 | x=1e+06: act=1.0000 pred=1.0000 fin=1.474 | x=1e+07: act=1.0000 pred=1.0000 fin=1.478 |
+  random 6 classes             |A|=  6 kappa=0.6667 mu=1.0000 mu/kappa= 1.500 | x=1e+05: act=1.0000 pred=1.0000 fin=1.468 | x=1e+06: act=1.0000 pred=1.0000 fin=1.474 | x=1e+07: act=1.0000 pred=1.0000 fin=1.478 |
+  all classes                  |A|=  9 kappa=1.0000 mu=1.0000 mu/kappa= 1.000 | x=1e+05: act=1.0000 pred=1.0000 fin=1.000 | x=1e+06: act=1.0000 pred=1.0000 fin=1.000 | x=1e+07: act=1.0000 pred=1.0000 fin=1.000 |
+# form x^2+0xy+5y^2 (disc -20), m = 4, X = 10000000, local levels p^L: 2^10
+# norms <= X: 1406669; deep (excluded): 26153; violations of R(n) subset Rloc(n): 0
+# LG(a): share of (non-deep) norms n <= x with R(n) = Rloc(n); and mean |R(n)|/|Rloc(n)|
+  x =      10000: norms      1969  complete 0.6967  mean coverage 0.8483
+  x =     100000: norms     17123  complete 0.7123  mean coverage 0.8561
+  x =    1000000: norms    153646  complete 0.7250  mean coverage 0.8625
+  x =   10000000: norms   1406669  complete 0.7350  mean coverage 0.8675
+# sets A, B = A - A: kappa = |A|/m^2; mu = mu_m(B); act = #{n<=x: R(n) meets B}/#norms; pred = same with Rloc;
+#   fin = act(x)/#norms(kappa x)  (finite-size ratio D(S)/D(disc of the same size); limit mu/kappa >= 1)
+  one class                    |A|=  1 kappa=0.0625 mu=0.0643 mu/kappa= 1.029 | x=1e+05: act=0.0746 pred=0.0746 fin=1.000 | x=1e+06: act=0.0714 pred=0.0714 fin=1.000 | x=1e+07: act=0.0697 pred=0.0697 fin=1.000 |
+  {0,1}                        |A|=  2 kappa=0.1250 mu=0.3138 mu/kappa= 2.511 | x=1e+05: act=0.2612 pred=0.3156 fin=1.847 | x=1e+06: act=0.2612 pred=0.3139 fin=1.896 | x=1e+07: act=0.2622 pred=0.3134 fin=1.938 |
+  {0,w}                        |A|=  2 kappa=0.1250 mu=0.3138 mu/kappa= 2.511 | x=1e+05: act=0.2599 pred=0.3145 fin=1.837 | x=1e+06: act=0.2609 pred=0.3137 fin=1.895 | x=1e+07: act=0.2621 pred=0.3134 fin=1.938 |
+  {0,1,w}                      |A|=  3 kappa=0.1875 mu=0.8129 mu/kappa= 4.335 | x=1e+05: act=0.6950 pred=0.8039 fin=3.357 | x=1e+06: act=0.6998 pred=0.8054 fin=3.457 | x=1e+07: act=0.7041 pred=0.8065 fin=3.528 |
+  prime ideal (p=2, w=1)       |A|=  8 kappa=0.5000 mu=0.5010 mu/kappa= 1.002 | x=1e+05: act=0.5191 pred=0.5191 fin=1.000 | x=1e+06: act=0.5152 pred=0.5152 fin=1.000 | x=1e+07: act=0.5126 pred=0.5126 fin=1.000 |
+  random 3 classes             |A|=  3 kappa=0.1875 mu=0.5634 mu/kappa= 3.005 | x=1e+05: act=0.5629 pred=0.5629 fin=2.719 | x=1e+06: act=0.5629 pred=0.5629 fin=2.781 | x=1e+07: act=0.5628 pred=0.5628 fin=2.820 |
+  random 6 classes             |A|=  6 kappa=0.3750 mu=0.9376 mu/kappa= 2.500 | x=1e+05: act=0.9331 pred=0.9331 fin=2.354 | x=1e+06: act=0.9338 pred=0.9338 fin=2.385 | x=1e+07: act=0.9344 pred=0.9344 fin=2.404 |
+  random 6 classes             |A|=  6 kappa=0.3750 mu=1.0000 mu/kappa= 2.667 | x=1e+05: act=1.0000 pred=1.0000 fin=2.523 | x=1e+06: act=1.0000 pred=1.0000 fin=2.554 | x=1e+07: act=1.0000 pred=1.0000 fin=2.573 |
+  all classes                  |A|= 16 kappa=1.0000 mu=1.0000 mu/kappa= 1.000 | x=1e+05: act=1.0000 pred=1.0000 fin=1.000 | x=1e+06: act=1.0000 pred=1.0000 fin=1.000 | x=1e+07: act=1.0000 pred=1.0000 fin=1.000 |
+# form x^2+0xy+5y^2 (disc -20), m = 5, X = 10000000, local levels p^L: 5^4
+# norms <= X: 1406669; deep (excluded): 63982; violations of R(n) subset Rloc(n): 0
+# LG(a): share of (non-deep) norms n <= x with R(n) = Rloc(n); and mean |R(n)|/|Rloc(n)|
+  x =      10000: norms      1969  complete 0.2922  mean coverage 0.6457
+  x =     100000: norms     17123  complete 0.3080  mean coverage 0.6619
+  x =    1000000: norms    153646  complete 0.3240  mean coverage 0.6763
+  x =   10000000: norms   1406669  complete 0.3382  mean coverage 0.6877
+# sets A, B = A - A: kappa = |A|/m^2; mu = mu_m(B); act = #{n<=x: R(n) meets B}/#norms; pred = same with Rloc;
+#   fin = act(x)/#norms(kappa x)  (finite-size ratio D(S)/D(disc of the same size); limit mu/kappa >= 1)
+  one class                    |A|=  1 kappa=0.0400 mu=0.0415 mu/kappa= 1.038 | x=1e+05: act=0.0492 pred=0.0492 fin=1.000 | x=1e+06: act=0.0469 pred=0.0469 fin=1.000 | x=1e+07: act=0.0455 pred=0.0455 fin=1.000 |
+  {0,1}                        |A|=  2 kappa=0.0800 mu=0.4409 mu/kappa= 5.511 | x=1e+05: act=0.2071 pred=0.4396 fin=2.219 | x=1e+06: act=0.2120 pred=0.4393 fin=2.351 | x=1e+07: act=0.2170 pred=0.4393 fin=2.460 |
+  {0,w}                        |A|=  2 kappa=0.0800 mu=0.1214 mu/kappa= 1.518 | x=1e+05: act=0.1346 pred=0.1346 fin=1.442 | x=1e+06: act=0.1310 pred=0.1310 fin=1.453 | x=1e+07: act=0.1289 pred=0.1289 fin=1.462 |
+  {0,1,w}                      |A|=  3 kappa=0.1200 mu=0.5208 mu/kappa= 4.340 | x=1e+05: act=0.4507 pred=0.5250 fin=3.311 | x=1e+06: act=0.4532 pred=0.5234 fin=3.422 | x=1e+07: act=0.4559 pred=0.5227 fin=3.504 |
+  prime ideal (p=5, w=0)       |A|=  5 kappa=0.2000 mu=0.2013 mu/kappa= 1.006 | x=1e+05: act=0.2196 pred=0.2196 fin=1.000 | x=1e+06: act=0.2151 pred=0.2151 fin=1.000 | x=1e+07: act=0.2124 pred=0.2124 fin=1.000 |
+  random 3 classes             |A|=  3 kappa=0.1200 mu=0.8403 mu/kappa= 7.002 | x=1e+05: act=0.6596 pred=0.8296 fin=4.846 | x=1e+06: act=0.6714 pred=0.8318 fin=5.070 | x=1e+07: act=0.6798 pred=0.8331 fin=5.226 |
+  random 4 classes             |A|=  4 kappa=0.1600 mu=0.8403 mu/kappa= 5.252 | x=1e+05: act=0.6806 pred=0.8296 fin=3.822 | x=1e+06: act=0.6901 pred=0.8318 fin=3.965 | x=1e+07: act=0.6970 pred=0.8331 fin=4.066 |
+  random 6 classes             |A|=  6 kappa=0.2400 mu=0.9201 mu/kappa= 3.834 | x=1e+05: act=0.9146 pred=0.9146 fin=3.512 | x=1e+06: act=0.9159 pred=0.9159 fin=3.579 | x=1e+07: act=0.9166 pred=0.9166 fin=3.623 |
+  all classes                  |A|= 25 kappa=1.0000 mu=1.0000 mu/kappa= 1.000 | x=1e+05: act=1.0000 pred=1.0000 fin=1.000 | x=1e+06: act=1.0000 pred=1.0000 fin=1.000 | x=1e+07: act=1.0000 pred=1.0000 fin=1.000 |
+# form x^2+0xy+5y^2 (disc -20), m = 6, X = 10000000, local levels p^L: 2^10, 3^6
+# norms <= X: 1406669; deep (excluded): 46634; violations of R(n) subset Rloc(n): 0
+# LG(a): share of (non-deep) norms n <= x with R(n) = Rloc(n); and mean |R(n)|/|Rloc(n)|
+  x =      10000: norms      1969  complete 0.7236  mean coverage 0.8618
+  x =     100000: norms     17123  complete 0.7407  mean coverage 0.8703
+  x =    1000000: norms    153646  complete 0.7524  mean coverage 0.8762
+  x =   10000000: norms   1406669  complete 0.7615  mean coverage 0.8807
+# sets A, B = A - A: kappa = |A|/m^2; mu = mu_m(B); act = #{n<=x: R(n) meets B}/#norms; pred = same with Rloc;
+#   fin = act(x)/#norms(kappa x)  (finite-size ratio D(S)/D(disc of the same size); limit mu/kappa >= 1)
+  one class                    |A|=  1 kappa=0.0278 mu=0.0279 mu/kappa= 1.006 | x=1e+05: act=0.0353 pred=0.0353 fin=1.000 | x=1e+06: act=0.0333 pred=0.0333 fin=1.000 | x=1e+07: act=0.0321 pred=0.0321 fin=1.000 |
+  {0,1}                        |A|=  2 kappa=0.0556 mu=0.1943 mu/kappa= 3.497 | x=1e+05: act=0.1373 pred=0.1914 fin=2.059 | x=1e+06: act=0.1386 pred=0.1913 fin=2.167 | x=1e+07: act=0.1403 pred=0.1915 fin=2.254 |
+  {0,w}                        |A|=  2 kappa=0.0556 mu=0.1943 mu/kappa= 3.497 | x=1e+05: act=0.1364 pred=0.1909 fin=2.046 | x=1e+06: act=0.1383 pred=0.1911 fin=2.163 | x=1e+07: act=0.1402 pred=0.1914 fin=2.253 |
+  {0,1,w}                      |A|=  3 kappa=0.0833 mu=0.4438 mu/kappa= 5.326 | x=1e+05: act=0.3267 pred=0.4353 fin=3.368 | x=1e+06: act=0.3307 pred=0.4363 fin=3.526 | x=1e+07: act=0.3350 pred=0.4374 fin=3.652 |
+  prime ideal (p=2, w=1)       |A|= 18 kappa=0.5000 mu=0.5010 mu/kappa= 1.002 | x=1e+05: act=0.5191 pred=0.5191 fin=1.000 | x=1e+06: act=0.5152 pred=0.5152 fin=1.000 | x=1e+07: act=0.5126 pred=0.5126 fin=1.000 |
+  prime ideal (p=3, w=1)       |A|= 12 kappa=0.3333 mu=0.3333 mu/kappa= 1.000 | x=1e+05: act=0.3544 pred=0.3544 fin=0.999 | x=1e+06: act=0.3500 pred=0.3500 fin=1.000 | x=1e+07: act=0.3470 pred=0.3470 fin=1.000 |
+  prime ideal (p=3, w=2)       |A|= 12 kappa=0.3333 mu=0.3333 mu/kappa= 1.000 | x=1e+05: act=0.3544 pred=0.3544 fin=0.999 | x=1e+06: act=0.3500 pred=0.3500 fin=1.000 | x=1e+07: act=0.3470 pred=0.3470 fin=1.000 |
+  random 3 classes             |A|=  3 kappa=0.0833 mu=0.1949 mu/kappa= 2.339 | x=1e+05: act=0.2025 pred=0.2025 fin=2.087 | x=1e+06: act=0.2005 pred=0.2005 fin=2.138 | x=1e+07: act=0.1993 pred=0.1993 fin=2.173 |
+  random 6 classes             |A|=  6 kappa=0.1667 mu=0.9441 mu/kappa= 5.665 | x=1e+05: act=0.8826 pred=0.9383 fin=4.765 | x=1e+06: act=0.8865 pred=0.9396 fin=4.899 | x=1e+07: act=0.8891 pred=0.9404 fin=4.988 |
+  random 2 classes             |A|=  2 kappa=0.0556 mu=0.0834 mu/kappa= 1.501 | x=1e+05: act=0.0808 pred=0.0956 fin=1.212 | x=1e+06: act=0.0790 pred=0.0926 fin=1.235 | x=1e+07: act=0.0779 pred=0.0907 fin=1.252 |
+  all classes                  |A|= 36 kappa=1.0000 mu=1.0000 mu/kappa= 1.000 | x=1e+05: act=1.0000 pred=1.0000 fin=1.000 | x=1e+06: act=1.0000 pred=1.0000 fin=1.000 | x=1e+07: act=1.0000 pred=1.0000 fin=1.000 |
+# form x^2+0xy+5y^2 (disc -20), m = 7, X = 10000000, local levels p^L: 7^3
+# norms <= X: 1406669; deep (excluded): 216287; violations of R(n) subset Rloc(n): 0
+# LG(a): share of (non-deep) norms n <= x with R(n) = Rloc(n); and mean |R(n)|/|Rloc(n)|
+  x =      10000: norms      1969  complete 0.3463  mean coverage 0.7165
+  x =     100000: norms     17123  complete 0.3835  mean coverage 0.7369
+  x =    1000000: norms    153646  complete 0.4137  mean coverage 0.7516
+  x =   10000000: norms   1406669  complete 0.4385  mean coverage 0.7631
+# sets A, B = A - A: kappa = |A|/m^2; mu = mu_m(B); act = #{n<=x: R(n) meets B}/#norms; pred = same with Rloc;
+#   fin = act(x)/#norms(kappa x)  (finite-size ratio D(S)/D(disc of the same size); limit mu/kappa >= 1)
+  one class                    |A|=  1 kappa=0.0204 mu=0.0204 mu/kappa= 1.000 | x=1e+05: act=0.0267 pred=0.0267 fin=1.000 | x=1e+06: act=0.0250 pred=0.0250 fin=1.000 | x=1e+07: act=0.0240 pred=0.0240 fin=1.000 |
+  {0,1}                        |A|=  2 kappa=0.0408 mu=0.1633 mu/kappa= 4.000 | x=1e+05: act=0.1050 pred=0.1669 fin=2.093 | x=1e+06: act=0.1057 pred=0.1656 fin=2.209 | x=1e+07: act=0.1069 pred=0.1650 fin=2.305 |
+  {0,w}                        |A|=  2 kappa=0.0408 mu=0.1633 mu/kappa= 4.000 | x=1e+05: act=0.1041 pred=0.1663 fin=2.076 | x=1e+06: act=0.1054 pred=0.1655 fin=2.203 | x=1e+07: act=0.1068 pred=0.1650 fin=2.303 |
+  {0,1,w}                      |A|=  3 kappa=0.0612 mu=0.4490 mu/kappa= 7.333 | x=1e+05: act=0.2983 pred=0.4462 fin=4.090 | x=1e+06: act=0.3044 pred=0.4468 fin=4.344 | x=1e+07: act=0.3097 pred=0.4471 fin=4.534 |
+  prime ideal (p=7, w=3)       |A|=  7 kappa=0.1429 mu=0.1429 mu/kappa= 1.000 | x=1e+05: act=0.1603 pred=0.1603 fin=1.000 | x=1e+06: act=0.1562 pred=0.1562 fin=0.999 | x=1e+07: act=0.1538 pred=0.1538 fin=1.000 |
+  prime ideal (p=7, w=4)       |A|=  7 kappa=0.1429 mu=0.1429 mu/kappa= 1.000 | x=1e+05: act=0.1603 pred=0.1603 fin=1.000 | x=1e+06: act=0.1562 pred=0.1562 fin=0.999 | x=1e+07: act=0.1538 pred=0.1538 fin=1.000 |
+  random 3 classes             |A|=  3 kappa=0.0612 mu=0.1429 mu/kappa= 2.333 | x=1e+05: act=0.1517 pred=0.1517 fin=2.080 | x=1e+06: act=0.1489 pred=0.1489 fin=2.124 | x=1e+07: act=0.1469 pred=0.1469 fin=2.151 |
+  random 4 classes             |A|=  4 kappa=0.0816 mu=0.5714 mu/kappa= 7.000 | x=1e+05: act=0.4562 pred=0.5425 fin=4.783 | x=1e+06: act=0.4615 pred=0.5439 fin=5.019 | x=1e+07: act=0.4657 pred=0.5449 fin=5.178 |
+  random 6 classes             |A|=  6 kappa=0.1224 mu=1.0000 mu/kappa= 8.167 | x=1e+05: act=0.8190 pred=0.9915 fin=5.897 | x=1e+06: act=0.8278 pred=0.9926 fin=6.130 | x=1e+07: act=0.8348 pred=0.9932 fin=6.294 |
+  all classes                  |A|= 49 kappa=1.0000 mu=1.0000 mu/kappa= 1.000 | x=1e+05: act=1.0000 pred=1.0000 fin=1.000 | x=1e+06: act=1.0000 pred=1.0000 fin=1.000 | x=1e+07: act=1.0000 pred=1.0000 fin=1.000 |

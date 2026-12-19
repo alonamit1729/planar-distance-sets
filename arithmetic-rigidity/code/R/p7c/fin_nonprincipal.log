@@ -1,0 +1,28 @@
+X, #N(O)<=X, #N(P2-class)<=X, ratio
+      10000     2243     2768  0.8103
+     100000    19919    24396  0.8165
+    1000000   181668   220904  0.8224
+   10000000  1684897  2035747  0.8277
+S = (2)O-multiple inside a=P2bar (principal sub-ideal of index 2 in a non-principal a), disc with 4R^2 = X*N(a):
+  D(S) = #N(O)(X/2);  D(disc of a with |S| points) = #N(a-class)(X/2);  ratio:
+  X=100000: 0.8149
+  X=1000000: 0.8209
+  X=10000000: 0.8262
+  p=2 N(O)                 X=  100000: share with p not dividing n = 0.3661   (d_0 = 0.5000)
+  p=2 N(O)                 X= 1000000: share with p not dividing n = 0.3750   (d_0 = 0.5000)
+  p=2 N(O)                 X=10000000: share with p not dividing n = 0.3818   (d_0 = 0.5000)
+  p=2 N(P2-class)          X=  100000: share with p not dividing n = 0.4384   (d_0 = 0.5000)
+  p=2 N(P2-class)          X= 1000000: share with p not dividing n = 0.4453   (d_0 = 0.5000)
+  p=2 N(P2-class)          X=10000000: share with p not dividing n = 0.4502   (d_0 = 0.5000)
+  p=2 genus (either form)  X=  100000: share with p not dividing n = 0.4813   (d_0 = 0.5000)
+  p=2 genus (either form)  X= 1000000: share with p not dividing n = 0.4852   (d_0 = 0.5000)
+  p=2 genus (either form)  X=10000000: share with p not dividing n = 0.4877   (d_0 = 0.5000)
+  p=3 N(O)                 X=  100000: share with p not dividing n = 0.5684   (d_0 = 0.6667)
+  p=3 N(O)                 X= 1000000: share with p not dividing n = 0.5762   (d_0 = 0.6667)
+  p=3 N(O)                 X=10000000: share with p not dividing n = 0.5820   (d_0 = 0.6667)
+  p=3 N(P2-class)          X=  100000: share with p not dividing n = 0.6170   (d_0 = 0.6667)
+  p=3 N(P2-class)          X= 1000000: share with p not dividing n = 0.6235   (d_0 = 0.6667)
+  p=3 N(P2-class)          X=10000000: share with p not dividing n = 0.6280   (d_0 = 0.6667)
+  p=3 genus (either form)  X=  100000: share with p not dividing n = 0.6463   (d_0 = 0.6667)
+  p=3 genus (either form)  X= 1000000: share with p not dividing n = 0.6506   (d_0 = 0.6667)
+  p=3 genus (either form)  X=10000000: share with p not dividing n = 0.6534   (d_0 = 0.6667)

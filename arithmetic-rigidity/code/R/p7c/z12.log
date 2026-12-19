@@ -1,0 +1,84 @@
+K=Q(zeta_12), m=(2), local level 2^5, polydisc 24.0 x 24.0;  N(z) = r0 + (-1)*r3*sqrt3
+points in the polydisc: 1092073
+distinct nonzero relative norms: 32102
+kept (v_p(N_F/Q delta) <= 4): 31450 of 32102
+(a) inclusion violations: 0;  equality R = R_loc: 31450 = 1.0000
+(c) distribution of v_p(N_{F/Q} delta) among the norms: 0:0.7314 2:0.1953 4:0.0529
+residue classes mod p^L containing norms: 683 of 1024;  TV(push-forward, normalised Haar on norm classes) = 0.0005
+empirical distribution of global norms mod p^L: TV to normalised Haar 0.0274, TV to push-forward 0.0277
+(d) A | kappa | act (share of norms with R meeting A-A) | pred (R_loc) | mu via normalised Haar | mu via push-forward
+   {0}        0.06250  0.0732  0.0732  0.0630  0.0625
+   {0,1}      0.12500  0.4388  0.4388  0.4378  0.4375
+   {0,1,zeta} 0.18750  0.8047  0.8047  0.8126  0.8125
+   O_F+pO     0.25000  0.6342  0.6342  0.6252  0.6250
+
+K=Q(zeta_12), m=(3), local level 3^3, polydisc 24.0 x 24.0;  N(z) = r0 + (-1)*r3*sqrt3
+points in the polydisc: 1092073
+distinct nonzero relative norms: 32102
+kept (v_p(N_F/Q delta) <= 2): 31581 of 32102
+(a) inclusion violations: 0;  equality R = R_loc: 31581 = 1.0000
+(c) distribution of v_p(N_{F/Q} delta) among the norms: 0:0.8750 2:0.1087 4:0.0140
+residue classes mod p^L containing norms: 547 of 729;  TV(push-forward, normalised Haar on norm classes) = 0.0005
+empirical distribution of global norms mod p^L: TV to normalised Haar 0.0226, TV to push-forward 0.0229
+(d) A | kappa | act (share of norms with R meeting A-A) | pred (R_loc) | mu via normalised Haar | mu via push-forward
+   {0}        0.01235  0.0162  0.0162  0.0128  0.0123
+   {0,1}      0.02469  0.1622  0.1622  0.1609  0.1605
+   {0,1,zeta} 0.03704  0.3080  0.3080  0.3090  0.3086
+   O_F+pO     0.11111  0.5082  0.5082  0.5064  0.5062
+
+K=Q(zeta_12), m=(5), local level 5^2, polydisc 24.0 x 24.0;  N(z) = r0 + (-1)*r3*sqrt3
+points in the polydisc: 1092073
+distinct nonzero relative norms: 32102
+kept (v_p(N_F/Q delta) <= 1): 30558 of 32102
+(a) inclusion violations: 0;  equality R = R_loc: 19408 = 0.6351
+(c) distribution of v_p(N_{F/Q} delta) among the norms: 0:0.9519 2:0.0455 4:0.0024
+residue classes mod p^L containing norms: 625 of 625;  TV(push-forward, normalised Haar on norm classes) = 0.0384
+empirical distribution of global norms mod p^L: TV to normalised Haar 0.0214, TV to push-forward 0.0363
+(d) A | kappa | act (share of norms with R meeting A-A) | pred (R_loc) | mu via normalised Haar | mu via push-forward
+   {0}        0.00160  0.0026  0.0026  0.0016  0.0047
+   {0,1}      0.00320  0.0282  0.0425  0.0416  0.0431
+   {0,1,zeta} 0.00480  0.0537  0.0824  0.0816  0.0815
+   O_F+pO     0.04000  0.3057  0.4799  0.4816  0.4655
+
+K=Q(zeta_12), m=(2), local level 2^5, polydisc 70.0 x 8.0;  N(z) = r0 + (-1)*r3*sqrt3
+points in the polydisc: 1031557
+distinct nonzero relative norms: 30399
+kept (v_p(N_F/Q delta) <= 4): 29789 of 30399
+(a) inclusion violations: 0;  equality R = R_loc: 29789 = 1.0000
+(c) distribution of v_p(N_{F/Q} delta) among the norms: 0:0.7316 2:0.1955 4:0.0529
+residue classes mod p^L containing norms: 683 of 1024;  TV(push-forward, normalised Haar on norm classes) = 0.0005
+empirical distribution of global norms mod p^L: TV to normalised Haar 0.0262, TV to push-forward 0.0265
+(d) A | kappa | act (share of norms with R meeting A-A) | pred (R_loc) | mu via normalised Haar | mu via push-forward
+   {0}        0.06250  0.0729  0.0729  0.0630  0.0625
+   {0,1}      0.12500  0.4388  0.4388  0.4378  0.4375
+   {0,1,zeta} 0.18750  0.8045  0.8045  0.8126  0.8125
+   O_F+pO     0.25000  0.6343  0.6343  0.6252  0.6250
+
+K=Q(zeta_12), m=(3), local level 3^3, polydisc 70.0 x 8.0;  N(z) = r0 + (-1)*r3*sqrt3
+points in the polydisc: 1031557
+distinct nonzero relative norms: 30399
+kept (v_p(N_F/Q delta) <= 2): 29905 of 30399
+(a) inclusion violations: 0;  equality R = R_loc: 29905 = 1.0000
+(c) distribution of v_p(N_{F/Q} delta) among the norms: 0:0.8750 2:0.1087 4:0.0140
+residue classes mod p^L containing norms: 547 of 729;  TV(push-forward, normalised Haar on norm classes) = 0.0005
+empirical distribution of global norms mod p^L: TV to normalised Haar 0.0222, TV to push-forward 0.0224
+(d) A | kappa | act (share of norms with R meeting A-A) | pred (R_loc) | mu via normalised Haar | mu via push-forward
+   {0}        0.01235  0.0163  0.0163  0.0128  0.0123
+   {0,1}      0.02469  0.1621  0.1621  0.1609  0.1605
+   {0,1,zeta} 0.03704  0.3080  0.3080  0.3090  0.3086
+   O_F+pO     0.11111  0.5081  0.5081  0.5064  0.5062
+
+K=Q(zeta_12), m=(5), local level 5^2, polydisc 70.0 x 8.0;  N(z) = r0 + (-1)*r3*sqrt3
+points in the polydisc: 1031557
+distinct nonzero relative norms: 30399
+kept (v_p(N_F/Q delta) <= 1): 28939 of 30399
+(a) inclusion violations: 0;  equality R = R_loc: 18335 = 0.6336
+(c) distribution of v_p(N_{F/Q} delta) among the norms: 0:0.9520 2:0.0455 4:0.0024
+residue classes mod p^L containing norms: 625 of 625;  TV(push-forward, normalised Haar on norm classes) = 0.0384
+empirical distribution of global norms mod p^L: TV to normalised Haar 0.0239, TV to push-forward 0.0385
+(d) A | kappa | act (share of norms with R meeting A-A) | pred (R_loc) | mu via normalised Haar | mu via push-forward
+   {0}        0.00160  0.0026  0.0026  0.0016  0.0047
+   {0,1}      0.00320  0.0277  0.0423  0.0416  0.0431
+   {0,1,zeta} 0.00480  0.0527  0.0820  0.0816  0.0815
+   O_F+pO     0.04000  0.3062  0.4800  0.4816  0.4655
+

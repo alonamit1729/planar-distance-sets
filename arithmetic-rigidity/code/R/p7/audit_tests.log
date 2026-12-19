@@ -1,0 +1,65 @@
+TEST 1: S_n(theta) = (1/4) sum_{y in Phi_n2} S_n1(theta conj y), r(n)=r(n1)r(n2)/4
+  400 random (n, window, theta), n1 with repeated primes included; failures 0; max |lhs-rhs| = 1.80e-11
+  non-coprime split 25=5*5: S_25=0.1679, (1/4)sum=0.9029 (differ, as expected)
+TEST 2: |sum rho_Q(y) e(<a/q,y>)| / sum rho_Q   vs  prod_{pi|q}(N pi -1)^-1 (q squarefree product of primes above Q), else 0
+  Q=[5, 29, 37, 41, 97, 101, 109, 137, 149, 193, 197]
+   count/(pi Y V_Q)=0.9996
+   q=pi5          N(q)=     5  ratio=0.25000  predicted=0.25000
+   q=5=pi5*conj   N(q)=    25  ratio=0.06259  predicted=0.06250
+   q=pi5^2        N(q)=    25  ratio=0.00007  predicted=0.00000
+   q=pi13         N(q)=    13  ratio=0.00016  predicted=0.00000
+   q=pi5*pi13     N(q)=    65  ratio=0.00001  predicted=0.00000
+   q=pi5*pi17     N(q)=    85  ratio=0.00002  predicted=0.00000
+   q=3*pi5        N(q)=    45  ratio=0.00012  predicted=0.00000
+   q=(1+i)*pi13   N(q)=    26  ratio=0.00021  predicted=0.00000
+   q=pi29*pi37    N(q)=  1073  ratio=0.00114  predicted=0.00099
+   q=7            N(q)=    49  ratio=0.00009  predicted=0.00000
+   q=pi41         N(q)=    41  ratio=0.02503  predicted=0.02500
+   q=1, |beta|sqrtY=0.5: ratio=0.18127  |J1(2 pi t)|/(pi t)=0.18119  bound t^-1.5/pi=0.90032
+   q=1, |beta|sqrtY=1: ratio=0.06746  |J1(2 pi t)|/(pi t)=0.06760  bound t^-1.5/pi=0.31831
+   q=1, |beta|sqrtY=2: ratio=0.02454  |J1(2 pi t)|/(pi t)=0.02459  bound t^-1.5/pi=0.11254
+   q=1, |beta|sqrtY=5: ratio=0.00637  |J1(2 pi t)|/(pi t)=0.00633  bound t^-1.5/pi=0.02847
+   q=1, |beta|sqrtY=20: ratio=0.00086  |J1(2 pi t)|/(pi t)=0.00080  bound t^-1.5/pi=0.00356
+  Q=[13, 29, 37, 41, 73, 89, 97, 109, 113, 137, 149, 173, 193, 197]
+   count/(pi Y V_Q)=0.9993
+   q=pi5          N(q)=     5  ratio=0.00063  predicted=0.00000
+   q=5=pi5*conj   N(q)=    25  ratio=0.00035  predicted=0.00000
+   q=pi5^2        N(q)=    25  ratio=0.00027  predicted=0.00000
+   q=pi13         N(q)=    13  ratio=0.08335  predicted=0.08333
+   q=pi5*pi13     N(q)=    65  ratio=0.00004  predicted=0.00000
+   q=pi5*pi17     N(q)=    85  ratio=0.00010  predicted=0.00000
+   q=3*pi5        N(q)=    45  ratio=0.00016  predicted=0.00000
+   q=(1+i)*pi13   N(q)=    26  ratio=0.00002  predicted=0.00000
+   q=pi29*pi37    N(q)=  1073  ratio=0.00126  predicted=0.00099
+   q=7            N(q)=    49  ratio=0.00024  predicted=0.00000
+   q=pi41         N(q)=    41  ratio=0.02502  predicted=0.02500
+   q=1, |beta|sqrtY=0.5: ratio=0.18160  |J1(2 pi t)|/(pi t)=0.18119  bound t^-1.5/pi=0.90032
+   q=1, |beta|sqrtY=1: ratio=0.06714  |J1(2 pi t)|/(pi t)=0.06760  bound t^-1.5/pi=0.31831
+   q=1, |beta|sqrtY=2: ratio=0.02450  |J1(2 pi t)|/(pi t)=0.02459  bound t^-1.5/pi=0.11254
+   q=1, |beta|sqrtY=5: ratio=0.00645  |J1(2 pi t)|/(pi t)=0.00633  bound t^-1.5/pi=0.02847
+   q=1, |beta|sqrtY=20: ratio=0.00079  |J1(2 pi t)|/(pi t)=0.00080  bound t^-1.5/pi=0.00356
+  Q=[5, 13, 29, 37, 41, 61, 73, 97, 101, 137, 149, 173, 193]
+   count/(pi Y V_Q)=0.9989
+   q=pi5          N(q)=     5  ratio=0.25000  predicted=0.25000
+   q=5=pi5*conj   N(q)=    25  ratio=0.06261  predicted=0.06250
+   q=pi5^2        N(q)=    25  ratio=0.00005  predicted=0.00000
+   q=pi13         N(q)=    13  ratio=0.08330  predicted=0.08333
+   q=pi5*pi13     N(q)=    65  ratio=0.02086  predicted=0.02083
+   q=pi5*pi17     N(q)=    85  ratio=0.00002  predicted=0.00000
+   q=3*pi5        N(q)=    45  ratio=0.00000  predicted=0.00000
+   q=(1+i)*pi13   N(q)=    26  ratio=0.00011  predicted=0.00000
+   q=pi29*pi37    N(q)=  1073  ratio=0.00126  predicted=0.00099
+   q=7            N(q)=    49  ratio=0.00026  predicted=0.00000
+   q=pi41         N(q)=    41  ratio=0.02493  predicted=0.02500
+   q=1, |beta|sqrtY=0.5: ratio=0.18095  |J1(2 pi t)|/(pi t)=0.18119  bound t^-1.5/pi=0.90032
+   q=1, |beta|sqrtY=1: ratio=0.06753  |J1(2 pi t)|/(pi t)=0.06760  bound t^-1.5/pi=0.31831
+   q=1, |beta|sqrtY=2: ratio=0.02442  |J1(2 pi t)|/(pi t)=0.02459  bound t^-1.5/pi=0.11254
+   q=1, |beta|sqrtY=5: ratio=0.00664  |J1(2 pi t)|/(pi t)=0.00633  bound t^-1.5/pi=0.02847
+   q=1, |beta|sqrtY=20: ratio=0.00085  |J1(2 pi t)|/(pi t)=0.00080  bound t^-1.5/pi=0.00356
+TEST 3: |T(psi)| <= 3 rho min(3 rho, 1/(sqrt2 ||psi||)),  T = sum_{|y|<=rho} e(<psi,y>)
+  max of T/bound over 3000 random (rho,psi): 0.614  (must be <= 1)
+TEST 4: omega_W among norms n<=X
+  W=split primes in [5,100]: kappa=0.492  P(omega<=kappa/4)=0.5624 [e^(-0.327 kappa)=0.8513; Poisson(kappa) value 0.6113]  P(omega>=4kappa)=0.09409 [e^(-1.77 kappa)=0.4185]  P(p^2|n)=0.0612 [1/P1=0.2000]  mean omega=0.545
+  W=split primes in [5,10000]: kappa=0.825  P(omega<=kappa/4)=0.4102 [e^(-0.327 kappa)=0.7636; Poisson(kappa) value 0.4384]  P(omega>=4kappa)=0.00971 [e^(-1.77 kappa)=0.2323]  P(p^2|n)=0.0629 [1/P1=0.2000]  mean omega=1.003
+  W=split primes in [13,1000000]: kappa=0.826  P(omega<=kappa/4)=0.2683 [e^(-0.327 kappa)=0.7633; Poisson(kappa) value 0.4377]  P(omega>=4kappa)=0.00145 [e^(-1.77 kappa)=0.2317]  P(p^2|n)=0.0185 [1/P1=0.0769]  mean omega=1.230
+  W=split primes in [101,1000000]: kappa=0.534  P(omega<=kappa/4)=0.2817 [e^(-0.327 kappa)=0.8398; Poisson(kappa) value 0.5862]  P(omega>=4kappa)=0.00086 [e^(-1.77 kappa)=0.3886]  P(p^2|n)=0.0017 [1/P1=0.0099]  mean omega=0.898

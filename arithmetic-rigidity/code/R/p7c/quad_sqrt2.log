@@ -1,0 +1,21 @@
+form (1,0,2) disc -8  m=2  X=1000000
+number of n <= X represented: 247611
+set aside (valuation too high for the lifting depth): 694 = 0.0028
+(a) inclusion R(n) in prod R_p(n): violations 0 of 246917
+    equality: 246917 of 246917 = 1.0000
+    X=10000: equality share 1.0000
+    X=100000: equality share 1.0000
+    X=1000000: equality share 1.0000
+(c) valuation of n at p | m among represented n, against d_e (Lemma 2.1):
+    p=2 (ramified) e=0: empirical 0.4851  d_e 0.5000
+    p=2 (ramified) e=1: empirical 0.2493  d_e 0.2500
+    p=2 (ramified) e=2: empirical 0.1283  d_e 0.1250
+    p=2 (ramified) e=3: empirical 0.0662  d_e 0.0625
+    p=2 (ramified) e=4: empirical 0.0342  d_e 0.0312
+    p=2 unit part of n mod 8 (e=0): 1:0.5001 3:0.4999
+(d) B = A-A: act = share of represented n with R(n) meeting B; pred = same with prod R_p; mu = nu(Omega_B) (+- tail)
+    A={0,e1}     |A|/m^2=0.5000  act 0.5068  pred 0.5068  mu 0.4976 (+0.0029)  NK: mu >= kappa True
+    A={0,e2}     |A|/m^2=0.5000  act 0.5135  pred 0.5135  mu 0.4976 (+0.0029)  NK: mu >= kappa True
+    A={0,e1,e2}  |A|/m^2=0.7500  act 1.0000  pred 1.0000  mu 0.9971 (+0.0029)  NK: mu >= kappa True
+    A={0}        |A|/m^2=0.2500  act 0.2635  pred 0.2635  mu 0.2478 (+0.0029)  NK: mu >= kappa True
+    A={0,e1+e2}  |A|/m^2=0.5000  act 0.5067  pred 0.5067  mu 0.4976 (+0.0029)  NK: mu >= kappa True

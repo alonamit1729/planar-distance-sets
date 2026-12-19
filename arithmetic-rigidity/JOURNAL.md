@@ -180,3 +180,22 @@ beats 0.7045 (or 1).
     and c_K >= 0.973 for K != Q(sqrt-3) gives 0.876 > 0.7045. So every large near-extremal set would lie
     in Q(sqrt-3), i.e. in the triangular lattice (Targets 4-6), conditionally on Price (A, B', C_theta)
     and MS for the listed fields (non-CM included). Only theta > 0.805 is needed for Q(i).
+- 19 Dec 03:05 UTC. **Phase 7 done** (notes: `journal/R-phase7-*.md`, `journal/D-phase7-general-fields.md`).
+  - **MS(Q(i),1) passed both audits.** Theorem E (R-phase7-theoremE-audit): proved as stated; fixes are
+    wording-level (two absorptions in §4.2/§4.3, exclude y = 0, citation forms of Iwaniec–Kowalski
+    Lemma 6.3 and Hall–Tenenbaum Thm 01); the argument is of Daboussi–Kátai / Bourgain–Sarnak–Ziegler
+    type with a sieve majorant for 1/r. Structural half (R-phase7-main-theorem-audit): correct; order of
+    limits F -> c_0 -> eps -> (Q,K) -> k -> j is sound; ineffective. Reviewer probabilities: Theorem E
+    true 0.97, structural half correct 0.93, main theorem true about 0.85. Two citations (Hecke for
+    Grössencharacters mod M; Halberstam–Richert) not re-read in the sources.
+    Numerics (exact D by FFT, R up to 800, ratio to the disc of equal size): ideal cosets 1.000;
+    Z+2iZ 1.461 (limit 3/2); {0,1,i} mod 2 1.319 (4/3); random half 1.945 (2); annulus 4.92.
+  - CM periodic audit: LG_CM, P_CM (a), (b), S_CM, NK_infinity^gen CORRECT. P_CM (c) and the equality
+    sentence WRONG (Q(sqrt-2) again). P_CM covers polydiscs centred at 0, or all coordinates dilated.
+    For non-principal ambient ideals the reference must be the disc of O (ratio 0.83 at 1e7 otherwise).
+  - **MS_CM [PROOF-DRAFT, unreviewed]** (D7): MS(K,1) for dense subsets of model sets of every CM field.
+    **Conditional Main Theorem [implication PROVED by D, unreviewed]**: Price (A), (B'), (C_theta) +
+    MS*(kappa_0) for every conjugation-stable non-real K_0 != Q(sqrt-3) => every large P with
+    D(P) <= c n/sqrt(log 2n), c < c0 min(theta, kappa_0) (0.8757 with the campaign's readings), is
+    similar to a subset of the triangular lattice. Given Price only: K(P) = Q(sqrt-3) or K(P) is not CM.
+    **Non-CM fields are the remaining hole** (NC-A, NC-F, E_nc, NC-C), or show bounded boxes force CM.
