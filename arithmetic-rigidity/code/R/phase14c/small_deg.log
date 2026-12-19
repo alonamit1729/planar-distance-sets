@@ -1,0 +1,3 @@
+degree 2: totally real fields with d <= 1000: 302; min Psi lower bound 3.382968553886374659; min true Psi (bnfinit) 4.057836007672748124; tail bound for d >= X: 4.334700471115362510; Lemma 9.5: 1.823781305562079886  ms 672
+degree 3: totally real fields with d <= 40000: 1778; min Psi lower bound 12.61184259856263448; min true Psi (bnfinit) 19.69943392904278106; tail bound for d >= X: 7.552362561777085690; Lemma 9.5: 3.483165718785544832  ms 5598
+degree 4: totally real fields with d <= 3000000: 45007; min Psi lower bound 56.00796932262749185; tail bound for d >= X: 16.38291502441116950; Lemma 9.5: 6.652356501035449203  ms 298971

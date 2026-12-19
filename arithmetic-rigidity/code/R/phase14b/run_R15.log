@@ -1,0 +1,40 @@
+selftest: w=2.3028: max|A+Bw-|z|^2|=1.44e+01, max|A+Bw-xy|=3.38e-14
+selftest: w=-1.3028: max|A+Bw-|z|^2|=1.60e-14, max|A+Bw-xy|=1.44e+01
+selftest: n=113, brute-force distinct distances=159, FFT/norm count=159, lam*lam2=1.000000
+
+R=15: ambient eccentric box n=225997, balanced box n=56481
+set                                              |S| dens(bal.box)        D   kappa k/k_diam(n) k/k_box(n)
+full balanced box |x|,|y|<=R                   56481    1.000    72665  4.2556      1.6008     1.0010
+full eccentric box |x|<=4R,|y|<=R             225997    4.001   305766  4.7505      1.7814     1.1062
+diamond |x|+|y|<=R                             28209    0.499    23406  2.6561      1.0010     0.6304
+eccentric diamond |x|/4+|y|<=R                112975    2.000    90092  2.7201      1.0200     0.6354
+eccentric diamond |x|/4+4|y|<=R                28239    0.500    23695  2.6862      1.0123     0.6374
+thin box |x|<=R,|y|<=R/8                        7045    0.125    10302  4.3527      1.6700     1.0733
+L^1.5 ball                                     38673    0.685    35982  3.0239      1.1407     0.7152
+L^0.8 ball                                     21779    0.386    21026  3.0512      1.1578     0.7302
+coupled |z|^2+(|x|+|y|)^2<=R^2                 14109    0.250    12069  2.6441      1.0053     0.6360
+coupled cone |z|+|x|+|y|<=R                     4715    0.083     4326  2.6684      1.0281     0.6632
+coupled |z|^2+|x|+|y|<=R..                      9443    0.167     8225  2.6352      1.0065     0.6397
+hyperbola window |xy|<=R^2/4 in bal. box       33707    0.597    31907  3.0564      1.1489     0.7262
+hyperbola window |xy|<=R^2/16 in bal. box      13293    0.235    21796  5.0524      1.9165     1.2175
+hyperbola window |xy|<=R^2/4 in ecc. box       53309    0.944    90903  5.6256      2.1200     1.3246
+hyperbola window |xy|<=R^2/16 in ecc. box      18169    0.322    79523 13.7069      5.1743     3.2837
+one-sign hyperbola 0<=xy<=R^2/4, bal.          16921    0.300    25452  4.6935      1.7822     1.1216
+U^1-like union: diamonds c=1,2,1/2             32961    0.584    31536  3.0859      1.1683     0.7332
+U^1-like union: diamonds c=1,4                 45203    0.800    81187  5.8802      2.2089     1.3860
+diamond cap |xy|<=R^2/8 (octagon-like)         20677    0.366    22567  3.4404      1.3024     0.8255
+diamond + arms |xy|<=R^2/64                    28227    0.500    23553  2.6712      1.0067     0.6338
+rot. rectangle |x-y|<=R/2,|x+y|<=R             14029    0.248    14727  3.2439      1.2333     0.7817
+diamond x disc |z|<=R/2 vs same-n diamond       7033    0.125     6151  2.6030      0.9978     0.6419
+quarter diamond x,y>=0                          7062    0.125    12178  5.1336      1.9696     1.2667
+half diamond x>=0                              14105    0.250    22706  4.9758      1.8918     1.1968
+diamond, Eucl. half disc                       14105    0.250    20419  4.4747      1.7013     1.0763
+diamond, Eucl. annulus |z|>=R/2                21176    0.375    23406  3.4884      1.3244     0.8337
+diamond ∩ 2O_K (ideal)                          1727    0.031     1604  2.5358      1.0000     0.6533
+diamond ∩ {a even} (index 2)                   14115    0.250    21973  4.8120      1.8295     1.1574
+diamond ∩ {a+b+c+d even}                       14103    0.250    22410  4.9116      1.8674     1.1814
+diamond ∩ {a = 0 mod 3}                         9385    0.166    19704  6.3497      2.4258     1.5446
+diamond ∩ (2 cosets of 2O_K)                    3449    0.061     6466  5.3507      2.0671     1.3472
+diamond ∩ {N(z) even-ish: A+B even}            10519    0.186    22651  6.5530      2.4903     1.5938
+diamond ∩ {3 | A and 3 | B}                     1081    0.019     1036  2.5330      1.0219     0.6924
+diamond, random density 1/2                    14185    0.251    23363  5.0925      1.9357     1.2254
