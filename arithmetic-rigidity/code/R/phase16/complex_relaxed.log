@@ -1,0 +1,11 @@
+check: triangle x+y<=1 with itself: 1.000323 (exact 1)
+  G=G', min(V,V'), K= 3 knots: smallest c^2/(6 V) = 1.079884
+  G=G', min(V,V'), K= 5 knots: smallest c^2/(6 V) = 1.019734
+  G=G', min(V,V'), K= 9 knots: smallest c^2/(6 V) = 1.006368
+  G=G', min(V,V'), K=13 knots: smallest c^2/(6 V) = 1.003605
+  G!=G', min(V,V'), K= 3 knots: smallest c^2/(6 V) = 1.081138
+  G!=G', min(V,V'), K= 5 knots: smallest c^2/(6 V) = 1.024792
+/home/user/planar-distance-sets/arithmetic-rigidity/code/R/phase16/complex_relaxed.py:14: RuntimeWarning: overflow encountered in power
+  V1=(R1**4*ct*st).sum()*dth; V2=(R2**4*ct*st).sum()*dth
+/home/user/planar-distance-sets/arithmetic-rigidity/code/R/phase16/complex_relaxed.py:16: RuntimeWarning: overflow encountered in multiply
+  c=(X*Y).max()

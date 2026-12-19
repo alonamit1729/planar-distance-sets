@@ -1,0 +1,14 @@
+degree 6: 22833 polynomials enumerated (a_1>=0), 37 with computed M < 1.45
+  non-cyclotomic ones, smallest first:
+   M=1.4012683679  a=[0, -1, -1]  non-cyclotomic factors: [(6, 'x**6 - x**4 - x**3 - x**2 + 1')]
+   M=1.4012683679  a=[0, -1, 1]  non-cyclotomic factors: [(6, 'x**6 - x**4 + x**3 - x**2 + 1')]
+  smallest irreducible of degree 6: M=1.4012683679 x**6 - x**4 - x**3 - x**2 + 1
+     M=1.4012683679 x**6 - x**4 - x**3 - x**2 + 1 (real roots, roots on |x|=1) = (2, 4)
+     M=1.4012683679 x**6 - x**4 + x**3 - x**2 + 1 (real roots, roots on |x|=1) = (2, 4)
+degree 8: 21307605 polynomials enumerated (a_1>=0), 99 with computed M < 1.3
+  non-cyclotomic ones, smallest first:
+   M=1.2806381563  a=[0, 0, -1, -1]  non-cyclotomic factors: [(8, 'x**8 - x**5 - x**4 - x**3 + 1')]
+   M=1.2806381563  a=[0, 0, 1, -1]  non-cyclotomic factors: [(8, 'x**8 + x**5 - x**4 + x**3 + 1')]
+  smallest irreducible of degree 8: M=1.2806381563 x**8 - x**5 - x**4 - x**3 + 1
+     M=1.2806381563 x**8 - x**5 - x**4 - x**3 + 1 (real roots, roots on |x|=1) = (2, 6)
+     M=1.2806381563 x**8 + x**5 - x**4 + x**3 + 1 (real roots, roots on |x|=1) = (2, 6)

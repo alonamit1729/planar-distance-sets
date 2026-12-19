@@ -1,0 +1,111 @@
+(C) named convex sets
+  diamond, diamond                               |W|=2.0000 |W'|=2.0000 M=2.0000  M/min=1.0000  M/gm=1.0000
+  diamond, -diamond+shift(3,-2)                  |W|=2.0000 |W'|=2.0000 M=12.2500  M/min=6.1250  M/gm=6.1250
+  square, square                                 |W|=4.0000 |W'|=4.0000 M=8.0000  M/min=2.0000  M/gm=2.0000
+  diamond, 0.5*diamond                           |W|=2.0000 |W'|=0.5000 M=1.1250  M/min=2.2500  M/gm=1.1250
+  diamond, 2*diamond                             |W|=2.0000 |W'|=8.0000 M=4.5000  M/min=2.2500  M/gm=1.1250
+  diamond, 5*diamond                             |W|=2.0000 |W'|=50.0000 M=18.0000  M/min=9.0000  M/gm=1.8000
+  diamond, squeezed diamond (x*1.5,y/1.5)        |W|=2.0000 |W'|=2.0000 M=3.0000  M/min=1.5000  M/gm=1.5000
+  diamond, squeezed diamond (x*3,y/3)            |W|=2.0000 |W'|=2.0000 M=6.0000  M/min=3.0000  M/gm=3.0000
+  diamond, squeezed diamond (x*10,y/10)          |W|=2.0000 |W'|=2.0000 M=20.0000  M/min=10.0000  M/gm=10.0000
+  squeezed diamond twice (a=3) [invariance]      |W|=2.0000 |W'|=2.0000 M=2.0000  M/min=1.0000  M/gm=1.0000
+  squeezed diamond twice (a=30) [invariance]     |W|=2.0000 |W'|=2.0000 M=2.0000  M/min=1.0000  M/gm=1.0000
+  thin rectangle [0,10]x[0,1/10], same           |W|=1.0000 |W'|=1.0000 M=2.0000  M/min=2.0000  M/gm=2.0000
+  thin rectangle [0,1000]x[0,1/1000], same       |W|=1.0000 |W'|=1.0000 M=2.0000  M/min=2.0000  M/gm=2.0000
+  thin rect horizontal vs vertical               |W|=1.0000 |W'|=1.0000 M=101.0000  M/min=101.0000  M/gm=101.0000
+  disc, disc                                     |W|=3.1415 |W'|=3.1415 M=4.0000  M/min=1.2733  M/gm=1.2733
+  diamond, disc of equal area                    |W|=2.0000 |W'|=1.9999 M=2.2650  M/min=1.1325  M/gm=1.1325
+  triangle x,y>=0,x+y<=1 (half diamond), same    |W|=0.5000 |W'|=0.5000 M=1.2500  M/min=2.5000  M/gm=2.5000
+  triangle, -triangle                            |W|=0.5000 |W'|=0.5000 M=1.0000  M/min=2.0000  M/gm=2.0000
+(A) optimiser over pairs of convex polygons (k vertices each), Nelder-Mead from random starts
+   k=3: smallest M/min(|W|,|W'|) so far = 1.306386
+   k=4: smallest M/min(|W|,|W'|) so far = 1.050518
+   k=6: smallest M/min(|W|,|W'|) so far = 1.016231
+   k=8: smallest M/min(|W|,|W'|) so far = 1.005811
+  minimiser found: W hull vertices [[-0.09, 2.451], [-3.842, 0.511], [-0.142, -1.194], [4.554, 0.467]]
+                   W' hull vertices [[-4.32, 0.58], [0.158, -1.333], [0.753, -1.045], [4.085, 0.677], [0.554, 2.305]]
+   k=3: smallest M/sqrt(|W||W'|) so far = 1.301774
+   k=4: smallest M/sqrt(|W||W'|) so far = 1.009598
+   k=6: smallest M/sqrt(|W||W'|) so far = 1.007829
+   k=8: smallest M/sqrt(|W||W'|) so far = 1.007829
+  minimiser found: W hull vertices [[-2.734, 0.221], [-0.222, -2.459], [2.321, 0.675], [0.218, 3.068]]
+                   W' hull vertices [[-0.265, 3.398], [-2.704, 0.392], [-0.15, -2.515], [2.7, 0.235]]
+(B) unions of grid cells: named sets
+  staircase diamond n=2: ratio 2.0000
+  staircase diamond n=4: ratio 1.3333
+  staircase diamond n=8: ratio 1.1429
+  staircase diamond n=16: ratio 1.0667
+  staircase diamond n=32: ratio 1.0323
+  truncated {|xy|<=1}, T=2: ratio 1.336
+  truncated {|xy|<=1}, T=4: ratio 2.051
+  truncated {|xy|<=1}, T=8: ratio 3.705
+  cross (near the axes), arm half-width 1 of 12: ratio 3.674
+  cross (near the axes), arm half-width 2 of 12: ratio 2.227
+  two far pieces on the diagonal: ratio 23.000
+  two far pieces on a horizontal line: ratio 12.000
+  diamond vs small square: ratio 8.000
+(B) random search + annealing on n x n grids, anisotropic cells
+  n=4 W=W': smallest ratio 1.5000 ; W=
+     .#..
+     ###.
+     ###.
+     .#..
+  n=4 W!=W': smallest ratio 1.5000 ; W=
+     .#..
+     ###.
+     ####
+     .##.
+   W'=
+     .#..
+     ###.
+     ####
+     .##.
+  n=6 W=W': smallest ratio 1.3333 ; W=
+     ......
+     ..##..
+     .####.
+     ######
+     .####.
+     ..##..
+  n=6 W!=W': smallest ratio 1.4815 ; W=
+     ..##..
+     .####.
+     ##.###
+     ######
+     ######
+     .####.
+   W'=
+     ..##..
+     .####.
+     ######
+     ######
+     ######
+     .####.
+  n=8 W=W': smallest ratio 1.4667 ; W=
+     ..####..
+     ..#####.
+     ####.###
+     #####.##
+     ########
+     #######.
+     .###.#..
+     ..###...
+  n=8 W!=W': smallest ratio 2.2750 ; W=
+     ..#.#...
+     ####.#..
+     #.##.##.
+     ###.####
+     #.##.###
+     .####.##
+     ...#.###
+     ..#####.
+   W'=
+     .###..#.
+     .##.##..
+     .##.####
+     ###.#..#
+     ######..
+     .##.##..
+     ##.#.#.#
+     ##.####.
+smallest ratio over all grid experiments: 1.3333

@@ -1,0 +1,57 @@
+thresholds: strong 0.946729 weak 0.613089
+(a) l>=1: 0.1344*2.4317*4 = 1.3073  ; 36*0.15925 = 5.7330
+(b) l=0, s=1
+  e=1: w<=6 ; prefactor 4.4593 ; with M>=1.4013: 1.5045 ; with Lehmer 1.17628: 0.7240 ; needs M(u)>= 1.2365 (strong) 1.1474 (weak)
+  e=2: w<=12 ; prefactor 8.3475 ; with 1.17628: 1.3553 ; with 1.280638: 2.0648; needs M(u)>= 1.1201 (strong) 1.0762 (weak)
+  e=3: deg 10, w<=6, prefactor 105.48; Lehmer: 17.12; needs log M >= 0.00898 ; Voutier V1 at d=10: 0.01188, V2: 0.01181 -> Voutier alone does NOT suffice
+  e=4: deg 12, w<=18, prefactor 131.63; Lehmer: 21.37; needs log M >= 0.00719 ; Voutier V1 at d=12: 0.01229, V2: 0.01221 -> Voutier alone does NOT suffice
+  e=5: deg 14, w<=6, prefactor 2494.79; Lehmer: 405.05; needs log M >= 0.00038 ; Voutier V1 at d=14: 0.01243, V2: 0.01235 -> Voutier alone does NOT suffice
+  e=6: deg 16, w<=30, prefactor 1868.03; Lehmer: 303.29; needs log M >= 0.00051 ; Voutier V1 at d=16: 0.01244, V2: 0.01236 -> Voutier alone does NOT suffice
+  e=7: deg 18, w<=18, prefactor 19669.60; Lehmer: 3193.50; needs log M >= 0.00005 ; Voutier V1 at d=18: 0.01238, V2: 0.01230 -> Voutier alone suffices
+  e=8: deg 20, w<=22, prefactor 60251.09; Lehmer: 9782.18; needs log M >= 0.00002 ; Voutier V1 at d=20: 0.01228, V2: 0.01221 -> Voutier alone suffices
+     (without t' at e=3: 36*2.197/6 = 13.18 ; e=4: 36*13.50/18 = 27.00)
+(c) l=0, s>=2: kappa^2 lower bounds; open signatures (e,0,s)
+ Voutier reading V1 (tables for degree <= 20)
+  s= 2  open at 0.973: e in {1}   open at 0.783: e in {none}
+  s= 3  open at 0.973: e in {1-2,5-6}   open at 0.783: e in {1-2,5-6}
+  s= 4  open at 0.973: e in {1-8,10}   open at 0.783: e in {1-8}
+  s= 5  open at 0.973: e in {1-12}   open at 0.783: e in {1-11}
+  s= 6  open at 0.973: e in {1-13}   open at 0.783: e in {1-13}
+  s= 7  open at 0.973: e in {1-16,18}   open at 0.783: e in {1-16}
+  s= 8  open at 0.973: e in {1-20}   open at 0.783: e in {1-20}
+  s= 9  open at 0.973: e in {1-22}   open at 0.783: e in {1-22}
+  s=10  open at 0.973: e in {1-26}   open at 0.783: e in {1-26}
+  s=11  open at 0.973: e in {1-28}   open at 0.783: e in {1-28}
+  s=12  open at 0.973: e in {1-32}   open at 0.783: e in {1-32}
+ Voutier reading V2 (tables for degree <= 20)
+  s= 2  open at 0.973: e in {1}   open at 0.783: e in {none}
+  s= 3  open at 0.973: e in {1-2,5-6}   open at 0.783: e in {1-2,5-6}
+  s= 4  open at 0.973: e in {1-8,10}   open at 0.783: e in {1-8}
+  s= 5  open at 0.973: e in {1-12}   open at 0.783: e in {1-11}
+  s= 6  open at 0.973: e in {1-13}   open at 0.783: e in {1-13}
+  s= 7  open at 0.973: e in {1-16,18}   open at 0.783: e in {1-16}
+  s= 8  open at 0.973: e in {1-20}   open at 0.783: e in {1-20}
+  s= 9  open at 0.973: e in {1-22}   open at 0.783: e in {1-22}
+  s=10  open at 0.973: e in {1-26}   open at 0.783: e in {1-26}
+  s=11  open at 0.973: e in {1-28}   open at 0.783: e in {1-28}
+  s=12  open at 0.973: e in {1-32}   open at 0.783: e in {1-32}
+ values near the thresholds (V1):
+   (e,0,s)=(1,0,2): deg 10, w<=6, kappa^2 >= 0.7820
+   (e,0,s)=(2,0,2): deg 12, w<=18, kappa^2 >= 0.9759
+   (e,0,s)=(3,0,2): deg 14, w<=6, kappa^2 >= 18.4956
+   (e,0,s)=(6,0,3): deg 24, w<=42, kappa^2 >= 0.0687
+   (e,0,s)=(7,0,3): deg 26, w<=6, kappa^2 >= 2.9420
+   (e,0,s)=(8,0,3): deg 28, w<=12, kappa^2 >= 5.3303
+   (e,0,s)=(10,0,4): deg 36, w<=54, kappa^2 >= 0.9276
+   (e,0,s)=(11,0,4): deg 38, w<=6, kappa^2 >= 50.6870
+   (e,0,s)=(12,0,5): deg 44, w<=46, kappa^2 >= 0.6400
+   (e,0,s)=(13,0,5): deg 46, w<=6, kappa^2 >= 29.6619
+   (e,0,s)=(13,0,6): deg 50, w<=22, kappa^2 >= 0.1747
+   (e,0,s)=(14,0,6): deg 52, w<=12, kappa^2 >= 1.1427
+ same with no tables at all (Voutier V1 only, all degrees >= 3):
+   s=1: closed at 0.973 for all e >= 7 ; at 0.783 for all e >= 7
+   s=2: closed at 0.973 for all e >= 11 ; at 0.783 for all e >= 11
+   s=3: closed at 0.973 for all e >= 16 ; at 0.783 for all e >= 15
+   s=4: closed at 0.973 for all e >= 21 ; at 0.783 for all e >= 21
+   s=5: closed at 0.973 for all e >= 27 ; at 0.783 for all e >= 27
+   s=6: closed at 0.973 for all e >= 31 ; at 0.783 for all e >= 31
