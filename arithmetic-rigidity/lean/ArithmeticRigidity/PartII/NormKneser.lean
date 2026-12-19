@@ -30,17 +30,21 @@ weights), with the two properties `TwoSet` (Lemma `ds:lem:L`) and `OneSet` (Theo
 
 * `ds:lem:local` → `lem_local_a_split`, `lem_local_a`, `lem_local_b` (= `fibre_bound`),
   `lem_local_c`, `lem_local_b_consequence` (all proved; the counting of solutions of quadratic
-  congruences modulo `p^K` is in `NormKneserAux.lean`), `lem_local_b_pushforward` (sorry).
+  congruences modulo `p^K` is in `NormKneserAux.lean`), `lem_local_b_pushforward` (proved by the
+  squeeze `LocalFactor.card_mul_le_preimage`).
 * `ds:lem:L` → `LocalFactor.lem_L`; the split case is proved in full (`split_card`, for any finite
   ring whose divisibility is total), the inert and ramified cases from `lem_local_b`.
 * `ds:thm:NK` → `thm_NK_level` (every level), `thm_NK` (with `ν` as an infimum); the induction is
   `NormFactor.layerCake`, `NormFactor.OneSet.prod`, `NormFactor.oneSet_pi` (proved).
 * `ds:cor:NK` → `cor_NK` (local form).
-* `ds:prop:equality` → `prop_equality_a` (proved), `prop_equality_a_ideal`, `prop_equality_b`
-  (one direction proved), `prop_equality_b_normClosed`, `prop_equality_b_ideal` (distinct primes),
-  `prop_equality_c_inert`, `prop_equality_c_ramified_odd`, `prop_equality_c_gauss` (proved),
-  `prop_equality_c_sqrt_neg_two` (proved), `prop_equality_c_example`.
-* `ds:lem:Linf` → `lem_Linf` (sorry: Brunn–Minkowski), `lem_Linf_second`, `lem_Linf_min`.
+* `ds:prop:equality` → here `prop_equality_a`, `prop_equality_c_gauss`,
+  `prop_equality_c_sqrt_neg_two` (proved); in `Equality.lean` (all proved) `prop_equality_a_ideal`,
+  `prop_equality_b_mp`, `prop_equality_b`, `prop_equality_b_normClosed`, `prop_equality_b_ideal`
+  (distinct primes), `prop_equality_c_inert`, `prop_equality_c_ramified_odd`,
+  `prop_equality_c_example`.
+* `ds:lem:Linf` → `lem_Linf_of_BM` (proved from `BrunnMinkowskiPlane`, the Brunn–Minkowski
+  inequality for compact sets in the plane, which is not in Mathlib), `lem_Linf` (its only gap is
+  `BrunnMinkowskiPlane`), `lem_Linf_second`, `lem_Linf_min`.
 * `ds:thm:NKinf` → `thm_NKinf_level`, `thm_NKinf` (proved from `lem_Linf`).
 
 ## ISSUES
@@ -614,6 +618,40 @@ theorem oneSet_pi : ∀ {r : ℕ} (F : Fin r → NormFactor), (∀ i, (F i).TwoS
 
 end NormFactor
 
+theorem card_preimage_mul {G H : Type} [AddCommGroup G] [AddCommGroup H] [Fintype G] [Fintype H]
+    [DecidableEq G] [DecidableEq H] (f : G →+ H) (hf : Function.Surjective f) (X : Finset H) :
+    (univ.filter fun z => f z ∈ X).card * Fintype.card H = X.card * Fintype.card G := by
+  set κ := (univ.filter fun z => f z = 0).card with hκ
+  have hfib : ∀ h, (univ.filter fun z => f z = h).card = κ := by
+    intro h
+    obtain ⟨z0, rfl⟩ := hf h
+    refine Finset.card_bij (fun z _ => z - z0) ?_ ?_ ?_
+    · intro z hz
+      simp only [mem_filter, mem_univ, true_and] at hz ⊢
+      rw [map_sub, hz, sub_self]
+    · intro a _ b _ h
+      exact sub_left_injective h
+    · intro b hb
+      simp only [mem_filter, mem_univ, true_and] at hb
+      exact ⟨b + z0, by simp [hb], by simp⟩
+  have hG : Fintype.card G = Fintype.card H * κ := by
+    rw [← Finset.card_univ, Finset.card_eq_sum_card_fiberwise (f := f) (t := univ)
+      (fun _ _ => mem_univ _)]
+    simp [hfib]
+  have hX : (univ.filter fun z => f z ∈ X).card = X.card * κ := by
+    rw [Finset.card_eq_sum_card_fiberwise (f := f) (s := univ.filter fun z => f z ∈ X) (t := X)
+      (fun z hz => (mem_filter.mp hz).2)]
+    rw [Finset.sum_const_nat]
+    intro h hh
+    rw [← hfib h]
+    congr 1
+    ext z
+    simp only [mem_filter, mem_univ, true_and]
+    constructor
+    · exact fun hz => hz.2
+    · exact fun hz => ⟨hz ▸ hh, hz⟩
+  rw [hX, hG]; ring
+
 /-! ## Local factors (Section 3.1 of Part II) -/
 
 /-- The three kinds of local factor of Section `ds:sec:NK`, "Local factors". -/
@@ -822,21 +860,137 @@ theorem lem_local_b (hv : L.Valid) (h : L.kind ≠ .split) (K : ℕ) (s : ZMod (
     ((univ.filter fun z => L.norm K z = s).card : ℝ) * L.density ≤ (L.p : ℝ) ^ K := by
   exact L.fibre_bound hv h K s
 
+/-- The squeeze behind Lemma `ds:lem:local`(b): in the inert and the ramified case, for a set `T`
+of norms modulo `p^K`, `λ(N(Λ)) #N⁻¹(T) ≤ #T p^K ≤ λ(N(Λ)) #N⁻¹(T) + 2 p^K`. (Every fibre has at
+most `p^K / λ(N(Λ))` elements, `lem_local_b`, there are at most `λ(N(Λ)) p^K + 2` norms,
+`lem_local_a`, and the fibres have `p^{2K}` elements in all; so the fibres fall short of
+`p^K / λ(N(Λ))` by at most `2 p^K / λ(N(Λ))` in total.) -/
+theorem card_mul_le_preimage (hv : L.Valid) (h : L.kind ≠ .split) (K : ℕ)
+    (T : Finset (ZMod (L.p ^ K))) (hT : T ⊆ univ.image (L.norm K)) :
+    L.density * ((univ.filter fun z => L.norm K z ∈ T).card : ℝ) ≤ (T.card : ℝ) * (L.p : ℝ) ^ K ∧
+    (T.card : ℝ) * (L.p : ℝ) ^ K
+      ≤ L.density * ((univ.filter fun z => L.norm K z ∈ T).card : ℝ) + 2 * (L.p : ℝ) ^ K := by
+  have hp0 : (0 : ℝ) < L.p := by exact_mod_cast L.hp.out.pos
+  have hpK : (0 : ℝ) < (L.p : ℝ) ^ K := by positivity
+  have hd0 := L.density_pos
+  set F : ZMod (L.p ^ K) → ℝ := fun t => ((univ.filter fun z => L.norm K z = t).card : ℝ) with hF
+  have hpre : ∀ T' : Finset (ZMod (L.p ^ K)),
+      ((univ.filter fun z => L.norm K z ∈ T').card : ℝ) = ∑ t ∈ T', F t := by
+    intro T'
+    have h1 := Finset.card_eq_sum_card_fiberwise (f := L.norm K)
+      (s := univ.filter fun z => L.norm K z ∈ T') (t := T') (fun z hz => (mem_filter.mp hz).2)
+    rw [h1]; push_cast
+    refine Finset.sum_congr rfl fun t ht => ?_
+    simp only [hF]
+    have : ((univ.filter fun z => L.norm K z ∈ T').filter fun z => L.norm K z = t)
+        = univ.filter fun z => L.norm K z = t := by
+      ext z; simp only [mem_filter, mem_univ, true_and]
+      exact ⟨fun hz => hz.2, fun hz => ⟨hz ▸ ht, hz⟩⟩
+    rw [this]
+  have hg : ∀ t, 0 ≤ (L.p : ℝ) ^ K - L.density * F t := fun t => by
+    have := L.fibre_bound hv h K t
+    simp only [hF]; linarith
+  have hI : ∑ t ∈ univ.image (L.norm K), ((L.p : ℝ) ^ K - L.density * F t)
+      ≤ 2 * (L.p : ℝ) ^ K := by
+    rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum, ← hpre]
+    have huniv : (univ.filter fun z => L.norm K z ∈ univ.image (L.norm K)) = univ := by
+      ext z; simp
+    have hc : (Fintype.card (ZMod (L.p ^ K) × ZMod (L.p ^ K)) : ℝ)
+        = (L.p : ℝ) ^ K * (L.p : ℝ) ^ K := L.card_level K
+    rw [huniv, Finset.card_univ, hc]
+    have := mul_le_mul_of_nonneg_right (L.lem_local_a hv K).2 hpK.le
+    linarith
+  have hTs : ∑ t ∈ T, ((L.p : ℝ) ^ K - L.density * F t) ≤ 2 * (L.p : ℝ) ^ K :=
+    le_trans (Finset.sum_le_sum_of_subset_of_nonneg hT fun t _ _ => hg t) hI
+  have hT0 : 0 ≤ ∑ t ∈ T, ((L.p : ℝ) ^ K - L.density * F t) :=
+    Finset.sum_nonneg fun t _ => hg t
+  rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum, ← hpre] at hTs hT0
+  constructor <;> linarith
+
+/-- Reduction `Λ / p^{j+k} → Λ / p^k`. -/
+def redK (k j : ℕ) :
+    ZMod (L.p ^ (j + k)) × ZMod (L.p ^ (j + k)) →+ ZMod (L.p ^ k) × ZMod (L.p ^ k) :=
+  AddMonoidHom.prodMap
+    (ZMod.castHom (pow_dvd_pow L.p (Nat.le_add_left k j)) (ZMod (L.p ^ k))).toAddMonoidHom
+    (ZMod.castHom (pow_dvd_pow L.p (Nat.le_add_left k j)) (ZMod (L.p ^ k))).toAddMonoidHom
+
+theorem redK_surjective (k j : ℕ) : Function.Surjective (L.redK k j) := by
+  intro y
+  obtain ⟨a, ha⟩ := ZMod.ringHom_surjective
+    (ZMod.castHom (pow_dvd_pow L.p (Nat.le_add_left k j)) (ZMod (L.p ^ k))) y.1
+  obtain ⟨b, hb⟩ := ZMod.ringHom_surjective
+    (ZMod.castHom (pow_dvd_pow L.p (Nat.le_add_left k j)) (ZMod (L.p ^ k))) y.2
+  exact ⟨(a, b), Prod.ext ha hb⟩
+
+theorem norm_redK (k j : ℕ) (z : ZMod (L.p ^ (j + k)) × ZMod (L.p ^ (j + k))) :
+    L.norm k (L.redK k j z)
+      = ZMod.castHom (pow_dvd_pow L.p (Nat.le_add_left k j)) (ZMod (L.p ^ k)) (L.norm (j + k) z) := by
+  unfold norm
+  cases L.kind <;> simp [redK, -ZMod.castHom_apply]
+
 /-- Lemma `ds:lem:local`(b), first sentence: in the inert and the ramified case the image of the
 Haar measure of `Λ` under `N` is `ν`. On a residue class `s` modulo `p^k`: the Haar measure of
 `N⁻¹(s + p^k ℤ_p)` equals the `ν`-measure of `(s + p^k ℤ_p) ∩ N(Λ)`, which is the limit over `K` of
-the weight of the norms modulo `p^K` that reduce to `s`. -/
+the weight of the norms modulo `p^K` that reduce to `s`. (Proved by the squeeze
+`card_mul_le_preimage`; the exact sizes of the fibres are not needed.) -/
 theorem lem_local_b_pushforward (hv : L.Valid) (h : L.kind ≠ .split) (k : ℕ) (s : ZMod (L.p ^ k)) :
     Filter.Tendsto
       (fun K : ℕ => (((univ.image (L.norm K)).filter
         fun t => (ZMod.cast t : ZMod (L.p ^ k)) = s).card : ℝ) / (L.density * (L.p : ℝ) ^ K))
       Filter.atTop
       (nhds (((univ.filter fun z => L.norm k z = s).card : ℝ) / ((L.p : ℝ) ^ k * (L.p : ℝ) ^ k))) := by
-  -- PART-II: ds:lem:local (b), the push-forward of Haar measure under the norm, not formalized.
-  -- What is missing: the exact size `p^K / λ(N(Λ))` of the nonempty fibres of the norm modulo
-  -- `p^K` over all but boundedly many values (`fibre_bound` gives only `≤`; equality fails for
-  -- `p = 2`, ramified, at the values `2^j u` with `K - j ≤ 2`), and then a squeeze.
-  sorry
+  have hp0 : (0 : ℝ) < L.p := by exact_mod_cast L.hp.out.pos
+  have hp1 : (1 : ℝ) < L.p := by exact_mod_cast L.hp.out.one_lt
+  have hd0 := L.density_pos
+  have hpk : (0 : ℝ) < (L.p : ℝ) ^ k := by positivity
+  rw [← Filter.tendsto_add_atTop_iff_nat k]
+  set c : ℝ := ((univ.filter fun z => L.norm k z = s).card : ℝ) / ((L.p : ℝ) ^ k * (L.p : ℝ) ^ k)
+    with hc
+  have key : ∀ j : ℕ,
+      c ≤ (((univ.image (L.norm (j + k))).filter
+        fun t => (ZMod.cast t : ZMod (L.p ^ k)) = s).card : ℝ) / (L.density * (L.p : ℝ) ^ (j + k)) ∧
+      (((univ.image (L.norm (j + k))).filter
+        fun t => (ZMod.cast t : ZMod (L.p ^ k)) = s).card : ℝ) / (L.density * (L.p : ℝ) ^ (j + k))
+        ≤ c + 2 / (L.density * (L.p : ℝ) ^ (j + k)) := by
+    intro j
+    have hpK : (0 : ℝ) < (L.p : ℝ) ^ (j + k) := by positivity
+    set T := (univ.image (L.norm (j + k))).filter
+      fun t => (ZMod.cast t : ZMod (L.p ^ k)) = s with hTdef
+    obtain ⟨A1, A2⟩ := L.card_mul_le_preimage hv h (j + k) T (Finset.filter_subset _ _)
+    have hpre : (univ.filter fun z => L.norm (j + k) z ∈ T)
+        = univ.filter fun z => L.redK k j z ∈ univ.filter fun z => L.norm k z = s := by
+      ext z
+      simp only [hTdef, mem_filter, mem_univ, true_and, mem_image, exists_apply_eq_apply,
+        L.norm_redK k j z, ZMod.castHom_apply]
+    have hcard := card_preimage_mul (L.redK k j) (L.redK_surjective k j)
+      (univ.filter fun z => L.norm k z = s)
+    rw [← hpre, Fintype.card_prod, Fintype.card_prod, ZMod.card, ZMod.card] at hcard
+    have hcard' : ((univ.filter fun z => L.norm (j + k) z ∈ T).card : ℝ)
+        = c * ((L.p : ℝ) ^ (j + k) * (L.p : ℝ) ^ (j + k)) := by
+      have : ((univ.filter fun z => L.norm (j + k) z ∈ T).card : ℝ)
+          * ((L.p : ℝ) ^ k * (L.p : ℝ) ^ k)
+          = ((univ.filter fun z => L.norm k z = s).card : ℝ)
+            * ((L.p : ℝ) ^ (j + k) * (L.p : ℝ) ^ (j + k)) := by exact_mod_cast hcard
+      rw [hc]; field_simp; linarith
+    rw [hcard'] at A1 A2
+    constructor
+    · rw [le_div_iff₀ (by positivity)]
+      refine le_of_mul_le_mul_right ?_ hpK
+      linarith
+    · rw [div_le_iff₀ (by positivity)]
+      refine le_of_mul_le_mul_right ?_ hpK
+      have e : (c + 2 / (L.density * (L.p : ℝ) ^ (j + k))) * (L.density * (L.p : ℝ) ^ (j + k))
+          = c * (L.density * (L.p : ℝ) ^ (j + k)) + 2 := by field_simp
+      rw [e]; linarith
+  have hlim : Filter.Tendsto (fun j : ℕ => c + 2 / (L.density * (L.p : ℝ) ^ (j + k))) Filter.atTop
+      (nhds c) := by
+    have h1 : Filter.Tendsto (fun j : ℕ => 2 / (L.density * (L.p : ℝ) ^ (j + k))) Filter.atTop
+        (nhds 0) :=
+      tendsto_const_nhds.div_atTop (Filter.Tendsto.const_mul_atTop hd0
+        ((tendsto_pow_atTop_atTop_of_one_lt hp1).comp (Filter.tendsto_add_atTop_nat k)))
+    simpa using tendsto_const_nhds.add h1
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
+    (fun j => (key j).1) (fun j => (key j).2)
 
 /-- Lemma `ds:lem:local`(b), consequence: `ν(N(Z)) ≥ |Z|` in the inert and the ramified case. -/
 theorem lem_local_b_consequence (hv : L.Valid) (h : L.kind ≠ .split) (K : ℕ)
@@ -933,40 +1087,6 @@ theorem thm_NK_level {r : ℕ} (L : Fin r → LocalFactor) (hv : ∀ i, (L i).Va
   NormFactor.oneSet_pi _ fun i => (L i).lem_L (hv i) (K i)
 
 /-! ## The measure `ν` of a set of norms, as an infimum over levels -/
-
-theorem card_preimage_mul {G H : Type} [AddCommGroup G] [AddCommGroup H] [Fintype G] [Fintype H]
-    [DecidableEq G] [DecidableEq H] (f : G →+ H) (hf : Function.Surjective f) (X : Finset H) :
-    (univ.filter fun z => f z ∈ X).card * Fintype.card H = X.card * Fintype.card G := by
-  set κ := (univ.filter fun z => f z = 0).card with hκ
-  have hfib : ∀ h, (univ.filter fun z => f z = h).card = κ := by
-    intro h
-    obtain ⟨z0, rfl⟩ := hf h
-    refine Finset.card_bij (fun z _ => z - z0) ?_ ?_ ?_
-    · intro z hz
-      simp only [mem_filter, mem_univ, true_and] at hz ⊢
-      rw [map_sub, hz, sub_self]
-    · intro a _ b _ h
-      exact sub_left_injective h
-    · intro b hb
-      simp only [mem_filter, mem_univ, true_and] at hb
-      exact ⟨b + z0, by simp [hb], by simp⟩
-  have hG : Fintype.card G = Fintype.card H * κ := by
-    rw [← Finset.card_univ, Finset.card_eq_sum_card_fiberwise (f := f) (t := univ)
-      (fun _ _ => mem_univ _)]
-    simp [hfib]
-  have hX : (univ.filter fun z => f z ∈ X).card = X.card * κ := by
-    rw [Finset.card_eq_sum_card_fiberwise (f := f) (s := univ.filter fun z => f z ∈ X) (t := X)
-      (fun z hz => (mem_filter.mp hz).2)]
-    rw [Finset.sum_const_nat]
-    intro h hh
-    rw [← hfib h]
-    congr 1
-    ext z
-    simp only [mem_filter, mem_univ, true_and]
-    constructor
-    · exact fun hz => hz.2
-    · exact fun hz => ⟨hz ▸ hh, hz⟩
-  rw [hX, hG]; ring
 
 theorem sum_comp_mul {G H : Type} [AddCommGroup G] [AddCommGroup H] [Fintype G] [Fintype H]
     [DecidableEq G] [DecidableEq H] (f : G →+ H) (hf : Function.Surjective f) (φ : H → ℝ) :
@@ -1164,67 +1284,7 @@ theorem prop_equality_a (k : Fin r → ℕ) (X H : Finset (Lam L k)) (hH : IsSub
   unfold haarL
   rw [Finset.card_image_of_injective _ (add_right_injective c)]
 
-/-- Proposition `ds:prop:equality`(a), second sentence: every open ideal `H` has `ν(N(H)) = |H|`. -/
-theorem prop_equality_a_ideal (hv : ∀ i, (L i).Valid) (k : Fin r → ℕ) (H : Finset (Lam L k))
-    (hH : IsIdeal L k H) : Saturated L k H := by
-  -- PART-II: ds:prop:equality (a), needs the classification of ideals of Λ_i/p^k and
-  -- ds:lem:local (b) in the limit over levels; not formalized
-  sorry
-
-open scoped Pointwise in
-/-- Proposition `ds:prop:equality`(b), the direction that is not `prop_equality_a`. -/
-theorem prop_equality_b_mp (hv : ∀ i, (L i).Valid) (hns : ∀ i, (L i).kind ≠ .split)
-    (k : Fin r → ℕ) (X : Finset (Lam L k)) (hX : X.Nonempty)
-    (heq : nuNorm L k (X - X) = haarL L k X) :
-    ∃ H, IsSubgroup L k H ∧ IsCoset L k X H ∧ Saturated L k H := by
-  -- PART-II: ds:prop:equality (b), needs ν(N(Z)) ≥ |Z| on products in the limit over levels
-  -- (from ds:lem:local (b)); not formalized
-  sorry
-
-open scoped Pointwise in
-/-- **Proposition `ds:prop:equality`(b)**, first sentence: if all factors are inert or ramified,
-equality holds if and only if `X` is a coset of an open subgroup `H` with `ν(N(H)) = |H|`. -/
-theorem prop_equality_b (hv : ∀ i, (L i).Valid) (hns : ∀ i, (L i).kind ≠ .split)
-    (k : Fin r → ℕ) (X : Finset (Lam L k)) (hX : X.Nonempty) :
-    nuNorm L k (X - X) = haarL L k X ↔
-      ∃ H, IsSubgroup L k H ∧ IsCoset L k X H ∧ Saturated L k H :=
-  ⟨prop_equality_b_mp L hv hns k X hX, fun ⟨H, h1, h2, h3⟩ => prop_equality_a L k X H h1 h2 h3⟩
-
-/-- Proposition `ds:prop:equality`(b): for a subgroup, `ν(N(H)) = |H|` means `H = N⁻¹(N(H))`. -/
-theorem prop_equality_b_normClosed (hv : ∀ i, (L i).Valid) (hns : ∀ i, (L i).kind ≠ .split)
-    (k : Fin r → ℕ) (H : Finset (Lam L k)) (hH : IsSubgroup L k H) :
-    Saturated L k H ↔ NormClosed L k H := by
-  -- PART-II: ds:prop:equality (b), needs the push-forward statement of ds:lem:local (b) on
-  -- products; not formalized
-  sorry
-
-/-- **Proposition `ds:prop:equality`(b)**, last sentence, with the hypothesis that the primes are
-pairwise distinct (without it the sentence is false, Remark `ds:rem:repeated`): then `H` is an
-ideal. -/
-theorem prop_equality_b_ideal (hv : ∀ i, (L i).Valid) (hns : ∀ i, (L i).kind ≠ .split)
-    (hdist : Function.Injective fun i => (L i).p) (hgen : ∀ i, (L i).GenByNormOne)
-    (k : Fin r → ℕ) (H : Finset (Lam L k)) (hH : IsSubgroup L k H) (hsat : Saturated L k H) :
-    IsIdeal L k H := by
-  -- PART-II: ds:prop:equality (b), stability under norm-one units and the Chinese remainder
-  -- theorem for distinct primes; not formalized
-  sorry
-
 end Tower
-
-/-- Proposition `ds:prop:equality`(c): inert factors are generated by units of norm `1`. -/
-theorem prop_equality_c_inert (M : LocalFactor) (h : M.kind = .inert) (hv : M.Valid) :
-    M.GenByNormOne := by
-  -- PART-II: ds:prop:equality (c), Teichmüller lift of an element of order p+1 (Hensel); not
-  -- formalized
-  sorry
-
-/-- Proposition `ds:prop:equality`(c): ramified factors with `p` odd are generated by units of
-norm `1`. -/
-theorem prop_equality_c_ramified_odd (M : LocalFactor) (h : M.kind = .ramified) (hv : M.Valid)
-    (hp : M.p ≠ 2) : M.GenByNormOne := by
-  -- PART-II: ds:prop:equality (c), 1 + d is a square in ℤ_p for p odd, p ∣ d (Hensel); not
-  -- formalized
-  sorry
 
 /-- Proposition `ds:prop:equality`(c): `ℤ_2[i]` is generated by the unit `i` of norm `1`. -/
 theorem prop_equality_c_gauss : (⟨2, .ramified, 0, 1⟩ : LocalFactor).GenByNormOne :=
@@ -1245,16 +1305,6 @@ theorem prop_equality_c_sqrt_neg_two : ¬ (⟨2, .ramified, 0, 2⟩ : LocalFacto
   revert x y z
   decide
 
-/-- Proposition `ds:prop:equality`(c): in `Λ = ℤ_2[√-2]` the subgroup `H = ℤ_2 + 2√-2 ℤ_2`
-(level `2`: `b` even) has `ν(N(H)) = |H| = 1/2` and is not an ideal. -/
-theorem prop_equality_c_example :
-    let L : Fin 1 → LocalFactor := fun _ => ⟨2, .ramified, 0, 2⟩
-    let k : Fin 1 → ℕ := fun _ => 2
-    let H : Finset (Lam L k) := univ.filter fun z => (2 : ZMod (2 ^ 2)) ∣ (z 0).2
-    IsSubgroup L k H ∧ Saturated L k H ∧ haarL L k H = 1 / 2 ∧ ¬ IsIdeal L k H := by
-  -- PART-II: ds:prop:equality (c), the example; needs the norms of ℤ_2[√-2] modulo 2^K
-  sorry
-
 /-! ## The archimedean place -/
 
 open MeasureTheory
@@ -1266,14 +1316,106 @@ theorem isCompact_distSq {W W' : Set ℂ} (hW : IsCompact W) (hW' : IsCompact W'
     IsCompact (distSq W W') :=
   (hW.prod hW').image (by fun_prop)
 
-/-- **Lemma `ds:lem:Linf`**, first inequality. -/
+open scoped Pointwise in
+/-- The Brunn–Minkowski inequality in the plane, for compact sets:
+`√|A + B| ≥ √|A| + √|B|`. Classical; not in Mathlib. -/
+def BrunnMinkowskiPlane : Prop :=
+  ∀ A B : Set ℂ, IsCompact A → IsCompact B → A.Nonempty → B.Nonempty →
+    Real.sqrt (volume A).toReal + Real.sqrt (volume B).toReal
+      ≤ Real.sqrt (volume (A + B)).toReal
+
+/-- The map `w ↦ |w|²` sends the area measure of `ℂ` to `π` times Lebesgue measure on `[0, ∞)`;
+here only the inequality that is used. -/
+theorem volume_preimage_normSq_le (E : Set ℝ) (hE : MeasurableSet E) :
+    volume {z : ℂ | ‖z‖ ^ 2 ∈ E} ≤ ENNReal.ofReal Real.pi * volume E := by
+  have hS : MeasurableSet {z : ℂ | ‖z‖ ^ 2 ∈ E} :=
+    (show Measurable fun z : ℂ => ‖z‖ ^ 2 by fun_prop) hE
+  set G : ℝ → ENNReal := fun r => ENNReal.ofReal r * E.indicator 1 (r ^ 2) with hG
+  have hGm : Measurable G :=
+    ENNReal.measurable_ofReal.mul ((measurable_one.indicator hE).comp (measurable_id.pow_const 2))
+  have h1 : volume {z : ℂ | ‖z‖ ^ 2 ∈ E}
+      = ∫⁻ p in polarCoord.target, G p.1 * (1 : ℝ → ENNReal) p.2 := by
+    rw [← lintegral_indicator_one hS, ← Complex.lintegral_comp_polarCoord_symm]
+    refine lintegral_congr fun p => ?_
+    simp only [hG, smul_eq_mul, Pi.one_apply, mul_one]
+    congr 1
+    have : (Complex.polarCoord.symm p ∈ {z : ℂ | ‖z‖ ^ 2 ∈ E}) ↔ p.1 ^ 2 ∈ E := by
+      rw [Set.mem_setOf_eq, Complex.norm_polarCoord_symm, sq_abs]
+    by_cases hp : p.1 ^ 2 ∈ E
+    · rw [Set.indicator_of_mem hp, Set.indicator_of_mem (this.mpr hp)]; rfl
+    · rw [Set.indicator_of_notMem hp, Set.indicator_of_notMem (fun h => hp (this.mp h))]
+  have h2 : ∫⁻ p in polarCoord.target, G p.1 * (1 : ℝ → ENNReal) p.2
+      = (∫⁻ r in Set.Ioi 0, G r) * ENNReal.ofReal (2 * Real.pi) := by
+    rw [polarCoord_target, Measure.volume_eq_prod, ← Measure.prod_restrict,
+      lintegral_prod_mul hGm.aemeasurable measurable_one.aemeasurable]
+    congr 1
+    simp only [Pi.one_apply, lintegral_one, Measure.restrict_apply MeasurableSet.univ,
+      Set.univ_inter, Real.volume_Ioo]
+    congr 1; ring
+  have h3 : ∫⁻ x in (fun r : ℝ => r ^ 2) '' Set.Ioi 0, E.indicator 1 x
+      = ∫⁻ r in Set.Ioi 0, ENNReal.ofReal |2 * r| * E.indicator 1 (r ^ 2) :=
+    lintegral_image_eq_lintegral_abs_deriv_mul measurableSet_Ioi
+      (fun x _ => by simpa using (hasDerivAt_pow 2 x).hasDerivWithinAt)
+      (fun x hx y hy hxy => by
+        simp only [Set.mem_Ioi] at hx hy
+        exact (sq_eq_sq₀ hx.le hy.le).mp hxy) _
+  have h4 : ∫⁻ r in Set.Ioi 0, ENNReal.ofReal |2 * r| * E.indicator 1 (r ^ 2)
+      = 2 * ∫⁻ r in Set.Ioi 0, G r := by
+    rw [← lintegral_const_mul' _ _ (by norm_num)]
+    refine setLIntegral_congr_fun measurableSet_Ioi fun r hr => ?_
+    simp only [Set.mem_Ioi] at hr
+    simp only [hG]
+    rw [abs_of_pos (by linarith), ENNReal.ofReal_mul (by norm_num)]
+    simp [mul_assoc]
+  have h5 : ∫⁻ x in (fun r : ℝ => r ^ 2) '' Set.Ioi 0, E.indicator 1 x ≤ volume E := by
+    refine le_trans (setLIntegral_le_lintegral _ _) ?_
+    rw [lintegral_indicator_one hE]
+  rw [h1, h2, ENNReal.ofReal_mul (by norm_num)]
+  calc (∫⁻ r in Set.Ioi 0, G r) * (ENNReal.ofReal 2 * ENNReal.ofReal Real.pi)
+      = ENNReal.ofReal Real.pi * (2 * ∫⁻ r in Set.Ioi 0, G r) := by
+        rw [ENNReal.ofReal_ofNat]; ring
+    _ ≤ ENNReal.ofReal Real.pi * volume E := by
+        rw [← h4, ← h3]; exact mul_le_mul_right h5 _
+
+open scoped Pointwise in
+/-- **Lemma `ds:lem:Linf`**, first inequality, from the Brunn–Minkowski inequality in the
+plane. -/
+theorem lem_Linf_of_BM (hBM : BrunnMinkowskiPlane) {W W' : Set ℂ} (hW : IsCompact W)
+    (hW' : IsCompact W') (hne : W.Nonempty) (hne' : W'.Nonempty) :
+    1 / Real.pi * (Real.sqrt (volume W).toReal + Real.sqrt (volume W').toReal) ^ 2
+      ≤ (volume (distSq W W')).toReal := by
+  have hpi := Real.pi_pos
+  have hE := isCompact_distSq hW hW'
+  have hZ : IsCompact (W + -W') := hW.add hW'.neg
+  have hsub : W + -W' ⊆ {z : ℂ | ‖z‖ ^ 2 ∈ distSq W W'} := by
+    rintro z ⟨w, hw, v, hv, rfl⟩
+    refine ⟨(w, -v), ⟨hw, by simpa using hv⟩, ?_⟩
+    simp [sub_eq_add_neg]
+  have h1 : volume (W + -W') ≤ ENNReal.ofReal Real.pi * volume (distSq W W') :=
+    le_trans (measure_mono hsub) (volume_preimage_normSq_le _ hE.measurableSet)
+  have h2 : (volume (W + -W')).toReal ≤ Real.pi * (volume (distSq W W')).toReal := by
+    have := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hE.measure_lt_top.ne) h1
+    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal hpi.le] at this
+  have h3 := hBM W (-W') hW hW'.neg hne hne'.neg
+  rw [Measure.measure_neg] at h3
+  have h4 : (Real.sqrt (volume W).toReal + Real.sqrt (volume W').toReal) ^ 2
+      ≤ (volume (W + -W')).toReal := by
+    have := pow_le_pow_left₀ (by positivity) h3 2
+    rwa [Real.sq_sqrt ENNReal.toReal_nonneg] at this
+  rw [one_div, inv_mul_le_iff₀ hpi]
+  linarith
+
+/-- **Lemma `ds:lem:Linf`**, first inequality. Proved from the Brunn–Minkowski inequality in the
+plane in `lem_Linf_of_BM`; the only gap is `BrunnMinkowskiPlane`. -/
 theorem lem_Linf {W W' : Set ℂ} (hW : IsCompact W) (hW' : IsCompact W') (hne : W.Nonempty)
     (hne' : W'.Nonempty) :
     1 / Real.pi * (Real.sqrt (volume W).toReal + Real.sqrt (volume W').toReal) ^ 2
       ≤ (volume (distSq W W')).toReal := by
-  -- PART-II: ds:lem:Linf, needs the Brunn–Minkowski inequality in the plane (not in Mathlib) and
-  -- the push-forward of area under w ↦ |w|²
-  sorry
+  -- PART-II: ds:lem:Linf, CLASSICAL: Brunn–Minkowski in the plane
+  -- (`lem_Linf_of_BM` applied to a proof of `BrunnMinkowskiPlane`, which is not in Mathlib)
+  have hBM : BrunnMinkowskiPlane := by
+    sorry
+  exact lem_Linf_of_BM hBM hW hW' hne hne'
 
 /-- Lemma `ds:lem:Linf`, second inequality. -/
 theorem lem_Linf_second {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :

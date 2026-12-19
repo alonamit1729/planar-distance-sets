@@ -59,21 +59,21 @@ Lean (`Constants.lean`); they are no longer part of the `Gap` input.
 
 `ArithmeticRigidity/PartII/`: the formalization of Part II of the paper, in progress.
 
-- `Reduction.lean`: the Main Theorem of Part II stated for `ℤ[i]` and `ℤ[ω]` (`partII_main_gauss`,
-  `partII_main_eisenstein`, both `sorry`); proved: it implies the `DenseSubsetBound` instances at
-  `ℚ(i)` and `ℚ(ω)` (`denseSubsetBound_at_Qi_Qω`), the boxes of these fields are the lattice discs,
-  and the elementary facts of Section 2. Lemmas `ds:lem:red` and `ds:lem:HR` are stated only.
-- `NormKneser.lean`, `NormKneserAux.lean`: Section 3. Definitions level by level (finite quotients).
-  Proved with no `sorry`: the local counts of norms modulo `p^K` (`lem_local_a`, `lem_local_b`,
-  `lem_local_c`, `lem_L`) and the norm Kneser inequality `thm_NK`, `cor_NK`. Open: the pushforward
-  form `lem_local_b_pushforward`, and the archimedean inequality `lem_Linf` (needs Brunn–Minkowski,
-  not in Mathlib).
-- `Equality.lean`: the equality cases of Section 3 under primed names; five of seven proved
-  (the unprimed statements in `NormKneser.lean` are still `sorry` and are to be rewired).
-- `LocalGlobal.lean`: Section 4 for `ℤ[i]`. Proved: the CRT identification of `𝒪/m` with the product
-  of local levels, the local conditions for norms, `thm_P_ge`. Stated with `sorry`: the analytic
-  parts of the local-global theorem (Hecke ray classes, Delange, Halberstam–Richert) and the examples.
+- `Reduction.lean`: the Main Theorem of Part II stated for `ℤ[i]` and `ℤ[ω]`; proved: it implies the
+  `DenseSubsetBound` instances at `ℚ(i)` and `ℚ(ω)` (`denseSubsetBound_at_Qi_Qω`), the boxes of these
+  fields are the lattice discs, and the elementary facts of Section 2. `ds:lem:red`, `ds:lem:HR` stated.
+- `NormKneser.lean`, `NormKneserAux.lean`, `Equality.lean`: Section 3, complete: local counts of norms
+  modulo `p^K`, the norm Kneser inequality `thm_NK`, `cor_NK`, all equality cases. The archimedean
+  inequality is proved from Brunn-Minkowski in the plane (`lem_Linf_of_BM`), which is the one `sorry`.
+- `Classical.lean`: the classical theorems used, as `Prop` hypotheses (Landau, Prachar, Delange,
+  Hecke-Mertens in ray classes, lattice points in classes). Nothing there is proved.
+- `LocalGlobal.lean`: Section 4 for `ℤ[i]`. Proved: CRT identification, local conditions, `lem_units`,
+  `lem_Tboundary`, `thm_P_ge`, Theorem P's asymptotic from Landau. Open: the global inclusion of
+  `thm_LG_a` (two lemmas), the analytic parts (b), (c), (d), the examples.
+- `FibreSums.lean`, `Fibres.lean`: Sections 5 and 6, statements only (Theorem E, Proposition F, ...).
+- `MainProof.lean`: Section 7. `mainTheoremGauss_of_sections` deduces the Main Theorem for `ℤ[i]` from
+  Theorem E, Propositions F and N, Lemma T, the fibre properties, the reduction lemma and Landau's
+  theorem; six step lemmas (weak limits, smoothing, one elementary bound) are still `sorry`.
 
-Still to do, with the Mathlib gaps: Section 4 (norms in progressions: Tauberian theorem with
-characters), the counting function of norms (Landau, Halberstam–Richert), Section 5 (fundamental
-lemma of the sieve), Section 6 (Hecke equidistribution), Sections 7 and 8.
+Each file has an ISSUES block recording modelling choices and points where the paper had to be
+made precise.
