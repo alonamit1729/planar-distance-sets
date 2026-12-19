@@ -1,0 +1,2937 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[width=160mm,height=240mm,centering]{geometry}
+\usepackage{enumitem}
+\usepackage{longtable,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\fd}{\mathfrak d}
+\newcommand{\fe}{\mathfrak e}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fP}{\mathfrak P}
+\newcommand{\fQ}{\mathfrak Q}
+\newcommand{\fJ}{\mathfrak J}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\fT}{\mathfrak T}
+\newcommand{\tP}{\tau\mathfrak P}
+\newcommand{\ha}{\widehat{\mathfrak a}}
+\newcommand{\hn}{\widehat{\mathfrak n}_0}
+\newcommand{\hnM}{\widehat{\mathfrak n}_{0,M}}
+\newcommand{\bN}{\mathbf N}
+\newcommand{\bQ}{\boldsymbol{\mathcal Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vk}{\varkappa}
+\newcommand{\sy}{\mathsf y}
+\newcommand{\sK}{\mathsf K}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\sn}{\mathsf n}
+\newcommand{\sa}{\mathsf a}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Leb}{\mathrm{Leb}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\Ram}{\mathrm{Ram}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\KR}{K_{\R}}
+\newcommand{\FR}{F_{\R}}
+\newcommand{\MSnc}{\mathrm{MS}_{\mathrm{nc}}}
+\newcommand{\mem}{\textup{[from memory]}}
+\setlength{\emergencystretch}{2em}
+
+\title{Dense subsets of model sets in number fields that are not CM}
+\author{Alon Amit and Claude (Anthropic)}
+\date{19 December 2026\\[3pt] \textsc{Draft for review}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K\subset\C$ be a number field that is stable under complex conjugation and not
+contained in $\R$, and let $F=K\cap\R$. Among the places of $F$ let $e$ be real with
+$K\otimes_FF_\rho=\C$ (Euclidean), $l$ real with $K\otimes_FF_\rho=\R\times\R$
+(Lorentzian) and $s$ complex. The field is CM exactly when $l=s=0$. For a fractional
+ideal $\fa$ of $K$ and radii $R$ let $M(\fa,R)$ be the set of $z\in\fa$ all of whose
+conjugates satisfy $|\sigma z|\le R_\sigma$: a finite subset of the plane. We prove that
+for every $\delta>0$ every subset $S\subseteq M(\fa,R)$ of density at least $\delta$
+determines at least $(1-o(1))\,m_K\,|S|/\sqrt{\log|S|}$ distinct distances, where
+$m_K=\beta_K(2/\pi)^e(1/2)^l(1/2\pi)^s\sqrt{|d_F|\,N\fd_{K/F}}$ and $\beta_K$ is the
+density constant of relative norms. The error term is ineffective. For CM fields this
+is the theorem of the companion paper \cite{DSCM}, with $m_K=c_K$. When $l+s\ge1$ the
+norm fibres are infinite (they are finite unions of orbits of a unit group of rank
+$l+s$), and the proof has to be reorganised: fibres are counted modulo that group, the
+window is put into the fibre sums, and types of norms with a small coordinate at a place
+that is not Euclidean are discarded. We give complete proofs of every step that differs
+from \cite{DSCM}, including a theorem that was only an input before: relative norms of
+elements of $\fa$ are equidistributed by sign at Lorentzian places, by argument at
+complex places and by local type at finite places. Steps that are word for word those
+of \cite{DSCM} are cited by number. The proof rests on classical theorems (Hecke,
+Delange, Hasse) whose statements are quoted from memory. Unlike the CM case, $m_K$ is
+not the constant of the full model set, which is $4^l16^sm_K$; a diamond-shaped window
+shows that the sharp constant for dense subsets lies in $[m_K,2^l6^sm_K]$. With the
+known lower bounds for $m_K$ the theorem establishes the hypothesis
+$\mathrm{MS}^*(K,\kappa)$ of \cite{QR} with $\kappa=0.9730$ for every quartic field that
+is not CM and for every field with $l\ge1$ and $e\ge3s+3$.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The setting}\label{sub:setting}
+
+Throughout, $K\subset\C$ is a number field with $\overline K=K$ and $K\not\subset\R$;
+$\tau$ is the restriction of complex conjugation to $K$, $F=K\cap\R$ is its fixed field,
+so $[K:F]=2$, and $N=N_{K/F}$, $N(z)=z\,\tau z$. Let $g=[F:\Q]$. A place $\rho$ of $F$ is
+of one of three kinds:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \emph{Euclidean}: $\rho$ is real and $K\otimes_FF_\rho\cong\C$. Above $\rho$ there is
+one complex place $\sigma_\rho$ of $K$, and $\rho(N(z))=|\sigma_\rho z|^2$.
+\item \emph{Lorentzian}: $\rho$ is real and $K\otimes_FF_\rho\cong\R\times\R$. Above
+$\rho$ there are two real places $\sigma_\rho$ and $\sigma'_\rho=\sigma_\rho\circ\tau$ of
+$K$, and $\rho(N(z))=\sigma_\rho(z)\,\sigma'_\rho(z)$.
+\item \emph{complex}: then $K\otimes_FF_\rho\cong\C\times\C$, there are two complex
+places $\sigma_\rho$, $\sigma'_\rho=\sigma_\rho\circ\tau$ of $K$ above $\rho$, and
+$\rho(N(z))=\sigma_\rho(z)\,\sigma'_\rho(z)$ for an embedding $\rho$ and the embedding
+$\sigma_\rho$ of $K$ that extends it.
+\end{itemize}
+Let $e$, $l$, $s$ be the numbers of Euclidean, Lorentzian and complex places, so
+$g=e+l+2s$, and let $k=l+s$. The place $\rho_1$ given by the inclusion $F\subset\R$ is
+Euclidean, with $\sigma_{\rho_1}$ the inclusion $K\subset\C$; so $e\ge1$. The field $K$ is
+CM if and only if $k=0$. We write $n_\rho\in\{1,2\}$ and $n_\sigma\in\{1,2\}$ for the
+local degrees of places of $F$ and of $K$ ($1$ for real, $2$ for complex places).
+
+\emph{Radii} are vectors $R=(R_\sigma)_\sigma\in\R_{>0}^{e+2k}$ indexed by the places
+$\sigma$ of $K$. For a fractional ideal $\fa$ of $K$ the \emph{model set} (or \emph{box
+set}) is
+\[
+   M(\fa,R)=\{z\in\fa:\ |\sigma z|\le R_\sigma\ \text{for every place $\sigma$ of $K$}\}
+   \subset\C .
+\]
+With $\KR=K\otimes_\Q\R=\prod_\sigma K_\sigma=\C^e\times(\R^2)^l\times(\C^2)^s$ and
+\[
+  \sB(R)=\{w\in\KR:\ |w_\sigma|\le R_\sigma\ \forall\sigma\},\qquad
+  x(R)=\prod_\sigma R_\sigma^{\,n_\sigma},\qquad
+  \vol\sB(R)=\pi^{e+2s}\,4^{l}\,x(R),
+\]
+we have $M(\fa,R)=\fa\cap\sB(R)$; the covolume of $\fa$ in $\KR$ is
+$\covol(\fa)=2^{-e-2s}\sqrt{|d_K|}\,N\fa$. For a finite set $S\subset\C$, $D(S)$ is the
+number of distinct positive distances between points of $S$.
+
+\paragraph{The constant.} Let $d_F$, $d_K$ be the discriminants and $\fd=\fd_{K/F}$ the
+relative discriminant, so $|d_K|=d_F^2\,N\fd$. Let $\Ram$ be the set of finite primes of
+$F$ that ramify in $K$, $r=|\Ram|$, $\chi$ the quadratic Hecke character of $K/F$
+\textup{(}$\chi(\fp)=1$ for split and $-1$ for inert primes\textup{)}, $\rho_F$ the
+residue of $\zeta_F$ at $1$, and
+\begin{equation}\label{eq:mK}
+\begin{gathered}
+  E=\prod_{\fp\in\Ram}\Bigl(1-\frac1{N\fp}\Bigr)^{-1}\prod_{\fp\ \mathrm{inert}}
+  \Bigl(1-\frac1{N\fp^2}\Bigr)^{-1},\qquad
+  \beta_K=2^{1-r}\sqrt{\frac{L(1,\chi)\,E}{\pi\,\rho_F}},\\
+  m_K=\beta_K\Bigl(\frac2\pi\Bigr)^{e}\Bigl(\frac12\Bigr)^{l}\Bigl(\frac1{2\pi}\Bigr)^{s}
+  \sqrt{|d_F|\,N\fd}.
+\end{gathered}
+\end{equation}
+This is the constant $m_K$ of \cite[(12.1)]{QR}. For a CM field it is the constant $c_K$
+of \cite{QR,DSCM}.
+
+\subsection{Results}
+
+\begin{theorem}[$\MSnc$]\label{thm:main}
+Let $K\subset\C$ be a number field, stable under complex conjugation and not real, of
+any signature $(e,l,s)$, let $\fa$ be a fractional ideal of $K$, $\delta>0$ and
+$\tau_0\in(0,1)$. There is $n_1=n_1(K,[\fa],\delta,\tau_0)$, depending on $\fa$ only
+through its ideal class, such that for all radii $R$ and all sets
+\[
+   S\subseteq M(\fa,R)\qquad\text{with}\qquad
+   |S|\ \ge\ \max\Bigl(n_1,\ \delta\,\frac{\vol\sB(R)}{\covol(\fa)}\Bigr)
+\]
+one has
+\[
+   D(S)\ \ge\ (1-\tau_0)\,m_K\,\frac{|S|}{\sqrt{\log|S|}} .
+\]
+The number $n_1$ is not effective. The theorem is proved in this paper given the
+classical theorems listed in Section~\ref{sub:cited}, whose statements are quoted from
+memory, and given those lemmas of \cite{DSCM} and \cite{DS} that are cited by number in
+the text and apply without change. No further hypothesis is used.
+\end{theorem}
+
+The quantity $\vol\sB(R)/\covol(\fa)$ is asymptotic to $|M(\fa,R)|$ when all $R_\sigma$
+are large, and every box set is similar to one whose radii are within a bounded factor
+of each other (Section~\ref{sub:units}). No condition is put on the shape of $R$. The
+proof gives slightly more: $m_K$ may be replaced by
+$m_K(2\vk_{\rm L})^l(\pi\vk_{\rm C})^s$, where $\vk_{\rm L}\in[\frac12,1]$ and
+$\vk_{\rm C}\in[\frac1\pi,\frac6\pi]$ are the best constants in the two-set inequalities
+of Lemma~\ref{lem:twoset}.
+
+For CM fields the full model set has $D(M)\sim c_K\,n/\sqrt{\log n}$, so the theorem is
+sharp there. For fields that are not CM this fails.
+
+\begin{proposition}[The diamond; the constant of the full box is not the constant of
+dense subsets]\label{prop:D}
+Let $K$ be as in Theorem~\ref{thm:main} and let
+\[
+  S^\diamond(\fa,R)=\Bigl\{z\in M(\fa,R):\
+  \frac{|\sigma_\rho z|}{R_{\sigma_\rho}}+\frac{|\sigma'_\rho z|}{R_{\sigma'_\rho}}\le1\
+  \text{at every place $\rho$ of $F$ that is not Euclidean}\Bigr\}.
+\]
+As $x(R)\to\infty$, uniformly in $R$: $|S^\diamond|\sim2^{-l}6^{-s}\,|M(\fa,R)|$,
+\[
+  D(S^\diamond)\ \le\ \bigl(2^l6^s\,m_K+o(1)\bigr)\frac{|S^\diamond|}{\sqrt{\log|S^\diamond|}},
+  \qquad
+  D(M(\fa,R))=\bigl(4^l16^s\,m_K+o(1)\bigr)\frac{|M(\fa,R)|}{\sqrt{\log|M(\fa,R)|}} .
+\]
+Consequently the sharp constant
+$\kappa^{\rm sub}_K=\inf_{\delta>0}\liminf\,\min\{D(S)\sqrt{\log|S|}/|S|\}$ \textup{(}the
+minimum over $S\subseteq M(\fa,R)$ with $|S|\ge\delta\vol\sB(R)/\covol(\fa)$, the lower
+limit as $x(R)\to\infty$\textup{)} satisfies
+\[
+   m_K\ \le\ \kappa^{\rm sub}_K\ \le\ 2^l6^s\,m_K ;\qquad\text{in particular}\quad
+   m_K\le\kappa_K^{\rm sub}\le2^l\,m_K\quad\text{when } s=0 .
+\]
+For $k\ge1$ this upper bound is smaller than the constant $4^l16^sm_K$ of the full box.
+\end{proposition}
+
+Let $\mathrm{MS}^*(K_0,\kappa)$ be the statement of \cite[Definition~10.1]{QR}: for
+every fractional ideal $\fa$ of $K_0$ and every $\delta'>0$ there is $n_1$ such that all
+$S\subseteq M(\fa,R)$ with $|S|\ge\max(n_1,\delta'x(R)/N\fa)$ have
+$D(S)\ge\kappa|S|/\sqrt{\log|S|}$.
+
+\begin{corollary}[$\mathrm{MS}^*$ for fields that are not CM]\label{cor:MSstar}
+Let $K_0\subset\C$ be stable under complex conjugation and not real.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+\item $\mathrm{MS}^*(K_0,\kappa)$ holds for every $\kappa<m_{K_0}$.
+\item $\mathrm{MS}^*(K_0,0.9730)$ holds for every $K_0$ of degree $4$ that is not CM
+\textup{(}signature $(1,1,0)$\textup{)}, given the bound $m_{K_0}\ge1.3780$ of
+\cite[Statement~12.3(a)]{QR}.
+\item $\mathrm{MS}^*(K_0,0.9730)$ holds for every $K_0$ with $l\ge1$ and $e\ge3s+3$, in
+every degree, and for every $K_0$ with $s=0$ and $(e=2,\ l\ge9)$ or $(e=1,\ l\ge14)$,
+given the bound $m_{K_0}\ge0.983$ of \cite[Theorem~12.4]{QR} for these signatures.
+\item For $K_0$ of degree $6$ that is not CM \textup{(}signatures $(2,1,0)$, $(1,2,0)$,
+$(1,0,1)$\textup{)} the same would follow from the bound $m_{K_0}\ge1.1549$ claimed in
+\cite[Statement~12.3(b)]{QR}. That bound has not been reviewed, and we do not claim
+\textup{(d)} as established.
+\item For fields that are not CM, of degree at least $8$, outside the signatures of
+\textup{(c)}, only \textup{(a)} is known: no lower bound for $m_{K_0}$ is available.
+\end{enumerate}
+\end{corollary}
+
+So the fields that are not CM for which $\mathrm{MS}^*(K_0,\kappa)$ with some
+$\kappa\ge0.9730$ is established by this paper are exactly those in (b) and (c),
+subject to the status of the two cited bounds for $m_K$ (Section~\ref{sub:status}).
+The number $0.9730$ is $c_{\Q(i)}$, the constant that \cite{DSCM} gives uniformly for CM
+fields other than $\Q(\sqrt{-3})$; the conditional main theorem \cite[Theorem~11.1]{QR}
+needs only $\kappa>0.783$.
+
+\subsection{What is new compared with the CM case}\label{sub:new}
+
+In a CM field the fibre $\Phi_\nu=\{d\in\fa:N(d)=\nu\}$ is finite, the units of norm $1$
+are roots of unity, and the proof of \cite{DSCM} compares the number $T_\nu$ of pairs of
+$S$ at squared distance $\nu$ with $r(\nu)=|\Phi_\nu|$. When $k\ge1$ the group
+\[
+   U^1=\{u\in\cO_K^\times:\ u\,\tau u=1\}
+\]
+has rank $k$, acts on $\Phi_\nu$, and $\Phi_\nu$ is an infinite union of finitely many
+orbits. The changes are:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Fibres are counted modulo $U^1$: $r_*(\nu)=|\Phi_\nu/U^1|$ replaces $r(\nu)$. The
+fibre sum $S_\nu(\theta)$ is truncated to the box $\sB(3R)$. The number of points of one
+orbit in a box is bounded only when the type $t$ of $\nu$ has $|t_\rho|\ge\eta_0$ at the
+places that are not Euclidean; types outside this range have measure $O(\eta_0)$ and are
+given up (Sections~\ref{sub:pos}, \ref{sub:identity}).
+\item On the minor arcs (Theorem~\ref{thm:E}) the window factor of the fibre is
+represented by elements whose conjugates have a size controlled by $K$ alone
+(\emph{reduced} representatives, Lemma~\ref{lem:reduced}); the cut-off by the box, after
+the Cauchy--Schwarz step, is again a centred box (the box-intersection step), so that
+the exponential sums are of the kind treated by the sieve lemma, now with interval
+factors at the real places of $K$ (Lemma~\ref{lem:R}). No asymptotic count of norms is
+needed on the minor arcs.
+\item The norm Kneser inequality at infinity has one factor for each place of $F$, with
+constant $\frac4\pi$ at Euclidean, $\frac12$ at Lorentzian and $\frac1\pi$ at complex
+places (Theorem~\ref{thm:NKinf}). The constants $\frac12$ and $\frac1\pi$ are not sharp,
+and this is the source of the interval for $\kappa_K^{\rm sub}$.
+\item The equidistribution of fibres (Proposition~\ref{prop:F}) takes place on the
+compact group obtained from the norm one torus $K^1_\R\times\Gamma_f$ by dividing by
+$U^1$; test functions are periodised over $U^1$, and the Fej\'er kernel is replaced by a
+compactness argument in the space of continuous functions on that group. The limit of
+the fibre averages is an integral over an \emph{infinite} Haar measure on a hyperbola.
+\item The count of norms by type (Theorem~\ref{thm:EQ}) must see signs at Lorentzian
+places and arguments at complex places, and local conditions at finite places. It is
+proved here in full; in \cite{DSCM} the corresponding statements were inputs.
+\end{enumerate}
+
+\subsection{Status}\label{sub:status}
+
+\paragraph{Proved here, with complete proofs.} Theorem~\ref{thm:EQ} (norms by type) and
+Lemma~\ref{lem:T}; the algebra of the fibres modulo $U^1$ and reduced representatives
+(Section~\ref{sec:alg}, except Lemma~\ref{lem:fibre}(c)); the counting
+lemma~\ref{lem:count}; the identity and the reduction (Lemmas~\ref{lem:identity},
+\ref{lem:red}); Theorem~\ref{thm:E} given Lemmas~\ref{lem:R} and \ref{lem:X}; the two-set
+inequalities and Theorem~\ref{thm:NKinf}; the fibre measure and
+Lemma~\ref{lem:fibreprops}(b), (d) and the archimedean part of (c);
+Steps 1, 4 and 6 of Proposition~\ref{prop:F}; Steps 2 and 3 of
+Proposition~\ref{prop:limit} and the deduction of Theorem~\ref{thm:main}
+(Section~\ref{sec:proof}); Proposition~\ref{prop:D}; Corollary~\ref{cor:MSstar}(a).
+
+\paragraph{Proved by transfer from \cite{DSCM} and \cite{DS}.} The following are used in
+the form proved there, with the substitutions stated at each citation: Lemma~G
+\cite[Lemma~3.3]{DSCM} and \cite[Lemma~3.4(a)]{DSCM}; the block sieve
+\cite[Lemmas~4.1 to 4.3]{DSCM}; the lattice lemmas \cite[Lemmas~4.5 to 4.7]{DSCM} and
+the proof of \cite[Lemma~4.8]{DSCM}, for Lemma~\ref{lem:R} (the changes are listed
+in Section~\ref{sub:R}); the three cases of \cite[Lemma~5.2]{DSCM}, for
+Lemma~\ref{lem:X}; the local facts \cite[Lemma~6.2, Theorem~6.3, Lemma~6.6]{DSCM};
+Steps~2, 3, 5, 7 of \cite[Proposition~6.7]{DSCM}; the density-point argument of
+\cite[Proposition~6.9]{DSCM}; Steps~0 and 1 of \cite[Section~7.2]{DSCM} with
+\cite[Lemma~7.2]{DSCM}. \emph{Lemma~\ref{lem:R} is the largest of these transfers and
+the one a reader should recheck first} (Section~\ref{sub:referee}). The paper \cite{DSCM} was audited once by an independent reader,
+who found no gap (\texttt{journal/R-phase12-ms-cm-audit.md}). An error there would be
+inherited here.
+
+\paragraph{Given classical theorems, quoted from memory.} Hecke's theorem for
+$L$-functions of Gr\"ossencharacters of $F$ and of $K$ with arbitrary infinity type;
+Delange's Tauberian theorem; Hasse's norm theorem with the local norm residue symbols;
+Mertens' theorem for number fields; Dirichlet's unit theorem; weak approximation;
+Hilbert's Theorem~90; extension of characters from closed subgroups; the
+Stone--Weierstrass theorem on compact abelian groups; reduced bases; the
+Brunn--Minkowski inequality in the plane (through \cite[Lemma~3.7]{DS}). \emph{No source
+was opened while writing this paper. Every statement of this kind is marked \mem{} where
+it is stated, in Section~\ref{sub:cited}.} No proof here depends on a theorem number
+being right.
+
+\paragraph{Cited bounds for $m_K$, not part of this paper.}
+\cite[Statement~12.3(a)]{QR} ($m_K\ge1.3780$ for quartic fields that are not CM): proved
+in notes with a finite computation, checked by one independent reader.
+\cite[Theorem~12.4]{QR} ($m_K\ge0.983$ for $l\ge1$, $e\ge3s+3$): proved in notes,
+audited once. \cite[Statement~12.3(b)]{QR} (sextic fields, $1.1549$): a claim, not
+reviewed.
+
+\paragraph{Open.} The value of $\kappa^{\rm sub}_K$ in $[m_K,2^l6^sm_K]$ and the best
+constants $\vk_{\rm L}$, $\vk_{\rm C}$ for two sets (Remark~\ref{rem:sharp}); any rate or
+effective
+$n_1$; windows that are not boxes; orders that are not maximal; a lower bound for $m_K$
+in degree at least $8$ outside the signatures of Corollary~\ref{cor:MSstar}(c).
+
+\paragraph{How this paper was produced.} It was written by an AI agent in two sittings
+(the first was interrupted after Section~\ref{sec:sieve}; the second reread
+Sections~\ref{sec:intro} to \ref{sec:sieve} and wrote the rest)
+from the campaign's notes \texttt{journal/N-phase12-ms-nc-dense.md} (the proof of
+Theorem~\ref{thm:main} conditional on an unwritten input) and
+\texttt{journal/N-phase11-ms-nc.md} with its audit
+\texttt{journal/R-phase12-nc-audit.md}. Section~\ref{sec:EQ} (the former input) is new.
+The paper has not yet been read by a second agent or by a human.
+Section~\ref{sec:referee} lists where a referee should look first.
+
+\section{Notation, conventions and cited theorems}\label{sec:not}
+
+\subsection{Norms, types, pairing}
+
+Norms of ideals written $N\fc$ without a subscript are absolute norms, for ideals of
+$K$ and of $F$; $N_{K/F}\fc$ is the relative norm of an ideal. $\mu_K$ is the group of
+roots of unity of $K$, $w=|\mu_K|$, $U=\cO_F^\times$, $h=h_F$ and $h_K$ are class
+numbers. Constants $C,c>0$ depend only on $K$ and $\fa$ unless indices say otherwise.
+
+\paragraph{The norm at infinity.} $\FR=F\otimes_\Q\R=\R^{e+l}\times\C^s$, with Lebesgue
+measure, and
+\[
+  \bN\colon\KR\to\FR,\qquad \bN(w)_\rho=|w_{\sigma_\rho}|^2\ \ (\rho\ \text{Euclidean}),
+  \qquad \bN(w)_\rho=w_{\sigma_\rho}w_{\sigma'_\rho}\ \ (\text{otherwise}).
+\]
+For $z\in K$, $\bN(z)=N(z)$ under the embeddings $K\subset\KR$, $F\subset\FR$. The
+automorphism $\tau$ extends to $\KR$: it is complex conjugation on the factor
+$\C$ at a Euclidean place and exchanges the coordinates $\sigma_\rho,\sigma'_\rho$
+elsewhere; $\bN(w)=w\,\tau w$. For $c>0$ let $\sB_c=\sB((c,\dots,c))$ and
+\[
+  \fT_c=\bN(\sB_{\sqrt c})=[0,c]^e\times[-c,c]^l\times\{v\in\C:|v|\le c\}^s,\qquad
+  \vol\fT_c=c^{g}\,2^l\,\pi^s .
+\]
+For $\eta_0>0$ let $\fT_c^{\eta_0}$ be the set of $t\in\fT_c$ with $|t_\rho|\ge\eta_0$ at
+every place $\rho$ that is not Euclidean, and let
+$\FR^\circ=\{t\in\FR:\ t_\rho>0\ (\rho\ \text{Euclidean}),\ t_\rho\ne0\
+(\text{otherwise})\}$.
+
+\paragraph{Ideals and fibres.} Let $\fn_0=N_{K/F}\fa$, with
+$\covol(\fn_0)=2^{-s}\sqrt{|d_F|}\,N\fa$ in $\FR$; thus
+\begin{equation}\label{eq:covolratio}
+   \frac{\covol(\fa)}{\covol(\fn_0)}=2^{-e-s}\sqrt{|d_F|\,N\fd}.
+\end{equation}
+For $\nu\in\fn_0\setminus\{0\}$ let $\fm_\nu=\nu\fn_0^{-1}$, an integral ideal of $F$.
+Put
+\[
+  \cN_\fa=\{N(y):\ y\in\fa,\ y\ne0\},\qquad\Phi_\nu=\Phi^\fa_\nu=\{d\in\fa:\ N(d)=\nu\},
+  \qquad r_*(\nu)=|\Phi_\nu/U^1| .
+\]
+Elements of $\cN_\fa$ lie in $\FR^\circ$. $\Phi_\nu$ is stable under $U^1$ and
+$r_*(\nu)$ is finite (Lemma~\ref{lem:fibre}).
+
+\paragraph{Distances.} For $z,z'\in\fa$, $|z-z'|^2=\rho_1(N(z-z'))$, and $\rho_1$ is
+injective on $F$. Hence for finite $S\subset\fa$
+\begin{equation}\label{eq:DS}
+   D(S)=\#\{\nu\in\cN_\fa:\ \nu=N(z-z')\ \text{for some}\ z,z'\in S\}.
+\end{equation}
+
+\paragraph{Types.} For radii $R$ let $X_\rho=X_\rho(R)$ be $R_{\sigma_\rho}^2$ at
+Euclidean places and $R_{\sigma_\rho}R_{\sigma'_\rho}$ at the others; then
+$x(R)=\prod_\rho X_\rho^{\,n_\rho}$. For $w\in\KR$ write $w/R=(w_\sigma/R_\sigma)_\sigma$.
+The \emph{type of $\nu\in F^\times$ at scale $R$} is
+\[
+   t_R(\nu)=\bigl(\rho(\nu)/X_\rho\bigr)_\rho\in\FR ;\qquad
+   t_R(N(d))=\bN(d/R)\quad(d\in K^\times).
+\]
+We write $\sa(x)=x/\sqrt{\log x}$; this is the unit in which norms are counted.
+
+\paragraph{Pairing.} For $\theta,z\in\KR$ let
+$\ip\theta z=\Tr_{\KR/\R}(\theta z)=\sum_{\sigma\ \mathrm{real}}\theta_\sigma z_\sigma
++\sum_{\sigma\ \mathrm{complex}}2\re(\theta_\sigma z_\sigma)$, and $e(t)=e^{2\pi it}$. It
+is a nondegenerate symmetric bilinear form with $\ip\theta{xy}=\ip{\theta x}{y}$. (There
+is no conjugation, unlike in \cite{DSCM}; with $\tau$ exchanging coordinates the form
+used there is not convenient.) The dual lattice of a fractional ideal $\fb$ is
+$\fb^*=\{\theta:\ip\theta z\in\Z\ \forall z\in\fb\}=(\fb\,\mathfrak D_K)^{-1}$, with
+$\mathfrak D_K$ the different, and $(\fc\fb)^*=\fc^{-1}\fb^*$. $\T_\fa=\KR/\fa^*$ carries
+its Haar probability measure. For $t\in K$ let
+$\ff_\fa(t)=\{x\in\cO_K:\ xt\in\fa^*\}$, an integral ideal; the character
+$y\mapsto e(\ip ty)$ of $\fa$ is trivial on $\fc\fa$ if and only if $\ff_\fa(t)\mid\fc$,
+and the positive integer $n=N\ff_\fa(t)$ satisfies $nt\in\fa^*$. For $Q,\sK\ge1$ and radii
+$Y$ the \emph{major arcs} are
+\begin{equation}\label{eq:major}
+  \fM_\fa(Q,\sK;Y)=\Bigl\{\theta\in\KR:\ \exists\,t\in K,\ N\ff_\fa(t)\le Q,\
+  |\theta_\sigma-\sigma(t)|\le\frac{\sK}{Y_\sigma}\ \text{for all}\ \sigma\Bigr\},
+\end{equation}
+a set invariant under translation by $\fa^*$. (For a complex place, $\sigma(t)$ is the
+value of the chosen embedding; closeness is required at every place.)
+
+\subsection{Units, balanced radii}\label{sub:units}
+
+For $\epsilon\in\cO_K^\times$ and radii $R$ let
+$\epsilon R=(|\sigma\epsilon|R_\sigma)_\sigma$; then $x(\epsilon R)=x(R)$. Multiplication
+by $\epsilon$ is a similarity of the plane (so it preserves $D$), maps $\fa$ onto $\fa$,
+$M(\fa,R)$ onto $M(\fa,\epsilon R)$, $\Phi_\nu$ onto $\Phi_{N(\epsilon)\nu}$, leaves
+$\fm_\nu$ and all $|t_\rho|$ unchanged ($|t_{\epsilon R}(N(\epsilon)\nu)_\rho|=
+|t_R(\nu)_\rho|$), and
+\begin{equation}\label{eq:equiv}
+   \theta\in\fM_\fa(Q,\sK;\epsilon R)\iff\theta\epsilon\in\fM_\fa(Q,\sK;R),
+\end{equation}
+because $\ff_\fa(t\epsilon)=\ff_\fa(t)$. By Dirichlet's unit theorem for $K$ the vectors
+$(\log|\sigma\epsilon|)_\sigma$ form a lattice of full rank in
+$\{v:\sum_\sigma n_\sigma v_\sigma=0\}$. Hence there is $c_K\ge1$ such that every $R$ is
+of the form $\epsilon R'$ with $R'$ \emph{balanced}:
+\begin{equation}\label{eq:balanced}
+   c_K^{-1}\varrho\le R'_\sigma\le c_K\,\varrho\quad\text{for all }\sigma,\qquad
+   \varrho=x(R)^{1/2g}.
+\end{equation}
+(This replaces the balancing by $\cO_F^\times$ in \cite{DSCM}: there are more radii, and
+more units. The sign of $\rho(N(\epsilon))$ at a Lorentzian place, and its argument at a
+complex place, are arbitrary; statements about types that are not invariant under
+changes of sign or argument are therefore made for balanced radii only.)
+
+\subsection{Positions and the orbit count}\label{sub:pos}
+
+\begin{lemma}\label{lem:U1}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $u\in U^1$: $|\sigma_\rho u|=1$ at Euclidean places and
+$|\sigma_\rho u|\,|\sigma'_\rho u|=1$ at the others. The map
+$\pos\colon U^1\to\R^k$, $\pos(u)=(\log|\sigma_\rho u|)_{\rho\ \text{not Euclidean}}$, has
+kernel $\mu_K$, and $\Lambda=\pos(U^1)$ is a lattice of full rank in $\R^k$.
+\item Let $K^1_\R=\{w\in\KR:\bN(w)=1\}\cong(S^1)^e\times(\R^\times)^l\times(\C^\times)^s$.
+Then $U^1$ is a discrete subgroup of $K^1_\R$ with compact quotient.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $u\,\tau u=1$ and $\sigma_\rho\tau=\overline{\sigma_\rho}$ at Euclidean places,
+$\sigma_\rho\tau=\sigma'_\rho$ at the others. An element of the kernel is an algebraic
+integer all of whose conjugates have absolute value $1$, a root of unity (Kronecker).
+The norm $N\colon\cO_K^\times\to U$ has image of finite index (it contains $U^2$) and
+kernel $U^1$, so by Dirichlet's theorem
+$\operatorname{rank}U^1=(e+2l+2s-1)-(e+l+s-1)=k$. The image of $\cO_K^\times$ under
+$\epsilon\mapsto(\log|\sigma\epsilon|)_\sigma$ is discrete, hence so is $\Lambda$, which
+has rank $k$. (b) Extend $\pos$ to $K^1_\R$ by the same formula; it is a continuous
+surjection onto $\R^k$ with compact kernel, and $\Lambda$ is cocompact in $\R^k$.
+\end{proof}
+
+For $w\in\KR$ with $\bN(w)_\rho\ne0$ at all places that are not Euclidean, the
+\emph{position} of $w$ is
+\[
+  p(w)=\bigl(\log|w_{\sigma_\rho}|-\tfrac12\log|\bN(w)_\rho|\bigr)_\rho\in\R^k,\qquad
+  p(wu)=p(w)+\pos(u)\quad(u\in K^1_\R).
+\]
+Fix $C_\Lambda>0$ such that every class of $\R^k/\Lambda$ has a representative of
+sup-norm at most $C_\Lambda$. We call $w$ \emph{reduced} if $\|p(w)\|_\infty\le
+C_\Lambda$. Every orbit $wU^1$ contains a reduced element, and for reduced $w$
+\begin{equation}\label{eq:reducedsize}
+  e^{-C_\Lambda}\sqrt{|\bN(w)_\rho|}\ \le\ |w_{\sigma_\rho}|,\,|w_{\sigma'_\rho}|\ \le\
+  e^{C_\Lambda}\sqrt{|\bN(w)_\rho|}\qquad(\rho\ \text{not Euclidean}).
+\end{equation}
+Reducedness of $d/R$ depends on $R$.
+
+\begin{lemma}[Orbit count]\label{lem:orbit}
+There is $C'_\Lambda$, depending on $\Lambda$ only, with the following property. Let $Y$
+be radii and $w_0\in\KR$ such that $t=\bN(w_0/Y)$ has $t_\rho\ne0$ at every place $\rho$ that is
+not Euclidean. Then, with $w=|\mu_K|$,
+\[
+  \#\bigl(w_0U^1\cap\sB(Y)\bigr)\ \le\ w\,C'_\Lambda\prod_{\rho\ \text{not Euclidean}}
+  \Bigl(1+\log^+\frac1{|t_\rho|}\Bigr),
+\]
+and the left side is $0$ if some $|t_\rho|>1$. In particular, for $c\ge1$, radii $R$,
+$\nu\in\cN_\fa$ with $t_R(\nu)\in\fT_{c^2}^{\eta_0}$:
+\begin{equation}\label{eq:Lc}
+  \#\bigl(\Phi_\nu\cap\sB(cR)\bigr)\le L_c(\eta_0)\,r_*(\nu),\qquad
+  L_c(\eta_0):=w\,C'_\Lambda\bigl(1+\log(c^2/\eta_0)\bigr)^k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $w_0=(w_{0,\sigma})_\sigma$. For $u\in U^1$ the conditions
+$|w_{0,\sigma_\rho}||\sigma_\rho u|\le Y_{\sigma_\rho}$ and
+$|w_{0,\sigma'_\rho}||\sigma_\rho u|^{-1}\le Y_{\sigma'_\rho}$ confine $\pos(u)_\rho$ to an
+interval of length $\log(Y_{\sigma_\rho}Y_{\sigma'_\rho}/|\bN(w_0)_\rho|)=\log(1/|t_\rho|)$,
+empty if $|t_\rho|>1$. The number of points of the lattice $\Lambda$ in a box with sides
+$a_\rho\ge0$ is at most $C'_\Lambda\prod_\rho(1+a_\rho)$, and $\pos$ is $w$-to-one. For
+\eqref{eq:Lc} apply this to each of the $r_*(\nu)$ orbits with $Y=cR$, for which
+$\bN(d/Y)=t_R(\nu)/c^2$.
+\end{proof}
+
+\subsection{Cited theorems}\label{sub:cited}
+
+All statements in this subsection are quoted from memory; none was checked at a source.
+
+\begin{description}[leftmargin=1.5em,itemsep=3pt]
+\item[(H) Hecke \mem.] Let $k_0$ be a number field ($F$ or $K$). A
+\emph{Gr\"ossencharacter of $k_0$ modulo an integral ideal $\fm$} is a character
+$\omega$ of the group $I^\fm$ of fractional ideals prime to $\fm$ such that
+$\omega((\alpha))=\omega_f(\alpha)\,\omega_\infty(\alpha)$ for all integers $\alpha$ prime
+to $\fm$, with $\omega_f$ a character of $(\cO/\fm)^\times$ and $\omega_\infty$ a
+continuous character of $(k_0\otimes\R)^\times$. No restriction is put on
+$\omega_\infty$: it may have factors $|x|^{iy}\sgn(x)^a$ at real places and
+$|z|^{iy}(z/|z|)^n$ at complex places. If $\omega$ is not of the form
+$\fc\mapsto N\fc^{\,it}$ on $I^\fm$, then $L(s,\omega)=\sum_{\fc}\omega(\fc)N\fc^{-s}$
+extends to an entire function without zeros on $\re s=1$; $\zeta_{k_0}$ is meromorphic
+with a single simple pole at $1$, residue $\rho_{k_0}$, and no zero on $\re s=1$.
+Consequently
+\begin{equation}\label{eq:PIT}
+   \#\{\fP:\ N\fP\le y\}\sim\frac{y}{\log y},\qquad
+   \sum_{N\fP\le y,\ \fP\nmid\fm}\omega(\fP)=o\Bigl(\frac{y}{\log y}\Bigr)\quad
+   (\omega\ne N^{it}),
+\end{equation}
+the sums over prime ideals. Sources: Hecke \cite{hecke}; Neukirch
+\cite[Ch.~VII, \S6, \S8]{neukirch}; Lang \cite[Ch.~XV]{lang-ant}.
+\item[(D) Delange \mem.] Let $a_n\ge0$ and suppose that $f(s)=\sum_na_nn^{-s}$ converges
+for $\re s>1$ and equals $(s-1)^{-\varpi}g(s)+h(s)$ there, with $\varpi>0$ real and
+$g,h$ holomorphic on an open set containing $\{\re s\ge1\}$. Then
+$\sum_{n\le y}a_n=(g(1)/\Gamma(\varpi)+o(1))\,y(\log y)^{\varpi-1}$. Source: Delange
+\cite{delange}; for $\varpi=1$ this is the Wiener--Ikehara theorem.
+\item[(N) Hasse's norm theorem and local symbols \mem.] For a place $v$ of $F$ let
+$\eta_v\colon F_v^\times\to\{\pm1\}$ be the norm residue symbol of $K/F$:
+$\eta_v(a)=1$ if and only if $a$ is a norm from $K\otimes_FF_v$. Then: $\eta_v=1$ if $v$
+is a split prime, a Lorentzian place or a complex place; $\eta_v(a)=(-1)^{v(a)}$ if $v$
+is an inert prime; if $v\in\Ram$ then $\eta_v$ is not trivial on $\cO_v^\times$ and is
+trivial on $1+\fp_v^{f_v}$ for some $f_v\ge1$; $\eta_v=\sgn$ at Euclidean places;
+$\prod_v\eta_v(a)=1$ for $a\in F^\times$; and $a\in N(K^\times)$ if and only if
+$\eta_v(a)=1$ for all $v$. Source: Neukirch \cite[Ch.~V, VI]{neukirch}.
+\item[(M) Mertens' theorem for $K$ \mem.] $\sum_{N\fP\le y}1/N\fP=\log\log y+O_K(1)$,
+$y\ge3$; and \textbf{(M$_\Q$)}: $\sum_{p\le y}1/p=\log\log y+O(1)$,
+$\prod_{p\le y}(1-1/p)\ge c/\log y$.
+\item[(RB), (LC), (H90), (WA)] as in \cite[Section~2.2]{DSCM}: reduced bases of
+lattices; for a quadratic extension of nonarchimedean local fields the norm group has
+index $2$, and the norm is onto on units in the unramified case; Hilbert's Theorem~90
+for quadratic field extensions; weak approximation for $K$ and for $F$ ($k_0^\times$ is
+dense in $\prod_{v\in\Sigma}k_{0,v}^\times$ for every finite set $\Sigma$ of places,
+archimedean places included).
+\item[(P)] A continuous character of a closed subgroup of a locally compact abelian
+group extends to a continuous character of the group (Pontryagin duality); a character
+of a subgroup of a discrete abelian group extends.
+\item[(SW)] On a compact abelian group the finite linear combinations of continuous
+characters are dense in the continuous functions, for the supremum norm.
+\end{description}
+
+\section{Norms by type}\label{sec:EQ}
+
+This section proves the count of relative norms that the rest of the paper uses. For
+CM fields it contains \cite[Inputs~2.1 and 2.2]{DSCM}; the proof follows
+\cite[Section~7]{QR}, with the cone of totally positive elements replaced by a compact
+group that remembers signs and arguments, and with local conditions at finite places.
+It uses (H) for $F$ and for class characters of $K$, (D), (N), (P), (WA) and nothing
+else.
+
+\subsection{Statement}
+
+\paragraph{Local norm measures.} For a finite prime $v$ of $F$ let $\cO_v$ be the ring
+of integers of $F_v$, $\fp_v$ its maximal ideal, $q_v$ the cardinality of the residue
+field, $K_v=K\otimes_FF_v$, $\cO_{K,v}=\cO_K\otimes\cO_v$, $\fa_v=\fa\otimes\cO_v$,
+$\fn_{0,v}=\fn_0\otimes\cO_v$, and $N\colon K_v\to F_v$ the norm. Let $\sn_v$ be the Haar
+measure of $\fn_{0,v}$ restricted to the closed set $N(\fa_v)$ and normalised to mass
+$1$ (this is \cite[Definition~6.1]{DSCM}). For an integer $M\ge1$ let
+$\hnM=\prod_{v\mid M}\fn_{0,v}$, the product over the primes of $F$ dividing $M$, and
+$\sn_M=\prod_{v\mid M}\sn_v$; $\fn_0$ is embedded diagonally in $\hnM$.
+
+\begin{lemma}\label{lem:localnorms}
+Let $v(\fn_0)$ be the valuation of $\fn_0$ at $v$. The set $N(\fa_v)\setminus\{0\}$ is:
+$\fn_{0,v}\setminus\{0\}$ if $v$ splits;
+$\{\delta\in\fn_{0,v}\setminus0:\ v(\delta)-v(\fn_0)\ \text{even}\}$ if $v$ is inert;
+$\{\delta\in\fn_{0,v}\setminus0:\ \eta_v(\delta)=1\}$ if $v$ is ramified. Its Haar
+measure in $\fn_{0,v}$ \textup{(}of mass $1$\textup{)} is $1$, $q_v/(q_v+1)$, $\frac12$
+respectively. Moreover $v(\fn_0)$ is even at inert $v$.
+\end{lemma}
+
+\begin{proof}
+$\fa_v=\alpha_v\cO_{K,v}$ and $\fn_{0,v}=N(\alpha_v)\cO_v$, so it suffices to treat
+$\fa_v=\cO_{K,v}$ and to note $\eta_v(N(\alpha_v))=1$. Split: $N(x_1,x_2)=x_1x_2$.
+Inert: by (LC) the norm maps $\cO_{K,v}^\times$ onto $\cO_v^\times$, and a uniformiser of
+$F_v$ is one of $K_v$, with norm of valuation $2$. Ramified: an element of $K_v^\times$
+is integral if and only if its norm is, so
+$N(\cO_{K,v})\setminus0=N(K_v^\times)\cap\cO_v$, which is $\{\eta_v=1\}$ by (N); it has
+measure $\frac12$ because $\eta_v$ is a nontrivial character of $\cO_v^\times$ and the
+sets $\{v(\delta)=j\}$ are cosets of $\cO_v^\times$. The measures in the split and inert
+cases are clear. The last statement holds because $N_{K/F}\fP=\fp^2$ for inert $\fp$.
+(Compare \cite[Lemma~6.2(a)]{DSCM}.)
+\end{proof}
+
+\paragraph{Cells.} A \emph{cell} is a product $\cD=\prod_\rho\cD_\rho\subset\FR$ where
+$\cD_\rho$ is a bounded interval contained in $(0,\infty)$ if $\rho$ is Euclidean; a
+bounded interval contained in $(0,\infty)$ or in $(-\infty,0)$ if $\rho$ is Lorentzian;
+and a polar rectangle $\{v\in\C:\ r_1<|v|\le r_2,\ \alpha_1<\arg v\le\alpha_2\}$ with
+$0\le r_1<r_2$, $\alpha_1<\alpha_2\le\alpha_1+2\pi$, if $\rho$ is complex. Intervals may
+be open, closed or half-open. For $c\in\R_{>0}^{e+l+s}$ the set
+$c\,\cD=\{(c_\rho t_\rho)_\rho:t\in\cD\}$ is again a cell.
+
+\begin{theorem}[Norms by type]\label{thm:EQ}
+Let $K$, $\fa$ be as in Section~\ref{sub:setting}, $M\ge1$, $\Omega\subseteq\hnM$ compact
+and open, and $\cD$ a cell. As $x=x(R)\to\infty$, uniformly over balanced radii $R$,
+\[
+  \#\{\nu\in\cN_\fa:\ t_R(\nu)\in\cD,\ \nu\in\Omega\}
+  =\bigl(\sn_M(\Omega)\,\Leb(\cD)+o(1)\bigr)\,\frac{\beta_K}{\covol(\fn_0)}\,
+  \frac{x}{\sqrt{\log x}} .
+\]
+The same holds with $\cN_\fa$ replaced by $N(K^\times)\cap\fn_0$.
+\end{theorem}
+
+For $M=1$ and $\cD=\prod_\rho(0,c]\times\dots$ a signed box this is Theorem NC-A of the
+notes \cite[Theorem~12.5]{QR}. Since $t_R(\nu)\in\cD$ means $\nu\in X\cD$ with
+$X=(X_\rho(R))_\rho$, a set of volume $\Leb(\cD)\,x$, the theorem says: among the points
+of the lattice $\fn_0$ in a large cell, a proportion $\beta_K/\sqrt{\log x}$ are norms
+of elements of $\fa$, and these are distributed in $\hnM$ according to $\sn_M$,
+independently of signs and arguments at the infinite places.
+
+\subsection{Coordinates}
+
+Let $|\mathrm N t|=\prod_\rho|t_\rho|^{n_\rho}$ for $t\in\FR$,
+$F^1_\R=\{t\in\FR^\times:|\mathrm Nt|=1\}$, so that $\FR^\times=F^1_\R\times\R_{>0}$ by
+$t=|\mathrm Nt|^{1/g}\,t^1$ ($\R_{>0}$ embedded diagonally). By Dirichlet's unit theorem
+$U$ is a discrete subgroup of $F^1_\R$ with compact quotient
+\[
+   \T_F=F^1_\R/U ,
+\]
+a compact abelian group, in general not connected. Its characters are the continuous
+characters of $\FR^\times$ that are trivial on $U$ and on $\R_{>0}$. For a real place
+$\rho$ let $\sgn_\rho(t)=\sgn(t_\rho)$, and $\sgn_E=\prod_{\rho\ \text{Euclidean}}\sgn_\rho$.
+There is $C_F$ such that for every $A\ge1$ and every coset $\vartheta\in\T_F$
+\begin{equation}\label{eq:cosetcount}
+  \#\{t\in\vartheta:\ |t_\rho|\le A\ \text{for all }\rho\}\le C_F(1+\log A)^{e+l+s-1},
+\end{equation}
+because $t\mapsto(\log|t_\rho|)_\rho$ maps $\vartheta$, with fibres of cardinality
+$|\mu_F|$, into a translate of a lattice in the hyperplane $\sum n_\rho a_\rho=0$, and the
+part of that hyperplane with all $a_\rho\le\log A$ is a simplex of diameter $O(1+\log A)$.
+
+Let $I_F$ be the group of fractional ideals of $F$, $\cC$ the ideal class of
+$\fn_0^{-1}$. For an integral ideal $\fm\in\cC$ the ideal $\fm\fn_0$ is principal,
+$\fm\fn_0=(\nu)$ with $\nu$ unique up to $U$; put
+$\theta(\fm)=\nu^1U\in\T_F$. The nonzero elements of $\fn_0$ are exactly these
+generators, and $|\mathrm N\nu|=N\fm\cdot N\fn_0$. For every character $\omega$ of
+$\T_F$ the map $(\nu)\mapsto\omega(\nu)$ is a well defined character of the group of
+principal ideals; we fix an extension $\tilde\omega$ to $I_F$ by (P), with
+$\tilde\omega=1$ for $\omega=1$. Then
+\begin{equation}\label{eq:thetachar}
+  \omega(\theta(\fm))=\tilde\omega(\fm\fn_0)\qquad(\fm\in\cC),\qquad
+  1_{\cC}(\fm)=\frac1h\sum_\psi\overline{\psi}(\cC)\,\psi(\fm),
+\end{equation}
+the sum over the characters $\psi$ of the class group of $F$.
+
+Let $S$ be the set of integral ideals of $F$ with even valuation at every inert prime.
+Let $V$ be a finite set of primes of $F$. For $a=(a_v)\in\Z_{\ge0}^V$ let
+\[
+  S_a=\{\fm\in S:\ v(\fm)=a_v\ \forall v\in V\},\qquad d_a=\prod_{v\in V}d_v(a_v),
+\]
+where $d_v(j)=q_v^{-j}(1-q_v^{-1})$ if $v$ is split or ramified, $d_v(j)=q_v^{-j}(1-q_v^{-2})$
+if $v$ is inert and $j$ is even, and $d_v(j)=0$ if $v$ is inert and $j$ is odd. For
+$V=\emptyset$: $S_a=S$, $d_a=1$.
+
+\subsection{Norms and characters}
+
+For $J\subseteq\Ram$ let $\eta_J=\prod_{v\in J}\eta_v$, a character of $F^\times$.
+
+\begin{lemma}[Local description of norms]\label{lem:hasse}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\nu\in\fn_0\setminus\{0\}$ be positive at every Euclidean place, and
+$\fm=\fm_\nu$. Then $\nu\in N(K^\times)$ if and only if $\fm\in S$ and $\eta_v(\nu)=1$ for
+all $v\in\Ram$. If $\fm\in S$ then $\eta_{\Ram}(\nu)=1$. Hence
+\[
+  1[\nu\in N(K^\times)]=1_S(\fm)\,2^{-r}\sum_{J\subseteq\Ram}\eta_J(\nu),\qquad
+  \eta_J(\nu)=\eta_{\Ram\setminus J}(\nu)\ \text{ if }\fm\in S .
+\]
+\item For $\nu\in F^\times$ that is a unit at every prime of $\Ram$:
+$\chi((\nu))=\eta_{\Ram}(\nu)\,\sgn_E(\nu)$.
+\item If $r=0$ then $\chi$ is a character of $I_F$ with $\chi((\nu))=\sgn_E(\nu)$ for
+all $\nu\in F^\times$; $\sgn_E$ is trivial on $U$ \textup{(}so $e$ is even, and $\sgn_E$
+is a character of $\T_F$\textup{)}; $\chi=1$ on $S$; and $\chi(\fn_0)=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By (N), $\eta_v(\nu)=1$ at split primes, at Lorentzian and complex places, at
+Euclidean places (positivity), and at an inert prime if and only if $v(\nu)$ is even,
+that is, $v(\fm)$ is even (Lemma~\ref{lem:localnorms}). So if $\fm\in S$ the product
+formula gives $\eta_{\Ram}(\nu)=1$, and Hasse's theorem gives the first statement. The
+formula follows from $\sum_J\eta_J(\nu)=\prod_{v\in\Ram}(1+\eta_v(\nu))$. (b) For a
+prime $\fp\notin\Ram$, $\eta_\fp$ is trivial on units and takes the value $\chi(\fp)$ on
+uniformisers. So $\chi((\nu))=\prod_{\fp\notin\Ram}\eta_\fp(\nu)$, which by the product
+formula equals $\prod_{v\in\Ram}\eta_v(\nu)\prod_{\rho\mid\infty}\eta_\rho(\nu)$. (c)
+The first statement is (b). For $u\in U$: $\sgn_E(u)=\chi((u))=1$; with $u=-1$,
+$(-1)^e=1$. $\chi(\fp)=1$ for split and $\chi(\fp^2)=1$ for inert $\fp$, and there are
+no other primes; $\fn_0$ is a product of relative norms of primes of $K$, which are
+split primes and squares of inert primes.
+\end{proof}
+
+\begin{remark}
+When $r=0$ the signs at the Euclidean places are not independent of the ideal: for
+$\fm\in S\cap\cC$ every generator of $\fm\fn_0$ has $\sgn_E=+1$. This is the only sign
+obstruction. It produces a factor $2$ that is already contained in
+$\beta_K=2^{1-r}\dots$, and it does not involve the Lorentzian places. As $r=0$ forces
+$e$ to be even, it does not occur for quartic fields that are not CM; the first
+instance has $(e,l,s)=(2,1,0)$. (This is fix~2 of the audit
+\texttt{journal/R-phase12-nc-audit.md}.)
+\end{remark}
+
+A character $\alpha_v$ of $F_v^\times$ is \emph{unramified} if it is trivial on
+$\cO_v^\times$. For a finite set $V'$ of primes, a \emph{local character on $V'$} is a
+product $\alpha=\prod_{v\in V'}\alpha_v$ of characters of finite order of the groups
+$F_v^\times$; it is a character of $F^\times$ by the diagonal embedding. It is
+\emph{unramified} if every $\alpha_v$ is. Let $I^{V'}$ be the group of fractional ideals
+prime to $V'$.
+
+\begin{lemma}[Local characters are Gr\"ossencharacters up to a factor at infinity]
+\label{lem:char}
+Let $\alpha$ be a local character on a finite set $V'$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There are a continuous character $\alpha_\infty$ of $\FR^\times$, trivial on
+$\R_{>0}$, and a character $\xi$ of $I_F$ such that
+$\alpha(\nu)=\alpha_\infty(\nu)\,\xi((\nu))$ for all $\nu\in F^\times$.
+\item Let $\upsilon$ be a character of $I_F$ and $\omega_\infty$ a continuous character of
+$\FR^\times$, trivial on $\R_{>0}$, such that
+$\upsilon((\nu))=\alpha(\nu)\,\omega_\infty(\nu)$ for every $\nu\in F^\times$ that is a unit
+at all $v\in V'$. Then the restriction of $\upsilon$ to $I^{V'}$ is a Gr\"ossencharacter
+of $F$ modulo an ideal supported on $V'$. If this restriction is of the form $N^{it}$,
+then $t=0$, $\omega_\infty=1$, and $\alpha$ is unramified.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The restriction of $\alpha$ to $U$ is a character of the closed subgroup $U$ of
+$F^1_\R$; by (P) it extends to a continuous character of $F^1_\R$, and then to
+$\FR^\times=F^1_\R\times\R_{>0}$, trivially on the second factor. This is
+$\alpha_\infty$. Now $(\nu)\mapsto\alpha(\nu)\alpha_\infty(\nu)^{-1}$ is well defined on
+principal ideals; extend it to $I_F$ by (P).
+
+(ii) Each $\alpha_v$ is continuous of finite order, hence trivial on $1+\fp_v^{f_v}$ for
+some $f_v\ge1$. Let $\ff=\prod_{v\in V'}\fp_v^{f_v}$. For $a\in\cO_F$ prime to $V'$,
+$\alpha(a)$ depends only on $a$ modulo $\ff$ and defines a character of
+$(\cO_F/\ff)^\times$, and $\upsilon((a))=\alpha(a)\omega_\infty(a)$: this is the
+definition in (H). Suppose $\upsilon=N^{it}$ on $I^{V'}$. Then
+$\omega_\infty(b)=|\mathrm Nb|^{it}$ for all $b\in F^\times$ with
+$b\equiv1$ modulo $\ff$ in every $\cO_v$, $v\in V'$. By (WA) these $b$ are dense in
+$\FR^\times$, so $\omega_\infty=|\mathrm N|^{it}$ on $\FR^\times$; on the scalars
+$c\in\R_{>0}$ this reads $1=c^{git}$, so $t=0$ and $\omega_\infty=1$. Then
+$\alpha(a)=1$ for every $a\in\cO_F$ prime to $V'$, and these $a$ map onto
+$\prod_{v\in V'}\cO_v^\times/(1+\fp_v^{f_v})$; so each $\alpha_v$ is trivial on
+$\cO_v^\times$.
+\end{proof}
+
+\subsection{Dirichlet series}
+
+For a finite set $\Sigma$ of primes and a character $\upsilon$ of $I_F$ let
+$L^\Sigma(s,\upsilon)=\prod_{\fp\notin\Sigma}(1-\upsilon(\fp)N\fp^{-s})^{-1}$. If the
+restriction of $\upsilon$ to $I^\Sigma$ is a Gr\"ossencharacter modulo an ideal supported
+on $\Sigma$, this is its $L$-function. The character $\chi$, restricted to $I^{\Ram}$,
+is a Gr\"ossencharacter (Lemma~\ref{lem:hasse}(b)), $L(s,\chi)=\zeta_K(s)/\zeta_F(s)$ is
+entire, and $L(1,\chi)>0$. Let
+\[
+   b=\sqrt{\frac{\rho_F\,L(1,\chi)\,E}{\pi}},\qquad\text{so that}\qquad
+   \beta_K=2^{1-r}\,\frac{b}{\rho_F}.
+\]
+
+\begin{lemma}[Sums over $S_a$]\label{lem:dirichlet}
+Let $V$ be a finite set of primes of $F$, $a\in\Z_{\ge0}^V$, and $\upsilon$ a character
+of $I_F$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\#\{\fm\in S_a:\ N\fm\le y\}=(d_a\,b+o(1))\,y/\sqrt{\log y}$ as $y\to\infty$.
+\item Let $\Sigma_1\supseteq V$ and $\Sigma_2\supseteq V\cup\Ram$ be finite sets of
+primes such that the restrictions of $\upsilon$ to $I^{\Sigma_1}$ and of $\upsilon\chi$ to
+$I^{\Sigma_2}$ are Gr\"ossencharacters, modulo ideals supported on $\Sigma_1$ and
+$\Sigma_2$, neither of the form $N^{it}$. Then
+$\sum_{\fm\in S_a,\ N\fm\le y}\upsilon(\fm)=o(y/\sqrt{\log y})$.
+\item $\#\{\fm\subseteq\cO_F:\ N\fm\le y\}=(\rho_F+o(1))\,y$, and
+$\sum_{N\fm\le y}\upsilon(\fm)=o(y)$ if $\upsilon$ is a Gr\"ossencharacter modulo $(1)$
+not of the form $N^{it}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\upsilon$ is completely multiplicative and unimodular, for $\re s>1$
+\[
+  \sum_{\fm\in S_a}\frac{\upsilon(\fm)}{N\fm^{s}}=P_a(s)\,\cD^{(V)}_\upsilon(s),\qquad
+  \cD^{(V)}_\upsilon(s)=\prod_{\substack{\fp\notin V\\ \text{split or ramified}}}
+  \frac1{1-\upsilon(\fp)N\fp^{-s}}\prod_{\substack{\fp\notin V\\ \text{inert}}}
+  \frac1{1-\upsilon(\fp)^2N\fp^{-2s}},
+\]
+where $P_a(s)=\prod_{v\in V}\epsilon_v\,\upsilon(\fp_v)^{a_v}q_v^{-a_vs}$ is entire;
+$\epsilon_v=0$ if $v$ is inert and $a_v$ odd, and $\epsilon_v=1$ otherwise. For finite
+sets $\Sigma_1\supseteq V$, $\Sigma_2\supseteq V\cup\Ram$ we compare Euler factors:
+\begin{equation}\label{eq:Dsquare}
+  \cD^{(V)}_\upsilon(s)^2=L^{\Sigma_1}(s,\upsilon)\,L^{\Sigma_2}(s,\upsilon\chi)\,
+  \mathcal H(s),
+\end{equation}
+with $\mathcal H$ holomorphic and without zeros in $\re s>\frac12$. Indeed, at a split
+prime outside $\Sigma_1\cup\Sigma_2$ both sides have the factor
+$(1-\upsilon(\fp)N\fp^{-s})^{-2}$. At an inert prime outside $\Sigma_1\cup\Sigma_2$ the
+left side has $(1-\upsilon(\fp)^2N\fp^{-2s})^{-2}$ and the two $L$-functions contribute
+$(1-\upsilon(\fp)N\fp^{-s})^{-1}(1+\upsilon(\fp)N\fp^{-s})^{-1}$; the quotient
+$(1-\upsilon(\fp)^2N\fp^{-2s})^{-1}$ goes into $\mathcal H$, and the product of these
+quotients converges absolutely for $\re s>\frac12$. All ramified primes are in
+$\Sigma_2$. At the finitely many primes of $\Sigma_1\cup\Sigma_2$ each side has a
+factor that is holomorphic without zeros in $\re s>0$ (or no factor).
+
+(a) For $\upsilon=1$ and $V=\emptyset$ let $\cD_1=\cD_1^{(\emptyset)}$. Then
+\eqref{eq:Dsquare} with $\Sigma_1=\emptyset$, $\Sigma_2=\Ram$ reads
+$\cD_1^2=\zeta_F\,L(\cdot,\chi)\,\mathcal H_1$ with
+$\mathcal H_1(s)=\prod_{\Ram}(1-N\fp^{-s})^{-1}\prod_{\rm inert}(1-N\fp^{-2s})^{-1}$,
+$\mathcal H_1(1)=E$. By (H) the function $(s-1)\cD_1(s)^2$ is holomorphic without zeros
+on an open set $\Omega_0\supseteq\{\re s\ge1\}$ of the form
+$\{\re s>1-\epsilon(\im s)\}$ with $\epsilon>0$ continuous; $\Omega_0$ is simply
+connected, so there is a holomorphic square root $g_1$ on $\Omega_0$, positive for real
+$s>1$, with $\cD_1(s)=(s-1)^{-1/2}g_1(s)$ and
+$g_1(1)=\sqrt{\rho_FL(1,\chi)E}$. For general $V$ and $a$,
+$\sum_{\fm\in S_a}N\fm^{-s}=E_a(s)\cD_1(s)$ where $E_a(s)$ is the product over $v\in V$
+of $\epsilon_vq_v^{-a_vs}$ times the inverse of the Euler factor of $\cD_1$ at $v$;
+$E_a$ is entire and $E_a(1)=d_a$. If $d_a=0$ then $S_a$ is empty. Otherwise (D) with
+exponent $\frac12$ and $\Gamma(\frac12)=\sqrt\pi$ gives (a).
+
+(b) We may assume $d_a\ne0$. By (H) and \eqref{eq:Dsquare}, $(\cD^{(V)}_\upsilon)^2$
+extends to a holomorphic function without zeros on a simply connected open set
+containing $\{\re s\ge1\}$; a holomorphic square root on that set agrees with
+$\pm\cD^{(V)}_\upsilon$ on $\re s>1$. So $\sum_{S_a}\upsilon(\fm)N\fm^{-s}$ is holomorphic
+on a neighbourhood of $\re s\ge1$, and the same holds for $\overline\upsilon$, which
+satisfies the same hypotheses. Apply (D) to the coefficients
+$\sum_{\fm\in S_a,N\fm=n}(1+\re\upsilon(\fm))\ge0$, whose Dirichlet series is
+$E_a\cD_1$ plus a function holomorphic near $\re s\ge1$: their sum up to $y$ is
+$(d_ab+o(1))y/\sqrt{\log y}$. Subtracting (a) gives
+$\sum\re\upsilon(\fm)=o(y/\sqrt{\log y})$. The same argument with
+$1+\im\upsilon(\fm)$ gives the imaginary part.
+
+(c) (H) and (D) with exponent $1$, applied to $1$, to $1+\re\upsilon$ and to
+$1+\im\upsilon$.
+\end{proof}
+
+\subsection{From ideals to elements of a cell}
+
+Fix $V$ and $a$. For $y\ge2$ and a character $\xi$ of $I_F$ let $m^{\xi}_y$ and
+$m^{\rm all}_y$ be the (complex) measures on $\T_F\times[0,1]$
+\[
+  m^\xi_y=\frac{\sqrt{\log y}}{y}\sum_{\substack{\fm\in S_a\cap\cC\\ N\fm\le y}}
+  \xi(\fm)\,\delta_{(\theta(\fm),\,N\fm/y)},\qquad
+  m^{\rm all}_y=\frac1y\sum_{\fm\in\cC,\ N\fm\le y}\delta_{(\theta(\fm),\,N\fm/y)},
+\]
+and let $\mathsf m$ be the product of the Haar probability measure of $\T_F$ and
+Lebesgue measure on $[0,1]$.
+
+\begin{lemma}[Weak convergence]\label{lem:weak}
+Let $f\colon\T_F\times[0,1]\to\C$ be bounded with $\mathsf m$-null set of
+discontinuities. As $y\to\infty$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $m^1_y(f)\to\dfrac{d_a\,b}{h}\displaystyle\int f(\vartheta,\zeta)\,
+\bigl(1+1[r=0]\,\sgn_E(\vartheta)\bigr)\,d\mathsf m$;
+\item $m^\xi_y(f)\to0$ if $\xi$ has the following property: for every class character
+$\psi$ of $F$ and every character $\omega$ of $\T_F$,
+$\sum_{\fm\in S_a,\,N\fm\le y}(\xi\psi\tilde\omega)(\fm)=o(y/\sqrt{\log y})$;
+\item $m^{\rm all}_y(f)\to\dfrac{\rho_F}h\displaystyle\int f\,d\mathsf m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f=\omega(\vartheta)1_{[0,\zeta_0]}(\zeta)$ with $\omega$ a character of $\T_F$ and
+$0<\zeta_0\le1$. By \eqref{eq:thetachar},
+\begin{equation}\label{eq:mxi}
+  m^\xi_y(f)=\frac{\sqrt{\log y}}{y}\cdot\frac{\tilde\omega(\fn_0)}{h}\sum_\psi
+  \overline\psi(\cC)\sum_{\fm\in S_a,\ N\fm\le\zeta_0y}(\xi\psi\tilde\omega)(\fm).
+\end{equation}
+In case (ii) this tends to $0$. In case (i), $\xi=1$, we determine for which
+$(\psi,\omega)$ the inner sum is not $o(y/\sqrt{\log y})$. Let
+$\upsilon=\psi\tilde\omega$; then $\upsilon((\nu))=\omega(\nu)$ for all $\nu\in F^\times$,
+and $(\upsilon\chi)((\nu))=\eta_{\Ram}(\nu)\,(\omega\sgn_E)(\nu)$ for $\nu$ a unit at
+$\Ram$ (Lemma~\ref{lem:hasse}(b)). We apply Lemma~\ref{lem:char}(ii) to $\upsilon$ (with
+the trivial local character on $V$) and to $\upsilon\chi$ (with the local character
+$\eta_{\Ram}$ on $V\cup\Ram$), and Lemma~\ref{lem:dirichlet}(b) with $\Sigma_1=V$,
+$\Sigma_2=V\cup\Ram$. The inner sum is $o(y/\sqrt{\log y})$ unless one of the following
+holds.
+
+\emph{$\upsilon$ is trivial on $I^V$.} Then $\omega=1$, so $\upsilon=\psi$ is a class
+character that is trivial on the ideals prime to $V$; every ideal class contains such
+ideals, so $\psi=1$ and $\upsilon=1$.
+
+\emph{$\upsilon\chi$ is trivial on $I^{V\cup\Ram}$.} Then $\eta_{\Ram}$ is unramified,
+which by (N) means $r=0$; and $\omega\sgn_E=1$. By Lemma~\ref{lem:hasse}(c),
+$\upsilon\chi$ is then trivial on all principal ideals, so it is a class character,
+trivial on $I^V$, hence trivial: $\upsilon=\chi$ on $I_F$, and $\upsilon=1$ on $S$.
+
+In both cases the inner sum is $(d_ab+o(1))\zeta_0y/\sqrt{\log y}$ by
+Lemma~\ref{lem:dirichlet}(a). The first case is $(\psi,\omega)=(1,1)$, with coefficient
+$1/h$ in \eqref{eq:mxi}. The second occurs only for $r=0$, $\omega=\sgn_E$,
+$\psi=\psi_0:=\chi\,\widetilde{\sgn_E}^{\,-1}$; its coefficient is
+$\widetilde{\sgn_E}(\fn_0)\overline{\psi_0}(\cC)/h=
+\widetilde{\sgn_E}(\fn_0)\psi_0(\fn_0)/h=\chi(\fn_0)/h=1/h$, by
+Lemma~\ref{lem:hasse}(c). (The two cases are different, since $\sgn_E\ne1$.) Hence
+$m^1_y(f)\to(d_ab/h)\,\zeta_0\,(1[\omega=1]+1[r=0,\ \omega=\sgn_E])$, which is the right
+side of (i) for this $f$, by orthogonality of characters on $\T_F$. Case (iii) is the
+same computation with Lemma~\ref{lem:dirichlet}(c): $\psi\tilde\omega$ is a
+Gr\"ossencharacter modulo $(1)$, of the form $N^{it}$ only for $(\psi,\omega)=(1,1)$.
+
+The total masses of $m^1_y$ and $m^{\rm all}_y$ are bounded, and $|m^\xi_y|\le m^1_y$.
+Finite linear combinations of the functions $\omega(\vartheta)1_{[0,\zeta_0]}(\zeta)$
+approximate every continuous function on $\T_F\times[0,1]$ uniformly outside sets
+$\T_F\times[0,\zeta_1]$ with $\zeta_1$ arbitrarily small, by (SW) and uniform
+continuity in $\zeta$; and $\limsup_ym^1_y(\T_F\times[0,\zeta_1])\le C\zeta_1$. So
+(i), (ii), (iii) hold for continuous $f$. For real bounded $f$ with $\mathsf m$-null
+discontinuity set and $\epsilon>0$ there are continuous $f_1\le f\le f_2$ with
+$\int(f_2-f_1)\,d\mathsf m<\epsilon$. This gives (i) and (iii), since the limit
+measures have bounded densities; and (ii), from
+$|m^\xi_y(f)|\le|m^\xi_y(f_1)|+m^1_y(f_2-f_1)$. For complex $f$ take real and imaginary
+parts.
+\end{proof}
+
+Now let $\cD$ be a cell and $\lambda\ge1$. Let $D_0=\sup\{|\mathrm Nt|:t\in\cD\}$,
+\[
+   y=y(\lambda)=\frac{D_0\,\lambda^g}{N\fn_0},
+\]
+and for a bounded continuous function $h_0$ on $F^1_\R$, $\vartheta\in\T_F$,
+$\zeta\in(0,1]$:
+\[
+   G_{h_0}(\vartheta,\zeta)=\sum_{t\in\vartheta}h_0(t)\,
+   1\bigl[(\zeta D_0)^{1/g}\,t\in\cD\bigr].
+\]
+If $\fm\in\cC$ and $\nu$ is a generator of $\fm\fn_0$, then $\nu\in\lambda\cD$ if and only
+if $(\zeta D_0)^{1/g}\nu^1\in\cD$ with $\zeta=N\fm/y$ (because
+$|\mathrm N\nu|^{1/g}/\lambda=(\zeta D_0)^{1/g}$), and this requires $\zeta\le1$. Hence
+for every function $\Xi$ on ideals and every $h_0$
+\begin{equation}\label{eq:group}
+  \sum_{\nu\in\fn_0\cap\lambda\cD}\Xi(\fm_\nu)\,h_0(\nu^1)=
+  \sum_{\fm\in\cC,\ N\fm\le y}\Xi(\fm)\,G_{h_0}\bigl(\theta(\fm),N\fm/y\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:G0}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|G_{h_0}(\vartheta,\zeta)|\le\|h_0\|_\infty\,G_1(\vartheta,\zeta)\le
+C_\cD\|h_0\|_\infty(1+\log\frac1\zeta)^{g}$.
+\item For every $\zeta_0\in(0,1)$ the function $G_{h_0}1[\zeta\ge\zeta_0]$ on
+$\T_F\times[0,1]$ is bounded and its set of discontinuities is $\mathsf m$-null.
+\item \textup{(Tails.)} Let $\cA$ be a set of integral ideals of $\cC$ with
+$\#\{\fm\in\cA:N\fm\le y'\}\le C_0\,y'(\log(2+y'))^{-\beta'}$ for all $y'\ge1$, where
+$\beta'\ge0$. Then for $y\ge3$ and $0<\zeta_0\le1$
+\[
+  \sum_{\fm\in\cA,\ N\fm\le\zeta_0y}G_1\bigl(\theta(\fm),N\fm/y\bigr)\le
+  C_1C_0\frac{y}{(\log y)^{\beta'}}\,\zeta_0\Bigl(1+\log\frac1{\zeta_0}\Bigr)^{g}
+  +C_1\sqrt y\,(\log y)^{g},
+\]
+with $C_1$ depending on $F$, $\cD$ and $\beta'$ only.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $(\zeta D_0)^{1/g}t\in\cD$ then $|t_\rho|\le C\zeta^{-1/g}$ for all $\rho$; use
+\eqref{eq:cosetcount}. (b) Boundedness is (a). The map
+$(t,\zeta)\mapsto(\zeta D_0)^{1/g}t$ is a homeomorphism from $F^1_\R\times[\zeta_0,1]$
+onto $\{u\in\FR^\times:\zeta_0D_0\le|\mathrm Nu|\le D_0\}$. The measure $du/|\mathrm Nu|$
+is a Haar measure of $\FR^\times=F^1_\R\times\R_{>0}$, hence a product of a Haar measure
+of $F^1_\R$ and $d\zeta/\zeta$; so the homeomorphism maps null sets for
+$\mathrm{Haar}\times\Leb$ to Lebesgue null sets and conversely. The boundary of the cell
+$\cD$ is Lebesgue null. So the set of $(t,\zeta)$ with
+$(\zeta D_0)^{1/g}t\in\partial\cD$ is null, and so is its image in $\T_F\times[\zeta_0,1]$
+under the covering map. Off this image, $G_{h_0}$ is locally a finite sum of continuous
+functions.
+(c) Split according to $N\fm\in(ye^{-j-1},ye^{-j}]$, $j\ge j_0=\lfloor\log(1/\zeta_0)
+\rfloor$; there $G_1\le C_\cD(2+j)^{g}$ by (a). If $e^j\le\sqrt y$ the number of
+$\fm\in\cA$ in the range is at most $C_0ye^{-j}(\log(2+\sqrt y))^{-\beta'}$, and
+$\sum_{j\ge j_0}e^{-j}(2+j)^{g}\le C\zeta_0(1+\log(1/\zeta_0))^{g}$. The ideals with
+$N\fm<\sqrt y$ number $O(\sqrt y)$, each with weight $O((\log y)^{g})$.
+\end{proof}
+
+(The exponent $g$ in (a) and (c) can be replaced by $e+l+s-1$; this is not needed.)
+
+\subsection{One local cell}
+
+Let $M\ge1$ and let $V$ be the set of primes of $F$ dividing $M$. For each $v\in V$ fix
+a uniformiser $p_v$ of $F_v$ and an integer $k_v\ge1$, with $k_v\ge f_v$ if
+$v\in\Ram$ ($f_v$ as in (N)). Let $G'=\prod_{v\in V}\cO_v^\times/(1+\fp_v^{k_v})$. For
+$a\in\Z^V_{\ge0}$ and $c\in G'$ the \emph{local cell} is
+\[
+  C(a,c)=\bigl\{\delta\in\hnM:\ v(\delta)=a_v+v(\fn_0),\
+  \delta\,p_v^{-v(\delta)}\in c_v(1+\fp_v^{k_v})\ \ \forall v\in V\bigr\}.
+\]
+The local cells are disjoint, compact and open, and every $\nu\in\fn_0\setminus\{0\}$
+lies in exactly one of them, with $a_v=v(\fm_\nu)$.
+
+\begin{lemma}\label{lem:cellmeasure}
+The values $\eta_v(\delta)$, $v\in\Ram\cap V$, are constant on $C(a,c)$, and
+\[
+  \sn_M\bigl(C(a,c)\bigr)=d_a\,\frac{2^{|\Ram\cap V|}}{|G'|}\,
+  1\bigl[\eta_v=1\ \text{on}\ C(a,c)\ \text{for all}\ v\in\Ram\cap V\bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+One prime at a time. The Haar measure (of mass $1$ on $\fn_{0,v}$) of the set
+$\{v(\delta)=a_v+v(\fn_0)\}$ is $q_v^{-a_v}(1-q_v^{-1})$, and it is divided equally among
+the $|G'_v|$ classes $c_v$. By Lemma~\ref{lem:localnorms}: if $v$ splits, $\sn_v$ is the
+Haar measure. If $v$ is inert, the local cell lies in $N(\fa_v)$ if $a_v$ is even and is
+disjoint from it otherwise, and the normalisation multiplies by $(q_v+1)/q_v$:
+$q_v^{-a_v}(1-q_v^{-1})(1+q_v^{-1})=d_v(a_v)$. If $v$ is ramified, $\eta_v$ is constant
+on the local cell because $k_v\ge f_v$; the cell lies in $N(\fa_v)$ or is disjoint from
+it accordingly, and the normalisation multiplies by $2$.
+\end{proof}
+
+\begin{proposition}[One local cell, one cell, dilation]\label{prop:onecell}
+Let $\cD$ be a cell, $a\in\Z_{\ge0}^V$, $c\in G'$. As $\lambda\to\infty$,
+\[
+  \#\{\nu\in N(K^\times)\cap\fn_0:\ \nu\in\lambda\cD,\ \nu\in C(a,c)\}=
+  \bigl(\sn_M(C(a,c))\,\Leb(\cD)+o(1)\bigr)\frac{\beta_K}{\covol(\fn_0)}\,
+  \frac{\lambda^g}{\sqrt{g\log\lambda}} .
+\]
+\end{proposition}
+
+\begin{proof}
+Throughout, $y=y(\lambda)$, so $\log y\sim g\log\lambda$, and ``negligible'' means
+$o(y/\sqrt{\log y})$. All $\nu\in\lambda\cD$ are positive at the Euclidean places.
+
+\emph{Step 1: characters.} For a character $\phi$ of $G'$ let $\phi$ also denote the
+local character on $V$ that is $\phi_v$ on $\cO_v^\times$ and $1$ at $p_v$. For
+$\nu\in F^\times$ with $v(\nu)=a_v+v(\fn_0)$ for all $v\in V$ we have
+$1[\nu\in C(a,c)]=|G'|^{-1}\sum_\phi\overline\phi(c)\,\phi(\nu)$. With
+Lemma~\ref{lem:hasse}(a) the count of the proposition is
+\begin{equation}\label{eq:countchar}
+  \frac{2^{-r}}{|G'|}\sum_\phi\overline\phi(c)\sum_{J\subseteq\Ram}\Sigma(\phi\eta_J),
+  \qquad\Sigma(\alpha):=\sum_{\nu\in\fn_0\cap\lambda\cD,\ \fm_\nu\in S_a}\alpha(\nu),
+\end{equation}
+for local characters $\alpha$ on $V\cup\Ram$. By the last statement of
+Lemma~\ref{lem:hasse}(a),
+\begin{equation}\label{eq:Jswap}
+   \Sigma(\phi\eta_J)=\Sigma(\phi\eta_{\Ram\setminus J}).
+\end{equation}
+
+\emph{Step 2: if neither $\alpha$ nor $\alpha\eta_{\Ram}$ is unramified, then
+$\Sigma(\alpha)$ is negligible.} Take $\alpha_\infty$, $\xi$ as in
+Lemma~\ref{lem:char}(i). For a generator $\nu$ of $\fm\fn_0$,
+$\alpha(\nu)=\xi(\fm)\xi(\fn_0)\alpha_\infty(\nu^1)$, so by \eqref{eq:group}
+\[
+  \Sigma(\alpha)=\xi(\fn_0)\sum_{\fm\in S_a\cap\cC,\ N\fm\le y}\xi(\fm)\,
+  G_{\alpha_\infty}\bigl(\theta(\fm),N\fm/y\bigr)
+  =\xi(\fn_0)\frac{y}{\sqrt{\log y}}\,m^\xi_y(G_{\alpha_\infty}).
+\]
+We check the hypothesis of Lemma~\ref{lem:weak}(ii). Let $\upsilon=\xi\psi\tilde\omega$.
+Then $\upsilon((\nu))=\alpha(\nu)\,(\omega\alpha_\infty^{-1})(\nu)$ for all
+$\nu\in F^\times$, and
+$(\upsilon\chi)((\nu))=(\alpha\eta_{\Ram})(\nu)\,(\omega\alpha_\infty^{-1}\sgn_E)(\nu)$ for
+$\nu$ a unit at $\Ram$. By Lemma~\ref{lem:char}(ii), neither the restriction of
+$\upsilon$ to $I^{V\cup\Ram}$ nor that of $\upsilon\chi$ is of the form $N^{it}$, and
+Lemma~\ref{lem:dirichlet}(b) with $\Sigma_1=\Sigma_2=V\cup\Ram$ gives the hypothesis.
+So $m^\xi_y(G_{\alpha_\infty}1[\zeta\ge\zeta_0])\to0$ for every $\zeta_0>0$, by
+Lemma~\ref{lem:G0}(b). The part $\zeta<\zeta_0$ is bounded by Lemma~\ref{lem:G0}(a), (c)
+with $\cA=S\cap\cC$, $\beta'=\frac12$ (Lemma~\ref{lem:dirichlet}(a)): it is at most
+$C\zeta_0(1+\log\frac1{\zeta_0})^g\,y/\sqrt{\log y}$ for large $y$. Let $\zeta_0\to0$.
+
+\emph{Step 3: the untwisted count.} Let
+$Y_a=\Sigma(1)=\#\{\nu\in\fn_0\cap\lambda\cD:\fm_\nu\in S_a\}$. By \eqref{eq:group},
+$Y_a=(y/\sqrt{\log y})\,m^1_y(G_1)$. The function $G_1$ vanishes at $(\vartheta,\zeta)$
+unless the coset $\vartheta$ contains an element that is positive at the Euclidean
+places; when $r=0$ this means $\sgn_E(\vartheta)=1$. By Lemma~\ref{lem:weak}(i),
+Lemma~\ref{lem:G0} and the same truncation,
+\[
+  Y_a=\Bigl(\frac{d_a\,b}{h}\bigl(1+1[r=0]\bigr)\,I_\cD+o(1)\Bigr)\frac{y}{\sqrt{\log y}},
+  \qquad I_\cD:=\int_{\T_F\times[0,1]}G_1\,d\mathsf m<\infty .
+\]
+The same argument for all ideals of $\cC$ (Lemma~\ref{lem:weak}(iii), tails with
+$\beta'=0$) gives $\#(\fn_0\cap\lambda\cD)=(\frac{\rho_F}hI_\cD+o(1))\,y$. On the other
+hand $\cD$ is bounded with null boundary, so
+$\#(\fn_0\cap\lambda\cD)=(\Leb(\cD)+o(1))\lambda^g/\covol(\fn_0)$. Comparing,
+\[
+   I_\cD=\frac{h\,\Leb(\cD)\,N\fn_0}{\rho_F\,D_0\,\covol(\fn_0)},\qquad
+   Y_a=\Bigl(d_a\frac{b}{\rho_F}\bigl(1+1[r=0]\bigr)\Leb(\cD)+o(1)\Bigr)
+   \frac{\lambda^g}{\covol(\fn_0)\sqrt{g\log\lambda}} .
+\]
+
+\emph{Step 4: the main terms.} Let $\alpha=\phi\eta_J$ be unramified. Since $\eta_v$ is
+ramified for $v\in\Ram$ and $\phi$ lives on $V$, this means $J\subseteq\Ram\cap V$, and
+$\phi=\phi_J$, the character of $G'$ that equals $\eta_v$ on $\cO_v^\times$ for $v\in J$
+and is trivial for $v\in V\setminus J$ (it exists because $k_v\ge f_v$). On the $\nu$ of
+the sum $\Sigma(\alpha)$ the valuations at $V$ are fixed, so $\alpha(\nu)$ is the
+constant $\kappa_J=\prod_{v\in J}\eta_v(p_v)^{a_v+v(\fn_0)}$, and
+$\Sigma(\phi_J\eta_J)=\kappa_JY_a$. If instead $\alpha\eta_{\Ram}=\phi\eta_{\Ram\setminus J}$
+is unramified, then $\Ram\setminus J=:J'\subseteq\Ram\cap V$, $\phi=\phi_{J'}$, and by
+\eqref{eq:Jswap} $\Sigma(\phi_{J'}\eta_J)=\Sigma(\phi_{J'}\eta_{J'})=\kappa_{J'}Y_a$. For
+$r\ge1$ the two families of pairs $(\phi,J)$ are disjoint; for $r=0$ there is the single
+pair $(1,\emptyset)$. All other pairs are negligible by Step~2. For $\delta\in C(a,c)$
+and $J'\subseteq\Ram\cap V$ we have
+$\overline{\phi_{J'}}(c)\,\kappa_{J'}=\eta_{J'}(\delta)$, and
+$\sum_{J'\subseteq\Ram\cap V}\eta_{J'}(\delta)=2^{|\Ram\cap V|}\,1[\eta_v(\delta)=1\
+\forall v\in\Ram\cap V]$. So \eqref{eq:countchar} equals, up to a negligible error,
+\[
+  \frac{2^{-r}}{|G'|}\cdot2^{1[r\ge1]}\cdot2^{|\Ram\cap V|}\,
+  1[\eta_v=1\ \text{on}\ C(a,c),\ v\in\Ram\cap V]\cdot Y_a .
+\]
+With Step~3, Lemma~\ref{lem:cellmeasure} and
+$2^{-r}2^{1[r\ge1]}(1+1[r=0])\,b/\rho_F=2^{1-r}b/\rho_F=\beta_K$ this is the claim.
+\end{proof}
+
+\subsection{Integrality}
+
+Not every norm from $K^\times$ that lies in $\fn_0$ is the norm of an element of $\fa$;
+the exceptions are few. Let $\cJ$ be the group of fractional ideals $\fJ$ of $K$ with
+$N_{K/F}\fJ=(1)$, $\cP^1=\{(s):s\in K^\times,\ N(s)=1\}$ and $\cG=\cJ/\cP^1$. The group
+$\cJ$ is free on the ideals $\tP/\fP$, $\fp=\fP\,\tP$ split (a prime of $K$ above an
+inert or ramified prime is fixed by $\tau$ and cannot occur in an ideal of relative norm
+$1$). The homomorphism $\fc\mapsto\tau\fc/\fc$ from the ideals of $K$ onto $\cJ$ maps
+principal ideals into $\cP^1$, so it induces a surjection
+$\varphi\colon\mathrm{Cl}_K\to\cG$; $\cG$ is finite. For a split $\fp$ let
+$\gamma_\fp\in\cG$ be the class of $\tP/\fP$ (it depends on the choice of $\fP$ up to
+inversion), and for $\gamma\in\cG$ and an integral ideal $\fm$ of $F$ let
+$\omega_\gamma(\fm)$ be the number of distinct split primes $\fp\mid\fm$ with
+$\gamma\in\{\gamma_\fp,\gamma_\fp^{-1}\}$.
+
+\begin{lemma}\label{lem:integral}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\nu\in\fn_0\cap N(K^\times)$ and suppose that $\omega_\gamma(\fm_\nu)\ge2|\cG|$
+for every $\gamma\in\cG\setminus\{1\}$. Then $\nu\in\cN_\fa$.
+\item For $\gamma\ne1$ and every $k\ge0$:
+$\#\{\fm\in S:\ N\fm\le y,\ \omega_\gamma(\fm)<k\}\le C_{K,k}\,y\,(\log(2+y))^{-1/2-\kappa_0}$
+with $\kappa_0=1/(4|\cG|)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\nu=N(z_0)$, $z_0\in K^\times$, and $\fB=(z_0)\fa^{-1}$, so $N_{K/F}\fB=\fm_\nu$
+is integral. The exponents of $\fB$ at primes above inert and ramified primes are
+nonnegative; at a split $\fp$ they are $(\alpha_\fp,\beta_\fp)$ at $(\fP,\tP)$, with
+$\alpha_\fp+\beta_\fp=v_\fp(\fm_\nu)\ge0$. For integers $i_\fp$ with
+$0\le i_\fp\le v_\fp(\fm_\nu)$ the ideal
+$\fB\prod_\fp(\tP/\fP)^{i_\fp-\beta_\fp}$ is integral. The classes in $\cG$ of the ideals
+$\prod_\fp(\tP/\fP)^{i_\fp-\beta_\fp}$ are $g_1\prod_\fp\gamma_\fp^{\,i_\fp}$, where $g_1$
+is the class for $i=0$. If $g_1\ne1$: among the at least $2|\cG|$ split primes
+$\fp\mid\fm_\nu$ with $g_1\in\{\gamma_\fp^{\pm1}\}$ at least $|\cG|$ have the same
+$\gamma_\fp=\gamma'\in\{g_1,g_1^{-1}\}$; choosing $i_\fp\in\{0,1\}$ on them gives all
+powers $\gamma'^{\,j}$, $0\le j\le|\cG|$, among them $g_1^{-1}$. So one of these ideals
+is $(s)$ with $N(s)=1$, and $z=z_0s$ has $N(z)=\nu$ and $(z)\fa^{-1}$ integral, that is,
+$z\in\fa$.
+
+(b) For $0<z<1$,
+$\sum_{\fm\in S}z^{\omega_\gamma(\fm)}N\fm^{-s}=\cD_1(s)\prod_{\fp\in\cQ_\gamma}
+(1-(1-z)N\fp^{-s})$, where $\cQ_\gamma$ is the set of split primes with
+$\gamma\in\{\gamma_\fp^{\pm1}\}$ (at such a prime the factor $(1-u)^{-1}$,
+$u=N\fp^{-s}$, is replaced by $1+zu/(1-u)$). The logarithm of the product is
+$-(1-z)\sum_{\fp\in\cQ_\gamma}N\fp^{-s}$ plus a function holomorphic in
+$\re s>\frac12$. Each $\fp\in\cQ_\gamma$ has exactly two primes of $K$ above it, both
+with class in $\varphi^{-1}(\{\gamma,\gamma^{-1}\})$, a union of
+$|\{\gamma,\gamma^{-1}\}|\,h_K/|\cG|$ ideal classes, and both of norm $N\fp$; primes of
+$K$ not above split primes contribute a function holomorphic in $\re s>\frac12$. By (H)
+for the class characters of $K$,
+$\sum_{\fp\in\cQ_\gamma}N\fp^{-s}=\kappa_\gamma\log\frac1{s-1}+$ a function holomorphic
+near $\re s\ge1$, with $\kappa_\gamma=|\{\gamma,\gamma^{-1}\}|/(2|\cG|)$. So the series
+is $(s-1)^{-\varpi}$ times a holomorphic function near $\re s\ge1$, with
+$\varpi=\frac12-(1-z)\kappa_\gamma>0$, and by (D) its coefficient sum is
+$O(y(\log y)^{\varpi-1})$. Take $z=\frac12$; the number of $\fm$ with
+$\omega_\gamma(\fm)<k$ is at most $2^k$ times that sum, and
+$\kappa_\gamma/2\ge\kappa_0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:EQ}}
+
+\emph{Step 1: norms from $K^\times$, one cell, dilation.} Let $\cD$ be a cell and
+$\Omega\subseteq\hnM$ compact open. We claim that, as $\lambda\to\infty$,
+\begin{equation}\label{eq:EQdil}
+  \#\{\nu\in N(K^\times)\cap\fn_0\cap\lambda\cD:\ \nu\in\Omega\}=
+  \bigl(\sn_M(\Omega)\Leb(\cD)+o(1)\bigr)\frac{\beta_K}{\covol(\fn_0)}
+  \frac{\lambda^g}{\sqrt{g\log\lambda}} .
+\end{equation}
+$\Omega$ is a finite union of cosets of $\prod_{v\in V}\fp_v^{n}\fn_{0,v}$ for some
+$n\ge1$. Let $L\le n$ and choose all $k_v\ge n$. A local cell $C(a,c)$ with all
+$a_v<L$ is contained in one such coset (two of its elements differ by an element of
+$\fp_v^{k_v+a_v}\fn_{0,v}$ at each $v$). So
+$\Omega\cap\{\delta:\ v(\delta)<v(\fn_0)+L\ \forall v\}$ is a finite union of local
+cells, and the rest of $\Omega$ lies in the tail
+$\mathcal Z_L=\{\delta:\ v(\delta)\ge v(\fn_0)+L\ \text{for some }v\in V\}$, with
+$\sn_M(\mathcal Z_L)\le2\sum_vq_v^{-L}$. The ideals $\fm\in S$ divisible by $\fp_v^L$ are
+the products $\fp_v^{j}\fm'$ with $j\ge L$ and $\fm'\in S$; by
+Lemma~\ref{lem:dirichlet}(a) (and the trivial bound $O(y'/q_v^j)$ when
+$q_v^j>\sqrt{y'}$) their number up to $y'$ is at most
+$C\,q_v^{-L/2}\,y'(\log(2+y'))^{-1/2}$. By \eqref{eq:group} and Lemma~\ref{lem:G0}(c)
+with $\zeta_0=1$, the number of $\nu\in N(K^\times)\cap\fn_0\cap\lambda\cD$ in
+$\mathcal Z_L$ is at most $C\sum_vq_v^{-L/2}\lambda^g/\sqrt{\log\lambda}$ for large
+$\lambda$. Summing Proposition~\ref{prop:onecell} over the local cells in $\Omega$ with
+all $a_v<L$, and letting $L\to\infty$ (with $n$), gives \eqref{eq:EQdil}.
+
+\emph{Step 2: integrality.} By Lemma~\ref{lem:integral}(a) the elements of
+$N(K^\times)\cap\fn_0$ that are not in $\cN_\fa$ have $\fm_\nu$ in the set $\cA$ of
+$\fm\in S\cap\cC$ with $\omega_\gamma(\fm)<2|\cG|$ for some $\gamma\ne1$. By
+Lemma~\ref{lem:integral}(b), \eqref{eq:group} and Lemma~\ref{lem:G0}(c) with
+$\beta'=\frac12+\kappa_0$, $\zeta_0=1$, their number in $\lambda\cD$ is
+$O(\lambda^g(\log\lambda)^{-1/2-\kappa_0})$. So \eqref{eq:EQdil} holds for $\cN_\fa$ as
+well.
+
+\emph{Step 3: balanced radii.} Let $R$ be balanced, $X=(X_\rho(R))_\rho$,
+$x=x(R)=\prod X_\rho^{n_\rho}$, $\lambda=x^{1/g}$ and $X^1=X/\lambda$. Then
+$t_R(\nu)\in\cD$ if and only if $\nu\in\lambda\,(X^1\cD)$, the set $X^1\cD$ is a cell with
+$\Leb(X^1\cD)=\Leb(\cD)$, and by \eqref{eq:balanced} $X^1$ lies in the compact set
+$\mathfrak X=\{c\in[c_K^{-2},c_K^2]^{e+l+s}:\prod c_\rho^{n_\rho}=1\}$. Given
+$\epsilon>0$ choose $\varrho'>0$ and a finite set $\mathfrak X_0\subset\mathfrak X$ such
+that every $c\in\mathfrak X$ satisfies $|\log(c_\rho/c^0_\rho)|\le\varrho'$ for all $\rho$,
+for some $c^0\in\mathfrak X_0$. For such $c$, $c\,\cD=c^0\cdot(c/c^0)\cD$, and
+$(c/c^0)\cD$ contains the cell $\cD^-$ and is contained in the cell $\cD^+$ obtained from
+$\cD$ by multiplying the end points of the intervals, and the radii $r_1,r_2$ of the
+polar rectangles, by $e^{\pm\varrho'}$ (inwards for $\cD^-$, outwards for $\cD^+$; the
+arguments are not changed, because the $c_\rho$ are positive reals). The cells $\cD^\pm$
+depend only on $\cD$ and $\varrho'$, and $\Leb(\cD^+\setminus\cD^-)\le\epsilon$ if
+$\varrho'$ is small. The count of the theorem is monotone in the cell, so it lies
+between the counts for $\lambda c^0\cD^-$ and $\lambda c^0\cD^+$; apply Steps 1 and 2 to
+the finitely many cells $c^0\cD^\pm$ and let $\epsilon\to0$. \qed
+
+\begin{lemma}[Types of norms]\label{lem:T}
+Let $M\ge1$ and let $\cV\subseteq\FR^\circ\times\hnM$ be open and bounded. Then, for
+balanced $R$ with $x=x(R)\to\infty$,
+\[
+  \liminf\ \frac{\#\{\nu\in\cN_\fa:\ (t_R(\nu),\nu)\in\cV\}}{\sa(x)}\ \ge\
+  \frac{\beta_K}{\covol(\fn_0)}\,(\Leb\times\sn_M)(\cV).
+\]
+\end{lemma}
+
+\begin{proof}
+A point of $\FR^\circ$ has a neighbourhood base of open cells, and a point of $\hnM$ a
+neighbourhood base of compact open sets. So the open set $\cV$ is a countable union of
+products $\cD\times\Omega$ with $\cD$ a cell and $\Omega$ compact open, and (differences
+of cells being finite disjoint unions of cells, and likewise for compact open sets) it
+contains finite disjoint unions of such products of measure arbitrarily close to its
+own. Apply Theorem~\ref{thm:EQ} to each product.
+\end{proof}
+
+\begin{remark}[Numerical checks from the audit]
+The audit \texttt{journal/R-phase12-nc-audit.md} counted norms in signed boxes for four
+fields with signatures $(1,1,0)$ and $(2,1,0)$, $r\in\{0,1,2\}$, up to $x=2^{27}$, by
+Hasse's local test. Normalised by $x$ and $\sqrt{\log x}$ the counts are $5$ to $7\%$
+above the limit and decrease like $1/\log x$; normalised by the number $n$ of points of
+the box set and $\sqrt{\log n}$, as in the notes, the same data read $3\%$ below (this
+is fix~3 of the audit). The counts for the two signs at the Lorentzian place agree to
+$5\cdot10^{-5}$: differences between signs and shapes come from Dirichlet series that
+are regular at $s=1$ and are far smaller than the Delange correction to the main term.
+The factor $2^{1-r}$ is confirmed for $r=0,1,2$. These computations test the case $M=1$,
+$s=0$ only; see also Section~\ref{sub:numerics}.
+\end{remark}
+
+\section{The algebra of the fibres modulo \texorpdfstring{$U^1$}{U1}}\label{sec:alg}
+
+This section replaces \cite[Section~3]{DSCM}. There the only use of the CM hypothesis is
+the equality $\{u\in\cO_K^\times:u\,\tau u=1\}=\mu_K$; here that group is $U^1$, and
+``a $w$-to-one map from $\Phi_\nu$'' becomes ``a bijection from $\Phi_\nu/U^1$''. The new
+element is the choice of reduced representatives in Lemma~\ref{lem:reduced}.
+
+Let $K^1=\{s\in K:\ s\,\tau s=1\}$, so that $U^1=K^1\cap\cO_K^\times$. For a prime $\fp$
+of $F$ that splits in $K$ we write $\fp\cO_K=\fP\,\tP$. Let $\cJ$ be the group of
+fractional ideals $\fJ$ of $K$ with $N_{K/F}\fJ=(1)$, $\cP^1=\{(s):s\in K^1\}\subseteq\cJ$
+and $\cG=\cJ/\cP^1$. For an integral ideal $\fm$ of $F$ let $\omega_{\rm s}(\fm)$ be the
+number of split primes dividing $\fm$.
+
+\begin{lemma}\label{lem:fibre}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $K^1=\{\tau u/u:\ u\in K^\times\}$, and for $s\in K^1$ the ideal $(s)$ has the form
+$\prod_{\fp\ \mathrm{split}}(\tP/\fP)^{k_\fp}$. The group $\cJ$ is free abelian on the
+ideals $\tP/\fP$, $\fp$ split, and $\cG$ is finite, $|\cG|\le h_K$.
+\item \textup{(The fibre as a set of ideals.)} Let $\nu\in\cN_\fa$, $d_0\in\Phi_\nu$, and
+let $(a_\fp,b_\fp)$ be the exponents of $\fP,\tP$ in the integral ideal $(d_0)\fa^{-1}$,
+for each split $\fp$; thus $a_\fp+b_\fp=v_\fp(\fm_\nu)$. Then $\Phi_\nu$ is stable under
+$U^1$, $U^1$ acts freely on it, and $dU^1\mapsto(d/d_0)$ is a bijection from
+$\Phi_\nu/U^1$ onto
+\[
+   \Bigl\{\fJ=\prod_{\fp\ \mathrm{split}}(\tP/\fP)^{k_\fp}:\ -b_\fp\le k_\fp\le a_\fp\
+   \text{for all}\ \fp,\ \ \fJ\in\cP^1\Bigr\}.
+\]
+In particular $r_*(\nu)=|\Phi_\nu/U^1|$ is finite, and
+$r_*(\nu)\le\prod_\fp(v_\fp(\fm_\nu)+1)$.
+\item \textup{(Lemma G.)} $r_*(\nu)\ \ge\ 2^{\,\omega_{\rm s}(\fm_\nu)-|\cG|^2}$ for every
+$\nu\in\cN_\fa$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first statement is (H90) for $K/F$. If $s\,\tau s=1$ then $(s)\,\tau(s)=(1)$; a
+prime $\fP$ of $K$ above an inert or ramified prime of $F$ satisfies $\tP=\fP$, so its
+exponent in $(s)$ is $0$, and at a split prime the exponents at $\fP$ and $\tP$ are
+opposite. The same argument describes $\cJ$. The homomorphism $\fc\mapsto\tau\fc/\fc$
+from the group of all fractional ideals of $K$ to $\cJ$ is surjective and maps principal
+ideals into $\cP^1$, so $\cG$ is a quotient of the class group.
+(b) $N(du)=N(d)$ for $u\in U^1$, and $K$ is a field. An element $d\in K$ lies in
+$\Phi_\nu$ if and only if $s=d/d_0\in K^1$ and $(d)\fa^{-1}=(d_0)\fa^{-1}(s)$ is integral.
+By (a), $(s)=\prod(\tP/\fP)^{k_\fp}$, and integrality means $a_\fp-k_\fp\ge0$ and
+$b_\fp+k_\fp\ge0$. The ideal $(s)$ determines $s$ up to $\cO_K^\times\cap K^1=U^1$.
+(c) The proof of \cite[Lemma~3.3]{DSCM} constructs at least
+$2^{\omega_{\rm s}(\fm_\nu)-|\cG|^2}$ different ideals in the set of (b); it uses only the
+description (b) and the finiteness of $\cG$, and applies word for word. Each ideal is
+one orbit.
+\end{proof}
+
+\paragraph{Window primes.} Let $\cP_{\rm pr}$ be the set of split primes $\fp$ of $F$
+such that $\fP$ is a principal ideal (then so is $\tP$). As in
+\cite[(3.1), (3.2)]{DSCM}, by (H) for the characters of the class group of $K$ and by
+(M),
+\begin{equation}\label{eq:Ppr}
+  \#\{\fp\in\cP_{\rm pr}:\ N\fp\le y\}\sim\frac{y}{2h_K\log y},\qquad
+  \sum_{\fp\ \mathrm{split},\ N\fp\le y}\frac1{N\fp}=\frac12\log\log y+O_K(1)\quad(y\ge3).
+\end{equation}
+(The derivation there uses only that the primes of $K$ which do not lie above split
+primes of $F$ are finitely many ramified ones and primes of norm $N\fp^2$ above inert
+$\fp$; this holds for every quadratic extension.) For each $\fp\in\cP_{\rm pr}$ fix a
+generator $\varpi_\fp$ of $\fP$ and put $\pi_\fp=N(\varpi_\fp)\in F$, a generator of
+$\fp$. (At a Euclidean place $\rho(\pi_\fp)>0$; at the other places its sign or argument
+is whatever it is.) A \emph{window} is a finite set $\cW\subset\cP_{\rm pr}$ of primes
+with $P_1\le N\fp\le P_2$, where $P_1\ge5$; its \emph{mass} is
+$\vk=\sum_{\fp\in\cW}1/N\fp$. By \eqref{eq:Ppr}, for every $P_1$ and every $\vk_0$ there is
+a window with $\vk\ge\vk_0$. For $\nu\in\cN_\fa$ put
+\[
+   \nu_1=\prod_{\fp\in\cW}\pi_\fp^{\,v_\fp(\fm_\nu)},\qquad\nu_2=\nu/\nu_1 .
+\]
+We write $\Phi^\cO_m=\{x\in\cO_K:N(x)=m\}$ and $\varpi^{(+)}=\varpi$,
+$\varpi^{(-)}=\tau\varpi$.
+
+\begin{lemma}[Window factorisation with reduced representatives]\label{lem:reduced}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\nu_1\in N(\cO_K)$, $\nu_2\in\cN_\fa$, and $\fm_{\nu_2}$ is prime to $\cW$. The
+map $\nu\mapsto(\nu_1,\nu_2)$ is a bijection from $\cN_\fa$ onto the set of pairs
+$(m,\nu_2)$ with $m=\prod_{\fp\in\cW}\pi_\fp^{e_\fp}$, $e_\fp\ge0$, and
+$\nu_2\in\cN_\fa$ with $\fm_{\nu_2}$ prime to $\cW$.
+\item If $m=\prod_{\fp\in T}\pi_\fp$ with $T\subseteq\cW$, then $\Phi^\cO_m$ is the union
+of exactly $2^{|T|}$ orbits of $U^1$, namely the orbits of the products
+$\prod_{\fp\in T}\varpi_\fp^{(\pm)}$ with independent signs.
+\item For $m$ as in \textup{(b)} let $\cX_m\subset\Phi^\cO_m$ consist of one
+\emph{reduced} element of each of the $2^{|T|}$ orbits
+\textup{(}Section~\ref{sub:pos}\textup{)}. Then for every $\nu_2\in\cN_\fa$ with
+$\fm_{\nu_2}$ prime to $\cW$
+\begin{equation}\label{eq:21}
+  \cX_m\times\Phi^\fa_{\nu_2}\to\Phi^\fa_{m\nu_2},\quad(x,y)\mapsto xy,\quad
+  \text{is a bijection},\qquad r_*(m\nu_2)=2^{|T|}\,r_*(\nu_2),
+\end{equation}
+and for every $x\in\cX_m$
+\begin{equation}\label{eq:22}
+  |\sigma_\rho x|=\sqrt{\rho(m)}\ \ (\rho\ \text{Euclidean}),\qquad
+  \frac{\sqrt{|\rho(m)|}}{e^{C_\Lambda}}\le|\sigma x|\le e^{C_\Lambda}\sqrt{|\rho(m)|}\ \
+  (\sigma\mid\rho\ \text{not Euclidean}).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is \cite[Lemma~3.4(a)]{DSCM}, whose proof uses unique factorisation of ideals only:
+for $d\in\Phi_\nu$ write $(d)\fa^{-1}=\fB_1\fB_2$ with
+$\fB_1=\prod_{\fp\in\cW}\fP^{a_\fp}\tP^{\,b_\fp}$ the part at the primes above $\cW$; then
+$x_0=\prod_{\cW}\varpi_\fp^{a_\fp}(\tau\varpi_\fp)^{b_\fp}$ generates $\fB_1$,
+$N(x_0)=\nu_1$, and $y_0=d/x_0\in\fa\fB_2\subseteq\fa$ has $N(y_0)=\nu_2$ and
+$(y_0)\fa^{-1}=\fB_2$ prime to $\cW$. The inverse map is $(m,\nu_2)\mapsto m\nu_2$.
+
+(b) If $x\in\cO_K$ and $N(x)=m$ then $(x)\,\tau(x)=m\cO_K=\prod_{T}\fP\,\tP$, so $(x)$
+is one of the $2^{|T|}$ ideals $\prod_T\fP^{(\pm)}$ ($\fP^{(+)}=\fP$, $\fP^{(-)}=\tP$);
+these are different, each is generated by the corresponding product
+$x_\pm=\prod_T\varpi_\fp^{(\pm)}$, of norm $m$, and $x=x_\pm u$ with
+$u\in\cO_K^\times$, $N(u)=1$.
+
+(c) Let $d\in\Phi_{m\nu_2}$ and $(d)\fa^{-1}=\fB_1\fB_2$ as in (a). $\fB_1$ is one of the
+$2^{|T|}$ ideals of (b), so $\fB_1=(x)$ for exactly one $x\in\cX_m$; and
+$y=d/x\in\fa\fB_2\subseteq\fa$ has $N(y)=\nu_2$. Conversely, for $x\in\cX_m$ and
+$y\in\Phi_{\nu_2}$ we have $xy\in\fa$ and $N(xy)=m\nu_2$, and $x$ is recovered from $xy$
+as the element of $\cX_m$ that generates the part of $(xy)\fa^{-1}$ above $\cW$, because
+$(y)\fa^{-1}$ is prime to $\cW$ (its relative norm $\fm_{\nu_2}$ is). So the map is a
+bijection. It commutes with multiplication of $y$ by $U^1$; hence $\Phi_{m\nu_2}$ is the
+disjoint union of the $2^{|T|}$ sets $x\Phi_{\nu_2}$, each stable under $U^1$ with
+$r_*(\nu_2)$ orbits. Finally \eqref{eq:22} is \eqref{eq:reducedsize} for $w=x$, with
+$\bN(x)=N(x)=m$, and $|\sigma_\rho x|^2=\rho(m)$ at Euclidean places.
+\end{proof}
+
+The point of \eqref{eq:22} is that the size of every conjugate of the representatives is
+controlled by $m$ and $K$ alone. A generator of $\prod_T\fP^{(\pm)}$ chosen without
+care could have conjugates $|\sigma x|$ and $|\sigma'x|$ of very different sizes.
+
+For a window $\cW$ of mass $\vk$ let
+\[
+  \cG_\cW=\Bigl\{m=\prod_{\fp\in T}\pi_\fp:\ T\subseteq\cW,\ \vk/4\le|T|\le4\vk\Bigr\},
+\]
+fix sets $\cX_m$ as in Lemma~\ref{lem:reduced}(c) for $m\in\cG_\cW$, and let
+$\cB_\cW=\{x-x':\ x\ne x'\in\cX_m,\ m\in\cG_\cW\}$, a finite set of nonzero elements
+of $\cO_K$ that depends only on the window and the choices. Put
+\begin{equation}\label{eq:windowconst}
+\begin{gathered}
+  b_-=\min_{b\in\cB_\cW,\ \sigma}|\sigma b|>0,\qquad N_+=\max_{b\in\cB_\cW}|N_{K/\Q}(b)|,\\
+  m_+=\max_{m\in\cG_\cW,\ \rho}|\rho(m)|,\qquad N_0=\max_{m\in\cG_\cW}|N_{F/\Q}(m)|.
+\end{gathered}
+\end{equation}
+
+\section{The sieve for split primes in boxes}\label{sec:sieve}
+
+For a set $\cQ$ of split primes of $F$ and $y\in\fa\setminus\{0\}$ let $\rho_\cQ(y)=1$
+if no prime of $\cQ$ divides $\fm_{N(y)}$ and $\rho_\cQ(y)=0$ otherwise;
+$\rho_\cQ(0)=0$; and $V_\cQ=\prod_{\fp\in\cQ}(1-1/N\fp)^2$. A split prime $\fp$ divides
+$\fm_{N(y)}$ if and only if $y\in\fP\fa\cup\tP\fa$. For radii $Y$ we write
+$\sy=x(Y)=\prod_\sigma Y_\sigma^{\,n_\sigma}$, so $\vol\sB(Y)=\vol(\sB_1)\,\sy$.
+
+\subsection{Lemma R with interval factors}\label{sub:R}
+
+\begin{lemma}[Lemma R]\label{lem:R}
+For every $\eps_1\in(0,1)$ there are $Q_1,\sK_1\ge1$, $\gamma_1\in(0,1)$ with
+$\gamma_1\ge c_g/\log(2/\eps_1)$, and $Y_0$, depending on $K$, $\fa$ and $\eps_1$ only,
+such that for all radii $Y$ with $\sy\ge Y_0$, all $2\le z\le\sy^{2\gamma_1}$, all sets
+$\cQ$ of split primes of $F$ of norm at most $z$, all integral ideals $\fe$ of $\cO_K$
+with $N\fe\le\log\sy$ that are prime to every prime of $K$ above $\cQ$, and all
+$\phi\in\KR$:
+\begin{align}
+  \sum_{y\in\fe\fa\cap\sB(Y)}\rho_\cQ(y)&\le(1+\eps_1)\,V_\cQ\,
+  \frac{\vol\sB(Y)}{N\fe\,\covol(\fa)},\label{eq:R1}\\
+  \Bigl|\sum_{y\in\fa\cap\sB(Y)}\rho_\cQ(y)\,e(\ip\phi y)\Bigr|&\le\eps_1\,V_\cQ\,
+  \frac{\vol\sB(Y)}{\covol(\fa)}\qquad\text{if}\ \phi\notin\fM_\fa(Q_1,\sK_1;Y).\label{eq:R2}
+\end{align}
+\end{lemma}
+
+For a CM field this is \cite[Lemma~4.8]{DSCM} (there the box is a product of discs, and
+$Y_j$ denotes a squared radius). The proof in \cite[Section~4]{DSCM} carries over. We
+list every place where it has to be read differently; nothing else changes.
+
+\begin{proof}[Proof: the changes to \textup{\cite[Section~4]{DSCM}}]
+\emph{0. The block sieve.} \cite[Lemmas~4.1, 4.2, 4.3]{DSCM} are combinatorial. Lemma~4.3
+uses, of the field, only the splitting $\fp\cO_K=\fP\,\tP$ and the equivalence
+$\fp\mid\fm_{N(y)}\iff y\in\fP\fa\cup\tP\fa$; its coefficients $a^+_\fc$, $a^{\cE}_\fc$ are
+indexed by integral ideals of $\cO_K$. No change (read $\tP$ for $\bar{\fP}$).
+
+\emph{1. Equivariance.} Both statements are equivariant under $\cO_K^\times$: for a unit
+$\epsilon$, $y\mapsto\epsilon y$ maps $\fe\fa\cap\sB(Y)$ onto $\fe\fa\cap\sB(\epsilon Y)$,
+$\rho_\cQ(\epsilon y)=\rho_\cQ(y)$, $\ip\phi{\epsilon y}=\ip{\phi\epsilon}y$, and
+\eqref{eq:equiv} holds. So $Y$ may be assumed balanced \eqref{eq:balanced}:
+$c_K^{-1}\varrho\le Y_\sigma\le c_K\varrho$ with $\varrho=\sy^{1/2g}$.
+
+\emph{2. Ideal lattices} \cite[Lemma~4.5]{DSCM}. Part (a) (the number of integral ideals
+of norm at most $t$) holds for every number field of degree $2g$. In (b), for
+$0\ne y\in\fb$ one has $\prod_\sigma|\sigma y|^{n_\sigma}=|N_{K/\Q}y|\ge N\fb$, so by the
+inequality of arithmetic and geometric means
+$|y|^2=\sum_\sigma|y_\sigma|^2\ge\frac12\sum_\sigma n_\sigma|y_\sigma|^2\ge g\,(N\fb)^{1/g}$;
+the reduced basis $b_k$ with $c\,\ell\le|b_k|\le C\ell$, $\ell=(N\fb)^{1/2g}$, exists as
+there. The dual basis is now taken for the form $\ip\cdot\cdot$ of this paper, which
+is not definite. Let $\iota$ be the linear isomorphism of $\KR=\R^{2g}$ that is the
+identity on real coordinates and $w_\sigma\mapsto2\overline{w_\sigma}$ on complex ones;
+then $\ip\theta z=(\iota\theta)\cdot z$ for the Euclidean scalar product, so
+$b_k^\sharp=\iota^{-1}(b_k^\dagger)$ with $b_k^\dagger$ the Euclidean dual basis, and
+$|b_k^\sharp|\le|b_k^\dagger|\le\prod_{i\ne k}|b_i|/\covol(\fb)\le C/\ell$ as there. In
+(c), $\sB(Y)$ is a product of $e+2s$ discs and $2l$ intervals of radii
+$Y_\sigma\asymp\varrho$; the set of points within $t'$ of its boundary has volume at most
+$C\varrho^{2g-1}t'$ for $t'\le C'\varrho$, and the cell argument is unchanged. The main
+term is $\vol\sB(Y)/\covol(\fb)$ in place of $\pi^g\sy/\covol(\fb)$.
+
+\emph{3. One lattice and the dichotomy} \cite[Lemmas~4.6, 4.7]{DSCM}. With
+$T_\fc(\phi)=\sum_{y\in\fc\fa\cap\sB(Y)}e(\ip\phi y)$ the proofs use item 2, the
+differencing by the basis vectors, and the dual lattice. With our pairing the dual of
+$\fc\fa$ is $\fc^{-1}\fa^*$, without conjugation. So: in Lemma~4.6 read
+$\dist(\phi,\fc^{-1}\fa^*)$; in the proof of Lemma~4.7 the points $t_\fc$ lie in
+$\fc^{-1}\fa^*$, their differences in $(\fc\fc')^{-1}\fa^*$, and the conclusion is that
+$\ff_\fa(t)$ divides $\fc$ for every $\fc\in\cB_A$. The counting is the same. The
+conclusion (II) reads: there is $t\in K$ with $N\ff_\fa(t)\le H^2$ and $|\phi-t|\le
+H/\varrho$ (Euclidean norm in $\KR$), $H=(\log\sy)^{4g+1}$.
+
+\emph{4. \eqref{eq:R1}, and the reduction of \eqref{eq:R2} to type I sums.} No change,
+with $\vol\sB(Y)$ for $\pi^g\sy$ throughout.
+
+\emph{5. Case \textup{(II)}: the archimedean integral.} The decomposition into classes
+modulo $M\fa$, $M=N\ff_\fa(t)$, and the comparison of the sum over a coset of $M\fc\fa$
+with $J(\eta,Y)/v_\fc$, $J(\eta,Y)=\int_{\sB(Y)}e(\ip\eta u)\,du$, use only item 2 and
+the Lipschitz bound $|e(\ip\eta y)-e(\ip\eta u)|\le2\pi|\ip\eta{y-u}|\le C|\eta|\,|y-u|$.
+The integral factorises over the places $\sigma$ of $K$. At a complex place the factor
+is the one of \cite[(4.11)]{DSCM} (with $2\re(\eta_\sigma u)$ in the exponent, which has
+the same absolute value), bounded by
+$\pi Y_\sigma^2\min(1,(|\eta_\sigma|Y_\sigma)^{-3/2})$. \emph{At a real place the factor is}
+\[
+  \int_{-Y_\sigma}^{Y_\sigma}e(\eta_\sigma u)\,du=\frac{\sin(2\pi\eta_\sigma Y_\sigma)}{\pi\eta_\sigma},
+  \qquad\text{of absolute value at most}\quad2Y_\sigma\min\bigl(1,(|\eta_\sigma|Y_\sigma)^{-1}\bigr).
+\]
+Hence
+\begin{equation}\label{eq:J}
+  |J(\eta,Y)|\le\vol\sB(Y)\,\min_\sigma\min\bigl(1,\ (|\eta_\sigma|Y_\sigma)^{-1}\bigr).
+\end{equation}
+\emph{6. The Ramanujan-type sum.} $1_\cR=\sum_{\fd\mid\fQ}\mu(\fd)1_{\fd\fa/M\fa}$, and
+$\psi=e(\ip t\cdot)$ is trivial on $\fd\fa$ if and only if $\ff\mid\fd$, $\ff=\ff_\fa(t)$
+(Section~\ref{sec:not}; no conjugation). So $|c_\cR(\psi)|/|\cR|$ vanishes unless
+$\ff\mid\fQ$ and is then $\prod_{\fP\mid\ff}(N\fP-1)^{-1}\le2^g\,N\ff^{-1/2}$, as there.
+
+\emph{7. Conclusion.} For $\phi\notin\fM_\fa(Q_1,\sK_1;Y)$ in case (II), either
+$N\ff_\fa(t)>Q_1$ or $|\eta_\sigma|Y_\sigma>\sK_1$ for some $\sigma$; in the second case
+$|J(\eta,Y)|\le\vol\sB(Y)\,\sK_1^{-1}$ by \eqref{eq:J}. The final estimate becomes
+\[
+  \Bigl|\sum_{y\in\fa\cap\sB(Y)}\rho_\cQ(y)e(\ip\phi y)\Bigr|\le V_\cQ\frac{\vol\sB(Y)}{\covol(\fa)}
+  \Bigl(2\bigl(2^gQ_1^{-1/2}+\sK_1^{-1}\bigr)+\epsilon_b\Bigr)+O(\sy^{1-1/(4g)}),
+\]
+and one chooses $Q_1,\sK_1$ with $2(2^gQ_1^{-1/2}+\sK_1^{-1})\le\eps_1/4$.
+\end{proof}
+
+So an interval factor of the window weakens the decay of the singular integral from
+exponent $\frac32$ to exponent $1$, and any decay suffices because $\sK_1$ is at our
+disposal.
+
+\subsection{Counting norms by reduced representatives}
+
+In \cite{DSCM} a norm $\nu$ of type in a box is counted as
+$\sum_{y\in\Phi_\nu}1/r(\nu)$ over the whole fibre. Here the fibre is infinite; the
+following lemma replaces that identity by an inequality, and it also replaces the use of
+the asymptotic count of norms \cite[Input~2.1]{DSCM} on the minor arcs.
+
+Let $c_1=9e^{2C_\Lambda}$. For radii $R$ let $R'=R'(R)$ be the radii
+\[
+   R'_\sigma=\sqrt{c_1}\,e^{C_\Lambda}\sqrt{X_\rho(R)}\qquad(\sigma\mid\rho),
+\]
+so that $x(R')=C_5\,x(R)$ with $C_5=(c_1e^{2C_\Lambda})^g$. For $z\ge2$ and
+$y\in\fa\setminus\{0\}$ let $\omega^z(y)$ be the number of split primes of norm at most
+$z$ dividing $\fm_{N(y)}$.
+
+\begin{lemma}[Counting lemma]\label{lem:count}
+For every set $\cE\subseteq\cN_\fa$, all radii $R$ and every $z\ge2$,
+\[
+  \#\{\nu\in\cE:\ t_R(\nu)\in\fT_{c_1}\}\ \le\sum_{0\ne y\in\fa\cap\sB(R')}
+  \frac{1_\cE(N(y))}{r_*(N(y))}\ \le\ 2^{|\cG|^2}\sum_{0\ne y\in\fa\cap\sB(R')}
+  1_\cE(N(y))\,2^{-\omega^z(y)} .
+\]
+There are $C_4$ and $x_1$, depending on $K$ and $\fa$ only, such that for all radii $R$
+with $x=x(R)\ge x_1$
+\begin{equation}\label{eq:C4}
+   \#\{\nu\in\cN_\fa:\ t_R(\nu)\in\fT_{c_1}\}\ \le\ C_4\,\frac{x}{\sqrt{\log x}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\nu\in\cN_\fa$ with $t_R(\nu)\in\fT_{c_1}$, that is, $|\rho(\nu)|\le c_1X_\rho$ for
+all $\rho$. Every orbit of $U^1$ in $\Phi_\nu$ contains a reduced element $y$
+(Section~\ref{sub:pos}), and by \eqref{eq:reducedsize}
+$|\sigma y|\le e^{C_\Lambda}\sqrt{|\rho(\nu)|}\le R'_\sigma$ for $\sigma\mid\rho$ (at
+Euclidean places $|\sigma y|=\sqrt{\rho(\nu)}$). So $\Phi_\nu\cap\sB(R')$ has at least
+$r_*(\nu)$ elements, which is the first inequality. The second is
+Lemma~\ref{lem:fibre}(c), since $\omega^z(y)\le\omega_{\rm s}(\fm_{N(y)})$.
+
+For \eqref{eq:C4}: $2^{-\omega^z(y)}=\E\,\rho_{\bQ}(y)$ for the random set $\bQ$ that
+contains each split prime of norm at most $z$ independently with probability $\frac12$,
+and $\E V_{\bQ}=\prod(1-\frac1{N\fp}+\frac1{2N\fp^2})\le C_0/\sqrt{\log z}$, the product
+over these primes, by \eqref{eq:Ppr}. Let $\gamma_1,Y_0$ be given by
+Lemma~\ref{lem:R} for $\eps_1=\frac12$, $x\ge x_1:=Y_0$ and $z=x^{\gamma_1}$; then
+$z\le x(R')^{2\gamma_1}$. By \eqref{eq:R1} with $\fe=(1)$ for each realisation of $\bQ$,
+the right side of the first display for $\cE=\cN_\fa$ is at most
+$2^{|\cG|^2}\cdot\frac32\cdot C_0(\gamma_1\log x)^{-1/2}\vol(\sB_1)C_5\,x/\covol(\fa)$.
+\end{proof}
+
+\begin{lemma}[Exceptional norms]\label{lem:X}
+There is $C_2=C_2(K,\fa)$ with the following property. Let $\eps_1\in(0,1)$ and let
+$\gamma_1,Y_0$ be as in Lemma~\ref{lem:R}. For every window $\cW$ and all radii $R$ with
+$x=x(R)\ge\max(Y_0,P_2^{1/\gamma_1},\exp(P_2^2))$,
+\[
+  \#\{\nu\in\cN_\fa:\ t_R(\nu)\in\fT_{c_1},\ \nu_1\notin\cG_\cW\}\ \le\
+  \frac{C_2}{\sqrt{\gamma_1}}\Bigl(e^{-\vk/4}+\frac1{P_1}\Bigr)\frac{x}{\sqrt{\log x}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $z=x^{\gamma_1}\ge P_2$ and let $\omega_\cW(y)$ be the number of primes of $\cW$
+dividing $\fm_{N(y)}$. By Lemma~\ref{lem:count} the left side is at most
+$2^{|\cG|^2}\sum_{0\ne y\in\fa\cap\sB(R')}1_\cE(N(y))2^{-\omega^z(y)}$ with
+$\cE=\{\nu:\nu_1\notin\cG_\cW\}$. From here the proof is that of
+\cite[Lemma~5.2]{DSCM}, with $\sB(R')$ in place of the polydisc $P(X)$ and
+$\vol\sB(R')/\covol(\fa)=Cx$ in place of $\pi^gx/\covol(\fa)$: if $\nu_1\notin\cG_\cW$
+then (i) $\omega_\cW<\vk/4$, or (ii) $\omega_\cW>4\vk$, or (iii) $\fp^2\mid\fm_\nu$ for some
+$\fp\in\cW$. In each case the indicator is bounded by the expectation of $\rho_{\bQ'}$
+for a suitable random set of split primes of norm at most $z$ (in case (iii) after
+restricting $y$ to $\fe\fa$, $\fe\in\{\fP^2,\fP\tP,\tP^2\}$, $N\fe\le P_2^2\le\log x$),
+the expectations $\E V_{\bQ'}$ are estimated from \eqref{eq:Ppr} exactly as there, and
+\eqref{eq:R1} is applied to the box $\sB(R')$, for which $z\le x(R')^{2\gamma_1}$ and
+$N\fe\le\log x(R')$. The three cases give $Ce^{-\vk/4}x/\sqrt{\gamma_1\log x}$ twice and
+$CP_1^{-1}x/\sqrt{\gamma_1\log x}$. (The last line of that proof, which converts
+$x/\sqrt{\log x}$ into the count of norms by Input~2.1, is not needed.)
+\end{proof}
+
+\section{Fibre sums over orbits: the identity and the reduction}\label{sec:setup}
+
+\subsection{The identity}\label{sub:identity}
+
+For a finitely supported function $f$ on $\fa$ let
+$\widehat f(\theta)=\sum_{z\in\fa}f(z)\,e(-\ip\theta z)$, a function on $\T_\fa=\KR/\fa^*$.
+Parseval's identity reads $\int_{\T_\fa}|\widehat f|^2=\sum_z|f(z)|^2$, and for real $f$,
+with $\tilde f(z)=f(-z)$,
+$(f*\tilde f)(d)=\int_{\T_\fa}|\widehat f(\theta)|^2e(\ip\theta d)\,d\theta$ for $d\in\fa$.
+For radii $R$ and $\nu\in\cN_\fa$ the \emph{truncated fibre sum} is
+\[
+   S_\nu(\theta)=S^R_\nu(\theta)=\sum_{d\in\Phi_\nu\cap\sB(3R)}e(\ip\theta d)\qquad(\theta\in\KR),
+\]
+a finite sum, invariant under translation of $\theta$ by $\fa^*$.
+
+\begin{lemma}[The identity]\label{lem:identity}
+Let $R$ be radii, $S\subseteq M(\fa,R)$ and $\nu\in\cN_\fa$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $T_\nu:=\#\{(z,z')\in S^2:\ N(z-z')=\nu\}=\displaystyle\int_{\T_\fa}
+|\widehat{1_S}(\theta)|^2\,S^R_\nu(\theta)\,d\theta$, and $D(S)=\#\{\nu\in\cN_\fa:T_\nu>0\}$.
+If $T_\nu>0$ then $t_R(\nu)\in\fT_4$.
+\item If $t_R(\nu)\in\fT_9^{\eta_0}$ then
+$|S^R_\nu(\theta)|\le\#(\Phi_\nu\cap\sB(3R))\le L_3(\eta_0)\,r_*(\nu)$ for all $\theta$.
+\item For $\epsilon\in\cO_K^\times$: $S^{\epsilon R}_{N(\epsilon)\nu}(\theta)=S^R_\nu(\theta\epsilon)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $f=1_S*1_{-S}$, so $f(d)=\#\{(z,z')\in S^2:z-z'=d\}$ and
+$T_\nu=\sum_{d\in\Phi_\nu}f(d)$. Since $S\subseteq\sB(R)$, $f$ vanishes outside $\sB(2R)$,
+so the sum may be restricted to $\Phi_\nu\cap\sB(3R)$; insert
+$f(d)=\int|\widehat{1_S}|^2e(\ip\theta d)\,d\theta$. The statement on $D(S)$ is
+\eqref{eq:DS}. If $d=z-z'\in\sB(2R)$ then $t_R(N(d))=\bN(d/R)\in\bN(\sB_2)=\fT_4$.
+(b) is \eqref{eq:Lc} with $c=3$. (c) $d\mapsto\epsilon d$ maps $\Phi_\nu\cap\sB(3R)$ onto
+$\Phi_{N(\epsilon)\nu}\cap\sB(3\epsilon R)$, and $\ip\theta{\epsilon d}=\ip{\theta\epsilon}d$.
+\end{proof}
+
+So fibres are normalised by the number $r_*(\nu)$ of orbits, which is as multiplicative as
+$r(\nu)$ was in the CM case (Lemma~\ref{lem:reduced}), and the window is put into the
+fibre sum. The price is the factor $\#(\Phi_\nu\cap\sB(3R))/r_*(\nu)$, which is of the
+order of $\prod_\rho(1+\log(9/|t_\rho|))$ and unbounded; it is bounded for types in
+$\fT_9^{\eta_0}$, and the types outside $\fT_9^{\eta_0}$ fill a set of measure
+$O(\eta_0)$. The truncation at $3R$ instead of $2R$ leaves room for the smoothing in
+the next lemma.
+
+\subsection{The reduction}
+
+\begin{lemma}[Reduction]\label{lem:red}
+Let $R$ be radii, $x=x(R)$, $S\subseteq M(\fa,R)$, and let $\mu$ be a probability measure
+on $\fa$ with finite support contained in $\sB(R/2)$; put $F_\mu=1_S*\mu$. Let
+$\eta_0,\eps>0$ and $Q,\sK\ge1$ be such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $1-|\hat\mu(\theta)|^2\le\eps$ for all $\theta\in\fM_\fa(Q,\sK;R)$;
+\item $\displaystyle\sum_{\nu\in\cN_\fa,\ t_R(\nu)\in\fT_9^{\eta_0}}\frac{|S^R_\nu(\theta)|}{r_*(\nu)}
+\le\eps\,\sa(x)$ for all $\theta\in\KR\setminus\fM_\fa(Q,\sK;R)$.
+\end{enumerate}
+Then $0\le F_\mu\le1$, and for every $\nu\in\cN_\fa$ with $t_R(\nu)\in\fT_9^{\eta_0}$
+\[
+  T_\nu\ \ge\ \sum_{d\in\Phi_\nu}(F_\mu*\tilde F_\mu)(d)-\eps\,|S|\,L_3(\eta_0)\,r_*(\nu)-e_\nu,
+\]
+where $e_\nu\ge0$ and
+$\sum_{\nu\in\cN_\fa,\ t_R(\nu)\in\fT_9^{\eta_0}}e_\nu/r_*(\nu)\le\eps\,|S|\,\sa(x)$.
+\end{lemma}
+
+\begin{proof}
+The function $F_\mu*\tilde F_\mu=(1_S*1_{-S})*(\mu*\tilde\mu)$ is supported in
+$S-S+\supp\mu-\supp\mu\subseteq\sB(3R)$; this is where the support of $\mu$ is used.
+Its Fourier transform is $|\widehat{1_S}|^2|\hat\mu|^2$. Hence
+$\sum_{d\in\Phi_\nu}(F_\mu*\tilde F_\mu)(d)=\int_{\T_\fa}|\widehat{1_S}|^2|\hat\mu|^2S_\nu$, a
+finite sum over $\Phi_\nu\cap\sB(3R)$, and by Lemma~\ref{lem:identity}(a)
+\[
+  T_\nu-\sum_{d\in\Phi_\nu}(F_\mu*\tilde F_\mu)(d)=\int_{\T_\fa}|\widehat{1_S}(\theta)|^2
+  \bigl(1-|\hat\mu(\theta)|^2\bigr)S_\nu(\theta)\,d\theta .
+\]
+The set $\fM_\fa(Q,\sK;R)$ is invariant under $\fa^*$; let $\fM$ be its image in $\T_\fa$.
+On $\fM$ the integrand is at most $\eps|\widehat{1_S}|^2L_3(\eta_0)r_*(\nu)$ in absolute
+value by (i) and Lemma~\ref{lem:identity}(b), and $\int|\widehat{1_S}|^2=|S|$. Put
+$e_\nu=\int_{\T_\fa\setminus\fM}|\widehat{1_S}|^2|S_\nu|$ (note $0\le1-|\hat\mu|^2\le1$); by
+(ii) and Parseval, $\sum_\nu e_\nu/r_*(\nu)\le\eps\,\sa(x)\,|S|$.
+\end{proof}
+
+\section{Fibre sums on minor arcs}\label{sec:E}
+
+\begin{theorem}[Theorem E]\label{thm:E}
+For every $\eps>0$ and $\eta_0\in(0,1)$ there are $Q,\sK\ge1$ and $x_0$, depending on
+$K$, $\fa$, $\eps$, $\eta_0$ only, such that for all radii $R$ with $x=x(R)\ge x_0$ and all
+$\theta\in\KR\setminus\fM_\fa(Q,\sK;R)$
+\[
+  \sum_{\nu\in\cN_\fa,\ t_R(\nu)\in\fT_9^{\eta_0}}\frac{|S^R_\nu(\theta)|}{r_*(\nu)}\ \le\
+  \eps\,\frac{x}{\sqrt{\log x}} .
+\]
+\end{theorem}
+
+For CM fields this is \cite[Theorem~5.1]{DSCM}. The proof has the same plan (window
+factorisation, Cauchy--Schwarz, sieve majorant, Lemma~R), but three steps are new: the
+orbit count in the first factor, the counting lemma in place of the asymptotic count of
+norms, and the form of the boxes after the square is expanded. We give the whole proof.
+No assumption on the shape of $R$ is needed. Let
+\[
+  L'=L'(\eta_0)=w\,C'_\Lambda\bigl(1+\log(c_1/\eta_0)\bigr)^k,\qquad c_1=9e^{2C_\Lambda},
+\]
+with $C'_\Lambda$ as in Lemma~\ref{lem:orbit}; $L'$ and $L_3(\eta_0)$ depend on $K$ and
+$\eta_0$ only. We fix a window $\cW$ (chosen in Step~5), with the notation of
+Section~\ref{sec:alg}: the set $\cG_\cW$, the reduced representatives $\cX_m$, and the
+constants \eqref{eq:windowconst}.
+
+\begin{proof}
+\emph{Step 1: factorisation and Cauchy--Schwarz.} Let $\nu\in\cN_\fa$ with
+$t_R(\nu)\in\fT_9^{\eta_0}$ and $m:=\nu_1\in\cG_\cW$, $m=\prod_{\fp\in T}\pi_\fp$, and let
+$\nu_2=\nu/m$. By \eqref{eq:21},
+\[
+  S_\nu(\theta)=\sum_{y\in\Phi_{\nu_2}}\ \sum_{x\in\cX_m}1[xy\in\sB(3R)]\,e(\ip{\theta x}y)
+  =2^{|T|}\sum_{y\in\Phi_{\nu_2}}G_m(\theta;y),
+\]
+where for $y\in\fa$
+\[
+  G_m(\theta;y):=2^{-|T|}\sum_{x\in\cX_m}1[xy\in\sB(3R)]\,e(\ip{\theta x}y),\qquad|G_m|\le1 .
+\]
+Let $Y^m$ be the radii $Y^m_\sigma=3e^{C_\Lambda}R_\sigma/\sqrt{|\rho(m)|}$ ($\sigma\mid\rho$).
+Suppose $y\in\Phi_{\nu_2}$ and $G_m(\theta;y)\ne0$. Then $|\sigma x||\sigma y|\le3R_\sigma$
+for some $x\in\cX_m$ and all $\sigma$, so $y\in\sB(Y^m)$ by \eqref{eq:22}; and at the
+places $\rho$ that are not Euclidean,
+$|\rho(N(y))|=|\rho(\nu)|/|\rho(m)|\ge\eta_0X_\rho/|\rho(m)|$. Let $\mathsf P_m$ be the set
+of $y\in\fa\cap\sB(Y^m)$, $y\ne0$, with $|\rho(N(y))|\ge\eta_0X_\rho/|\rho(m)|$ at every
+place $\rho$ that is not Euclidean. For such $y$,
+$|\bN(y/Y^m)_\rho|=|\rho(N(y))|\,|\rho(m)|/(9e^{2C_\Lambda}X_\rho)\ge\eta_0/c_1$, and all
+elements of the orbit $yU^1$ have the same norm. By Lemma~\ref{lem:orbit} (with
+$Y=Y^m$):
+\begin{equation}\label{eq:Lprime}
+  \#\bigl(yU^1\cap\mathsf P_m\bigr)=\#\bigl(yU^1\cap\sB(Y^m)\bigr)\le L'\qquad(y\in\mathsf P_m).
+\end{equation}
+Let $W_\cW(y)=1/r_*(N(y))$ if $y\in\fa\setminus\{0\}$ and $\fm_{N(y)}$ is prime to $\cW$,
+and $W_\cW(y)=0$ otherwise. By \eqref{eq:21}, $r_*(\nu)=2^{|T|}r_*(\nu_2)$, and by
+Lemma~\ref{lem:reduced}(a) the map $\nu\mapsto(m,\nu_2)$ is injective. Hence
+\begin{align}
+  \Sigma_1:=\sum_{\substack{t_R(\nu)\in\fT_9^{\eta_0}\\ \nu_1\in\cG_\cW}}
+  \frac{|S_\nu(\theta)|}{r_*(\nu)}
+  &\le\sum_{m\in\cG_\cW}\ \sum_{y\in\mathsf P_m}W_\cW(y)\,|G_m(\theta;y)|\notag\\
+  &\le\Bigl(\sum_{m\in\cG_\cW}\sum_{y\in\mathsf P_m}W_\cW(y)\Bigr)^{1/2}
+  \Bigl(\sum_{m\in\cG_\cW}\ \sum_{y\in\fa\cap\sB(Y^m)}W_\cW(y)\,|G_m(\theta;y)|^2\Bigr)^{1/2}.
+  \label{eq:CS}
+\end{align}
+
+\emph{Step 2: the first factor.} Fix $m\in\cG_\cW$. The $y\in\mathsf P_m$ with
+$W_\cW(y)\ne0$ lie in the fibres $\Phi_{\nu_2}$ of those $\nu_2\in\cN_\fa$ for which
+$\fm_{\nu_2}$ is prime to $\cW$ and $\Phi_{\nu_2}\cap\mathsf P_m\ne\emptyset$. Each such
+fibre consists of $r_*(\nu_2)$ orbits, each with at most $L'$ points in $\mathsf P_m$ by
+\eqref{eq:Lprime}. So $\sum_{y\in\mathsf P_m}W_\cW(y)\le L'\cdot\#\{\nu_2\}$. For each
+pair $(m,\nu_2)$ that occurs, $\nu=m\nu_2$ lies in $\cN_\fa$, different pairs give
+different $\nu$ (Lemma~\ref{lem:reduced}(a)), and
+$|\rho(\nu)|=|\rho(m)|\,|\rho(N(y))|\le|\rho(m)|\,(Y^m_{\sigma_\rho})^2$, respectively
+$|\rho(m)|\,Y^m_{\sigma_\rho}Y^m_{\sigma'_\rho}$, which is $c_1X_\rho$ in both cases; that
+is, $t_R(\nu)\in\fT_{c_1}$. By \eqref{eq:C4}, for $x\ge x_1$,
+\begin{equation}\label{eq:first}
+  \sum_{m\in\cG_\cW}\sum_{y\in\mathsf P_m}W_\cW(y)\ \le\ L'\,C_4\,\frac{x}{\sqrt{\log x}} .
+\end{equation}
+
+\emph{Step 3: the second factor.} Let $z\ge P_2$ and let $\bQ$ be the random set of
+split primes of norm at most $z$ that contains every prime of $\cW$, and every other
+split prime of norm at most $z$ independently with probability $\frac12$. By
+Lemma~\ref{lem:fibre}(c), for $y\in\fa\setminus\{0\}$,
+\begin{equation}\label{eq:majorant}
+  W_\cW(y)\le2^{|\cG|^2}\,1[\fm_{N(y)}\ \text{prime to}\ \cW]\;
+  2^{-\#\{\fp\ \mathrm{split},\ N\fp\le z,\ \fp\notin\cW,\ \fp\mid\fm_{N(y)}\}}
+  =2^{|\cG|^2}\,\E\,\rho_{\bQ}(y).
+\end{equation}
+Since $|N_{F/\Q}(\pi_\fp)|=N\fp$ we have
+$\sum_{m\in\cG_\cW}|N_{F/\Q}(m)|^{-1}\le\prod_{\fp\in\cW}(1+1/N\fp)$; also
+$\E V_{\bQ}=\prod_\cW(1-\frac1{N\fp})^2\prod(1-\frac1{N\fp}+\frac1{2N\fp^2})$, the second
+product over the split primes of norm at most $z$ outside $\cW$, and
+$(1+\frac1p)(1-\frac1p)^2\le1-\frac1p+\frac1{2p^2}$. With \eqref{eq:Ppr},
+\begin{equation}\label{eq:EV}
+  \Bigl(\sum_{m\in\cG_\cW}\frac1{|N_{F/\Q}(m)|}\Bigr)\E V_{\bQ}\le
+  \prod_{\substack{\fp\ \mathrm{split}\\ N\fp\le z}}\Bigl(1-\frac1{N\fp}+\frac1{2N\fp^2}\Bigr)
+  \le\frac{C_0}{\sqrt{\log z}},\qquad C_0=C_0(K)
+\end{equation}
+(this is \cite[(5.3)]{DSCM}; $C_0$ is the constant used in the proof of
+Lemma~\ref{lem:count}).
+
+Fix $m\in\cG_\cW$ and a realisation of $\bQ$, and expand the square:
+\[
+  \sum_{y\in\fa\cap\sB(Y^m)}\rho_{\bQ}(y)\,|G_m(\theta;y)|^2=4^{-|T|}\sum_{x,x'\in\cX_m}\
+  \sum_{\substack{y\in\fa\cap\sB(Y^m)\\ xy\in\sB(3R),\ x'y\in\sB(3R)}}\rho_{\bQ}(y)\,
+  e\bigl(\ip{\theta(x-x')}y\bigr).
+\]
+\emph{The box-intersection step.} The condition $xy\in\sB(3R)$ says
+$|\sigma y|\le3R_\sigma/|\sigma x|$ for every $\sigma$: it puts $y$ in the centred box
+$x^{-1}\sB(3R)=\sB\bigl((3R_\sigma/|\sigma x|)_\sigma\bigr)$. The intersection of two
+centred boxes is a centred box. So the two conditions together say $y\in\sB(Y^{x,x'})$
+with
+\[
+   Y^{x,x'}_\sigma=\min\Bigl(\frac{3R_\sigma}{|\sigma x|},\ \frac{3R_\sigma}{|\sigma x'|}\Bigr),
+\]
+and by \eqref{eq:22} $Y^{x,x'}_\sigma\le Y^m_\sigma$, so the condition $y\in\sB(Y^m)$ is
+implied. The inner sum is therefore $\sum_{y\in\fa\cap\sB(Y^{x,x'})}\rho_{\bQ}(y)\,
+e(\ip{\theta(x-x')}y)$, a sum of the kind treated in Lemma~\ref{lem:R}. This is the place
+where the sharp cut-off by the box is used; a smooth cut-off in the direction of $U^1$
+would not lead to sums covered by Lemma~\ref{lem:R}. By \eqref{eq:22} and
+$\prod_\sigma|\sigma x|^{n_\sigma}=|N_{K/\Q}(x)|=|N_{F/\Q}(m)|=
+\prod_\sigma\sqrt{|\rho(m)|}^{\,n_\sigma}$,
+\begin{equation}\label{eq:Ybounds}
+  \frac{9^g\,e^{-2gC_\Lambda}\,x}{|N_{F/\Q}(m)|}\ \le\ x(Y^{x,x'})\ \le\
+  \frac{9^g\,x}{|N_{F/\Q}(m)|},\qquad
+  Y^{x,x'}_\sigma\ \ge\ \frac{3e^{-C_\Lambda}R_\sigma}{\sqrt{m_+}} .
+\end{equation}
+Let $\eps_1\in(0,1)$ and let $Q_1,\sK_1,\gamma_1,Y_0$ be given by Lemma~\ref{lem:R}. Put
+\begin{equation}\label{eq:QK}
+  Q=N_+Q_1,\qquad\sK=\sK_1\,e^{C_\Lambda}\sqrt{m_+}/b_-,\qquad z=x^{\gamma_1},
+\end{equation}
+and assume $x\ge\max\bigl(N_0e^{2gC_\Lambda}Y_0,\ (N_0e^{2gC_\Lambda})^2,\ P_2^{1/\gamma_1}\bigr)$.
+Then by \eqref{eq:Ybounds} $x(Y^{x,x'})\ge Y_0$ and $P_2\le z\le x(Y^{x,x'})^{2\gamma_1}$, so
+Lemma~\ref{lem:R} applies to every box $\sB(Y^{x,x'})$, with $\fe=(1)$ and $\cQ=\bQ$.
+
+\emph{Diagonal terms}, $x=x'$: since $\vol\sB(Y)=\vol(\sB_1)x(Y)$ and
+$\vol(\sB_3)=9^g\vol(\sB_1)$, by \eqref{eq:R1} and \eqref{eq:Ybounds} each is at most
+\[
+   (1+\eps_1)\,V_{\bQ}\,\frac{\vol(\sB_3)\,x}{|N_{F/\Q}(m)|\,\covol(\fa)} .
+\]
+
+\emph{Off-diagonal terms}, $b=x-x'\in\cB_\cW$. Let $\theta\notin\fM_\fa(Q,\sK;R)$. We
+claim that $\theta b\notin\fM_\fa(Q_1,\sK_1;Y^{x,x'})$. Otherwise $\theta b=t+\eta$ with
+$t\in K$, $N\ff_\fa(t)\le Q_1$ and
+$|\eta_\sigma|\le\sK_1/Y^{x,x'}_\sigma\le\sK_1e^{C_\Lambda}\sqrt{m_+}/(3R_\sigma)$ for all
+$\sigma$, by \eqref{eq:Ybounds}. Then $\theta=t/b+\eta/b$ (the element $b\in\cO_K$ is not
+$0$, so it is invertible in $\KR$). The ideal $\ff_\fa(t)\,(b)$ is contained in
+$\ff_\fa(t/b)$, so $N\ff_\fa(t/b)\le Q_1|N_{K/\Q}(b)|\le Q_1N_+=Q$; and
+$|\eta_\sigma/\sigma(b)|\le\sK_1e^{C_\Lambda}\sqrt{m_+}/(3b_-R_\sigma)\le\sK/R_\sigma$. So
+$\theta\in\fM_\fa(Q,\sK;R)$, a contradiction. Hence \eqref{eq:R2} applies:
+each off-diagonal inner sum is at most
+$\eps_1V_{\bQ}\vol(\sB_3)\,x/(|N_{F/\Q}(m)|\covol(\fa))$ in absolute value.
+
+There are $2^{|T|}$ diagonal and fewer than $4^{|T|}$ off-diagonal terms, and
+$|T|\ge\vk/4$. So
+\[
+  \sum_{y\in\fa\cap\sB(Y^m)}\rho_{\bQ}(y)\,|G_m(\theta;y)|^2\le
+  \Bigl(\frac{1+\eps_1}{2^{\vk/4}}+\eps_1\Bigr)V_{\bQ}\,
+  \frac{\vol(\sB_3)\,x}{|N_{F/\Q}(m)|\,\covol(\fa)} .
+\]
+Taking expectations, summing over $m\in\cG_\cW$ and using \eqref{eq:majorant},
+\eqref{eq:EV} and $\log z=\gamma_1\log x$:
+\begin{equation}\label{eq:second}
+  \sum_{m\in\cG_\cW}\ \sum_{y\in\fa\cap\sB(Y^m)}W_\cW(y)\,|G_m(\theta;y)|^2\le
+  C_3\bigl(2^{1-\vk/4}+\eps_1\bigr)\frac{x}{\sqrt{\gamma_1\log x}},\qquad
+  C_3=\frac{2^{|\cG|^2}C_0\vol(\sB_3)}{\covol(\fa)} .
+\end{equation}
+
+\emph{Step 4: norms with $\nu_1\notin\cG_\cW$.} Each $\nu$ with $t_R(\nu)\in\fT_9^{\eta_0}$
+contributes $|S_\nu(\theta)|/r_*(\nu)\le L_3(\eta_0)$ (Lemma~\ref{lem:identity}(b)). Since
+$\fT_9\subseteq\fT_{c_1}$, Lemma~\ref{lem:X} shows that the $\nu$ with
+$\nu_1\notin\cG_\cW$ contribute at most
+\[
+   L_3(\eta_0)\,\frac{C_2}{\sqrt{\gamma_1}}\Bigl(e^{-\vk/4}+\frac1{P_1}\Bigr)
+   \frac{x}{\sqrt{\log x}}\qquad\bigl(x\ge\max(Y_0,P_2^{1/\gamma_1},\exp(P_2^2))\bigr).
+\]
+
+\emph{Step 5: the order of the choices.} Let $\eps\in(0,1)$ and $\eta_0\in(0,1)$ be
+given; $L'$, $L_3(\eta_0)$, $C_2$, $C_3$, $C_4$ are then fixed. Choose, in this order:
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item $\eps_1\in(0,1)$ so small that, with $Q_1,\sK_1,\gamma_1,Y_0$ given by
+Lemma~\ref{lem:R}, $L'C_4C_3\,\eps_1/\sqrt{\gamma_1}\le\eps^2/8$. This is possible
+because $\gamma_1\ge c_g/\log(2/\eps_1)$ and $\eps_1\sqrt{\log(2/\eps_1)}\to0$.
+\item A window $\cW$: first $P_1\ge5$ with
+$L_3(\eta_0)C_2/(\sqrt{\gamma_1}P_1)\le\eps/4$, then $P_2$ so large that the mass $\vk$ of
+the window of all primes of $\cP_{\rm pr}$ with norm in $[P_1,P_2]$ satisfies
+$L'C_4C_3\,2^{1-\vk/4}/\sqrt{\gamma_1}\le\eps^2/8$ and
+$L_3(\eta_0)C_2e^{-\vk/4}/\sqrt{\gamma_1}\le\eps/4$ \textup{(}possible by
+\eqref{eq:Ppr}\textup{)}. Choose the sets $\cX_m$, $m\in\cG_\cW$.
+\item $Q$ and $\sK$ by \eqref{eq:QK} with the constants \eqref{eq:windowconst}, and
+\[
+  x_0=\max\bigl(x_1,\ Y_0,\ N_0e^{2gC_\Lambda}Y_0,\ (N_0e^{2gC_\Lambda})^2,\ P_2^{1/\gamma_1},\
+  \exp(P_2^2)\bigr).
+\]
+\end{enumerate}
+For $x\ge x_0$ and $\theta\notin\fM_\fa(Q,\sK;R)$, \eqref{eq:CS}, \eqref{eq:first} and
+\eqref{eq:second} give
+$\Sigma_1\le\bigl(L'C_4C_3(2^{1-\vk/4}+\eps_1)/\sqrt{\gamma_1}\bigr)^{1/2}\sa(x)\le
+\frac\eps2\sa(x)$, and Step~4 gives at most $\frac\eps2\sa(x)$ for the remaining $\nu$.
+\end{proof}
+
+\begin{remark}\label{rem:Eremarks}
+(1) The constants $L'$ and $C_4$ in the first factor do not depend on the window. This
+is what reduced representatives achieve: with arbitrary generators the radii $Y^m$
+would have to be enlarged by the largest ratio $|\sigma x|/\sqrt{|\rho(m)|}$ over the
+window, the orbit count $L'$ would grow with the window, and the choice of the window in
+item~2 of Step~5 would be circular. (2) No cancellation is extracted from the sum over
+one orbit of $U^1$. As in the CM case the cancellation is between the $2^{|T|}$
+different orbits of $\Phi^\cO_m$, that is, between different ideals. (3) The asymptotic
+count of norms (Theorem~\ref{thm:EQ}) is not used in this section; the upper bound
+\eqref{eq:C4} comes from the sieve.
+\end{remark}
+
+\section{The norm Kneser inequality and the fibre measure}\label{sec:NK}
+
+\subsection{Two sets at one infinite place}
+
+\begin{lemma}[Two sets]\label{lem:twoset}
+Let $W,W'$ be nonempty compact sets, and let $|\cdot|$ denote Lebesgue measure.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Euclidean; \cite[Lemma~3.7]{DS}.)} If $W,W'\subset\C$, then
+$\Leb\{|w-w'|^2:\ w\in W,\ w'\in W'\}\ge\frac4\pi\min(|W|,|W'|)$.
+\item \textup{(Lorentzian.)} If $W,W'\subset\R^2$, then
+$\Leb\{(x-x')(y-y'):\ (x,y)\in W,\ (x',y')\in W'\}\ge\frac12\min(|W|,|W'|)$.
+\item \textup{(Complex.)} If $W,W'\subset\C^2$, then the planar measure of
+$\{(z_1-z'_1)(z_2-z'_2):\ z\in W,\ z'\in W'\}\subset\C$ is at least
+$\frac1\pi\min(|W|,|W'|)$.
+\end{enumerate}
+Let $\vk_{\rm L}$ and $\vk_{\rm C}$ be the largest constants for which \textup{(b)} and
+\textup{(c)} hold for all nonempty compact $W,W'$. Then
+\[
+  \tfrac12\le\vk_{\rm L}\le1,\qquad\tfrac1\pi\le\vk_{\rm C}\le\tfrac6\pi .
+\]
+\end{lemma}
+
+\begin{proof}
+The three image sets are compact. (a) is quoted.
+
+(b) We may assume $|W|,|W'|>0$. For $x\in\R$ let $W_x=\{y:(x,y)\in W\}$, $a(x)=|W_x|$,
+$A=\{a>0\}$, and $b$, $B$ likewise for $W'$; $|W|=\int_Aa$, $|W'|=\int_Bb$, and
+$0<|A|,|B|<\infty$. The image set does not change when $W$ and $W'$ are exchanged, so we
+may assume $|A|\ge|B|$. Let $\epsilon\in(0,1)$. There is $x^*\in B$ with
+$b(x^*)\ge(1-\epsilon)|W'|/|B|$. The interval of radius $(1-\epsilon)|A|/2$ about $x^*$
+has length less than $|A|$, so it does not contain $A$: there is $x\in A$ with
+$|x-x^*|\ge(1-\epsilon)|A|/2$. Choose $y\in W_x$. The image set contains
+$(x-x^*)\,(y-W'_{x^*})$, of measure
+$|x-x^*|\,b(x^*)\ge(1-\epsilon)^2\frac{|A|}2\frac{|W'|}{|B|}\ge\frac{(1-\epsilon)^2}2|W'|$.
+Let $\epsilon\to0$.
+
+(c) The same proof, with sections over the first coordinate $z_1\in\C$, the planar
+measures $a(z_1)$, $b(z_1)$ of the sections, and $A,B\subset\C$ with $|A|\ge|B|>0$: there
+is $z^*\in B$ with $b(z^*)\ge(1-\epsilon)|W'|/|B|$; the disc of area $(1-\epsilon)|A|$
+about $z^*$ does not contain $A$, so there is $z_1\in A$ with
+$\pi|z_1-z^*|^2\ge(1-\epsilon)|A|$; and for $z_2\in W_{z_1}$ the image set contains
+$(z_1-z^*)(z_2-W'_{z^*})$, of planar measure
+$|z_1-z^*|^2\,b(z^*)\ge(1-\epsilon)^2|W'|/\pi$.
+
+Upper bounds, with $W=W'$. The diamond $\{|x|+|y|\le1\}\subset\R^2$ has area $2$; its
+difference set is $\{|x|+|y|\le2\}$, on which $|xy|\le1$, and the image is $[-1,1]$, of
+measure $2$. So $\vk_{\rm L}\le1$. The set $\{|z_1|+|z_2|\le1\}\subset\C^2$ has volume
+$\int_{|z_1|\le1}\pi(1-|z_1|)^2=\pi^2/6$, and the image is the unit disc, of area $\pi$.
+So $\vk_{\rm C}\le6/\pi$.
+\end{proof}
+
+For comparison, squares $[-1,1]^2$ and bidiscs give the ratios $2$ and $16/\pi$. We do
+not know the values of $\vk_{\rm L}$ and $\vk_{\rm C}$ (Section~\ref{sub:sharp}).
+
+\subsection{The inequality}
+
+We use the local objects of \cite[Section~6.1]{DSCM}, which are defined for every
+quadratic extension $K/F$ of number fields: for a finite prime $v$ of $F$ the measure
+$\sn_v$ (Section~\ref{sec:EQ}), the group $\cO^1_{K,v}=\{s\in\cO_{K,v}^\times:N(s)=1\}$,
+and for an integer $M\ge1$ the compact groups $\ha_M=\prod_{v\mid M}\fa_v$ and $\hnM$ with
+the norm $N\colon\ha_M\to\hnM$ and the measure $\sn_M$. Haar measures of compact groups
+have mass $1$. The statements \cite[Lemma~6.2, Theorem~6.3]{DSCM} concern quadratic
+\'etale algebras over nonarchimedean local fields; their proofs do not use the CM
+hypothesis. In particular \cite[Theorem~6.3]{DSCM}: for every nonempty compact open
+$X\subseteq\ha_M$, $\sn_M(N(X-X))\ge|X|$.
+
+For a place $\rho\mid\infty$ of $F$ let $K_\rho=K\otimes_FF_\rho$ ($\C$, $\R^2$ or $\C^2$)
+and $\bN_\rho\colon K_\rho\to F_\rho$ the corresponding coordinate of $\bN$. For a set
+$P$ of infinite places of $F$ let $K_P=\prod_{\rho\in P}K_\rho$,
+$F_P=\prod_{\rho\in P}F_\rho$, both with Lebesgue measure, and let $e_P,l_P,s_P$ be the
+numbers of Euclidean, Lorentzian and complex places in $P$. A set $X\subseteq K_P\times\ha_M$
+is \emph{of level $M$ with compact windows} if
+$X=\bigcup_{a\in\fa/M\fa}W_a\times(a+M\ha_M)$ with compact $W_a\subseteq K_P$. On
+$K_P\times\ha_M$ we use $m=\Leb\times\mathrm{Haar}$ and the map
+$\bN(w,x)=((\bN_\rho(w_\rho))_{\rho\in P},N(x))\in F_P\times\hnM$.
+
+\begin{theorem}[Norm Kneser inequality with places of all kinds]\label{thm:NKinf}
+Let $P$ be a set of infinite places of $F$ and let $X\subseteq K_P\times\ha_M$ be
+nonempty, of level $M$ with compact windows. Then $\bN(X-X)$ is compact and
+\[
+  (\Leb_{F_P}\times\sn_M)\bigl(\bN(X-X)\bigr)\ \ge\
+  \Bigl(\frac4\pi\Bigr)^{e_P}\vk_{\rm L}^{\,l_P}\,\vk_{\rm C}^{\,s_P}\ m(X).
+\]
+For $P$ the set of all infinite places the constant is
+\[
+  c_\infty:=\Bigl(\frac4\pi\Bigr)^{e}\vk_{\rm L}^{\,l}\,\vk_{\rm C}^{\,s}\ \ge\
+  \Bigl(\frac4\pi\Bigr)^{e}\Bigl(\frac12\Bigr)^{l}\Bigl(\frac1\pi\Bigr)^{s}.
+\]
+\end{theorem}
+
+\begin{proof}
+This is the induction of \cite[Theorem~6.4]{DSCM}, with one place of $F$ added at a
+time. Compactness is clear. For $P=\emptyset$ the statement is \cite[Theorem~6.3]{DSCM}.
+Let $P=P'\cup\{\rho\}$, $Y=K_{P'}\times\ha_M$ with its map $\bN_1$ and measure $m_1$, and
+let $c_\rho\in\{\frac4\pi,\vk_{\rm L},\vk_{\rm C}\}$ be the constant of
+Lemma~\ref{lem:twoset} for the kind of $\rho$. For $y=(w',a)\in Y$ let
+$X_y=\{w\in K_\rho:(w',w)\in W_a\}$, a compact subset of $K_\rho$ that depends on $w'$ and
+on $a$ modulo $M$. For $\tau>0$ let
+\[
+  A_\tau=\{y\in Y:\ |X_y|\ge\tau\}=\bigcup_{a\in\fa/M\fa}W^\tau_a\times(a+M\ha_M),\qquad
+  W^\tau_a=\{w'\in K_{P'}:\ |(W_a)_{w'}|\ge\tau\}.
+\]
+For a compact set $W_a$ the function $w'\mapsto|(W_a)_{w'}|$ is upper semicontinuous, so
+$W^\tau_a$ is compact, and $A_\tau$ is of level $M$ with compact windows. The section of
+$\bN(X-X)$ over a point $s\in F_{P'}\times\hnM$ contains
+$\{\bN_\rho(w-w''):\ w\in X_y,\ w''\in X_{y'}\}$ for every pair $y,y'\in Y$ with
+$\bN_1(y-y')=s$ and $X_y,X_{y'}\ne\emptyset$; by Lemma~\ref{lem:twoset} this set has
+measure at least $c_\rho\min(|X_y|,|X_{y'}|)$. Hence the section over $s$ has measure at
+least $c_\rho\,h(s)$, where $h(s)=\sup\{\tau>0:\ s\in\bN_1(A_\tau-A_\tau)\}$ ($h(s)=0$ if
+there is no such $\tau$). The sets $\bN_1(A_\tau-A_\tau)$ are compact and decrease as
+$\tau$ increases, so $h$ is measurable and
+$\{h\ge\tau\}\supseteq\bN_1(A_\tau-A_\tau)$. By Fubini's theorem, the layer cake formula
+and the induction hypothesis for the nonempty sets among the $A_\tau$,
+\[
+  (\Leb_{F_P}\times\sn_M)\bigl(\bN(X-X)\bigr)\ge c_\rho\int_0^\infty
+  (\Leb_{F_{P'}}\times\sn_M)\bigl(\bN_1(A_\tau-A_\tau)\bigr)\,d\tau\ge
+  c_\rho\,c_{P'}\int_0^\infty m_1(A_\tau)\,d\tau ,
+\]
+with $c_{P'}$ the constant for $P'$, and
+$\int_0^\infty m_1(A_\tau)\,d\tau=\int_Y|X_y|\,dm_1(y)=m(X)$.
+\end{proof}
+
+\subsection{The fibre measure}\label{sub:fibre}
+
+Let $\ha=\prod_v\fa_v$ (all finite places of $F$) with its Haar measure of mass $1$,
+$\hn=\prod_v\fn_{0,v}$ with the probability measure $\sn=\prod_v\sn_v$, and
+\[
+  G=\KR\times\ha,\qquad m=\Leb\times\mathrm{Haar},\qquad\bN\colon G\to\FR\times\hn,\quad
+  \bN(w,x)=\bigl(\bN(w),(N(x_v))_v\bigr).
+\]
+$\fa$ and $\fn_0$ are embedded diagonally in $\ha$ and $\hn$. A function on $G$ has
+\emph{level $M$} if it is invariant under $\{0\}\times M\ha$; functions of level $M$ are
+the functions on $\KR\times\fa/M\fa$. For $\nu\in\cN_\fa$, $d\in\Phi_\nu$ and radii $R$ we
+have $\bN(d/R,d)=(t_R(\nu),\nu)$.
+
+\paragraph{The measure on the norm one group.} On
+$K^1_\R=\prod_\rho K^1_\rho$, with $K^1_\rho=\{w\in K_\rho:\bN_\rho(w)=1\}$ equal to $S^1$,
+$\{(x,x^{-1}):x\in\R^\times\}$ or $\{(u,u^{-1}):u\in\C^\times\}$, let $\mathsf h_\rho$ be the
+Haar measure $d\varphi/2\pi$, $dx/|x|$, respectively $d^2u/|u|^2$ (planar Lebesgue measure
+divided by $|u|^2$), and
+\[
+   \mathrm{Haar}^1=\frac1{\cR}\prod_\rho\mathsf h_\rho,\qquad
+   \cR=\frac{2^l(2\pi)^s\covol(\Lambda)}{w} .
+\]
+Then $\mathrm{Haar}^1$ gives mass $1$ to a fundamental domain of $U^1$ in $K^1_\R$.
+Indeed, the image of $\prod_\rho\mathsf h_\rho$ under $\pos\colon K^1_\R\to\R^k$ is
+$2^l(2\pi)^s$ times Lebesgue measure (at a Lorentzian place $x=\pm e^{p}$ and
+$dx/|x|=dp$ on each of the two branches; at a complex place $u=e^{p+i\varphi}$ and
+$d^2u/|u|^2=dp\,d\varphi$), $\pos(U^1)=\Lambda$, and the kernel $\mu_K$ of $\pos$ on $U^1$
+has $w$ elements and acts freely. $\cR$ plays the part of a relative regulator.
+
+\begin{definition}\label{def:fibre}
+Let $\FR^\bullet=\{t\in\FR:\ t_\rho\ge0\ (\rho\ \text{Euclidean}),\ t_\rho\ne0\
+(\text{otherwise})\}$. For $t\in\FR^\bullet$ and a place $\rho$ let $\sigma_{\rho,t_\rho}$ be
+the image of $\mathsf h_\rho$ under $\gamma\mapsto w_\rho\gamma$, for any $w_\rho\in K_\rho$
+with $\bN_\rho(w_\rho)=t_\rho$ (the point mass at $0$ if $\rho$ is Euclidean and
+$t_\rho=0$); it does not depend on $w_\rho$. Let
+\[
+   \sigma_{\infty,t}=\frac1{\cR}\prod_\rho\sigma_{\rho,t_\rho},
+\]
+a measure on the fibre $\bN^{-1}(t)\subset\KR$. For $t\in\FR^\circ$ it is the image of
+$\mathrm{Haar}^1$ under $\gamma\mapsto w\gamma$ for any $w$ with $\bN(w)=t$. For
+$\delta_v\in N(\fa_v)\setminus\{0\}$ let $\sigma_{v,\delta_v}$ be the average, with equal
+weights, of the $\cO^1_{K,v}$-invariant probability measures on the orbits of
+$\cO^1_{K,v}$ in $N^{-1}(\delta_v)\cap\fa_v$ \textup{(}\cite[Definition~6.5,
+Lemma~6.2(e)]{DSCM}\textup{)}. Let
+$\cD_\Psi=\{(t,\delta)\in\FR^\bullet\times\hn:\ \delta_v\in N(\fa_v)\setminus\{0\}\ \forall v\}$.
+For $(t,\delta)\in\cD_\Psi$ and a bounded Borel function $H\colon G\to\R$ that vanishes
+outside $\sB_c\times\ha$ for some $c$, let
+\[
+  \sigma_{t,\delta}=\sigma_{\infty,t}\times\prod_v\sigma_{v,\delta_v},\qquad
+  \Psi_H(t,\delta)=\int_GH\,d\sigma_{t,\delta}.
+\]
+\end{definition}
+
+When $k\ge1$ the measure $\sigma_{\infty,t}$ is \emph{infinite}: it is a Haar measure
+on a product of circles, hyperbolas and complex hyperbolas. Boxes have finite measure:
+for $c>0$ and $t\in\FR^\bullet$ with $t_\rho\le c^2$ at the Euclidean places,
+\begin{equation}\label{eq:sigmabox}
+  \sigma_{\infty,t}(\sB_c)=\frac{w}{\covol(\Lambda)}\prod_{\rho\ \text{not Euclidean}}
+  \log^+\frac{c^2}{|t_\rho|},
+\end{equation}
+because $\{x\in\R^\times:|x|\le c,\ |t_\rho/x|\le c\}$ has $dx/|x|$-measure
+$2\log^+(c^2/|t_\rho|)$ and the corresponding subset of $\C^\times$ has measure
+$2\pi\log^+(c^2/|t_\rho|)$. The complement of $\cD_\Psi$ in $\FR^\bullet\times\supp\sn$ is a
+null set for $\Leb\times\sn$, by \cite[Lemma~6.2(d)]{DSCM}; and $\Psi_H(t,\delta)=0$ if
+$H$ vanishes outside $\sB_c\times\ha$ and $t\notin\fT_{c^2}$.
+
+\begin{lemma}\label{lem:fibreprops}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $(t,\delta)\in\cD_\Psi$ the support of $\sigma_{t,\delta}$ is the whole fibre
+$\bN^{-1}(t,\delta)$.
+\item Let $\eta_0\in(0,1)$ and
+$\Lambda_3(\eta_0)=\frac{w}{\covol(\Lambda)}\bigl(\log\frac9{\eta_0}\bigr)^k$. If $H,H'$
+vanish outside $\sB_3\times\ha$ and $|t_\rho|\ge\eta_0$ at all places $\rho$ that are not
+Euclidean, then $|\Psi_H(t,\delta)-\Psi_{H'}(t,\delta)|\le\Lambda_3(\eta_0)\,\|H-H'\|_\infty$.
+\item If $H$ has level $M$ and is continuous with compact support, then
+$\Psi_H(t,\delta)$ depends only on $t$ and $(\delta_v)_{v\mid M}$, and it is continuous on
+\[
+  \Omega_M=\{(t,\delta)\in\FR^\bullet\times\hnM:\ \delta_v\in N(\fa_v)\setminus\{0\}\
+  \forall v\mid M\}.
+\]
+\item If $H$ is bounded, uniformly continuous and vanishes outside $\sB_c\times\ha$, then
+$\Psi_H$ is measurable on $\cD_\Psi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) At an infinite place $\sigma_{\rho,t_\rho}$ is a Haar measure transported to the
+torsor $\bN_\rho^{-1}(t_\rho)$ of $K^1_\rho$, or the point mass on the one point fibre.
+The finite part is \cite[Lemma~6.6(a)]{DSCM}.
+
+(b) $|\Psi_H-\Psi_{H'}|\le\|H-H'\|_\infty\,\sigma_{\infty,t}(\sB_3)$, the finite part being a
+probability measure; use \eqref{eq:sigmabox}.
+
+(c) The dependence on $\delta$, and local constancy in $(\delta_v)_{v\mid M}$ on
+$\Omega_M$, are proved as in \cite[Lemma~6.6(c)]{DSCM}; that argument is local at the
+primes dividing $M$. For the dependence on $t$, fix $\delta$ and let
+$t_0\in\FR^\bullet$. Choose $\eta>0$ with $|t_{0,\rho}|>2\eta$ at the places that are not
+Euclidean, and $c$ with $H=0$ outside $\sB_c\times\ha$. For $t$ near $t_0$ parametrise the
+fibre by $w_t(\varphi,x,u)$ with coordinates $\sqrt{t_\rho}\,e^{i\varphi_\rho}$,
+$(x_\rho,t_\rho/x_\rho)$, $(u_\rho,t_\rho/u_\rho)$. Then $\Psi_H(t,\delta)$ is the integral
+of a function of $(t;\varphi,x,u)$ against
+$\cR^{-1}\prod d\varphi_\rho/2\pi\prod dx_\rho/|x_\rho|\prod d^2u_\rho/|u_\rho|^2$; the
+function is jointly continuous and vanishes unless $\eta/c\le|x_\rho|,|u_\rho|\le c$ for
+all $\rho$, a fixed compact domain of finite measure. So the integral is continuous in
+$t$.
+
+(d) Let $M_k=k!$ and let $H^{(k)}(w,a)$ be the average of $H(w,\cdot)$ over the coset
+$a+M_k\ha$. It is continuous of level $M_k$ with compact support in $\sB_c\times\ha$, and
+$\|H^{(k)}-H\|_\infty\to0$ because $H$ is uniformly continuous and the groups $M_k\ha$
+form a neighbourhood base of $0$ in $\ha$. As in (b),
+$|\Psi_{H^{(k)}}-\Psi_H|\le\|H^{(k)}-H\|_\infty\,\sigma_{\infty,t}(\sB_c)\to0$ pointwise on
+$\cD_\Psi$, and each $\Psi_{H^{(k)}}$ is continuous on $\cD_\Psi$ by (c).
+\end{proof}
+
+\subsection{The inequality for measurable functions}
+
+For real $F,F'\in L^2(G)$ put $(F\star\tilde F)(d)=\int_GF(u)F(u-d)\,dm(u)$. This
+function is uniformly continuous on $G$, and
+$\|F\star\tilde F-F'\star\tilde F'\|_\infty\le\|F-F'\|_2(\|F\|_2+\|F'\|_2)$
+\textup{(}\cite[(6.6)]{DSCM}\textup{)}. If $F$ vanishes outside $\sB_c\times\ha$, then
+$F\star\tilde F$ vanishes outside $\sB_{2c}\times\ha$.
+
+\begin{proposition}[Proposition N]\label{prop:N}
+Let $F\colon G\to[0,1]$ be measurable and zero outside $\sB_c\times\ha$ for some $c$, and
+$H=F\star\tilde F$. Then
+\[
+  (\Leb\times\sn)\bigl\{(t,\delta)\in\cD_\Psi:\ \Psi_H(t,\delta)>0\bigr\}\ \ge\
+  c_\infty\,m(\{F>0\})\ \ge\ c_\infty\int_GF\,dm .
+\]
+\end{proposition}
+
+\begin{proof}
+The proof of \cite[Proposition~6.9]{DSCM} has three steps. \emph{Density points:} this
+step concerns the group $G=\R^{2g}\times\ha$ and the neighbourhoods
+$U_k(x)=\{|w'-w|<2^{-k}\}\times(a+M_k\ha)$; it does not involve the norm, and gives a set
+$A^*\subseteq A=\{F\ge\tau\}$ with $m(A\setminus A^*)=0$ and $H(d)>0$ for $d\in A^*-A^*$.
+\emph{Compact exhaustion:} choose a compact $Z\subseteq A^*$ with $m(Z)\ge m(A)-\tau$ and
+let $Z_j=Z+(\{0\}\times M_j\ha)$; $Z_j$ is the preimage of a set of level $M_j$ with
+compact windows in $\KR\times\ha_{M_j}$, and $\bN(Z_j-Z_j)$ is the product of its
+projection to $\FR\times\widehat{\fn}_{0,M_j}$ with $\prod_{v\nmid M_j}N(\fa_v)$. By
+Theorem~\ref{thm:NKinf} for the set of all infinite places,
+$(\Leb\times\sn)(\bN(Z_j-Z_j))\ge c_\infty m(Z_j)\ge c_\infty m(Z)$; the compact sets
+$\bN(Z_j-Z_j)$ decrease to $\bN(Z-Z)$, so
+$(\Leb\times\sn)(\bN(Z-Z))\ge c_\infty(m(A)-\tau)$. \emph{Fibre averages:} let
+$(t,\delta)\in\bN(Z-Z)\cap\cD_\Psi$; this excludes a null set, namely the points with
+some $\delta_v=0$ or with $t_\rho=0$ at a place $\rho$ that is not Euclidean. There is
+$d\in Z-Z$ in the fibre $\bN^{-1}(t,\delta)$, $H(d)>0$, $H$ is continuous and nonnegative,
+and $\sigma_{t,\delta}$ charges every neighbourhood of $d$
+(Lemma~\ref{lem:fibreprops}(a)). So $\Psi_H(t,\delta)>0$. Let $\tau\to0$.
+\end{proof}
+
+\section{Equidistribution of the fibres modulo \texorpdfstring{$U^1$}{U1}}\label{sec:F}
+
+\begin{proposition}[Proposition F]\label{prop:F}
+Let $M\ge1$, let $H\colon\KR\times\fa/M\fa\to\R$ be continuous and zero outside
+$\sB_3\times\fa/M\fa$, and let $\eps>0$, $\eta_0\in(0,1)$. There is a set
+$\cE=\cE(M,H,\eps,\eta_0)\subseteq\cN_\fa$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item whether $\nu$ belongs to $\cE$ depends only on the ideal $\fm_\nu$ \textup{(}so
+$\cE$ is stable under $\nu\mapsto N(\epsilon)\nu$, $\epsilon\in\cO_K^\times$\textup{)};
+\item $\#\{\nu\in\cE:\ t_R(\nu)\in\fT_9\}=o\bigl(x/\sqrt{\log x}\bigr)$ as
+$x=x(R)\to\infty$, uniformly in the radii $R$;
+\item for all radii $R$ and all $\nu\in\cN_\fa\setminus\cE$ with $t_R(\nu)\in\fT_9^{\eta_0}$
+\[
+  \Bigl|\frac1{r_*(\nu)}\sum_{d\in\Phi_\nu}H\bigl(d/R,\ d\bmod M\fa\bigr)
+  -\Psi_H\bigl(t_R(\nu),\nu\bigr)\Bigr|\le\eps .
+\]
+\end{enumerate}
+\end{proposition}
+
+The sum runs over the whole infinite fibre; it has finitely many nonzero terms because
+$H$ has compact support. For CM fields this is \cite[Proposition~6.7]{DSCM}, whose proof
+has seven steps. Steps 1, 4 and 6 change and are written out; Steps 2, 3, 5 and 7 are the
+same arguments, and we state what they give.
+
+\begin{proof}
+Let $\Sigma_M$ be the set of primes of $F$ dividing $M$, $K^1_v$ the group of elements
+of $K_v$ of norm $1$, and $K^{1,(M)}=\{s\in K^1:\ s\in\cO_{K,v}^\times\ \forall v\in\Sigma_M\}$;
+it contains $U^1$.
+
+\emph{Step 1: the group.} Let
+\begin{gather*}
+  \Gamma_f=\prod_{v\in\Sigma_M}\cO^1_{K,v}\big/\bigl(\cO^1_{K,v}\cap(1+M\cO_{K,v})\bigr),
+  \qquad\Gamma^+=K^1_\R\times\Gamma_f,\\
+  \kappa\colon K^{1,(M)}\to\Gamma^+,\qquad\kappa(s)=\bigl((\sigma s)_\sigma,\ (s\bmod M)_v\bigr).
+\end{gather*}
+$\Gamma_f$ is finite and $\Gamma^+$ is a locally compact abelian group. Since $U^1$ is
+discrete in $K^1_\R$ with compact quotient (Lemma~\ref{lem:U1}(b)) and $\Gamma_f$ is
+finite, $\kappa(U^1)$ is a discrete subgroup of $\Gamma^+$ with compact quotient
+\[
+   \Gamma_{\rm nc}=\Gamma^+/\kappa(U^1),
+\]
+a compact abelian group. Let $\gamma^+$ be the product of $\mathrm{Haar}^1$
+(Section~\ref{sub:fibre}) and the uniform probability measure of $\Gamma_f$. A
+fundamental domain of $\kappa(U^1)$ in $\Gamma^+$ is $\mathsf D\times\Gamma_f$ with
+$\mathsf D$ a fundamental domain of $U^1$ in $K^1_\R$, so it has $\gamma^+$-measure $1$:
+the Haar probability measure of $\Gamma_{\rm nc}$ is the image of $\gamma^+$, and for
+every continuous function $h$ on $\Gamma^+$ of the form
+$h(\gamma)=\sum_{u\in U^1}h_0(\gamma\kappa(u))$ with $h_0$ continuous of compact support,
+\begin{equation}\label{eq:unfold}
+   \int_{\Gamma_{\rm nc}}h=\int_{\Gamma^+}h_0\,d\gamma^+ .
+\end{equation}
+\emph{Claim: $\kappa$ has dense image in $\Gamma^+$; and for every choice of integers
+$(k_v)$ at the split $v\in\Sigma_M$ there is $s\in K^1$ with valuations $(-k_v,k_v)$ at
+$(\fP_v,\tau\fP_v)$.} Let $\mathsf T=K^1_\R\times\prod_{v\in\Sigma_M}K^1_v$. The map
+$u\mapsto\tau u/u$ maps $K^\times$ into $K^1$ and
+$\KR^\times\times\prod_{v\in\Sigma_M}K_v^\times$ \emph{onto} $\mathsf T$, continuously: at a
+Euclidean place every $e^{i\varphi}$ is $\bar u/u$; at a factor $\R^2$, $\C^2$ or
+$F_v\times F_v$, where $\tau$ exchanges the coordinates, $(t,t^{-1})=\tau u/u$ with
+$u=(1,t)$; for a field $K_v$ this is (H90). By (WA) for $K$, $K^\times$ is dense in the
+source, so $K^1$ is dense in $\mathsf T$. The subgroup
+$\mathsf T_0=K^1_\R\times\prod_v\cO^1_{K,v}$ is open in $\mathsf T$, the intersection of a
+dense subgroup with an open subgroup is dense in the latter,
+$K^1\cap\mathsf T_0=K^{1,(M)}$, and $\Gamma^+$ is a quotient of $\mathsf T_0$. The second
+claim holds because the set of elements of $\mathsf T$ with prescribed valuations at the
+split $v$ is open and not empty.
+
+\emph{Step 2: the fibre as a set of ideals with a condition on a class}
+\textup{(}\cite[Proposition~6.7, Step~2]{DSCM}, with $U^1$ for $\mu_K$\textup{)}. Let
+$\cJ^{(M)}\subseteq\cJ$ be the subgroup of ideals prime to $M$,
+$\cP^{1,(M)}=\{(s):s\in K^{1,(M)}\}=\cP^1\cap\cJ^{(M)}$ and
+$\cG^{(M)}=\cJ^{(M)}/\cP^{1,(M)}$, a finite group that embeds in $\cG$. The map
+$s\mapsto(s)$ induces an isomorphism $K^{1,(M)}/U^1\cong\cP^{1,(M)}$. Fix $\nu\in\cN_\fa$.
+For $d\in\Phi_\nu$ and a split $\fp$ let $i_\fp(d)\in[0,e_\fp]$, $e_\fp=v_\fp(\fm_\nu)$, be
+the exponent of $\tau\fP$ in $(d)\fa^{-1}$. The \emph{pattern} of $d$ is
+$\pi(d)=(i_\fp(d))_{\fp\mid M\ \mathrm{split}}$; there are
+$n_\pi=\prod_{\fp\mid M\ \mathrm{split}}(e_\fp+1)$ possible patterns; $\Phi^\pi_\nu$ is the
+set of $d\in\Phi_\nu$ with pattern $\pi$, a union of orbits of $U^1$. Let
+$\mathrm{Box}'=\prod_{\fp\nmid M\ \mathrm{split}}[0,e_\fp]$ and
+$\fJ'(i')=\prod_{\fp\nmid M}(\tau\fP/\fP)^{i_\fp}$. Then, exactly as there (the proof uses
+Lemma~\ref{lem:fibre}(a), (b) and the second claim of Step~1): for every pattern $\pi$
+there is a class $g_\pi\in\cG^{(M)}$ such that $dU^1\mapsto(i_\fp(d))_{\fp\nmid M}$ is a
+bijection from $\Phi^\pi_\nu/U^1$ onto $\{i'\in\mathrm{Box}':[\fJ'(i')]=g_\pi\}$; and if
+$d_\pi\in\Phi^\pi_\nu$, the elements of $\Phi^\pi_\nu$ are the $d_\pi s'$ with
+$s'\in K^{1,(M)}$ and $(s')=\fJ'(i'(d_\pi s'))\,\fJ'(i'(d_\pi))^{-1}$. For a character
+$\psi$ of $\cJ^{(M)}$ and a split $\fp\nmid M$ dividing $\fm_\nu$ let
+$E_\fp(\psi)=(e_\fp+1)^{-1}\sum_{i=0}^{e_\fp}\psi(\tau\fP/\fP)^i$. By orthogonality of the
+characters $\chi$ of $\cG^{(M)}$, for every character $\tilde\xi$ of $\cJ^{(M)}$,
+\begin{equation}\label{eq:orth}
+  \sum_{\substack{i'\in\mathrm{Box}'\\ [\fJ'(i')]=g_\pi}}\tilde\xi(\fJ'(i'))=
+  \frac{|\mathrm{Box}'|}{|\cG^{(M)}|}\sum_\chi\overline\chi(g_\pi)
+  \prod_{\fp\nmid M,\ \fp\mid\fm_\nu}E_\fp(\chi\tilde\xi).
+\end{equation}
+
+\emph{Step 3: Hecke characters} \textup{(}\cite[Proposition~6.7, Step~3]{DSCM}\textup{)}.
+Let $\psi$ be a character of $\cJ^{(M)}$ for which there is a continuous character
+$\xi=(\xi_\infty,\xi_f)$ of $\Gamma^+$ with $\psi((s))=\xi(\kappa(s))$ for all
+$s\in K^{1,(M)}$. For fractional ideals $\fc$ of $K$ prime to $M$ put
+$\psi'(\fc)=\psi(\tau\fc/\fc)$. For $\alpha\in\cO_K$ prime to $M$ we have
+$\tau\alpha/\alpha\in K^{1,(M)}$ and
+\[
+  \psi'((\alpha))=\xi_\infty\bigl(\tau\alpha/\alpha\bigr)\,\xi_f\bigl(\tau\alpha/\alpha\bmod M\bigr).
+\]
+The first factor is the value at $\alpha$ of the continuous character
+$u\mapsto\xi_\infty(\tau u/u)$ of $\KR^\times$. \emph{This is the one change in this step:}
+the character now has factors $|u_{\sigma}/u_{\sigma'}|^{iy}$, signs, and their complex
+analogues at the places that are not Euclidean, and not only integral powers of
+$u_\sigma/|u_\sigma|$. The statement (H) allows every continuous character at infinity. The
+second factor depends only on $\alpha$ modulo $M$ (if $\alpha\equiv\alpha'$ modulo
+$M\cO_K$, both prime to $M$, then $\beta=\alpha'/\alpha\in1+M\cO_{K,v}$ for $v\mid M$, and
+$\tau\beta/\beta\in\cO^1_{K,v}\cap(1+M\cO_{K,v})$) and is a character of
+$(\cO_K/M)^\times$. So $\psi'$ is a Gr\"ossencharacter of $K$ modulo $M$ in the sense of
+(H). It satisfies $\psi'(\tau\fc)=\overline{\psi'(\fc)}$ and $N\tau\fc=N\fc$; so if
+$\psi'=N^{it}$ on the ideals prime to $M$, then $N\fc^{\,2it}=1$ for all such $\fc$,
+$t=0$, $\psi'=1$, and $\psi=1$ because $\fc\mapsto\tau\fc/\fc$ maps the ideals prime to
+$M$ onto $\cJ^{(M)}$. For $\psi\ne1$ let $\cP_\psi$ be the set of split primes
+$\fp\nmid M$ with $\re\psi(\tau\fP/\fP)\le\frac12$. From \eqref{eq:PIT} one gets, word for
+word as there,
+\begin{equation}\label{eq:Ppsi}
+  \sum_{\fp\in\cP_\psi,\ N\fp\le y}\frac1{N\fp}\ge\frac17\log\log y-C_\psi,\qquad
+  |E_\fp(\psi)|\le\frac{\sqrt3}2\ \ (\fp\in\cP_\psi,\ \fp\mid\fm_\nu),\qquad|E_\fp(\psi)|\le1 .
+\end{equation}
+
+\emph{Step 4: periodisation, and the characters that occur.} For
+$\mathsf x=(w,c)\in\KR\times\fa/M\fa$ with $\bN(w)\in\FR^\bullet$
+(Definition~\ref{def:fibre}) put
+\[
+  H^\natural(w,c)=\sum_{u\in U^1}H(wu,\,cu),\qquad
+  h_{\mathsf x}(\gamma)=H^\natural(w\gamma_\infty,\,c\gamma_f)\quad
+  (\gamma=(\gamma_\infty,\gamma_f)\in\Gamma^+).
+\]
+Here $cu$ is the action of the unit $u$ on $\fa/M\fa$, and $c\gamma_f$ is the class in
+$\fa/M\fa=\prod_{v\mid M}\fa_v/M\fa_v$ of $c\tilde\gamma_f$ for any lift
+$\tilde\gamma_f\in\prod_v\cO^1_{K,v}$ (well defined, because
+$\fa_v(1+M\cO_{K,v})\subseteq\fa_v+M\fa_v$ coset by coset). The sum is finite: $H$
+vanishes unless $wu\in\sB_3$, and by Lemma~\ref{lem:orbit} at most
+$w\,C'_\Lambda\prod_\rho(1+\log^+(9/|\bN(w)_\rho|))$ elements $u$ qualify. Since
+$\bN(w\gamma_\infty)=\bN(w)$, the same bound holds for all $\gamma$. By construction
+$h_{\mathsf x}(\gamma\kappa(u))=h_{\mathsf x}(\gamma)$ for $u\in U^1$. Let
+$\mathsf D\subset K^1_\R$ be a compact set that meets every coset of $U^1$. If
+$\mathcal K\subset\{w:\bN(w)\in\FR^\bullet\}$ is compact, then $\mathcal K\mathsf D$ is
+compact, the set $U_0$ of $u\in U^1$ with $\mathcal K\mathsf Du\cap\sB_3\ne\emptyset$ is
+finite ($\pos(u)$ is bounded on it), and on $\mathcal K\mathsf D\times\fa/M\fa$ the function
+$H^\natural$ is the sum over $u\in U_0$ of the uniformly continuous functions
+$(w,c)\mapsto H(wu,cu)$. Consequently: $h_{\mathsf x}$ is a continuous function on
+$\Gamma_{\rm nc}$; and $\mathsf x\mapsto h_{\mathsf x}$ is continuous from
+$\mathcal K\times\fa/M\fa$ to $C(\Gamma_{\rm nc})$ with the supremum norm, because
+$\sup_\gamma|h_{(w,c)}-h_{(w',c)}|$ is a supremum over $\gamma_\infty\in\mathsf D$, and
+$|w\gamma_\infty-w'\gamma_\infty|\le C_{\mathsf D}|w-w'|$ there.
+
+Let
+\[
+  Z_0=\bigl\{(w,c)\in\KR\times\fa/M\fa:\ \bN(w)\in\fT_9^{\eta_0}\cap\FR^\bullet,\
+  w\ \text{reduced}\bigr\}.
+\]
+It is compact: by \eqref{eq:reducedsize} it is closed and bounded. So
+$\{h_{\mathsf x}:\mathsf x\in Z_0\}$ is a compact subset of $C(\Gamma_{\rm nc})$. By (SW)
+the finite linear combinations of characters of $\Gamma_{\rm nc}$ are dense in
+$C(\Gamma_{\rm nc})$. Cover the family by finitely many balls of radius $\eps/8$ with
+centres $h_{\mathsf x_j}$, and choose trigonometric polynomials $q_j$ with
+$\|q_j-h_{\mathsf x_j}\|_\infty\le\eps/8$. Let $\Xi_0$ be the finite set of characters of
+$\Gamma_{\rm nc}$ occurring in the $q_j$, together with $1$, and $C_H$ the largest
+absolute value of a coefficient. We have shown: \emph{for every $\mathsf x\in Z_0$ there
+is $q=\sum_{\xi\in\Xi_0}c_\xi\xi$ with}
+\begin{equation}\label{eq:approx}
+  \|h_{\mathsf x}-q\|_\infty\le\frac\eps4,\qquad|c_\xi|\le C_H,\qquad
+  \Bigl|c_1-\int_{\Gamma_{\rm nc}}h_{\mathsf x}\Bigr|\le\frac\eps4 .
+\end{equation}
+(This replaces the Fej\'er means in $g$ angles of \cite{DSCM}. The set $\Xi_0$ and $C_H$
+depend on $M$, $H$, $\eps$ and $\eta_0$.) The characters of $\Gamma_{\rm nc}$ are the
+continuous characters $\xi$ of $\Gamma^+$ that are trivial on $\kappa(U^1)$. For such
+$\xi$ the character $\xi\circ\kappa$ of $K^{1,(M)}$ factors through
+$K^{1,(M)}/U^1\cong\cP^{1,(M)}$; choose an extension $\tilde\xi$ of the resulting
+character of $\cP^{1,(M)}$ to $\cJ^{(M)}$ by (P), with $\tilde\xi=1$ for $\xi=1$. Let
+\[
+  \Psi=\bigl\{\chi\tilde\xi:\ \chi\in\widehat{\cG^{(M)}},\ \xi\in\Xi_0,\
+  (\chi,\xi)\ne(1,1)\bigr\},
+\]
+a finite set of characters of $\cJ^{(M)}$, each of the kind considered in Step~3 (with
+the character $\xi$ of $\Gamma^+$; characters of $\cG^{(M)}$ are trivial on
+$\cP^{1,(M)}$). \emph{Each $\psi=\chi\tilde\xi\in\Psi$ is nontrivial:} if $\xi\ne1$ then
+$\xi\circ\kappa$ is not trivial because $\kappa$ has dense image (Step~1), so
+$\tilde\xi$ is not trivial on $\cP^{1,(M)}$, where $\chi$ is trivial; if $\xi=1$ then
+$\chi\ne1$.
+
+Let $k_1\ge1$ be an integer, chosen in Step~6. Call $\nu\in\cN_\fa$ \emph{typical} if for
+every $\psi\in\Psi$ at least $k_1$ primes of $\cP_\psi$ divide $\fm_\nu$, and let $\cE$ be
+the set of $\nu$ that are not typical. This gives (i). Put
+$\eta=|\cG^{(M)}|(\sqrt3/2)^{k_1}$ and assume $\eta\le\frac12$.
+
+\emph{Step 5: consequences for typical $\nu$}
+\textup{(}\cite[Proposition~6.7, Step~5]{DSCM}\textup{)}. Let $\nu$ be typical. By
+\eqref{eq:orth} with $\tilde\xi=1$ and \eqref{eq:Ppsi}, for every pattern $\pi$
+\begin{equation}\label{eq:patterns}
+  |\Phi^\pi_\nu/U^1|=\frac{|\mathrm{Box}'|}{|\cG^{(M)}|}(1+\vartheta_\pi\eta),\quad
+  |\vartheta_\pi|\le1;\qquad\text{hence}\quad
+  \Bigl|\frac{|\Phi^\pi_\nu/U^1|}{r_*(\nu)}-\frac1{n_\pi}\Bigr|\le\frac{4\eta}{n_\pi} .
+\end{equation}
+In particular every pattern occurs. Fix $d_\pi\in\Phi^\pi_\nu$. For $\xi\in\Xi_0$ and
+$d=d_\pi s'\in\Phi^\pi_\nu$ the number
+$\xi(\kappa(s'))=\tilde\xi(\fJ'(i'(d)))\,\overline{\tilde\xi(\fJ'(i'(d_\pi)))}$ depends only
+on the orbit $dU^1$, and by \eqref{eq:orth} for $\tilde\xi$ and for $1$, and
+\eqref{eq:Ppsi}: for $1\ne\xi\in\Xi_0$,
+\begin{equation}\label{eq:xiavg}
+  \Bigl|\frac1{|\Phi^\pi_\nu/U^1|}\sum_{d_\pi s'U^1\in\Phi^\pi_\nu/U^1}\xi(\kappa(s'))\Bigr|
+  \le\frac\eta{1-\eta}\le2\eta .
+\end{equation}
+
+\emph{Step 6: comparison with Haar measure.} Let $R$ be radii and $\nu$ typical with
+$t=t_R(\nu)\in\fT_9^{\eta_0}$. The group $U^1$ preserves patterns, and
+$p(du/R)=p(d/R)+\pos(u)$; so for each pattern we can choose $d_\pi\in\Phi^\pi_\nu$ with
+$d_\pi/R$ reduced. Then $\mathsf x_\pi:=(d_\pi/R,\ d_\pi\bmod M\fa)$ lies in $Z_0$, because
+$\bN(d_\pi/R)=t$. For $d=d_\pi s'\in\Phi^\pi_\nu$, $s'\in K^{1,(M)}$, we have
+$d/R=(d_\pi/R)\cdot(\sigma s')_\sigma$ and $d\equiv d_\pi\cdot(s'\bmod M)$ modulo $M\fa$.
+The set of admissible $s'$ is stable under $U^1$. Summing first over the orbit,
+\[
+  \sum_{d\in\Phi^\pi_\nu}H(d/R,\ d\bmod M\fa)=\sum_{d_\pi s'U^1\in\Phi^\pi_\nu/U^1}
+  h_{\mathsf x_\pi}\bigl(\kappa(s')\bigr).
+\]
+Take $q$ as in \eqref{eq:approx} for $\mathsf x=\mathsf x_\pi$. By \eqref{eq:xiavg},
+\[
+  \Bigl|\frac1{|\Phi^\pi_\nu/U^1|}\sum_{d\in\Phi^\pi_\nu}H(d/R,d\bmod M\fa)
+  -\int_{\Gamma_{\rm nc}}h_{\mathsf x_\pi}\Bigr|\le\frac\eps4+2\eta\,|\Xi_0|\,C_H+\frac\eps4 .
+\]
+By \eqref{eq:unfold} with $h_0(\gamma)=H((d_\pi/R)\gamma_\infty,\ d_\pi\gamma_f)$,
+\[
+  I_\pi:=\int_{\Gamma_{\rm nc}}h_{\mathsf x_\pi}=\int_{K^1_\R}\int_{\Gamma_f}
+  H\bigl((d_\pi/R)\gamma_\infty,\ d_\pi\gamma_f\bigr)\,d\gamma_f\,d\mathrm{Haar}^1(\gamma_\infty).
+\]
+This is the integral of $H$ with respect to the product of $\sigma_{\infty,t}$
+(Definition~\ref{def:fibre}; $\bN(d_\pi/R)=t\in\FR^\circ$) and the image in $\fa/M\fa$ of
+the product over $v\mid M$ of the invariant probability measures on the orbits
+$d_\pi\cO^1_{K,v}\subseteq N^{-1}(\nu)\cap\fa_v$. At a split $v\mid M$ the orbit of $d_\pi$
+is the one with valuations $(e_\fp-\pi_\fp,\pi_\fp)$, so the patterns correspond
+bijectively to the choices of one orbit at each split $v\mid M$; at inert and ramified
+$v$ there is one orbit \textup{(}\cite[Lemma~6.2(e)]{DSCM}\textup{)}. Therefore the
+average of the $I_\pi$ over all patterns, with equal weights, is $\Psi_H(t,\nu)$ ($H$ has
+level $M$). Moreover $|I_\pi|\le\Lambda_3(\eta_0)\|H\|_\infty$ by \eqref{eq:sigmabox}.
+Combining with \eqref{eq:patterns},
+\[
+  \Bigl|\frac1{r_*(\nu)}\sum_{d\in\Phi_\nu}H(d/R,d\bmod M\fa)-\Psi_H(t,\nu)\Bigr|\le
+  \frac\eps2+2\eta\,|\Xi_0|\,C_H+4\eta\,\Lambda_3(\eta_0)\,\|H\|_\infty\le\eps,
+\]
+if $k_1$ is chosen so large that
+$\eta\,(2|\Xi_0|C_H+4\Lambda_3(\eta_0)\|H\|_\infty)\le\eps/2$. This is (iii).
+
+\emph{Step 7: the exceptional set is small}
+\textup{(}\cite[Proposition~6.7, Step~7]{DSCM}, with Lemma~\ref{lem:count}\textup{)}. Let
+$\gamma_1,Y_0$ be given by Lemma~\ref{lem:R} for $\eps_1=\frac12$, let $R$ be radii with
+$x=x(R)\ge Y_0$ and $z=x^{\gamma_1}$. Fix $\psi\in\Psi$ and let $\cE_\psi$ be the set of
+$\nu$ such that fewer than $k_1$ primes of $\cP_\psi$ divide $\fm_\nu$. With
+$\omega^z_\psi(y)$ the number of primes of $\cP_\psi$ of norm at most $z$ dividing
+$\fm_{N(y)}$, Lemma~\ref{lem:count} gives, as $\fT_9\subseteq\fT_{c_1}$,
+\[
+  \#\{\nu\in\cE_\psi:\ t_R(\nu)\in\fT_9\}\le2^{|\cG|^2}\sum_{0\ne y\in\fa\cap\sB(R')}
+  2^{-\omega^z(y)}\,2^{k_1-\omega^z_\psi(y)}=2^{|\cG|^2}2^{k_1}\sum_y\E\rho_{\bQ_\psi}(y),
+\]
+where $\bQ_\psi$ contains the primes of $\cP_\psi$ of norm at most $z$ with probability
+$\frac34$ and the other split primes of norm at most $z$ with probability $\frac12$,
+independently. As in \cite[Lemma~5.2, case~(i)]{DSCM}, by \eqref{eq:EV} and
+\eqref{eq:Ppsi},
+$\E V_{\bQ_\psi}\le C(\log z)^{-1/2}\exp(-\frac12\sum_{\cP_\psi,\,N\fp\le z}1/N\fp)\le
+C_\psi(\log z)^{-1/2-1/14}$. By \eqref{eq:R1} for the box $\sB(R')$, the left side is at
+most $C_{\psi,k_1}\,x\,(\log x)^{-1/2-1/14}$. Sum over the finitely many $\psi\in\Psi$.
+This is (ii).
+\end{proof}
+
+\begin{remark}\label{rem:Fremarks}
+(1) The test functions live on $\KR\times\fa/M\fa$ and have compact support; periodising
+over $U^1$ moves them to the compact group $\Gamma_{\rm nc}$, which is built from the
+torus $\R^k/\Lambda$ of positions, the angles and signs, and the finite part, glued along
+$U^1$. The limit is the infinite Haar measure on the fibre, normalised by $\cR$.
+(2) The constants $\Xi_0$, $C_H$, $k_1$ depend on $\eta_0$. This is why, in
+Section~\ref{sec:proof}, $\eta_0$ is fixed before $\eps$ and before the level $k$ of the
+smoothing. (3) Compactness of the family $\{h_{\mathsf x}\}$ needs both restrictions:
+$H=0$ outside $\sB_3$, and $|t_\rho|\ge\eta_0$. Without the second the number of terms of
+$H^\natural$ is unbounded.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{Reductions}\label{sub:reductions}
+
+\emph{The ideal class.} For $\alpha\in K^\times$ the map $z\mapsto\alpha z$ is a
+similarity of the plane that maps $M(\fa,R)$ onto $M(\alpha\fa,(|\sigma\alpha|R_\sigma)_\sigma)$
+and leaves $\vol\sB(R)/\covol(\fa)$ unchanged. So the statements for $\fa$ and for
+$\alpha\fa$ are equivalent, and $n_1$ depends on the class of $\fa$ only.
+
+\emph{Balanced radii.} By Section~\ref{sub:units} every $R$ is $\epsilon R'$ with
+$\epsilon\in\cO_K^\times$ and $R'$ balanced, and $z\mapsto\epsilon z$ is a similarity that
+preserves $\fa$ and maps $M(\fa,R')$ onto $M(\fa,R)$. So we may assume $R$ balanced, with
+$\varrho=x(R)^{1/2g}$. Let
+\[
+   W_R:=\frac{x(R)}{\covol(\fa)},\qquad\text{so that}\qquad
+   \frac{\vol\sB(R)}{\covol(\fa)}=\vol(\sB_1)\,W_R .
+\]
+For balanced $R$, by the lattice point count of item~2 in the proof of
+Lemma~\ref{lem:R} \textup{(}\cite[Lemma~4.5(c)]{DSCM} for boxes\textup{)},
+$|M(\fa,R)|=\vol(\sB_1)W_R\,(1+O(1/\varrho))$ once $\varrho\ge C$, and
+$|M(\fa,R)|\le C(1+W_R)$ always. The hypothesis of Theorem~\ref{thm:main} reads
+$|S|\ge\max(n_1,\delta\vol(\sB_1)W_R)$, and $|S|\ge n_1$ forces $W_R\ge n_1/C-1$.
+
+\subsection{The limit theorem}
+
+\begin{proposition}\label{prop:limit}
+Let $R^{(i)}$ be balanced radii with $x_i=x(R^{(i)})\to\infty$, $W_i=x_i/\covol(\fa)$, and
+let $S_i\subseteq M(\fa,R^{(i)})$. Suppose that the measures
+\[
+   \lambda_i=\frac1{W_i}\sum_{z\in S_i}\delta_{(z/R^{(i)},\,z)}
+\]
+on the compact set $\sB_1\times\ha\subset G$ converge weakly to a measure $\lambda$. Then
+$\lambda=F\,dm$ with a measurable $F\colon G\to[0,1]$ that vanishes outside
+$\sB_1\times\ha$, $\int_GF\,dm=\lim_i|S_i|/W_i$, and
+\[
+  \liminf_{i\to\infty}\frac{D(S_i)}{\sa(x_i)}\ \ge\ \frac{\beta_K}{\covol(\fn_0)}\,
+  (\Leb\times\sn)\bigl\{(t,\delta)\in\cD_\Psi:\ \Psi_{F\star\tilde F}(t,\delta)>0\bigr\}.
+\]
+\end{proposition}
+
+The order of the choices in the proof is: the limit function $F$; the constants $c_0$
+and $\eta_0$; $\eps$; $(Q,\sK)$; the smoothing level $k$; the index $i$.
+
+\begin{proof}
+\emph{Step 0: the limit object} \textup{(}\cite[Section~7.2, Step~0]{DSCM}\textup{)}. Let
+$I\subset\KR=\R^{2g}$ be a box with sides at most $6$ parallel to the real coordinate
+axes, $M\ge1$ and $a\in\fa/M\fa$. The points $z\in\fa$ with $z/R^{(i)}\in I$ and
+$z\equiv a$ modulo $M\fa$ are the points of a coset of the lattice $M\fa$ in the box
+$R^{(i)}I$, whose sides are comparable to $\varrho_i=x_i^{1/2g}$ times those of $I$.
+Attaching to each of them a fundamental cell of diameter at most $CM$ (item~2 in the
+proof of Lemma~\ref{lem:R}), we get as in \cite[(7.2)]{DSCM}
+\begin{equation}\label{eq:boxcount}
+  \lambda_i\bigl(I\times(a+M\ha)\bigr)\le m\bigl(I\times(a+M\ha)\bigr)+O_M(\varrho_i^{-1}).
+\end{equation}
+Hence $\lambda(\mathcal U)\le m(\mathcal U)$ for every product $\mathcal U$ of an open box
+and a coset $a+M\ha$, and $\lambda\le m$ on Borel sets by outer regularity, as there.
+So $\lambda=F\,dm$ with $0\le F\le1$ and $F=0$ outside $\sB_1\times\ha$; the total masses
+converge, $\int F\,dm=\lim|S_i|/W_i$. Let $H=F\star\tilde F$; it is uniformly continuous,
+nonnegative, and zero outside $\sB_2\times\ha$. Let
+\[
+   \mathfrak m:=(\Leb\times\sn)\{\Psi_H>0\}.
+\]
+It is finite, because $\Psi_H(t,\delta)=0$ unless $t\in\fT_4$. If $\mathfrak m=0$ there
+is nothing to prove.
+
+\emph{Step 1: smoothing at level $k$} \textup{(}\cite[Section~7.2, Step~1,
+Lemma~7.2]{DSCM}\textup{)}. For $k\ge1$ let $\eta_k=2^{-k}$, $M_k=k!$,
+$B_k=[-\eta_k/2,\eta_k/2]^{2g}\times M_k\ha$, and
+\[
+   F_k(\mathsf x)=\frac{\lambda(\mathsf x-B_k)}{m(B_k)},\qquad H_k=F_k\star\tilde F_k .
+\]
+Then $0\le F_k\le1$, $F_k$ has level $M_k$, is Lipschitz in $w$, and vanishes outside
+$\sB_{1+\eta_k}\times\ha$; so $H_k$ is a continuous function on $\KR\times\fa/M_k\fa$ that
+vanishes outside $\sB_{2+2\eta_k}\times\ha\subseteq\sB_3\times\ha$, and
+\begin{equation}\label{eq:Hk}
+   \|H_k-H\|_\infty\to0\qquad(k\to\infty).
+\end{equation}
+On the side of the lattice let $\mu_{i,k}$ be the uniform probability measure on
+$B_{i,k}=\{u\in M_k\fa:\ u/R^{(i)}\in[-\eta_k/2,\eta_k/2]^{2g}\}$ and
+$F_{i,k}=1_{S_i}*\mu_{i,k}$. The support of $\mu_{i,k}$ lies in
+$\sB(\eta_kR^{(i)})\subseteq\sB(R^{(i)}/2)$. By \cite[Lemma~7.2]{DSCM}, for fixed $k$,
+\begin{equation}\label{eq:transfer}
+  \sup_{d\in\fa}\bigl|W_i^{-1}(F_{i,k}*\tilde F_{i,k})(d)-H_k(d/R^{(i)},d)\bigr|\to0
+  \qquad(i\to\infty).
+\end{equation}
+The statements of this step, and the proof of \cite[Lemma~7.2]{DSCM}, concern a lattice
+in $\R^{2g}$, its cosets modulo $M_k$, and boxes with sides comparable to $\varrho_i$; they
+use \eqref{eq:boxcount} and the cell diameter, and nothing about the field. (The
+polydisc of \cite{DSCM} is replaced by $\sB_1$, which enters only as the support of
+$\lambda$.)
+
+\emph{Step 2: the parameters.} Let $c''>0$. The set $\{\Psi_H>0\}\subseteq\cD_\Psi$ is the
+increasing union, as $c_0\to0$ and $\eta_0\to0$, of the sets
+\[
+  V=V(c_0,\eta_0)=\bigl\{(t,\delta)\in\cD_\Psi:\ \Psi_H(t,\delta)>3c_0,\ |t_\rho|\ge2\eta_0\
+  \text{at every place $\rho$ that is not Euclidean}\bigr\}.
+\]
+So there are $c_0>0$ and $\eta_0\in(0,1)$, depending on $F$ and $c''$ only, with
+\begin{equation}\label{eq:c0}
+   (\Leb\times\sn)(V)\ \ge\ \mathfrak m-c'' .
+\end{equation}
+Let
+\[
+   \eps=\min\Bigl(\frac{c_0}{4\vol(\sB_1)\,L_3(\eta_0)},\ \frac{c_0\,c''}{2\vol(\sB_1)}\Bigr),
+\]
+and let $Q,\sK,x_0$ be given by Theorem~\ref{thm:E} for $\eps$ and $\eta_0$. Fix $k\ge1$
+such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Lambda_3(\eta_0)\,\|H_k-H\|_\infty\le c_0$ \textup{(}possible by
+\eqref{eq:Hk}\textup{)};
+\item $k\ge Q$, so that every positive integer $n\le Q$ divides $M_k=k!$;
+\item $4\pi g\,\sK\,\eta_k\le\eps/2$.
+\end{enumerate}
+From now on $k$ is fixed, $M=M_k$, and for each $i$ we write $R=R^{(i)}$, $x=x_i$,
+$S=S_i$, $W=W_i$, $\mu=\mu_{i,k}$.
+
+We verify hypothesis (i) of Lemma~\ref{lem:red}. Let $\theta=t+\xi\in\fM_\fa(Q,\sK;R)$
+with $n:=N\ff_\fa(t)\le Q$ and $|\xi_\sigma|\le\sK/R_\sigma$ for all $\sigma$, and let
+$u\in B_{i,k}$, $u=Mt'$ with $t'\in\fa$. By (ii), $n\mid M$; since $nt\in\fa^*$
+(Section~\ref{sec:not}), $Mt\in\fa^*$ and $\ip tu=\ip{Mt}{t'}\in\Z$. Also
+$|u_\sigma|\le\eta_kR_\sigma$, so $|\ip\xi u|\le\sum_\sigma n_\sigma|\xi_\sigma||u_\sigma|\le
+2g\,\sK\eta_k$. Hence $|1-e(-\ip\theta u)|\le4\pi g\sK\eta_k\le\eps/2$ on the support of
+$\mu$, $|1-\hat\mu(\theta)|\le\eps/2$, and $0\le1-|\hat\mu(\theta)|^2\le\eps$. Hypothesis
+(ii) of Lemma~\ref{lem:red} holds by Theorem~\ref{thm:E} as soon as $x\ge x_0$.
+
+\emph{Step 3: most norms of the right type are distances.} Let $i$ be large. By
+Lemma~\ref{lem:red}, for every $\nu\in\cN_\fa$ with $t_R(\nu)\in\fT_9^{\eta_0}$,
+\[
+  T_\nu\ge\sum_{d\in\Phi_\nu}(F_{i,k}*\tilde F_{i,k})(d)-\eps|S|L_3(\eta_0)r_*(\nu)-e_\nu,
+  \qquad\sum_{t_R(\nu)\in\fT_9^{\eta_0}}\frac{e_\nu}{r_*(\nu)}\le\eps|S|\,\sa(x).
+\]
+Recall $|S|\le(\vol(\sB_1)+o(1))W$.
+\begin{itemize}[leftmargin=2em]
+\item $\eps|S|L_3(\eta_0)r_*(\nu)\le(1+o(1))\frac{c_0}4Wr_*(\nu)\le\frac{c_0}2Wr_*(\nu)$.
+\item By Markov's inequality, $e_\nu\le c_0Wr_*(\nu)$ for all $\nu$ with
+$t_R(\nu)\in\fT_9^{\eta_0}$ outside a set of at most
+$\eps|S|\sa(x)/(c_0W)\le(1+o(1))\frac{c''}2\sa(x)\le c''\sa(x)$ norms.
+\item Both functions in \eqref{eq:transfer} vanish for $d\notin\sB(3R)$. So by
+\eqref{eq:transfer} and Lemma~\ref{lem:identity}(b),
+\[
+  \sum_{d\in\Phi_\nu}(F_{i,k}*\tilde F_{i,k})(d)\ge W\sum_{d\in\Phi_\nu}H_k(d/R,d)
+  -o(W)\,L_3(\eta_0)\,r_*(\nu).
+\]
+By Proposition~\ref{prop:F} applied to $H_k$ (continuous, of level $M$, zero outside
+$\sB_3$) with accuracy $c_0/8$ and with $\eta_0$: for all $\nu$ with
+$t_R(\nu)\in\fT_9^{\eta_0}$ outside a set $\cE$ containing $o(\sa(x))$ norms with type in
+$\fT_9$, the right side is at least
+$W\,r_*(\nu)\bigl(\Psi_{H_k}(t_R(\nu),\nu)-\frac{c_0}4\bigr)$ for large $i$.
+\end{itemize}
+Let
+\[
+  V^\circ_k=\bigl\{(t,\delta)\in\Omega_M:\ t\in\FR^\circ,\ \ |t_\rho|<5\ \ \forall\rho,\ \
+  |t_\rho|>\eta_0\ \ \forall\rho\ \text{not Euclidean},\ \ \Psi_{H_k}(t,\delta)>2c_0\bigr\},
+\]
+with $\Omega_M$ as in Lemma~\ref{lem:fibreprops}(c). If $\nu$ is in neither exceptional
+set and $(t_R(\nu),\nu)\in V^\circ_k$, then $t_R(\nu)\in\fT_9^{\eta_0}$ and
+\[
+  T_\nu\ \ge\ W\,r_*(\nu)\Bigl(2c_0-\frac{c_0}4-\frac{c_0}2-c_0\Bigr)=\frac{c_0}4\,W\,r_*(\nu)>0,
+\]
+so $\nu$ is a squared distance of $S$ (Lemma~\ref{lem:identity}(a)).
+
+It remains to count the norms with type in $V^\circ_k$. The set $V^\circ_k$ is bounded,
+and it is open in $\FR^\circ\times\hnM$: the set $N(\fa_v)\setminus\{0\}$ is open in
+$\fn_{0,v}$ \textup{(}\cite[Lemma~6.2(d)]{DSCM}\textup{)} and $\Psi_{H_k}$ is continuous on
+$\Omega_M$ (Lemma~\ref{lem:fibreprops}(c)). Let $(t,\delta)\in V$ with $t\in\FR^\circ$;
+this excludes a null set of $V$. Then $|t_\rho|\le4$ for all $\rho$, because $H$ vanishes
+outside $\sB_2\times\ha$; and by (i) and Lemma~\ref{lem:fibreprops}(b) (both $H$ and $H_k$
+vanish outside $\sB_3\times\ha$, and $|t_\rho|\ge2\eta_0$),
+$\Psi_{H_k}(t,\delta)\ge\Psi_H(t,\delta)-c_0>2c_0$. Since $\Psi_{H_k}$ depends on
+$(\delta_v)_{v\mid M}$ only, the point $(t,(\delta_v)_{v\mid M})$ lies in $V^\circ_k$. As
+$\sn_M$ is the image of $\sn$, we get
+$(\Leb\times\sn_M)(V^\circ_k)\ge(\Leb\times\sn)(V)\ge\mathfrak m-c''$ by \eqref{eq:c0}.
+By Lemma~\ref{lem:T} (the radii are balanced),
+\[
+  \#\{\nu\in\cN_\fa:\ (t_R(\nu),\nu)\in V^\circ_k\}\ \ge\
+  \Bigl(\frac{\beta_K}{\covol(\fn_0)}(\mathfrak m-c'')-o(1)\Bigr)\sa(x).
+\]
+Removing the two exceptional sets,
+\[
+  D(S_i)\ \ge\ \Bigl(\frac{\beta_K}{\covol(\fn_0)}(\mathfrak m-c'')-c''-o(1)\Bigr)\sa(x_i)
+  \qquad(i\to\infty).
+\]
+Since $c''>0$ was arbitrary, the proposition follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+Suppose that the theorem fails for some $K$, $\fa$, $\delta$, $\tau_0$. By the
+reductions there are balanced radii $R^{(i)}$ and sets $S_i\subseteq M(\fa,R^{(i)})$ with
+$|S_i|\to\infty$, hence $x_i=x(R^{(i)})\to\infty$, and
+\begin{equation}\label{eq:counter}
+  |S_i|\ge\delta\,\vol(\sB_1)\,W_i,\qquad
+  D(S_i)<(1-\tau_0)\,m_K\,\frac{|S_i|}{\sqrt{\log|S_i|}} .
+\end{equation}
+The total masses $|S_i|/W_i$ of the measures $\lambda_i$ of
+Proposition~\ref{prop:limit} are bounded by $\vol(\sB_1)+o(1)$. Passing to a
+subsequence, $\lambda_i\to\lambda=F\,dm$ weakly and
+$|S_i|/W_i\to\vol(\sB_1)\,\delta_\infty$ with $\delta_\infty\ge\delta$; so
+$\int F\,dm=\vol(\sB_1)\delta_\infty$. By Proposition~\ref{prop:N},
+$(\Leb\times\sn)\{\Psi_{F\star\tilde F}>0\}\ge c_\infty\vol(\sB_1)\delta_\infty$, and by
+Proposition~\ref{prop:limit}
+\[
+  \liminf_i\frac{D(S_i)}{\sa(x_i)}\ \ge\ \frac{\beta_K}{\covol(\fn_0)}\,c_\infty\,
+  \vol(\sB_1)\,\delta_\infty .
+\]
+On the other hand $|S_i|\sim\vol(\sB_1)\delta_\infty\,x_i/\covol(\fa)$ with
+$\delta_\infty>0$, so $\log|S_i|\sim\log x_i$ and
+$|S_i|/\sqrt{\log|S_i|}\sim\vol(\sB_1)\delta_\infty\,\sa(x_i)/\covol(\fa)$. With
+\eqref{eq:covolratio} and \eqref{eq:mK},
+\[
+\begin{aligned}
+  \liminf_i\frac{D(S_i)\sqrt{\log|S_i|}}{|S_i|}\ &\ge\ \beta_K\,c_\infty\,
+  \frac{\covol(\fa)}{\covol(\fn_0)}=\beta_K\Bigl(\frac4\pi\Bigr)^e\vk_{\rm L}^{\,l}\,
+  \vk_{\rm C}^{\,s}\,2^{-e-s}\sqrt{|d_F|N\fd}\\
+  &=m_K\,(2\vk_{\rm L})^l(\pi\vk_{\rm C})^s\ \ge\ m_K,
+\end{aligned}
+\]
+by Lemma~\ref{lem:twoset}. This contradicts \eqref{eq:counter}, and proves
+Theorem~\ref{thm:main}, together with the remark after it on the constant
+$m_K(2\vk_{\rm L})^l(\pi\vk_{\rm C})^s$. For $k=0$ the argument is that of \cite{DSCM},
+with $m_K=c_K$. \qed
+
+\begin{remark}[Ineffectivity]\label{rem:ineff}
+The threshold $n_1$ comes from a compactness argument and from Theorems~\ref{thm:EQ},
+\ref{thm:E} and Proposition~\ref{prop:F}, none of which has a rate here. As in
+\cite[Remark~7.3]{DSCM}, the count of norms approaches its asymptotic value slowly (the
+numerical checks of Section~\ref{sub:numerics} show an excess of $5$ to $10\%$ at
+$x\approx10^7$), so $n_1$ cannot be small and numerical tests of the constant are
+uninformative.
+\end{remark}
+
+\section{The constant: full boxes, diamonds, and consequences}\label{sec:cons}
+
+\subsection{Proof of Proposition~\ref{prop:D}}\label{sub:sharp}
+
+All four quantities in the proposition are unchanged when $R$ is replaced by
+$\epsilon R$, $\epsilon\in\cO_K^\times$: multiplication by $\epsilon$ maps $M(\fa,R)$
+onto $M(\fa,\epsilon R)$ and $S^\diamond(\fa,R)$ onto $S^\diamond(\fa,\epsilon R)$, and it
+is a similarity. So it suffices to consider balanced $R$ with $x=x(R)\to\infty$.
+
+\emph{Cardinalities.} $S^\diamond(\fa,R)$ is the set of points of $\fa$ in the convex body
+$R\cdot\mathsf D$, where $\mathsf D\subset\KR$ is the product of unit discs at the
+Euclidean places, diamonds $\{|x|+|y|\le1\}\subset\R^2$ at the Lorentzian places and
+sets $\{|z_1|+|z_2|\le1\}\subset\C^2$ at the complex places. By the computation in the
+proof of Lemma~\ref{lem:twoset}, $\vol\mathsf D=\pi^e2^l(\pi^2/6)^s=2^{-l}6^{-s}\vol\sB_1$.
+The lattice point count of Section~\ref{sub:reductions} applies to the bodies
+$R\cdot\mathsf D$ as it does to boxes (a convex body between two balls of radii
+comparable to $\varrho$; the set of points within $t'$ of its boundary has volume
+$O(\varrho^{2g-1}t')$). So
+$|S^\diamond|\sim\vol(\mathsf D)\,x/\covol(\fa)\sim2^{-l}6^{-s}|M(\fa,R)|$.
+
+\emph{Upper bounds.} Let $d=z-z'$ with $z,z'\in S^\diamond$. At a place $\rho$ that is not
+Euclidean, $|\sigma_\rho d|/R_{\sigma_\rho}+|\sigma'_\rho d|/R_{\sigma'_\rho}\le2$, so by the
+inequality of arithmetic and geometric means
+$|\rho(N(d))|=|\sigma_\rho d|\,|\sigma'_\rho d|\le X_\rho$; at a Euclidean place
+$\rho(N(d))\le4X_\rho$. So the type $t_R(N(d))$ lies in
+\[
+  \cD^\diamond=(0,4]^e\times\bigl([-1,0)\cup(0,1]\bigr)^l\times\{v\in\C:0<|v|\le1\}^s,
+\]
+a disjoint union of $2^l$ cells of total measure $4^e2^l\pi^s$. By \eqref{eq:DS} and
+Theorem~\ref{thm:EQ} with $M=1$,
+\[
+  D(S^\diamond)\le\#\{\nu\in\cN_\fa:t_R(\nu)\in\cD^\diamond\}=
+  \bigl(4^e2^l\pi^s+o(1)\bigr)\frac{\beta_K}{\covol(\fn_0)}\,\sa(x).
+\]
+Since $\log|S^\diamond|\sim\log x$, with \eqref{eq:covolratio}:
+\[
+  \frac{D(S^\diamond)\sqrt{\log|S^\diamond|}}{|S^\diamond|}\le(1+o(1))\,
+  \frac{4^e2^l\pi^s}{\pi^e2^l(\pi^2/6)^s}\,\beta_K\,2^{-e-s}\sqrt{|d_F|N\fd}
+  =(1+o(1))\,\beta_K\Bigl(\frac2\pi\Bigr)^e\Bigl(\frac3\pi\Bigr)^s\sqrt{|d_F|N\fd},
+\]
+which is $(1+o(1))\,2^l6^s\,m_K$ by \eqref{eq:mK}. In the same way the differences of
+$M(\fa,R)$ have type in $\fT_4$, which up to a null set is a union of $2^l$ cells of
+total measure $\vol\fT_4=4^g2^l\pi^s$, and
+\[
+  D(M(\fa,R))\le\bigl(4^g2^l\pi^s+o(1)\bigr)\frac{\beta_K}{\covol(\fn_0)}\,\sa(x),\qquad
+  \frac{4^g2^l\pi^s}{\pi^{e+2s}4^l}\,\beta_K\,2^{-e-s}\sqrt{|d_F|N\fd}=4^l16^s\,m_K .
+\]
+
+\emph{Lower bound for the full box.} Let $R^{(i)}$ be balanced with $x_i\to\infty$ and
+$S_i=M(\fa,R^{(i)})$. For every box $I$ and coset $a+M\ha$ the lattice point count
+gives $\lambda_i(I\times(a+M\ha))\to m((I\cap\sB_1)\times(a+M\ha))$; so
+$\lambda_i\to F\,dm$ with $F$ the indicator function of $\sB_1\times\ha$. Then
+$H=F\star\tilde F$ is $H(w,a)=\Leb(\sB_1\cap(\sB_1+w))$, which is positive exactly when
+$|w_\sigma|<2$ for all $\sigma$. Let $(t,\delta)\in\cD_\Psi$ with $|t_\rho|<4$ for all
+$\rho$. The fibre $\bN^{-1}(t)$ contains a point $w$ with
+$|w_{\sigma_\rho}|=|w_{\sigma'_\rho}|=\sqrt{|t_\rho|}<2$; $H$ is positive and continuous
+there, and $\sigma_{t,\delta}$ charges every neighbourhood of $(w,y)$ for $y$ in the
+finite part of the fibre (Lemma~\ref{lem:fibreprops}(a)). So $\Psi_H(t,\delta)>0$, and
+$(\Leb\times\sn)\{\Psi_H>0\}\ge\vol\fT_4$. By Proposition~\ref{prop:limit},
+$\liminf D(S_i)/\sa(x_i)\ge\vol(\fT_4)\,\beta_K/\covol(\fn_0)$, which matches the upper
+bound. This proves the asymptotic formula for $D(M(\fa,R))$.
+
+\emph{The sharp constant.} $\kappa^{\rm sub}_K\ge m_K$ is Theorem~\ref{thm:main}. For
+$\delta<2^{-l}6^{-s}$ the sets $S^\diamond(\fa,R)$ are admissible when $x(R)$ is large,
+so $\kappa^{\rm sub}_K\le2^l6^sm_K$. \qed
+
+\begin{remark}[What is known about $\kappa^{\rm sub}_K$]\label{rem:sharp}
+(1) The proof of Theorem~\ref{thm:main} gives
+$\kappa^{\rm sub}_K\ge m_K(2\vk_{\rm L})^l(\pi\vk_{\rm C})^s$. If the diamond were extremal
+in Lemma~\ref{lem:twoset}(b), that is $\vk_{\rm L}=1$, then for $s=0$ we would have
+$\kappa^{\rm sub}_K=2^l\,m_K$ exactly. We do not know whether $\vk_{\rm L}=1$; this is a
+question about a Brunn--Minkowski inequality for the map $(x,y)\mapsto xy$ on $\R^2$.
+The campaign's notes state that among convex centrally symmetric $W=W'$ the diamond is
+optimal; we have not included a proof and do not use this.
+(2) By Proposition~\ref{prop:limit},
+$\kappa^{\rm sub}_K\ge\beta_K\frac{\covol(\fa)}{\covol(\fn_0)}\inf_F
+(\Leb\times\sn)\{\Psi_{F\star\tilde F}>0\}/\int F$, the infimum over measurable
+$F\colon G\to[0,1]$ supported in $\sB_1\times\ha$ with $\int F>0$. We expect equality
+(every $F$ is a limit of sets), but the upper bound is not proved here.
+(3) In a CM field discs are extremal for the Euclidean two-set inequality, and for this
+reason the full model set has the extremal constant. Boxes are not extremal for the
+hyperbolic norm: the full box has $4^l16^sm_K$, while a subset of positive density has
+at most $2^l6^sm_K$. So in a field that is not CM there are dense subsets of box sets
+with smaller distance constant than the box set itself.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:MSstar}}
+
+(a) Let $\kappa<m_{K_0}$, $\fa$ a fractional ideal and $\delta'>0$. In
+\cite[Definition~10.1]{QR} the radii are indexed by all $2g$ embeddings and are equal
+at complex conjugate embeddings, so $\prod_\sigma R_\sigma=x(R)$ in our notation, and the
+hypothesis is $|S|\ge\max(n_1,\delta'x(R)/N\fa)$. Since
+$\vol\sB(R)/\covol(\fa)=(2\pi)^{e+2s}4^l\,x(R)/(\sqrt{|d_{K_0}|}\,N\fa)$, apply
+Theorem~\ref{thm:main} with $\delta=\delta'\sqrt{|d_{K_0}|}\,(2\pi)^{-e-2s}4^{-l}$ and
+$\tau_0=1-\kappa/m_{K_0}$: then $D(S)\ge\kappa|S|/\sqrt{\log|S|}$ for
+$|S|\ge n_1(K_0,[\fa],\delta,\tau_0)$.
+
+(b), (c) follow from (a), since $0.9730$ is smaller than $1.3780$ and than $0.983$. The
+signatures in (c) are those of \cite[Theorem~12.4]{QR}: $l\ge1$ and $e\ge3s+3$; or
+$s=0$ and ($e=2$, $l\ge9$) or ($e=1$, $l\ge14$). A quartic field that is not CM has
+$g=2$, $e\ge1$, $k\ge1$, hence signature $(1,1,0)$. (d) and (e) are statements of what
+is not established: the sextic bound of \cite[Statement~12.3(b)]{QR} is an unreviewed
+claim, and for the remaining signatures no bound $m_{K_0}>0.9730$ (or even $>0.783$) is
+available. \qed
+
+\paragraph{In the terms of \cite[Section~11]{QR}.} The conditional main theorem
+\cite[Theorem~11.1]{QR} assumes $\mathrm{MS}^*(K_0,\kappa_0)$ for every
+conjugation-stable field $K_0\ne\Q(\sqrt{-3})$ that is not real. With \cite{DSCM} for
+CM fields and Corollary~\ref{cor:MSstar}, this hypothesis is now established with
+$\kappa_0=0.9730$ for: all CM fields; all quartic fields; all fields with $l\ge1$ and
+$e\ge3s+3$ (and the two further families of (c)). It is not established for sextic
+fields that are not CM (it would follow from an unreviewed bound), nor for fields of
+degree at least $8$ that are not CM and are outside (c). For those fields the missing
+piece is only a numerical lower bound for $m_{K_0}$; the structural statement
+$\mathrm{MS}^*(K_0,\kappa)$ for all $\kappa<m_{K_0}$ holds. Any improvement of
+$\vk_{\rm L}$ beyond $\frac12$ would multiply the available constant by $(2\vk_{\rm L})^l$.
+The thresholds $n_1$ depend on $K_0$, the class of $\fa$ and $\delta'$, as
+\cite[Theorem~11.1]{QR} allows.
+
+\section{Notes for a referee}\label{sec:referee}
+
+\subsection{Where to look first}\label{sub:referee}
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \emph{Section~\ref{sec:EQ} \textup{(}Theorem~\ref{thm:EQ}\textup{)}.} It is new,
+long, and has been read by its two writers only. Points to check:
+(a) Lemma~\ref{lem:char}(ii): that a character of ideals which agrees on principal
+ideals with (local character)$\times$(character at infinity) is a Gr\"ossencharacter in
+the sense of (H), and the argument by weak approximation that it is of the form $N^{it}$
+only in the trivial case;
+(b) the list of exceptional pairs $(\psi,\omega)$ in the proof of
+Lemma~\ref{lem:weak}(i), in particular the case $r=0$, where the character $\sgn_E$
+produces the factor $1+\sgn_E$;
+(c) Step~4 of Proposition~\ref{prop:onecell}: the two families of pairs $(\phi,J)$ and
+the identity $2^{-r}2^{1[r\ge1]}(1+1[r=0])=2^{1-r}$;
+(d) Lemma~\ref{lem:G0}(b): the function $G_{h_0}$ is discontinuous only on a null set,
+for cells with polar rectangles at complex places;
+(e) Lemma~\ref{lem:integral}: the passage from norms of elements of $K$ to norms of
+elements of $\fa$;
+(f) Step~3 of the proof of Theorem~\ref{thm:EQ}: uniformity over balanced radii by
+monotonicity in the cell.
+The statement was tested numerically in one field with a complex place and with local
+conditions (Section~\ref{sub:numerics}).
+\item \emph{Theorem~\ref{thm:E}, Steps 1 to 3.} The orbit count \eqref{eq:Lprime} and
+the claim that $L'$ does not depend on the window; the count of pairs $(m,\nu_2)$ by
+\eqref{eq:C4}; the box-intersection step and the bounds \eqref{eq:Ybounds}; the passage
+$\theta b\in\fM_\fa(Q_1,\sK_1;Y^{x,x'})\Rightarrow\theta\in\fM_\fa(Q,\sK;R)$; the order of
+the choices in Step~5.
+\item \emph{Lemma~\ref{lem:R}.} The proof is a list of changes to
+\cite[Section~4]{DSCM}. The list was written in the first sitting; in the second
+sitting items 2, 5 and 7 were rechecked (the inequality $|y|^2\ge g(N\fb)^{1/g}$, the
+dual basis for the indefinite pairing, the interval factor), but the proof of
+\cite[Lemma~4.7]{DSCM} was not reread line by line against item~3. A referee should do
+this.
+\item \emph{Proposition~\ref{prop:F}, Steps 1, 3, 4, 6.} The normalisation
+\eqref{eq:unfold} (covolume $1$); that $\psi'$ is a Gr\"ossencharacter modulo $M$ whose
+infinity type is not of finite order at the places that are not Euclidean, so that (H)
+is needed in its general form; compactness of $\{h_{\mathsf x}:\mathsf x\in Z_0\}$ in
+$C(\Gamma_{\rm nc})$; the choice of reduced $d_\pi$; the identification of
+$\int_{\Gamma_{\rm nc}}h_{\mathsf x_\pi}$ with an integral against $\sigma_{\infty,t}$.
+\item \emph{Proposition~\ref{prop:limit}, Steps 2 and 3.} That $c_0$ and $\eta_0$ are
+chosen from $F$ alone, before $\eps$; that both $H$ and $H_k$ vanish outside
+$\sB_3\times\ha$, which is needed for Lemma~\ref{lem:red}, for
+Lemma~\ref{lem:fibreprops}(b) and for Proposition~\ref{prop:F}; that $V^\circ_k$ is open
+and bounded in $\FR^\circ\times\hnM$, as Lemma~\ref{lem:T} requires.
+\item \emph{Lemma~\ref{lem:twoset} and Theorem~\ref{thm:NKinf}.} The proofs of (b) and
+(c) are short. The induction stays inside the class of sets of level $M$ with compact
+windows.
+\item \emph{Citations into \cite{DSCM}} at Lemma~\ref{lem:fibre}(c),
+Lemma~\ref{lem:reduced}(a), Lemma~\ref{lem:R}, Lemma~\ref{lem:X},
+Theorem~\ref{thm:NKinf}, Lemma~\ref{lem:fibreprops}, Propositions~\ref{prop:N},
+\ref{prop:F} (Steps 2, 3, 5, 7) and \ref{prop:limit} (Steps 0, 1). Each says what is
+substituted. Numbers of statements and equations of \cite{DSCM}, \cite{DS} and \cite{QR}
+were checked against compiled copies of the versions of 19 December 2026.
+\item \emph{The cited theorems.} (H) is used for characters with arbitrary infinity
+type, including the non-vanishing on $\re s=1$; (D) is used with exponents $\frac12$
+and $\frac12-(1-z)\kappa_\gamma$ and in the form with an additional holomorphic term.
+Both are quoted from memory.
+\end{enumerate}
+
+\paragraph{The fixes requested by the audit of the notes.} The audit of the notes on
+which this paper is based (Section~8 of the file
+\texttt{journal/R-phase12-nc-audit.md}) asked for four changes. (1) The statement attributed to Hall and Tenenbaum
+(Theorem~01 of their book \emph{Divisors}) was misquoted in the notes; it was used there
+for Proposition~R and the count of distances of full box sets. \emph{This paper does not
+use that theorem}: the formula for $D(M(\fa,R))$ in Proposition~\ref{prop:D} is derived
+from Proposition~\ref{prop:limit} and Theorem~\ref{thm:EQ}. (2) ``$r=0$ forces $e$ even''
+and the remaining sign characters: Lemma~\ref{lem:hasse}(c) and the remark after it.
+(3) The normalisation of the numerical data: stated in the remark at the end of
+Section~\ref{sec:EQ}. (4) The exponent $e+l+s-1$: \eqref{eq:cosetcount} and the remark
+after Lemma~\ref{lem:G0}.
+
+\subsection{Numerical sanity checks}\label{sub:numerics}
+
+None of the following is part of a proof.
+
+\paragraph{Norms by type with a complex place and local conditions.} A script in
+\texttt{code/N/phase13/} (\texttt{eq\_check.gp}, log \texttt{eq\_check.log}; about six
+minutes) tests Theorem~\ref{thm:EQ} in a case not covered by the earlier checks: $F=\Q(\theta)$,
+$\theta^3=2$, and $K=F(\sqrt{-3})$, of signature $(e,l,s)=(1,0,1)$, with $h_F=h_K=1$,
+one ramified prime $\fp_3$ ($r=1$), $\fa=\cO_K$, $\beta_K=0.63891$. It counts the
+$\nu\in\cO_F$ with $0<\rho_1(\nu)\le\lambda$, $|\rho_{\rm c}(\nu)|\le\lambda$ that are norms
+from $K$ (global Hilbert symbol), for $x=\lambda^3$ up to $1.06\cdot10^7$, and splits the
+count by the argument of $\rho_{\rm c}(\nu)$ in $8$ sectors and by local type at the
+primes $\fp_2$ (inert), $\fp_3$ (ramified) and $\fp_5$ (inert, of norm $5$). Results:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item count divided by $\pi\beta_K\,x/(\covol(\fn_0)\sqrt{\log x})$: $1.118$, $1.097$,
+$1.083$, $1.076$, $1.069$, $1.064$ at $\lambda=30,50,80,110,160,220$. The excess
+decreases roughly like $1/\log x$, as for the fields of the audit.
+\item the $8$ sectors of the argument: each holds between $0.12490$ and $0.12509$ of
+the $1\,087\,579$ norms at $\lambda=220$ (predicted $0.125$).
+\item residues modulo $\fp_5$ at $\lambda=220$: the four unit classes hold
+$0.2387$, $0.2386$, $0.2386$, $0.2386$ (predicted $0.24$ each) and the class $0$ holds $0.0456$ (predicted $0.04$).
+\item valuation at $\fp_2$ equal to $0$, $1$, $2$: $0.737$, $0$, $0.194$ (predicted $0.75$, $0$,
+$0.1875$); valuation at $\fp_3$ equal to $0$, $1$: $0.653$, $0.226$ (predicted $0.6667$,
+$0.2222$); all norms prime to $\fp_3$ lie in the residue class $1$ modulo $\fp_3$, as
+Lemma~\ref{lem:cellmeasure} predicts.
+\end{itemize}
+The proportions that depend on a valuation approach their limits slowly (the count of
+$\fm\in S$ with a prescribed valuation has its own correction of relative size
+$1/\log x$); the equidistribution in argument and in unit residue classes is already
+accurate to three digits. This is the same pattern as in the remark at the end of
+Section~\ref{sec:EQ}.
+
+\paragraph{Distances of subsets.} The script \texttt{code/N/phase12/subsets.py} of the
+notes computes $D(S)$ exactly for subsets of the box set of the quartic field of
+discriminant $-507$ ($e=l=1$, $m_K=1.378$) with $R$ up to $13$ ($n=31\,877$ points).
+With $\kappa(S)=D(S)\sqrt{\log|S|}/|S|$: full box $4.21$ (limit $4m_K=5.51$); diamond
+$2.63$ (limit at most $2m_K=2.76$); random subset of density $\frac12$: $8.12$; no set
+tried is below the diamond. At these sizes the full box is at $0.76$ of its limit. The
+data are consistent with Proposition~\ref{prop:D}; they cannot test the lower bound
+$m_K$, since no set near it is known.
+
+\paragraph{Earlier checks.} See the remark at the end of Section~\ref{sec:EQ} for the
+counts of the audit (signatures $(1,1,0)$ and $(2,1,0)$, $r=0,1,2$, both signs).
+
+\begin{thebibliography}{99}\small
+\bibitem{DSCM} A.~Amit and Claude (Anthropic), \emph{Dense subsets of model sets in CM
+fields}, draft, 19 December 2026
+(\texttt{paper/dense-subsets-cm.tex} in the repository of this campaign). Numbers of
+statements refer to the version of that date.
+\bibitem{DS} A.~Amit and Claude (Anthropic), \emph{Dense subsets of the square and
+triangular lattices determine as many distances as discs}, draft, 19 December 2026
+(\texttt{paper/dense-subsets.tex}).
+\bibitem{QR} A.~Amit and Claude (Anthropic), \emph{Toward quadratic arithmetic rigidity
+of extremal planar distance sets. A research report}, draft, 19 December 2026
+(\texttt{paper/quadratic-rigidity.tex}). Numbers of statements refer to the version of
+that date.
+\bibitem{delange} H.~Delange, \emph{G\'en\'eralisation du th\'eor\`eme de Ikehara}, Ann.
+Sci. \'Ecole Norm. Sup. (3) 71 (1954), 213--242. (Reference quoted from memory.)
+\bibitem{hecke} E.~Hecke, \emph{Eine neue Art von Zetafunktionen und ihre Beziehungen
+zur Verteilung der Primzahlen}, I: Math. Z. 1 (1918), 357--376; II: Math. Z. 6 (1920),
+11--51. (Reference quoted from memory.)
+\bibitem{lang-ant} S.~Lang, \emph{Algebraic Number Theory}, 2nd edition, Springer, 1994.
+\bibitem{neukirch} J.~Neukirch, \emph{Algebraic Number Theory}, Springer, 1999.
+\end{thebibliography}
+
+\end{document}

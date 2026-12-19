@@ -1,0 +1,8 @@
+[0;31m  ***   Warning: new stack size = 3000000000 (2861.023 Mbytes).[0m
+new min [72.38446111178136034, 1125] x^4 - 30*x^2 + 45
+new min [60.44093789042757622, 2048] x^4 - 4*x^2 + 2
+new min [52.78036920786226304, 122825] x^4 - 170*x^2 + 425
+fields: 45007  min rigorous Psi bound: 52.78036920786226304  time ms 194568
+number of fields with bound >= 10,15,20,...,45: [45007, 45007, 45007, 45007, 45007, 45007, 45007, 45007]
+fields with bound < 40: 0
+tail: for d >= X, Psi >= max_sigma d^(1-sigma/2)*pref = 16.38291502441116950

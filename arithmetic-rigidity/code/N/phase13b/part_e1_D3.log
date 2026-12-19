@@ -1,0 +1,12 @@
+  (1,3) plus: N=1 cells=1  S=min S(C)=2.4810 at cell (0,) m=1.0051 M=['0.5341']
+  (1,3) all: N=1 cells=1  S=min S(C)=1.4340 at cell (0,) m=0.5109 M=['0.3214']
+1  3 N=1 D=3 | Reg1 >= 0.63635 | m_K^2 >= 0.4289 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: False  0.6127: False
+  (1,4) plus: N=1 cells=1  S=min S(C)=3.4973 at cell (0,) m=1.0245 M=['0.6005']
+  (1,4) all: N=1 cells=1  S=min S(C)=1.9468 at cell (0,) m=0.5148 M=['0.3405']
+1  4 N=1 D=3 | Reg1 >= 0.77916 | m_K^2 >= 0.5015 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: False  0.6127: False
+  (1,5) plus: N=1 cells=1  S=min S(C)=4.5435 at cell (0,) m=1.0634 M=['0.7736']
+  (1,5) all: N=1 cells=1  S=min S(C)=2.4630 at cell (0,) m=0.5171 M=['0.3509']
+1  5 N=1 D=3 | Reg1 >= 1.00845 | m_K^2 >= 0.6198 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: False  0.6127: True
+  (1,6) plus: N=1 cells=1  S=min S(C)=5.6084 at cell (0,) m=1.0660 M=['0.7879']
+  (1,6) all: N=1 cells=1  S=min S(C)=2.9799 at cell (0,) m=0.5174 M=['0.3546']
+1  6 N=1 D=3 | Reg1 >= 1.35070 | m_K^2 >= 0.7928 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: False  0.6127: True

@@ -1,0 +1,10 @@
+  (2,4) plus: N=1 cells=1  S=min S(C)=2.9608 at cell (0, 0) m=0.9730 M=['0.4655', '0.4655']
+2  4 N=1 D=1 special=b | Reg1 >= 0.40024 | m_K^2 >= 1.2529 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True
+  (2,5) plus: N=1 cells=1  S=min S(C)=3.9606 at cell (0, 0) m=0.9955 M=['0.5084', '0.5084']
+2  5 N=1 D=1 special=b | Reg1 >= 0.50761 | m_K^2 >= 1.5174 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True
+  (2,6) plus: N=1 cells=1  S=min S(C)=4.9621 at cell (0, 0) m=1.0051 M=['0.5341', '0.5341']
+2  6 N=1 D=1 special=b | Reg1 >= 0.64790 | m_K^2 >= 1.8494 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True
+  (2,7) plus: N=1 cells=1  S=min S(C)=5.9686 at cell (0, 0) m=1.0157 M=['0.5708', '0.5708']
+2  7 N=1 D=1 special=b | Reg1 >= 0.83660 | m_K^2 >= 2.2804 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True
+  (2,8) plus: N=1 cells=1  S=min S(C)=6.9946 at cell (0, 0) m=1.0245 M=['0.6005', '0.6005']
+2  8 N=1 D=1 special=b | Reg1 >= 1.11012 | m_K^2 >= 2.8896 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True
