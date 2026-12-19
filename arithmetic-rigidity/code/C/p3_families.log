@@ -1,0 +1,160 @@
+
+=== lattice Zi, ambient disc radius R = 60 ===
+  disc (the model set M itself)                              n=  11289 D=   3846  D sqrt(log n)/n = 1.0407  ratio to disc of same n: 0.999
+  sub-disc radius R/2                                        n=   2821 D=   1058  D sqrt(log n)/n = 1.0571  ratio to disc of same n: 1.000
+  off-centre sub-disc radius R/2                             n=   2821 D=   1058  D sqrt(log n)/n = 1.0571  ratio to disc of same n: 1.000
+  ideal (1+i): a+b even                                      n=   5649 D=   2012  D sqrt(log n)/n = 1.0469  ratio to disc of same n: 0.998
+  ideal (2+i): a+2b = 0 mod 5                                n=   2249 D=    857  D sqrt(log n)/n = 1.0586  ratio to disc of same n: 0.999
+  ideal (3): a=b=0 mod 3                                     n=   1257 D=    501  D sqrt(log n)/n = 1.0647  ratio to disc of same n: 0.999
+  ideal (5): a=b=0 mod 5                                     n=    441 D=    193  D sqrt(log n)/n = 1.0799  ratio to disc of same n: 1.000
+  ideal (2+i)(3+2i): norm 65                                 n=    177 D=     83  D sqrt(log n)/n = 1.0669  ratio to disc of same n: 0.973
+  non-ideal sublattice Z+2iZ (order of conductor 2)          n=   5641 D=   2889  D sqrt(log n)/n = 1.5052  ratio to disc of same n: 1.435
+  non-ideal sublattice Z+3iZ                                 n=   3757 D=   2171  D sqrt(log n)/n = 1.6579  ratio to disc of same n: 1.574
+  non-ideal sublattice Z+5iZ                                 n=   2241 D=   1681  D sqrt(log n)/n = 2.0835  ratio to disc of same n: 1.966
+  union of two cosets of (2+i): a+2b in {0,1} mod 5          n=   4509 D=   3836  D sqrt(log n)/n = 2.4677  ratio to disc of same n: 2.347
+  union of ideals (2+i) and (2-i)                            n=   4057 D=   3783  D sqrt(log n)/n = 2.6877  ratio to disc of same n: 2.553
+  N(z) = 0 mod 5                                             n=   4057 D=   3783  D sqrt(log n)/n = 2.6877  ratio to disc of same n: 2.553
+  N(z) = 1 mod 4 or 0 mod 4 (a+b odd or both even)           n=   8461 D=   3840  D sqrt(log n)/n = 1.3648  ratio to disc of same n: 1.307
+  N(z) a nonzero square mod 5                                n=   3600 D=   3781  D sqrt(log n)/n = 3.0055  ratio to disc of same n: 2.851
+  N(z) a square mod 13                                       n=   6461 D=   3832  D sqrt(log n)/n = 1.7568  ratio to disc of same n: 1.678
+  a = b mod 5 (line through 0 in F_5^2, not an ideal)        n=   2257 D=   1681  D sqrt(log n)/n = 2.0696  ratio to disc of same n: 1.953
+  a in {0,1} mod 4, b in {0,1} mod 4 (2x2 blocks)            n=   2816 D=   2165  D sqrt(log n)/n = 2.1668  ratio to disc of same n: 2.050
+  a in {0,1,2} mod 6 (stripes)                               n=   5631 D=   3716  D sqrt(log n)/n = 1.9393  ratio to disc of same n: 1.849
+  square window |x|,|y| <= R/sqrt2                           n=   7225 D=   2691  D sqrt(log n)/n = 1.1102  ratio to disc of same n: 1.062
+  regular hexagon window (inradius 0.9R/1.04)                n=   9299 D=   3481  D sqrt(log n)/n = 1.1316  ratio to disc of same n: 1.084
+  ellipse semi-axes R, R/2                                   n=   5641 D=   3029  D sqrt(log n)/n = 1.5781  ratio to disc of same n: 1.505
+  half disc y >= 0                                           n=   5705 D=   3393  D sqrt(log n)/n = 1.7491  ratio to disc of same n: 1.668
+  strip |y| <= R/10                                          n=   1549 D=   1412  D sqrt(log n)/n = 2.4705  ratio to disc of same n: 2.322
+  strip |y| <= 2                                             n=    597 D=    586  D sqrt(log n)/n = 2.4816  ratio to disc of same n: 2.309
+  annulus 0.7R <= |z| <= R                                   n=   5768 D=   3846  D sqrt(log n)/n = 1.9622  ratio to disc of same n: 1.871
+  annulus 0.95R <= |z| <= R                                  n=   1104 D=   3846  D sqrt(log n)/n = 9.2214  ratio to disc of same n: 8.642
+  thin annulus R-1 <= |z| <= R (points near a circle)        n=    380 D=   3723  D sqrt(log n)/n = 23.8786  ratio to disc of same n: 22.048
+  two discs radius R/3 centred at +-(2R/3,0)                 n=   2514 D=   2640  D sqrt(log n)/n = 2.9384  ratio to disc of same n: 2.776
+  sector 0 <= arg <= pi/3                                    n=   1913 D=   1063  D sqrt(log n)/n = 1.5275  ratio to disc of same n: 1.439
+  random subset, density 1/2                                 n=   5635 D=   3844  D sqrt(log n)/n = 2.0048  ratio to disc of same n: 1.912
+  random subset, density 1/10                                n=   1181 D=   3764  D sqrt(log n)/n = 8.4769  ratio to disc of same n: 7.949
+  Bohr set ||sqrt2 a + sqrt5 b|| < 1/8 (density 1/4)         n=   2819 D=   3634  D sqrt(log n)/n = 3.6334  ratio to disc of same n: 3.437
+  periodic stripes of width 0.185R (period 0.37R)            n=   5705 D=   3830  D sqrt(log n)/n = 1.9744  ratio to disc of same n: 1.883
+  sumset 5Z[i] + {0,1}                                       n=    882 D=    915  D sqrt(log n)/n = 2.7017  ratio to disc of same n: 2.527
+  sumset 5Z[i] + {0,1,2}                                     n=   1323 D=   1642  D sqrt(log n)/n = 3.3274  ratio to disc of same n: 3.123
+  sumset 5Z[i] + {0,1,i,1+i}                                 n=   1764 D=   1637  D sqrt(log n)/n = 2.5373  ratio to disc of same n: 2.388
+  sumset 5Z[i] + {0, 2+i} (inside the ideal (2+i))           n=    882 D=    850  D sqrt(log n)/n = 2.5098  ratio to disc of same n: 2.347
+  z with omega(N z) >= 3 (many prime factors)                n=   3240 D=   3806  D sqrt(log n)/n = 3.3398  ratio to disc of same n: 3.165
+  z with omega(N z) <= 1 (prime powers: 'lattice primes')    n=   2232 D=   3042  D sqrt(log n)/n = 3.7845  ratio to disc of same n: 3.571
+
+=== lattice Zi, ambient disc radius R = 240 ===
+  disc (the model set M itself)                              n= 180917 D=  53127  D sqrt(log n)/n = 1.0217  ratio to disc of same n: 1.000
+  sub-disc radius R/2                                        n=  45225 D=  14230  D sqrt(log n)/n = 1.0302  ratio to disc of same n: 1.000
+  off-centre sub-disc radius R/2                             n=  45225 D=  14230  D sqrt(log n)/n = 1.0302  ratio to disc of same n: 1.000
+  ideal (1+i): a+b even                                      n=  90469 D=  27462  D sqrt(log n)/n = 1.0255  ratio to disc of same n: 1.000
+  ideal (2+i): a+2b = 0 mod 5                                n=  36185 D=  11519  D sqrt(log n)/n = 1.0314  ratio to disc of same n: 1.000
+  ideal (3): a=b=0 mod 3                                     n=  20081 D=   6614  D sqrt(log n)/n = 1.0367  ratio to disc of same n: 1.000
+  ideal (5): a=b=0 mod 5                                     n=   7213 D=   2531  D sqrt(log n)/n = 1.0459  ratio to disc of same n: 1.000
+  ideal (2+i)(3+2i): norm 65                                 n=   2785 D=   1041  D sqrt(log n)/n = 1.0527  ratio to disc of same n: 0.996
+  non-ideal sublattice Z+2iZ (order of conductor 2)          n=  90449 D=  39889  D sqrt(log n)/n = 1.4898  ratio to disc of same n: 1.452
+  non-ideal sublattice Z+3iZ                                 n=  60285 D=  29872  D sqrt(log n)/n = 1.6439  ratio to disc of same n: 1.598
+  non-ideal sublattice Z+5iZ                                 n=  36141 D=  23315  D sqrt(log n)/n = 2.0899  ratio to disc of same n: 2.026
+  union of two cosets of (2+i): a+2b in {0,1} mod 5          n=  72368 D=  53114  D sqrt(log n)/n = 2.4551  ratio to disc of same n: 2.390
+  union of ideals (2+i) and (2-i)                            n=  65157 D=  53018  D sqrt(log n)/n = 2.7091  ratio to disc of same n: 2.635
+  N(z) = 0 mod 5                                             n=  65157 D=  53018  D sqrt(log n)/n = 2.7091  ratio to disc of same n: 2.635
+  N(z) = 1 mod 4 or 0 mod 4 (a+b odd or both even)           n= 135673 D=  53109  D sqrt(log n)/n = 1.3457  ratio to disc of same n: 1.315
+  N(z) a nonzero square mod 5                                n=  57856 D=  52980  D sqrt(log n)/n = 3.0324  ratio to disc of same n: 2.947
+  N(z) a square mod 13                                       n= 103853 D=  53088  D sqrt(log n)/n = 1.7373  ratio to disc of same n: 1.695
+  a = b mod 5 (line through 0 in F_5^2, not an ideal)        n=  36165 D=  23310  D sqrt(log n)/n = 2.0882  ratio to disc of same n: 2.024
+  a in {0,1} mod 4, b in {0,1} mod 4 (2x2 blocks)            n=  45200 D=  29905  D sqrt(log n)/n = 2.1661  ratio to disc of same n: 2.102
+  a in {0,1,2} mod 6 (stripes)                               n=  90437 D=  51471  D sqrt(log n)/n = 1.9227  ratio to disc of same n: 1.874
+  square window |x|,|y| <= R/sqrt2                           n= 114921 D=  37405  D sqrt(log n)/n = 1.1110  ratio to disc of same n: 1.085
+  regular hexagon window (inradius 0.9R/1.04)                n= 149483 D=  48378  D sqrt(log n)/n = 1.1171  ratio to disc of same n: 1.092
+  ellipse semi-axes R, R/2                                   n=  90449 D=  42383  D sqrt(log n)/n = 1.5830  ratio to disc of same n: 1.543
+  half disc y >= 0                                           n=  90699 D=  47036  D sqrt(log n)/n = 1.7522  ratio to disc of same n: 1.708
+  strip |y| <= R/10                                          n=  23461 D=  20108  D sqrt(log n)/n = 2.7189  ratio to disc of same n: 2.627
+  strip |y| <= 2                                             n=   2397 D=   2386  D sqrt(log n)/n = 2.7768  ratio to disc of same n: 2.622
+  annulus 0.7R <= |z| <= R                                   n=  92288 D=  53127  D sqrt(log n)/n = 1.9465  ratio to disc of same n: 1.898
+  annulus 0.95R <= |z| <= R                                  n=  17668 D=  53127  D sqrt(log n)/n = 9.4034  ratio to disc of same n: 9.063
+  thin annulus R-1 <= |z| <= R (points near a circle)        n=   1548 D=  51860  D sqrt(log n)/n = 90.7923  ratio to disc of same n: 85.341
+  two discs radius R/3 centred at +-(2R/3,0)                 n=  40162 D=  37490  D sqrt(log n)/n = 3.0393  ratio to disc of same n: 2.948
+  sector 0 <= arg <= pi/3                                    n=  30277 D=  14241  D sqrt(log n)/n = 1.5109  ratio to disc of same n: 1.463
+  random subset, density 1/2                                 n=  90386 D=  53122  D sqrt(log n)/n = 1.9854  ratio to disc of same n: 1.935
+  random subset, density 1/10                                n=  18035 D=  52989  D sqrt(log n)/n = 9.1978  ratio to disc of same n: 8.866
+  Bohr set ||sqrt2 a + sqrt5 b|| < 1/8 (density 1/4)         n=  45255 D=  51186  D sqrt(log n)/n = 3.7033  ratio to disc of same n: 3.594
+  periodic stripes of width 0.185R (period 0.37R)            n=  90516 D=  52991  D sqrt(log n)/n = 1.9778  ratio to disc of same n: 1.928
+  sumset 5Z[i] + {0,1}                                       n=  14426 D=  12876  D sqrt(log n)/n = 2.7621  ratio to disc of same n: 2.657
+  sumset 5Z[i] + {0,1,2}                                     n=  21639 D=  23240  D sqrt(log n)/n = 3.3932  ratio to disc of same n: 3.276
+  sumset 5Z[i] + {0,1,i,1+i}                                 n=  28852 D=  23226  D sqrt(log n)/n = 2.5798  ratio to disc of same n: 2.497
+  sumset 5Z[i] + {0, 2+i} (inside the ideal (2+i))           n=  14426 D=  11515  D sqrt(log n)/n = 2.4702  ratio to disc of same n: 2.376
+  z with omega(N z) >= 3 (many prime factors)                n=  81216 D=  53082  D sqrt(log n)/n = 2.1975  ratio to disc of same n: 2.141
+  z with omega(N z) <= 1 (prime powers: 'lattice primes')    n=  23892 D=  40959  D sqrt(log n)/n = 5.4432  ratio to disc of same n: 5.260
+
+=== lattice Zw, ambient disc radius R = 60 ===
+  disc (the model set M itself)                              n=  13057 D=   3219  D sqrt(log n)/n = 0.7590  ratio to disc of same n: 0.999
+  sub-disc radius R/2                                        n=   3259 D=    884  D sqrt(log n)/n = 0.7715  ratio to disc of same n: 0.998
+  off-centre sub-disc radius R/2                             n=   3256 D=    886  D sqrt(log n)/n = 0.7739  ratio to disc of same n: 1.001
+  ideal (sqrt-3): a-b = 0 mod 3                              n=   4345 D=   1155  D sqrt(log n)/n = 0.7694  ratio to disc of same n: 0.999
+  ideal (2): a=b=0 mod 2                                     n=   3259 D=    884  D sqrt(log n)/n = 0.7715  ratio to disc of same n: 0.998
+  ideal of norm 7: a+3b... (a-2b) = 0 mod 7                  n=   1879 D=    532  D sqrt(log n)/n = 0.7774  ratio to disc of same n: 1.002
+  ideal of norm 91                                           n=    151 D=     53  D sqrt(log n)/n = 0.7862  ratio to disc of same n: 0.986
+  non-ideal sublattice Z+2wZ                                 n=   6525 D=   3214  D sqrt(log n)/n = 1.4598  ratio to disc of same n: 1.906
+  non-ideal sublattice Z+3wZ                                 n=   4363 D=   2484  D sqrt(log n)/n = 1.6482  ratio to disc of same n: 2.140
+  Z[sqrt-3] (index 2): b even... a+b*w with b even           n=   6525 D=   3214  D sqrt(log n)/n = 1.4598  ratio to disc of same n: 1.906
+  union of two cosets mod (sqrt-3)                           n=   8701 D=   3218  D sqrt(log n)/n = 1.1139  ratio to disc of same n: 1.460
+  union of two ideals of norm 7                              n=   3493 D=   3176  D sqrt(log n)/n = 2.5971  ratio to disc of same n: 3.362
+  N(z) = 0 mod 7                                             n=   3493 D=   3176  D sqrt(log n)/n = 2.5971  ratio to disc of same n: 3.362
+  N(z) = 1 mod 3                                             n=   8712 D=   3211  D sqrt(log n)/n = 1.1102  ratio to disc of same n: 1.455
+  N(z) in {0,1} mod 3 ... all; N(z) a nonzero square mod 7   n=   4752 D=   3170  D sqrt(log n)/n = 1.9410  ratio to disc of same n: 2.523
+  honeycomb: a-b != 0 mod 3                                  n=   8712 D=   3211  D sqrt(log n)/n = 1.1102  ratio to disc of same n: 1.455
+  kagome: not (a,b both odd)                                 n=   9791 D=   3219  D sqrt(log n)/n = 0.9966  ratio to disc of same n: 1.308
+  stripes a in {0,1,2} mod 6                                 n=   6534 D=   3218  D sqrt(log n)/n = 1.4597  ratio to disc of same n: 1.906
+  square window |x|,|y| <= R/sqrt2                           n=   8197 D=   2659  D sqrt(log n)/n = 0.9738  ratio to disc of same n: 1.275
+  regular hexagon window (inradius 0.9R/1.04)                n=  10623 D=   2752  D sqrt(log n)/n = 0.7888  ratio to disc of same n: 1.036
+  ellipse semi-axes R, R/2                                   n=   6539 D=   2797  D sqrt(log n)/n = 1.2678  ratio to disc of same n: 1.655
+  half disc y >= 0                                           n=   6589 D=   3035  D sqrt(log n)/n = 1.3659  ratio to disc of same n: 1.783
+  strip |y| <= R/10                                          n=   1555 D=   1374  D sqrt(log n)/n = 2.3954  ratio to disc of same n: 3.078
+  strip |y| <= 2                                             n=    599 D=    582  D sqrt(log n)/n = 2.4571  ratio to disc of same n: 3.122
+  annulus 0.7R <= |z| <= R                                   n=   6666 D=   3219  D sqrt(log n)/n = 1.4329  ratio to disc of same n: 1.871
+  annulus 0.95R <= |z| <= R                                  n=   1288 D=   3219  D sqrt(log n)/n = 6.6879  ratio to disc of same n: 8.573
+  thin annulus R-1 <= |z| <= R (points near a circle)        n=    432 D=   3219  D sqrt(log n)/n = 18.3559  ratio to disc of same n: 23.231
+  two discs radius R/3 centred at +-(2R/3,0)                 n=   2918 D=   2711  D sqrt(log n)/n = 2.6243  ratio to disc of same n: 3.393
+  sector 0 <= arg <= pi/3                                    n=   2237 D=    890  D sqrt(log n)/n = 1.1049  ratio to disc of same n: 1.426
+  random subset, density 1/2                                 n=   6569 D=   3219  D sqrt(log n)/n = 1.4528  ratio to disc of same n: 1.897
+  random subset, density 1/10                                n=   1272 D=   3177  D sqrt(log n)/n = 6.6778  ratio to disc of same n: 8.559
+  Bohr set ||sqrt2 a + sqrt5 b|| < 1/8 (density 1/4)         n=   3267 D=   3190  D sqrt(log n)/n = 2.7775  ratio to disc of same n: 3.594
+  periodic stripes of width 0.185R (period 0.37R)            n=   6589 D=   3213  D sqrt(log n)/n = 1.4460  ratio to disc of same n: 1.888
+  z with omega(N z) >= 3 (many prime factors)                n=   3006 D=   3183  D sqrt(log n)/n = 2.9965  ratio to disc of same n: 3.875
+  z with omega(N z) <= 1 (prime powers: 'lattice primes')    n=   3288 D=   3161  D sqrt(log n)/n = 2.7358  ratio to disc of same n: 3.540
+
+=== lattice Zw, ambient disc radius R = 240 ===
+  disc (the model set M itself)                              n= 208933 D=  44417  D sqrt(log n)/n = 0.7441  ratio to disc of same n: 1.000
+  sub-disc radius R/2                                        n=  52219 D=  11889  D sqrt(log n)/n = 0.7504  ratio to disc of same n: 0.999
+  off-centre sub-disc radius R/2                             n=  52220 D=  11899  D sqrt(log n)/n = 0.7510  ratio to disc of same n: 1.000
+  ideal (sqrt-3): a-b = 0 mod 3                              n=  69613 D=  15620  D sqrt(log n)/n = 0.7493  ratio to disc of same n: 1.000
+  ideal (2): a=b=0 mod 2                                     n=  52219 D=  11889  D sqrt(log n)/n = 0.7504  ratio to disc of same n: 0.999
+  ideal of norm 7: a+3b... (a-2b) = 0 mod 7                  n=  29845 D=   7011  D sqrt(log n)/n = 0.7541  ratio to disc of same n: 1.000
+  ideal of norm 91                                           n=   2287 D=    639  D sqrt(log n)/n = 0.7771  ratio to disc of same n: 1.003
+  non-ideal sublattice Z+2wZ                                 n= 104457 D=  44404  D sqrt(log n)/n = 1.4451  ratio to disc of same n: 1.934
+  non-ideal sublattice Z+3wZ                                 n=  69673 D=  34325  D sqrt(log n)/n = 1.6452  ratio to disc of same n: 2.196
+  Z[sqrt-3] (index 2): b even... a+b*w with b even           n= 104457 D=  44404  D sqrt(log n)/n = 1.4451  ratio to disc of same n: 1.934
+  union of two cosets mod (sqrt-3)                           n= 139273 D=  44413  D sqrt(log n)/n = 1.0975  ratio to disc of same n: 1.472
+  union of two ideals of norm 7                              n=  55423 D=  44247  D sqrt(log n)/n = 2.6385  ratio to disc of same n: 3.515
+  N(z) = 0 mod 7                                             n=  55423 D=  44247  D sqrt(log n)/n = 2.6385  ratio to disc of same n: 3.515
+  N(z) = 1 mod 3                                             n= 139320 D=  44400  D sqrt(log n)/n = 1.0968  ratio to disc of same n: 1.471
+  N(z) in {0,1} mod 3 ... all; N(z) a nonzero square mod 7   n=  76752 D=  44348  D sqrt(log n)/n = 1.9379  ratio to disc of same n: 2.588
+  honeycomb: a-b != 0 mod 3                                  n= 139320 D=  44400  D sqrt(log n)/n = 1.0968  ratio to disc of same n: 1.471
+  kagome: not (a,b both odd)                                 n= 156695 D=  44417  D sqrt(log n)/n = 0.9804  ratio to disc of same n: 1.316
+  stripes a in {0,1,2} mod 6                                 n= 104471 D=  44417  D sqrt(log n)/n = 1.4453  ratio to disc of same n: 1.934
+  square window |x|,|y| <= R/sqrt2                           n= 132745 D=  37440  D sqrt(log n)/n = 0.9687  ratio to disc of same n: 1.299
+  regular hexagon window (inradius 0.9R/1.04)                n= 172083 D=  38145  D sqrt(log n)/n = 0.7697  ratio to disc of same n: 1.033
+  ellipse semi-axes R, R/2                                   n= 104479 D=  38798  D sqrt(log n)/n = 1.2624  ratio to disc of same n: 1.690
+  half disc y >= 0                                           n= 104707 D=  41881  D sqrt(log n)/n = 1.3599  ratio to disc of same n: 1.820
+  strip |y| <= R/10                                          n=  26351 D=  21257  D sqrt(log n)/n = 2.5737  ratio to disc of same n: 3.408
+  strip |y| <= 2                                             n=   2399 D=   2382  D sqrt(log n)/n = 2.7700  ratio to disc of same n: 3.577
+  annulus 0.7R <= |z| <= R                                   n= 106614 D=  44417  D sqrt(log n)/n = 1.4175  ratio to disc of same n: 1.898
+  annulus 0.95R <= |z| <= R                                  n=  20356 D=  44417  D sqrt(log n)/n = 6.8729  ratio to disc of same n: 9.079
+  thin annulus R-1 <= |z| <= R (points near a circle)        n=   1794 D=  44417  D sqrt(log n)/n = 67.7691  ratio to disc of same n: 87.263
+  two discs radius R/3 centred at +-(2R/3,0)                 n=  46466 D=  37788  D sqrt(log n)/n = 2.6659  ratio to disc of same n: 3.547
+  sector 0 <= arg <= pi/3                                    n=  35063 D=  11905  D sqrt(log n)/n = 1.0984  ratio to disc of same n: 1.458
+  random subset, density 1/2                                 n= 104322 D=  44416  D sqrt(log n)/n = 1.4473  ratio to disc of same n: 1.937
+  random subset, density 1/10                                n=  20670 D=  44326  D sqrt(log n)/n = 6.7598  ratio to disc of same n: 8.931
+  Bohr set ||sqrt2 a + sqrt5 b|| < 1/8 (density 1/4)         n=  52241 D=  44259  D sqrt(log n)/n = 2.7924  ratio to disc of same n: 3.719
+  periodic stripes of width 0.185R (period 0.37R)            n= 104420 D=  44364  D sqrt(log n)/n = 1.4443  ratio to disc of same n: 1.933
+  z with omega(N z) >= 3 (many prime factors)                n=  81072 D=  44384  D sqrt(log n)/n = 1.8406  ratio to disc of same n: 2.459
+  z with omega(N z) <= 1 (prime powers: 'lattice primes')    n=  35772 D=  44127  D sqrt(log n)/n = 3.9943  ratio to disc of same n: 5.303

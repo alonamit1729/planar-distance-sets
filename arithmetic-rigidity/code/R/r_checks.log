@@ -1,0 +1,8 @@
+zeta12 R=40 r=1: criterion count 2846   (D_box = 2846)
+zeta12 R=80 r=1: criterion count 10498   (D_box = 10498)
+zeta5  R=40 r=1: criterion count 3535   (D_box = 3535)
+zeta5  R=80 r=1: criterion count 13064   (D_box = 13064)
+min lambda(1-tau)/tau^1.5 on grid = 1.00000000000000000000000000000
+quartic bound: 153 fields, min L = 1.38190385706626813552503220211 at d=73
+max L(1,chi_d)/(log(d)/2+1), d<=20000: 0.720718156418048965985477467187 at d=8089
+tail at 500: 1.09342659841014581588697894618

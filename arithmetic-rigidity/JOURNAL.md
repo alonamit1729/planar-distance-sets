@@ -101,3 +101,22 @@ beats 0.7045 (or 1).
     needed for degree >= 4 (room of a factor 2.2); theta about 0.724 for Q(i) versus Q(sqrt-3).
   - Plan for phase 3: finish Document 1 (fold in the audits), independent final read, review copy;
     audit Theorem B2 and the c_K results; complete the rigorous proof of the c_K formula.
+- 19 Dec 01:15 UTC. **Phase 3 done** (notes: `journal/R-phase3-*.md`, `journal/C-phase3-subsets.md`; Document 1
+  revised, 41 pages).
+  - Box audit (R4): Theorem B2 signed as an implication, with fixes: circumcentre statement for x in P \ S
+    only; size |S| >= (1-s) c0 n with T* = T*(s) -> infinity as c -> theta c0; all constants
+    non-effective. Readings (a) "any fixed c1 < 1" CONFIRMED, (c) "any theta < 1" CONFIRMED,
+    (b) "first box on 0.9 n points" PLAUSIBLE. "Covers 0.7045" is a reading of an unrefereed text, not a
+    theorem; Parts II-IV (5800 lines) remain unread. Prop. B2.2 (degree <= C W) correct as a modification.
+  - Model-set audit (R5): c_K formula correct (g = 1 reproduces Bernays; Q(zeta_12) 1.55135, Q(zeta_5)
+    1.80854 derived independently); it is a CONDITIONAL theorem: missing are Hecke equidistribution in
+    boxes (with ramified symbols nontrivial on units) and the integrality step for nontrivial class
+    groups. Bounds 1.026 (quadratic) and 1.045 (quartic CM) correct, no Siegel-zero issue. Degree >= 6
+    not covered below an uncomputed g_0. No prior work found on distances in model sets; Odoni
+    (1975, 1975, 1978) must be read before any novelty claim.
+  - Subsets (C3): no subset of a Z[i], Z[omega] or Q(zeta_12) model set found that beats the disc of the same
+    size (about 40 families, exhaustive residue-class unions mod 2, 3, 4). **Theorem S [PROOF-DRAFT]**:
+    S in Z[i] of density delta in a disc has D(S) >= (0.10 - o(1)) |S| / sqrt(log(26/delta) log|S|).
+    Not enough for Target 4 (theta decays with delta). MS4 isolated as the weakest sufficient form.
+    g(k-1) < g(k) is not known to us; statements are phrased with "at most k distances".
+  - Plan for phase 4: independent final read of Document 1 and review copy; audit Theorem S; Document 2.
