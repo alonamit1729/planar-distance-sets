@@ -1,5 +1,7 @@
 import ArithmeticRigidity.PartII.Reduction
 import ArithmeticRigidity.PartII.NormKneser
+import ArithmeticRigidity.PartII.Classical
+import ArithmeticRigidity.Constants
 
 /-!
 # Part II, Section 4: which residue classes represent a norm, and periodic sets
@@ -13,7 +15,7 @@ definitions below depend on the field only through `gaussFactor`, `locMap`, the 
 ## ISSUES
 
 No statement of Section 4 was found to be false. Points that had to be made precise, and one
-expectation that does not hold:
+expectation that does not hold (see also 7–9, added with the proofs of the algebraic lemmas):
 
 1. The examples of Section `ds:sec:examples` are not finite computations. `μ_m(A - A)` is the
    `ν_m`-measure of a compact subset of `∏ ℤ_p`, the infimum over all levels `p^{k+j}`; at the
@@ -34,6 +36,27 @@ expectation that does not hold:
 6. `ν_M(c + M Ẑ_M)` in (c) is `nuNorm` of `{z mod M : N(z) ≡ c}` (`nuClass`): the class meets
    `N(Ô_M)` in the compact set `N` of the corresponding open set.
 
+7. Lemma `ds:lem:Tboundary` holds in a uniform form (`typeSetL_of_congr`): the radius of the
+   neighbourhood of `t` inside `T(d)` depends only on the valuations of the `t_p` (and on `k_p`).
+   The proof here is not the paper's (open mapping on shells) but shorter: `t' = s² t` with
+   `s ∈ ℤ_p`, `s ≡ 1 (mod p^{k_p})` (Hensel), and `N(s x) = s² N(x)`. The uniform form is what the
+   proof of `ds:thm:LG`(d) needs in the level-by-level model.
+8. Lemma `ds:lem:units` (`lem_units`) is proved with Hilbert's Theorem 90 made explicit
+   (`w = 1 + t̄` or `i(1 - t̄)`; at `p = 2`, `w = (1 + ε⁻¹ t̄)/2`, two extra `2`-adic digits). It
+   also holds when some `k_p = 0`.
+9. Theorem `ds:thm:LG`(a) does not make any of the examples a finite computation (`μ_m` is still
+   an infimum over all levels), so the examples are unchanged.
+
+## Classical hypotheses
+
+The classical theorems that the analytic statements need are stated once, as `Prop`s, in
+`Classical.lean` (`LandauTheorem`, `PracharTheorem`, `DelangeTauberianHalf`,
+`HeckeMertensRayClasses`, `LatticePointsInClasses`), together with `HalberstamRichertLemma`
+(`Reduction.lean`). Each remaining analytic `sorry` below is tagged
+`PART-II: <label>, CLASSICAL: <names>` and preceded by the chain of intermediate statements of its
+deduction. Proved from hypotheses, with no `sorry`: `sqrtLittleO_of_landau`,
+`thm_P_asymptotic_of`, `thm_P_asymptotic_of_landau`.
+
 ## Model
 
 * `𝒪/m𝒪 = (ℤ/m)²` (`Modulus.Om`), the class of `a + bi` being `(a, b)`; `m = ∏ p_i^{k_i}` with
@@ -51,11 +74,13 @@ expectation that does not hold:
   (proved). Local conditions for a class to be a norm modulo `m` → `Modulus.exists_normOm_eq_iff`
   (proved).
 * "`R(n) ⊂ ∏ R_p(n)`" → `crt_mem_Rloc`, `image_Rglob_subset` (proved).
-* `ds:lem:Tboundary` → `typeSetL_closed` (proved), `lem_Tboundary` (sorry, algebraic).
-* `ds:lem:units` → `lem_units` (sorry, algebraic: Hilbert 90).
+* `ds:lem:Tboundary` → `typeSetL_closed`, `lem_Tboundary`, `typeSetL_of_congr` (all proved).
+* `ds:lem:units` → `lem_units` (proved: `Uplus_subset_Rloc`, `Rloc_subset_Uplus`).
 * `ds:def:typical` → `Typical`; `U_m`, `U_m⁺`, `Ū_m`, `u_m` → `Um`, `Uplus`, `Ubar`, `uBar`.
-* `ds:thm:LG` → `thm_LG_a` (`⊂` proved, `⊃` sorry, algebraic), `thm_LG_b` (sorry, analytic),
-  `thm_LG_c` (sorry, analytic), `thm_LG_d` (sorry, from (a), (b), (c), `lem_Tboundary`).
+* `ds:thm:LG` → `thm_LG_a` (`⊂` proved; `⊃` proved from the two halves of the paper's proof,
+  `LG_a_local` and `LG_a_global`, both sorry, algebraic: unique factorisation in `ℤ[i]`),
+  `thm_LG_b` (sorry, analytic), `thm_LG_c` (sorry, analytic), `thm_LG_d` (sorry, from (a), (b),
+  (c), `typeSetL_of_congr`).
 * `ds:lem:normsAP` → `lem_normsAP` (= `thm_LG_c`).
 * `ds:thm:P` → `thm_P_asymptotic` (proved from `thm_LG_d` and the classical input `SqrtLittleO`,
   `√X = o(𝒩(X))`: `D_periodic_le`, `countN_le_D_periodic`, `thm_P_asymptotic_of`, no `sorry` of
@@ -417,6 +442,113 @@ theorem exists_modulus (M : ℕ) (hM : M ≠ 0) : ∃ (r : ℕ) (Md : Modulus r)
     ← Nat.prod_factorization_eq_prod_primeFactors (fun q k => q ^ k)]
   exact Nat.prod_factorization_pow_eq_self hM
 
+/-! ## Hensel's lemma for squares, and scaling of the norm -/
+
+theorem two_norm_ge (p : ℕ) [hp : Fact p.Prime] : (p : ℝ)⁻¹ ≤ ‖((2 : ℤ) : ℤ_[p])‖ := by
+  by_cases h : p = 2
+  · subst h
+    have : ((2 : ℤ) : ℤ_[2]) = ((2 : ℕ) : ℤ_[2]) := by norm_num
+    rw [this, PadicInt.norm_p]
+  · have h1 : ‖((2 : ℤ) : ℤ_[p])‖ = 1 :=
+      le_antisymm (PadicInt.norm_le_one _)
+        (not_lt.mp fun hlt => by
+          have hd := (PadicInt.norm_int_lt_one_iff_dvd _).mp hlt
+          have h2' : p ∣ 2 := by exact_mod_cast hd
+          exact h ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h2'))
+    rw [h1]
+    exact inv_le_one_of_one_le₀ (by exact_mod_cast hp.out.one_lt.le)
+
+theorem hensel_quad (p : ℕ) [hp : Fact p.Prime] (A c : ℤ_[p]) (hc : ‖c‖ ≤ (p : ℝ) ^ (-(3 : ℤ))) :
+    ∃ y : ℤ_[p], A * y ^ 2 + 2 * y - c = 0 := by
+  let F : Polynomial ℤ_[p] := Polynomial.C A * Polynomial.X ^ 2
+    + Polynomial.C ((2 : ℤ) : ℤ_[p]) * Polynomial.X - Polynomial.C c
+  have h1 : Polynomial.aeval (0 : ℤ_[p]) F = -c := by simp [F]
+  have h2 : Polynomial.aeval (0 : ℤ_[p]) (Polynomial.derivative F) = ((2 : ℤ) : ℤ_[p]) := by
+    simp [F]
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
+  have hp0 : (0 : ℝ) < p := by linarith
+  have hn : ‖Polynomial.aeval (0 : ℤ_[p]) F‖
+      < ‖Polynomial.aeval (0 : ℤ_[p]) (Polynomial.derivative F)‖ ^ 2 := by
+    rw [h1, h2, norm_neg]
+    have hb := two_norm_ge p
+    have hi : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hp1
+    have hi0 : 0 < (p : ℝ)⁻¹ := by positivity
+    have hd : (p : ℝ) ^ (-(3 : ℤ)) < ((p : ℝ)⁻¹) ^ 2 := by
+      have e1 : (p : ℝ) ^ (-(3 : ℤ)) = ((p : ℝ)⁻¹) ^ 3 := by
+        rw [zpow_neg, inv_pow]; norm_cast
+      rw [e1, show ((p : ℝ)⁻¹) ^ 3 = ((p : ℝ)⁻¹) ^ 2 * (p : ℝ)⁻¹ by ring]
+      exact mul_lt_of_lt_one_right (pow_pos hi0 2) hi
+    have he : ((p : ℝ)⁻¹) ^ 2 ≤ ‖((2 : ℤ) : ℤ_[p])‖ ^ 2 :=
+      pow_le_pow_left₀ hi0.le hb 2
+    exact lt_of_le_of_lt hc (lt_of_lt_of_le hd he)
+  obtain ⟨y, hy, -⟩ := hensels_lemma hn
+  refine ⟨y, ?_⟩
+  have : ((2 : ℤ) : ℤ_[p]) = 2 := by norm_num
+  simpa [F, this] using hy
+
+/-- Hensel: a `p`-adic unit `≡ 1` modulo `p^{2k+4}` is the square of some `s ≡ 1` modulo `p^k`. -/
+theorem exists_sq_eq (p : ℕ) [hp : Fact p.Prime] (k : ℕ) (e : ℤ_[p]) :
+    ∃ s : ℤ_[p], PadicInt.toZModPow k s = 1 ∧ s ^ 2 = 1 + (p : ℤ_[p]) ^ (2 * k + 4) * e := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
+  have hc : ‖(p : ℤ_[p]) ^ (k + 3) * e‖ ≤ (p : ℝ) ^ (-(3 : ℤ)) := by
+    rw [norm_mul, PadicInt.norm_p_pow]
+    have ha : ‖e‖ ≤ 1 := PadicInt.norm_le_one e
+    have hc : (p : ℝ) ^ (-((k + 3 : ℕ) : ℤ)) ≤ (p : ℝ) ^ (-(3 : ℤ)) :=
+      zpow_le_zpow_right₀ hp1.le (by push_cast; omega)
+    have hf : (p : ℝ) ^ (-((k + 3 : ℕ) : ℤ)) * ‖e‖ ≤ (p : ℝ) ^ (-((k + 3 : ℕ) : ℤ)) :=
+      mul_le_of_le_one_right (by positivity) ha
+    linarith
+  obtain ⟨y, hy'⟩ := hensel_quad p ((p : ℤ_[p]) ^ (k + 1)) _ hc
+  refine ⟨1 + (p : ℤ_[p]) ^ (k + 1) * y, ?_, ?_⟩
+  · rw [map_add, map_mul, map_pow, map_one]
+    have : PadicInt.toZModPow k ((p : ℤ_[p])) ^ (k + 1) = 0 := by
+      rw [map_natCast, pow_succ]
+      have : ((p : ZMod (p ^ k))) ^ k = 0 := by
+        rw [← Nat.cast_pow]; exact ZMod.natCast_self _
+      rw [this, zero_mul]
+    rw [this, zero_mul, add_zero]
+  · linear_combination (p : ℤ_[p]) ^ (k + 1) * hy'
+
+/-- If `t ≢ 0` modulo `p^V` and `t' ≡ t` modulo `p^{V + 2k + 4}`, then `t' = s² t` with
+`s ≡ 1` modulo `p^k`. -/
+theorem exists_sq_mul_eq (p : ℕ) [hp : Fact p.Prime] (k V : ℕ) (t t' : ℤ_[p])
+    (hV : PadicInt.toZModPow V t ≠ 0)
+    (h : PadicInt.toZModPow (V + 2 * k + 4) t' = PadicInt.toZModPow (V + 2 * k + 4) t) :
+    ∃ s : ℤ_[p], PadicInt.toZModPow k s = 1 ∧ t' = s ^ 2 * t := by
+  have ht0 : t ≠ 0 := by rintro rfl; exact hV (map_zero _)
+  have hspec := PadicInt.unitCoeff_spec ht0
+  obtain ⟨v, hvdef⟩ : ∃ v, t.valuation = v := ⟨_, rfl⟩
+  rw [hvdef] at hspec
+  set u := PadicInt.unitCoeff ht0 with hu
+  have hv : v < V := by
+    by_contra hlt
+    apply hV
+    rw [← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton, hspec]
+    exact Dvd.dvd.mul_left (pow_dvd_pow _ (not_lt.mp hlt)) _
+  have hmem : t' - t ∈ Ideal.span {(p : ℤ_[p]) ^ (V + 2 * k + 4)} := by
+    rw [← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, h, sub_self]
+  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.mp hmem
+  obtain ⟨s, hs1, hs2⟩ := exists_sq_eq p k
+    ((p : ℤ_[p]) ^ (V - v) * c * ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]))
+  refine ⟨s, hs1, ?_⟩
+  have hpow : (p : ℤ_[p]) ^ (V + 2 * k + 4)
+      = (p : ℤ_[p]) ^ (2 * k + 4) * (p : ℤ_[p]) ^ (V - v) * (p : ℤ_[p]) ^ v := by
+    rw [← pow_add, ← pow_add]; congr 1; omega
+  have huu : ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * (u : ℤ_[p]) = 1 := by
+    rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
+  have hut : ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * t = (p : ℤ_[p]) ^ v := by
+    calc ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * t = ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * ((u : ℤ_[p]) * (p : ℤ_[p]) ^ v) := by
+          rw [← hspec]
+      _ = (p : ℤ_[p]) ^ v := by rw [← mul_assoc, huu, one_mul]
+  have e1 : t' = t + (p : ℤ_[p]) ^ (V + 2 * k + 4) * c := by rw [← hc]; ring
+  rw [hs2, e1, hpow]
+  linear_combination (-(p : ℤ_[p]) ^ (2 * k + 4) * (p : ℤ_[p]) ^ (V - v) * c) * hut
+
+theorem norm_scal (L : LocalFactor) (K : ℕ) (σ a b : ZMod (L.p ^ K)) :
+    L.norm K (σ * a, σ * b) = σ ^ 2 * L.norm K (a, b) := by
+  unfold LocalFactor.norm
+  cases L.kind <;> simp only <;> ring
+
 /-! ## Compactness of the type sets (Lemma `ds:lem:Tboundary`) -/
 
 namespace Modulus
@@ -440,6 +572,50 @@ theorem typeSetL_closed (d : Lam Md.L Md.k) (t : ∀ i, ℤ_[Md.p i])
   rw [← PadicInt.zmod_cast_comp_toZModPow _ _ hle]
   simp only [RingHom.comp_apply, hJ i]
 
+/-- Lemma `ds:lem:Tboundary`, second assertion, in a uniform form: if `t ∈ T(d)`, `t_i ≢ 0` modulo
+`p_i^{V_i}` and `t' ≡ t` modulo `p_i^{V_i + 2k_i + 4}` for all `i`, then `t' ∈ T(d)`. (`t'_i = s_i² t_i`
+with `s_i ≡ 1` modulo `p_i^{k_i}` by Hensel's lemma, and `N(s x) = s² N(x)`.) -/
+theorem typeSetL_of_congr (d : Lam Md.L Md.k) (t t' : ∀ i, ℤ_[Md.p i]) (ht : t ∈ typeSetL Md d)
+    (V : Fin r → ℕ) (hV : ∀ i, PadicInt.toZModPow (V i) (t i) ≠ 0)
+    (h : ∀ i, PadicInt.toZModPow (V i + 2 * Md.k i + 4) (t' i)
+      = PadicInt.toZModPow (V i + 2 * Md.k i + 4) (t i)) : t' ∈ typeSetL Md d := by
+  have hs : ∀ i, ∃ s : ℤ_[Md.p i], PadicInt.toZModPow (Md.k i) s = 1 ∧ t' i = s ^ 2 * t i :=
+    fun i => exists_sq_mul_eq (Md.p i) (Md.k i) (V i) (t i) (t' i) (hV i) (h i)
+  choose s hs1 hs2 using hs
+  intro j
+  obtain ⟨x, hx, hN⟩ := ht j
+  refine ⟨fun i => (PadicInt.toZModPow (Md.k i + j) (s i) * (x i).1,
+    PadicInt.toZModPow (Md.k i + j) (s i) * (x i).2), ?_, ?_⟩
+  · rw [← hx]
+    funext i
+    have hc : ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j))
+        (ZMod (Md.p i ^ Md.k i)) (PadicInt.toZModPow (Md.k i + j) (s i)) = 1 := by
+      rw [← hs1 i, ← PadicInt.zmod_cast_comp_toZModPow _ _ (Nat.le_add_right (Md.k i) j)]; rfl
+    show (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j)) (ZMod (Md.p i ^ Md.k i))
+        (PadicInt.toZModPow (Md.k i + j) (s i) * (x i).1),
+      ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j)) (ZMod (Md.p i ^ Md.k i))
+        (PadicInt.toZModPow (Md.k i + j) (s i) * (x i).2)) = _
+    rw [map_mul, map_mul, hc, one_mul, one_mul]
+    rfl
+  · funext i
+    have hNi := congrFun hN i
+    show (Md.L i).norm (Md.k i + j) _ = _
+    rw [norm_scal (Md.L i) (Md.k i + j) (PadicInt.toZModPow (Md.k i + j) (s i)) (x i).1 (x i).2]
+    show _ * (Md.L i).norm (Md.k i + j) (x i) = _
+    have : (Md.L i).norm (Md.k i + j) (x i) = PadicInt.toZModPow (Md.k i + j) (t i) := hNi
+    rw [this, hs2 i, map_mul, map_pow]
+
+theorem toZModPow_ne_zero_mono {p : ℕ} [Fact p.Prime] {a b : ℕ} (hab : a ≤ b) (t : ℤ_[p])
+    (h : PadicInt.toZModPow a t ≠ 0) : PadicInt.toZModPow b t ≠ 0 := by
+  intro hb
+  apply h
+  rw [← PadicInt.zmod_cast_comp_toZModPow _ _ hab, RingHom.comp_apply, hb, map_zero]
+
+theorem toZModPow_eq_mono {p : ℕ} [Fact p.Prime] {a b : ℕ} (hab : a ≤ b) (t t' : ℤ_[p])
+    (h : PadicInt.toZModPow b t' = PadicInt.toZModPow b t) :
+    PadicInt.toZModPow a t' = PadicInt.toZModPow a t := by
+  rw [← PadicInt.zmod_cast_comp_toZModPow _ _ hab, RingHom.comp_apply, RingHom.comp_apply, h]
+
 /-- Lemma `ds:lem:Tboundary`, second assertion: `T(d) ∖ {t : t_p = 0 for some p}` is open. (With
 the first assertion: the boundary of `N(B̃) = ⋃_{d ∈ B} T(d)` is contained in the `ν_m`-null set
 `{t : t_p = 0 for some p ∣ m}`.) -/
@@ -447,9 +623,15 @@ theorem lem_Tboundary (d : Lam Md.L Md.k) (t : ∀ i, ℤ_[Md.p i]) (ht : t ∈ 
     (h0 : ∀ i, t i ≠ 0) :
     ∃ J : ℕ, ∀ t' : ∀ i, ℤ_[Md.p i],
       (∀ i, PadicInt.toZModPow J (t' i) = PadicInt.toZModPow J (t i)) → t' ∈ typeSetL Md d := by
-  -- PART-II: ds:lem:Tboundary, algebraic (the norm is an open map on `𝒪_p ∩ {N ≠ 0}`: Hensel's
-  -- lemma for the norm form at each prime); not formalized
-  sorry
+  have hV : ∀ i, ∃ V : ℕ, PadicInt.toZModPow V (t i) ≠ 0 := by
+    intro i
+    by_contra hcon
+    push Not at hcon
+    exact h0 i (PadicInt.ext_of_toZModPow.mp fun n => by rw [hcon n, map_zero])
+  choose V hV using hV
+  refine ⟨∑ i, (V i + 2 * Md.k i + 4), fun t' ht' => typeSetL_of_congr d t t' ht V hV fun i => ?_⟩
+  exact toZModPow_eq_mono (Finset.single_le_sum (f := fun i => V i + 2 * Md.k i + 4)
+    (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)) _ _ (ht' i)
 
 end Modulus
 
@@ -502,6 +684,234 @@ def Typical (n : ℕ) : Prop :=
 
 end Units
 
+/-! ## Elements of norm one and quotients `w̄/w` (for Lemma `ds:lem:units`)
+
+Hilbert's Theorem 90 in explicit form: if `N(t) = 1` then `t = w̄/w` with `w = 1 + t̄` or
+`w = i(1 - t̄)`; one of the two is a unit at an odd prime. At `p = 2`, `t = ε w̄/w` with
+`ε ∈ {±1, ±i}` and `w = (1 + ε⁻¹t̄)/2`, which costs two `2`-adic digits. -/
+
+theorem zmod_inv_eq {n : ℕ} (x v : ZMod n) (h : x * v = 1) : x⁻¹ = v := by
+  have hu : IsUnit x := IsUnit.of_mul_eq_one v h
+  calc x⁻¹ = x⁻¹ * (x * v) := by rw [h, mul_one]
+    _ = v := by rw [← mul_assoc, ZMod.inv_mul_of_unit x hu, one_mul]
+
+section Hom
+variable {n n' : ℕ} (f : ZMod n →+* ZMod n')
+
+/-- A ring homomorphism `ℤ/n → ℤ/n'` applied to both coordinates. -/
+def pmap (z : ZMod n × ZMod n) : ZMod n' × ZMod n' := (f z.1, f z.2)
+
+theorem gnorm_pmap [NeZero n] [NeZero n'] (z : ZMod n × ZMod n) : gnorm n' (pmap f z) = f (gnorm n z) := by
+  simp [gnorm, pmap]
+
+theorem gmul_pmap [NeZero n] [NeZero n'] (z w : ZMod n × ZMod n) :
+    gmul n' (pmap f z) (pmap f w) = pmap f (gmul n z w) := by
+  simp [gmul, pmap]
+
+theorem unit_pmap [NeZero n] [NeZero n'] (w : ZMod n × ZMod n) (h : gnorm n w * (gnorm n w)⁻¹ = 1) :
+    gnorm n' (pmap f w) * (gnorm n' (pmap f w))⁻¹ = 1 := by
+  rw [gnorm_pmap]
+  exact ZMod.mul_inv_of_unit _ ((IsUnit.of_mul_eq_one _ h).map f)
+
+theorem ratio_pmap [NeZero n] [NeZero n'] (w : ZMod n × ZMod n) (h : gnorm n w * (gnorm n w)⁻¹ = 1) :
+    ratio n' (pmap f w) = pmap f (ratio n w) := by
+  have hi : (gnorm n' (pmap f w))⁻¹ = f ((gnorm n w)⁻¹) :=
+    zmod_inv_eq _ _ (by rw [gnorm_pmap, ← map_mul, h, map_one])
+  unfold ratio
+  rw [hi]
+  ext <;> simp [pmap, map_ofNat]
+
+end Hom
+
+theorem gnorm_gmul (n : ℕ) [NeZero n] (z w : ZMod n × ZMod n) :
+    gnorm n (gmul n z w) = gnorm n z * gnorm n w := by
+  simp only [gnorm, gmul]; ring
+
+theorem gnorm_ratio (n : ℕ) [NeZero n] (w : ZMod n × ZMod n) (h : gnorm n w * (gnorm n w)⁻¹ = 1) :
+    gnorm n (ratio n w) = 1 := by
+  have e : gnorm n (ratio n w) = (gnorm n w * (gnorm n w)⁻¹) ^ 2 := by
+    simp only [gnorm, ratio]; ring
+  rw [e, h, one_pow]
+
+theorem ratio_eq_of {n : ℕ} [NeZero n] (w t : ZMod n × ZMod n) (v : ZMod n)
+    (hv : gnorm n w * v = 1) (h1 : w.1 ^ 2 - w.2 ^ 2 = t.1 * gnorm n w)
+    (h2 : -2 * w.1 * w.2 = t.2 * gnorm n w) :
+    gnorm n w * (gnorm n w)⁻¹ = 1 ∧ ratio n w = t := by
+  have hi := zmod_inv_eq _ _ hv
+  refine ⟨by rw [hi]; exact hv, ?_⟩
+  unfold ratio
+  rw [hi, h1, h2]
+  ext
+  · show t.1 * gnorm n w * v = t.1
+    rw [mul_assoc, hv, mul_one]
+  · show t.2 * gnorm n w * v = t.2
+    rw [mul_assoc, hv, mul_one]
+
+theorem isUnit_of_cast {p : ℕ} [hp : Fact p.Prime] {k K : ℕ} (hk : 1 ≤ k) (hkK : k ≤ K)
+    (x : ZMod (p ^ K))
+    (h : IsUnit (ZMod.castHom (pow_dvd_pow p hkK) (ZMod (p ^ k)) x)) : IsUnit x := by
+  obtain ⟨n, rfl⟩ := ZMod.natCast_zmod_surjective x
+  rw [map_natCast, ZMod.isUnit_iff_coprime] at h
+  rw [ZMod.isUnit_iff_coprime]
+  exact Nat.Coprime.pow_right _ (Nat.Coprime.coprime_dvd_right (dvd_pow_self p (by omega)) h)
+
+/-- Lifting an element `ε · w̄/w` of `U⁺` modulo `p^k` to an element of norm `1` modulo `p^K`. -/
+theorem exists_norm_one_lift {p : ℕ} [hp : Fact p.Prime] {k K : ℕ} (hkK : k ≤ K)
+    (c : ZMod (p ^ k) × ZMod (p ^ k)) (hc : gnorm (p ^ k) c * (gnorm (p ^ k) c)⁻¹ = 1)
+    (E : ℤ × ℤ) (hE : E.1 ^ 2 + E.2 ^ 2 = 1) :
+    ∃ z : ZMod (p ^ K) × ZMod (p ^ K), z.1 ^ 2 + z.2 ^ 2 = 1 ∧
+      pmap (ZMod.castHom (pow_dvd_pow p hkK) (ZMod (p ^ k))) z
+        = gmul (p ^ k) ((E.1 : ZMod (p ^ k)), (E.2 : ZMod (p ^ k))) (ratio (p ^ k) c) := by
+  rcases Nat.eq_zero_or_pos k with hk | hk
+  · subst hk
+    have : Subsingleton (ZMod (p ^ 0)) := by rw [pow_zero]; infer_instance
+    exact ⟨(1, 0), by simp, Subsingleton.elim _ _⟩
+  · obtain ⟨a, ha⟩ := ZMod.castHom_surjective (pow_dvd_pow p hkK) c.1
+    obtain ⟨b, hb⟩ := ZMod.castHom_surjective (pow_dvd_pow p hkK) c.2
+    have hfab : pmap (ZMod.castHom (pow_dvd_pow p hkK) (ZMod (p ^ k))) (a, b) = c := Prod.ext ha hb
+    have hu : IsUnit (gnorm (p ^ K) (a, b)) := by
+      apply isUnit_of_cast hk hkK
+      rw [← gnorm_pmap, hfab]
+      exact IsUnit.of_mul_eq_one _ hc
+    have hN := ZMod.mul_inv_of_unit _ hu
+    have hEK : gnorm (p ^ K) ((E.1 : ZMod (p ^ K)), (E.2 : ZMod (p ^ K))) = 1 := by
+      simp only [gnorm]; exact_mod_cast congrArg (Int.cast : ℤ → ZMod (p ^ K)) hE
+    refine ⟨gmul (p ^ K) ((E.1 : ZMod (p ^ K)), (E.2 : ZMod (p ^ K))) (ratio (p ^ K) (a, b)), ?_, ?_⟩
+    · show gnorm (p ^ K) _ = 1
+      rw [gnorm_gmul, gnorm_ratio _ _ hN, hEK, mul_one]
+    · rw [← gmul_pmap, ← ratio_pmap _ _ hN, hfab]
+      congr 1
+      simp [pmap]
+
+theorem exists_ratio_eq_odd {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) (k : ℕ)
+    (t : ZMod (p ^ k) × ZMod (p ^ k)) (ht : t.1 ^ 2 + t.2 ^ 2 = 1) :
+    ∃ w, gnorm (p ^ k) w * (gnorm (p ^ k) w)⁻¹ = 1 ∧ ratio (p ^ k) w = t := by
+  obtain _ | k := k
+  · have : Subsingleton (ZMod (p ^ 0)) := by rw [pow_zero]; infer_instance
+    exact ⟨(1, 0), Subsingleton.elim _ _, Subsingleton.elim _ _⟩
+  · have h4 : IsUnit ((2 + 2 * t.1) + (2 - 2 * t.1) : ZMod (p ^ (k + 1))) := by
+      have : (2 + 2 * t.1) + (2 - 2 * t.1) = ((2 ^ 2 : ℕ) : ZMod (p ^ (k + 1))) := by
+        push_cast; ring
+      rw [this, ZMod.isUnit_iff_coprime]
+      exact Nat.Coprime.pow _ _ ((Nat.coprime_primes Nat.prime_two hp.out).mpr (Ne.symm hp2))
+    rcases IsLocalRing.isUnit_or_isUnit_of_isUnit_add h4 with h | h
+    · have hg : gnorm (p ^ (k + 1)) (1 + t.1, -t.2) = 2 + 2 * t.1 := by
+        simp only [gnorm]; linear_combination ht
+      refine ⟨(1 + t.1, -t.2), ratio_eq_of _ t (2 + 2 * t.1)⁻¹ ?_ ?_ ?_⟩
+      · rw [hg]; exact ZMod.mul_inv_of_unit _ h
+      · rw [hg]; show (1 + t.1) ^ 2 - (-t.2) ^ 2 = _; linear_combination -ht
+      · rw [hg]; show -2 * (1 + t.1) * (-t.2) = _; ring
+    · have hg : gnorm (p ^ (k + 1)) (-t.2, 1 - t.1) = 2 - 2 * t.1 := by
+        simp only [gnorm]; linear_combination ht
+      refine ⟨(-t.2, 1 - t.1), ratio_eq_of _ t (2 - 2 * t.1)⁻¹ ?_ ?_ ?_⟩
+      · rw [hg]; exact ZMod.mul_inv_of_unit _ h
+      · rw [hg]; show (-t.2) ^ 2 - (1 - t.1) ^ 2 = _; linear_combination ht
+      · rw [hg]; show -2 * (-t.2) * (1 - t.1) = _; ring
+
+theorem two_core (k : ℕ) (A B c : ℤ) (hA : A % 4 = 1) (h : A ^ 2 + B ^ 2 = 1 + 2 ^ (k + 2) * c) :
+    ∃ w, gnorm (2 ^ k) w * (gnorm (2 ^ k) w)⁻¹ = 1 ∧
+      ratio (2 ^ k) w = ((A : ZMod (2 ^ k)), (B : ZMod (2 ^ k))) := by
+  obtain ⟨s, rfl⟩ : ∃ s, A = 1 + 4 * s := ⟨A / 4, by omega⟩
+  have hB : B % 2 = 0 := by
+    by_contra hodd
+    obtain ⟨y, rfl⟩ : ∃ y, B = 2 * y + 1 := ⟨B / 2, by omega⟩
+    obtain ⟨X, hX⟩ : ∃ X : ℤ, (1 + 4 * s) ^ 2 + (2 * y + 1) ^ 2 = 2 + 4 * X :=
+      ⟨4 * s ^ 2 + 2 * s + y ^ 2 + y, by ring⟩
+    obtain ⟨Y, hY⟩ : ∃ Y : ℤ, (2 : ℤ) ^ (k + 2) * c = 4 * Y := ⟨2 ^ k * c, by ring⟩
+    omega
+  obtain ⟨y, rfl⟩ : ∃ y, B = 2 * y := ⟨B / 2, by omega⟩
+  have hQ : (2 : ℤ) ^ k * c = 2 * s + 4 * s ^ 2 + y ^ 2 := by
+    have h4 : 4 * ((2 : ℤ) ^ k * c) = 4 * (2 * s + 4 * s ^ 2 + y ^ 2) := by
+      linear_combination (-1 : ℤ) * h
+    exact mul_left_cancel₀ (by norm_num) h4
+  have h2k : (2 : ZMod (2 ^ k)) ^ k = 0 := by
+    have := ZMod.natCast_self (2 ^ k)
+    push_cast at this
+    exact this
+  have hQz : (2 * (s : ZMod (2 ^ k)) + 4 * (s : ZMod (2 ^ k)) ^ 2 + (y : ZMod (2 ^ k)) ^ 2) = 0 := by
+    have := congrArg (Int.cast : ℤ → ZMod (2 ^ k)) hQ
+    push_cast at this
+    rw [← this, h2k, zero_mul]
+  have hg : gnorm (2 ^ k) ((1 + 2 * s : ℤ), ((-y : ℤ) : ZMod (2 ^ k))) = 1 + 2 * (s : ZMod (2 ^ k)) := by
+    simp only [gnorm]; push_cast; linear_combination hQz
+  have hu : IsUnit (1 + 2 * (s : ZMod (2 ^ k))) := by
+    apply IsNilpotent.isUnit_one_add
+    exact ⟨k, by rw [mul_pow, h2k, zero_mul]⟩
+  refine ⟨((1 + 2 * s : ℤ), ((-y : ℤ) : ZMod (2 ^ k))),
+    ratio_eq_of _ _ (1 + 2 * (s : ZMod (2 ^ k)))⁻¹ ?_ ?_ ?_⟩
+  · rw [hg]; exact ZMod.mul_inv_of_unit _ hu
+  · rw [hg]
+    show (((1 + 2 * s : ℤ) : ZMod (2 ^ k))) ^ 2 - (((-y : ℤ) : ZMod (2 ^ k))) ^ 2
+      = ((1 + 4 * s : ℤ) : ZMod (2 ^ k)) * _
+    push_cast
+    linear_combination -hQz
+  · rw [hg]
+    show -2 * (((1 + 2 * s : ℤ) : ZMod (2 ^ k))) * (((-y : ℤ) : ZMod (2 ^ k)))
+      = ((2 * y : ℤ) : ZMod (2 ^ k)) * _
+    push_cast
+    ring
+
+/-- The four units of `ℤ[i]`, as pairs of integers. -/
+def units4 : Finset (ℤ × ℤ) := {(1, 0), (-1, 0), (0, 1), (0, -1)}
+
+theorem exists_ratio_eq_two (k : ℕ) (z : ZMod (2 ^ (k + 2)) × ZMod (2 ^ (k + 2)))
+    (h : z.1 ^ 2 + z.2 ^ 2 = 1) :
+    ∃ E ∈ units4, ∃ w : ZMod (2 ^ k) × ZMod (2 ^ k), gnorm (2 ^ k) w * (gnorm (2 ^ k) w)⁻¹ = 1 ∧
+      gmul (2 ^ k) ((E.1 : ZMod (2 ^ k)), (E.2 : ZMod (2 ^ k))) (ratio (2 ^ k) w)
+        = pmap (ZMod.castHom (pow_dvd_pow 2 (Nat.le_add_right k 2)) (ZMod (2 ^ k))) z := by
+  obtain ⟨α, β⟩ := z
+  obtain ⟨A, rfl⟩ := ZMod.intCast_surjective α
+  obtain ⟨B, rfl⟩ := ZMod.intCast_surjective β
+  have hd : (((2 ^ (k + 2) : ℕ) : ℤ)) ∣ A ^ 2 + B ^ 2 - 1 := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    push_cast
+    linear_combination h
+  obtain ⟨c, hc⟩ := hd
+  have hc' : A ^ 2 + B ^ 2 = 1 + 2 ^ (k + 2) * c := by
+    push_cast at hc; linarith
+  have hpm : pmap (ZMod.castHom (pow_dvd_pow 2 (Nat.le_add_right k 2)) (ZMod (2 ^ k)))
+      ((A : ZMod (2 ^ (k + 2))), (B : ZMod (2 ^ (k + 2))))
+      = ((A : ZMod (2 ^ k)), (B : ZMod (2 ^ k))) := by simp [pmap]
+  rw [hpm]
+  have hcases : A % 4 = 1 ∨ A % 4 = 3 ∨ B % 4 = 1 ∨ B % 4 = 3 := by
+    by_contra hcon
+    obtain ⟨a, rfl⟩ : ∃ a, A = 2 * a := ⟨A / 2, by omega⟩
+    obtain ⟨b, rfl⟩ : ∃ b, B = 2 * b := ⟨B / 2, by omega⟩
+    obtain ⟨X, hX⟩ : ∃ X : ℤ, (2 * a) ^ 2 + (2 * b) ^ 2 = 4 * X := ⟨a ^ 2 + b ^ 2, by ring⟩
+    obtain ⟨Y, hY⟩ : ∃ Y : ℤ, (2 : ℤ) ^ (k + 2) * c = 4 * Y := ⟨2 ^ k * c, by ring⟩
+    omega
+  rcases hcases with h1 | h1 | h1 | h1
+  · obtain ⟨w, hw, hr⟩ := two_core k A B c h1 hc'
+    exact ⟨(1, 0), by simp [units4], w, hw, by rw [hr]; simp [gmul]⟩
+  · obtain ⟨w, hw, hr⟩ := two_core k (-A) (-B) c (by omega) (by rw [← hc']; ring)
+    exact ⟨(-1, 0), by simp [units4], w, hw, by rw [hr]; simp [gmul]⟩
+  · obtain ⟨w, hw, hr⟩ := two_core k B (-A) c h1 (by rw [← hc']; ring)
+    exact ⟨(0, 1), by simp [units4], w, hw, by rw [hr]; simp [gmul]⟩
+  · obtain ⟨w, hw, hr⟩ := two_core k (-B) A c (by omega) (by rw [← hc']; ring)
+    exact ⟨(0, -1), by simp [units4], w, hw, by rw [hr]; simp [gmul]⟩
+
+theorem exists_ratio_eq_two' {p : ℕ} [Fact p.Prime] (hp : p = 2) (k : ℕ)
+    (z : ZMod (p ^ (k + 2)) × ZMod (p ^ (k + 2))) (h : z.1 ^ 2 + z.2 ^ 2 = 1) :
+    ∃ E ∈ units4, ∃ w : ZMod (p ^ k) × ZMod (p ^ k), gnorm (p ^ k) w * (gnorm (p ^ k) w)⁻¹ = 1 ∧
+      gmul (p ^ k) ((E.1 : ZMod (p ^ k)), (E.2 : ZMod (p ^ k))) (ratio (p ^ k) w)
+        = pmap (ZMod.castHom (pow_dvd_pow p (Nat.le_add_right k 2)) (ZMod (p ^ k))) z := by
+  subst hp
+  exact exists_ratio_eq_two k z h
+
+theorem units4_norm {E : ℤ × ℤ} (hE : E ∈ units4) : E.1 ^ 2 + E.2 ^ 2 = 1 := by
+  simp only [units4, Finset.mem_insert, Finset.mem_singleton] at hE
+  rcases hE with rfl | rfl | rfl | rfl <;> norm_num
+
+theorem unitsO_eq (m : ℕ) [NeZero m] (ε : ZMod m × ZMod m) :
+    ε ∈ unitsO m ↔ ∃ E ∈ units4, ε = ((E.1 : ZMod m), (E.2 : ZMod m)) := by
+  simp [unitsO, units4]
+
+theorem gmul_conj_cancel (n : ℕ) [NeZero n] (e1 e2 : ZMod n) (h : e1 ^ 2 + e2 ^ 2 = 1)
+    (c : ZMod n × ZMod n) : gmul n (e1, e2) (gmul n (e1, -e2) c) = c := by
+  ext
+  · simp only [gmul]; linear_combination c.1 * h
+  · simp only [gmul]; linear_combination c.2 * h
+
 /-! ## The local-global theorem (Theorem `ds:thm:LG`) -/
 
 /-- The number of norms `n ≤ X` of `ℤ[i]` with the property `P`. -/
@@ -512,20 +922,195 @@ namespace Modulus
 
 variable {r : ℕ} {Md : Modulus r}
 
+/-- Reduction `ℤ/m → ℤ/p_i^{k_i}`. -/
+def fi (Md : Modulus r) (i : Fin r) : ZMod Md.m →+* ZMod (Md.p i ^ Md.k i) :=
+  (Pi.evalRingHom _ i).comp Md.e.toRingHom
+
+theorem crt_apply' (ρ : Md.Roots) (z : Md.Om) (i : Fin r) :
+    crt ρ z i = locMap (Md.p i) (ρ.ι i) (Md.k i) (pmap (Md.fi i) z) := rfl
+
+theorem pmap_fi_injective {a b : Md.Om} (h : ∀ i, pmap (Md.fi i) a = pmap (Md.fi i) b) : a = b := by
+  ext
+  · apply Md.e.injective
+    funext i
+    exact congrArg Prod.fst (h i)
+  · apply Md.e.injective
+    funext i
+    exact congrArg Prod.snd (h i)
+
+theorem Uplus_subset_Rloc (ρ : Md.Roots) : crt ρ '' (Uplus Md.m : Set Md.Om) ⊆ Rloc Md 1 := by
+  rintro _ ⟨y, hy, rfl⟩
+  rw [Finset.mem_coe, Uplus, Finset.mem_biUnion] at hy
+  obtain ⟨u, hu, hy⟩ := hy
+  rw [orbit, Finset.mem_image] at hy
+  obtain ⟨ε, hε, rfl⟩ := hy
+  rw [Um, Finset.mem_image] at hu
+  obtain ⟨w, hw, rfl⟩ := hu
+  have hw' : gnorm Md.m w * (gnorm Md.m w)⁻¹ = 1 := (Finset.mem_filter.mp hw).2
+  obtain ⟨E, hE, rfl⟩ := (unitsO_eq Md.m ε).mp hε
+  intro j
+  have hx : ∀ i, ∃ z : ZMod (Md.p i ^ (Md.k i + j)) × ZMod (Md.p i ^ (Md.k i + j)),
+      z.1 ^ 2 + z.2 ^ 2 = 1 ∧
+      pmap (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j))
+        (ZMod (Md.p i ^ Md.k i))) z
+        = gmul (Md.p i ^ Md.k i) ((E.1 : ZMod (Md.p i ^ Md.k i)), (E.2 : ZMod (Md.p i ^ Md.k i)))
+          (ratio (Md.p i ^ Md.k i) (pmap (Md.fi i) w)) := fun i =>
+    exists_norm_one_lift (Nat.le_add_right (Md.k i) j) (pmap (Md.fi i) w) (unit_pmap _ _ hw') E
+      (units4_norm hE)
+  choose z hz1 hz2 using hx
+  refine ⟨fun i => locMap (Md.p i) (ρ.ι i) (Md.k i + j) (z i), ?_, ?_⟩
+  · funext i
+    show (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j)) (ZMod (Md.p i ^ Md.k i))
+        (locMap (Md.p i) (ρ.ι i) (Md.k i + j) _).1,
+      ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) j)) (ZMod (Md.p i ^ Md.k i))
+        (locMap (Md.p i) (ρ.ι i) (Md.k i + j) _).2) = crt ρ _ i
+    rw [cast_locMap _ _ (Nat.le_add_right _ _), crt_apply']
+    congr 1
+    rw [← gmul_pmap, ← ratio_pmap _ _ hw']
+    have e : pmap (Md.fi i) ((E.1 : ZMod Md.m), (E.2 : ZMod Md.m))
+        = ((E.1 : ZMod (Md.p i ^ Md.k i)), (E.2 : ZMod (Md.p i ^ Md.k i))) := by simp [pmap]
+    rw [e]
+    exact hz2 i
+  · funext i
+    show (gaussFactor (Md.p i)).norm _ (locMap _ _ _ _)
+      = PadicInt.toZModPow _ (((1 : ℤ) : ℤ_[Md.p i]))
+    rw [norm_locMap _ _ (ρ.sq i), hz1 i]
+    simp
+
+theorem Rloc_subset_Uplus (ρ : Md.Roots) : Rloc Md 1 ⊆ crt ρ '' (Uplus Md.m : Set Md.Om) := by
+  intro d hd
+  obtain ⟨x, hx, hN⟩ := hd 2
+  obtain ⟨y, hy⟩ : ∃ y, y = (crt ρ).symm d := ⟨_, rfl⟩
+  obtain ⟨z, hz⟩ : ∃ z : ∀ i, ZMod (Md.p i ^ (Md.k i + 2)) × ZMod (Md.p i ^ (Md.k i + 2)),
+      z = fun i => locInv (Md.p i) (ρ.ι i) (Md.k i + 2) (x i) := ⟨_, rfl⟩
+  have hxz : ∀ i, x i = locMap (Md.p i) (ρ.ι i) (Md.k i + 2) (z i) := fun i => by
+    rw [hz, locMap_locInv _ _ (ρ.sq i)]
+  have hz1 : ∀ i, (z i).1 ^ 2 + (z i).2 ^ 2 = 1 := by
+    intro i
+    have h := congrFun hN i
+    change (gaussFactor (Md.p i)).norm _ (x i) = PadicInt.toZModPow _ ((1 : ℤ) : ℤ_[Md.p i]) at h
+    rw [hxz i, norm_locMap _ _ (ρ.sq i)] at h
+    simpa using h
+  have hz2 : ∀ i, pmap (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) 2))
+      (ZMod (Md.p i ^ Md.k i))) (z i) = pmap (Md.fi i) y := by
+    intro i
+    have h1 : crt ρ y i = d i := by rw [hy, AddEquiv.apply_symm_apply]
+    have h2 : d i = locMap (Md.p i) (ρ.ι i) (Md.k i)
+        (pmap (ZMod.castHom (pow_dvd_pow (Md.p i) (Nat.le_add_right (Md.k i) 2))
+          (ZMod (Md.p i ^ Md.k i))) (z i)) := by
+      rw [← hx]
+      have h := cast_locMap (Md.p i) (ρ.ι i) (Nat.le_add_right (Md.k i) 2) (z i)
+      rw [← hxz i] at h
+      exact h
+    have h3 := congrArg (locInv (Md.p i) (ρ.ι i) (Md.k i)) (h1.trans h2).symm
+    rw [crt_apply', locInv_locMap _ _ (ρ.sq i), locInv_locMap _ _ (ρ.sq i)] at h3
+    exact h3
+  have hone : ∀ i, gnorm (Md.p i ^ Md.k i) (pmap (Md.fi i) y) = 1 := by
+    intro i
+    rw [← hz2 i, gnorm_pmap]
+    show ZMod.castHom _ _ ((z i).1 ^ 2 + (z i).2 ^ 2) = 1
+    rw [hz1 i, map_one]
+  have hodd : ∀ E ∈ units4, ∀ i, Md.p i ≠ 2 → ∃ w : ZMod (Md.p i ^ Md.k i) × ZMod (Md.p i ^ Md.k i),
+      gnorm (Md.p i ^ Md.k i) w * (gnorm (Md.p i ^ Md.k i) w)⁻¹ = 1 ∧
+      gmul (Md.p i ^ Md.k i) ((E.1 : ZMod (Md.p i ^ Md.k i)), (E.2 : ZMod (Md.p i ^ Md.k i)))
+        (ratio (Md.p i ^ Md.k i) w) = pmap (Md.fi i) y := by
+    intro E hE i hpi
+    have hEz : (E.1 : ZMod (Md.p i ^ Md.k i)) ^ 2 + (E.2 : ZMod (Md.p i ^ Md.k i)) ^ 2 = 1 := by
+      exact_mod_cast congrArg (Int.cast : ℤ → ZMod (Md.p i ^ Md.k i)) (units4_norm hE)
+    have ht : gnorm (Md.p i ^ Md.k i) (gmul (Md.p i ^ Md.k i)
+        ((E.1 : ZMod (Md.p i ^ Md.k i)), -(E.2 : ZMod (Md.p i ^ Md.k i))) (pmap (Md.fi i) y)) = 1 := by
+      rw [gnorm_gmul, hone i, mul_one]
+      simp only [gnorm]
+      linear_combination hEz
+    obtain ⟨w, hw1, hw2⟩ := exists_ratio_eq_odd hpi (Md.k i) _ ht
+    exact ⟨w, hw1, by rw [hw2, gmul_conj_cancel _ _ _ hEz]⟩
+  obtain ⟨E, hE, hw⟩ : ∃ E ∈ units4, ∀ i, ∃ w : ZMod (Md.p i ^ Md.k i) × ZMod (Md.p i ^ Md.k i),
+      gnorm (Md.p i ^ Md.k i) w * (gnorm (Md.p i ^ Md.k i) w)⁻¹ = 1 ∧
+      gmul (Md.p i ^ Md.k i) ((E.1 : ZMod (Md.p i ^ Md.k i)), (E.2 : ZMod (Md.p i ^ Md.k i)))
+        (ratio (Md.p i ^ Md.k i) w) = pmap (Md.fi i) y := by
+    by_cases h2 : ∃ i0, Md.p i0 = 2
+    · obtain ⟨i0, hi0⟩ := h2
+      obtain ⟨E, hE, w0, hw0, hr0⟩ := exists_ratio_eq_two' hi0 (Md.k i0) (z i0) (hz1 i0)
+      refine ⟨E, hE, fun i => ?_⟩
+      by_cases hi : i = i0
+      · subst hi
+        exact ⟨w0, hw0, by rw [hr0, hz2]⟩
+      · exact hodd E hE i (fun h => hi (Md.inj (h.trans hi0.symm)))
+    · push Not at h2
+      exact ⟨(1, 0), by simp [units4], fun i => hodd _ (by simp [units4]) i (h2 i)⟩
+  choose w hw1 hw2 using hw
+  obtain ⟨W, hW⟩ : ∃ W : Md.Om, W = (Md.e.symm fun i => (w i).1, Md.e.symm fun i => (w i).2) :=
+    ⟨_, rfl⟩
+  have hWi : ∀ i, pmap (Md.fi i) W = w i := by
+    intro i
+    rw [hW]
+    ext
+    · show Md.e (Md.e.symm fun i => (w i).1) i = _
+      rw [RingEquiv.apply_symm_apply]
+    · show Md.e (Md.e.symm fun i => (w i).2) i = _
+      rw [RingEquiv.apply_symm_apply]
+  have hWu : gnorm Md.m W * (gnorm Md.m W)⁻¹ = 1 := by
+    apply ZMod.mul_inv_of_unit
+    rw [← MulEquiv.isUnit_map Md.e, Pi.isUnit_iff]
+    intro i
+    have : Md.e (gnorm Md.m W) i = gnorm _ (w i) := by
+      rw [← hWi i, gnorm_pmap]; rfl
+    rw [this]
+    exact IsUnit.of_mul_eq_one _ (hw1 i)
+  have hyE : y = gmul Md.m ((E.1 : ZMod Md.m), (E.2 : ZMod Md.m)) (ratio Md.m W) := by
+    apply pmap_fi_injective
+    intro i
+    rw [← gmul_pmap, ← ratio_pmap _ _ hWu, hWi, ← hw2 i]
+    congr 1
+    simp [pmap]
+  refine ⟨y, ?_, by rw [hy, AddEquiv.apply_symm_apply]⟩
+  rw [hyE, Finset.mem_coe, Uplus, Finset.mem_biUnion]
+  exact ⟨ratio Md.m W,
+    Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hWu⟩),
+    Finset.mem_image.mpr ⟨_, (unitsO_eq _ _).mpr ⟨E, hE, rfl⟩, rfl⟩⟩
+
 /-- Lemma `ds:lem:units`: `U_m⁺ = ∏_{p ∣ m} (𝒪_p¹ mod p^{k_p})`. The right-hand side, the image
 modulo `m` of the elements of norm `1` of `Ô_m`, is `Rloc Md 1`. -/
-theorem lem_units (ρ : Md.Roots) : crt ρ '' (Uplus Md.m : Set Md.Om) = Rloc Md 1 := by
-  -- PART-II: ds:lem:units, algebraic (Hilbert's Theorem 90 for `𝒪_p`); not formalized
+theorem lem_units (ρ : Md.Roots) : crt ρ '' (Uplus Md.m : Set Md.Om) = Rloc Md 1 :=
+  Set.Subset.antisymm (Uplus_subset_Rloc ρ) (Rloc_subset_Uplus ρ)
+
+/-- Proof of Theorem `ds:thm:LG`(a), **the local side** (`ds:eq:localfibre`): for `n ∈ 𝒩`,
+`∏_{p ∣ m} R_p(n) = ⋃_ζ ζ z₀' U_m⁺`. In the form used: every class that represents `n` locally is
+`u · z mod m` for some `z ∈ ℤ[i]` of norm `n` and some `u ∈ U_m⁺`. (By unique factorisation `z`
+can be chosen with the same valuations as the local solution at the primes above `m`; then the
+quotient is a local unit of norm `1`, and Lemma `ds:lem:units` applies.) -/
+theorem LG_a_local (ρ : Md.Roots) {n : ℕ} (hn : n ∈ normSet gaussLattice) {d : Lam Md.L Md.k}
+    (hd : d ∈ Rloc Md n) :
+    ∃ a b : ℤ, a ^ 2 + b ^ 2 = n ∧ ∃ u ∈ Uplus Md.m,
+      (crt ρ).symm d = gmul Md.m u ((a : ZMod Md.m), (b : ZMod Md.m)) := by
+  -- PART-II: ds:thm:LG (a), local side, algebraic (unique factorisation in ℤ[i], the patterns
+  -- `ζ` at the split primes of `m`, then `lem_units`); not formalized
+  sorry
+
+/-- Proof of Theorem `ds:thm:LG`(a), **the global side**: if `n` is `m`-typical and `N(z) = n`,
+then `R(n) ⊃ z U_m⁺`: for every `u ∈ U_m⁺` there is `z'` with `N(z') = n` and `z' ≡ u z` modulo `m`.
+(`z'` is obtained from `z` by exchanging `ϖ` and `ϖ̄` at split primes `q ∥ n`, `q ∤ m`; the
+exchanges generate `U_m⁺/𝒪^×` from a suitably oriented base point, by the definition of typical, and
+`U_m⁺` is a group.) -/
+theorem LG_a_global (m : ℕ) [NeZero m] {n : ℕ} (ht : Typical m n) {a b : ℤ}
+    (h : a ^ 2 + b ^ 2 = n) {u : ZMod m × ZMod m} (hu : u ∈ Uplus m) :
+    ∃ a' b' : ℤ, a' ^ 2 + b' ^ 2 = n ∧
+      ((a' : ZMod m), (b' : ZMod m)) = gmul m u ((a : ZMod m), (b : ZMod m)) := by
+  -- PART-II: ds:thm:LG (a), global side, algebraic (the parametrisation `ds:eq:fibreparam` of the
+  -- fibre by unique factorisation in ℤ[i], and the orientation argument); not formalized
   sorry
 
 /-- **Theorem `ds:thm:LG`(a)**: if `n ∈ 𝒩` is `m`-typical then `R(n) = ∏_{p ∣ m} R_p(n)`. The
-inclusion `⊂` is `image_Rglob_subset` (proved, for every `n`). -/
+inclusion `⊂` is `image_Rglob_subset` (proved, for every `n`); the inclusion `⊃` is proved here
+from the two halves `LG_a_local`, `LG_a_global` of the paper's proof. -/
 theorem thm_LG_a (ρ : Md.Roots) {n : ℕ} (hn : n ∈ normSet gaussLattice) (ht : Typical Md.m n) :
     crt ρ '' Rglob Md n = Rloc Md n := by
   refine Set.Subset.antisymm (image_Rglob_subset ρ n) ?_
-  -- PART-II: ds:thm:LG (a), algebraic (unique factorisation in ℤ[i], the parametrisation
-  -- `ds:eq:fibreparam` of the fibre, Lemma `ds:lem:units`); not formalized
-  sorry
+  intro d hd
+  obtain ⟨a, b, hab, u, hu, hdu⟩ := LG_a_local ρ hn hd
+  obtain ⟨a', b', hab', he⟩ := LG_a_global Md.m ht hab hu
+  refine ⟨((a' : ZMod Md.m), (b' : ZMod Md.m)), ⟨a', b', hab', rfl⟩, ?_⟩
+  rw [he, ← hdu, AddEquiv.apply_symm_apply]
 
 end Modulus
 
@@ -534,9 +1119,15 @@ end Modulus
 theorem thm_LG_b (m : ℕ) [NeZero m] : ∃ C : ℝ, ∀ X : ℝ, 3 ≤ X →
     (countN (fun n => ¬ Typical m n) X : ℝ)
       ≤ C * normCount gaussLattice X * Real.log X ^ (-(1 / (5 * (uBar m : ℝ)))) := by
-  -- PART-II: ds:thm:LG (b), analytic: the prime ideal theorem in ray classes of ℤ[i] (Hecke),
-  -- and Lemma ds:lem:HR (Halberstam–Richert, `HalberstamRichertLemma` in Reduction.lean)
-  sorry
+  -- Chain of the deduction from the classical hypotheses (not formalized):
+  -- 1. `w ↦ w̄/w · 𝒪^×` is a homomorphism of `(𝒪/m)^×` onto `Ū_m`; its fibres have `φ/u_m` elements.
+  -- 2. For `u ∈ U_m` let `𝒫_u = {q : ∃ a b, a² + b² = q, ratio (a, b) ∈ orbit u}` (split primes
+  --    `q ∤ m`). At most `8` pairs `(a, b)` lie above `q`, so by `HeckeMertensRayClasses` and 1,
+  --    `∑_{q ∈ 𝒫_u, q ≤ x} 1/q ≥ (1/(2 u_m)) log log x - C_m`.
+  -- 3. `∏_{q ∈ 𝒫_u, q ≤ X} (1 - 1/(2q) + 1/(2q²)) ≤ C_m (log X)^{-1/(4 u_m)}`.
+  -- 4. If `n` is not typical then `ω*_{𝒫_u}(n) ≤ 1` for some `u ∈ U_m`, and
+  --    `1[ω* ≤ 1] ≤ 2 · 2^{-ω*}`; `HalberstamRichertLemma`, 3, and the sum over `u ∈ U_m`.
+  sorry -- PART-II: ds:thm:LG (b), CLASSICAL: HeckeMertensRayClasses, HalberstamRichertLemma
 
 namespace Modulus
 
@@ -552,10 +1143,16 @@ def nuClass (c : ℤ) : ℝ :=
 theorem thm_LG_c (c : ℤ) :
     Filter.Tendsto (fun X : ℝ => (countN (fun n => ((n : ℤ) : ZMod Md.m) = (c : ZMod Md.m)) X : ℝ)
       / normCount gaussLattice X) Filter.atTop (nhds (Md.nuClass c)) := by
-  -- PART-II: ds:thm:LG (c) = ds:lem:normsAP, analytic: Delange's Tauberian theorem for the
-  -- Dirichlet series `∑_{n ∈ 𝒩} ψ(n) n^{-s} = (L(s,ψ) L(s,ψχ))^{1/2} H_ψ(s)`, with the
-  -- non-vanishing of Dirichlet `L`-functions on `Re s ≥ 1` (classical: Prachar)
-  sorry
+  -- The paper's proof applies Delange's Tauberian theorem (`DelangeTauberianHalf`) to
+  -- `∑_{n ∈ 𝒩} ψ(n) n^{-s} = (L(s,ψ) L(s,ψχ))^{1/2} H_ψ(s)`, with the non-vanishing of Dirichlet
+  -- `L`-functions on `Re s ≥ 1` (in Mathlib). Chain of the deduction (not formalized):
+  -- 1. classes prime to `M`: `PracharTheorem` (itself: Delange + non-vanishing + orthogonality);
+  -- 2. `𝒩(X/n₀) ∼ 𝒩(X)/n₀` for fixed `n₀`, from `LandauTheorem`;
+  -- 3. classes with `v_p(c) < v_p(M)` for all `p ∣ M`: `n = n₀ n₁`, `n₁ ≡ c/n₀ (mod M/n₀)`, by 1, 2;
+  -- 4. classes with `p^k ∥ M`, `p^k ∣ c`: complement in the class modulo `M/p^k` (induction);
+  -- 5. the constant of 1–4 is `nuClass c`: needs the number of norms modulo `p^K` for all `K`
+  --    (`lem_local_a`, `lem_local_b`, `lem_local_c` of `NormKneser.lean`).
+  sorry -- PART-II: ds:thm:LG (c) = ds:lem:normsAP, CLASSICAL: PracharTheorem (or DelangeTauberianHalf), LandauTheorem
 
 /-- **Lemma `ds:lem:normsAP`** (norms in residue classes): Theorem `ds:thm:LG`(c) holds. -/
 theorem lem_normsAP (c : ℤ) :
@@ -570,9 +1167,17 @@ variable {Md}
 theorem thm_LG_d (ρ : Md.Roots) (B : Finset Md.Om) :
     Filter.Tendsto (fun X : ℝ => (countN (fun n => ∃ d ∈ B, d ∈ Rglob Md n) X : ℝ)
       / normCount gaussLattice X) Filter.atTop (nhds (mu ρ B)) := by
-  -- PART-II: ds:thm:LG (d), analytic: follows from (a), (b), (c) and Lemma ds:lem:Tboundary
-  -- by weak convergence (portmanteau) in `Ẑ_m`; not formalized
-  sorry
+  -- No classical theorem beyond those of (b), (c). Chain of the deduction from `thm_LG_a`,
+  -- `thm_LG_b`, `thm_LG_c` (for the moduli `∏ p_i^{k_i + j}`) and `typeSetL_of_congr` (not
+  -- formalized). Let `E_j` be the set of classes `N(x)` modulo `p_i^{k_i + j}`, `x` above `B`.
+  -- 1. Upper bound: `R(n) ∩ B ≠ ∅` implies `n mod ∏ p_i^{k_i+j} ∈ E_j` (`crt_mem_Rloc`); by (c)
+  --    and `nuClass ≤ weight`, `limsup ≤ |E_j| · weight` for every `j`, so `limsup ≤ μ_m(B)`.
+  -- 2. `j ↦ |E_j| · weight (k + j)` is nonincreasing, and `∑_c nuClass c = 1` (`lem_local_a`).
+  -- 3. Lower bound: fix `V`. By `typeSetL_of_congr`, a class modulo `p_i^{J}`, `J = V + 2k_i + 4`,
+  --    that contains some `t ∈ T(d)` with `t_i ≢ 0 (mod p_i^V)` is contained in `T(d)`. For such a
+  --    class and `n` typical, `R(n) ∩ B ≠ ∅` by (a). By (b), (c) and 2,
+  --    `liminf ≥ μ_m(B) - ∑_i p_i^{-V} ∏_i λ(N(𝒪_{p_i}))⁻¹`; let `V → ∞`.
+  sorry -- PART-II: ds:thm:LG (d), CLASSICAL: those of thm_LG_b and thm_LG_c
 
 /-! ## Periodic sets (Theorem `ds:thm:P`) -/
 
@@ -711,6 +1316,32 @@ theorem `𝒩(X) ∼ b X / √(log X)`. -/
 def SqrtLittleO : Prop :=
   Filter.Tendsto (fun X : ℝ => Real.sqrt X / normCount gaussLattice X) Filter.atTop (nhds 0)
 
+/-- `√X = o(𝒩(X))` follows from Landau's theorem. -/
+theorem sqrtLittleO_of_landau (h : Classical.LandauTheorem) : SqrtLittleO := by
+  have hb : 0 < Real.pi / 4 * cSq := by
+    have := cTri_pos.trans cTri_lt_cSq
+    positivity
+  have h1 : Filter.Tendsto (fun X : ℝ => Real.sqrt (Real.log X / X)) Filter.atTop (nhds 0) := by
+    have h0 := Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero
+    have := (Real.continuous_sqrt.tendsto 0).comp h0
+    rw [Real.sqrt_zero] at this
+    exact this
+  have h2 := h1.div h hb.ne'
+  rw [zero_div] at h2
+  refine h2.congr' ?_
+  filter_upwards [Filter.eventually_gt_atTop 1] with X hX
+  have hl : 0 < Real.log X := Real.log_pos hX
+  have hx : 0 < X := by linarith
+  have hs : Real.sqrt X * Real.sqrt X = X := Real.mul_self_sqrt hx.le
+  have hsl : 0 < Real.sqrt (Real.log X) := Real.sqrt_pos.mpr hl
+  have hsx : 0 < Real.sqrt X := Real.sqrt_pos.mpr hx
+  simp only [Pi.div_apply]
+  rw [Real.sqrt_div hl.le]
+  rcases eq_or_ne (normCount gaussLattice X : ℝ) 0 with h0 | h0
+  · rw [h0]; simp
+  · field_simp
+    nlinarith [hs]
+
 theorem countN_le_add (P : ℕ → Prop) {X' X : ℝ} (h0 : 0 ≤ X') (h : X' ≤ X) :
     (countN P X : ℝ) ≤ countN P X' + (X - X' + 1) := by
   have hfin : ∀ Y, {n : ℕ | n ∈ normSet gaussLattice ∧ (n : ℝ) ≤ Y ∧ P n}.Finite := fun Y =>
@@ -786,6 +1417,16 @@ theorem thm_P_asymptotic (hL : SqrtLittleO) (ρ : Md.Roots) (A : Finset Md.Om) :
   thm_P_asymptotic_of hL A _ (thm_LG_d ρ (A - A))
 
 open scoped Pointwise in
+/-- **Theorem `ds:thm:P`**, first display, from Landau's theorem and the conclusion of Theorem
+`ds:thm:LG`(d) for `B = A - A` as hypotheses; no `sorry`. -/
+theorem thm_P_asymptotic_of_landau (hL : Classical.LandauTheorem) (ρ : Md.Roots) (A : Finset Md.Om)
+    (hd : Filter.Tendsto (fun X : ℝ => (countN (fun n => ∃ d ∈ A - A, d ∈ Rglob Md n) X : ℝ)
+      / normCount gaussLattice X) Filter.atTop (nhds (mu ρ (A - A)))) :
+    Filter.Tendsto (fun R : ℝ => (D (periodicFinset Md A R) : ℝ)
+      / normCount gaussLattice (4 * R ^ 2)) Filter.atTop (nhds (mu ρ (A - A))) :=
+  thm_P_asymptotic_of (sqrtLittleO_of_landau hL) A _ hd
+
+open scoped Pointwise in
 /-- **Theorem `ds:thm:P`**, first display, inequality: `μ_m(A - A) ≥ |A| / m²`. -/
 theorem thm_P_ge (ρ : Md.Roots) (A : Finset Md.Om) (hA : A.Nonempty) :
     (A.card : ℝ) / (Md.m : ℝ) ^ 2 ≤ mu ρ (A - A) :=
@@ -796,9 +1437,10 @@ theorem thm_P_ge (ρ : Md.Roots) (A : Finset Md.Om) (hA : A.Nonempty) :
 theorem thm_P_lower (A : Finset Md.Om) (hA : A.Nonempty) : ∀ τ : ℝ, 0 < τ → ∃ R₀ : ℝ,
     ∀ R : ℝ, R₀ ≤ R → (1 - τ) * cSq * (periodicFinset Md A R).card
       / Real.sqrt (Real.log (periodicFinset Md A R).card) ≤ D (periodicFinset Md A R) := by
-  -- PART-II: ds:thm:P, analytic: from `thm_P_asymptotic`, `thm_P_ge`, the lattice point count
-  -- `|S_R| ∼ π R² |A| / m²` and Landau's theorem `𝒩(X) ∼ b X / √(log X)`
-  sorry
+  -- Chain (not formalized): `thm_P_asymptotic` (with `sqrtLittleO_of_landau`), `thm_P_ge`,
+  -- `|S_R| ∼ π R² |A| / m²` (`LatticePointsInClasses`, summed over `A`), `log |S_R| ∼ log (4R²)`,
+  -- and `𝒩(4R²) ∼ (π/4) c_□ · 4R² / √(log 4R²)` (`LandauTheorem`).
+  sorry -- PART-II: ds:thm:P, CLASSICAL: LandauTheorem, LatticePointsInClasses, and those of thm_LG_d
 
 open scoped Pointwise in
 /-- **Theorem `ds:thm:P`**, second display, second part: the ratio of `D(S_R)` to the number of
@@ -808,9 +1450,11 @@ theorem thm_P_ratio (ρ : Md.Roots) (A : Finset Md.Om) (hA : A.Nonempty) :
     Filter.Tendsto (fun R : ℝ => (D (periodicFinset Md A R) : ℝ)
       / D (discFinset (R * Real.sqrt A.card / Md.m))) Filter.atTop
       (nhds (mu ρ (A - A) / ((A.card : ℝ) / (Md.m : ℝ) ^ 2))) := by
-  -- PART-II: ds:thm:P, analytic: from `thm_P_asymptotic` (also for `m = 1`) and Landau's
-  -- theorem `𝒩(X) ∼ b X / √(log X)`
-  sorry
+  -- Chain (not formalized): `thm_P_asymptotic` (with `sqrtLittleO_of_landau`) for `A`; for the
+  -- disc of radius `R'`, `𝒩((2R' - 2)²) ≤ D ≤ 𝒩(4R'²)` (`countN_le_D_periodic` with `m = 1`,
+  -- `D_le_normCount_gauss`), so `D ∼ 𝒩(4R'²)`; and `𝒩(cX) ∼ c 𝒩(X)` for `c = |A|/m²`
+  -- (`LandauTheorem`).
+  sorry -- PART-II: ds:thm:P, CLASSICAL: LandauTheorem, and those of thm_LG_d
 
 end Modulus
 
