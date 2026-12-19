@@ -295,7 +295,7 @@ opened; what we say about them rests on reference lists, reviews, quotations in 
 After:
 
 ```latex
-\emph{Texts that were not consulted.} The original papers \cite{erdos-fishburn},
+\emph{Texts that were not consulted.} The original papers
 \cite{katai-kornyei}, \cite{erdos-hall}, \cite{odoni-module}, \cite{odoni-relative},
 \cite{kemnitz}, and the books \cite{hall-tenenbaum} and \cite{iwaniec-kowalski}, were not
 consulted; what we say about them rests on reference lists, reviews, quotations in other
@@ -1068,7 +1068,7 @@ After:
 
 ```latex
 off $\cP_\xi$ and $\re\psi_\xi\ge-1$ on it, and the split primes have density $\frac12$
-among the primes (the prime ideal theorem for $K$, equivalently the prime number theorem
+among the primes (the prime ideal theorem for the quadratic field, equivalently the prime number theorem
 for the residue classes of the split primes; this is not a case of Hecke's theorem for
 nontrivial $\psi$),
 ```
@@ -1123,5 +1123,20 @@ change $\nu_p$ of the class: at a split or inert prime $N(\cO_p^\times)=\Z_p^\ti
 at $p_0$ we have $\chi(u_{p_0})=\prod_{p\ne p_0}\chi(p)^{e_p}=1$ when all $e_p$ at inert
 primes are even (otherwise both sides vanish), so that $u_{p_0}\in N(\cO_{p_0}^\times)$.
 At a split prime
+```
+
+## ds-54. v2: Erdos-Fishburn 1996 has now been read
+
+Before:
+
+```latex
+subsets of the triangular lattice (we quote the conjecture as it is stated in
+\cite{balaji}; we did not consult \cite{erdos-fishburn} itself).
+```
+
+After:
+
+```latex
+subsets of the triangular lattice \cite[Conjecture~1]{erdos-fishburn}.
 ```
 
