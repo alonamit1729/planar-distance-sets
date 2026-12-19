@@ -40,7 +40,7 @@ Sci. \'Ecole Norm. Sup. (3) 71 (1954), 213--242."""),
 ('erdos46', r"""P.~Erd\H{o}s, \emph{On sets of distances of $n$ points}, Amer. Math.
 Monthly 53 (1946), 248--250."""),
 ('erdos-fishburn', r"""P.~Erd\H{o}s and P.~Fishburn, \emph{Maximum planar sets that
-determine $k$ distances}, Discrete Math. 160 (1996), 115--125. Not consulted."""),
+determine $k$ distances}, Discrete Math. 160 (1996), 115--125."""),
 ('erdos-hall', r"""P.~Erd\H{o}s and R.~R.~Hall, \emph{On the angular distribution of
 Gaussian integers with fixed norm}, Discrete Math. 200 (1999), 87--94."""),
 ('fkw', r"""L.~Fainsilber, P.~Kurlberg and B.~Wennberg, \emph{Lattice points on circles

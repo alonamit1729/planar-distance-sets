@@ -2,6 +2,8 @@ import ArithmeticRigidity.PartII.Assembly
 import ArithmeticRigidity.PartII.FibreSumsProofs
 import ArithmeticRigidity.PartII.ReductionProofs
 import ArithmeticRigidity.PartII.BrunnMinkowski
+import ArithmeticRigidity.PartII.LemmaRProof
+import ArithmeticRigidity.PartII.PropFProof
 
 /-!
 # Part II: the Main Theorem for `ℤ[i]`, final assembled form
@@ -31,5 +33,25 @@ theorem mainTheoremGauss_final
   Assembly.mainTheoremGauss_assembled
     (FibreSums.thmE_of_lemR_classical hR (HRProof.halberstamRichertLemma_of hHRI hM hL) hL hH)
     hF RedProof.reductionLemma_proof hL hP BM.brunnMinkowskiPlane_proof
+
+/-- The Main Theorem for `ℤ[i]` from classical statements and three exponential-sum and
+finite-level steps of the paper that are not yet formalized (`TypeIBound`, `SmallTypeI` in the
+proof of Lemma R; `FibreFourier`, Steps 1, 2, 5, 6 of the proof of Proposition F).
+Classical: Landau, Prachar, Mertens (ray classes, lower bound; primes `≡ 1 mod 4`, upper bound;
+product formula), the Halberstam–Richert inequality, the fundamental lemma of the sieve, the
+decay of the Bessel-type integral `J`, Hecke's equidistribution theorem for `ℚ(i)` and the
+prime ideal theorem for `ℚ(i)`. -/
+theorem mainTheoremGauss_classical
+    (hL : Classical.LandauTheorem) (hP : Classical.PracharTheorem)
+    (hH : Classical.HeckeMertensRayClasses)
+    (hHRI : HRProof.HalberstamRichertInequality) (hM : HRProof.MertensOneModFour)
+    (hFL : LemmaRProof.FundamentalLemma) (hMP : LemmaRProof.MertensProduct)
+    (hB : LemmaRProof.BesselDecay)
+    (hHecke : PropFProof.HeckeEquidistribution) (hPIT : PropFProof.GaussPrimeIdealTheorem)
+    (hT : LemmaRProof.TypeIBound) (hSm : LemmaRProof.SmallTypeI)
+    (hFF : PropFProof.FibreFourier) :
+    MainTheoremGauss :=
+  mainTheoremGauss_final (LemmaRProof.lemmaR_of_classical hFL hMP hM hT hSm hB)
+    (PropFProof.propositionF_of_classical hHecke hPIT hHRI hM hL hFF) hL hP hH hHRI hM
 
 end ArithmeticRigidity.PartII.Final

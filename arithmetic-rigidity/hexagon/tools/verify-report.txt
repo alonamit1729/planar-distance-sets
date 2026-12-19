@@ -1,10 +1,22 @@
-== part2.tex: 2727 source lines, 2629 generated lines, 66 differing hunks, 46 hand edits, 46 edits seen in the diff, 0 hunks not explained
-   mathematics: 3246 pieces in the generated body, 14 not verbatim in the source
+== part2.tex: 2727 source lines, 2642 generated lines, 73 differing hunks, 53 hand edits, 53 edits seen in the diff, 0 hunks not explained
+   mathematics: 3269 pieces in the generated body, 26 not verbatim in the source
      (in the new text of a hand edit) \begin{equation}\label{eq:cO} D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad c_{\Z[i]}=0.97303\ldots,\quad c_{\Z[\om
      (in the new text of a hand edit) $c_{\Z[\omega]}\,n/\sqrt{\log n}$
      (in the new text of a hand edit) $c_{\Z[i]}$
      (in the new text of a hand edit) $c_{\Z[\omega]}$
      (in the new text of a hand edit) $c_{\Z[\omega]}\,n/\sqrt{\log n}$
+     (in the new text of a hand edit) $N^{-1}(N(H))$
+     (in the new text of a hand edit) $uH$
+     (in the new text of a hand edit) $\nu_M(c+M\hZ_M)=\prod_p\nu_p(p^{e_p}u_p(c_1+p^{j_p}\Z_p))$
+     (in the new text of a hand edit) $u_p=n_0p^{-e_p}$
+     (in the new text of a hand edit) $u_p$
+     (in the new text of a hand edit) $N(\cO_p^\times)=\Z_p^\times$
+     (in the new text of a hand edit) $\chi(u_{p_0})=\prod_{p\ne p_0}\chi(p)^{e_p}=1$
+     (in the new text of a hand edit) $u_{p_0}\in N(\cO_{p_0}^\times)$
+     (in the new text of a hand edit) $X\ge X_1$
+     (in the new text of a hand edit) $P_2^4\le X<X_1$
+     (in the new text of a hand edit) $\cN(X)/P_1\ge P_2^{-1}\ge X_1^{-1/4}$
+     (in the new text of a hand edit) $p\equiv1\ (\mathrm{mod}\ 4)$
      (in the new text of a hand edit) \[ \cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad \frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0
      (in the new text of a hand edit) $0.70449\ldots$
      (in the new text of a hand edit) $0.97303\ldots$
