@@ -126,5 +126,15 @@ The `sorry`s still present in `Reduction.lean`, `NormKneser.lean`, `LocalGlobal.
 `prop_F`, four examples of Section 4 and the `ℤ[ω]` main theorem are now proved in the files above
 (under the classical hypotheses where those apply). Not started: Section 8 (`ℤ[ω]`), Parts III, IV.
 
+Round six (19 December, 21:00 UTC). `LemmaRProof.lean` (no `sorry`) reduces Lemma R to the
+fundamental lemma of the sieve, Mertens' product formula, the decay of the Bessel-type integral, and
+two sieve-free exponential-sum steps of the paper (`TypeIBound`, `SmallTypeI`); everything in the
+proof that involves the sieve is checked. `PropFProof.lean` (no `sorry`) reduces Proposition F to
+Hecke's equidistribution theorem, the prime ideal theorem for `ℚ(i)`, and the deterministic Steps
+1, 2, 5, 6 of its proof (`FibreFourier`). `Final.mainTheoremGauss_classical` combines them: the
+Main Theorem for `ℤ[i]` from ten classical statements and those three unformalized steps, with
+axioms `propext`, `Classical.choice`, `Quot.sound` only. The classical statements are transcribed
+from the paper's quotations or written from memory; none was compared with the source books.
+
 Each file has an ISSUES block recording modelling choices and points where the paper had to be
 made precise.
