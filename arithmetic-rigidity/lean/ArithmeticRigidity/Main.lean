@@ -2,6 +2,7 @@
 Theorem D of the paper: rigidity on Goel's structure theorem.
 -/
 import ArithmeticRigidity.Inputs
+import ArithmeticRigidity.GoelBridge
 import ArithmeticRigidity.Constants
 import ArithmeticRigidity.Geometry
 

@@ -6,3 +6,4 @@ import ArithmeticRigidity.Main
 import ArithmeticRigidity.ErdosFishburn
 import ArithmeticRigidity.Price
 import ArithmeticRigidity.PriceDeduction
+import ArithmeticRigidity.GoelBridge

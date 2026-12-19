@@ -2,6 +2,16 @@
 
 Lean 4.37.1 with Mathlib v4.37.1. Build: `lake exe cache get && lake build`.
 
+Dependency: D. Goel's Lean development for "Planar Sets with Few Distinct Distances Have
+Number-Field Structure, Rich Lines and Sharp Line Covers" (Hexagon 2612.04101), the folder `lean/` of
+https://github.com/david44hello/paper_few-distinct-distances-rich-lines at commit
+`d90cd7f69bb08e5e0aa1e94402fd6f1787da1a5f` (his release v3), licensed Apache-2.0 (Copyright Dave Goel
+2026). It is a lake dependency (`planar_distinct_distances` in `lakefile.toml`), fetched by lake and
+not copied here; it was written for Lean 4.35.0 and builds unchanged with our Lean 4.37.1 and
+Mathlib v4.37.1 (deprecation warnings only). Do not run `lake update`: Goel's own manifest pins the
+packages of Mathlib v4.35.0, and an update takes them over. `lake-manifest.json` is the manifest
+of Mathlib v4.37.1 with the entry for his package added by hand.
+
 What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only):
 
 - `Geometry.lean`: invariance and monotonicity of the number of distances; the circumcentre
@@ -19,15 +29,27 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
 - `PriceDeduction.lean`, `theoremC_of_inputs`: the Price hypothesis, the dense-subset theorem for
   all fields and the gap imply rigidity for every `c < 0.9 c_□` (Theorem C, first statement):
   descent through the boxes, Hermite's finiteness, uniformity over ideal classes.
+- `GoelBridge.lean`, `goelHypothesis_of_inputs`: Goel's Theorem 6.1 (our `GoelHypothesis`) from his
+  Propositions 3.9 and 4.5 (`GoelInputA`) and from the part of his Theorems 5.2 and 5.6 that his
+  Remark 6.2 uses (`GoelInputB`), by his machine-checked `thm_4_10_of_props`,
+  `thm_5_2_field_of_thmA1` and `rem_6_2`; with the dictionary between our definitions and his
+  (`fewDistances_iff_distBound`, `mem_intBox_iff_boxPt`, `CField.ofGoel`).
 
 What is assumed, as theorems whose proof is `sorry`, with a tag:
 
 | statement | file | tag |
 |---|---|---|
 | `goel_structure_theorem` | Inputs.lean | GOEL: Theorem 6.1 of Hexagon 2612.04101v1 (rests on Price) |
+| `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants |
+| `goel_inputs_b` | GoelBridge.lean | GOEL: Theorems 5.2 (denominators and heights) and 5.6 (coordinate projections), not formalized |
 | `price_P1`, `price_P2_P3` | Price.lean | PRICE: Assertions A, B, C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P` |
 | `paper_dense_subsets_and_gap`, `paper_dense_subsets_general` | Inputs.lean, Price.lean | PAPER: Theorems A and B (Parts II to IV), not formalized |
 | `paper_exact_k_construction` | Inputs.lean | PAPER: Lemma `qr:lem:exactk`, not formalized |
+
+`goel_structure_theorem'` (GoelBridge.lean) proves the statement of `goel_structure_theorem` from
+`goel_inputs_a` and `goel_inputs_b`. The final theorems still use `goel_structure_theorem`: its
+statement `GoelHypothesis` is defined in `Inputs.lean`, which `GoelBridge.lean` imports, so the
+`sorry` there can be replaced only after that definition moves to a file below both.
 
 `theoremD`, `erdos_fishburn_strong_large_k` and `theoremC` are the final statements; they depend
 on the `sorry`s above and on nothing else. The numerical facts `0 < c_△ < c_□ < 1.066` are proved in

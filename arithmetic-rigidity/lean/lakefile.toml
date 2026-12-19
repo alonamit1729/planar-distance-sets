@@ -8,3 +8,10 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "ArithmeticRigidity"
+
+# D. Goel's Lean development (Apache-2.0), pinned to the commit of his release v3.
+[[require]]
+name = "planar_distinct_distances"
+git = "https://github.com/david44hello/paper_few-distinct-distances-rich-lines"
+rev = "d90cd7f69bb08e5e0aa1e94402fd6f1787da1a5f"
+subDir = "lean"
