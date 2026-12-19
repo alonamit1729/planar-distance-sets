@@ -1,0 +1,29 @@
+F: y^2 - y - 4 alpha=2*y + 5  dK=21964 Cl_K=[4] hF=1 r=2 w=2  beta_K=0.60659 c_K=8.83656
+  box X=(1000,1000) x=1.000 e6: #z in O_K = 266367 (vol/covol = 266381);  lattice pts delta>>0 in box = 242538 (x/sqrt dF = 242536)
+  #S-box = 88242   #A' (norms from K^*) = 44131   A'/S = 0.5001 (2^(1-r) = 0.5000; exact when r<=1)
+  #A (norms from O_K, brute force) = 37109   A subset of A': 1   A/A' = 0.8409
+  prediction beta x/(sqrt(dF) sqrt(log x)) = 39581 ;  A'/pred = 1.1150,  A/pred = 0.9376
+F: y^2 - y - 4 alpha=2*y + 5  dK=21964 Cl_K=[4] hF=1 r=2 w=2  beta_K=0.60659 c_K=8.83656
+  box X=(40000,25) x=1.000 e6: #z in O_K = 266415 (vol/covol = 266381);  lattice pts delta>>0 in box = 242536 (x/sqrt dF = 242536)
+  #S-box = 88242   #A' (norms from K^*) = 44142   A'/S = 0.5002 (2^(1-r) = 0.5000; exact when r<=1)
+  #A (norms from O_K, brute force) = 37113   A subset of A': 1   A/A' = 0.8408
+  prediction beta x/(sqrt(dF) sqrt(log x)) = 39581 ;  A'/pred = 1.1152,  A/pred = 0.9377
+F: y^2 - y - 3 alpha=2  dK=10816 Cl_K=[3] hF=1 r=1 w=2  beta_K=1.15513 c_K=13.50369
+  box X=(1000,1000) x=1.000 e6: #z in O_K = 379631 (vol/covol = 379600);  lattice pts delta>>0 in box = 277352 (x/sqrt dF = 277350)
+  #S-box = 94730   #A' (norms from K^*) = 94730   A'/S = 1.0000 (2^(1-r) = 1.0000; exact when r<=1)
+  #A (norms from O_K, brute force) = 65855   A subset of A': 1   A/A' = 0.6952
+  prediction beta x/(sqrt(dF) sqrt(log x)) = 86194 ;  A'/pred = 1.0990,  A/pred = 0.7640
+F: y^2 - 3 alpha=1  dK=144 Cl_K=[] hF=1 r=0 w=12  beta_K=1.10499 c_K=1.55135
+  box X=(1000,1000) x=1.000 e6: #z in O_K = 3289981 (vol/covol = 3289868);  lattice pts delta>>0 in box = 288680 (x/sqrt dF = 288675)
+  #S-box = 92035   #A' (norms from K^*) = 92035   A'/S = 1.0000 (2^(1-r) = 2.0000; exact when r<=1)
+  #A (norms from O_K, brute force) = 92035   A subset of A': 1   A/A' = 1.0000
+  prediction beta x/(sqrt(dF) sqrt(log x)) = 85819 ;  A'/pred = 1.0724,  A/pred = 1.0724
+F: y^2 - y - 1 alpha=y + 2  dK=125 Cl_K=[] hF=1 r=1 w=10  beta_K=0.89248 c_K=1.80854
+  box X=(1000,1000) x=1.000 e6: #z in O_K = 3531231 (vol/covol = 3531057);  lattice pts delta>>0 in box = 447214 (x/sqrt dF = 447214)
+  #S-box = 114632   #A' (norms from K^*) = 114632   A'/S = 1.0000 (2^(1-r) = 1.0000; exact when r<=1)
+  #A (norms from O_K, brute force) = 114632   A subset of A': 1   A/A' = 1.0000
+  prediction beta x/(sqrt(dF) sqrt(log x)) = 107381 ;  A'/pred = 1.0675,  A/pred = 1.0675
+
+real	1m26.864s
+user	1m24.808s
+sys	0m1.836s

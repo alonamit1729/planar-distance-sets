@@ -1,0 +1,10 @@
+### G = split:3:1 x split:3:1: |G| = 81, atoms = 16, nodes = 60833792, time = 420.0s, TIMEOUT (not exhaustive)
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 6; of these NOT ideals: 0
+### G = split:2:1 x split:5:1: |G| = 100, atoms = 18, nodes = 10338304, time = 420.1s, TIMEOUT (not exhaustive)
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 5; of these NOT ideals: 0
+### G = split:2:1 x split:2:1 x split:2:1: |G| = 64, atoms = 27, nodes = 60522496, time = 420.0s, TIMEOUT (not exhaustive)
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 8; of these NOT ideals: 0
+(chain stopped by D after three time-limited runs; the remaining groups of the list were not run)

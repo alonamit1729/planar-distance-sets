@@ -141,3 +141,19 @@ beats 0.7045 (or 1).
   - c_K (C4): Theorems A (norms in boxes, any CM field, any ideal), B (D(M) ~ c_K n/sqrt(log n)),
     C (every CM field other than Q(sqrt-3), Q(i) has c_K >= 1.066, all degrees, via Chevalley's genus
     bound and Louboutin's residue bound; no g_0). [PROOF-DRAFT until reviewed.]
+- 19 Dec 01:40 UTC. **Phase 5 done** (notes: `journal/R-phase5-cK-audit.md`, `journal/D-phase5-norm-kneser.md`;
+  draft `paper/quadratic-rigidity.tex`, 56 pages). Document 1 delivered to Alon with a review copy
+  (artifact slug 6a98a727-5d62-409b-b950-e7ea1ebbbb4a, version label 2026-12-19a) at 01:06 UTC.
+  - c_K audit (R): Theorems A, B, C CORRECT given Hecke, Delange, Hasse, Louboutin (L1), (L2), Chevalley.
+    Caveats: convergence is like (log n)^(-1/3) log log n when the class-group quotient is nontrivial
+    (x^2+xy+6y^2 is 19% below beta_K at 1e8), so tables should use fields with trivial quotient; Louboutin's
+    bounds confirmed only in secondary sources; "for large n" depends on K.
+  - **Theorem NK (norm Kneser inequality) [PROOF-DRAFT until reviewed]**: for nonempty A in O/m,
+    mu_m(A - A) >= |A|/N(m); all moduli. **Theorem LG** (local-global: which classes represent a norm n,
+    outside a relative-density-zero set), class-number-one imaginary quadratic fields. **Theorem P**:
+    MS(K,1) for periodic sets: D(S) >= (1 - o(1)) c_K |S|/sqrt(log|S|), fixed modulus. Equality iff ideal
+    coset [PROOF-DRAFT]. No counterexample in branch-and-bound on 12 groups.
+  - Bridge to arbitrary dense sets needs ML1 (l^p restriction for the fibre weight w(d) = 1/r(N(d))) and
+    ML2 (equidistribution of norm fibres in irrational Bohr sets), with arithmetic regularity.
+  - Manuscript section numbering: use the TeX numbering (first box is §25, Part IV is §§26-32); several
+    journal notes are off by one.
