@@ -1,0 +1,39 @@
+split(2^1)                               ALL pairs: 225 pairs, violations of geometric mean: 0, equalities: 11
+split(3^1)                               ALL pairs: 261121 pairs, violations of geometric mean: 0, equalities: 16
+Z2[i]/2^1                                ALL pairs: 225 pairs, violations of geometric mean: 0, equalities: 13
+Z3[i]/3^1(inert)                         ALL pairs: 261121 pairs, violations of geometric mean: 0, equalities: 10
+split(2^2)                               random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+split(2^2)                               hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+split(2^1) x split(2^1)                  random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+split(2^1) x split(2^1)                  hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+split(2^1) x split(3^1)                  random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+split(2^1) x split(3^1)                  hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+split(5^1)                               random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+split(5^1)                               hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+split(2^2) x split(3^1)                  random pairs: 1200, violations: 0, min M^2/(|X||Y|) = 1.0000
+split(2^2) x split(3^1)                  hill climbing: 5 starts x 800 steps, violations: 0, min ratio^2 found = 1.043478
+Z2[i]/2^1 x split(2^1)                   random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+Z2[i]/2^1 x split(2^1)                   hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+Z2[i]/2^1 x Z2[i]/2^1                    random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+Z2[i]/2^1 x Z2[i]/2^1                    hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+Z2[i]/2^1 x Z3[i]/3^1(inert)             random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+Z2[i]/2^1 x Z3[i]/3^1(inert)             hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+Z2[i]/2^2 x split(5^1)                   random pairs: 1200, violations: 0, min M^2/(|X||Y|) = 1.0000
+Z2[i]/2^2 x split(5^1)                   hill climbing: 5 starts x 800 steps, violations: 0, min ratio^2 found = 1.386001
+Z3[w]/3^1 x Z2[w]/2^1(inert)             random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+Z3[w]/3^1 x Z2[w]/2^1(inert)             hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+Z2[sqrt(-2)]/2^2                         random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+Z2[sqrt(-2)]/2^2                         hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+Z2[sqrt(-2)]/2^1 x split(3^1)            random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+Z2[sqrt(-2)]/2^1 x split(3^1)            hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+split(2^1) x split(2^1) x split(2^1)     random pairs: 4000, violations: 0, min M^2/(|X||Y|) = 1.0000
+split(2^1) x split(2^1) x split(2^1)     hill climbing: 12 starts x 1500 steps, violations: 0, min ratio^2 found = 1.000000
+Z2[i]/2^1 x split(2^1) x split(3^1)      random pairs: 1200, violations: 0, min M^2/(|X||Y|) = 1.0000
+Z2[i]/2^1 x split(2^1) x split(3^1)      hill climbing: 5 starts x 800 steps, violations: 0, min ratio^2 found = 1.021277
+split(3^2)                               random pairs: 1200, violations: 0, min M^2/(|X||Y|) = 1.0000
+split(3^2)                               hill climbing: 5 starts x 800 steps, violations: 0, min ratio^2 found = 1.000000
+TOTAL VIOLATIONS 0
+
+real	0m27.785s
+user	0m27.668s
+sys	0m0.020s

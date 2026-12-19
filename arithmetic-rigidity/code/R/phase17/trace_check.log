@@ -1,0 +1,3 @@
+x^10 + x^9 + x^7 + 2*x^6 + x^5 + 2*x^4 + x^3 + x + 1 irreducible: 1 equals claimed: 1
+M = 1.8757206756499021779587590580928282839  real roots: 0  factor of first two: [t - 1, 1; t + 1, 4]Mat([t + 1, 5])
+1 Mat([t^5 + t^4 - 5*t^3 - 5*t^2 + 6*t + 7, 1])

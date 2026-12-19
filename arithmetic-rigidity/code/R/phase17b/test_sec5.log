@@ -1,0 +1,70 @@
+Index of R (Z_p-span of norm-one units) in Lambda, computed in Lambda/p^k:
+  Z2[i]/2^3              |U1 image| =   8  index = 1
+  Z2[i]/2^4              |U1 image| =  16  index = 1
+  Z3[i]/3^2(inert)       |U1 image| =  12  index = 1
+  Z7[i]/7^1(inert)       |U1 image| =   8  index = 1
+  Z2[w]/2^3(inert)       |U1 image| =  12  index = 1
+  Z3[w]/3^2              |U1 image| =  18  index = 1
+  Z5[w]/5^1(inert)       |U1 image| =   6  index = 1
+  Z3[w]/3^3              |U1 image| =  54  index = 1
+  Z2[sqrt(3)]/2^3        |U1 image| =   8  index = 1
+  Z2[sqrt(3)]/2^4        |U1 image| =  16  index = 1
+  Z2[sqrt(7)]/2^3        |U1 image| =   8  index = 1
+  Z2[sqrt(7)]/2^4        |U1 image| =  16  index = 1
+  Z2[sqrt(11)]/2^3       |U1 image| =   8  index = 1
+  Z2[sqrt(11)]/2^4       |U1 image| =  16  index = 1
+  Z2[sqrt(15)]/2^3       |U1 image| =   8  index = 1
+  Z2[sqrt(15)]/2^4       |U1 image| =  16  index = 1
+  Z2[sqrt(-1)]/2^3       |U1 image| =   8  index = 1
+  Z2[sqrt(-1)]/2^4       |U1 image| =  16  index = 1
+  Z2[sqrt(-5)]/2^3       |U1 image| =   8  index = 1
+  Z2[sqrt(-5)]/2^4       |U1 image| =  16  index = 1
+  Z2[sqrt(19)]/2^3       |U1 image| =   8  index = 1
+  Z2[sqrt(19)]/2^4       |U1 image| =  16  index = 1
+  Z2[sqrt(23)]/2^3       |U1 image| =   8  index = 1
+  Z2[sqrt(23)]/2^4       |U1 image| =  16  index = 1
+  Z2[sqrt(2)]/2^3        |U1 image| =   8  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(2)]/2^4        |U1 image| =  16  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(6)]/2^3        |U1 image| =   8  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(6)]/2^4        |U1 image| =  16  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(10)]/2^3       |U1 image| =   8  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(10)]/2^4       |U1 image| =  16  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(14)]/2^3       |U1 image| =   8  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(14)]/2^4       |U1 image| =  16  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(-2)]/2^3       |U1 image| =   8  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(-2)]/2^4       |U1 image| =  16  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(-6)]/2^3       |U1 image| =   8  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(-6)]/2^4       |U1 image| =  16  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(-10)]/2^3      |U1 image| =   8  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(-10)]/2^4      |U1 image| =  16  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(-14)]/2^3      |U1 image| =   8  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z2[sqrt(-14)]/2^4      |U1 image| =  16  index = 2 R == Z_2 + 2 Lambda: True ; all norm-one images have b even: True
+  Z3[sqrt(3)]/3^2        |U1 image| =  18  index = 1
+  Z3[sqrt(-3)]/3^2       |U1 image| =  18  index = 1
+  Z3[sqrt(6)]/3^2        |U1 image| =  18  index = 1
+  Z5[sqrt(5)]/5^2        |U1 image| =  50  index = 1
+  Z5[sqrt(10)]/5^2       |U1 image| =  50  index = 1
+  Z7[sqrt(-7)]/7^2       |U1 image| =  98  index = 1
+
+Saturated (U1-stable) open subgroups containing 2^k Lambda, d even: all of the form xR or x Lambda?
+  Z2[sqrt(-2)]/2^2     saturated subgroups: 11 ; equal to some xR or xLambda (mod 2^k): True ; non-ideals among them: 6
+  Z2[sqrt(-2)]/2^3     saturated subgroups: 17 ; equal to some xR or xLambda (mod 2^k): True ; non-ideals among them: 10
+  Z2[sqrt(2)]/2^2      saturated subgroups: 11 ; equal to some xR or xLambda (mod 2^k): True ; non-ideals among them: 6
+  Z2[sqrt(2)]/2^3      saturated subgroups: 17 ; equal to some xR or xLambda (mod 2^k): True ; non-ideals among them: 10
+  Z2[sqrt(6)]/2^2      saturated subgroups: 11 ; equal to some xR or xLambda (mod 2^k): True ; non-ideals among them: 6
+  Z2[sqrt(6)]/2^3      saturated subgroups: 17 ; equal to some xR or xLambda (mod 2^k): True ; non-ideals among them: 10
+  Z2[sqrt(-6)]/2^2     saturated subgroups: 11 ; equal to some xR or xLambda (mod 2^k): True ; non-ideals among them: 6
+  Z2[sqrt(-6)]/2^3     saturated subgroups: 17 ; equal to some xR or xLambda (mod 2^k): True ; non-ideals among them: 10
+
+Same enumeration for rings where the note claims R = Lambda (all saturated subgroups should be ideals):
+  Z2[i]/2^2            saturated subgroups: 5, non-ideals: 0
+  Z2[i]/2^3            saturated subgroups: 7, non-ideals: 0
+  Z2[sqrt(3)]/2^3      saturated subgroups: 7, non-ideals: 0
+  Z2[sqrt(7)]/2^3      saturated subgroups: 7, non-ideals: 0
+  Z2[w]/2^2(inert)     saturated subgroups: 3, non-ideals: 0
+  Z3[w]/3^2            saturated subgroups: 5, non-ideals: 0
+  Z3[i]/3^2(inert)     saturated subgroups: 3, non-ideals: 0
+
+real	0m4.447s
+user	0m4.434s
+sys	0m0.008s
