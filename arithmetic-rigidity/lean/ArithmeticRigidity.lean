@@ -8,3 +8,5 @@ import ArithmeticRigidity.Price
 import ArithmeticRigidity.PriceDeduction
 import ArithmeticRigidity.GoelBridge
 import ArithmeticRigidity.GoelEveryPoint
+import ArithmeticRigidity.PartII.Reduction
+import ArithmeticRigidity.PartII.NormKneser
