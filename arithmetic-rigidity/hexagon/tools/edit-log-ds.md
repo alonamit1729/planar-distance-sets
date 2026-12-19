@@ -980,3 +980,33 @@ After:
 \]
 ```
 
+## ds-45. Hexagon's compiler reports "Infinite glue shrinkage" for a longtable inside center: remove the center wrapper (opening)
+
+Before:
+
+```latex
+\begin{center}
+\begin{longtable}{@{}p{0.27\linewidth}p{0.68\linewidth}@{}}
+```
+
+After:
+
+```latex
+\begin{longtable}{@{}p{0.27\linewidth}p{0.68\linewidth}@{}}
+```
+
+## ds-46. Same, closing
+
+Before:
+
+```latex
+\end{longtable}
+\end{center}
+```
+
+After:
+
+```latex
+\end{longtable}
+```
+

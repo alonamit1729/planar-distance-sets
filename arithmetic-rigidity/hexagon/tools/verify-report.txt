@@ -1,4 +1,4 @@
-== part2.tex: 2727 source lines, 2631 generated lines, 64 differing hunks, 44 hand edits, 44 edits seen in the diff, 0 hunks not explained
+== part2.tex: 2727 source lines, 2629 generated lines, 66 differing hunks, 46 hand edits, 46 edits seen in the diff, 0 hunks not explained
    mathematics: 3246 pieces in the generated body, 14 not verbatim in the source
      (in the new text of a hand edit) \begin{equation}\label{eq:cO} D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad c_{\Z[i]}=0.97303\ldots,\quad c_{\Z[\om
      (in the new text of a hand edit) $c_{\Z[\omega]}\,n/\sqrt{\log n}$

@@ -563,3 +563,19 @@ $c_{\Z[\omega]}\,n/\sqrt{\log n}$ is the asymptotic minimum of the number of dis
 \frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0.70449\ldots .
 \]
 >>>>>>>
+
+### Hexagon's compiler reports "Infinite glue shrinkage" for a longtable inside center: remove the center wrapper (opening)
+<<<<<<<
+\begin{center}
+\begin{longtable}{@{}p{0.27\linewidth}p{0.68\linewidth}@{}}
+=======
+\begin{longtable}{@{}p{0.27\linewidth}p{0.68\linewidth}@{}}
+>>>>>>>
+
+### Same, closing
+<<<<<<<
+\end{longtable}
+\end{center}
+=======
+\end{longtable}
+>>>>>>>
