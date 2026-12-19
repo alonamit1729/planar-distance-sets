@@ -156,5 +156,22 @@ passes.
   the proofs of Lemma R and Proposition F; see `Eis/Plan.lean`. Section 7 (`MainProofCounting`,
   `MainProof`, `Assembly`, `Final`), Lemma R and Proposition F remain.
 
+Round eight (19 December, 23:30 UTC). **Start with `ArithmeticRigidity/Summary.lean`.**
+
+- `mainTheoremEisenstein_of_literature` and `mainTheoremGauss_of_literature`: the Main Theorem of
+  Part II for `ℤ[ω]` (constant `c_△`) and for `ℤ[i]` (constant `c_□`), each from ten classical
+  statements (structures `CommonLiterature`, `EisLiterature`, `GaussLiterature`) and nothing else.
+  New for `ℤ[ω]`: `Eis/MainProofCounting.lean`, `Eis/MainProof.lean`, `Eis/Assembly.lean`,
+  `Eis/Final.lean` (Section 7), `Eis/LemmaR*.lean` (six files), `Eis/PropF*.lean` (three files).
+- `inputs_of_literature_and_other_fields`: the inputs of the rigidity theorems of Part I
+  (`DenseSubsetBound`, `DenseSubsetBoundGeneral`, `Gap`) follow from the classical statements and
+  the one remaining statement of the paper, `OtherFields`: `MS*(K, κ')` for all `κ' < 1.066` and
+  all fields other than `ℚ(i)`, `ℚ(ω)`. This is Parts III and IV, which are not formalized;
+  `PARTS-III-IV-PLAN.md` has the dependency analysis and an effort estimate (four to seven times
+  Part II). `PartIII/Statements.lean` defines the paper's `κ_K` and states the needed theorems;
+  `PartIII/Quadratic.lean` proves the reduction for the two quadratic fields.
+- `lakefile.toml` sets `allowNonModules = true`: without it Lake logged one warning per import
+  path and the build traces grew to 1 GB, which crashed `lake build`.
+
 Each file has an ISSUES block recording modelling choices and points where the paper had to be
 made precise.

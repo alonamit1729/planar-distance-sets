@@ -31,3 +31,8 @@ import ArithmeticRigidity.PartI.ExactKProof
 import ArithmeticRigidity.PartI.ExactKPaper
 import ArithmeticRigidity.PartI.TheoremDFull
 import ArithmeticRigidity.PartI.CorollaryEFull
+import ArithmeticRigidity.PartII.Eis.Final
+import ArithmeticRigidity.PartII.Eis.LemmaRCoset
+import ArithmeticRigidity.PartII.Eis.PropFHaar
+import ArithmeticRigidity.PartIII.Quadratic
+import ArithmeticRigidity.Summary

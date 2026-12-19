@@ -438,3 +438,19 @@ count `ds:eq:boxcount` of Section 7, which for the triangular lattice has rows s
 (3) Lean proofs of the two type I estimates and of Step 6 of Proposition F follow different
 routes from the paper (good/bad split instead of packing and dyadic summation; induction over
 primes for the complete sum; orbit argument with explicit Hilbert 90).
+
+## Phase 30 (19 Dec, 22:35 to 23:40 UTC): Lean round eight
+
+Z[omega] completed relative to the literature: Section 7, Lemma R and Proposition F ported
+(`PartII/Eis/`), `Summary.mainTheoremEisenstein_of_literature`. Inputs of Part I reduced to the
+classical statements and one statement `OtherFields` about Parts III and IV
+(`Summary.inputs_of_literature_and_other_fields`). Plan for Parts III and IV in
+`lean/PARTS-III-IV-PLAN.md`: Part IV is needed in full generality (all signatures), estimated at
+120,000 to 200,000 lines; the Lean inputs quantify kappa existentially, so sharpness and the
+values of kappa_K are not needed, only MS* with constants c_tri, c_sq and 1.066.
+Paper findings (for v3): in the Z[omega] section, besides the box count, the size of B_{j,k} in
+the transfer lemma is (2/sqrt3 + o(1))(...)^2; "(M/q) t-bar in O" in Step 2 should be stated
+with the dual lattice; the quoted Hecke theorem and prime ideal theorem are those of Q(omega);
+for the complete sum the characters are in p^{-1}O*/O*. No error in a statement.
+Build tool: Lake's "module system" warning was logged once per import path; traces reached 1 GB
+and Lake crashed; fixed with `allowNonModules = true`.
