@@ -1,0 +1,2 @@
+/home/user/planar-distance-sets/arithmetic-rigidity/code/C/p3_theorem_check.py:54: RuntimeWarning: overflow encountered in scalar multiply
+  pk *= p*p

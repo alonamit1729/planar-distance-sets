@@ -1,0 +1,14 @@
+(5,2) complete=True regular pentagon                   n=5 D=2 |Aut|=20 (brute 20) |Sym|=10 index=2 [F:Q]=2 |H|=2 distinct class perms=2 tri-conn=False
+(7,3) complete=True regular heptagon                   n=7 D=3 |Aut|=42 (brute 42) |Sym|=14 index=3 [F:Q]=3 |H|=3 distinct class perms=3 tri-conn=False
+(7,3) complete=True regular hexagon + centre           n=7 D=3 |Aut|=12 (brute 12) |Sym|=12 index=1 [F:Q]=1 |H|=1 distinct class perms=1 tri-conn=True
+(9,4) complete=True regular nonagon                    n=9 D=4 |Aut|=54 (brute 54) |Sym|=18 index=3 [F:Q]=3 |H|=3 distinct class perms=3 tri-conn=False
+(9,4) complete=True piece of the triangular lattice: a n=9 D=4 |Aut|=2 (brute 2) |Sym|=2 index=1 [F:Q]=1 |H|=1 distinct class perms=1 tri-conn=True
+(9,4) complete=True piece of the triangular lattice: r n=9 D=4 |Aut|=3 (brute 3) |Sym|=3 index=1 [F:Q]=1 |H|=1 distinct class perms=1 tri-conn=True
+(9,4) complete=True three equilateral triangles with a n=9 D=4 |Aut|=12 (brute 12) |Sym|=6 index=2 [F:Q]=2 |H|=2 distinct class perms=2 tri-conn=False
+(12,5) complete=True piece of the triangular lattice: r n=12 D=5 |Aut|=6 |Sym|=6 index=1 [F:Q]=1 |H|=1 distinct class perms=1 tri-conn=True
+(13,6) complete=True regular 13-gon                     n=13 D=6 |Aut|=156 |Sym|=26 index=6 [F:Q]=6 |H|=6 distinct class perms=6 tri-conn=False
+(13,6) complete=True regular 12-gon with its centre     n=13 D=6 |Aut|=48 |Sym|=24 index=2 [F:Q]=2 |H|=2 distinct class perms=2 tri-conn=False
+(13,6) complete=True piece of the triangular lattice: a n=13 D=6 |Aut|=12 |Sym|=12 index=1 [F:Q]=1 |H|=1 distinct class perms=1 tri-conn=True
+(16,7) complete=True piece of the triangular lattice wi n=16 D=7 |Aut|=2 |Sym|=2 index=1 [F:Q]=1 |H|=1 distinct class perms=1 tri-conn=True
+(16,7) complete=True piece of the triangular lattice wi n=16 D=7 |Aut|=6 |Sym|=6 index=1 [F:Q]=1 |H|=1 distinct class perms=1 tri-conn=True
+items: 13

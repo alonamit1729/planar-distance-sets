@@ -1,0 +1,9 @@
+  (2,1) plus: N=1 cells=1  S=min S(C)=0.3067 at cell (0, 0) m=0.5733 M=['0.1333', '0.1333']
+  (2,1) all: N=1 cells=1  S=min S(C)=0.1491 at cell (0, 0) m=0.2790 M=['0.0650', '0.0650']
+2  1 N=1 D=1 special=b | Reg1 >= 0.30666 | m_K^2 >= 1.1024 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True
+  (2,2) plus: N=1 cells=1  S=min S(C)=1.0602 at cell (0, 0) m=0.8864 M=['0.3563', '0.3563']
+  (2,2) all: N=1 cells=1  S=min S(C)=0.5097 at cell (0, 0) m=0.4083 M=['0.1534', '0.1534']
+2  2 N=1 D=1 special=b | Reg1 >= 0.28100 | m_K^2 >= 0.9646 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True
+  (2,3) plus: N=1 cells=1  S=min S(C)=1.9977 at cell (0, 0) m=0.9426 M=['0.4150', '0.4150']
+  (2,3) all: N=1 cells=1  S=min S(C)=0.9555 at cell (0, 0) m=0.4581 M=['0.2094', '0.2094']
+2  3 N=1 D=1 special=b | Reg1 >= 0.33218 | m_K^2 >= 1.0889 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True

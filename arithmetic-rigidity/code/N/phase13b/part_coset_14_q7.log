@@ -1,0 +1,2 @@
+  (1,4) plus: N=1 cells=1  S=min S(C)=4.2481 at cell (0,) m=1.0332 M=['0.7117']
+1  4 N=1 D=7 special=m | Reg1 >= 1.69622 | m_K^2 >= 1.0918 (with Psi_F >= (1/2)(6/pi)^g) | 0.9467: True  0.6127: True

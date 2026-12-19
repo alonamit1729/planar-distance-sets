@@ -1,0 +1,4 @@
+[0;31m  ***   Warning: new stack size = 400000000 (381.470 Mbytes).[0m
+F: x^3 - 6*x^2 - 7*x + 1 d_F=4729 h=1 h+=2 Lorentzian place 1 K/F: x^2 + Mod(y, y^3 - 6*y^2 - 7*y + 1)
+F: x^3 - 6*x^2 - 4*x + 2 d_F=3316 h=1 h+=2 Lorentzian place 1 K/F: x^2 + Mod(2*y, y^3 - 6*y^2 - 4*y + 2)
+F: x^3 - 5*x^2 - 7*x + 2 d_F=4749 h=1 h+=2 Lorentzian place 3 K/F: x^2 + Mod(-9*y^2 - 10*y + 3, y^3 - 5*y^2 - 7*y + 2)

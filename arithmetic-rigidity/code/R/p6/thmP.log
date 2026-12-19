@@ -1,0 +1,96 @@
+m=5 A=[(0, 0)] |A|/N=0.0400 mu(A-A)=0.0400 predicted limit ratio 1.0000
+   R=100: |S|=1257 D(S)=501 U=504 (D/U=0.99405); disc r^2=400 pts=1257 D=501; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0647
+   R=200: |S|=5025 D(S)=1806 U=1811 (D/U=0.99724); disc r^2=1600 pts=5025 D=1806; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0492
+   R=400: |S|=20081 D(S)=6614 U=6627 (D/U=0.99804); disc r^2=6400 pts=20081 D=6614; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0367
+m=5 A=[(0, 0), (1, 0), (2, 0), (3, 0), (4, 0)] |A|/N=0.2000 mu(A-A)=0.4400 predicted limit ratio 2.2000
+   R=100: |S|=6257 D(S)=4417 U=4440 (D/U=0.99482); disc r^2=1993 pts=6261 D=2215; ratio D(S)/D(disc)=1.9941;  D(S)*sqrt(log|S|)/|S|=2.0871
+   R=200: |S|=25097 D(S)=16483 U=16507 (D/U=0.99855); disc r^2=7985 pts=25105 D=8152; ratio D(S)/D(disc)=2.0220;  D(S)*sqrt(log|S|)/|S|=2.0904
+   R=400: |S|=100469 D(S)=61939 U=61984 (D/U=0.99927); disc r^2=31997 pts=100473 D=30322; ratio D(S)/D(disc)=2.0427;  D(S)*sqrt(log|S|)/|S|=2.0922
+   R=800: |S|=402041 D(S)=234441 U=234516 (D/U=0.99968); disc r^2=127993 pts=402053 D=113879; ratio D(S)/D(disc)=2.0587;  D(S)*sqrt(log|S|)/|S|=2.0947
+m=5 A=[(0, 0), (1, 0)] |A|/N=0.0800 mu(A-A)=0.2400 predicted limit ratio 3.0000
+   R=100: |S|=2509 D(S)=2457 U=2472 (D/U=0.99393); disc r^2=797 pts=2509 D=946; ratio D(S)/D(disc)=2.5973;  D(S)*sqrt(log|S|)/|S|=2.7398
+   R=200: |S|=10041 D(S)=9126 U=9161 (D/U=0.99618); disc r^2=3200 pts=10049 D=3447; ratio D(S)/D(disc)=2.6475;  D(S)*sqrt(log|S|)/|S|=2.7589
+   R=400: |S|=40171 D(S)=34245 U=34298 (D/U=0.99845); disc r^2=12794 pts=40177 D=12717; ratio D(S)/D(disc)=2.6929;  D(S)*sqrt(log|S|)/|S|=2.7756
+   R=800: |S|=160795 D(S)=129463 U=129553 (D/U=0.99931); disc r^2=51185 pts=160805 D=47463; ratio D(S)/D(disc)=2.7277;  D(S)*sqrt(log|S|)/|S|=2.7877
+m=5 A=[(1, 3), (3, 4), (4, 3)] |A|/N=0.1200 mu(A-A)=0.6000 predicted limit ratio 5.0000
+   R=100: |S|=3777 D(S)=6112 U=6160 (D/U=0.99221); disc r^2=1202 pts=3777 D=1384; ratio D(S)/D(disc)=4.4162;  D(S)*sqrt(log|S|)/|S|=4.6442
+   R=200: |S|=15084 D(S)=22783 U=22867 (D/U=0.99633); disc r^2=4804 pts=15089 D=5054; ratio D(S)/D(disc)=4.5079;  D(S)*sqrt(log|S|)/|S|=4.6850
+   R=400: |S|=60306 D(S)=85556 U=85714 (D/U=0.99816); disc r^2=19202 pts=60309 D=18681; ratio D(S)/D(disc)=4.5798;  D(S)*sqrt(log|S|)/|S|=4.7068
+   R=800: |S|=241278 D(S)=323641 U=323850 (D/U=0.99935); disc r^2=76801 pts=241281 D=69911; ratio D(S)/D(disc)=4.6293;  D(S)*sqrt(log|S|)/|S|=4.7222
+m=5 A=[(0, 0), (2, 1), (2, 4), (3, 1), (4, 0), (4, 2)] |A|/N=0.2400 mu(A-A)=1.0000 predicted limit ratio 4.1667
+   R=100: |S|=7545 D(S)=10036 U=10092 (D/U=0.99445); disc r^2=2405 pts=7573 D=2649; ratio D(S)/D(disc)=3.7886;  D(S)*sqrt(log|S|)/|S|=3.9746
+   R=200: |S|=30153 D(S)=37451 U=37555 (D/U=0.99723); disc r^2=9605 pts=30181 D=9706; ratio D(S)/D(disc)=3.8585;  D(S)*sqrt(log|S|)/|S|=3.9888
+   R=400: |S|=120579 D(S)=140904 U=141068 (D/U=0.99884); disc r^2=38386 pts=120589 D=36093; ratio D(S)/D(disc)=3.9039;  D(S)*sqrt(log|S|)/|S|=3.9971
+   R=800: |S|=482499 D(S)=533567 U=533788 (D/U=0.99959); disc r^2=153585 pts=482513 D=135633; ratio D(S)/D(disc)=3.9339;  D(S)*sqrt(log|S|)/|S|=4.0004
+m=3 A=[(0, 0)] |A|/N=0.1111 mu(A-A)=0.1111 predicted limit ratio 1.0000
+   R=100: |S|=3505 D(S)=1290 U=1294 (D/U=0.99691); disc r^2=1109 pts=3505 D=1290; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0515
+   R=200: |S|=13965 D(S)=4695 U=4707 (D/U=0.99745); disc r^2=4442 pts=13965 D=4695; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0386
+   R=400: |S|=55869 D(S)=17375 U=17389 (D/U=0.99919); disc r^2=17777 pts=55869 D=17375; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0282
+m=3 A=[(0, 0), (1, 0), (2, 0)] |A|/N=0.3333 mu(A-A)=0.5556 predicted limit ratio 1.6667
+   R=100: |S|=10495 D(S)=5689 U=5699 (D/U=0.99825); disc r^2=3341 pts=10501 D=3592; ratio D(S)/D(disc)=1.5838;  D(S)*sqrt(log|S|)/|S|=1.6494
+   R=200: |S|=41893 D(S)=21117 U=21142 (D/U=0.99882); disc r^2=13325 pts=41905 D=13233; ratio D(S)/D(disc)=1.5958;  D(S)*sqrt(log|S|)/|S|=1.6444
+   R=400: |S|=167591 D(S)=79214 U=79240 (D/U=0.99967); disc r^2=53357 pts=167597 D=49379; ratio D(S)/D(disc)=1.6042;  D(S)*sqrt(log|S|)/|S|=1.6393
+   R=800: |S|=670233 D(S)=299351 U=299404 (D/U=0.99982); disc r^2=213341 pts=670245 D=185805; ratio D(S)/D(disc)=1.6111;  D(S)*sqrt(log|S|)/|S|=1.6359
+m=3 A=[(0, 0), (1, 0)] |A|/N=0.2222 mu(A-A)=0.5556 predicted limit ratio 2.5000
+   R=100: |S|=7000 D(S)=5683 U=5699 (D/U=0.99719); disc r^2=2225 pts=7009 D=2462; ratio D(S)/D(disc)=2.3083;  D(S)*sqrt(log|S|)/|S|=2.4157
+   R=200: |S|=27929 D(S)=21107 U=21142 (D/U=0.99834); disc r^2=8885 pts=27937 D=9017; ratio D(S)/D(disc)=2.3408;  D(S)*sqrt(log|S|)/|S|=2.4181
+   R=400: |S|=111730 D(S)=79194 U=79240 (D/U=0.99942); disc r^2=35569 pts=111733 D=33556; ratio D(S)/D(disc)=2.3601;  D(S)*sqrt(log|S|)/|S|=2.4166
+   R=800: |S|=446833 D(S)=299326 U=299404 (D/U=0.99974); disc r^2=142225 pts=446837 D=125995; ratio D(S)/D(disc)=2.3757;  D(S)*sqrt(log|S|)/|S|=2.4162
+m=3 A=[(0, 0), (0, 1), (1, 0)] |A|/N=0.3333 mu(A-A)=1.0000 predicted limit ratio 3.0000
+   R=100: |S|=10495 D(S)=10065 U=10092 (D/U=0.99732); disc r^2=3341 pts=10501 D=3592; ratio D(S)/D(disc)=2.8021;  D(S)*sqrt(log|S|)/|S|=2.9181
+   R=200: |S|=41893 D(S)=37492 U=37555 (D/U=0.99832); disc r^2=13325 pts=41905 D=13233; ratio D(S)/D(disc)=2.8332;  D(S)*sqrt(log|S|)/|S|=2.9196
+   R=400: |S|=167591 D(S)=140994 U=141068 (D/U=0.99948); disc r^2=53357 pts=167597 D=49379; ratio D(S)/D(disc)=2.8553;  D(S)*sqrt(log|S|)/|S|=2.9179
+   R=800: |S|=670233 D(S)=533644 U=533788 (D/U=0.99973); disc r^2=213341 pts=670245 D=185805; ratio D(S)/D(disc)=2.8721;  D(S)*sqrt(log|S|)/|S|=2.9163
+m=3 A=[(0, 1), (1, 2)] |A|/N=0.2222 mu(A-A)=0.5556 predicted limit ratio 2.5000
+   R=100: |S|=6978 D(S)=5669 U=5687 (D/U=0.99683); disc r^2=2221 pts=6985 D=2457; ratio D(S)/D(disc)=2.3073;  D(S)*sqrt(log|S|)/|S|=2.4169
+   R=200: |S|=27916 D(S)=21096 U=21120 (D/U=0.99886); disc r^2=8884 pts=27921 D=9012; ratio D(S)/D(disc)=2.3409;  D(S)*sqrt(log|S|)/|S|=2.4179
+   R=400: |S|=111689 D(S)=79184 U=79217 (D/U=0.99958); disc r^2=35545 pts=111701 D=33548; ratio D(S)/D(disc)=2.3603;  D(S)*sqrt(log|S|)/|S|=2.4171
+   R=800: |S|=446785 D(S)=299305 U=299361 (D/U=0.99981); disc r^2=142216 pts=446797 D=125985; ratio D(S)/D(disc)=2.3757;  D(S)*sqrt(log|S|)/|S|=2.4163
+m=4 A=[(0, 0)] |A|/N=0.0625 mu(A-A)=0.0625 predicted limit ratio 1.0000
+   R=100: |S|=1961 D(S)=756 U=761 (D/U=0.99343); disc r^2=625 pts=1961 D=756; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0615
+   R=200: |S|=7845 D(S)=2738 U=2749 (D/U=0.99600); disc r^2=2500 pts=7845 D=2738; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0452
+   R=400: |S|=31417 D(S)=10082 U=10092 (D/U=0.99901); disc r^2=10000 pts=31417 D=10082; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0327
+m=4 A=[(0, 0), (1, 0), (2, 0), (3, 0)] |A|/N=0.2500 mu(A-A)=0.4375 predicted limit ratio 1.7500
+   R=100: |S|=7835 D(S)=4476 U=4488 (D/U=0.99733); disc r^2=2500 pts=7845 D=2738; ratio D(S)/D(disc)=1.6348;  D(S)*sqrt(log|S|)/|S|=1.7106
+   R=200: |S|=31385 D(S)=16632 U=16654 (D/U=0.99868); disc r^2=9997 pts=31397 D=10072; ratio D(S)/D(disc)=1.6513;  D(S)*sqrt(log|S|)/|S|=1.7052
+   R=400: |S|=125629 D(S)=62376 U=62401 (D/U=0.99960); disc r^2=40000 pts=125629 D=37536; ratio D(S)/D(disc)=1.6618;  D(S)*sqrt(log|S|)/|S|=1.7013
+   R=800: |S|=502581 D(S)=235673 U=235722 (D/U=0.99979); disc r^2=159993 pts=502581 D=141020; ratio D(S)/D(disc)=1.6712;  D(S)*sqrt(log|S|)/|S|=1.6990
+m=4 A=[(0, 0), (1, 0)] |A|/N=0.1250 mu(A-A)=0.3125 predicted limit ratio 2.5000
+   R=100: |S|=3921 D(S)=3172 U=3182 (D/U=0.99686); disc r^2=1250 pts=3937 D=1439; ratio D(S)/D(disc)=2.2043;  D(S)*sqrt(log|S|)/|S|=2.3270
+   R=200: |S|=15687 D(S)=11786 U=11820 (D/U=0.99712); disc r^2=5000 pts=15705 D=5244; ratio D(S)/D(disc)=2.2475;  D(S)*sqrt(log|S|)/|S|=2.3352
+   R=400: |S|=62827 D(S)=44265 U=44289 (D/U=0.99946); disc r^2=20000 pts=62845 D=19433; ratio D(S)/D(disc)=2.2778;  D(S)*sqrt(log|S|)/|S|=2.3418
+   R=800: |S|=251275 D(S)=167306 U=167366 (D/U=0.99964); disc r^2=79988 pts=251277 D=72677; ratio D(S)/D(disc)=2.3020;  D(S)*sqrt(log|S|)/|S|=2.3479
+m=4 A=[(0, 3), (3, 1), (3, 3)] |A|/N=0.1875 mu(A-A)=0.6875 predicted limit ratio 3.6667
+   R=100: |S|=5890 D(S)=6868 U=6901 (D/U=0.99522); disc r^2=1873 pts=5893 D=2094; ratio D(S)/D(disc)=3.2798;  D(S)*sqrt(log|S|)/|S|=3.4356
+   R=200: |S|=23556 D(S)=25647 U=25695 (D/U=0.99813); disc r^2=7496 pts=23557 D=7677; ratio D(S)/D(disc)=3.3408;  D(S)*sqrt(log|S|)/|S|=3.4545
+   R=400: |S|=94248 D(S)=96494 U=96560 (D/U=0.99932); disc r^2=30004 pts=94253 D=28551; ratio D(S)/D(disc)=3.3797;  D(S)*sqrt(log|S|)/|S|=3.4650
+   R=800: |S|=376972 D(S)=365371 U=365499 (D/U=0.99965); disc r^2=119989 pts=376977 D=107078; ratio D(S)/D(disc)=3.4122;  D(S)*sqrt(log|S|)/|S|=3.4730
+m=4 A=[(0, 1), (2, 0), (2, 1), (3, 0)] |A|/N=0.2500 mu(A-A)=0.9375 predicted limit ratio 3.7500
+   R=100: |S|=7842 D(S)=9347 U=9410 (D/U=0.99330); disc r^2=2500 pts=7845 D=2738; ratio D(S)/D(disc)=3.4138;  D(S)*sqrt(log|S|)/|S|=3.5692
+   R=200: |S|=31394 D(S)=34965 U=35046 (D/U=0.99769); disc r^2=9997 pts=31397 D=10072; ratio D(S)/D(disc)=3.4715;  D(S)*sqrt(log|S|)/|S|=3.5838
+   R=400: |S|=125632 D(S)=131595 U=131717 (D/U=0.99907); disc r^2=40001 pts=125661 D=37542; ratio D(S)/D(disc)=3.5053;  D(S)*sqrt(log|S|)/|S|=3.5892
+   R=800: |S|=502630 D(S)=498461 U=498631 (D/U=0.99966); disc r^2=160001 pts=502633 D=141042; ratio D(S)/D(disc)=3.5341;  D(S)*sqrt(log|S|)/|S|=3.5932
+m=6 A=[(0, 0)] |A|/N=0.0278 mu(A-A)=0.0278 predicted limit ratio 1.0000
+   R=100: |S|=877 D(S)=359 U=364 (D/U=0.98626); disc r^2=277 pts=877 D=359; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0656
+   R=200: |S|=3505 D(S)=1290 U=1294 (D/U=0.99691); disc r^2=1109 pts=3505 D=1290; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0515
+   R=400: |S|=13965 D(S)=4695 U=4707 (D/U=0.99745); disc r^2=4442 pts=13965 D=4695; ratio D(S)/D(disc)=1.0000;  D(S)*sqrt(log|S|)/|S|=1.0386
+m=6 A=[(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] |A|/N=0.1667 mu(A-A)=0.4167 predicted limit ratio 2.5000
+   R=100: |S|=5245 D(S)=3597 U=3616 (D/U=0.99475); disc r^2=1669 pts=5249 D=1878; ratio D(S)/D(disc)=1.9153;  D(S)*sqrt(log|S|)/|S|=2.0071
+   R=200: |S|=20971 D(S)=13420 U=13444 (D/U=0.99821); disc r^2=6676 pts=20977 D=6885; ratio D(S)/D(disc)=1.9492;  D(S)*sqrt(log|S|)/|S|=2.0187
+   R=400: |S|=83789 D(S)=50463 U=50509 (D/U=0.99909); disc r^2=26665 pts=83793 D=25526; ratio D(S)/D(disc)=1.9769;  D(S)*sqrt(log|S|)/|S|=2.0278
+   R=800: |S|=335175 D(S)=191352 U=191381 (D/U=0.99985); disc r^2=106705 pts=335185 D=95698; ratio D(S)/D(disc)=1.9995;  D(S)*sqrt(log|S|)/|S|=2.0363
+m=6 A=[(0, 0), (1, 0)] |A|/N=0.0556 mu(A-A)=0.2500 predicted limit ratio 4.5000
+   R=100: |S|=1750 D(S)=1784 U=1811 (D/U=0.98509); disc r^2=557 pts=1757 D=680; ratio D(S)/D(disc)=2.6235;  D(S)*sqrt(log|S|)/|S|=2.7857
+   R=200: |S|=6998 D(S)=6769 U=6796 (D/U=0.99603); disc r^2=2225 pts=7009 D=2462; ratio D(S)/D(disc)=2.7494;  D(S)*sqrt(log|S|)/|S|=2.8781
+   R=400: |S|=27930 D(S)=25652 U=25716 (D/U=0.99751); disc r^2=8885 pts=27937 D=9017; ratio D(S)/D(disc)=2.8448;  D(S)*sqrt(log|S|)/|S|=2.9386
+   R=800: |S|=111732 D(S)=98073 U=98126 (D/U=0.99946); disc r^2=35569 pts=111733 D=33556; ratio D(S)/D(disc)=2.9227;  D(S)*sqrt(log|S|)/|S|=2.9926
+m=6 A=[(0, 0), (2, 1), (2, 3)] |A|/N=0.0833 mu(A-A)=0.5833 predicted limit ratio 7.0000
+   R=100: |S|=2623 D(S)=5054 U=5098 (D/U=0.99137); disc r^2=841 pts=2629 D=991; ratio D(S)/D(disc)=5.0999;  D(S)*sqrt(log|S|)/|S|=5.4061
+   R=200: |S|=10475 D(S)=19014 U=19091 (D/U=0.99597); disc r^2=3332 pts=10477 D=3586; ratio D(S)/D(disc)=5.3023;  D(S)*sqrt(log|S|)/|S|=5.5227
+   R=400: |S|=41892 D(S)=71975 U=72088 (D/U=0.99843); disc r^2=13325 pts=41905 D=13233; ratio D(S)/D(disc)=5.4391;  D(S)*sqrt(log|S|)/|S|=5.6051
+   R=800: |S|=167551 D(S)=273726 U=273938 (D/U=0.99923); disc r^2=53341 pts=167565 D=49369; ratio D(S)/D(disc)=5.5445;  D(S)*sqrt(log|S|)/|S|=5.6661
+m=6 A=9 classes |A|/N=0.2500 mu(A-A)=0.9444 predicted limit ratio 3.7778
+   R=100: |S|=7839 D(S)=9426 U=9482 (D/U=0.99409); disc r^2=2500 pts=7845 D=2738; ratio D(S)/D(disc)=3.4427;  D(S)*sqrt(log|S|)/|S|=3.6007
+   R=200: |S|=31413 D(S)=35242 U=35312 (D/U=0.99802); disc r^2=10000 pts=31417 D=10082; ratio D(S)/D(disc)=3.4955;  D(S)*sqrt(log|S|)/|S|=3.6102
+   R=400: |S|=125630 D(S)=132575 U=132710 (D/U=0.99898); disc r^2=40001 pts=125661 D=37542; ratio D(S)/D(disc)=3.5314;  D(S)*sqrt(log|S|)/|S|=3.6160
+   R=800: |S|=502668 D(S)=502217 U=502384 (D/U=0.99967); disc r^2=160009 pts=502673 D=141052; ratio D(S)/D(disc)=3.5605;  D(S)*sqrt(log|S|)/|S|=3.6200

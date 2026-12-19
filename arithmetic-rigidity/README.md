@@ -1,0 +1,70 @@
+# Arithmetic rigidity of planar few-distance sets
+
+A 24-hour research campaign (18 to 19 December 2026) built on Price and GPT-6.3 Astra, *A proof of the planar
+Erdős distinct distances conjecture*, [Hexagon 2612.03581v1](https://hexagonmath.org/2612.03581v1), in particular
+its Assertion A: a set $P$ of $n$ points with $D(P)\le n/\sqrt{\log 2n}$ distinct distances lies, after a
+similarity, in a conjugation-stable number field of degree at most $100(\log\log 2n)^2$.
+
+Everything here was written by Claude sessions (investigators, independent reviewers, a coordinator). **No human
+has checked any of it.** Each document says, statement by statement, whether it is established in the literature,
+proved here and independently audited, a proof draft, conditional on Price's unrefereed manuscript, computed, or
+conjectural. External theorems were mostly confirmed from secondary sources only.
+
+## The paper (19 December 2026)
+
+**`hexagon/arithmetic-rigidity.tex` / `.pdf`** (181 pages) is the single paper prepared for
+Hexagon, "Arithmetic rigidity of planar sets with few distinct distances". It supersedes the
+five drafts in `paper/`, which are kept as they were and do not contain the corrections made
+after the referee report of 19 December. Upload package: `hexagon/arithmetic-rigidity-v1-hexagon.zip`;
+title, abstract, MSC classes and tags: `hexagon/hexagon-metadata.txt`. The flat file is generated
+(`python3 hexagon/tools/flatten.py`) from `hexagon/master.tex` and the part files.
+
+## Documents (`paper/`)
+
+| file | what it is |
+|---|---|
+| `quadratic-rigidity.pdf` (.tex) | Document 2, *Toward quadratic arithmetic rigidity of extremal planar distance sets*: the main report. Start with its Section 1.1. |
+| `price-algebraicity.pdf` (.tex) | Document 1, *Understanding Price's algebraicity theorem*: a guide to the proof of Assertion A, an audit of it, and the degree accounting. |
+| `dense-subsets.pdf` (.tex) | *Dense subsets of the square and triangular lattices determine as many distances as discs*. |
+| `dense-subsets-cm.pdf` (.tex) | *Dense subsets of model sets in CM fields*: the same theorem for every CM field, with the sharp constant $c_K$. |
+| `dense-subsets-nc.pdf` (.tex) | *Dense subsets of model sets in number fields that are not CM*: sharp constant $\kappa_K=2^l6^sm_K$, and $\kappa_K^2\ge1.307$ for every such field. |
+
+## Main results and where they are proved
+
+**Headline (Document 2, Theorem 11.7, conditional).** Assume Price's assertions (A), (B'), (C) with the campaign's
+readings of the constants, and let $c<0.8757$. Then every sufficiently large planar set $P$ with
+$D(P)\le c\,n/\sqrt{\log 2n}$ has $K(P)=\mathbb{Q}(\sqrt{-3})$, that is, $P$ is similar to a subset of the triangular
+lattice. Corollary 11.9: for large $k$ every set with at most $k$ distances and at least $0.805\,g(k)$ points is of this
+kind. Everything on the campaign's side of this chain has had at least one independent audit by another session;
+the chain rests on Price's unrefereed manuscript.
+
+| result | status | where |
+|---|---|---|
+| No counterexample to Assertion A; Lemma 2.1 and the entropy core (Sections 3, 4) of the manuscript correct | two independent readings; Sections 18 to 22 two readings; the rest one reading per section | Document 1; `journal/R-phase1-kill-test.md`, `R-phase2-entropy-audit.md`, `P-audit-*.md`, `P2-audit-sec18-22.md` |
+| Degree bound is really $[F:\mathbb{Q}]\le 16\lceil C_*W\rceil$; $(\log\log)^2$ is a parameter choice | reading of the manuscript | Document 1; `journal/B-phase1-degree.md` |
+| Field robustness, Theorem R, $[F:\mathbb{Q}]=[\mathrm{Aut}:\mathrm{Sym}]$ for the 13 extremizers with $k\le 7$ | proved and audited; computed | Document 2 Sections 2 to 5; `code/C/pattern_aut*.py` |
+| Conditional box theorem B2 | implication audited; hypotheses are Price's | Document 2 Section 6; `journal/R-phase3-box-audit.md` |
+| Model-set constant $c_K$; $c_K\ge 1.066$ for every CM field other than $\mathbb{Q}(\sqrt{-3})$ (0.7045) and $\mathbb{Q}(i)$ (0.9730) | proved and audited, given cited theorems | Document 2 Section 7; `journal/R-phase5-cK-audit.md`; `code/C/cK_*.gp` |
+| Norm Kneser inequality, local-global theorem, periodic sets | proved and audited; equality cases and geometric-mean form due to ChatGPT-Astra's note (`sources/astra-local-norm-products.txt`), checked in `journal/R-phase17-astra-note.md` | `dense-subsets` Sections 3, 4, 9.5 |
+| Dense subsets of Gaussian and Eisenstein discs have at least $(1-o(1))\,c\,\lvert S\rvert/\sqrt{\log\lvert S\rvert}$ distances, $c=0.9730$, $0.7045$ | proved; audited twice in notes, paper read once | `dense-subsets`; `journal/R-phase7-*.md`, `R-phase9-doc3-referee.md` |
+| The same for every CM field with constant $c_K$ | proved; audited once | `dense-subsets-cm`; `journal/R-phase12-ms-cm-audit.md` |
+| The same for every non-CM field with sharp constant $\kappa_K=2^l6^sm_K$ | proved; audited in halves, new sections read once | `dense-subsets-nc`; `journal/R-phase14-nc-paper-audit-*.md`, `R-phase16-two-set-audit.md`, `R-phase19-nc-paper-new-sections.md` |
+| $\kappa_K^2\ge 1.307$ for every non-CM field (packing bound for relative units) | proved; audited; tested on over 11,000 fields | `dense-subsets-nc` Section 12; `journal/R-phase17-packing-audit.md`; `code/R/phase17`, `code/R/phase19` |
+| Earlier partial bounds on $m_K$ (quartic 1.3780; totally real $F$ by certificates and field lists) | audited; no longer needed | `journal/N-phase8-non-cm.md`, `N-phase13-remaining-signatures.md`, `R-phase14-signatures-audit.md` |
+| Literature comparison | search only; Odoni (J. Number Theory 10, 1978) and Erdős–Fishburn (1996) not read | Document 2 Section 13; `journal/L-phase8-literature.md` |
+
+## Layout
+
+- `JOURNAL.md`: the coordinator's log, phase by phase, with every correction. Start here.
+- `journal/`: one file per investigator or reviewer pass. Prefixes `R-`, `P-`, `P2-` are independent reviews; `A`, `B`,
+  `C`, `D`, `E`, `N` are investigators; `L` is the literature review; `W` the Document 2 integration.
+- `code/<role>/`: every script with its log. Python 3 (numpy, sympy, mpmath, scipy, cypari2) and PARI/GP.
+- `paper/`: LaTeX sources and PDFs.
+
+## Checking
+
+- Papers: `cd paper && latexmk -pdf <name>.tex`.
+- Scripts are standalone and rerunnable: `python3 code/<role>/<script>.py`, `gp -q code/<role>/<script>.gp < /dev/null`.
+  Each `.log` beside a script is the output of the run reported in the journals. All runs take seconds to minutes.
+- Price's manuscript is not copied here; download it from Hexagon. Line numbers in the journals refer to its
+  TeX source `89-proof.tex` in `https://hexagonmath.org/src/2612.03581v1`.

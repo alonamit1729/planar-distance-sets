@@ -1,0 +1,18 @@
+exh1 d=1 m=2: 8 subsets containing 0; min gap 0 at [(0, 0)]; violations: NONE; #equality sets 3
+   equality: 1 [(0, 0)]
+   equality: 2 [(0, 0), (1, 1)]
+   equality: 4 [(0, 0), (0, 1), (1, 0), (1, 1)]
+exh2 d=1 m=2: 120 pairs; MIN form min gap 0 at X=[(0, 0)] Y=[(0, 0)]; MAX form violations 0; example None
+exh1 d=1 m=3: 256 subsets containing 0; min gap 0 at [(0, 0)]; violations: NONE; #equality sets 2
+   equality: 1 [(0, 0)]
+   equality: 9 [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
+exh2 d=1 m=3: 130816 pairs; MIN form min gap 0 at X=[(0, 0)] Y=[(0, 0)]; MAX form violations 0; example None
+exh1 d=3 m=2: 8 subsets containing 0; min gap 0 at [(0, 0)]; violations: NONE; #equality sets 2
+   equality: 1 [(0, 0)]
+   equality: 4 [(0, 0), (0, 1), (1, 0), (1, 1)]
+exh2 d=3 m=2: 120 pairs; MIN form min gap 0 at X=[(0, 0)] Y=[(0, 0)]; MAX form violations 0; example None
+exh1 d=3 m=3: 256 subsets containing 0; min gap 0 at [(0, 0)]; violations: NONE; #equality sets 3
+   equality: 1 [(0, 0)]
+   equality: 3 [(0, 0), (1, 2), (2, 1)]
+   equality: 9 [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
+exh2 d=3 m=3: 130816 pairs; MIN form min gap 0 at X=[(0, 0)] Y=[(0, 0)]; MAX form violations 0; example None

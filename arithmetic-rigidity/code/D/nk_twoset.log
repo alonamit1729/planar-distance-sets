@@ -1,0 +1,26 @@
+### split:2:1 (|G| = 4), exhaustive, 225 pairs: violations of (L) min: 0; of (MAX): 8
+    STAR (exhaustive, 15 sets): violations 0
+### split:3:1 (|G| = 9), exhaustive, 261121 pairs: violations of (L) min: 0; of (MAX): 144
+    STAR (exhaustive, 511 sets): violations 0
+### inert:2:1 (|G| = 4), exhaustive, 225 pairs: violations of (L) min: 0; of (MAX): 0
+    STAR (exhaustive, 15 sets): violations 0
+### inert:3:1 (|G| = 9), exhaustive, 261121 pairs: violations of (L) min: 0; of (MAX): 0
+    STAR (exhaustive, 511 sets): violations 0
+### ramZi:2:1 (|G| = 4), exhaustive, 225 pairs: violations of (L) min: 0; of (MAX): 0
+    STAR (exhaustive, 15 sets): violations 0
+### ramZw:3:1 (|G| = 9), exhaustive, 261121 pairs: violations of (L) min: 0; of (MAX): 0
+    STAR (exhaustive, 511 sets): violations 0
+### split:2:2 (|G| = 16), random, 60000 pairs: violations of (L) min: 0; of (MAX): 52
+    STAR (exhaustive, 65535 sets): violations 0
+### ramZi:2:2 (|G| = 16), random, 60000 pairs: violations of (L) min: 0; of (MAX): 0
+    STAR (exhaustive, 65535 sets): violations 0
+### split:2:1 x split:2:1 (|G| = 16), random, 60000 pairs: violations of (L) min: 0; of (MAX): 114
+    STAR (exhaustive, 65535 sets): violations 0
+### split:2:1 x inert:2:1 (|G| = 16), random, 60000 pairs: violations of (L) min: 0; of (MAX): 27
+    STAR (exhaustive, 65535 sets): violations 0
+### split:2:1 x split:3:1 (|G| = 36), random, 60000 pairs: violations of (L) min: 0; of (MAX): 0
+    STAR (random, 15000 sets): violations 0
+### split:5:1 (|G| = 25), random, 60000 pairs: violations of (L) min: 0; of (MAX): 1
+    STAR (random, 15000 sets): violations 0
+### split:3:1 x split:3:1 (|G| = 81), random, 60000 pairs: violations of (L) min: 0; of (MAX): 0
+    STAR (random, 15000 sets): violations 0

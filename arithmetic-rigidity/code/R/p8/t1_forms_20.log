@@ -1,0 +1,11 @@
+D=-20 X=1000000 w=2 h=2 forms=[(1, 0, 5), (2, 2, 3)] |Cl[2]|=2 |G|=|Cl^2|=1
+(G) form (1, 0, 5): 153646 values; min r/(w 2^omega_split) = 1.00000 at n=1 (r=2, omega=0); bound 2^-|G|^2 = 5.00e-01; Lemma G holds: True
+(G) form (2, 2, 3): 153624 values; min r/(w 2^omega_split) = 1.00000 at n=2 (r=2, omega=0); bound 2^-|G|^2 = 5.00e-01; Lemma G holds: True
+(W+) m=1189 r_f0(m)=8 form (1, 0, 5): 184 values n2, identity fails for 0
+(W+) m=1189 r_f0(m)=8 form (2, 2, 3): 185 values n2, identity fails for 0
+(W+) m=6649 r_f0(m)=8 form (1, 0, 5): 45 values n2, identity fails for 0
+(W+) m=6649 r_f0(m)=8 form (2, 2, 3): 43 values n2, identity fails for 0
+(W-) m=161 r_f0(m)=8 form (1, 0, 5): 991 values n2, identity fails for 0
+(W-) m=161 r_f0(m)=8 form (2, 2, 3): 988 values n2, identity fails for 0
+(W-) m=7 r_f0(m)=0 form (1, 0, 5): 20189 values n2, identity fails for 0
+(W-) m=7 r_f0(m)=0 form (2, 2, 3): 20173 values n2, identity fails for 0

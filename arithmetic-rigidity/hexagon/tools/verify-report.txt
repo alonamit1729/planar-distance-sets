@@ -1,0 +1,83 @@
+== part2.tex: 2727 source lines, 2631 generated lines, 64 differing hunks, 44 hand edits, 44 edits seen in the diff, 0 hunks not explained
+   mathematics: 3246 pieces in the generated body, 14 not verbatim in the source
+     (in the new text of a hand edit) \begin{equation}\label{eq:cO} D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad c_{\Z[i]}=0.97303\ldots,\quad c_{\Z[\om
+     (in the new text of a hand edit) $c_{\Z[\omega]}\,n/\sqrt{\log n}$
+     (in the new text of a hand edit) $c_{\Z[i]}$
+     (in the new text of a hand edit) $c_{\Z[\omega]}$
+     (in the new text of a hand edit) $c_{\Z[\omega]}\,n/\sqrt{\log n}$
+     (in the new text of a hand edit) \[ \cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad \frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0
+     (in the new text of a hand edit) $0.70449\ldots$
+     (in the new text of a hand edit) $0.97303\ldots$
+     (in the new text of a hand edit) $M_R$
+     (in the new text of a hand edit) $\kappa_0<c_{\Q(i)}=0.97303\ldots$
+     (in the new text of a hand edit) $c_{\kk}\ge c_{\Q(i)}$
+     (in the new text of a hand edit) $c<0.9\,c_{\Q(i)}=0.87573\ldots$
+     (in the new text of a hand edit) $c_{\Q(\sqrt{-3})}=0.70449\ldots$
+     (in the new text of a hand edit) $c_{\Q(i)}$
+   opening paragraph: 18 pieces of mathematics, 1 not verbatim in the source (abstract)
+     $c_{\Z[\omega]}=0.70449\ldots$
+== part3.tex: 1975 source lines, 1882 generated lines, 22 differing hunks, 15 hand edits, 15 edits seen in the diff, 0 hunks not explained
+   mathematics: 2224 pieces in the generated body, 5 not verbatim in the source
+     (in the new text of a hand edit) $c_{\Q(\sqrt{-3})}=0.70449\ldots$
+     (in the new text of a hand edit) $c_{\Q(i)}=0.97303\ldots$
+     (in the new text of a hand edit) $\kappa_0<c_{\Q(i)}=0.97303\ldots$
+     (in the new text of a hand edit) $c_{\Q(\sqrt{-3})}/0.9=0.78277\ldots$
+     (in the new text of a hand edit) $c_{K_0}\ge c_{\Q(i)}$
+   opening paragraph: 28 pieces of mathematics, 1 not verbatim in the source (abstract)
+     $\kappa_0<c_{\Q(i)}=0.97303\ldots$
+== part4.tex: 4019 source lines, 3863 generated lines, 48 differing hunks, 41 hand edits, 40 edits seen in the diff, 0 hunks not explained
+   edits not seen as a hunk of their own (no line-level difference): [35]
+   mathematics: 4500 pieces in the generated body, 52 not verbatim in the source
+     (in the new text of a hand edit) $\sum_{p\le y}1/p=\log\log y+B+O(1/\log y)$
+     (in the new text of a hand edit) $B$
+     (in the new text of a hand edit) $O(1/\log y)$
+     (in the new text of a hand edit) $O(1)$
+     (in the new text of a hand edit) $w_0$
+     (in the new text of a hand edit) $\sum_{w\le p\le w^2}1/p+6/\sqrt w\le1$
+     (in the new text of a hand edit) $w\ge w_0$
+     (in the new text of a hand edit) $\log2<1$
+     (in the new text of a hand edit) $w\to\infty$
+     (in the new text of a hand edit) $\cD=\prod_\rho(0,1]$
+     (in the new text of a hand edit) $X_\rho(R)$
+     (in the new text of a hand edit) $\Omega=\hnM$
+     (in the new text of a hand edit) $\covol(\fn_0)=\sqrt{|d_F|}\,N\fa$
+     (in the new text of a hand edit) $R=\epsilon R'$
+     (in the new text of a hand edit) $N(\epsilon)$
+     (in the new text of a hand edit) $X_\rho(R')$
+     (in the new text of a hand edit) $X_\rho(R)$
+     (in the new text of a hand edit) $N(\epsilon)\Omega$
+     (in the new text of a hand edit) $N(\epsilon)\Omega$
+     (in the new text of a hand edit) $\sn_M(N(\epsilon)\Omega)=\sn_M(\Omega)$
+     (in the new text of a hand edit) $N(\epsilon)$
+     (in the new text of a hand edit) $M^j\hnM$
+     (in the new text of a hand edit) $j\ge1$
+     (in the new text of a hand edit) $N(\epsilon)\Omega$
+     (in the new text of a hand edit) $N(\epsilon)$
+     (in the new text of a hand edit) $M^j$
+     (in the new text of a hand edit) $N(\epsilon)\Omega$
+     (in the new text of a hand edit) $\Leb\{|w-w'|^2:\ w\in W,\ w'\in W'\}\ge\frac4\pi\sqrt{|W|\,|W'|}$
+     (in the new text of a hand edit) $\Leb\{(x-x')(y-y'):\ (x,y)\in W,\ (x',y')\in W'\}\ge\sqrt{|W|\,|W'|}$
+     (in the new text of a hand edit) $\{(z_1-z'_1)(z_2-z'_2):\ z\in W,\ z'\in W'\}$
+     (in the new text of a hand edit) $\frac6\pi\sqrt{|W|\,|W'|}$
+     (in the new text of a hand edit) $\min(|W|,|W'|)\le\sqrt{|W|\,|W'|}$
+     (in the new text of a hand edit) $A=|W|$
+     (in the new text of a hand edit) $B=|W'|$
+     (in the new text of a hand edit) $\frac1\pi(\sqrt A+\sqrt B)^2\ge\frac4\pi\sqrt{AB}$
+     (in the new text of a hand edit) $\lambda=h_a/h_b$
+     (in the new text of a hand edit) $A+\lambda B\le2M$
+     (in the new text of a hand edit) \[ A+\lambda B\ \le\ 2M\,\frac{\lambda x}{1-\lambda}\qquad(\lambda=e^{-x}<1,\ x>0). \]
+     (in the new text of a hand edit) $A+\lambda B\ge2\sqrt{\lambda AB}$
+     (in the new text of a hand edit) $\sqrt{AB}\le M$
+     (in the new text of a hand edit) \[ \sqrt{AB}\ \le\ M\,\frac{x\sqrt\lambda}{1-\lambda}=M\,\frac{x}{e^{x/2}-e^{-x/2}} =M\,\frac{x/2}{\sinh(x/2)}\ <\ M \]
+     (in the new text of a hand edit) $\kappa=q_b/q_a$
+     (in the new text of a hand edit) $c^2=\pi M$
+     (in the new text of a hand edit) $A+\kappa^{-4}B\le c^2I(\kappa)$
+     (in the new text of a hand edit) $A+\kappa^{-4}B\ge2\kappa^{-2}\sqrt{AB}$
+     (in the new text of a hand edit) $I(1)=\frac13$
+     (in the new text of a hand edit) $2\sqrt{AB}\le\pi M/3$
+     (in the new text of a hand edit) $\kappa=e^{-x}<1$
+     (in the new text of a hand edit) \[ 2e^{2x}\sqrt{AB}\ \le\ \pi M\,\frac{e^{2x}(x\cosh x-\sinh x)}{\sinh^3x},\qquad \sqrt{AB}\ \le\ \frac{\pi M}2\cdot\frac{x\cosh x-\sinh x}{\sinh^3x}\ <\ \frac{
+     (in the new text of a hand edit) $M\ge\frac6\pi\sqrt{AB}$
+     (in the new text of a hand edit) $(\mathsf D\times\Gamma_f)\kappa(u)$
+     (in the new text of a hand edit) $0.9730^2=0.946729<0.94673$
+   opening paragraph: 42 pieces of mathematics, 0 not verbatim in the source (abstract)

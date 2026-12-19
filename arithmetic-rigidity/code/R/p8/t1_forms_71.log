@@ -1,0 +1,36 @@
+D=-71 X=1000000 w=2 h=7 forms=[(1, 1, 18), (2, -1, 9), (2, 1, 9), (3, -1, 6), (3, 1, 6), (4, -3, 5), (4, 3, 5)] |Cl[2]|=1 |G|=|Cl^2|=7
+(G) form (1, 1, 18): 136208 values; min r/(w 2^omega_split) = 0.06250 at n=294234 (r=4, omega=5); bound 2^-|G|^2 = 1.78e-15; Lemma G holds: True
+(G) form (2, -1, 9): 181304 values; min r/(w 2^omega_split) = 0.03125 at n=583490 (r=2, omega=5); bound 2^-|G|^2 = 1.78e-15; Lemma G holds: True
+(G) form (2, 1, 9): 181304 values; min r/(w 2^omega_split) = 0.03125 at n=583490 (r=2, omega=5); bound 2^-|G|^2 = 1.78e-15; Lemma G holds: True
+(G) form (3, -1, 6): 188101 values; min r/(w 2^omega_split) = 0.06250 at n=3306 (r=2, omega=4); bound 2^-|G|^2 = 1.78e-15; Lemma G holds: True
+(G) form (3, 1, 6): 188101 values; min r/(w 2^omega_split) = 0.06250 at n=3306 (r=2, omega=4); bound 2^-|G|^2 = 1.78e-15; Lemma G holds: True
+(G) form (4, -3, 5): 190308 values; min r/(w 2^omega_split) = 0.06250 at n=7030 (r=2, omega=4); bound 2^-|G|^2 = 1.78e-15; Lemma G holds: True
+(G) form (4, 3, 5): 190308 values; min r/(w 2^omega_split) = 0.06250 at n=7030 (r=2, omega=4); bound 2^-|G|^2 = 1.78e-15; Lemma G holds: True
+(W+) m=31351 r_f0(m)=8 form (1, 1, 18): 9 values n2, identity fails for 0
+(W+) m=31351 r_f0(m)=8 form (2, -1, 9): 10 values n2, identity fails for 0
+(W+) m=31351 r_f0(m)=8 form (2, 1, 9): 10 values n2, identity fails for 0
+(W+) m=31351 r_f0(m)=8 form (3, -1, 6): 12 values n2, identity fails for 0
+(W+) m=31351 r_f0(m)=8 form (3, 1, 6): 12 values n2, identity fails for 0
+(W+) m=31351 r_f0(m)=8 form (4, -3, 5): 11 values n2, identity fails for 0
+(W+) m=31351 r_f0(m)=8 form (4, 3, 5): 11 values n2, identity fails for 0
+(W+) m=376151 r_f0(m)=8 form (1, 1, 18): 1 values n2, identity fails for 0
+(W+) m=376151 r_f0(m)=8 form (2, -1, 9): 1 values n2, identity fails for 0
+(W+) m=376151 r_f0(m)=8 form (2, 1, 9): 1 values n2, identity fails for 0
+(W+) m=376151 r_f0(m)=8 form (3, -1, 6): 0 values n2, identity fails for 0
+(W+) m=376151 r_f0(m)=8 form (3, 1, 6): 0 values n2, identity fails for 0
+(W+) m=376151 r_f0(m)=8 form (4, -3, 5): 0 values n2, identity fails for 0
+(W+) m=376151 r_f0(m)=8 form (4, 3, 5): 0 values n2, identity fails for 0
+(W-) m=95 r_f0(m)=0 form (1, 1, 18): 1078 values n2, identity fails for 824
+(W-) m=95 r_f0(m)=0 form (2, -1, 9): 1499 values n2, identity fails for 1243
+(W-) m=95 r_f0(m)=0 form (2, 1, 9): 1499 values n2, identity fails for 1243
+(W-) m=95 r_f0(m)=0 form (3, -1, 6): 1564 values n2, identity fails for 1564
+(W-) m=95 r_f0(m)=0 form (3, 1, 6): 1564 values n2, identity fails for 1564
+(W-) m=95 r_f0(m)=0 form (4, -3, 5): 1650 values n2, identity fails for 1650
+(W-) m=95 r_f0(m)=0 form (4, 3, 5): 1650 values n2, identity fails for 1650
+(W-) m=5 r_f0(m)=0 form (1, 1, 18): 20060 values n2, identity fails for 16571
+(W-) m=5 r_f0(m)=0 form (2, -1, 9): 27628 values n2, identity fails for 27628
+(W-) m=5 r_f0(m)=0 form (2, 1, 9): 27628 values n2, identity fails for 27628
+(W-) m=5 r_f0(m)=0 form (3, -1, 6): 28836 values n2, identity fails for 24993
+(W-) m=5 r_f0(m)=0 form (3, 1, 6): 28836 values n2, identity fails for 24993
+(W-) m=5 r_f0(m)=0 form (4, -3, 5): 30193 values n2, identity fails for 25512
+(W-) m=5 r_f0(m)=0 form (4, 3, 5): 30193 values n2, identity fails for 25512

@@ -1,0 +1,2 @@
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+# KIND=1 TARGET=1.3340 range [250001,500000]: 45743 cubic fields; 45743 pass the lower-bound test; 0 need exact values (0 sextic fields computed); smallest exact m_K = 1000000000.0000 (|dF|=0, dK=0); Tmax failures: 0

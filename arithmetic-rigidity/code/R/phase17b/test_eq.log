@@ -1,0 +1,32 @@
+Z[i], A={0,1} mod 2: mu = 3/4 (paper 3/4)
+Z[i], A={0,1,i} mod 2: mu = 1 (paper 1)
+Z[i], A={0,i,2i} mod 3: mu = 5/9 (paper 5/9)
+Z[i], A={0,i,..,4i} mod 5: mu = 11/25 (paper 11/25)
+Z[sqrt-2], A={0,1} mod 2: mu = 1/2 (paper 1/2)
+split(2^2)                         subsets 65535, violations 0, equality sets 49: {(True, 'ideal'): 49} ; good-form subgroups 9, of which not equality: 0
+split(2^1) x split(2^1)            subsets 65535, violations 0, equality sets 81: {(True, 'ideal'): 81} ; good-form subgroups 16, of which not equality: 0
+Z2[i]/2^1 x split(2^1)             subsets 65535, violations 0, equality sets 63: {(True, 'ideal'): 63} ; good-form subgroups 12, of which not equality: 0
+Z2[i]/2^1 x Z2[i]/2^1              subsets 65535, violations 0, equality sets 67: {(True, 'ideal'): 49, (True, 'saturated non-ideal'): 18} ; good-form subgroups 13, of which not equality: 0
+     example (True, 'saturated non-ideal') [((0, 0), (0, 0)), ((1, 1), (1, 1))]
+Z2[i]/2^2                          subsets 65535, violations 0, equality sets 31: {(True, 'ideal'): 31} ; good-form subgroups 5, of which not equality: 0
+Z2[sqrt(-2)]/2^2                   subsets 65535, violations 0, equality sets 59: {(True, 'ideal'): 31, (True, 'saturated non-ideal'): 28} ; good-form subgroups 11, of which not equality: 0
+     example (True, 'saturated non-ideal') [((0, 0),), ((0, 1),), ((0, 2),), ((0, 3),)]
+Z2[sqrt(-2)]/2^1 x split(2^1)      subsets 65535, violations 0, equality sets 99: {(True, 'ideal'): 63, (True, 'saturated non-ideal'): 36} ; good-form subgroups 20, of which not equality: 0
+     example (True, 'saturated non-ideal') [((0, 0), (0, 0)), ((1, 0), (0, 0))]
+Z2[sqrt(-2)]/2^1 x Z2[sqrt(-2)]/2^1 subsets 65535, violations 0, equality sets 307: {(True, 'ideal'): 49, (True, 'saturated non-ideal'): 258} ; good-form subgroups 67, of which not equality: 0
+     example (True, 'saturated non-ideal') [((0, 0), (0, 0)), ((0, 0), (1, 0))]
+Z2[w]/2^1(inert) x Z2[w]/2^1(inert) subsets 65535, violations 0, equality sets 25: {(True, 'ideal'): 25} ; good-form subgroups 4, of which not equality: 0
+Z2[w]/2^1(inert) x split(2^1)      subsets 65535, violations 0, equality sets 45: {(True, 'ideal'): 45} ; good-form subgroups 8, of which not equality: 0
+Z2[i]/2^1 x Z2[sqrt(-2)]/2^1       subsets 65535, violations 0, equality sets 131: {(True, 'ideal'): 49, (True, 'saturated non-ideal'): 82} ; good-form subgroups 27, of which not equality: 0
+     example (True, 'saturated non-ideal') [((0, 0), (0, 0)), ((0, 0), (1, 0))]
+split(3^1)                         subsets 511, violations 0, equality sets 16: {(True, 'ideal'): 16} ; good-form subgroups 4, of which not equality: 0
+Z3[i]/3^1(inert)                   subsets 511, violations 0, equality sets 10: {(True, 'ideal'): 10} ; good-form subgroups 2, of which not equality: 0
+Z3[w]/3^1                          subsets 511, violations 0, equality sets 13: {(True, 'ideal'): 13} ; good-form subgroups 3, of which not equality: 0
+split(2^1) x split(2^1)            subsets 65535, violations 0, equality sets 81: {(True, 'ideal'): 81} ; good-form subgroups 16, of which not equality: 0
+counterexample H={x=y mod 1+i} in Z2[i]^2: |H| = 1/2  nu(N(H)) = 1/2  subgroup: True  contains (1,1): True  contains (1,0): False
+split 2: X={x=y}, Y={x!=y}: |X|=|Y|=1/2, M(X,Y) = 1/2  M(X,X) = 3/4
+Z2[i]: classes mod 1+i: M(X,Y) = 1/2
+
+real	0m3.153s
+user	0m3.113s
+sys	0m0.008s

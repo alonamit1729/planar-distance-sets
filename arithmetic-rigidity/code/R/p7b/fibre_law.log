@@ -1,0 +1,48 @@
+M=5 n_M={} J=2 r(n)=16 orbits=[1] support emp/pred=4/4 total-variation=0.0000
+M=5 n_M={5: 1} J=2 r(n)=32 orbits=[2] support emp/pred=8/8 total-variation=0.0000
+M=5 n_M={5: 2} J=2 r(n)=48 orbits=[3] support emp/pred=9/9 total-variation=0.0000
+M=25 n_M={5: 3} J=2 r(n)=64 orbits=[4] support emp/pred=40/48 total-variation=0.1000
+M=4 n_M={2: 1} J=2 r(n)=16 orbits=[2] support emp/pred=4/4 total-variation=0.0000
+M=4 n_M={2: 3} J=2 r(n)=16 orbits=[4] support emp/pred=1/1 total-variation=0.0000
+M=8 n_M={} J=2 r(n)=16 orbits=[1] support emp/pred=8/8 total-variation=0.0000
+M=3 n_M={3: 2} J=2 r(n)=16 orbits=[3] support emp/pred=1/1 total-variation=0.0000
+M=10 n_M={2: 1, 5: 2} J=2 r(n)=48 orbits=[2, 3] support emp/pred=9/9 total-variation=0.0000
+M=13 n_M={13: 1} J=2 r(n)=32 orbits=[2] support emp/pred=24/24 total-variation=0.1667
+M=65 n_M={5: 1} J=2 r(n)=32 orbits=[2, 1] support emp/pred=32/96 total-variation=0.6667
+
+M=5 n_M={} J=6 r(n)=256 orbits=[1] support emp/pred=4/4 total-variation=0.0000
+M=5 n_M={5: 1} J=6 r(n)=512 orbits=[2] support emp/pred=8/8 total-variation=0.0000
+M=5 n_M={5: 2} J=6 r(n)=768 orbits=[3] support emp/pred=9/9 total-variation=0.0000
+M=25 n_M={5: 3} J=6 r(n)=1024 orbits=[4] support emp/pred=48/48 total-variation=0.0063
+M=4 n_M={2: 1} J=6 r(n)=256 orbits=[2] support emp/pred=4/4 total-variation=0.0000
+M=4 n_M={2: 3} J=6 r(n)=256 orbits=[4] support emp/pred=1/1 total-variation=0.0000
+M=8 n_M={} J=6 r(n)=256 orbits=[1] support emp/pred=8/8 total-variation=0.0000
+M=3 n_M={3: 2} J=6 r(n)=256 orbits=[3] support emp/pred=1/1 total-variation=0.0000
+M=10 n_M={2: 1, 5: 2} J=6 r(n)=768 orbits=[2, 3] support emp/pred=9/9 total-variation=0.0000
+M=13 n_M={13: 1} J=6 r(n)=512 orbits=[2] support emp/pred=24/24 total-variation=0.0104
+M=65 n_M={5: 1} J=6 r(n)=512 orbits=[2, 1] support emp/pred=96/96 total-variation=0.0729
+
+M=5 n_M={} J=10 r(n)=4096 orbits=[1] support emp/pred=4/4 total-variation=0.0000
+M=5 n_M={5: 1} J=10 r(n)=8192 orbits=[2] support emp/pred=8/8 total-variation=0.0000
+M=5 n_M={5: 2} J=10 r(n)=12288 orbits=[3] support emp/pred=9/9 total-variation=0.0000
+M=25 n_M={5: 3} J=10 r(n)=16384 orbits=[4] support emp/pred=48/48 total-variation=0.0004
+M=4 n_M={2: 1} J=10 r(n)=4096 orbits=[2] support emp/pred=4/4 total-variation=0.0000
+M=4 n_M={2: 3} J=10 r(n)=4096 orbits=[4] support emp/pred=1/1 total-variation=0.0000
+M=8 n_M={} J=10 r(n)=4096 orbits=[1] support emp/pred=8/8 total-variation=0.0000
+M=3 n_M={3: 2} J=10 r(n)=4096 orbits=[3] support emp/pred=1/1 total-variation=0.0000
+M=10 n_M={2: 1, 5: 2} J=10 r(n)=12288 orbits=[2, 3] support emp/pred=9/9 total-variation=0.0000
+M=13 n_M={13: 1} J=10 r(n)=8192 orbits=[2] support emp/pred=24/24 total-variation=0.0026
+M=65 n_M={5: 1} J=10 r(n)=8192 orbits=[2, 1] support emp/pred=96/96 total-variation=0.0026
+
+M=5 n_M={} J=13 r(n)=32768 orbits=[1] support emp/pred=4/4 total-variation=0.0000
+M=5 n_M={5: 1} J=13 r(n)=65536 orbits=[2] support emp/pred=8/8 total-variation=0.0000
+M=5 n_M={5: 2} J=13 r(n)=98304 orbits=[3] support emp/pred=9/9 total-variation=0.0000
+M=25 n_M={5: 3} J=13 r(n)=131072 orbits=[4] support emp/pred=48/48 total-variation=0.0001
+M=4 n_M={2: 1} J=13 r(n)=32768 orbits=[2] support emp/pred=4/4 total-variation=0.0000
+M=4 n_M={2: 3} J=13 r(n)=32768 orbits=[4] support emp/pred=1/1 total-variation=0.0000
+M=8 n_M={} J=13 r(n)=32768 orbits=[1] support emp/pred=8/8 total-variation=0.0000
+M=3 n_M={3: 2} J=13 r(n)=32768 orbits=[3] support emp/pred=1/1 total-variation=0.0000
+M=10 n_M={2: 1, 5: 2} J=13 r(n)=98304 orbits=[2, 3] support emp/pred=9/9 total-variation=0.0000
+M=13 n_M={13: 1} J=13 r(n)=65536 orbits=[2] support emp/pred=24/24 total-variation=0.0007
+M=65 n_M={5: 1} J=13 r(n)=65536 orbits=[2, 1] support emp/pred=96/96 total-variation=0.0007
+

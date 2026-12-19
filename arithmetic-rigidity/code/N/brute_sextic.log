@@ -1,0 +1,6 @@
+[0;31m  ***   Warning: new stack size = 3000000000 (2861.023 Mbytes).[0m
+tau = x^5 - x^4 + 4*x^3 - 3*x^2 + 4*x - 1  physical embedding index 3  number of automorphisms 2
+R=2.00 n=113 |2W|=6785 D2=458  D2*sqrt(log n)/n = 8.8125   D2/n=4.0531
+R=2.60 n=565 |2W|=32485 D2=1967  D2*sqrt(log n)/n = 8.7638   D2/n=3.4814
+R=3.20 n=1789 |2W|=113269 D2=6428  D2*sqrt(log n)/n = 9.8331   D2/n=3.5931
+R=3.80 n=4969 |2W|=317383 D2=17170  D2*sqrt(log n)/n = 10.0807   D2/n=3.4554

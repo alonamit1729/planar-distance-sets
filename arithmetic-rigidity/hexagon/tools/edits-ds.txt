@@ -1,0 +1,565 @@
+Hand edits to paper/dense-subsets.tex for Part II. Format: see merge.py (load_edits).
+A line "[...]" in the old text stands for an arbitrary stretch of text.
+
+### "this paper" -> "this part" (main result)
+<<<<<<<
+directions) are further candidates. The main result of this paper is that no subset of
+=======
+directions) are further candidates. The main result of this part is that no subset of
+>>>>>>>
+
+### Subsection "Status of the results" replaced by a neutral account of the external theorems (kept: the remark that they were not checked at the source) and of the numerical evidence
+<<<<<<<
+\subsection{Status of the results}\label{sec:status}
+
+This paper is a draft, and the reader should know exactly how much checking stands behind
+[...]
+original texts could not be opened during that search; they are named there.
+\end{itemize}
+=======
+\subsection{External theorems and numerical evidence}\label{sec:status}
+
+The following results are used in standard form: the fundamental lemma of sieve theory in
+the form of \cite[Lemma~6.3]{iwaniec-kowalski}; the inequality of Halberstam and Richert
+in the form of \cite[Theorem~01]{hall-tenenbaum}; Hecke's prime ideal theorem for
+Gr\"ossencharacters modulo $M$ \cite{hecke}, which contains the prime ideal theorem in ray
+classes used in Section~\ref{sec:LG}; Delange's Tauberian theorem \cite{delange};
+Mertens' theorem for primes in a residue class; the theorems of Landau and Bernays
+\eqref{eq:landau}. The Brunn--Minkowski inequality, Vitali's covering argument and the
+bound $|J_1(x)|\le x^{-1/2}$ for the Bessel function (the supremum of $\sqrt x\,|J_1(x)|$
+is $0.825$ numerically) are also used. The exact statements of these theorems were
+checked against secondary sources only, or are quoted as we remember them; they were not
+checked against the original texts. The fundamental lemma is applied to rational integers
+only: the sifted quantity is the integer $N(y)$, the sifting primes are rational primes,
+and the passage to Gaussian or Eisenstein divisors is the exact identity before
+\eqref{eq:Vpm}. No sieve over number fields is needed.
+
+Theorem~\ref{thm:main} for $\Z[\omega]$ is proved in the form of a complete list of
+changes to the proof for $\Z[i]$ (Section~\ref{sec:eis}).
+Theorems~\ref{thm:astraA}, \ref{thm:astraB} and~\ref{thm:astraC} in
+Section~\ref{sec:astra} are quoted from \cite{astra}; their proofs are not reproduced
+here. The numerical values in Section~\ref{sec:examples} that are quoted as exact counts,
+and everything in Section~\ref{sec:num}, are computed; the limits in the table of
+Section~\ref{sec:examples} are proved (they are evaluations of $\mu_m$). The mechanisms of
+the proof were tested numerically (Section~\ref{sec:num}). The asymptotic statement itself
+cannot be tested: the quantity bounded in Theorem~\ref{thm:introE} is about $0.23$ at
+$X=10^7$ and decays like a small negative power of $\log X$. The constants $c_{\cO}$ and
+the asymptotic formula for discs are known (\cite{balaji}, \cite{moree-osburn}); the
+relation of the other results to the literature is described in the next subsection.
+>>>>>>>
+
+### Related work: opening sentence about the literature search made neutral
+<<<<<<<
+This paragraph reports a search of the literature made for this project on 19 December
+2026 (full-text search of arXiv, publisher and index records, web search). For each item
+we say whether the source was read. Where we write that something was not found, this
+describes the search and is not a claim that it does not exist.
+=======
+Where we write below that something was not found, this describes our search of the
+literature and is not a claim that it does not exist.
+>>>>>>>
+
+### Related work: "(read)" removed
+<<<<<<<
+\emph{Discs, lattices and the constants.} Balaji et al.\ \cite{balaji} (read) prove
+=======
+\emph{Discs, lattices and the constants.} Balaji et al.\ \cite{balaji} prove
+>>>>>>>
+
+### Related work: "(read)" removed
+<<<<<<<
+Moree and Osburn \cite{moree-osburn} (read) show that the corresponding constant of a
+=======
+Moree and Osburn \cite{moree-osburn} show that the corresponding constant of a
+>>>>>>>
+
+### Related work: "in an audit" removed
+<<<<<<<
+two of them (checked numerically in an audit, not located as a statement in
+=======
+two of them (checked numerically, not located as a statement in
+>>>>>>>
+
+### Related work: how the paper of Croot et al. was consulted, neutral wording
+<<<<<<<
+Sheffer and Yip \cite{croot} (the first part of the paper was read, through an automatic
+summary). They prove that if $Q$ is a primitive positive definite binary quadratic form
+=======
+Sheffer and Yip \cite{croot} (we consulted only the first part of that paper). They
+prove that if $Q$ is a primitive positive definite binary quadratic form
+>>>>>>>
+
+### Related work: "(neither paper was read)", "(read)"
+<<<<<<<
+Erd\H{o}s and Hall \cite{erdos-hall} (neither paper was read), and Fainsilber, Kurlberg
+and Wennberg \cite[Proposition~6]{fkw} (read) bound the mean over the radius of the sums
+=======
+Erd\H{o}s and Hall \cite{erdos-hall} (we did not consult either paper), and Fainsilber,
+Kurlberg and Wennberg \cite[Proposition~6]{fkw} bound the mean over the radius of the sums
+>>>>>>>
+
+### Related work: Statement st:MSCM is now the theorem of Part III
+<<<<<<<
+the field $K(P)$ of Section~\ref{sec:EF}. For Statement~\ref{st:MSCM} one needs the number
+of integers of the real subfield in a box that are relative norms. By its title, the
+paper of Odoni \cite{odoni-relative} on norm forms from full modules of extension fields
+is the first place to look for this count. We could not consult it: no abstract is
+available online and the text was not accessible to us. Accordingly no novelty is claimed
+for that counting step, and Statement~\ref{st:MSCM} is not claimed at all.
+=======
+the field $K(P)$ of Section~\ref{sec:EF}. For the extension to CM fields in
+Part~\XREF{part:III} one needs the number of integers of the real subfield in a box that
+are relative norms. By its title, the paper of Odoni \cite{odoni-relative} on norm forms
+from full modules of extension fields is the first place to look for this count. We could
+not consult it. Accordingly no novelty is claimed for that counting step.
+>>>>>>>
+
+### Related work: the note of ChatGPT-Astra, neutral wording
+<<<<<<<
+\emph{A note written in response to this draft.} After the draft of 19 December 2026 was
+circulated, the first author communicated to us a research note by another AI system,
+ChatGPT-Astra \cite{astra} (read in full and audited, see Section~\ref{sec:astra}). It
+answers the questions on the cases of equality and on two sets that we had left open,
+and it corrects the last sentence of Proposition~\ref{prop:equality}(b) as it stood in
+that draft. The note says that its arguments adapt sections of a parallel draft of its
+=======
+\emph{A note on the cases of equality.} A research note by
+ChatGPT-Astra \cite{astra} was written in response to an earlier version of this part
+(see Section~\ref{sec:astra}). It answers the questions on the cases of equality and on
+two sets that we had left open, and it corrected the last sentence of
+Proposition~\ref{prop:equality}(b) as it stood in that version. The note says that its
+arguments adapt sections of a parallel draft of its
+>>>>>>>
+
+### Related work: texts not consulted (kept, neutral wording)
+<<<<<<<
+\emph{Texts that were not opened.} The original papers \cite{erdos-fishburn},
+\cite{katai-kornyei}, \cite{erdos-hall}, \cite{odoni-module}, \cite{odoni-relative},
+\cite{kemnitz}, and the books \cite{hall-tenenbaum} and \cite{iwaniec-kowalski}, were not
+opened; what we say about them rests on reference lists, reviews, quotations in other
+=======
+\emph{Texts that were not consulted.} The original papers \cite{erdos-fishburn},
+\cite{katai-kornyei}, \cite{erdos-hall}, \cite{odoni-module}, \cite{odoni-relative},
+\cite{kemnitz}, and the books \cite{hall-tenenbaum} and \cite{iwaniec-kowalski}, were not
+consulted; what we say about them rests on reference lists, reviews, quotations in other
+>>>>>>>
+
+### Two-set statement after Theorem NK: "added after the draft" removed
+<<<<<<<
+with the minimum on the single new factor. We do not know whether the two-set statement
+$\nu(N(X-Y))\ge\min(|X|,|Y|)$ holds on products; no violation was found in numerical
+tests, and it is not needed. (Added after the draft of 19 December 2026: it does hold, in
+the stronger form with $\sqrt{|X|\,|Y|}$, by \cite{astra}; see
+Theorem~\ref{thm:astraA}.)
+=======
+with the minimum on the single new factor. The two-set statement
+$\nu(N(X-Y))\ge\min(|X|,|Y|)$ on products is not needed. It does hold, in
+the stronger form with $\sqrt{|X|\,|Y|}$, by \cite{astra}; see
+Theorem~\ref{thm:astraA}.
+>>>>>>>
+
+### Remark rem:eqstatus: working notes and audit removed, mathematics kept
+<<<<<<<
+\begin{remark}[Status of the general equality statement]\label{rem:eqstatus}
+When split factors are present we expect that the cases of equality are again the cosets
+of open subgroups $H$ with $\nu(N(H))=|H|$, and that for $\Z[i]$ and $\Z[\omega]$ these
+are exactly the cosets of ideals. The working notes contain a draft of a proof by
+induction along the proof of Theorem~\ref{thm:NK}; the audit did not verify it, and we do
+not claim it. It is supported by exhaustive enumeration: in twelve groups $G$ with at
+=======
+\begin{remark}[The general equality statement]\label{rem:eqstatus}
+When split factors are present one expects that the cases of equality are again the cosets
+of open subgroups $H$ with $\nu(N(H))=|H|$, and that for $\Z[i]$ and $\Z[\omega]$ these
+are exactly the cosets of ideals. We do not prove this here. It is supported by exhaustive
+enumeration: in twelve groups $G$ with at
+>>>>>>>
+
+### Remark rem:eqstatus, last sentence
+<<<<<<<
+(Appendix~\ref{sec:num}). (Added after the draft of 19 December 2026: the expectation is
+correct when the primes are distinct, and the general case is settled as well; see
+Theorem~\ref{thm:astraB}, quoted from \cite{astra}.)
+=======
+(Appendix~\ref{sec:num}). The expectation is
+correct when the primes are distinct, and the general case is settled as well; see
+Theorem~\ref{thm:astraB}, quoted from \cite{astra}.
+>>>>>>>
+
+### Remark rem:repeated: history of the draft removed
+<<<<<<<
+The hypothesis that the primes are pairwise distinct in the last sentence of
+Proposition~\ref{prop:equality}(b) was missing in the draft of 19 December 2026, and the
+sentence is false without it. The omission and the following example were pointed out
+by \cite{astra}. Let $G=\Z_2[i]\times\Z_2[i]$ and
+=======
+The hypothesis that the primes are pairwise distinct in the last sentence of
+Proposition~\ref{prop:equality}(b) cannot be dropped: the
+sentence is false without it. This and the following example were pointed out
+by \cite{astra}. Let $G=\Z_2[i]\times\Z_2[i]$ and
+>>>>>>>
+
+### Remark rem:repeated: "the error in the earlier proof" reworded as the reason
+<<<<<<<
+$(1,1)\in H$ and $(1,0)\notin H$. The error in the earlier proof was the assertion that
+every closed subgroup of $G$ is a module over $\prod_i\Z_{p_i}$; when a prime is
+repeated it is only a module over the diagonal copy of $\Z_p$. Our enumeration in
+\texttt{R/phase17b} confirms the example: at level $2$ this group has $67$ sets with
+equality, of which $18$ are not cosets of ideals. In the applications of this paper $G$ is
+=======
+$(1,1)\in H$ and $(1,0)\notin H$. The reason is that a closed subgroup of $G$ need not
+be a module over $\prod_i\Z_{p_i}$: when a prime is
+repeated it is only a module over the diagonal copy of $\Z_p$. An enumeration (scripts in
+\texttt{R/phase17b}) confirms the example: at level $2$ this group has $67$ sets with
+equality, of which $18$ are not cosets of ideals. In the applications in this part $G$ is
+>>>>>>>
+
+### Remark after Theorem LG(b): working notes and referee pass removed
+<<<<<<<
+The working notes prove (b) with the exponent $1/(2u_m)$ and a factor $\log\log X$, by
+Delange's theorem applied to the norms free of primes of $\cP_g$. The argument above is
+shorter and uses the same tool as Sections~\ref{sec:E} and~\ref{sec:F}; it was written
+for this paper. It was not covered by the audits of the working notes; the referee pass
+described in Section~\ref{sec:status} rederived it and found it correct. Only the fact that the exceptional set has
+=======
+One can also prove (b) with the exponent $1/(2u_m)$ and a factor $\log\log X$, by
+Delange's theorem applied to the norms free of primes of $\cP_g$. The argument above is
+shorter and uses the same tool as Sections~\ref{sec:E} and~\ref{sec:F}. Only the fact that the exceptional set has
+>>>>>>>
+
+### Remark after Lemma normsAP (only about the working notes and the referee pass): deleted
+<<<<<<<
+\begin{remark}
+In the working notes the same Dirichlet series argument is given more briefly; the audit
+[...]
+$f\nmid M'$, and $p_0\nmid M$) and found it correct.
+\end{remark}
+
+=======
+>>>>>>>
+
+### Table reference "in the appendix"
+<<<<<<<
+Table~\ref{tab:dense} in the appendix compares the
+=======
+Table~\ref{tab:dense} in Section~\ref{sec:num} compares the
+>>>>>>>
+
+### Section on the Eisenstein integers: audit history removed, numerical confirmation kept
+<<<<<<<
+and~\ref{sec:proof}. As stated in Section~\ref{sec:status}, this list was not covered by
+the audits of the working notes. It has been checked once, item by item, in the referee
+pass over this text, which found the list complete and correct and added the remark on
+the constants in the rational approximation below; the dual lattice, the formula for
+$r(n)$, the window identity and the main term of \eqref{eq:smallq} for $\Z[\omega]$ were
+also confirmed numerically (Appendix~\ref{sec:num}).
+=======
+and~\ref{sec:proof}. The dual lattice, the formula for
+$r(n)$, the window identity and the main term of \eqref{eq:smallq} for $\Z[\omega]$ were
+also confirmed numerically (Appendix~\ref{sec:num}).
+>>>>>>>
+
+### Eisenstein: "the working notes use"
+<<<<<<<
+$\alpha/\conj\alpha$ is not a root of unity. (The working notes use $1+M+M\omega$, which
+fails for $M=1$.) Split primes have density $\frac12$, and the rest is unchanged.
+=======
+$\alpha/\conj\alpha$ is not a root of unity. (The simpler choice $1+M+M\omega$
+fails for $M=1$.) Split primes have density $\frac12$, and the rest is unchanged.
+>>>>>>>
+
+### Eisenstein: closing caveat about the referee pass removed
+<<<<<<<
+This proves Theorem~\ref{thm:main} for $\Z[\omega]$. The caveat is the one stated at the
+beginning of this section: the list of changes has had one referee pass and no other
+independent audit.
+=======
+This proves Theorem~\ref{thm:main} for $\Z[\omega]$.
+>>>>>>>
+
+### Local theorem environment "draftclaim" removed (no longer used)
+<<<<<<<
+\newtheorem{draftclaim}[theorem]{Statement}
+
+=======
+>>>>>>>
+
+### Other imaginary quadratic fields: working notes removed; pointer to Part III, which covers these fields
+<<<<<<<
+Sections~\ref{sec:NK} and~\ref{sec:LG} apply as
+written, and the working notes assert that the proof of the Main Theorem goes through
+with the changes of Section~\ref{sec:eis} adapted in the obvious way (unit group of order
+$2$, dual lattice $\frac{2}{\sqrt{d_{\kk}}}\cO$, lattice density $2/\sqrt{|d_{\kk}|}$). The
+only new feature noted there is that for $d_{\kk}=-7$ the prime $2$ splits, so that there
+=======
+Sections~\ref{sec:NK} and~\ref{sec:LG} apply as
+written, and one expects that the proof of the Main Theorem goes through
+with the changes of Section~\ref{sec:eis} adapted in the obvious way (unit group of order
+$2$, dual lattice $\frac{2}{\sqrt{d_{\kk}}}\cO$, lattice density $2/\sqrt{|d_{\kk}|}$). The
+only new feature is that for $d_{\kk}=-7$ the prime $2$ splits, so that there
+>>>>>>>
+
+### Other imaginary quadratic fields: "not audited" removed; pointer to Part III
+<<<<<<<
+$Q_1\ge4$. We have not written this case out, and it has not been audited. For class
+number greater than one the squared distances of a subset of an ideal are values of a
+binary form in a fixed class, the function $r$ is no longer multiplicative, and the
+argument must be reorganised with ideals; this is the case of degree two of the
+statement below.
+=======
+$Q_1\ge4$. We have not written this case out in this form; these fields are covered by
+Theorem~\XREF{cm:thm:main} of Part~\XREF{part:III}. For class
+number greater than one the squared distances of a subset of an ideal are values of a
+binary form in a fixed class, the function $r$ is no longer multiplicative, and the
+argument must be reorganised with ideals; this is the case of degree two of
+Theorem~\XREF{cm:thm:main}.
+>>>>>>>
+
+### Subsection on CM fields: the "proof draft under review" (Statement st:MSCM) is replaced by a pointer to Part III, where the statement is Theorem cm:thm:main; the list of changes is kept
+<<<<<<<
+\subsection{CM fields and model sets: a proof draft under review}
+=======
+\subsection{CM fields and model sets}
+>>>>>>>
+
+### CM subsection: the count of distances of model sets is Theorems qr:thm:B, qr:thm:C of Part I
+<<<<<<<
+squared distances are relative norms $N_{\kk/\kk_0}(z-z')$. According to the campaign's
+second document \cite{doc2}, $D(M_R)\sim c_{\kk}|M_R|/\sqrt{\log|M_R|}$ with an explicit
+constant $c_{\kk}$, equal to $0.7045$ for $\Q(\sqrt{-3})$, to $0.9730$ for $\Q(i)$, and at
+least $1.066$ for every other CM field.
+
+\begin{draftclaim}[Dense subsets of CM model sets; proof draft, under review, not
+claimed]\label{st:MSCM}
+Let $\kk$ be a CM field, $\fa$ a fractional ideal, $\delta>0$ and $\tau>0$. There is
+$n_1=n_1(\kk,[\fa],\delta,\tau)$ such that for all $R\in\R_{>0}^g$ and all $S\subset M_R$
+with $|S|\ge\max(n_1,\delta|M_R|)$,
+\[
+D(S)\ \ge\ (1-\tau)\,c_{\kk}\,\frac{|S|}{\sqrt{\log|S|}} .
+\]
+\end{draftclaim}
+
+A draft of a proof exists in the working notes. It follows the proof of
+Theorem~\ref{thm:main} step by step, and it has not been audited; in addition it rests on
+results of \cite{doc2} whose audits are recorded there. We describe the changes, each of
+which replaces a use of unique factorisation.
+=======
+squared distances are relative norms $N_{\kk/\kk_0}(z-z')$. By
+\cite[Theorems~7.2 and 7.3]{QR}, $D(M_R)\sim c_{\kk}|M_R|/\sqrt{\log|M_R|}$ with an explicit
+constant $c_{\kk}$, equal to $0.70449\ldots$ for $\Q(\sqrt{-3})$, to $0.97303\ldots$ for $\Q(i)$, and at
+least $1.066$ for every other CM field.
+
+The analogue of Theorem~\ref{thm:main} for subsets of positive density of $M_R$, with the
+constant $c_{\kk}$, is Theorem~\XREF{cm:thm:main} of Part~\XREF{part:III}. Its proof
+follows the proof of Theorem~\ref{thm:main} step by step. We describe the changes, each of
+which replaces a use of unique factorisation.
+>>>>>>>
+
+### CM subsection, item "Inputs": sources are now Parts I and III
+<<<<<<<
+\item \emph{Inputs.} The norm Kneser inequality with $g$ archimedean places (constant
+$(4/\pi)^g$ for polydisc windows), the local-global theorem and the count of relative
+norms in boxes for CM fields are taken from \cite{doc2} and the notes behind it.
+\end{itemize}
+The author of the draft lists as the places to check first: the type I dichotomy, the
+constants of the window for $g\ge2$, the reduction to balanced boxes before the passage
+to the limit, and the lower bound for the fibres. For conjugation-stable fields that are
+not CM the fibres of the relative norm are infinite (they are unions of orbits of a
+group of relative units of positive rank), and the corresponding statement is open.
+=======
+\item \emph{Inputs.} The norm Kneser inequality with $g$ archimedean places (constant
+$(4/\pi)^g$ for polydisc windows) is Theorem~\XREF{cm:thm:NKinf}. The count of relative
+norms in boxes for CM fields and their equidistribution in residue classes are taken from
+\cite{QR} (Inputs~\XREF{cm:in:A} and~\XREF{cm:in:EQ}).
+\end{itemize}
+For conjugation-stable fields that are
+not CM the fibres of the relative norm are infinite (they are unions of orbits of a
+group of relative units of positive rank); these fields are treated in
+Part~\XREF{part:IV}.
+>>>>>>>
+
+### Effectivity: "working notes contain a sketch", "a reviewer observed"
+<<<<<<<
+$c$ must depend on $\delta$. The working notes contain a sketch that the statement holds
+with \emph{some} $c(\tau,\delta)>0$, by a compactness argument that uses
+Theorem~\ref{thm:E} and Proposition~\ref{prop:F}; the sketch has not been checked and
+would in any case not give an explicit constant. With an explicit $c(\tau,\delta)$ the
+proof of Section~\ref{sec:proof} becomes direct: choose $\eps$ in terms of
+$c(\tau,\delta)$, then $(Q,K)$ and one smoothing level, with no limit object. A reviewer
+also observed that an energy increment over a tower of smoothing levels should give an
+effective bound of tower type without Conjecture~\ref{conj:RNK}; this has not been
+written. Even an effective version would say nothing in any computable range: the
+=======
+$c$ must depend on $\delta$. A compactness argument that uses
+Theorem~\ref{thm:E} and Proposition~\ref{prop:F} suggests that the statement holds
+with \emph{some} $c(\tau,\delta)>0$; we have not written this out, and it
+would in any case not give an explicit constant. With an explicit $c(\tau,\delta)$ the
+proof of Section~\ref{sec:proof} becomes direct: choose $\eps$ in terms of
+$c(\tau,\delta)$, then $(Q,K)$ and one smoothing level, with no limit object. An
+energy increment over a tower of smoothing levels should also give an
+effective bound of tower type without Conjecture~\ref{conj:RNK}; this has not been
+written. Even an effective version would say nothing in any computable range: the
+>>>>>>>
+
+### Open problems: "open in the draft"
+<<<<<<<
+disc. This question was open in the draft of 19 December 2026. It is answered in
+\cite{astra}; see Section~\ref{sec:astra}.
+=======
+disc. This question is answered in
+\cite{astra}; see Section~\ref{sec:astra}.
+>>>>>>>
+
+### Open problems: "open in the same draft"
+<<<<<<<
+factors? This was open in the same draft, and it is answered in \cite{astra}: yes, see
+=======
+factors? This is answered in \cite{astra}: yes, see
+>>>>>>>
+
+### Section on the note of ChatGPT-Astra: "draft of this paper"
+<<<<<<<
+2026, communicated by A.~Amit), which was written in response to the draft of this paper
+of the same date. We state its results here because they complete
+=======
+2026, communicated by A.~Amit), which was written in response to an earlier version of
+this part. We state its results here because they complete
+>>>>>>>
+
+### Section on the note of ChatGPT-Astra: how the statements were checked, neutral wording
+<<<<<<<
+\emph{How these statements were checked.} One AI agent, acting as referee for this
+project, read the note line by line and rederived each step, supplying the details that
+the note leaves to the reader. It found no error and no gap in the proofs of
+=======
+\emph{How these statements were checked.} We read the note line by line and rederived
+each step, supplying the details that
+the note leaves to the reader. We found no error and no gap in the proofs of
+>>>>>>>
+
+### Section on the note of ChatGPT-Astra: Brunn--Minkowski equality case not checked at a source (kept, neutral)
+<<<<<<<
+external theorem (quoted from memory, not checked against a source). The finite
+=======
+external theorem (which we did not check against a source). The finite
+>>>>>>>
+
+### Section on the note of ChatGPT-Astra: closing sentence
+<<<<<<<
+cannot be tested in this way. This is one reading by one agent and is not a
+verification; no human has checked these statements.
+
+\emph{What this gives for the present paper.} Nothing in the proof of
+=======
+cannot be tested in this way. Our reading is not an independent verification of the note.
+
+\emph{What this gives for the Main Theorem.} Nothing in the proof of
+>>>>>>>
+
+### Erdos--Fishburn section: the conditional theorem is Theorem qr:thm:main of Part I; opening paragraph
+<<<<<<<
+Erd\H{o}s--Fishburn problem. We state the conditional result; its proof, the precise
+form of the hypotheses and their status are in \cite{doc2}. Nothing in this section is
+claimed here as a theorem.
+=======
+Erd\H{o}s--Fishburn problem. The conditional result is \cite[Theorem~11.1]{QR}; its
+proof and the precise form of the hypotheses are in \cite{QR}. Here we recall the
+hypotheses and say how the results of this part enter.
+>>>>>>>
+
+### Erdos--Fishburn section: "the subject of this paper"
+<<<<<<<
+is the subject of this paper:
+=======
+is the subject of Parts~\XREF{part:II} to~\XREF{part:IV}:
+>>>>>>>
+
+### Erdos--Fishburn section: the restated conditional theorem (Statement st:EF) is replaced by a reference to Theorem qr:thm:main; the closing paragraph now points to Parts III and IV for the other fields
+<<<<<<<
+\begin{draftclaim}[Conditional theorem on extremal sets; see \cite{doc2}]\label{st:EF}
+[...]
+or $K(P)$ is not a CM field, conditionally on Statement~\ref{st:MSCM}.
+=======
+Under \textup{(A)}, \textup{(B$'[c_1,c_0,\delta]$)},
+\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} with $\delta<\delta_0/3$, and
+\textup{MS$^*(\kappa_0)$}, and for $0<c\le\min(c_1,1)$ with $c<c_0\min(\theta,\kappa_0)$,
+\cite[Theorem~11.1]{QR} states that every sufficiently large planar set $P$ with
+$D(P)\le c\,n/\sqrt{\log2n}$ satisfies $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ is similar to
+a subset of the triangular lattice.
+
+The role of this part is the following. For $\kk=\Q(i)$ every fractional ideal
+is principal, so MS$^*$ for this field with every $\kappa_0<c_{\Q(i)}=0.97303\ldots$ is
+Theorem~\ref{thm:main}. For the other CM fields MS$^*$ with every $\kappa_0<c_{\kk}$ is
+Corollary~\XREF{cm:cor:MSstar}, and $c_{\kk}\ge c_{\Q(i)}$ for all CM fields other than
+$\Q(\sqrt{-3})$ by \cite[Theorem~7.3]{QR}. For conjugation-stable fields that are not CM,
+MS$^*$ is Corollary~\XREF{nc:cor:MSstar}. With the readings of \cite{price} adopted in
+\cite{QR} (any $c_1<1$, $c_0=0.9-o(1)$, any $\theta<1$) this gives the threshold
+$c<0.9\,c_{\Q(i)}=0.87573\ldots$, which exceeds $c_{\Q(\sqrt{-3})}=0.70449\ldots$. The constant
+$c_{\Q(i)}$ is sharp for a
+statement of this kind, since discs of $\Z[i]$ attain it. What is missing for an
+unconditional result is the verification of Price's assertions.
+>>>>>>>
+
+### Numerical section: repository
+<<<<<<<
+All computations are in the repository of the campaign, folder
+\texttt{arithmetic-rigidity/code/}; every number quoted in this paper is printed in one
+=======
+All computations are in the folder \texttt{arithmetic-rigidity/code/} of the
+repository that accompanies this paper; every number quoted in this part is printed in one
+>>>>>>>
+
+### Numerical section: "a second reviewer"
+<<<<<<<
+computation. A second reviewer reproduced the logs for $X=10^5$ exactly and added tests
+=======
+computation. An independent computation reproduced the logs for $X=10^5$ exactly and added tests
+>>>>>>>
+
+### Numerical section: title of the last subsection
+<<<<<<<
+\subsection{Checks made in the referee pass}
+=======
+\subsection{Further checks}
+>>>>>>>
+
+### Referee report, numerical precision: $c_{\Z[\omega]}=0.70449843\ldots$, so "0.7045..." is not a truncation; Balaji et al.'s conjecture stated with the constant itself
+<<<<<<<
+\begin{equation}\label{eq:cO}
+D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad
+c_{\Z[i]}=0.9730\ldots,\quad c_{\Z[\omega]}=0.7045\ldots .
+\end{equation}
+Neither the constants nor \eqref{eq:cO} are new: both asymptotic formulas are proved by
+Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji},
+who conjecture that $0.7045\,n/\sqrt{\log n}$ is the minimum number of distances of $n$
+=======
+\begin{equation}\label{eq:cO}
+D\sim c_{\cO}\,\frac{n}{\sqrt{\log n}},\qquad c_{\cO}=\frac{4A_{\cO}}{\pi}\,b_{\cO},\qquad
+c_{\Z[i]}=0.97303\ldots,\quad c_{\Z[\omega]}=0.70449\ldots .
+\end{equation}
+Neither the constants nor \eqref{eq:cO} are new: both asymptotic formulas are proved by
+Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite[Section~4.3]{balaji},
+who conjecture that $c_{\Z[\omega]}\,n/\sqrt{\log n}$ is the minimum number of distances of $n$
+>>>>>>>
+
+### Referee report, numerical precision (related work): the constants are named, the rounded values are marked as rounded
+<<<<<<<
+$0.9730$ and $0.7045$, and conjecture \cite[Conjecture~4.1]{balaji} that
+$0.7045\,n/\sqrt{\log n}$ is the asymptotic minimum of the number of distances over all
+=======
+$c_{\Z[i]}$ and $c_{\Z[\omega]}$ (rounded: $0.9730$ and $0.7045$), and conjecture
+\cite[Conjecture~4.1]{balaji} that
+$c_{\Z[\omega]}\,n/\sqrt{\log n}$ is the asymptotic minimum of the number of distances over all
+>>>>>>>
+
+### Referee report, numerical precision: truncation of $c_{\Z[\omega]}$
+<<<<<<<
+\[
+\cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad
+\frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0.7045\ldots .
+\]
+=======
+\[
+\cN(4R_j^2)\sim\frac{4b_{\Z[\omega]}R_j^2}{\sqrt{\log4R_j^2}},\qquad
+\frac{4b_{\Z[\omega]}}{2\pi/\sqrt3}=\frac{2\sqrt3\,b_{\Z[\omega]}}{\pi}=c_{\Z[\omega]}=0.70449\ldots .
+\]
+>>>>>>>

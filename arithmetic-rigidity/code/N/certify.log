@@ -1,0 +1,13 @@
+x^4 - x^3 + 2*x - 1  disc=-275 h=1 reg=0.3691843735753683371  bnfcertify=1
+x^4 - x^2 - 1  disc=-400 h=1 reg=0.5106981094295658352  bnfcertify=1
+x^4 - 2*x^3 + x^2 - 2*x + 1  disc=-448 h=1 reg=0.5578868462053922610  bnfcertify=1
+x^4 - 2*x^2 - 4*x - 2  disc=-1792 h=1 reg=1.9890556454753663212  bnfcertify=1
+x^4 - 2*x^3 - 2*x + 1  disc=-1728 h=1 reg=2.189950705914511481  bnfcertify=1
+x^4 - 3*x^2 - 6*x - 3  disc=-5616 h=1 reg=3.255259224971842388  bnfcertify=1
+x^4 - x^3 - x^2 - x + 1  disc=-507 h=1 reg=0.6493957119259368255  bnfcertify=1
+x^4 - x^3 - 2*x^2 - x + 1  disc=-1156 h=1 reg=1.5351261692186052570  bnfcertify=1
+x^4 - 3*x^2 - 2  disc=-2312 h=1 reg=2.471689635656662323  bnfcertify=1
+x^6 - x^5 + 4*x^4 - 4*x^3 + 5*x^2 - 3*x + 1  disc=-22707 h=1 reg=1.2560352867669016265  bnfcertify=1
+x^6 - 3*x^5 + 5*x^3 - 3*x + 1  disc=-34992 h=1 reg=1.8154257187911224568  bnfcertify=1
+version [2, 15, 4]
+127 complex cubic fields with |d| <= 1000 (nflist)

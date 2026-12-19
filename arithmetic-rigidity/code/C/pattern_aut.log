@@ -1,0 +1,11 @@
+k=2 pentagon                           n= 5 D= 2 |Aut(~)|= 20 |Sym|= 10 index=2  tri-connected=False
+k=3 heptagon                           n= 7 D= 3 |Aut(~)|= 42 |Sym|= 14 index=3  tri-connected=False
+k=3 hexagon+centre                     n= 7 D= 3 |Aut(~)|= 12 |Sym|= 12 index=1  tri-connected=True
+k=4 nonagon                            n= 9 D= 4 |Aut(~)|= 54 |Sym|= 18 index=3  tri-connected=False
+k=5 12 pts (1,2)-hexagon               n=12 D= 5 |Aut(~)|=  6 |Sym|=  6 index=1  tri-connected=True
+k=6 13 pts H2 minus 6 corners          n=13 D= 6 |Aut(~)|= 12 |Sym|= 12 index=1  tri-connected=True
+k=7 16 pts H2 minus corners 0,2,4      n=16 D= 7 |Aut(~)|=  6 |Sym|=  6 index=1  tri-connected=True
+k=7 16 pts H2 minus corners 0,1,2      n=16 D= 7 |Aut(~)|=  2 |Sym|=  2 index=1  tri-connected=True
+k=8 19 pts H2                          n=19 D= 8 |Aut(~)|= 12 |Sym|= 12 index=1  tri-connected=True
+k=15 37 pts H3                         n=37 D=15 (aut skipped) tri-connected=True
+k=4 9 pts T12 minus 3 (first found)    n= 9 D= 4 |Aut(~)|=  2 |Sym|=  2 index=1  tri-connected=True

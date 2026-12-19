@@ -1,0 +1,16 @@
+== dual lattice: <2u/sqrt(-3), z> integral for u,z in O; covolume
+ non-integral cases: 0
+== r(n) = 6 prod (v_p+1) over split p, for all norms n <= 120000
+ mismatches: 0 of 23878
+== window identity S_n(theta) = (1/6) sum_{y in Phi_n2} S_n1(theta conj y), window primes {7,13,19}
+ cases: 300  max |S - T| = 9.797496148341117e-12
+== Lemma R main term in Z[omega]: ratio sum rho e(<phi,y>) / sum rho, Q = split primes < 40, Y = 3e5
+  a/q, q=3+w (N=7), a=2/sqrt(-3): expect 1/6         got 0.1667  expected 0.1667
+  a/q, q=7: expect 1/36                              got 0.0278  expected 0.0278
+  a/q, q=sqrt(-3): expect 0                          got 0.0000  expected 0.0000
+  a/q, q=2: expect 0                                 got 0.0001  expected 0.0000
+  a/q, q=4+w (N=13): expect 1/12                     got 0.0833  expected 0.0833
+  a(1+w)/q', q' = conj(3+w): expect 1/6              got 0.1667  expected 0.1667
+  generic (sqrt2, sqrt3): expect 0                   got 0.0009  expected 0.0000
+  beta = 0.5/sqrt(Y): got 0.1810, expected |J1(pi)|/(pi/2) = 0.1812
+  count of sifted points / (2pi/sqrt3 * V_Q * Y) = 1.0000955133168492

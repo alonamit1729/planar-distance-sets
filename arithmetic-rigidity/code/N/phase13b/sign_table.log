@@ -1,0 +1,51 @@
+constants: 24/pi^2 = 2.4317084074161066  per complex place, closed form: old 0.07962649097297805  new 0.15925299272153423
+s = 0
+  e= 1: uncovered l at 0.9467: phase 9    1..13; now    1..10; at 0.6127 now     1..7;  min_l B2 = 0.3391
+  e= 2: uncovered l at 0.9467: phase 9     1..8; now     1..3; at 0.6127 now     none;  min_l B2 = 0.8409
+  e= 3: uncovered l at 0.9467: phase 9     none; now     none; at 0.6127 now     none;  min_l B2 = 2.0655
+s = 1
+  e= 1: uncovered l at 0.9467: phase 9    1..25; now    1..19; at 0.6127 now    1..16;  min_l B2 = 0.0580
+  e= 2: uncovered l at 0.9467: phase 9    1..21; now    1..14; at 0.6127 now    1..11;  min_l B2 = 0.1416
+  e= 3: uncovered l at 0.9467: phase 9    1..16; now     1..9; at 0.6127 now     1..6;  min_l B2 = 0.3448
+  e= 4: uncovered l at 0.9467: phase 9    1..11; now     1..3; at 0.6127 now     none;  min_l B2 = 0.8391
+  e= 5: uncovered l at 0.9467: phase 9     1..6; now     none; at 0.6127 now     none;  min_l B2 = 2.0412
+  e= 6: uncovered l at 0.9467: phase 9     none; now     none; at 0.6127 now     none;  min_l B2 = 4.9646
+s = 2
+  e= 1: uncovered l at 0.9467: phase 9    1..37; now    1..27; at 0.6127 now    1..25;  min_l B2 = 0.0097
+  e= 2: uncovered l at 0.9467: phase 9    1..32; now    1..22; at 0.6127 now    1..20;  min_l B2 = 0.0235
+  e= 3: uncovered l at 0.9467: phase 9    1..28; now    1..18; at 0.6127 now    1..16;  min_l B2 = 0.0571
+  e= 4: uncovered l at 0.9467: phase 9    1..24; now    1..13; at 0.6127 now    1..11;  min_l B2 = 0.1389
+  e= 5: uncovered l at 0.9467: phase 9    1..19; now     1..8; at 0.6127 now     1..6;  min_l B2 = 0.3379
+  e= 6: uncovered l at 0.9467: phase 9    1..15; now     1..3; at 0.6127 now     none;  min_l B2 = 0.8216
+  e= 7: uncovered l at 0.9467: phase 9    1..10; now     none; at 0.6127 now     none;  min_l B2 = 1.9980
+  e= 8: uncovered l at 0.9467: phase 9     1..5; now     none; at 0.6127 now     none;  min_l B2 = 4.8586
+  e= 9: uncovered l at 0.9467: phase 9     none; now     none; at 0.6127 now     none;  min_l B2 = 11.8148
+s = 3
+  e= 1: uncovered l at 0.9467: phase 9    1..48; now    1..35; at 0.6127 now    1..33;  min_l B2 = 0.0016
+  e= 2: uncovered l at 0.9467: phase 9    1..44; now    1..31; at 0.6127 now    1..29;  min_l B2 = 0.0039
+  e= 3: uncovered l at 0.9467: phase 9    1..39; now    1..26; at 0.6127 now    1..24;  min_l B2 = 0.0095
+  e= 4: uncovered l at 0.9467: phase 9    1..35; now    1..22; at 0.6127 now    1..20;  min_l B2 = 0.0230
+  e= 5: uncovered l at 0.9467: phase 9    1..31; now    1..17; at 0.6127 now    1..15;  min_l B2 = 0.0559
+  e= 6: uncovered l at 0.9467: phase 9    1..26; now    1..13; at 0.6127 now    1..11;  min_l B2 = 0.1360
+  e= 7: uncovered l at 0.9467: phase 9    1..22; now     1..8; at 0.6127 now     1..6;  min_l B2 = 0.3306
+  e= 8: uncovered l at 0.9467: phase 9    1..18; now     1..3; at 0.6127 now     none;  min_l B2 = 0.8040
+  e= 9: uncovered l at 0.9467: phase 9    1..13; now     none; at 0.6127 now     none;  min_l B2 = 1.9550
+  e=10: uncovered l at 0.9467: phase 9     1..9; now     none; at 0.6127 now     none;  min_l B2 = 4.7541
+  e=11: uncovered l at 0.9467: phase 9     1..4; now     none; at 0.6127 now     none;  min_l B2 = 11.5606
+  e=12: uncovered l at 0.9467: phase 9     none; now     none; at 0.6127 now     none;  min_l B2 = 28.1120
+s = 4
+  e= 1: uncovered l at 0.9467: phase 9    1..59; now    1..43; at 0.6127 now    1..41;  min_l B2 = 0.0003
+  e= 2: uncovered l at 0.9467: phase 9    1..55; now    1..39; at 0.6127 now    1..37;  min_l B2 = 0.0006
+  e= 3: uncovered l at 0.9467: phase 9    1..51; now    1..34; at 0.6127 now    1..32;  min_l B2 = 0.0016
+  e= 4: uncovered l at 0.9467: phase 9    1..46; now    1..30; at 0.6127 now    1..28;  min_l B2 = 0.0038
+  e= 5: uncovered l at 0.9467: phase 9    1..42; now    1..26; at 0.6127 now    1..24;  min_l B2 = 0.0093
+  e= 6: uncovered l at 0.9467: phase 9    1..38; now    1..21; at 0.6127 now    1..19;  min_l B2 = 0.0225
+  e= 7: uncovered l at 0.9467: phase 9    1..33; now    1..17; at 0.6127 now    1..15;  min_l B2 = 0.0547
+  e= 8: uncovered l at 0.9467: phase 9    1..29; now    1..13; at 0.6127 now    1..11;  min_l B2 = 0.1330
+  e= 9: uncovered l at 0.9467: phase 9    1..25; now     1..8; at 0.6127 now     1..6;  min_l B2 = 0.3235
+  e=10: uncovered l at 0.9467: phase 9    1..21; now     1..3; at 0.6127 now     none;  min_l B2 = 0.7867
+  e=11: uncovered l at 0.9467: phase 9    1..16; now     none; at 0.6127 now     none;  min_l B2 = 1.9130
+  e=12: uncovered l at 0.9467: phase 9    1..12; now     none; at 0.6127 now     none;  min_l B2 = 4.6518
+  e=13: uncovered l at 0.9467: phase 9     1..8; now     none; at 0.6127 now     none;  min_l B2 = 11.3118
+  e=14: uncovered l at 0.9467: phase 9     1..3; now     none; at 0.6127 now     none;  min_l B2 = 27.5071
+  e=15: uncovered l at 0.9467: phase 9     none; now     none; at 0.6127 now     none;  min_l B2 = 66.8892

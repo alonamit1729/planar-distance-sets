@@ -1,0 +1,31 @@
+Q(sqrt-3)              g=1 dF=1     Ndisc=3    r=1  L(1,chi)=0.604600  beta_K=0.63891  0.70450 <= c_K <~ 0.70450
+Q(i)                   g=1 dF=1     Ndisc=4    r=1  L(1,chi)=0.785398  beta_K=0.76422  0.97304 <= c_K <~ 0.97304
+Q(sqrt-7)              g=1 dF=1     Ndisc=7    r=1  L(1,chi)=1.187410  beta_K=0.72472  1.22067 <= c_K <~ 1.22067
+Q(sqrt-5)              g=1 dF=1     Ndisc=20   r=2  L(1,chi)=1.404963  beta_K=0.53518  1.52368 <= c_K <~ 1.52368
+Q(sqrt-23)             g=1 dF=1     Ndisc=23   r=1  L(1,chi)=1.965202  beta_K=0.84151  2.56924 <= c_K <~ 2.56924
+Q(sqrt-15)             g=1 dF=1     Ndisc=15   r=2  L(1,chi)=1.622311  beta_K=0.50192  1.23754 <= c_K <~ 1.23754
+Q(zeta12)              g=2 dF=12    Ndisc=1    r=0  L(1,chi)=0.474852  beta_K=1.10499  1.55135 <= c_K <~ 1.55135
+Q(zeta5)               g=2 dF=5     Ndisc=5    r=1  L(1,chi)=0.789568  beta_K=0.89248  1.80854 <= c_K <~ 1.80854
+Q(zeta8)               g=2 dF=8     Ndisc=4    r=1  L(1,chi)=0.872358  beta_K=0.96773  2.21864 <= c_K <~ 2.21864
+Q(sqrt-3,sqrt5)        g=2 dF=5     Ndisc=9    r=1  L(1,chi)=0.980849  beta_K=0.93232  2.53473 <= c_K <~ 2.53473
+Q(sqrt13,sqrt-2) h=3   g=2 dF=13    Ndisc=64   r=1  L(1,chi)=2.053002  beta_K=1.15513  13.50369 <= c_K <~ 13.50369
+Q(sqrt17,sqrt-(2y+5)) h=4 g=2 dF=17    Ndisc=76   r=2  L(1,chi)=2.196638  beta_K=0.60659  8.83656 <= c_K <~ 8.83656
+Q(sqrt2,sqrt-3)        g=2 dF=8     Ndisc=9    r=1  L(1,chi)=0.775429  beta_K=0.77628  2.66958 <= c_K <~ 2.66958
+Q(sqrt13,sqrt-3)       g=2 dF=13    Ndisc=9    r=2  L(1,chi)=1.216594  beta_K=0.57763  2.53224 <= c_K <~ 2.53225
+Q(sqrt17,sqrt-3)       g=2 dF=17    Ndisc=9    r=1  L(1,chi)=0.531940  beta_K=0.57937  2.90441 <= c_K <~ 2.90441
+Q(zeta7)               g=3 dF=49    Ndisc=7    r=1  L(1,chi)=0.956675  beta_K=1.10007  5.25665 <= c_K <~ 5.25666
+Q(zeta9)               g=3 dF=81    Ndisc=3    r=1  L(1,chi)=0.884024  beta_K=1.07294  4.31538 <= c_K <~ 4.31538
+Q(zeta7)+(sqrt-3)      g=3 dF=49    Ndisc=27   r=1  L(1,chi)=1.136602  beta_K=1.13153  10.61908 <= c_K <~ 10.61908
+Q(zeta9)+(i)           g=3 dF=81    Ndisc=64   r=1  L(1,chi)=0.861285  beta_K=0.97120  18.04183 <= c_K <~ 18.04184
+Q(zeta7)+(i)           g=3 dF=49    Ndisc=64   r=1  L(1,chi)=1.107367  beta_K=1.17319  16.95111 <= c_K <~ 16.95112
+Q(zeta16)              g=4 dF=2048  Ndisc=4    r=1  L(1,chi)=0.604204  beta_K=0.74058  11.01001 <= c_K <~ 11.01001
+Q(zeta15)              g=4 dF=1125  Ndisc=1    r=0  L(1,chi)=0.774447  beta_K=1.94111  10.69415 <= c_K <~ 10.69416
+Q(zeta20)              g=4 dF=2000  Ndisc=1    r=0  L(1,chi)=0.871253  beta_K=1.90240  13.97455 <= c_K <~ 13.97456
+Q(zeta24)              g=4 dF=2304  Ndisc=1    r=0  L(1,chi)=0.676452  beta_K=1.61792  12.75610 <= c_K <~ 12.75611
+
+real	0m4.563s
+user	0m4.520s
+sys	0m0.068s
+[y^4 + 4*y^2 + 2, y^4 + 1, y^4 - 4*y^2 + 2]  signatures: [0, 0, 4]
+Q(zeta16) [F=y^4-4y^2+2] g=4 dF=2048  Ndisc=4    r=1  L(1,chi)=1.076229  beta_K=1.26454  18.79958 <= c_K <~ 18.79959
+Q(zeta11)              g=5 dF=14641 Ndisc=11   r=1  L(1,chi)=1.109162  beta_K=1.34330  56.37109 <= c_K <~ 56.37112

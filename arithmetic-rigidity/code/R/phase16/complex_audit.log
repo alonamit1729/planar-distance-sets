@@ -1,0 +1,55 @@
+target constant 6/pi = 1.909859
+(1) named Reinhardt sets (staircase approximations from inside, n steps)
+  diamond |z1|+|z2|<=1, n=10: ratio 2.33194
+  diamond |z1|+|z2|<=1, n=100: ratio 1.94844
+  diamond |z1|+|z2|<=1, n=1000: ratio 1.91368
+  diamond |z1|+|z2|<=1, n=5000: ratio 1.91062
+  unit ball: 2.54733  (8/pi=2.54648)
+  bidisc: 5.09296  (16/pi=5.09296)
+  |z1|^p+|z2|^p<=1, p=0.5: 20.94040
+  |z1|^p+|z2|^p<=1, p=0.7: 5.30105
+  |z1|^p+|z2|^p<=1, p=1.5: 2.27097
+  |z1|^p+|z2|^p<=1, p=3: 2.95376
+  {|z1 z2|<=1, |z_i|<=2}: 3.297
+  {|z1 z2|<=1, |z_i|<=5}: 31.342
+  {|z1 z2|<=1, |z_i|<=20}: 4021.977
+  near the axes: {|z1|<=1,|z2|<=0.3} u {|z1|<=0.3,|z2|<=1}: 5.289
+  near the axes: {|z1|<=1,|z2|<=0.05} u {|z1|<=0.05,|z2|<=1}: 77.478
+  diamond vs 0.5*diamond: min-ratio 9.67350  gm-ratio 2.41837
+  diamond vs 0.8*diamond: min-ratio 3.06076  gm-ratio 1.95888
+  diamond vs 1.25*diamond: min-ratio 3.06076  gm-ratio 1.95888
+  diamond vs 3*diamond: min-ratio 30.57303  gm-ratio 3.39700
+  diamond vs squeezed diamond (|z1|*1.3,|z2|/1.3): min-ratio 3.22890
+  diamond vs squeezed diamond (|z1|*2,|z2|/2): min-ratio 7.64135
+  diamond vs squeezed diamond (|z1|*5,|z2|/5): min-ratio 47.75125
+  squeezed diamond with itself a=2 [invariance]: 1.91081
+  squeezed diamond with itself a=10 [invariance]: 1.91081
+  product of annuli, width 1: ratio 9.05
+  product of annuli, width 0.1: ratio 169.08
+  product of annuli, width 0.01: ratio 13117.88
+(2) optimiser over pairs of staircase down-sets (n steps each)
+  min n=2: smallest ratio found 3.68252
+/home/user/planar-distance-sets/arithmetic-rigidity/code/R/phase16/complex_audit.py:10: RuntimeWarning: overflow encountered in scalar multiply
+  v+= (x*x-prev*prev)/2*(h*h)/2; prev=x
+/home/user/planar-distance-sets/arithmetic-rigidity/code/R/phase16/complex_audit.py:17: RuntimeWarning: overflow encountered in scalar multiply
+  return pi*m*m/(np.sqrt(a*b) if gm else min(a,b))
+/home/user/planar-distance-sets/arithmetic-rigidity/code/R/phase16/complex_audit.py:42: RuntimeWarning: overflow encountered in exp
+  xs=np.cumsum(np.exp(v[:n])); f=np.cumsum(np.exp(v[n:2*n]))[::-1].copy(); return xs,f
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2540: RuntimeWarning: invalid value encountered in scalar multiply
+  tmp2 = (x - v) * (fx - fw)
+  min n=4: smallest ratio found 2.97511
+/home/user/planar-distance-sets/arithmetic-rigidity/code/R/phase16/complex_audit.py:17: RuntimeWarning: invalid value encountered in scalar divide
+  return pi*m*m/(np.sqrt(a*b) if gm else min(a,b))
+  min n=8: smallest ratio found 2.70708
+/home/user/planar-distance-sets/arithmetic-rigidity/code/R/phase16/complex_audit.py:10: RuntimeWarning: invalid value encountered in scalar subtract
+  v+= (x*x-prev*prev)/2*(h*h)/2; prev=x
+  min n=16: smallest ratio found 2.46369
+  gm  n=2: smallest ratio found 3.50525
+  gm  n=4: smallest ratio found 2.88783
+  gm  n=8: smallest ratio found 2.53649
+  gm  n=16: smallest ratio found 2.39210
+(3) non-Reinhardt product sets E1 x E2 (ellipses), W=W': image = (2E1)(2E2); raster estimate (slight overcount)
+  semi-axes (1,1), second rotated by 0.00: area 50.334, |W| 9.8696, ratio 5.100
+  semi-axes (1,0.5), second rotated by 0.00: area 27.766, |W| 2.4674, ratio 11.253
+  semi-axes (1,0.2), second rotated by 0.00: area 11.429, |W| 0.3948, ratio 28.950
+  semi-axes (1,0.2), second rotated by 0.79: area 11.427, |W| 0.3948, ratio 28.945

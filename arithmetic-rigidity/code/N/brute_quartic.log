@@ -1,0 +1,13 @@
+lam = 1.722083805739043  window areas equal for square and diamond; predicted limits: square 4 m_K = 5.512, diamond 2 m_K = 2.756, m_K = 1.378
+square   R=  4 n=     273 |2W|=     4577 D2=     498  D2*sqrt(log n)/n=4.3204  D2/n=1.8242  (0.0s)
+square   R=  6 n=    1435 |2W|=    23107 D2=    2261  D2*sqrt(log n)/n=4.2480  D2/n=1.5756  (0.0s)
+square   R=  9 n=    7337 |2W|=   117151 D2=   10481  D2*sqrt(log n)/n=4.2618  D2/n=1.4285  (0.1s)
+square   R= 13 n=   31877 |2W|=   510127 D2=   42556  D2*sqrt(log n)/n=4.2990  D2/n=1.3350  (0.4s)
+square   R= 18 n=  117151 |2W|=  1874901 D2=  148315  D2*sqrt(log n)/n=4.3251  D2/n=1.2660  (1.7s)
+square   R= 24 n=  370323 |2W|=  5925161 D2=  449307  D2*sqrt(log n)/n=4.3445  D2/n=1.2133  (7.0s)
+diamond  R=  4 n=     275 |2W|=     4653 D2=     331  D2*sqrt(log n)/n=2.8526  D2/n=1.2036  (0.0s)
+diamond  R=  6 n=    1431 |2W|=    23045 D2=    1441  D2*sqrt(log n)/n=2.7144  D2/n=1.0070  (0.0s)
+diamond  R=  9 n=    7289 |2W|=   116933 D2=    6606  D2*sqrt(log n)/n=2.7029  D2/n=0.9063  (0.1s)
+diamond  R= 13 n=   31697 |2W|=   510501 D2=   26682  D2*sqrt(log n)/n=2.7100  D2/n=0.8418  (0.5s)
+diamond  R= 18 n=  116933 |2W|=  1874029 D2=   92255  D2*sqrt(log n)/n=2.6951  D2/n=0.7890  (3.0s)
+diamond  R= 24 n=  370817 |2W|=  5925229 D2=  278312  D2*sqrt(log n)/n=2.6877  D2/n=0.7505  (10.3s)

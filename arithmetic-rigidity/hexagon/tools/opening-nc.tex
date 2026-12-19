@@ -1,0 +1,38 @@
+This part treats the conjugation-stable fields that are not CM. Let $K\subset\C$ be a
+number field that is stable under complex conjugation and not contained in $\R$, and let
+$F=K\cap\R$. Among the places of $F$ let $e$ be real with $K\otimes_FF_\rho=\C$
+(Euclidean), $l$ real with $K\otimes_FF_\rho=\R\times\R$ (Lorentzian) and $s$ complex.
+The field is CM exactly when $l=s=0$. For a fractional ideal $\fa$ of $K$ and radii $R$
+let $M(\fa,R)$ be the set of $z\in\fa$ all of whose conjugates satisfy
+$|\sigma z|\le R_\sigma$: a finite subset of the plane. We prove that for every
+$\delta>0$ every subset $S\subseteq M(\fa,R)$ of density at least $\delta$ determines at
+least $(1-o(1))\,\kappa_K\,|S|/\sqrt{\log|S|}$ distinct distances, where
+\[
+  \kappa_K=2^l6^s\,m_K,\qquad
+  m_K=\beta_K(2/\pi)^e(1/2)^l(1/2\pi)^s\sqrt{|d_F|\,N\fd_{K/F}},
+\]
+and $\beta_K$ is the density constant of relative norms. The constant $\kappa_K$ is best
+possible: a diamond-shaped subset of positive density attains it. The error term is
+ineffective. For CM fields this is the theorem of Part~\XREF{part:III}, with
+$\kappa_K=m_K=c_K$. When $l+s\ge1$ the norm fibres are infinite (they are finite unions of
+orbits of a unit group of rank $l+s$), and the proof has to be reorganised: fibres are
+counted modulo that group, the window is put into the fibre sums, and types of norms
+with a small coordinate at a place that is not Euclidean are discarded. We give complete
+proofs of every step that differs from Part~\XREF{part:III}, including the count of
+relative norms by sign, argument and local type. The value of the constant comes from two
+sharp inequalities for two compact sets, proved here: for $W,W'\subset\R^2$ the set of
+products $(x-x')(y-y')$ has measure at least $\min(|W|,|W'|)$, and for $W,W'\subset\C^2$
+the set of products $(z_1-z_1')(z_2-z_2')$ has planar measure at least
+$\frac6\pi\min(|W|,|W'|)$. Unlike the CM case, $\kappa_K$ is not the constant of the full
+model set, which is $4^l16^sm_K$. Our second result is a lower bound that holds in every
+field that is not CM, in every degree and signature: $\kappa_K^2\ge1.307$, so
+$\kappa_K>1.143$. Its proof is a packing argument for the group of units of relative
+norm $1$, which uses that $N_{F/\Q}\bigl((u-1)(u^{-1}-1)\bigr)$ is a nonzero integer,
+together with the analytic class number formula; it uses no list of fields, no table
+and no computer certificate. Consequently the hypothesis $\mathrm{MS}^*(K,\kappa)$ of
+Part~\XREF{part:I} (Definition~\XREF{qr:def:MSstar}) holds for every field $K$ that is
+not CM and every $\kappa\le1.143$, in particular for $\kappa=0.9730$. The proofs rest on
+classical theorems (Hecke, Delange, Hasse, Brunn--Minkowski, the class number formula,
+Chevalley's formula for ambiguous classes, the monotonicity of the completed zeta
+function) whose statements were not checked at a source; see
+Section~\XREF{nc:sub:status}.

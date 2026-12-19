@@ -1,0 +1,9 @@
+totally real cubic fields with d_F <= 3000: 96
+fields tested: quartic 3546, sextic 3898;  violations: 0;  inputs skipped (not a CM field / error): 0
+min T' = 2.59808   max rho_F/Louboutin bound = 0.3244   max (L(1,chi_d) - (log d + 0.0462)/2) over d <= 400: -0.3471
+smallest c_K, g=2: c_K >= 1.5512  F: y^2 - 3  alpha = 1  [dF=12 Ndisc=1 r=0 hK=1 hF=1 w=12 Q=2]
+smallest c_K, g=3: c_K >= 4.3149  F: y^3 - 3*y - 1  alpha = 3  [dF=81 Ndisc=3 r=1 hK=1 hF=1 w=18 Q=1]
+
+real	1m9.939s
+user	1m9.280s
+sys	0m1.045s

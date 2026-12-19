@@ -1,0 +1,5 @@
+6T13, totally real, 1 <= d <= 2000000: fields 9  min rigorous Psi bound 1329.196110066737008  ms 5677
+6T13, totally real, 2000001 <= d <= 4000000: fields 11  min rigorous Psi bound 1671.951869064035859  ms 15467
+6T13, totally real, 4000001 <= d <= 8000000: fields 52  min rigorous Psi bound 1341.783383427572232  ms 49694
+6T13, totally real, 8000001 <= d <= 15000000: fields 90  min rigorous Psi bound 1220.808333378127183  ms 153680
+(run stopped by the investigator during the range 15000001..30000000; that range is NOT done and is not needed)

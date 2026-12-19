@@ -1,0 +1,10 @@
+Z[i], m = 65.  ratio = D(S)/D(disc with the same number of points);  limit = mu(A-A)/kappa (Theorem P)
+  ideal (2+i)                                      kappa=0.2000 mu=0.2000 limit=  1.000 | R=150: n=14137 D=4754 ratio=1.001 | R=300: n=56545 D=17577 ratio=1.000 | R=500: n=157093 D=46432 ratio=1.000
+  ideal (2+i)(3+2i)                                kappa=0.0154 mu=0.0154 limit=  1.000 | R=150: n=1093 D=439 ratio=0.993 | R=300: n=4357 D=1581 ratio=1.000 | R=500: n=12077 D=4097 ratio=1.000
+  union of ideals (2+i), (3+2i)                    kappa=0.2615 mu=1.0000 limit=  3.824 | R=150: n=18477 D=21601 ratio=3.534 | R=300: n=73937 D=81200 ratio=3.581 | R=500: n=205425 D=216080 ratio=3.604
+  union (2+i), (2-i)                               kappa=0.3600 mu=1.0000 limit=  2.778 | R=150: n=25453 D=21648 ratio=2.619 | R=300: n=101801 D=81203 ratio=2.643 | R=500: n=282769 D=216142 ratio=2.657
+  union (2+i)(3+2i), (2-i)(3-2i)                   kappa=0.0305 mu=1.0000 limit= 32.752 | R=150: n=2165 D=18745 ratio=22.618 | R=300: n=8645 D=76637 ratio=25.567 | R=500: n=23969 D=209537 ratio=26.831
+  union (2+i)(3+2i), (2+i)(3-2i), (2-i)(3+2i)      kappa=0.0419 mu=1.0000 limit= 23.870 | R=150: n=2969 D=19083 ratio=17.210 | R=300: n=11861 D=77119 ratio=19.140 | R=500: n=32881 D=210209 ratio=19.975
+  (2+i)(3+2i) + {0, 1}                             kappa=0.0308 mu=1.0000 limit= 32.500 | R=150: n=2185 D=4515 ratio=5.401 | R=300: n=8709 D=17842 ratio=5.912 | R=500: n=24151 D=48939 ratio=6.222
+  N(z) = 0 mod 65                                  kappa=0.0533 mu=1.0000 limit= 18.778 | R=150: n=3773 D=19729 ratio=14.251 | R=300: n=15077 D=78313 ratio=15.511 | R=500: n=41793 D=211850 ratio=16.046
+  cross: (5)(3+2i) + {0,1} u (13)(2+i) + {0,1}     kappa=0.0083 mu=1.0000 limit=120.714 | R=150: n=590 D=7199 ratio=28.702 | R=300: n=2342 D=29781 ratio=33.408 | R=500: n=6505 D=82687 ratio=36.016

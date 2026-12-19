@@ -1,0 +1,4 @@
+R=7: n=2679 D(box)=3762 U_box=5022 D/U=0.7491 U_box/asympt=0.9555 | n_dia=1353 D(dia)=1277 U_dia=1379 D/U=0.9260 U_dia/asympt=0.9930
+R=11: n=16319 D(box)=21912 U_box=27806 D/U=0.7880 U_box/asympt=0.9628 | n_dia=8197 D(dia)=7134 U_dia=7480 D/U=0.9537 U_dia/asympt=0.9940
+R=13: n=31877 D(box)=41712 U_box=52539 D/U=0.7939 U_box/asympt=0.9629 | n_dia=15925 D(dia)=13458 U_dia=14067 D/U=0.9567 U_dia/asympt=0.9970
+R=15: n=56481 D(box)=72665 U_box=90799 D/U=0.8003 U_box/asympt=0.9647 | n_dia=28205 D(dia)=23406 U_dia=24203 D/U=0.9671 U_dia/asympt=0.9967

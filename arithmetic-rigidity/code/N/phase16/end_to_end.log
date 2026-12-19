@@ -1,0 +1,172 @@
+ok   (e,s)=(1,1) w=4 r=1 t'=4.000 kappa^2=232.889 bound=4.948 ratio=47.07  F:y^3 - 2 q=1
+ok   (e,s)=(1,1) w=2 r=1 t'=11.314 kappa^2=2734.434 bound=13.995 ratio=195.39  F:y^3 - 2 q=2
+ok   (e,s)=(1,1) w=6 r=1 t'=1.299 kappa^2=32.586 bound=1.607 ratio=20.28  F:y^3 - 2 q=3
+ok   (e,s)=(1,1) w=2 r=3 t'=14.558 kappa^2=2842.437 bound=18.007 ratio=157.85  F:y^3 - 2 q=5
+ok   (e,s)=(1,1) w=2 r=1 t'=9.287 kappa^2=8595.222 bound=11.488 ratio=748.19  F:y^3 - 2 q=7
+ok   (e,s)=(1,1) w=2 r=2 t'=5.590 kappa^2=438.940 bound=6.915 ratio=63.48  F:y^3 - 2 q=y^2 + 1
+ok   (e,s)=(1,1) w=2 r=1 t'=8.000 kappa^2=839.577 bound=9.896 ratio=84.84  F:y^3 - 2 q=y^2 + y + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=10.392 kappa^2=979.200 bound=12.855 ratio=76.17  F:y^3 - 2 q=y^2 + 2
+ok   (e,s)=(1,1) w=4 r=1 t'=4.571 kappa^2=458.221 bound=5.655 ratio=81.03  F:y^3 - y - 1 q=1
+ok   (e,s)=(1,1) w=2 r=1 t'=12.930 kappa^2=3558.386 bound=15.994 ratio=222.48  F:y^3 - y - 1 q=2
+ok   (e,s)=(1,1) w=6 r=1 t'=2.698 kappa^2=161.225 bound=3.337 ratio=48.31  F:y^3 - y - 1 q=3
+ok   (e,s)=(1,1) w=2 r=3 t'=16.637 kappa^2=4176.308 bound=20.580 ratio=202.93  F:y^3 - y - 1 q=5
+ok   (e,s)=(1,1) w=2 r=2 t'=5.514 kappa^2=655.976 bound=6.821 ratio=96.17  F:y^3 - y - 1 q=7
+ok   (e,s)=(1,1) w=2 r=2 t'=6.389 kappa^2=653.283 bound=7.903 ratio=82.67  F:y^3 - y - 1 q=y^2 + 1
+ok   (e,s)=(1,1) w=2 r=1 t'=4.571 kappa^2=436.442 bound=5.655 ratio=77.18  F:y^3 - y - 1 q=y^2 + y + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=10.517 kappa^2=2978.384 bound=13.009 ratio=228.95  F:y^3 - y - 1 q=y^2 + 2
+ok   (e,s)=(1,1) w=4 r=1 t'=4.571 kappa^2=481.678 bound=5.655 ratio=85.18  F:y^3 + y - 1 q=1
+ok   (e,s)=(1,1) w=2 r=1 t'=12.930 kappa^2=6649.311 bound=15.994 ratio=415.74  F:y^3 + y - 1 q=2
+ok   (e,s)=(1,1) w=6 r=2 t'=2.192 kappa^2=48.371 bound=2.712 ratio=17.84  F:y^3 + y - 1 q=3
+ok   (e,s)=(1,1) w=2 r=2 t'=25.761 kappa^2=25794.923 bound=31.866 ratio=809.49  F:y^3 + y - 1 q=5
+ok   (e,s)=(1,1) w=2 r=1 t'=9.287 kappa^2=3038.125 bound=11.488 ratio=264.46  F:y^3 + y - 1 q=7
+ok   (e,s)=(1,1) w=2 r=1 t'=4.571 kappa^2=627.974 bound=5.655 ratio=111.05  F:y^3 + y - 1 q=y^2 + 1
+ok   (e,s)=(1,1) w=4 r=1 t'=4.571 kappa^2=481.678 bound=5.655 ratio=85.18  F:y^3 + y - 1 q=y^2 + y + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=5.938 kappa^2=427.567 bound=7.346 ratio=58.21  F:y^3 + y - 1 q=y^2 + 2
+ok   (e,s)=(1,1) w=4 r=1 t'=4.571 kappa^2=458.221 bound=5.655 ratio=81.03  F:y^3 - y^2 + 1 q=1
+ok   (e,s)=(1,1) w=2 r=1 t'=12.930 kappa^2=3558.386 bound=15.994 ratio=222.48  F:y^3 - y^2 + 1 q=2
+ok   (e,s)=(1,1) w=6 r=1 t'=2.698 kappa^2=161.225 bound=3.337 ratio=48.31  F:y^3 - y^2 + 1 q=3
+ok   (e,s)=(1,1) w=2 r=3 t'=16.637 kappa^2=4176.308 bound=20.580 ratio=202.93  F:y^3 - y^2 + 1 q=5
+ok   (e,s)=(1,1) w=2 r=2 t'=5.514 kappa^2=655.976 bound=6.821 ratio=96.17  F:y^3 - y^2 + 1 q=7
+ok   (e,s)=(1,1) w=2 r=2 t'=6.389 kappa^2=653.283 bound=7.903 ratio=82.67  F:y^3 - y^2 + 1 q=y^2 + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=7.055 kappa^2=790.633 bound=8.727 ratio=90.59  F:y^3 - y^2 + 1 q=y^2 + y + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=10.013 kappa^2=2450.202 bound=12.386 ratio=197.82  F:y^3 - y^2 + 1 q=y^2 + 2
+ok   (e,s)=(1,1) w=4 r=2 t'=5.333 kappa^2=475.464 bound=6.597 ratio=72.07  F:y^3 - 3 q=1
+ok   (e,s)=(1,1) w=2 r=2 t'=15.085 kappa^2=5342.778 bound=18.660 ratio=286.33  F:y^3 - 3 q=2
+ok   (e,s)=(1,1) w=6 r=1 t'=1.299 kappa^2=73.318 bound=1.607 ratio=45.63  F:y^3 - 3 q=3
+ok   (e,s)=(1,1) w=2 r=4 t'=19.410 kappa^2=5383.302 bound=24.010 ratio=224.21  F:y^3 - 3 q=5
+ok   (e,s)=(1,1) w=2 r=1 t'=9.287 kappa^2=20013.550 bound=11.488 ratio=1742.13  F:y^3 - 3 q=7
+ok   (e,s)=(1,1) w=2 r=2 t'=3.953 kappa^2=310.698 bound=4.890 ratio=63.54  F:y^3 - 3 q=y^2 + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=10.667 kappa^2=1246.999 bound=13.194 ratio=94.51  F:y^3 - 3 q=y^2 + y + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=5.841 kappa^2=3201.534 bound=7.225 ratio=443.11  F:y^3 - 3 q=y^2 + 2
+ok   (e,s)=(1,1) w=4 r=2 t'=5.333 kappa^2=175.001 bound=6.597 ratio=26.53  F:y^3 + 2*y - 1 q=1
+ok   (e,s)=(1,1) w=2 r=2 t'=15.085 kappa^2=1589.825 bound=18.660 ratio=85.20  F:y^3 + 2*y - 1 q=2
+ok   (e,s)=(1,1) w=6 r=1 t'=2.698 kappa^2=289.390 bound=3.337 ratio=86.71  F:y^3 + 2*y - 1 q=3
+ok   (e,s)=(1,1) w=2 r=3 t'=30.055 kappa^2=4187.858 bound=37.177 ratio=112.65  F:y^3 + 2*y - 1 q=5
+ok   (e,s)=(1,1) w=2 r=1 t'=9.287 kappa^2=8317.308 bound=11.488 ratio=724.00  F:y^3 + 2*y - 1 q=7
+ok   (e,s)=(1,1) w=2 r=1 t'=2.828 kappa^2=64.561 bound=3.499 ratio=18.45  F:y^3 + 2*y - 1 q=y^2 + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=10.667 kappa^2=777.410 bound=13.194 ratio=58.92  F:y^3 + 2*y - 1 q=y^2 + y + 1
+ok   (e,s)=(1,1) w=2 r=1 t'=2.667 kappa^2=143.873 bound=3.299 ratio=43.62  F:y^3 + 2*y - 1 q=y^2 + 2
+ok   (e,s)=(1,1) w=4 r=1 t'=4.000 kappa^2=118.273 bound=4.948 ratio=23.90  F:y^3 - y^2 + y + 1 q=1
+ok   (e,s)=(1,1) w=2 r=1 t'=11.314 kappa^2=1190.370 bound=13.995 ratio=85.06  F:y^3 - y^2 + y + 1 q=2
+ok   (e,s)=(1,1) w=6 r=1 t'=2.698 kappa^2=213.721 bound=3.337 ratio=64.04  F:y^3 - y^2 + y + 1 q=3
+ok   (e,s)=(1,1) w=2 r=2 t'=22.541 kappa^2=4543.724 bound=27.882 ratio=162.96  F:y^3 - y^2 + y + 1 q=5
+ok   (e,s)=(1,1) w=2 r=2 t'=5.514 kappa^2=1485.653 bound=6.821 ratio=217.81  F:y^3 - y^2 + y + 1 q=7
+ok   (e,s)=(1,1) w=2 r=1 t'=8.000 kappa^2=592.766 bound=9.896 ratio=59.90  F:y^3 - y^2 + y + 1 q=y^2 + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=12.347 kappa^2=1200.099 bound=15.273 ratio=78.58  F:y^3 - y^2 + y + 1 q=y^2 + y + 1
+ok   (e,s)=(1,1) w=2 r=2 t'=3.648 kappa^2=96.732 bound=4.513 ratio=21.44  F:y^3 - y^2 + y + 1 q=y^2 + 2
+ok   (e,s)=(2,1) w=4 r=1 t'=8.533 kappa^2=12243.833 bound=13.087 ratio=935.59  F:y^4 - y - 1 q=1
+ok   (e,s)=(2,1) w=2 r=1 t'=34.133 kappa^2=196528.867 bound=52.347 ratio=3754.36  F:y^4 - y - 1 q=2
+ok   (e,s)=(2,1) w=6 r=1 t'=4.556 kappa^2=3983.272 bound=6.987 ratio=570.06  F:y^4 - y - 1 q=3
+ok   (e,s)=(2,1) w=2 r=2 t'=106.838 kappa^2=1845313.817 bound=163.846 ratio=11262.50  F:y^4 - y - 1 q=5
+ok   (e,s)=(2,1) w=2 r=2 t'=14.333 kappa^2=31926.832 bound=21.982 ratio=1452.42  F:y^4 - y - 1 q=7
+ok   (e,s)=(2,1) w=2 r=1 t'=8.533 kappa^2=14015.033 bound=13.087 ratio=1070.94  F:y^4 - y - 1 q=y^2 + 1
+ok   (e,s)=(2,1) w=2 r=1 t'=8.533 kappa^2=14015.033 bound=13.087 ratio=1070.94  F:y^4 - y - 1 q=y^2 + y + 1
+ok   (e,s)=(2,1) w=2 r=2 t'=15.566 kappa^2=27574.828 bound=23.872 ratio=1155.11  F:y^4 - y - 1 q=y^2 + 2
+ok   (e,s)=(2,1) w=8 r=1 t'=2.000 kappa^2=574.540 bound=3.067 ratio=187.32  F:y^4 - 2 q=1
+ok   (e,s)=(2,1) w=8 r=1 t'=2.000 kappa^2=574.540 bound=3.067 ratio=187.32  F:y^4 - 2 q=2
+ok   (e,s)=(2,1) w=6 r=2 t'=2.848 kappa^2=3792.222 bound=4.367 ratio=868.35  F:y^4 - 2 q=3
+ok   (e,s)=(2,1) w=2 r=2 t'=25.040 kappa^2=173789.544 bound=38.401 ratio=4525.61  F:y^4 - 2 q=5
+ok   (e,s)=(2,1) w=2 r=3 t'=8.510 kappa^2=60727.911 bound=13.052 ratio=4652.89  F:y^4 - 2 q=7
+ok   (e,s)=(2,1) w=2 r=1 t'=4.000 kappa^2=2813.981 bound=6.134 ratio=458.72  F:y^4 - 2 q=y^2 + 1
+ok   (e,s)=(2,1) w=2 r=2 t'=24.694 kappa^2=107091.914 bound=37.870 ratio=2827.87  F:y^4 - 2 q=y^2 + y + 1
+ok   (e,s)=(2,1) w=2 r=1 t'=4.000 kappa^2=2813.981 bound=6.134 ratio=458.72  F:y^4 - 2 q=y^2 + 2
+ok   (e,s)=(2,1) w=4 r=1 t'=8.533 kappa^2=12243.833 bound=13.087 ratio=935.59  F:y^4 - y^3 - 1 q=1
+ok   (e,s)=(2,1) w=2 r=1 t'=34.133 kappa^2=196528.867 bound=52.347 ratio=3754.36  F:y^4 - y^3 - 1 q=2
+ok   (e,s)=(2,1) w=6 r=1 t'=4.556 kappa^2=3983.272 bound=6.987 ratio=570.06  F:y^4 - y^3 - 1 q=3
+ok   (e,s)=(2,1) w=2 r=2 t'=106.838 kappa^2=1845313.817 bound=163.846 ratio=11262.50  F:y^4 - y^3 - 1 q=5
+ok   (e,s)=(2,1) w=2 r=2 t'=14.333 kappa^2=31926.832 bound=21.982 ratio=1452.42  F:y^4 - y^3 - 1 q=7
+ok   (e,s)=(2,1) w=2 r=1 t'=8.533 kappa^2=14015.033 bound=13.087 ratio=1070.94  F:y^4 - y^3 - 1 q=y^2 + 1
+ok   (e,s)=(2,1) w=2 r=2 t'=13.170 kappa^2=24044.881 bound=20.197 ratio=1190.49  F:y^4 - y^3 - 1 q=y^2 + y + 1
+ok   (e,s)=(2,1) w=2 r=2 t'=18.691 kappa^2=70748.006 bound=28.665 ratio=2468.09  F:y^4 - y^3 - 1 q=y^2 + 2
+ok   (e,s)=(2,1) w=4 r=1 t'=4.000 kappa^2=1002.071 bound=6.134 ratio=163.35  F:y^4 - 2*y - 1 q=1
+ok   (e,s)=(2,1) w=2 r=1 t'=16.000 kappa^2=19763.583 bound=24.538 ratio=805.44  F:y^4 - 2*y - 1 q=2
+ok   (e,s)=(2,1) w=6 r=1 t'=4.556 kappa^2=5226.388 bound=6.987 ratio=747.97  F:y^4 - 2*y - 1 q=3
+ok   (e,s)=(2,1) w=2 r=2 t'=50.080 kappa^2=130485.354 bound=76.803 ratio=1698.97  F:y^4 - 2*y - 1 q=5
+ok   (e,s)=(2,1) w=2 r=1 t'=24.510 kappa^2=332912.116 bound=37.589 ratio=8856.69  F:y^4 - 2*y - 1 q=7
+ok   (e,s)=(2,1) w=4 r=1 t'=4.000 kappa^2=1002.071 bound=6.134 ratio=163.35  F:y^4 - 2*y - 1 q=y^2 + 1
+ok   (e,s)=(2,1) w=2 r=1 t'=16.000 kappa^2=19763.583 bound=24.538 ratio=805.44  F:y^4 - 2*y - 1 q=y^2 + y + 1
+ok   (e,s)=(2,1) w=2 r=1 t'=2.190 kappa^2=1017.360 bound=3.359 ratio=302.86  F:y^4 - 2*y - 1 q=y^2 + 2
+ok   (e,s)=(1,2) w=4 r=2 t'=12.190 kappa^2=250685.078 bound=46.718 ratio=5365.87  F:y^5 - y - 1 q=1
+ok   (e,s)=(1,2) w=2 r=2 t'=68.960 kappa^2=8942005.299 bound=264.280 ratio=33835.40  F:y^5 - y - 1 q=2
+ok   (e,s)=(1,2) w=6 r=1 t'=7.826 kappa^2=243921.527 bound=29.994 ratio=8132.39  F:y^5 - y - 1 q=3
+ok   (e,s)=(1,2) w=2 r=3 t'=340.843 kappa^2=202843821.492 bound=1306.239 ratio=155288.43  F:y^5 - y - 1 q=5
+ok   (e,s)=(1,2) w=2 r=2 t'=33.182 kappa^2=5622630.684 bound=127.167 ratio=44214.39  F:y^5 - y - 1 q=7
+ok   (e,s)=(1,2) w=2 r=1 t'=4.571 kappa^2=46405.836 bound=17.519 ratio=2648.82  F:y^5 - y - 1 q=y^2 + 1
+ok   (e,s)=(1,2) w=2 r=2 t'=24.381 kappa^2=1060346.735 bound=93.437 ratio=11348.26  F:y^5 - y - 1 q=y^2 + y + 1
+ok   (e,s)=(1,2) w=2 r=3 t'=28.045 kappa^2=1357629.997 bound=107.477 ratio=12631.79  F:y^5 - y - 1 q=y^2 + 2
+ok   (e,s)=(1,2) w=4 r=1 t'=16.516 kappa^2=652923.998 bound=63.296 ratio=10315.41  F:y^5 - y^3 - y^2 + y + 1 q=1
+ok   (e,s)=(1,2) w=2 r=1 t'=93.429 kappa^2=22849121.179 bound=358.056 ratio=63814.33  F:y^5 - y^3 - y^2 + y + 1 q=2
+ok   (e,s)=(1,2) w=6 r=1 t'=7.826 kappa^2=138226.871 bound=29.994 ratio=4608.51  F:y^5 - y^3 - y^2 + y + 1 q=3
+ok   (e,s)=(1,2) w=2 r=2 t'=461.788 kappa^2=366544831.922 bound=1769.743 ratio=207117.51  F:y^5 - y^3 - y^2 + y + 1 q=5
+ok   (e,s)=(1,2) w=2 r=2 t'=33.182 kappa^2=3002407.399 bound=127.167 ratio=23609.87  F:y^5 - y^3 - y^2 + y + 1 q=7
+ok   (e,s)=(1,2) w=2 r=2 t'=32.256 kappa^2=2358432.081 bound=123.618 ratio=19078.46  F:y^5 - y^3 - y^2 + y + 1 q=y^2 + 1
+ok   (e,s)=(1,2) w=2 r=1 t'=16.516 kappa^2=641550.534 bound=63.296 ratio=10135.72  F:y^5 - y^3 - y^2 + y + 1 q=y^2 + y + 1
+ok   (e,s)=(1,2) w=2 r=2 t'=86.228 kappa^2=21304279.086 bound=330.458 ratio=64468.98  F:y^5 - y^3 - y^2 + y + 1 q=y^2 + 2
+ok   (e,s)=(1,2) w=4 r=1 t'=16.516 kappa^2=689467.175 bound=63.296 ratio=10892.74  F:y^5 - y^4 + y^2 - y + 1 q=1
+ok   (e,s)=(1,2) w=2 r=1 t'=93.429 kappa^2=27019889.123 bound=358.056 ratio=75462.69  F:y^5 - y^4 + y^2 - y + 1 q=2
+ok   (e,s)=(1,2) w=6 r=2 t'=4.553 kappa^2=35301.667 bound=17.448 ratio=2023.21  F:y^5 - y^4 + y^2 - y + 1 q=3
+ok   (e,s)=(1,2) w=2 r=2 t'=461.788 kappa^2=547362857.250 bound=1769.743 ratio=309289.41  F:y^5 - y^4 + y^2 - y + 1 q=5
+ok   (e,s)=(1,2) w=2 r=1 t'=64.825 kappa^2=12671135.394 bound=248.433 ratio=51004.28  F:y^5 - y^4 + y^2 - y + 1 q=7
+ok   (e,s)=(1,2) w=2 r=1 t'=16.516 kappa^2=665762.035 bound=63.296 ratio=10518.23  F:y^5 - y^4 + y^2 - y + 1 q=y^2 + 1
+ok   (e,s)=(1,2) w=2 r=2 t'=32.256 kappa^2=2722515.799 bound=123.618 ratio=22023.70  F:y^5 - y^4 + y^2 - y + 1 q=y^2 + y + 1
+ok   (e,s)=(1,2) w=2 r=2 t'=55.441 kappa^2=7317209.801 bound=212.471 ratio=34438.63  F:y^5 - y^4 + y^2 - y + 1 q=y^2 + 2
+ok   (e,s)=(1,2) w=4 r=1 t'=8.000 kappa^2=392993.406 bound=30.659 ratio=12818.21  F:y^5 - 2 q=1
+ok   (e,s)=(1,2) w=2 r=1 t'=45.255 kappa^2=15015704.130 bound=173.433 ratio=86579.03  F:y^5 - 2 q=2
+ok   (e,s)=(1,2) w=6 r=2 t'=5.919 kappa^2=357475.228 bound=22.683 ratio=15759.72  F:y^5 - 2 q=3
+ok   (e,s)=(1,2) w=2 r=2 t'=11.180 kappa^2=770910.843 bound=42.847 ratio=17992.07  F:y^5 - 2 q=5
+ok   (e,s)=(1,2) w=2 r=2 t'=37.828 kappa^2=37636654.340 bound=144.971 ratio=259615.25  F:y^5 - 2 q=7
+ok   (e,s)=(1,2) w=2 r=2 t'=11.180 kappa^2=770910.843 bound=42.847 ratio=17992.07  F:y^5 - 2 q=y^2 + 1
+ok   (e,s)=(1,2) w=2 r=2 t'=49.387 kappa^2=9687940.616 bound=189.271 ratio=51185.59  F:y^5 - 2 q=y^2 + y + 1
+ok   (e,s)=(1,2) w=2 r=1 t'=16.000 kappa^2=2609607.540 bound=61.318 ratio=42558.59  F:y^5 - 2 q=y^2 + 2
+ok   (e,s)=(1,2) w=4 r=1 t'=16.516 kappa^2=858881.897 bound=63.296 ratio=13569.29  F:y^5 + y^3 - 1 q=1
+ok   (e,s)=(1,2) w=2 r=1 t'=93.429 kappa^2=50175280.281 bound=358.056 ratio=140132.40  F:y^5 + y^3 - 1 q=2
+ok   (e,s)=(1,2) w=6 r=2 t'=5.919 kappa^2=56007.397 bound=22.683 ratio=2469.15  F:y^5 + y^3 - 1 q=3
+ok   (e,s)=(1,2) w=2 r=3 t'=242.376 kappa^2=278467021.484 bound=928.877 ratio=299788.79  F:y^5 + y^3 - 1 q=5
+ok   (e,s)=(1,2) w=2 r=2 t'=33.182 kappa^2=4224671.692 bound=127.167 ratio=33221.33  F:y^5 + y^3 - 1 q=7
+ok   (e,s)=(1,2) w=2 r=1 t'=16.516 kappa^2=1383393.598 bound=63.296 ratio=21855.94  F:y^5 + y^3 - 1 q=y^2 + 1
+ok   (e,s)=(1,2) w=2 r=1 t'=16.516 kappa^2=935729.094 bound=63.296 ratio=14783.38  F:y^5 + y^3 - 1 q=y^2 + y + 1
+ok   (e,s)=(1,2) w=2 r=1 t'=16.516 kappa^2=935729.094 bound=63.296 ratio=14783.38  F:y^5 + y^3 - 1 q=y^2 + 2
+ok   (e,s)=(1,2) w=4 r=1 t'=16.516 kappa^2=1195663.539 bound=63.296 ratio=18890.03  F:y^5 - y^3 + 1 q=1
+ok   (e,s)=(1,2) w=2 r=1 t'=93.429 kappa^2=27263013.875 bound=358.056 ratio=76141.71  F:y^5 - y^3 + 1 q=2
+ok   (e,s)=(1,2) w=6 r=2 t'=4.553 kappa^2=56979.963 bound=17.448 ratio=3265.64  F:y^5 - y^3 + 1 q=3
+ok   (e,s)=(1,2) w=2 r=3 t'=288.987 kappa^2=317165313.212 bound=1107.508 ratio=286377.54  F:y^5 - y^3 + 1 q=5
+ok   (e,s)=(1,2) w=2 r=1 t'=9.287 kappa^2=305625.316 bound=35.592 ratio=8586.90  F:y^5 - y^3 + 1 q=7
+ok   (e,s)=(1,2) w=2 r=2 t'=23.082 kappa^2=1474175.078 bound=88.459 ratio=16665.09  F:y^5 - y^3 + 1 q=y^2 + 1
+ok   (e,s)=(1,2) w=2 r=1 t'=16.516 kappa^2=1097665.756 bound=63.296 ratio=17341.79  F:y^5 - y^3 + 1 q=y^2 + y + 1
+ok   (e,s)=(1,2) w=2 r=2 t'=71.537 kappa^2=19896420.919 bound=274.156 ratio=72573.30  F:y^5 - y^3 + 1 q=y^2 + 2
+ok   (e,s)=(2,2) w=4 r=1 t'=32.508 kappa^2=44798934.036 bound=156.263 ratio=286689.82  F:y^6 - y - 1 q=1
+ok   (e,s)=(2,2) w=2 r=1 t'=260.063 kappa^2=1714010034.930 bound=1250.102 ratio=1371096.33  F:y^6 - y - 1 q=2
+ok   (e,s)=(2,2) w=6 r=1 t'=13.519 kappa^2=5589110.395 bound=64.982 ratio=86009.57  F:y^6 - y - 1 q=3
+ok   (e,s)=(2,2) w=2 r=3 t'=1270.248 kappa^2=31245574181.037 bound=6105.967 ratio=5117219.81  F:y^6 - y - 1 q=5
+ok   (e,s)=(2,2) w=2 r=2 t'=87.573 kappa^2=193053987.529 bound=420.955 ratio=458609.33  F:y^6 - y - 1 q=7
+ok   (e,s)=(2,2) w=2 r=2 t'=45.431 kappa^2=32771609.268 bound=218.384 ratio=150064.28  F:y^6 - y - 1 q=y^2 + 1
+ok   (e,s)=(2,2) w=2 r=1 t'=32.508 kappa^2=31171573.636 bound=156.263 ratio=199481.82  F:y^6 - y - 1 q=y^2 + y + 1
+ok   (e,s)=(2,2) w=2 r=2 t'=149.887 kappa^2=685419643.421 bound=720.491 ratio=951322.68  F:y^6 - y - 1 q=y^2 + 2
+ok   (e,s)=(2,2) w=8 r=1 t'=4.000 kappa^2=2144528.145 bound=19.228 ratio=111533.61  F:y^6 - 2 q=1
+ok   (e,s)=(2,2) w=8 r=1 t'=4.000 kappa^2=2144528.145 bound=19.228 ratio=111533.61  F:y^6 - 2 q=2
+ok   (e,s)=(2,2) w=6 r=1 t'=1.688 kappa^2=983055.952 bound=8.112 ratio=121190.47  F:y^6 - 2 q=3
+ok   (e,s)=(2,2) w=2 r=4 t'=70.643 kappa^2=512841271.857 bound=339.572 ratio=1510256.27  F:y^6 - 2 q=5
+ok   (e,s)=(2,2) w=2 r=2 t'=86.252 kappa^2=7626303073.696 bound=414.607 ratio=18394072.79  F:y^6 - 2 q=7
+ok   (e,s)=(2,2) w=2 r=2 t'=13.500 kappa^2=20504878.101 bound=64.893 ratio=315978.42  F:y^6 - 2 q=y^2 + 1
+ok   (e,s)=(2,2) w=2 r=1 t'=64.000 kappa^2=515740935.635 bound=307.642 ratio=1676430.78  F:y^6 - 2 q=y^2 + y + 1
+ok   (e,s)=(2,2) w=2 r=2 t'=10.417 kappa^2=12337525.593 bound=50.072 ratio=246395.80  F:y^6 - 2 q=y^2 + 2
+ok   (e,s)=(2,2) w=4 r=1 t'=32.508 kappa^2=79465970.600 bound=156.263 ratio=508540.78  F:y^6 - y^5 + y^3 - y^2 - 1 q=1
+ok   (e,s)=(2,2) w=2 r=1 t'=260.063 kappa^2=4471224252.068 bound=1250.102 ratio=3576688.01  F:y^6 - y^5 + y^3 - y^2 - 1 q=2
+ok   (e,s)=(2,2) w=6 r=1 t'=13.519 kappa^2=10197136.278 bound=64.982 ratio=156921.45  F:y^6 - y^5 + y^3 - y^2 - 1 q=3
+ok   (e,s)=(2,2) w=2 r=3 t'=256.016 kappa^2=2299880801.123 bound=1230.648 ratio=1868837.60  F:y^6 - y^5 + y^3 - y^2 - 1 q=5
+ok   (e,s)=(2,2) w=2 r=3 t'=51.212 kappa^2=107917923.563 bound=246.173 ratio=438383.09  F:y^6 - y^5 + y^3 - y^2 - 1 q=7
+ok   (e,s)=(2,2) w=2 r=2 t'=45.431 kappa^2=96041068.392 bound=218.384 ratio=439781.10  F:y^6 - y^5 + y^3 - y^2 - 1 q=y^2 + 1
+ok   (e,s)=(2,2) w=2 r=2 t'=50.171 kappa^2=81652023.128 bound=241.169 ratio=338567.86  F:y^6 - y^5 + y^3 - y^2 - 1 q=y^2 + y + 1
+ok   (e,s)=(2,2) w=2 r=1 t'=32.508 kappa^2=98139811.112 bound=156.263 ratio=628043.63  F:y^6 - y^5 + y^3 - y^2 - 1 q=y^2 + 2
+ok   (e,s)=(2,2) w=4 r=1 t'=4.571 kappa^2=333482.874 bound=21.974 ratio=15175.94  F:y^6 - y^2 - 1 q=1
+ok   (e,s)=(2,2) w=2 r=1 t'=36.571 kappa^2=28449656.142 bound=175.796 ratio=161833.75  F:y^6 - y^2 - 1 q=2
+ok   (e,s)=(2,2) w=6 r=2 t'=7.279 kappa^2=1087487.452 bound=34.991 ratio=31079.47  F:y^6 - y^2 - 1 q=3
+ok   (e,s)=(2,2) w=2 r=3 t'=149.048 kappa^2=460051320.567 bound=716.460 ratio=642116.94  F:y^6 - y^2 - 1 q=5
+ok   (e,s)=(2,2) w=2 r=2 t'=87.573 kappa^2=212061533.691 bound=420.955 ratio=503762.70  F:y^6 - y^2 - 1 q=7
+ok   (e,s)=(2,2) w=4 r=1 t'=4.571 kappa^2=333482.874 bound=21.974 ratio=15175.94  F:y^6 - y^2 - 1 q=y^2 + 1
+ok   (e,s)=(2,2) w=2 r=1 t'=36.571 kappa^2=28216947.882 bound=175.796 ratio=160510.00  F:y^6 - y^2 - 1 q=y^2 + y + 1
+ok   (e,s)=(2,2) w=2 r=2 t'=16.333 kappa^2=5460751.330 bound=78.513 ratio=69552.31  F:y^6 - y^2 - 1 q=y^2 + 2
+
+real	0m20.048s
+user	0m19.805s
+sys	0m0.397s

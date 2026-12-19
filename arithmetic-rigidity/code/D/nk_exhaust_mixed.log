@@ -1,0 +1,21 @@
+### G = ramZi:2:1 x split:3:1: |G| = 36, atoms = 12, nodes = 117136, time = 0.3s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 12; of these NOT ideals: 0
+### G = ramZw:3:1 x split:2:1: |G| = 36, atoms = 9, nodes = 20690, time = 0.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 12; of these NOT ideals: 0
+### G = inert:2:1 x split:3:1: |G| = 36, atoms = 8, nodes = 5007, time = 0.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 8; of these NOT ideals: 0
+### G = ramZi:2:1 x inert:3:1: |G| = 36, atoms = 9, nodes = 113031, time = 0.2s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 6; of these NOT ideals: 0
+### G = ramZi:2:2 x split:2:1: |G| = 64, atoms = 18, nodes = 22388582, time = 47.5s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 20; of these NOT ideals: 0
+### G = ramZi:2:1 x split:5:1: |G| = 100, atoms = 18, nodes = 7868416, time = 150.1s, TIMEOUT (not exhaustive)
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 4; of these NOT ideals: 0
+### G = ramZi:2:1 x split:2:1 x split:3:1: |G| = 144, atoms = 36, nodes = 3936256, time = 150.1s, TIMEOUT (not exhaustive)
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 6; of these NOT ideals: 0

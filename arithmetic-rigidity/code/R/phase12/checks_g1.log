@@ -1,0 +1,6 @@
+disc -20 form (1, 0, 5): window primes [29, 41, 61, 89]; norms 1225; window identity violations 0; Lemma G violations 0
+disc -20 form (2, 2, 3): window primes [29, 41, 61, 89]; norms 1224; window identity violations 0; Lemma G violations 0
+disc -23 form (1, 1, 6): window primes [59, 101, 167, 173]; norms 1389; window identity violations 0; Lemma G violations 0
+disc -23 form (2, 1, 3): window primes [59, 101, 167, 173]; norms 1715; window identity violations 0; Lemma G violations 0
+disc -4 form (1, 0, 1): window primes [5, 13, 17, 29]; norms 1707; window identity violations 0; Lemma G violations 0
+Lemma comb violations: 0

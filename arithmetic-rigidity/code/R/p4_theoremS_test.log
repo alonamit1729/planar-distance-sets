@@ -1,0 +1,120 @@
+Zi R= 12.0 t=0.3 full disc                          n=  441 delta=0.975 G=    14.1 z0:  120 fails=0 maxleastN(beta)=   1  Q_G=   4 <= D=  193 OK
+Zi R= 12.0 t=0.5 full disc                          n=  441 delta=0.975 G=    27.6 z0:  348 fails=0 maxleastN(beta)=   1  Q_G=  11 <= D=  193 OK
+Zi R= 12.0 t=0.8 full disc                          n=  441 delta=0.975 G=   172.2 z0:  884 fails=0 maxleastN(beta)=   1  Q_G=  12 <= D=  193 OK
+Zi R= 12.0 t=0.3 random 0.5                         n=  209 delta=0.462 G=    20.5 z0:   60 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  192 OK
+Zi R= 12.0 t=0.5 random 0.5                         n=  225 delta=0.497 G=    38.7 z0:  176 fails=0 maxleastN(beta)=   1  Q_G=   3 <= D=  192 OK
+Zi R= 12.0 t=0.8 random 0.5                         n=  218 delta=0.482 G=   245.8 z0:  436 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  191 OK
+Zi R= 12.0 t=0.3 random 0.15                        n=   56 delta=0.124 G=    47.2 z0:   20 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  176 OK
+Zi R= 12.0 t=0.5 random 0.15                        n=   71 delta=0.157 G=    78.5 z0:   56 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  180 OK
+Zi R= 12.0 t=0.8 random 0.15                        n=   62 delta=0.137 G=   538.7 z0:  120 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  174 OK
+Zi R= 12.0 t=0.3 random 0.04                        n=   20 delta=0.044 G=   102.8 z0:    4 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=   88 OK
+Zi R= 12.0 t=0.5 random 0.04                        n=   21 delta=0.046 G=   193.8 z0:   20 fails=0 maxleastN(beta)=   2  Q_G=   1 <= D=  108 OK
+Zi R= 12.0 t=0.8 random 0.04                        n=   14 delta=0.031 G=  1683.6 z0:   24 fails=0 maxleastN(beta)=   5  Q_G=   1 <= D=   59 OK
+Zi R= 12.0 t=0.3 sublattice a=2b mod 5              n=   89 delta=0.197 G=    34.4 z0:   24 fails=0 maxleastN(beta)=   5  Q_G=   1 <= D=   45 OK
+Zi R= 12.0 t=0.5 sublattice a=2b mod 5              n=   89 delta=0.197 G=    67.5 z0:   68 fails=0 maxleastN(beta)=   5  Q_G=   1 <= D=   45 OK
+Zi R= 12.0 t=0.8 sublattice a=2b mod 5              n=   89 delta=0.197 G=   421.9 z0:  176 fails=0 maxleastN(beta)=   5  Q_G=   1 <= D=   45 OK
+Zi R= 12.0 t=0.3 sublattice 3|a (non-ideal)         n=  145 delta=0.321 G=    25.4 z0:   44 fails=0 maxleastN(beta)=   2  Q_G=   1 <= D=  110 OK
+Zi R= 12.0 t=0.5 sublattice 3|a (non-ideal)         n=  145 delta=0.321 G=    49.7 z0:  112 fails=0 maxleastN(beta)=   2  Q_G=   1 <= D=  110 OK
+Zi R= 12.0 t=0.8 sublattice 3|a (non-ideal)         n=  145 delta=0.321 G=   310.6 z0:  292 fails=0 maxleastN(beta)=   2  Q_G=   1 <= D=  110 OK
+Zi R= 12.0 t=0.3 sublattice 7|a,7|b                 n=    9 delta=0.020 G=   199.4 z0:    0 fails=0 maxleastN(beta)=   0  Q_G=   0 <= D=    5 OK
+Zi R= 12.0 t=0.5 sublattice 7|a,7|b                 n=    9 delta=0.020 G=   390.9 z0:    8 fails=0 maxleastN(beta)=  49  Q_G=   1 <= D=    5 OK
+Zi R= 12.0 t=0.8 sublattice 7|a,7|b                 n=    9 delta=0.020 G=  2443.1 z0:   20 fails=0 maxleastN(beta)=  49  Q_G=   1 <= D=    5 OK
+Zi R= 12.0 t=0.3 sublattice a=5b mod 13             n=   37 delta=0.082 G=    63.8 z0:    8 fails=0 maxleastN(beta)=  13  Q_G=   1 <= D=   20 OK
+Zi R= 12.0 t=0.5 sublattice a=5b mod 13             n=   37 delta=0.082 G=   125.1 z0:   28 fails=0 maxleastN(beta)=  13  Q_G=   1 <= D=   20 OK
+Zi R= 12.0 t=0.8 sublattice a=5b mod 13             n=   37 delta=0.082 G=   781.8 z0:   68 fails=0 maxleastN(beta)=  13  Q_G=   1 <= D=   20 OK
+Zi R= 12.0 t=0.3 two classes mod 4                  n=   57 delta=0.126 G=    46.6 z0:   20 fails=0 maxleastN(beta)=   8  Q_G=   1 <= D=   59 OK
+Zi R= 12.0 t=0.5 two classes mod 4                  n=   57 delta=0.126 G=    91.4 z0:   44 fails=0 maxleastN(beta)=   8  Q_G=   1 <= D=   59 OK
+Zi R= 12.0 t=0.8 two classes mod 4                  n=   57 delta=0.126 G=   571.3 z0:  112 fails=0 maxleastN(beta)=   8  Q_G=   1 <= D=   59 OK
+Zi R= 12.0 t=0.3 half disc                          n=  233 delta=0.515 G=    19.3 z0:   68 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  173 OK
+Zi R= 12.0 t=0.5 half disc                          n=  233 delta=0.515 G=    37.9 z0:  184 fails=0 maxleastN(beta)=   1  Q_G=   3 <= D=  173 OK
+Zi R= 12.0 t=0.8 half disc                          n=  233 delta=0.515 G=   237.0 z0:  480 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  173 OK
+Zi R= 12.0 t=0.3 N(z) = 0,1 mod 5                   n=  233 delta=0.515 G=    19.3 z0:   68 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  186 OK
+Zi R= 12.0 t=0.5 N(z) = 0,1 mod 5                   n=  233 delta=0.515 G=    37.9 z0:  184 fails=0 maxleastN(beta)=   1  Q_G=   3 <= D=  186 OK
+Zi R= 12.0 t=0.8 N(z) = 0,1 mod 5                   n=  233 delta=0.515 G=   237.0 z0:  480 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  186 OK
+Zi R= 12.0 t=0.3 z with N(z) prime                  n=  124 delta=0.274 G=    27.9 z0:   36 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  122 OK
+Zi R= 12.0 t=0.5 z with N(z) prime                  n=  124 delta=0.274 G=    54.7 z0:   96 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  122 OK
+Zi R= 12.0 t=0.8 z with N(z) prime                  n=  124 delta=0.274 G=   341.6 z0:  240 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  122 OK
+Zi R= 20.3 t=0.5 full disc                          n= 1295 delta=1.000 G=    26.7 z0: 1004 fails=0 maxleastN(beta)=   1  Q_G=  29 <= D=  518 OK
+Zi R= 20.3 t=0.5 random 0.5                         n=  655 delta=0.506 G=    37.4 z0:  508 fails=0 maxleastN(beta)=   1  Q_G=  13 <= D=  517 OK
+Zi R= 20.3 t=0.5 random 0.15                        n=  201 delta=0.155 G=    76.7 z0:  160 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  493 OK
+Zi R= 20.3 t=0.5 random 0.04                        n=   48 delta=0.037 G=   223.7 z0:   36 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  349 OK
+Zi R= 20.3 t=0.5 sublattice a=2b mod 5              n=  258 delta=0.199 G=    65.0 z0:  196 fails=0 maxleastN(beta)=   5  Q_G=   1 <= D=  122 OK
+Zi R= 20.3 t=0.5 sublattice 3|a (non-ideal)         n=  429 delta=0.331 G=    47.4 z0:  340 fails=0 maxleastN(beta)=   2  Q_G=   7 <= D=  292 OK
+Zi R= 20.3 t=0.5 sublattice 7|a,7|b                 n=   25 delta=0.019 G=   385.5 z0:   20 fails=0 maxleastN(beta)=  49  Q_G=   1 <= D=   14 OK
+Zi R= 20.3 t=0.5 sublattice a=5b mod 13             n=   99 delta=0.076 G=   127.1 z0:   68 fails=0 maxleastN(beta)=  13  Q_G=   1 <= D=   50 OK
+Zi R= 20.3 t=0.5 two classes mod 4                  n=  163 delta=0.126 G=    88.5 z0:  128 fails=0 maxleastN(beta)=   8  Q_G=   1 <= D=  161 OK
+Zi R= 20.3 t=0.5 half disc                          n=  683 delta=0.528 G=    36.5 z0:  544 fails=0 maxleastN(beta)=   1  Q_G=  14 <= D=  454 OK
+Zi R= 20.3 t=0.5 N(z) = 0,1 mod 5                   n=  669 delta=0.517 G=    36.9 z0:  516 fails=0 maxleastN(beta)=   1  Q_G=  14 <= D=  515 OK
+Zi R= 20.3 t=0.5 z with N(z) prime                  n=  311 delta=0.240 G=    57.7 z0:  240 fails=0 maxleastN(beta)=   1  Q_G=   3 <= D=  342 OK
+Zi R= 30.0 t=0.5 full disc                          n= 2828 delta=1.000 G=    26.4 z0: 2224 fails=0 maxleastN(beta)=   1  Q_G=  58 <= D= 1056 OK
+Zi R= 30.0 t=0.5 random 0.5                         n= 1448 delta=0.512 G=    36.7 z0: 1136 fails=0 maxleastN(beta)=   1  Q_G=  31 <= D= 1056 OK
+Zi R= 30.0 t=0.5 random 0.15                        n=  403 delta=0.143 G=    80.0 z0:  316 fails=0 maxleastN(beta)=   1  Q_G=   3 <= D= 1025 OK
+Zi R= 30.0 t=0.5 random 0.04                        n=  114 delta=0.040 G=   205.4 z0:   88 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  890 OK
+Zi R= 30.0 t=0.5 sublattice a=2b mod 5              n=  568 delta=0.201 G=    63.7 z0:  436 fails=0 maxleastN(beta)=   5  Q_G=   8 <= D=  243 OK
+Zi R= 30.0 t=0.5 sublattice 3|a (non-ideal)         n=  940 delta=0.332 G=    46.7 z0:  748 fails=0 maxleastN(beta)=   2  Q_G=  18 <= D=  597 OK
+Zi R= 30.0 t=0.5 sublattice 7|a,7|b                 n=   60 delta=0.021 G=   349.1 z0:   44 fails=0 maxleastN(beta)=  49  Q_G=   1 <= D=   32 OK
+Zi R= 30.0 t=0.5 sublattice a=5b mod 13             n=  218 delta=0.077 G=   124.3 z0:  176 fails=0 maxleastN(beta)=  13  Q_G=   1 <= D=  102 OK
+Zi R= 30.0 t=0.5 two classes mod 4                  n=  356 delta=0.126 G=    87.2 z0:  284 fails=0 maxleastN(beta)=   8  Q_G=   2 <= D=  329 OK
+Zi R= 30.0 t=0.5 half disc                          n= 1474 delta=0.521 G=    36.3 z0: 1152 fails=0 maxleastN(beta)=   1  Q_G=  31 <= D=  929 OK
+Zi R= 30.0 t=0.5 N(z) = 0,1 mod 5                   n= 1471 delta=0.520 G=    36.4 z0: 1152 fails=0 maxleastN(beta)=   1  Q_G=  31 <= D= 1054 OK
+Zi R= 30.0 t=0.5 z with N(z) prime                  n=  594 delta=0.210 G=    61.9 z0:  472 fails=0 maxleastN(beta)=   2  Q_G=   8 <= D=  682 OK
+Zw R= 12.0 t=0.3 full disc                          n=  517 delta=0.990 G=    10.4 z0:  162 fails=0 maxleastN(beta)=   1  Q_G=   6 <= D=  163 OK
+Zw R= 12.0 t=0.5 full disc                          n=  517 delta=0.990 G=    20.4 z0:  474 fails=0 maxleastN(beta)=   1  Q_G=  12 <= D=  163 OK
+Zw R= 12.0 t=0.8 full disc                          n=  517 delta=0.990 G=   127.8 z0: 1188 fails=0 maxleastN(beta)=   1  Q_G=  17 <= D=  163 OK
+Zw R= 12.0 t=0.3 random 0.5                         n=  253 delta=0.484 G=    15.3 z0:   84 fails=0 maxleastN(beta)=   1  Q_G=   2 <= D=  162 OK
+Zw R= 12.0 t=0.5 random 0.5                         n=  263 delta=0.503 G=    29.3 z0:  240 fails=0 maxleastN(beta)=   1  Q_G=   5 <= D=  163 OK
+Zw R= 12.0 t=0.8 random 0.5                         n=  266 delta=0.509 G=   181.8 z0:  612 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  162 OK
+Zw R= 12.0 t=0.3 random 0.15                        n=   81 delta=0.155 G=    31.8 z0:   30 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  153 OK
+Zw R= 12.0 t=0.5 random 0.15                        n=   58 delta=0.111 G=    79.5 z0:   54 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  149 OK
+Zw R= 12.0 t=0.8 random 0.15                        n=   72 delta=0.138 G=   424.2 z0:  162 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  157 OK
+Zw R= 12.0 t=0.3 random 0.04                        n=   15 delta=0.029 G=   119.4 z0:    6 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=   66 OK
+Zw R= 12.0 t=0.5 random 0.04                        n=   20 delta=0.038 G=   183.8 z0:   18 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=   84 OK
+Zw R= 12.0 t=0.8 random 0.04                        n=   25 delta=0.048 G=   956.6 z0:   60 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  109 OK
+Zw R= 12.0 t=0.3 sublattice a=2b mod 5              n=  101 delta=0.193 G=    27.3 z0:   36 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=   81 OK
+Zw R= 12.0 t=0.5 sublattice a=2b mod 5              n=  101 delta=0.193 G=    53.5 z0:   90 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=   81 OK
+Zw R= 12.0 t=0.8 sublattice a=2b mod 5              n=  101 delta=0.193 G=   334.5 z0:  240 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=   81 OK
+Zw R= 12.0 t=0.3 sublattice 3|a (non-ideal)         n=  177 delta=0.339 G=    18.9 z0:   54 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=  125 OK
+Zw R= 12.0 t=0.5 sublattice 3|a (non-ideal)         n=  177 delta=0.339 G=    37.1 z0:  162 fails=0 maxleastN(beta)=   3  Q_G=   2 <= D=  125 OK
+Zw R= 12.0 t=0.8 sublattice 3|a (non-ideal)         n=  177 delta=0.339 G=   231.9 z0:  420 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=  125 OK
+Zw R= 12.0 t=0.3 sublattice 7|a,7|b                 n=    7 delta=0.013 G=   232.0 z0:    0 fails=0 maxleastN(beta)=   0  Q_G=   0 <= D=    3 OK
+Zw R= 12.0 t=0.5 sublattice 7|a,7|b                 n=    7 delta=0.013 G=   454.7 z0:    6 fails=0 maxleastN(beta)=  49  Q_G=   1 <= D=    3 OK
+Zw R= 12.0 t=0.8 sublattice 7|a,7|b                 n=    7 delta=0.013 G=  2842.1 z0:   18 fails=0 maxleastN(beta)=  49  Q_G=   1 <= D=    3 OK
+Zw R= 12.0 t=0.3 sublattice a=5b mod 13             n=   37 delta=0.071 G=    57.1 z0:   12 fails=0 maxleastN(beta)=   7  Q_G=   1 <= D=   58 OK
+Zw R= 12.0 t=0.5 sublattice a=5b mod 13             n=   37 delta=0.071 G=   111.9 z0:   36 fails=0 maxleastN(beta)=   7  Q_G=   1 <= D=   58 OK
+Zw R= 12.0 t=0.8 sublattice a=5b mod 13             n=   37 delta=0.071 G=   699.6 z0:   84 fails=0 maxleastN(beta)=  13  Q_G=   1 <= D=   58 OK
+Zw R= 12.0 t=0.3 two classes mod 4                  n=   68 delta=0.130 G=    36.1 z0:   18 fails=0 maxleastN(beta)=   4  Q_G=   1 <= D=   69 OK
+Zw R= 12.0 t=0.5 two classes mod 4                  n=   68 delta=0.130 G=    70.7 z0:   60 fails=0 maxleastN(beta)=   4  Q_G=   1 <= D=   69 OK
+Zw R= 12.0 t=0.8 two classes mod 4                  n=   68 delta=0.130 G=   442.1 z0:  162 fails=0 maxleastN(beta)=   4  Q_G=   1 <= D=   69 OK
+Zw R= 12.0 t=0.3 half disc                          n=  271 delta=0.519 G=    14.7 z0:   84 fails=0 maxleastN(beta)=   1  Q_G=   2 <= D=  157 OK
+Zw R= 12.0 t=0.5 half disc                          n=  271 delta=0.519 G=    28.8 z0:  252 fails=0 maxleastN(beta)=   1  Q_G=   6 <= D=  157 OK
+Zw R= 12.0 t=0.8 half disc                          n=  271 delta=0.519 G=   179.9 z0:  636 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  157 OK
+Zw R= 12.0 t=0.3 N(z) = 0,1 mod 5                   n=  133 delta=0.255 G=    22.7 z0:   36 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=  100 OK
+Zw R= 12.0 t=0.5 N(z) = 0,1 mod 5                   n=  133 delta=0.255 G=    44.5 z0:  120 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=  100 OK
+Zw R= 12.0 t=0.8 N(z) = 0,1 mod 5                   n=  133 delta=0.255 G=   278.2 z0:  312 fails=0 maxleastN(beta)=   3  Q_G=   1 <= D=  100 OK
+Zw R= 12.0 t=0.3 z with N(z) prime                  n=  186 delta=0.356 G=    18.4 z0:   60 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  146 OK
+Zw R= 12.0 t=0.5 z with N(z) prime                  n=  186 delta=0.356 G=    36.0 z0:  162 fails=0 maxleastN(beta)=   1  Q_G=   3 <= D=  146 OK
+Zw R= 12.0 t=0.8 z with N(z) prime                  n=  186 delta=0.356 G=   224.9 z0:  432 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  146 OK
+Zw R= 20.3 t=0.5 full disc                          n= 1492 delta=0.998 G=    20.0 z0: 1356 fails=0 maxleastN(beta)=   1  Q_G=  32 <= D=  431 OK
+Zw R= 20.3 t=0.5 random 0.5                         n=  707 delta=0.473 G=    29.7 z0:  648 fails=0 maxleastN(beta)=   1  Q_G=  16 <= D=  429 OK
+Zw R= 20.3 t=0.5 random 0.15                        n=  231 delta=0.155 G=    60.9 z0:  210 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  416 OK
+Zw R= 20.3 t=0.5 random 0.04                        n=   55 delta=0.037 G=   184.1 z0:   54 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  316 OK
+Zw R= 20.3 t=0.5 sublattice a=2b mod 5              n=  299 delta=0.200 G=    51.0 z0:  264 fails=0 maxleastN(beta)=   3  Q_G=   4 <= D=  223 OK
+Zw R= 20.3 t=0.5 sublattice 3|a (non-ideal)         n=  495 delta=0.331 G=    36.8 z0:  438 fails=0 maxleastN(beta)=   3  Q_G=  10 <= D=  324 OK
+Zw R= 20.3 t=0.5 sublattice 7|a,7|b                 n=   31 delta=0.021 G=   299.6 z0:   30 fails=0 maxleastN(beta)=  49  Q_G=   1 <= D=   13 OK
+Zw R= 20.3 t=0.5 sublattice a=5b mod 13             n=  112 delta=0.075 G=   104.0 z0:   96 fails=0 maxleastN(beta)=  13  Q_G=   1 <= D=  177 OK
+Zw R= 20.3 t=0.5 two classes mod 4                  n=  182 delta=0.122 G=    72.2 z0:  162 fails=0 maxleastN(beta)=   4  Q_G=   1 <= D=  181 OK
+Zw R= 20.3 t=0.5 half disc                          n=  787 delta=0.526 G=    27.9 z0:  720 fails=0 maxleastN(beta)=   1  Q_G=  18 <= D=  404 OK
+Zw R= 20.3 t=0.5 N(z) = 0,1 mod 5                   n=  411 delta=0.275 G=    41.3 z0:  366 fails=0 maxleastN(beta)=   3  Q_G=   7 <= D=  304 OK
+Zw R= 20.3 t=0.5 z with N(z) prime                  n=  458 delta=0.306 G=    38.6 z0:  420 fails=0 maxleastN(beta)=   1  Q_G=   9 <= D=  413 OK
+Zw R= 30.0 t=0.5 full disc                          n= 3265 delta=1.000 G=    19.8 z0: 2940 fails=0 maxleastN(beta)=   1  Q_G=  67 <= D=  889 OK
+Zw R= 30.0 t=0.5 random 0.5                         n= 1641 delta=0.503 G=    28.4 z0: 1494 fails=0 maxleastN(beta)=   1  Q_G=  36 <= D=  885 OK
+Zw R= 30.0 t=0.5 random 0.15                        n=  479 delta=0.147 G=    62.4 z0:  432 fails=0 maxleastN(beta)=   1  Q_G=   7 <= D=  872 OK
+Zw R= 30.0 t=0.5 random 0.04                        n=  123 delta=0.038 G=   177.9 z0:  108 fails=0 maxleastN(beta)=   1  Q_G=   1 <= D=  772 OK
+Zw R= 30.0 t=0.5 sublattice a=2b mod 5              n=  650 delta=0.199 G=    50.5 z0:  582 fails=0 maxleastN(beta)=   3  Q_G=  12 <= D=  459 OK
+Zw R= 30.0 t=0.5 sublattice 3|a (non-ideal)         n= 1091 delta=0.334 G=    36.1 z0:  978 fails=0 maxleastN(beta)=   3  Q_G=  23 <= D=  684 OK
+Zw R= 30.0 t=0.5 sublattice 7|a,7|b                 n=   64 delta=0.020 G=   309.7 z0:   60 fails=0 maxleastN(beta)=  49  Q_G=   1 <= D=   26 OK
+Zw R= 30.0 t=0.5 sublattice a=5b mod 13             n=  251 delta=0.077 G=   100.6 z0:  222 fails=0 maxleastN(beta)=  13  Q_G=   1 <= D=  394 OK
+Zw R= 30.0 t=0.5 two classes mod 4                  n=  408 delta=0.125 G=    70.0 z0:  366 fails=0 maxleastN(beta)=   4  Q_G=   4 <= D=  381 OK
+Zw R= 30.0 t=0.5 half disc                          n= 1711 delta=0.524 G=    27.7 z0: 1554 fails=0 maxleastN(beta)=   1  Q_G=  37 <= D=  834 OK
+Zw R= 30.0 t=0.5 N(z) = 0,1 mod 5                   n=  902 delta=0.276 G=    40.7 z0:  822 fails=0 maxleastN(beta)=   3  Q_G=  19 <= D=  673 OK
+Zw R= 30.0 t=0.5 z with N(z) prime                  n=  896 delta=0.274 G=    40.9 z0:  816 fails=0 maxleastN(beta)=   1  Q_G=  19 <= D=  864 OK

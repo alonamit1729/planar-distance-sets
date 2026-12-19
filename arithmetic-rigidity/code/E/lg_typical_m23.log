@@ -1,0 +1,15 @@
+# form x^2+1xy+6y^2, m = 6, X = 10000000: J = number of distinct split primes of n prime to m*disc
+# J  norms  share complete
+  0      3514  0.1799
+  1    877207  0.4784
+  2    645411  0.8355
+  3     85499  0.9825
+  4      1261  1.0000
+# form x^2+1xy+6y^2, m = 8, X = 10000000: J = number of distinct split primes of n prime to m*disc
+# J  norms  share complete
+  0      1516  0.0000
+  1    485010  0.1370
+  2    824894  0.3657
+  3    308894  0.7119
+  4     24033  0.9229
+  5       163  1.0000

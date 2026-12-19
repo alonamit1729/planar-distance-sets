@@ -1,0 +1,4 @@
+rand d=1 m=15 iters=4000 seed=2: ONE-SET min gap 0 (|A|=225) no violation; equality hits 449
+    TWO-SET MIN min gap 0 no violation; MAX-form violations 0 e.g. None
+rand d=1 m=25 iters=4000 seed=2: ONE-SET min gap 0 (|A|=625) no violation; equality hits 483
+    TWO-SET MIN min gap 0 no violation; MAX-form violations 0 e.g. None

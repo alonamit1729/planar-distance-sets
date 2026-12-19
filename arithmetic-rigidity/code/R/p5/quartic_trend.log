@@ -1,0 +1,28 @@
+F: y^2 - 3 alpha=1 beta=1.10499
+  x=10^4.0  A'=1186  A'/pred=1.1284   (A'/pred-1)*log x = 1.182
+  x=10^4.5  A'=3470  A'/pred=1.1073   (A'/pred-1)*log x = 1.112
+  x=10^5.0  A'=10276  A'/pred=1.0931   (A'/pred-1)*log x = 1.072
+  x=10^5.5  A'=30640  A'/pred=1.0810   (A'/pred-1)*log x = 1.025
+  x=10^6.0  A'=92035  A'/pred=1.0724   (A'/pred-1)*log x = 1.001
+  x=10^6.5  A'=277787  A'/pred=1.0654   (A'/pred-1)*log x = 0.979
+  x=10^7.0  A'=841880  A'/pred=1.0596   (A'/pred-1)*log x = 0.960
+F: y^2 - y - 4 alpha=2*y + 5 beta=0.60659
+  x=10^4.0  A'=594  A'/pred=1.2253   (A'/pred-1)*log x = 2.075
+  x=10^4.5  A'=1697  A'/pred=1.1742   (A'/pred-1)*log x = 1.805
+  x=10^5.0  A'=4991  A'/pred=1.1511   (A'/pred-1)*log x = 1.740
+  x=10^5.5  A'=14774  A'/pred=1.1301   (A'/pred-1)*log x = 1.648
+  x=10^6.0  A'=44131  A'/pred=1.1150   (A'/pred-1)*log x = 1.588
+  x=10^6.5  A'=132705  A'/pred=1.1035   (A'/pred-1)*log x = 1.550
+  x=10^7.0  A'=400841  A'/pred=1.0939   (A'/pred-1)*log x = 1.513
+F: y^2 - y - 3 alpha=2 beta=1.15513
+  x=10^4.0  A'=1240  A'/pred=1.1746   (A'/pred-1)*log x = 1.608
+  x=10^4.5  A'=3606  A'/pred=1.1457   (A'/pred-1)*log x = 1.510
+  x=10^5.0  A'=10647  A'/pred=1.1276   (A'/pred-1)*log x = 1.469
+  x=10^5.5  A'=31645  A'/pred=1.1116   (A'/pred-1)*log x = 1.413
+  x=10^6.0  A'=94730  A'/pred=1.0990   (A'/pred-1)*log x = 1.368
+  x=10^6.5  A'=285250  A'/pred=1.0893   (A'/pred-1)*log x = 1.336
+  x=10^7.0  A'=862733  A'/pred=1.0811   (A'/pred-1)*log x = 1.308
+
+real	3m17.276s
+user	3m16.520s
+sys	0m0.335s

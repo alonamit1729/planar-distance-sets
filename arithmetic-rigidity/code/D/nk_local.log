@@ -1,0 +1,28 @@
+split  p=2 k=1 K=3: |L|=  4 atoms=  7->  3 min/max nu(T(d)) = 1/4, 1/2; sum_d nu(T(d)) = 7/4;  N_*Haar = nu on atoms: False
+split  p=2 k=1 K=4: |L|=  4 atoms= 13->  3 min/max nu(T(d)) = 1/4, 1/2; sum_d nu(T(d)) = 7/4;  N_*Haar = nu on atoms: False
+split  p=2 k=2 K=5: |L|= 16 atoms= 31->  6 min/max nu(T(d)) = 1/16, 1/4; sum_d nu(T(d)) = 55/16;  N_*Haar = nu on atoms: False
+split  p=2 k=2 K=6: |L|= 16 atoms= 61->  6 min/max nu(T(d)) = 1/16, 1/4; sum_d nu(T(d)) = 55/16;  N_*Haar = nu on atoms: False
+split  p=3 k=1 K=3: |L|=  9 atoms= 25->  4 min/max nu(T(d)) = 1/9, 1/3; sum_d nu(T(d)) = 25/9;  N_*Haar = nu on atoms: False
+split  p=3 k=1 K=4: |L|=  9 atoms= 73->  4 min/max nu(T(d)) = 1/9, 1/3; sum_d nu(T(d)) = 25/9;  N_*Haar = nu on atoms: False
+split  p=3 k=2 K=5: |L|= 81 atoms=241-> 12 min/max nu(T(d)) = 1/81, 1/9; sum_d nu(T(d)) = 673/81;  N_*Haar = nu on atoms: False
+split  p=3 k=2 K=6: |L|= 81 atoms=721-> 12 min/max nu(T(d)) = 1/81, 1/9; sum_d nu(T(d)) = 673/81;  N_*Haar = nu on atoms: False
+split  p=5 k=1 K=3: |L|= 25 atoms=121->  6 min/max nu(T(d)) = 1/25, 1/5; sum_d nu(T(d)) = 121/25;  N_*Haar = nu on atoms: False
+split  p=5 k=1 K=4: |L|= 25 atoms=601->  6 min/max nu(T(d)) = 1/25, 1/5; sum_d nu(T(d)) = 121/25;  N_*Haar = nu on atoms: False
+inert  p=2 k=1 K=3: |L|=  4 atoms=  5->  2 min/max nu(T(d)) = 1/4, 3/4; sum_d nu(T(d)) = 5/2;  N_*Haar = nu on atoms: True
+inert  p=2 k=1 K=4: |L|=  4 atoms=  9->  2 min/max nu(T(d)) = 1/4, 3/4; sum_d nu(T(d)) = 5/2;  N_*Haar = nu on atoms: True
+inert  p=2 k=2 K=5: |L|= 16 atoms= 21->  4 min/max nu(T(d)) = 1/16, 3/8; sum_d nu(T(d)) = 41/8;  N_*Haar = nu on atoms: True
+inert  p=2 k=2 K=6: |L|= 16 atoms= 41->  4 min/max nu(T(d)) = 1/16, 3/8; sum_d nu(T(d)) = 41/8;  N_*Haar = nu on atoms: True
+inert  p=3 k=1 K=3: |L|=  9 atoms= 19->  3 min/max nu(T(d)) = 1/9, 4/9; sum_d nu(T(d)) = 11/3;  N_*Haar = nu on atoms: True
+inert  p=3 k=1 K=4: |L|=  9 atoms= 55->  3 min/max nu(T(d)) = 1/9, 4/9; sum_d nu(T(d)) = 11/3;  N_*Haar = nu on atoms: True
+inert  p=3 k=2 K=5: |L|= 81 atoms=181->  9 min/max nu(T(d)) = 1/81, 4/27; sum_d nu(T(d)) = 299/27;  N_*Haar = nu on atoms: True
+inert  p=3 k=2 K=6: |L|= 81 atoms=541->  9 min/max nu(T(d)) = 1/81, 4/27; sum_d nu(T(d)) = 299/27;  N_*Haar = nu on atoms: True
+inert  p=5 k=1 K=3: |L|= 25 atoms=101->  5 min/max nu(T(d)) = 1/25, 6/25; sum_d nu(T(d)) = 29/5;  N_*Haar = nu on atoms: True
+inert  p=5 k=1 K=4: |L|= 25 atoms=501->  5 min/max nu(T(d)) = 1/25, 6/25; sum_d nu(T(d)) = 29/5;  N_*Haar = nu on atoms: True
+ramZi  p=2 k=1 K=5: |L|=  4 atoms= 13->  3 min/max nu(T(d)) = 1/4, 1/2; sum_d nu(T(d)) = 3/2;  N_*Haar = nu on atoms: True
+ramZi  p=2 k=1 K=6: |L|=  4 atoms= 25->  3 min/max nu(T(d)) = 1/4, 1/2; sum_d nu(T(d)) = 3/2;  N_*Haar = nu on atoms: True
+ramZi  p=2 k=2 K=7: |L|= 16 atoms= 61->  6 min/max nu(T(d)) = 1/16, 1/4; sum_d nu(T(d)) = 27/8;  N_*Haar = nu on atoms: True
+ramZi  p=2 k=2 K=8: |L|= 16 atoms=121->  6 min/max nu(T(d)) = 1/16, 1/4; sum_d nu(T(d)) = 27/8;  N_*Haar = nu on atoms: True
+ramZw  p=3 k=1 K=3: |L|=  9 atoms= 13->  3 min/max nu(T(d)) = 1/9, 2/3; sum_d nu(T(d)) = 41/9;  N_*Haar = nu on atoms: True
+ramZw  p=3 k=1 K=4: |L|=  9 atoms= 37->  3 min/max nu(T(d)) = 1/9, 2/3; sum_d nu(T(d)) = 41/9;  N_*Haar = nu on atoms: True
+ramZw  p=3 k=2 K=5: |L|= 81 atoms=121->  9 min/max nu(T(d)) = 1/81, 2/9; sum_d nu(T(d)) = 1121/81;  N_*Haar = nu on atoms: True
+ramZw  p=3 k=2 K=6: |L|= 81 atoms=361->  9 min/max nu(T(d)) = 1/81, 2/9; sum_d nu(T(d)) = 1121/81;  N_*Haar = nu on atoms: True

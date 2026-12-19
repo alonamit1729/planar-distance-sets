@@ -1,0 +1,21 @@
+### G = split:2:1: |G| = 4, atoms = 3, nodes = 5, time = 0.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 4; of these NOT ideals: 0
+### G = split:3:1: |G| = 9, atoms = 4, nodes = 22, time = 0.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 4; of these NOT ideals: 0
+### G = split:2:2: |G| = 16, atoms = 6, nodes = 238, time = 0.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 9; of these NOT ideals: 0
+### G = split:5:1: |G| = 25, atoms = 6, nodes = 360, time = 0.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 4; of these NOT ideals: 0
+### G = split:2:1 x split:2:1: |G| = 16, atoms = 9, nodes = 501, time = 0.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 16; of these NOT ideals: 0
+### G = split:2:1 x inert:2:1: |G| = 16, atoms = 6, nodes = 290, time = 0.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 8; of these NOT ideals: 0
+### G = split:2:1 x split:3:1: |G| = 36, atoms = 12, nodes = 285540, time = 1.0s, EXHAUSTIVE
+   violations of NK (mu(A-A) < |A|/|G|): 0
+   equality cases containing 0: 16; of these NOT ideals: 0

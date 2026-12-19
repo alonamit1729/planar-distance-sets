@@ -1,0 +1,402 @@
+PLANAR DISTANCE SETS                                                                 Local norm maps
+
+
+RESEARCH NOTE            /    19 DECEMBER 2026
+
+
+Products of local norm maps
+Two-set inequalities and the equality cases with split primes
+
+This note addresses two questions on p. 38 of A. Amit and Claude, Dense subsets of the square and
+triangular lattices determine as many distances as discs, draft of 19 December 2026. We start with
+Theorem 3.3, then treat Theorem 3.8 and Proposition 6.5. The arguments adapt Sections 8 and 12
+of the parallel project draft Dense-all. The finite setting permits a short proof, including products
+with repeated rational primes. No priority claim is made.
+
+1    The answers
+Take a finite product G of the following compact additive groups, with probability Haar measure
+denoted by | · |. Write N for the coordinatewise map to the product of the targets, with product
+measure ν.
+
+    • At a split factor take Z2p , with N (x, y) = xy and additive Haar probability on Zp as target
+      measure.
+
+    • At a nonsplit factor take the ring of integers of a quadratic extension of Qp with field norm,
+      using the pushforward of Haar probability. This agrees with normalized additive measure
+      restricted to represented values by Lemma 3.1 of the draft.
+
+Write G = G0 × Gs for the nonsplit and split blocks. Empty blocks are singletons of mass one. A
+subgroup H ⊂ G0 is saturated if H = N0−1 (N0 (H)), with inverse image taken inside G0 .
+Theorem. For nonempty compact open X, Y ⊂ G,
+                                                              p
+                               M (X, Y ) := ν(N (X − Y )) ≥    |X| |Y |.                          (1)
+
+Moreover M (X, X) = |X| holds exactly when X is a translate of
+
+                                               H × I,
+
+where H is a saturated open additive subgroup of G0 and I is an open ideal of Gs , hence a product
+of pairs of balls about zero.
+Since the geometric mean dominates the minimum, (1) implies the proposed inequality. The equality
+assertion concerns the self-pair only. In the split factor at 2, take the two complementary sets
+x ≡ y mod 2 and x ̸≡ y mod 2. Their difference consists of pairs of opposite parity, so its product
+image is 2Z2 . Both sets have mass 1/2 and give equality in (1), although neither is a rectangular
+ideal coset.
+
+
+
+
+Working paper   19 December 2026                                                                   1
+PLANAR DISTANCE SETS                                                                      Local norm maps
+
+
+2    Why the geometric mean survives products
+In the nonsplit block the pushforward convention immediately gives
+
+                                   M (X, Y ) ≥ |X − Y | ≥ max(|X|, |Y |).
+
+For one split factor, let α, β be the masses of the first projections of X, Y . Some vertical section Xx
+has mass at least |X|/α. The open p-adic ball about x of radius β has mass strictly less than β.
+Thus some (x′ , y ′ ) ∈ Y has |x − x′ |p ≥ β. The image contains (x − x′ )(Xx − y ′ ), giving
+
+                             M (X, Y ) ≥ β|X|/α,          M (X, Y ) ≥ α|Y |/β
+
+by interchange. Multiply to obtain (1).
+Two blocks
+Suppose (1) holds on each of two blocks. For X, Y in their product, put a(x) = |Xx |, b(y) = |Yy | for
+the second-block section masses over the first. Define
+
+                     u(t) = |{a > t}|,       v(s) = |{b > s}|,       A = |X|, B = |Y |.
+
+These are step functions of finite range, since the sets are finite unions of cosets of a common open
+subgroup of product form. For 0 < r < 1, choose t = t(r) and s = s(r) so that
+                                       Z t                Z s
+                                             u = rA,             v = rB.
+                                         0                 0
+
+These are increasing piecewise linear functions. If h(z) denotes the second-block target mass above
+z in N (X − Y ), then
+                           √                                         p
+                    ν1 {h > ts} ≥ ν1 N1 ({a > t} − {b > s}) ≥           u(t)v(s).
+                                                           √
+Indeed a witnessing pair gives section mass strictly above ts by the second-block
+                                                                          p        inequality, and
+the last inequality uses the first block. Integrate over the threshold t(r)s(r). The layer cake
+formula gives
+                            Z 1p
+                                            d√
+                                                       Z 1p                   √
+               M (X, Y ) ≥         u(t)v(s)    ts dr ≥      u(t)v(s)t′ s′ dr = AB.
+                             0              dr          0
+
+The derivative bound is arithmetic–geometric mean. Almost everywhere t′ = A/u(t) and s′ = B/v(s).
+This proves (1) by induction. The synchronization of the two integrals is the step that allows
+unequal sets and unequal section masses.
+
+
+
+
+Working paper   19 December 2026                                                                       2
+PLANAR DISTANCE SETS                                                                    Local norm maps
+
+
+3    Rigidity in one block
+The images here are compact open in the relative target. The product of two additive balls in a
+split factor is open. Vary one coordinate at a nonzero point, and at the origin use products of balls
+about zero. For a nonsplit factor, near a nonzero input multiply by 1 + pk Zp for large k and use the
+open subgroup of squares of these units. At zero the image of a valuation ball contains a relative
+neighborhood of zero. The measures have full support there. Thus inclusion and equal measure
+imply equality for these compact open sets.
+The entire nonsplit block at once
+If M (X, X) = |X|, then |X − X| = |X|. Every translate X − x, x ∈ X, equals X − X by inclusion
+and equal mass. It follows that H = X − X has H − H = H, so is a subgroup. Its norm saturation
+has the same mass as H and contains H, hence coincides with it. Conversely a coset of such a
+subgroup gives equality. This proof needs no distinctness of the rational primes.
+One split factor
+Suppose M (X, X) = |X|. Write A for the first projection and d for its diameter. Every x ∈ A
+has another point at distance d, by the ultrametric inequality applied to a diametral pair. Thus
+d|Xx | ≤ M (X, X) = |X|. Since A lies in a ball of mass d,
+                                     Z
+                              |X| =      |Xx | dx ≤ |A| |X|/d ≤ |X|.
+                                         A
+
+Hence A fills that ball and all its sections have mass b = |X|/d, using local constancy.
+For |x − x′ |p = d, the set (x − x′ )(Xx − Xx′ ) lies in the norm image and has mass at least db. It
+equals the entire image, so |Xx − Xx′ | = b and 0 ∈ Xx − Xx′ . Two compact open subsets of Zp of
+equal mass b whose difference has mass b are cosets of the same subgroup. Indeed every translate of
+the first by a negative element of the second fills the difference. Thus the first is invariant under
+differences of the second, so its stabilizer contains a translate of the second. Its mass is both at
+least b and at most b, giving the claim. The presence of zero makes the two cosets identical. Any
+two closer first coordinates have a common point at distance d from both, so all vertical sections
+coincide. This proves the rectangular conclusion. The converse follows by multiplying centered balls.
+Cross equality between split ideal cosets
+For rectangles U, V with coordinate ball masses (a, b) and (a′ , b′ ), the difference has masses A =
+max(a, a′ ), B = max(b, b′ ) in the two coordinates. Fixing a first coordinate of absolute value at
+least A gives M (U, V ) ≥ AB. p The bound is strict if either difference ball misses zero, by fixing that
+coordinate. Thus M (U, V ) = |U ||V | forces the same radii and same cosets. The result multiplies
+over split blocks.
+
+
+
+
+Working paper   19 December 2026                                                                       3
+PLANAR DISTANCE SETS                                                                   Local norm maps
+
+
+4    Assembly of the equality cases
+First build a product of split factors, one at a time. At each step place one split factor outside a
+previously classified split block. Finally put the entire nonsplit block outside the split product. In
+each step the outer block has the single-set classification of Section 3. The inner block consists only
+of split factors, for which equality among the classified cosets is strict unless they agree.
+For a self-pair X in this product, let a(x) = |Xx |, Et = {x : a(x) > t} and let h be the output
+section mass as in Section 2. Then
+
+                                   ν1 {h > t} ≥ M1 (Et , Et ) ≥ |Et |.
+
+If M (X, X) = |X|, integration forces equality for almost every t. In particular the support
+E = {a > 0} is a minimizing coset, by taking t below the smallest positive value b of a. Write
+B = max a and E ∗ = {a = B}.
+The section masses
+             √     cannot vary. Since E is a coset and E ∗ a nonempty subset, E − E ∗ = E√− E.
+Therefore h ≥ bB throughout N1 (E − E) by (1) on the inside. If b < B, then for all b < t < bB,
+
+                                        ν1 {h > t} ≥ |E| > |Et |,
+
+a contradiction. Here the minimum level has positive measure by local constancy.
+Thus all the nonempty sections have mass b. The output lies over N1 (E − E), of mass |E|, and has
+section mass at least b everywhere there. Its total mass is b|E|. In fact every output section there
+has mass exactly b. The output is a finite union of products of compact open norm images, so its
+section masses are locally constant.
+For every x, y ∈ E we now have M2 (Xx , Xy ) = b by comparing with the section over N1 (x − y). In
+particular each Xx minimizes, by taking x = y. The induction hypothesis makes each one a split
+ideal coset, and cross equality forces all of them to coincide. Thus X is a product of the claimed
+form. Such products give equality by multiplicativity. This finishes the proof.
+What changes at a repeated prime
+The last sentence of Proposition 3.5(b) of the draft needs a qualification. In two copies of Λ = Z2 [i]
+take
+                                 H = {(x, y) : x ≡ y mod (1 + i)}.
+This index-two subgroup is saturated, as parity of the norm detects the residue in F2 . Each factor
+is generated over Z2 by the norm-one unit i. Yet (1, 1) ∈ H and (1, 0) ∈   / H, so H is not an ideal.
+Taking distinct rational primes suffices for that final assertion and covers the draft’s Gaussian and
+Eisenstein applications.
+
+
+
+
+Working paper   19 December 2026                                                                     4
+PLANAR DISTANCE SETS                                                                     Local norm maps
+
+
+5    Which subgroups occur?
+Take the factors of the integer ring O of an imaginary quadratic field at distinct rational primes.
+Every open additive subgroup of the nonsplit product separates across primes. Indeed it contains a
+product of sufficiently deep prime-power subgroups and the assertion follows on the quotient by the
+Chinese remainder theorem. Saturation then holds coordinate by coordinate.
+Let Λ be one nonsplit factor and let R be the Zp -algebra generated by its units of norm one. An
+open additive subgroup is saturated if and only if it is an R-module. In fact it is closed, hence a
+Zp -module, and two nonzero elements have equal norm exactly when their quotient is a unit of
+norm one. Here we use that equal norms imply equal valuations in a local field.
+When the norm-one units generate the full ring
+At an inert prime take a Teichmüller lift of an element of order p + 1 in F×
+                                                                            p2
+                                                                               . Its norm is one, and
+its residue generates
+              √       the residue extension, so it generates Λ over Zp . At an odd  √ ramified prime
+write Λ = Zp [ d] with vp (d) = 1. Choose a2 = 1 + d by Hensel lifting. Then a + d has norm one.
+                                            √
+At a ramified prime above 2 write Λ = Z2 [ d] with d squarefree. For odd d we have d ≡ 3 mod 4.
+Choose a, b by
+
+                (a, b2 ) = (2, 3/d)   (d ≡ 3 mod 8),   (a, b2 ) = (0, −1/d)   (d ≡ 7 mod 8).
+                                                                                          √
+In both cases the specified square is 1 mod 8, hence a square of a dyadic unit. Then a + b d has
+norm one and generates the ring. Thus R = Λ in all cases so far.
+The remaining dyadic case
+If d is even, the equation a2 = 1 + db2 excludes odd b modulo 8, and permits b = 2. Hence
+R = Z2 + 2Λ has index two. For any open saturated subgroup H choose x ∈ H of minimum
+valuation. Then
+                                     R ⊆ x−1 H ⊆ Λ.
+It follows that H = xR or xΛ. Both occur for every nonzero integral x, and xR is never an ideal of
+                                   √
+Λ. This explains the example for Z[ −2] in the draft.
+Consequence. For the Gaussian and Eisenstein rings all the self-equality sets in Theorem 3.3 at
+distinct primes are ideal cosets. This descends to the residue sets of Corollary 3.4 by taking their
+full inverse images, which are invariant under the modulus. The ideal of such a coset contains that
+modulus locally.
+
+
+
+
+Working paper     19 December 2026                                                                    5
+PLANAR DISTANCE SETS                                                                  Local norm maps
+
+
+6    Measurable sets and the plane
+The same classification addresses the equality questions for Theorem 3.8 and Proposition 6.5 of the
+draft. We give the argument because passing to the limit in the inequality alone does not classify
+equality.
+Take a finite or countably infinite product of integral factors at distinct rational primes, optionally
+including C with area as input measure, N (z) = |z|2 and Lebesgue measure on [0, ∞) as output.
+Use c = 4/π with the plane and c = 1 otherwise. For measurable sets of finite positive measure put
+
+               D(A, B) = {d : |A ∩ (B + d)| > 0},       M+ (A, B) = ν(N (D(A, B))).
+                                      p
+Theorem. We have M+ (A, B) ≥ c |A||B|. Equality M+ (A, A) = c|A| holds precisely for the
+products described in Section 1, with a disk in the plane when present, up to null sets. Only finitely
+many nonarchimedean components can be proper. Here the nonsplit subgroup is a product of
+saturated open subgroups.
+Proof of the bound
+On compact planar sets S, T , polar coordinates and Brunn–Minkowski give
+                                                   p      p          p
+               π Leb(N (S − T )) ≥ |S − T | ≥ ( |S| + |T |)2 ≥ 4 |S||T |.
+
+Thus Section 2 applies to compact sets made of finitely many compact planar sections over compact
+open cylinders. Put the plane inside, divide h by 4/π and proceed as there. Unrestricted factors
+have target mass one.
+Average each indicator on the same shrinking open neighborhoods of zero, using balls in the plane
+and a decreasing basis of open subgroups in the finite coordinates. These averages converge in L1
+by translation continuity. Where each respective average exceeds 3/4, every difference of the two
+points lies in D(A, B) by overlap inside the averaging neighborhood. These open superlevel sets
+converge in measure to the inputs. Approximate from inside by finite unions of compact product
+cylinders and apply the bound just proved. This gives the asserted inequality on every subproduct.
+Two useful facts
+After retaining only input points whose averages converge to one on a common subsequence, we
+have conull representatives all of whose differences lie in D(A, B). For almost all outer coordinates
+the retained inner sections are conull in the original sections. For each pair of these good outer
+coordinates x, y, the output section over N1 (x − y) contains the inner essential norm image, since
+every positive overlap gives a difference of retained points.
+Also D(A, B) is open by continuity of the convolution. The norm map is open onto the product of
+the represented targets by Section 3. Output section measures are therefore lower semicontinuous
+by Fatou’s lemma. An almost everywhere upper bound on an open target region holds everywhere
+there, even at zero.
+
+
+
+
+Working paper   19 December 2026                                                                     6
+PLANAR DISTANCE SETS                                                                     Local norm maps
+
+
+7    Rigidity of the finite marginals
+First consider a measurable self-minimizer A in a finite nonsplit block alone. Then |D(A, A)| = |A|
+by the pushforward measure and the retained-point observation. All translates of the retained
+representative by negatives of its points agree up to null sets. The closed stabilizer of 1A in L1
+contains their differences, so is open by positive measure. Thus A lies in one coset up to null sets
+and fills it by translation invariance, averaging over the stabilizer. The essential difference set is the
+whole subgroup. Section 3 now gives saturation.
+For one split factor, use a retained Borel representative and keep first coordinates with positive
+section measure. The diameter argument of Section 3 applies, since differences of retained points all
+land in the essential output after applying N . The projection fills a ball of mass d modulo null sets
+and the sections have common mass b after discarding exceptional coordinates. For two remaining
+first coordinates at distance d, the translates of the first vertical section by negatives of points
+of the second coincide modulo null sets, since after scaling each fills the output in measure. The
+stabilizer of the first contains a translate of the second, hence is open of measure at least b and
+at most b. Both sections fill cosets of that subgroup. Their scaled difference coset agrees with the
+output modulo null sets, by positive overlap inside the cosets. It contains zero since it is closed and
+the output contains a neighborhood of zero. So the two cosets are identical. Compare closer pairs
+through a common far point as before.
+An outer block whose minimizers are known
+Suppose the outer block is a finite collection of finite places already classified. Write a(x) = |Ax | for
+good sections, zero elsewhere, Et = {a > t} and m(t) = |Et |. For the target section mass h we have
+
+                                   ν1 {h > ct} ≥ M+,1 (Et , Et ) ≥ m(t).
+
+The first inequality follows by the retained-point observation, since a positive outer overlap supplies
+a pair of good sections. Equality in total forces equality throughout for almost every t. Call such
+levels in (0, B) good, where B = ess sup a. Then Et is a coset modulo null sets for good t.
+                   √
+For good t < r < ts with s good, we obtain
+
+                             m(r) = ν1 {h > cr} ≥ M+,1 (Et , Es ) = m(t).
+
+Indeed the smaller coset is contained in the larger and the essential difference is the subgroup of the
+larger. Thus m is constant on the good levels. To see this on any compact subinterval, fix a good
+                                                                                          √
+s above it and connect good levels by steps shorter than the positive minimum of ts − t there.
+Integrability forces B < ∞. By nesting, a = B1U almost everywhere for one minimizing coset U .
+
+
+
+
+Working paper   19 December 2026                                                                        7
+PLANAR DISTANCE SETS                                                                    Local norm maps
+
+
+8    From marginals to a single disk
+For each displacement in U − U , a pair of good sections of mass B realizes it, by translating a
+conull subset of U . Hence h ≥ cB on N1 (U − U ), of measure |U |. The total mass is cB|U |, so
+lower semicontinuity gives h = cB everywhere there. Thus all pairs of those sections achieve inner
+equality, including identical pairs.
+This completes the finite-block induction. For a product of split factors, take one split prime outside
+the others. The inner sections minimize, so are split ideal cosets by induction, and they coincide
+by Section 3. Then take the whole nonsplit block outside the split product. The same reasoning
+applies. No strict cross inequality for nonsplit cosets is needed. For example in Z2 [i] the two residue
+classes modulo 1 + i have cross norm image of mass 1/2 and both have mass 1/2.
+Now apply Section 7 to every finite block of finite places in the full product. Under 1A dx/|A| each
+such marginal is uniform on a product of cosets. The full finite-coordinate marginal is consequently
+the product of the one-place laws, by uniqueness on cylinders. Infinitely many proper cosets would
+have product Haar measure zero, impossible since this marginal has a Haar density. Thus it is
+uniform on a single open product coset U . This proves the theorem without the plane. With the
+plane, its sections over U have constant area B = |A|/|U | almost everywhere. The argument of the
+first paragraph applies to this entire finite-coordinate block since N1 (U − U ) is open of mass |U |.
+For any two good planar sections S, T choose conull Borel representatives as in Section 6. Then
+
+                        4B ≤ |S − T | ≤ |D(S, T )| ≤ π Leb(N (D(S, T ))) = 4B.
+
+Here differences of Borel sets are analytic, hence Lebesgue measurable. By the classical equality
+case of Brunn–Minkowski for measurable sets of positive area, S, −T agree modulo null sets with
+translates of the same convex body. Their positive-overlap set is the interior of a translate of twice
+this body. Equality in polar coordinates makes this interior rotation invariant modulo null sets,
+hence its closure is rotation invariant exactly. The closure is a centered disk. Thus S, T are disks of
+the same radius and center up to null sets. Fixing one good section gives the product assertion.
+The converse follows directly.
+Reference for the equality input
+See the opening discussion of A. Figalli and D. Jerison, Quantitative stability for the Brunn–Minkowski
+inequality, arXiv:1502.06513, for the classical equality characterization. Only the qualitative
+statement is used here.
+
+
+
+
+Working paper   19 December 2026                                                                      8
+PLANAR DISTANCE SETS                                                                    Local norm maps
+
+
+9    Translation to the two statements in the draft
+Theorem 3.8. Compact sets at finite level
+For positive mass, equality in the ordinary difference-image bound holds precisely for a closed disk
+times a coset U of the type described in Section 5, invariant under the level. In the Gaussian and
+Eisenstein cases U is an ideal coset.
+Indeed D(A, A) ⊆ A − A, so equality implies the measurable description. Compactness forces the
+entire closed product into A, since every relative neighborhood of every point of that product has
+positive mass. Invariance under translation by the level subgroup implies the subgroup is contained
+in U − U by the almost everywhere description.
+To check that no extra point (z, x) is allowed, write the disk as B(w, r) with r > 0. If x ∈ / U , there
+is a finite coordinate at which the norm differences from the coset have a positive-measure part
+outside the old image. At a nonsplit coordinate this follows from saturation of the subgroup and
+openness of the norm. At a split coordinate the difference rectangle misses zero in at least one
+coordinate, so the strict estimate of Section 3 applies. All other local difference images have positive
+mass and all but finitely many are unrestricted. The squared distances from z to the disk also fill
+an interval of positive length. Thus the extra point strictly increases the product image measure. If
+x ∈ U but |z − w| > r, the squared distances to the disk extend strictly beyond 4r2 on the entire
+old finite image. Conversely the closed products give equality by direct computation.
+For zero mass the positive-mass classification does not apply. At finite level, equality then means
+that the squared distances between every pair of nonempty compact planar sections, including a
+section paired with itself, form a set of Lebesgue measure zero. Indeed each pair contributes its
+product with a nonempty open local image.
+Proposition 6.5. Measurable weights
+Put A = {F > 0} for 0 ≤ F ≤ 1 with 0 < |A| < ∞. The positivity set of F ∗ Fe equals D(A, A),
+by nonnegativity. Using the full support of the conditional measures in Lemma 6.2(a) of the draft,
+its fibre average is positive exactly on N (D(A, A)) outside an output null set. This is because the
+convolution is continuous and the measures are supported on the indicated fibres.
+Thus equality in the first inequality of Proposition 6.5 is equivalent to A being a disk times an ideal
+coset modulo null sets in either of the two rings treated there. Equality also in the second requires
+and suffices that F = 1A almost everywhere. For |A| = 0 both are automatic. These are statements
+about the limiting inequality. A conclusion about discrete configurations also needs the analytic
+passage to that limit.
+
+
+
+
+Working paper   19 December 2026                                                                      9
+

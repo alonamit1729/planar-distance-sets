@@ -1,0 +1,84 @@
+{
+ "qr:thm:B": [
+  "thm 7.2 (part2.tex line~2141)",
+  "thm 7.2 (part3.tex line~22)",
+  "thm 7.2 (part3.tex line~25)",
+  "thm 7.2 (part3.tex line~48)"
+ ],
+ "qr:thm:C": [
+  "thm 7.3 (part2.tex line~2141)",
+  "thm 7.3 (part2.tex line~2432)",
+  "thm 7.3 (part3.tex line~1841)",
+  "thm 7.3 (part3.tex line~27)",
+  "thm 7.3 (part3.tex line~55)",
+  "thm 7.3 (part3.tex line~89)"
+ ],
+ "part:I": [
+  "hand edit in part2.tex",
+  "hand edit in part3.tex",
+  "hand edit in part4.tex",
+  "whole part (part2.tex line~2177)",
+  "whole part (part2.tex line~2398)",
+  "whole part (part2.tex line~2404)",
+  "whole part (part2.tex line~2434)",
+  "whole part (part3.tex line~232)",
+  "whole part (part3.tex line~42)",
+  "whole part (part3.tex line~69)",
+  "whole part (part4.tex line~106)",
+  "whole part (part4.tex line~108)",
+  "whole part (part4.tex line~568)"
+ ],
+ "qr:thm:main": [
+  "hand edit in part3.tex",
+  "thm 11.1 (part2.tex line~2397)",
+  "thm 11.1 (part2.tex line~2424)",
+  "thm 11.1 (part3.tex line~1856)",
+  "thm 11.1 (part3.tex line~1863)",
+  "thm 11.1 (part3.tex line~58)",
+  "thm 11.1 (part3.tex line~62)",
+  "thm 11.1 (part4.tex line~167)",
+  "thm 11.1 (part4.tex line~173)"
+ ],
+ "qr:thm:A": [
+  "thm 7.1 (part3.tex line~1815)",
+  "thm 7.1 (part3.tex line~22)",
+  "thm 7.1 (part3.tex line~252)",
+  "thm 7.1 (part3.tex line~71)"
+ ],
+ "qr:def:MSstar": [
+  "hand edit in part4.tex",
+  "thm 10.1 (part3.tex line~1835)",
+  "thm 10.1 (part3.tex line~54)",
+  "thm 10.1 (part4.tex line~139)",
+  "thm 10.1 (part4.tex line~3644)"
+ ],
+ "qr:sec:modelsets": [
+  "sec 7 (part3.tex line~1817)",
+  "sec 7 (part3.tex line~73)",
+  "sec 7 (part3.tex line~77)",
+  "sec 7 (part4.tex line~564)"
+ ],
+ "qr:thm:PCM": [
+  "thm 9.11 (part3.tex line~268)",
+  "thm 9.11 (part3.tex line~74)"
+ ],
+ "qr:sub:cited": [
+  "sec 7.3 (part3.tex line~277)"
+ ],
+ "qr:sec:main": [
+  "sec 11 (part3.tex line~1845)",
+  "sec 11 (part3.tex line~1847)"
+ ],
+ "qr:rem:mainremarks": [
+  "thm 11.2 (part3.tex line~1850)"
+ ],
+ "qr:cor:CMcase": [
+  "thm 11.3 (part3.tex line~1851)"
+ ],
+ "qr:eq:mK": [
+  "eq 12.1 (part4.tex line~57)"
+ ],
+ "qr:thm:NCA": [
+  "thm 12.5 (part4.tex line~641)"
+ ]
+}

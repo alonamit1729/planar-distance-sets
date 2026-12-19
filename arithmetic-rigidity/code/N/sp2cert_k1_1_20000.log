@@ -1,0 +1,3 @@
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+dF=-87 X=93.06 K=F(sqrt(-3)) w=6 type [1, 0, 1] m_K=1.1548 dK=-22707 x^6 - x^5 + 4*x^4 - 4*x^3 + 5*x^2 - 3*x + 1
+# KIND=1 TARGET=1.3340 range [1,20000]: 3169 cubic fields; 3084 pass the lower-bound test; 85 need exact values (189 sextic fields computed); smallest exact m_K = 1.1548 (|dF|=87, dK=-22707); Tmax failures: 0

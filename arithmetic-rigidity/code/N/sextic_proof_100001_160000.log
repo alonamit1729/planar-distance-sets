@@ -1,0 +1,2 @@
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+# range [100001,160000]: 10687 complex cubic fields; 10687 pass test A; 0 need exact values (0 sextic fields computed); smallest exact m_K = 1000000000.0000 (dF=-0, dK=0)

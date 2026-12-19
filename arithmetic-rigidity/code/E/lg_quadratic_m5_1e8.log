@@ -1,0 +1,21 @@
+# form x^2+0xy+5y^2 (disc -20), m = 6, X = 100000000, local levels p^L: 2^10, 3^6
+# norms <= X: 13054893; deep (excluded): 420107; violations of R(n) subset Rloc(n): 0
+# LG(a): share of (non-deep) norms n <= x with R(n) = Rloc(n); and mean |R(n)|/|Rloc(n)|
+  x =      10000: norms      1969  complete 0.7236  mean coverage 0.8618
+  x =     100000: norms     17123  complete 0.7407  mean coverage 0.8703
+  x =    1000000: norms    153646  complete 0.7524  mean coverage 0.8762
+  x =   10000000: norms   1406669  complete 0.7615  mean coverage 0.8807
+  x =  100000000: norms  13054893  complete 0.7692  mean coverage 0.8846
+# sets A, B = A - A: kappa = |A|/m^2; mu = mu_m(B); act = #{n<=x: R(n) meets B}/#norms; pred = same with Rloc;
+#   fin = act(x)/#norms(kappa x)  (finite-size ratio D(S)/D(disc of the same size); limit mu/kappa >= 1)
+  one class                    |A|=  1 kappa=0.0278 mu=0.0279 mu/kappa= 1.006 | x=1e+06: act=0.0333 pred=0.0333 fin=1.000 | x=1e+07: act=0.0321 pred=0.0321 fin=1.000 | x=1e+08: act=0.0314 pred=0.0314 fin=1.000 |
+  {0,1}                        |A|=  2 kappa=0.0556 mu=0.1943 mu/kappa= 3.497 | x=1e+06: act=0.1386 pred=0.1913 fin=2.167 | x=1e+07: act=0.1403 pred=0.1915 fin=2.254 | x=1e+08: act=0.1421 pred=0.1918 fin=2.324 |
+  {0,w}                        |A|=  2 kappa=0.0556 mu=0.1943 mu/kappa= 3.497 | x=1e+06: act=0.1383 pred=0.1911 fin=2.163 | x=1e+07: act=0.1402 pred=0.1914 fin=2.253 | x=1e+08: act=0.1420 pred=0.1918 fin=2.323 |
+  {0,1,w}                      |A|=  3 kappa=0.0833 mu=0.4438 mu/kappa= 5.326 | x=1e+06: act=0.3307 pred=0.4363 fin=3.526 | x=1e+07: act=0.3350 pred=0.4374 fin=3.652 | x=1e+08: act=0.3388 pred=0.4382 fin=3.749 |
+  prime ideal (p=2, w=1)       |A|= 18 kappa=0.5000 mu=0.5010 mu/kappa= 1.002 | x=1e+06: act=0.5152 pred=0.5152 fin=1.000 | x=1e+07: act=0.5126 pred=0.5126 fin=1.000 | x=1e+08: act=0.5107 pred=0.5107 fin=1.000 |
+  prime ideal (p=3, w=1)       |A|= 12 kappa=0.3333 mu=0.3333 mu/kappa= 1.000 | x=1e+06: act=0.3500 pred=0.3500 fin=1.000 | x=1e+07: act=0.3470 pred=0.3470 fin=1.000 | x=1e+08: act=0.3449 pred=0.3449 fin=1.000 |
+  prime ideal (p=3, w=2)       |A|= 12 kappa=0.3333 mu=0.3333 mu/kappa= 1.000 | x=1e+06: act=0.3500 pred=0.3500 fin=1.000 | x=1e+07: act=0.3470 pred=0.3470 fin=1.000 | x=1e+08: act=0.3449 pred=0.3449 fin=1.000 |
+  random 3 classes             |A|=  3 kappa=0.0833 mu=0.1949 mu/kappa= 2.339 | x=1e+06: act=0.2005 pred=0.2005 fin=2.138 | x=1e+07: act=0.1993 pred=0.1993 fin=2.173 | x=1e+08: act=0.1985 pred=0.1985 fin=2.197 |
+  random 6 classes             |A|=  6 kappa=0.1667 mu=0.9441 mu/kappa= 5.665 | x=1e+06: act=0.8865 pred=0.9396 fin=4.899 | x=1e+07: act=0.8891 pred=0.9404 fin=4.988 | x=1e+08: act=0.8913 pred=0.9410 fin=5.051 |
+  random 2 classes             |A|=  2 kappa=0.0556 mu=0.0834 mu/kappa= 1.501 | x=1e+06: act=0.0790 pred=0.0926 fin=1.235 | x=1e+07: act=0.0779 pred=0.0907 fin=1.252 | x=1e+08: act=0.0773 pred=0.0895 fin=1.265 |
+  all classes                  |A|= 36 kappa=1.0000 mu=1.0000 mu/kappa= 1.000 | x=1e+06: act=1.0000 pred=1.0000 fin=1.000 | x=1e+07: act=1.0000 pred=1.0000 fin=1.000 | x=1e+08: act=1.0000 pred=1.0000 fin=1.000 |

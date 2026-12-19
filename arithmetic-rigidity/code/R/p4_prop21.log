@@ -1,0 +1,7 @@
+Z[w], p=2 inert        split=False: sets checked 15, violations f<kappa 0, equality-case mismatches 0, min f/kappa over non-ideal-cosets 1.3333
+Z[i], p=3 inert        split=False: sets checked 511, violations f<kappa 0, equality-case mismatches 0, min f/kappa over non-ideal-cosets 1.1250
+Z[sqrt-2], p=3 split   split=True: sets checked 511, violations f<kappa 0, equality-case mismatches 0, min f/kappa over non-ideal-cosets 1.1250
+Z[w], p=5 inert        split=False: sets checked 42877, violations f<kappa 0, equality-case mismatches 0, min f/kappa over non-ideal-cosets 1.0417
+Z[i], p=5 split        split=True: sets checked 42877, violations f<kappa 0, equality-case mismatches 0, min f/kappa over non-ideal-cosets 1.0417
+Z[i], p=7 inert        split=False: sets checked 59833, violations f<kappa 0, equality-case mismatches 0, min f/kappa over non-ideal-cosets 1.0208
+Z[w], p=7 split        split=True: sets checked 59833, violations f<kappa 0, equality-case mismatches 0, min f/kappa over non-ideal-cosets 1.0208
