@@ -1,0 +1,21 @@
+D=-39 X=1000000 w=2 h=4 forms=[(1, 1, 10), (2, -1, 5), (2, 1, 5), (3, 3, 4)] |Cl[2]|=2 |G|=|Cl^2|=2
+(G) form (1, 1, 10): 127599 values; min r/(w 2^omega_split) = 0.50000 at n=4 (r=2, omega=1); bound 2^-|G|^2 = 6.25e-02; Lemma G holds: True
+(G) form (2, -1, 5): 148703 values; min r/(w 2^omega_split) = 0.50000 at n=2 (r=2, omega=1); bound 2^-|G|^2 = 6.25e-02; Lemma G holds: True
+(G) form (2, 1, 5): 148703 values; min r/(w 2^omega_split) = 0.50000 at n=2 (r=2, omega=1); bound 2^-|G|^2 = 6.25e-02; Lemma G holds: True
+(G) form (3, 3, 4): 127560 values; min r/(w 2^omega_split) = 0.50000 at n=10 (r=4, omega=2); bound 2^-|G|^2 = 6.25e-02; Lemma G holds: True
+(W+) m=4429 r_f0(m)=8 form (1, 1, 10): 49 values n2, identity fails for 0
+(W+) m=4429 r_f0(m)=8 form (2, -1, 5): 56 values n2, identity fails for 0
+(W+) m=4429 r_f0(m)=8 form (2, 1, 5): 56 values n2, identity fails for 0
+(W+) m=4429 r_f0(m)=8 form (3, 3, 4): 49 values n2, identity fails for 0
+(W+) m=38503 r_f0(m)=8 form (1, 1, 10): 8 values n2, identity fails for 0
+(W+) m=38503 r_f0(m)=8 form (2, -1, 5): 9 values n2, identity fails for 0
+(W+) m=38503 r_f0(m)=8 form (2, 1, 5): 9 values n2, identity fails for 0
+(W+) m=38503 r_f0(m)=8 form (3, 3, 4): 8 values n2, identity fails for 0
+(W-) m=55 r_f0(m)=4 form (1, 1, 10): 1799 values n2, identity fails for 1282
+(W-) m=55 r_f0(m)=4 form (2, -1, 5): 2290 values n2, identity fails for 2290
+(W-) m=55 r_f0(m)=4 form (2, 1, 5): 2290 values n2, identity fails for 2290
+(W-) m=55 r_f0(m)=4 form (3, 3, 4): 1792 values n2, identity fails for 1282
+(W-) m=5 r_f0(m)=0 form (1, 1, 10): 20363 values n2, identity fails for 0
+(W-) m=5 r_f0(m)=0 form (2, -1, 5): 25007 values n2, identity fails for 0
+(W-) m=5 r_f0(m)=0 form (2, 1, 5): 25007 values n2, identity fails for 0
+(W-) m=5 r_f0(m)=0 form (3, 3, 4): 20345 values n2, identity fails for 0

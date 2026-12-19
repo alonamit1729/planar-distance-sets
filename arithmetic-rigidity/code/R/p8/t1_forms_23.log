@@ -1,0 +1,22 @@
+D=-23 X=2000000 w=2 h=3 forms=[(1, 1, 6), (2, -1, 3), (2, 1, 3)] |Cl[2]|=1 |G|=|Cl^2|=3
+(G) form (1, 1, 6): 354686 values; min r/(w 2^omega_split) = 0.25000 at n=78 (r=4, omega=3); bound 2^-|G|^2 = 1.95e-03; Lemma G holds: True
+(G) form (2, -1, 3): 430370 values; min r/(w 2^omega_split) = 0.25000 at n=6 (r=2, omega=2); bound 2^-|G|^2 = 1.95e-03; Lemma G holds: True
+(G) form (2, 1, 3): 430370 values; min r/(w 2^omega_split) = 0.25000 at n=6 (r=2, omega=2); bound 2^-|G|^2 = 1.95e-03; Lemma G holds: True
+(W+) m=5959 r_f0(m)=8 form (1, 1, 6): 95 values n2, identity fails for 0
+(W+) m=5959 r_f0(m)=8 form (2, -1, 3): 116 values n2, identity fails for 0
+(W+) m=5959 r_f0(m)=8 form (2, 1, 3): 116 values n2, identity fails for 0
+(W+) m=37241 r_f0(m)=8 form (1, 1, 6): 19 values n2, identity fails for 0
+(W+) m=37241 r_f0(m)=8 form (2, -1, 3): 24 values n2, identity fails for 0
+(W+) m=37241 r_f0(m)=8 form (2, 1, 3): 24 values n2, identity fails for 0
+(W-) m=377 r_f0(m)=4 form (1, 1, 6): 1034 values n2, identity fails for 888
+(W-) m=377 r_f0(m)=4 form (2, -1, 3): 1293 values n2, identity fails for 1293
+(W-) m=377 r_f0(m)=4 form (2, 1, 3): 1293 values n2, identity fails for 1293
+(W-) m=13 r_f0(m)=0 form (1, 1, 6): 26846 values n2, identity fails for 23825
+(W-) m=13 r_f0(m)=0 form (2, -1, 3): 33241 values n2, identity fails for 33241
+(W-) m=13 r_f0(m)=0 form (2, 1, 3): 33241 values n2, identity fails for 33241
+(P) D=-23, nu=4m, m odd: fraction of Phi_nu with pattern (1,1) at 2 (= r(m)/r(4m)); Prop. F_CM predicts 1/3 for typical nu
+   k=0 non-principal split primes | m:   14169 values; mean 0.6840, min 0.0000, max 1.0000, mean |f-1/3| = 0.5074
+   k=1 non-principal split primes | m:   33494 values; mean 0.1567, min 0.0000, max 0.5000, mean |f-1/3| = 0.2534
+   k=2 non-principal split primes | m:   11019 values; mean 0.4257, min 0.2500, max 0.5000, mean |f-1/3| = 0.1279
+   k=3 non-principal split primes | m:     664 values; mean 0.2775, min 0.2500, max 0.3750, mean |f-1/3| = 0.0709
+   k=4 non-principal split primes | m:       1 values; mean 0.3750, min 0.3750, max 0.3750, mean |f-1/3| = 0.0417

@@ -199,3 +199,25 @@ beats 0.7045 (or 1).
     D(P) <= c n/sqrt(log 2n), c < c0 min(theta, kappa_0) (0.8757 with the campaign's readings), is
     similar to a subset of the triangular lattice. Given Price only: K(P) = Q(sqrt-3) or K(P) is not CM.
     **Non-CM fields are the remaining hole** (NC-A, NC-F, E_nc, NC-C), or show bounded boxes force CM.
+- 19 Dec 04:05 UTC. **Phase 8 done** (notes: `journal/R-phase8-general-fields-audit.md`, `journal/N-phase8-non-cm.md`,
+  `journal/L-phase8-literature.md`; draft `paper/dense-subsets.tex`, 40 pages = Document 3).
+  - Audit of D7: no error changing a statement. Proved, audited once: Lemmas 2.1, 2.2, G, 2.4, 8.1; the
+    Conditional Main Theorem as an implication; Theorem E_CM and Lemma R_CM (with fix F1: sieve
+    dimension 2 and V_Q >= c (log z)^(-2), not 2g; given a fundamental lemma for prime ideals, an
+    unchecked citation); Prop. F_CM, Lemma T_CM. **MS_CM stays a proof draft** (Prop. N_CM and Steps 0,
+    1, 3 of §6 are not written out for g >= 2). State the corollary with c < c0 min(theta, 0.9730).
+  - Non-CM (N): R1 FAILED (the manuscript treats all signatures; non-CM boxes have D <= C n/sqrt(log n),
+    so only constants decide). m_K formulas; min m_K over non-CM quartics = 1.3780 (d_K = -507), over
+    non-CM sextics = 1.1549 (d_K = -22707) [computed, certified; tails analytic, one 7% margin resting
+    on an unre-derived residue bound]. Degree >= 8: open (NC-C). MS_nc (dense subsets of non-CM model
+    sets) not written. Best statement: Price + MS_CM + MS_nc => K(P) = Q(sqrt-3) or K(P) non-CM of
+    degree >= 8 with m_K < 0.973 (none known). Note: `gp -q file` needs `< /dev/null`.
+  - Literature (L): must cite, not claim: Balaji et al. arXiv:1911.11688 (disc asymptotics for both
+    lattices; conjecture f(n) ~ 0.7045 n/sqrt(log n)); Moree–Osburn 2006 (c_K = (4/pi) E for imaginary
+    quadratic K; hexagonal lattice minimal); Kemnitz (characteristic of integral point sets). No prior
+    statement found for: sharp constant for dense subsets (closest Croot–Mao–Pohoata–Sheffer–Yip
+    arXiv:2606.17487), norm Kneser, model-set distances for g >= 2, "few distances implies number field".
+    Open risk: Odoni, J. Number Theory 10 (1978) 324-333 unread. Erdős–Fishburn Conjecture 1: some
+    optimal set in the triangular lattice for k >= 3, all for k >= 7.
+  - Document 3 writer fixed four journal slips (Z[omega] witness 1+3M+M omega; a norm constant; diagonal
+    constant 1/10; support of H_k) and re-proved LG(b) by another route (unaudited).

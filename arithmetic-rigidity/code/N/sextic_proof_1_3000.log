@@ -1,0 +1,4 @@
+[0;31m  ***   Warning: new stack size = 2000000000 (1907.349 Mbytes).[0m
+dF=-87 Xp=93.06 lmin=1.4129  K=F(sqrt(-3)) w=6 m_K=1.1548 dK=-22707 x^6 - x^5 + 4*x^4 - 4*x^3 + 5*x^2 - 3*x + 1
+dF=-108 Xp=80.16 lmin=1.7170  K=F(sqrt(-3)) w=6 m_K=1.1651 dK=-34992 x^6 - 3*x^5 + 5*x^3 - 3*x + 1
+# range [1,3000]: 419 complex cubic fields; 402 pass test A; 17 need exact values (34 sextic fields computed); smallest exact m_K = 1.1548 (dF=-87, dK=-22707)

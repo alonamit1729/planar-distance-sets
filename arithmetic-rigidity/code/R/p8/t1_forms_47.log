@@ -1,0 +1,26 @@
+D=-47 X=1000000 w=2 h=5 forms=[(1, 1, 12), (2, -1, 6), (2, 1, 6), (3, -1, 4), (3, 1, 4)] |Cl[2]|=1 |G|=|Cl^2|=5
+(G) form (1, 1, 12): 153246 values; min r/(w 2^omega_split) = 0.12500 at n=2226 (r=4, omega=4); bound 2^-|G|^2 = 2.98e-08; Lemma G holds: True
+(G) form (2, -1, 6): 198320 values; min r/(w 2^omega_split) = 0.06250 at n=43778 (r=2, omega=4); bound 2^-|G|^2 = 2.98e-08; Lemma G holds: True
+(G) form (2, 1, 6): 198320 values; min r/(w 2^omega_split) = 0.06250 at n=43778 (r=2, omega=4); bound 2^-|G|^2 = 2.98e-08; Lemma G holds: True
+(G) form (3, -1, 4): 203386 values; min r/(w 2^omega_split) = 0.06250 at n=133977 (r=2, omega=4); bound 2^-|G|^2 = 2.98e-08; Lemma G holds: True
+(G) form (3, 1, 4): 203386 values; min r/(w 2^omega_split) = 0.06250 at n=133977 (r=2, omega=4); bound 2^-|G|^2 = 2.98e-08; Lemma G holds: True
+(W+) m=15853 r_f0(m)=8 form (1, 1, 12): 19 values n2, identity fails for 0
+(W+) m=15853 r_f0(m)=8 form (2, -1, 6): 25 values n2, identity fails for 0
+(W+) m=15853 r_f0(m)=8 form (2, 1, 6): 25 values n2, identity fails for 0
+(W+) m=15853 r_f0(m)=8 form (3, -1, 4): 23 values n2, identity fails for 0
+(W+) m=15853 r_f0(m)=8 form (3, 1, 4): 23 values n2, identity fails for 0
+(W+) m=95939 r_f0(m)=8 form (1, 1, 12): 3 values n2, identity fails for 0
+(W+) m=95939 r_f0(m)=8 form (2, -1, 6): 5 values n2, identity fails for 0
+(W+) m=95939 r_f0(m)=8 form (2, 1, 6): 5 values n2, identity fails for 0
+(W+) m=95939 r_f0(m)=8 form (3, -1, 4): 4 values n2, identity fails for 0
+(W+) m=95939 r_f0(m)=8 form (3, 1, 4): 4 values n2, identity fails for 0
+(W-) m=119 r_f0(m)=0 form (1, 1, 12): 1123 values n2, identity fails for 999
+(W-) m=119 r_f0(m)=0 form (2, -1, 6): 1519 values n2, identity fails for 1519
+(W-) m=119 r_f0(m)=0 form (2, 1, 6): 1519 values n2, identity fails for 1519
+(W-) m=119 r_f0(m)=0 form (3, -1, 4): 1562 values n2, identity fails for 1562
+(W-) m=119 r_f0(m)=0 form (3, 1, 4): 1562 values n2, identity fails for 1562
+(W-) m=7 r_f0(m)=0 form (1, 1, 12): 18683 values n2, identity fails for 14531
+(W-) m=7 r_f0(m)=0 form (2, -1, 6): 25024 values n2, identity fails for 20933
+(W-) m=7 r_f0(m)=0 form (2, 1, 6): 25024 values n2, identity fails for 20933
+(W-) m=7 r_f0(m)=0 form (3, -1, 4): 25393 values n2, identity fails for 25393
+(W-) m=7 r_f0(m)=0 form (3, 1, 4): 25393 values n2, identity fails for 25393

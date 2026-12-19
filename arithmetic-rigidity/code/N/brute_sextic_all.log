@@ -1,0 +1,8 @@
+[0;31m  ***   Warning: new stack size = 3500000000 (3337.860 Mbytes).[0m
+unit 1: |sigma_j(eps/tau eps)| = [0.5107944087979026823, 1.9577348200685825359, 1.0000000000000000000]
+unit 2: |sigma_j(eps/tau eps)| = [0.5107944087979026823, 1.9577348200685825359, 1.0000000000000000000]
+R=2.00 Lam2=2.20 n=111  N_all=770  N_all*sqrt(log n)/n = 15.0542   D2=458 D2*sqrt(log n)/n=8.9543  (filled fraction 0.595)
+R=2.00 Lam2=4.50 n=111  N_all=770  N_all*sqrt(log n)/n = 15.0542   D2=458 D2*sqrt(log n)/n=8.9543  (filled fraction 0.595)
+R=2.60 Lam2=2.20 n=565  N_all=3308  N_all*sqrt(log n)/n = 14.7385   D2=1967 D2*sqrt(log n)/n=8.7638  (filled fraction 0.595)
+R=3.20 Lam2=2.20 n=1789  N_all=10683  N_all*sqrt(log n)/n = 16.3421   D2=6428 D2*sqrt(log n)/n=9.8331  (filled fraction 0.602)
+R=3.80 Lam2=2.20 n=4969  N_all=28428  N_all*sqrt(log n)/n = 16.6904   D2=17170 D2*sqrt(log n)/n=10.0807  (filled fraction 0.604)

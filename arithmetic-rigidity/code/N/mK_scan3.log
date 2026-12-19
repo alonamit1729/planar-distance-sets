@@ -1,0 +1,11 @@
+[0;31m  ***   Warning: new stack size = 1500000000 (1430.511 Mbytes).[0m
+# complex cubic fields: 483
+m=3  m_K=1.1652 dF=-108 dK=-34992 r=1 hK=1 hF=1 RK=1.815 RF=1.347 w=6 E=2.121  x^6 - 3*x^5 + 5*x^3 - 3*x + 1
+m=3  m_K=1.3653 dF=-216 dK=-139968 r=1 hK=1 hF=1 RK=4.933 RF=3.024 w=6 E=2.698  x^6 - 3*x^5 + 3*x^3 + 6*x^2 - 9*x + 3
+m=3  m_K=1.1549 dF=-87 dK=-22707 r=1 hK=1 hF=1 RK=1.256 RF=0.935 w=6 E=1.800  x^6 - x^5 + 4*x^4 - 4*x^3 + 5*x^2 - 3*x + 1
+# min over F for K=F(sqrt(-1)): m_K=1.5044506039620983095 dF=-116 pol=x^6 - 2*x^5 + x^4 - 4*x^3 + 9*x^2 - 8*x + 4
+# min over F for K=F(sqrt(-2)): m_K=2.147802126063927469 dF=-104 pol=x^6 - 2*x^5 + x^4 + 2*x^3 - 3*x^2 + 2
+# min over F for K=F(sqrt(-3)): m_K=1.1549092958515964870 dF=-87 pol=x^6 - x^5 + 4*x^4 - 4*x^3 + 5*x^2 - 3*x + 1
+# min over F for K=F(sqrt(-7)): m_K=2.450667843096992102 dF=-140 pol=x^6 - x^5 - x^4 - x^3 + 2*x + 2
+# min over F for K=F(sqrt(-11)): m_K=1.5098794922387426910 dF=-44 pol=x^6 - x^5 + 2*x^4 - 3*x^3 + 2*x^2 - x + 1
+# min over F for K=F(sqrt(-15)): m_K=2.288378988886537787 dF=-135 pol=x^6 - 3*x^5 + 3*x^4 - x^3 + 3*x^2 - 3*x + 1
