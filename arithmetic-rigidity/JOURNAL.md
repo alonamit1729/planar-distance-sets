@@ -324,3 +324,15 @@ referee report by ChatGPT on the four drafts (text in `sources/chatgpt-referee-r
 - The stand-alone drafts in `paper/` are superseded by the Hexagon paper and were NOT
   updated with these corrections.
 - Package: `hexagon/arithmetic-rigidity-v1-hexagon.zip`, `hexagon/hexagon-metadata.txt`.
+
+## Phase 22 (19 Dec, 11:40 to 12:10 UTC): Hexagon compile fix, Lean started
+
+- Hexagon's compiler (TeX Live 2025) reported "Infinite glue shrinkage" on the first pass at
+  both `longtable`s; not reproducible with TeX Live 2023 here. The two tables fit on a page,
+  so `preamble.tex` now sets `longtable` as an ordinary `tabular`. ZIP rebuilt; three passes
+  clean. (Log lines wrap at 79 columns: grep for `Infinit`, not for the whole phrase.)
+- PR 3 merged to main by request of Alon.
+- `lean/`: Lean 4.37.1 + Mathlib v4.37.1 (toolchain from the GitHub release; hosts
+  `cache.mathlib.org` allowed by Alon). The deductions of Theorem D and Corollary E from
+  the inputs are machine-checked; Price, Goel and the paper's long proofs are `sorry` with
+  tags; see `lean/README.md`.

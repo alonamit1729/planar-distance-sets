@@ -7,7 +7,12 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[width=160mm,height=240mm,centering]{geometry}
 \usepackage{enumitem}
-\usepackage{longtable,booktabs,array}
+\usepackage{booktabs,array}
+% The two tables that the source papers set with longtable fit on one page each. Hexagon's
+% compiler (TeX Live 2025) reports "Infinite glue shrinkage" for longtable on the first
+% pass, so they are set as ordinary tabulars.
+\newenvironment{longtable}[1]{\begin{center}\begin{tabular}{#1}}{\end{tabular}\end{center}}
+\def\endhead{}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
 
