@@ -1,5 +1,5 @@
 /-
-The statements that the Lean development takes as inputs. Each is a `Prop`; the three
+The statements that the Lean development takes as inputs. Each is a `Prop`; the
 theorems at the end of the file assert them with `sorry`, tagged by where the proof is:
 
 * `GOEL`  : Theorem 6.1 of D. Goel, Hexagon 2612.04101v1 (rests on Price's manuscript,
@@ -41,10 +41,6 @@ for every `η > 0` and all large `k` there is a set with exactly `k` distances a
 def ExactKConstruction : Prop :=
   ∀ η : ℝ, 0 < η → ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∃ Q : Finset ℂ, D Q = k ∧
     (1 / cTri - η) * k * Real.sqrt (Real.log k) ≤ Q.card
-
-/-- GOEL: Theorem 6.1 of Goel's manuscript. Not proved here. -/
-theorem goel_structure_theorem : GoelHypothesis := by
-  sorry
 
 /-- PAPER: Theorems A and B (Parts II to IV, and Section 4 of Part I). Not formalized. -/
 theorem paper_dense_subsets_and_gap : ∃ κ : CField → ℝ, DenseSubsetBound κ ∧ Gap κ := by
