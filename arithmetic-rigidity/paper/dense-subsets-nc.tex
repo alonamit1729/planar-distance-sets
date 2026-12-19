@@ -25,7 +25,7 @@
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\T}{\mathbb T}
-\newcommand{\E}{\mathbb E}
+\newcommand{\E}{\operatorname{\mathsf{Ex}}}
 \newcommand{\cO}{\mathcal O}
 \newcommand{\cN}{\mathcal N}
 \newcommand{\cQ}{\mathcal Q}
@@ -117,10 +117,20 @@ complex places and by local type at finite places. Steps that are word for word 
 of \cite{DSCM} are cited by number. The proof rests on classical theorems (Hecke,
 Delange, Hasse) whose statements are quoted from memory. Unlike the CM case, $m_K$ is
 not the constant of the full model set, which is $4^l16^sm_K$; a diamond-shaped window
-shows that the sharp constant for dense subsets lies in $[m_K,2^l6^sm_K]$. With the
-known lower bounds for $m_K$ the theorem establishes the hypothesis
-$\mathrm{MS}^*(K,\kappa)$ of \cite{QR} with $\kappa=0.9730$ for every quartic field that
-is not CM and for every field with $l\ge1$ and $e\ge3s+3$.
+shows that the sharp constant for dense subsets lies in $[m_K,2^l6^sm_K]$. With
+lower bounds for $m_K$ taken from \cite{QR} and from notes in the repository of this
+project \textup{(}audited once; they rely on computer certificates and on lists of number
+fields\textup{)}, the theorem gives the hypothesis $\mathrm{MS}^*(K,\kappa)$ of \cite{QR}
+with $\kappa=0.9730$ for every field that is not CM and has $F$ totally real, and for
+the fields with $l\ge1$, $s\ge1$ and $e\ge2.068\,s+2.20$; the fields that remain are listed
+in Corollary~\ref{cor:MSstar}.\footnote{Status on 19 December 2026. The paper was read
+by two independent referee sessions (AI agents), one for Sections 1 to 5 and one for
+Sections 6 to 12. They found no error. Their probabilities: Theorem~\ref{thm:main} true
+as stated $0.93$; Sections 6 to 12 a complete proof, given Sections 3 to 5 and the cited
+lemmas of \cite{DSCM}, $0.88$; Theorem~\ref{thm:EQ} true as stated $0.97$, and its proof
+complete given the classical theorems $0.92$. The classical theorems (Hecke, Delange,
+Hasse) are still to be checked at a source. No human has read the paper. Details are in
+Section~\ref{sub:status}.}
 \end{abstract}
 
 \tableofcontents
@@ -247,30 +257,52 @@ $S\subseteq M(\fa,R)$ with $|S|\ge\max(n_1,\delta'x(R)/N\fa)$ have
 $D(S)\ge\kappa|S|/\sqrt{\log|S|}$.
 
 \begin{corollary}[$\mathrm{MS}^*$ for fields that are not CM]\label{cor:MSstar}
-Let $K_0\subset\C$ be stable under complex conjugation and not real.
+Let $K_0\subset\C$ be stable under complex conjugation, not real and not CM, of signature
+$(e,l,s)$, and let $w_{K_0}$ be the number of roots of unity of $K_0$. The bounds for
+$m_{K_0}$ used in \textup{(b)}, \textup{(c)}, \textup{(d)} are statements of the note
+\texttt{journal/N-phase13-remaining-signatures.md} in the repository of this project, audited in
+\texttt{journal/R-phase14-signatures-audit.md}; they are not published results.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
 \item $\mathrm{MS}^*(K_0,\kappa)$ holds for every $\kappa<m_{K_0}$.
-\item $\mathrm{MS}^*(K_0,0.9730)$ holds for every $K_0$ of degree $4$ that is not CM
-\textup{(}signature $(1,1,0)$\textup{)}, given the bound $m_{K_0}\ge1.3780$ of
-\cite[Statement~12.3(a)]{QR}.
-\item $\mathrm{MS}^*(K_0,0.9730)$ holds for every $K_0$ with $l\ge1$ and $e\ge3s+3$, in
-every degree, and for every $K_0$ with $s=0$ and $(e=2,\ l\ge9)$ or $(e=1,\ l\ge14)$,
-given the bound $m_{K_0}\ge0.983$ of \cite[Theorem~12.4]{QR} for these signatures.
-\item For $K_0$ of degree $6$ that is not CM \textup{(}signatures $(2,1,0)$, $(1,2,0)$,
-$(1,0,1)$\textup{)} the same would follow from the bound $m_{K_0}\ge1.1549$ claimed in
-\cite[Statement~12.3(b)]{QR}. That bound has not been reviewed, and we do not claim
-\textup{(d)} as established.
-\item For fields that are not CM, of degree at least $8$, outside the signatures of
-\textup{(c)}, only \textup{(a)} is known: no lower bound for $m_{K_0}$ is available.
+\item \textup{($F$ totally real.)} $\mathrm{MS}^*(K_0,0.9730)$ holds for every $K_0$
+with $s=0$, in every degree, given Theorem~13.A of the note: $m_{K_0}\ge0.973$ for every
+such field. This contains the quartic fields that are not CM \textup{(}signature
+$(1,1,0)$\textup{)}, for which $m_{K_0}\ge1.3780$ by \cite[Statement~12.3(a)]{QR}.
+\item \textup{($l\ge1$ and $s\ge1$.)} $\mathrm{MS}^*(K_0,0.9730)$ holds for every $K_0$
+with $l\ge1$ and $e\ge2.068\,s+2.20$, given Theorem~13b.1 of the note: for $l\ge1$,
+\[
+   m_{K_0}^2\ \ge\ 0.1344\cdot2.4317^{\,e}\cdot0.15925^{\,s}.
+\]
+\item \textup{($l=0$ and $s=1$.)} $\mathrm{MS}^*(K_0,0.9730)$ holds for every $K_0$ with
+$l=0$, $s=1$ and: $e\ge5$; or $e=4$ and $w_{K_0}\ne18$; or $e=3$ and $w_{K_0}=2$; given
+Proposition~13b.4 of the note.
+\item \textup{(Not covered.)} For the following fields only \textup{(a)} is known, and
+no bound $m_{K_0}\ge0.973$ is established:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+\item $l\ge1$, $s\ge1$ and $e<2.068\,s+2.20$ \textup{(}for $s=1,2,3$: $e\le4$, $e\le6$,
+$e\le8$\textup{)};
+\item $l=0$, $s=1$ and: $e=1$ \textup{(}degree $6$, signature $(1,0,1)$\textup{)}; or
+$e=2$ \textup{(}degree $8$\textup{)}; or $e=3$ and $w_{K_0}\in\{4,6\}$; or $e=4$ and
+$w_{K_0}=18$;
+\item $l=0$ and $s\ge2$, for every $e$.
+\end{enumerate}
 \end{enumerate}
 \end{corollary}
 
 So the fields that are not CM for which $\mathrm{MS}^*(K_0,\kappa)$ with some
-$\kappa\ge0.9730$ is established by this paper are exactly those in (b) and (c),
-subject to the status of the two cited bounds for $m_K$ (Section~\ref{sub:status}).
+$\kappa\ge0.9730$ is established by this paper are exactly those in (b), (c) and (d),
+subject to the status of the cited bounds for $m_K$ (Section~\ref{sub:status}), and the
+fields for which it is not established are exactly those in (e). The note contains
+further statements that would shorten the list (e) and that we do not use, because the
+audit did not recheck them: an exact evaluation of the bound of its Theorem~13b.1, which
+for $s=1$ leaves only $e=1$, $l\le19$; $e=2$, $l\le14$; $e=3$, $l\le9$; $e=4$, $l\le3$ in
+(e)(i); and a bound for $l=0$, $s\ge2$ when $e\ge1.78\,s+0.63\log s!+O(1)$ with an
+unspecified constant. For the signature $(1,0,1)$ a bound $m_{K_0}\ge1.1549$ is claimed in
+\cite[Statement~12.3(b)]{QR}; it has not been reviewed.
 The number $0.9730$ is $c_{\Q(i)}$, the constant that \cite{DSCM} gives uniformly for CM
 fields other than $\Q(\sqrt{-3})$; the conditional main theorem \cite[Theorem~11.1]{QR}
-needs only $\kappa>0.783$.
+needs only $\kappa>0.783$, and for that threshold the same statements of the note cover
+in addition $l\ge1$ with $e\ge2.068\,s+1.71$, and $l=0$, $s=1$, $e=4$ with $w_{K_0}=18$.
 
 \subsection{What is new compared with the CM case}\label{sub:new}
 
@@ -348,17 +380,42 @@ it is stated, in Section~\ref{sub:cited}.} No proof here depends on a theorem nu
 being right.
 
 \paragraph{Cited bounds for $m_K$, not part of this paper.}
+None of these is a published result; all are statements of notes in the repository of
+this project.
 \cite[Statement~12.3(a)]{QR} ($m_K\ge1.3780$ for quartic fields that are not CM): proved
 in notes with a finite computation, checked by one independent reader.
-\cite[Theorem~12.4]{QR} ($m_K\ge0.983$ for $l\ge1$, $e\ge3s+3$): proved in notes,
-audited once. \cite[Statement~12.3(b)]{QR} (sextic fields, $1.1549$): a claim, not
-reviewed.
+\cite[Theorem~12.4]{QR} ($m_K\ge0.983$ for $l\ge1$, $e\ge3s+3$, and for $s=0$ with
+$e=2$, $l\ge9$ or $e=1$, $l\ge14$): proved in notes, audited once.
+The note \texttt{journal/N-phase13-remaining-signatures.md} treats the remaining signatures; it was audited once, by an
+independent session (\texttt{journal/R-phase14-signatures-audit.md}), which found no error that changes a result and
+gave the following probabilities.
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Theorem~13.A ($m_K\ge0.973$, that is $m_K^2\ge0.9467$, for every field that is not
+CM with $F$ totally real): probability $0.88$. It is proved given two statements of the
+earlier notes \texttt{journal/N-phase9-non-cm.md} (its (2.3) and Lemma~9.5, audited in
+\texttt{journal/R-phase10-non-cm-audit.md}), \cite[Statement~12.3(a)]{QR} for the
+signature $(1,1,0)$, and computations: $26$ certificates for auxiliary functions (proved
+again by the audit in interval arithmetic), and complete lists of totally real cubic and
+quartic fields of small discriminant (from PARI's \texttt{nflist}), of totally real
+quintic fields with $d_F\le8\cdot10^6$ and of totally real sextic fields with
+$d_F\le1.5\cdot10^7$ (searches based on Hunter's theorem, which is stated from memory,
+with a pruning step in floating-point arithmetic; the audit reproduced the lists). The
+smallest margins are $1\%$ to $3\%$, in the signatures $(e,l)=(1,5)$, $(2,2)$, $(1,4)$.
+\item Theorem~13b.1 ($m_K^2\ge0.1344\cdot2.4317^e\cdot0.15925^s$ for $l\ge1$):
+probability $0.96$; it is given the same two statements of the earlier notes.
+\item Proposition~13b.4 ($l=0$, $s=1$): probability $0.90$; it is given tables of small
+Mahler measures (Boyd) and Voutier's lower bound for the Mahler measure, both stated from
+memory by the writer and by the auditor.
+\end{itemize}
+\cite[Statement~12.3(b)]{QR} (sextic fields, $1.1549$) is a claim that has not been
+reviewed; for the signatures $(2,1,0)$ and $(1,2,0)$ it is no longer needed (they are
+covered by Theorem~13.A, without it), and for $(1,0,1)$ nothing else is available.
 
 \paragraph{Open.} The value of $\kappa^{\rm sub}_K$ in $[m_K,2^l6^sm_K]$ and the best
 constants $\vk_{\rm L}$, $\vk_{\rm C}$ for two sets (Remark~\ref{rem:sharp}); any rate or
 effective
 $n_1$; windows that are not boxes; orders that are not maximal; a lower bound for $m_K$
-in degree at least $8$ outside the signatures of Corollary~\ref{cor:MSstar}(c).
+for the fields of Corollary~\ref{cor:MSstar}(e).
 
 \paragraph{How this paper was produced.} It was written by an AI agent in two sittings
 (the first was interrupted after Section~\ref{sec:sieve}; the second reread
@@ -367,8 +424,37 @@ from the campaign's notes \texttt{journal/N-phase12-ms-nc-dense.md} (the proof o
 Theorem~\ref{thm:main} conditional on an unwritten input) and
 \texttt{journal/N-phase11-ms-nc.md} with its audit
 \texttt{journal/R-phase12-nc-audit.md}. Section~\ref{sec:EQ} (the former input) is new.
-The paper has not yet been read by a second agent or by a human.
 Section~\ref{sec:referee} lists where a referee should look first.
+
+\paragraph{Review.} On 19 December 2026 the paper was read line by line by two
+independent referee sessions (AI agents that took no part in writing it). The first read
+Sections 1 to 5 and the parts of \cite{DSCM} that are transferred there
+(\texttt{journal/R-phase14-nc-paper-audit-A.md}); the second read Sections 6 to 12,
+taking Sections 3 to 5 and the cited lemmas of \cite{DSCM} as given
+(\texttt{journal/R-phase14-nc-paper-audit-B.md}). Neither found an error or a gap. Both
+asked for small corrections (wording, the hypothesis $g(1)\ne0$ in (D), the value of
+$x_1$ in Lemma~\ref{lem:count}, a cap on $\eps$ in Proposition~\ref{prop:limit},
+notation); these are made in this version and are listed in
+\texttt{journal/W-phase15-nc-paper-fixes.md}. The second referee also tried to construct
+a dense subset with fewer distances than the theorem allows, and found none
+(Section~\ref{sub:numerics}). The referees' probabilities are:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Theorem~\ref{thm:EQ} true as stated: $0.97$; Section~\ref{sec:EQ} a complete proof
+of it, given the classical theorems (H), (D), (N), (P), (WA), (SW): $0.92$;
+\item Lemma~\ref{lem:R} correct: $0.95$; Lemmas~\ref{lem:fibre}, \ref{lem:reduced},
+\ref{lem:count} and \ref{lem:X} correct: $0.96$;
+\item Theorem~\ref{thm:main} true as stated: $0.93$; Sections 6 to 12 a complete proof,
+given Sections 3 to 5 and the cited lemmas of \cite{DSCM}: $0.88$;
+\item Corollary~\ref{cor:MSstar}, in the form it had when they read it, follows from
+Theorem~\ref{thm:main} and the bounds cited there: $0.98$. The present parts (b) to (e)
+of the corollary were rewritten after the review and have not been read by a referee.
+\end{itemize}
+What the review did not do: the classical theorems (Hecke's theorem in the generality
+used here, Delange's theorem with an exponent that is not an integer and with an
+additional holomorphic term, Hasse's norm theorem) were again stated from memory and
+are \emph{still to be checked at a source}; Theorem~\ref{thm:EQ} was not tested
+numerically with $r=0$ and $s\ge1$ together, with $h_F>1$, or with a nontrivial group
+$\cG$. \emph{No human has read this paper.}
 
 \section{Notation, conventions and cited theorems}\label{sec:not}
 
@@ -376,7 +462,7 @@ Section~\ref{sec:referee} lists where a referee should look first.
 
 Norms of ideals written $N\fc$ without a subscript are absolute norms, for ideals of
 $K$ and of $F$; $N_{K/F}\fc$ is the relative norm of an ideal. $\mu_K$ is the group of
-roots of unity of $K$, $w=|\mu_K|$, $U=\cO_F^\times$, $h=h_F$ and $h_K$ are class
+roots of unity of $K$, $w_K=|\mu_K|$, $U=\cO_F^\times$, $h=h_F$ and $h_K$ are class
 numbers. Constants $C,c>0$ depend only on $K$ and $\fa$ unless indices say otherwise.
 
 \paragraph{The norm at infinity.} $\FR=F\otimes_\Q\R=\R^{e+l}\times\C^s$, with Lebesgue
@@ -515,16 +601,16 @@ Reducedness of $d/R$ depends on $R$.
 \begin{lemma}[Orbit count]\label{lem:orbit}
 There is $C'_\Lambda$, depending on $\Lambda$ only, with the following property. Let $Y$
 be radii and $w_0\in\KR$ such that $t=\bN(w_0/Y)$ has $t_\rho\ne0$ at every place $\rho$ that is
-not Euclidean. Then, with $w=|\mu_K|$,
+not Euclidean. Then, with $w_K=|\mu_K|$,
 \[
-  \#\bigl(w_0U^1\cap\sB(Y)\bigr)\ \le\ w\,C'_\Lambda\prod_{\rho\ \text{not Euclidean}}
+  \#\bigl(w_0U^1\cap\sB(Y)\bigr)\ \le\ w_K\,C'_\Lambda\prod_{\rho\ \text{not Euclidean}}
   \Bigl(1+\log^+\frac1{|t_\rho|}\Bigr),
 \]
 and the left side is $0$ if some $|t_\rho|>1$. In particular, for $c\ge1$, radii $R$,
 $\nu\in\cN_\fa$ with $t_R(\nu)\in\fT_{c^2}^{\eta_0}$:
 \begin{equation}\label{eq:Lc}
   \#\bigl(\Phi_\nu\cap\sB(cR)\bigr)\le L_c(\eta_0)\,r_*(\nu),\qquad
-  L_c(\eta_0):=w\,C'_\Lambda\bigl(1+\log(c^2/\eta_0)\bigr)^k .
+  L_c(\eta_0):=w_K\,C'_\Lambda\bigl(1+\log(c^2/\eta_0)\bigr)^k .
 \end{equation}
 \end{lemma}
 
@@ -534,7 +620,7 @@ $|w_{0,\sigma_\rho}||\sigma_\rho u|\le Y_{\sigma_\rho}$ and
 $|w_{0,\sigma'_\rho}||\sigma_\rho u|^{-1}\le Y_{\sigma'_\rho}$ confine $\pos(u)_\rho$ to an
 interval of length $\log(Y_{\sigma_\rho}Y_{\sigma'_\rho}/|\bN(w_0)_\rho|)=\log(1/|t_\rho|)$,
 empty if $|t_\rho|>1$. The number of points of the lattice $\Lambda$ in a box with sides
-$a_\rho\ge0$ is at most $C'_\Lambda\prod_\rho(1+a_\rho)$, and $\pos$ is $w$-to-one. For
+$a_\rho\ge0$ is at most $C'_\Lambda\prod_\rho(1+a_\rho)$, and $\pos$ is $w_K$-to-one. For
 \eqref{eq:Lc} apply this to each of the $r_*(\nu)$ orbits with $Y=cR$, for which
 $\bN(d/Y)=t_R(\nu)/c^2$.
 \end{proof}
@@ -552,7 +638,8 @@ to $\fm$, with $\omega_f$ a character of $(\cO/\fm)^\times$ and $\omega_\infty$ 
 continuous character of $(k_0\otimes\R)^\times$. No restriction is put on
 $\omega_\infty$: it may have factors $|x|^{iy}\sgn(x)^a$ at real places and
 $|z|^{iy}(z/|z|)^n$ at complex places. If $\omega$ is not of the form
-$\fc\mapsto N\fc^{\,it}$ on $I^\fm$, then $L(s,\omega)=\sum_{\fc}\omega(\fc)N\fc^{-s}$
+$\fc\mapsto N\fc^{\,it}$ on $I^\fm$, then $L(s,\omega)=\sum_{\fc}\omega(\fc)N\fc^{-s}$, the sum over the integral ideals $\fc$
+prime to $\fm$,
 extends to an entire function without zeros on $\re s=1$; $\zeta_{k_0}$ is meromorphic
 with a single simple pole at $1$, residue $\rho_{k_0}$, and no zero on $\re s=1$.
 Consequently
@@ -565,7 +652,7 @@ the sums over prime ideals. Sources: Hecke \cite{hecke}; Neukirch
 \cite[Ch.~VII, \S6, \S8]{neukirch}; Lang \cite[Ch.~XV]{lang-ant}.
 \item[(D) Delange \mem.] Let $a_n\ge0$ and suppose that $f(s)=\sum_na_nn^{-s}$ converges
 for $\re s>1$ and equals $(s-1)^{-\varpi}g(s)+h(s)$ there, with $\varpi>0$ real and
-$g,h$ holomorphic on an open set containing $\{\re s\ge1\}$. Then
+$g,h$ holomorphic on an open set containing $\{\re s\ge1\}$ and $g(1)\ne0$. Then
 $\sum_{n\le y}a_n=(g(1)/\Gamma(\varpi)+o(1))\,y(\log y)^{\varpi-1}$. Source: Delange
 \cite{delange}; for $\varpi=1$ this is the Wiener--Ikehara theorem.
 \item[(N) Hasse's norm theorem and local symbols \mem.] For a place $v$ of $F$ let
@@ -802,15 +889,15 @@ on $\Sigma$, this is its $L$-function. The character $\chi$, restricted to $I^{\
 is a Gr\"ossencharacter (Lemma~\ref{lem:hasse}(b)), $L(s,\chi)=\zeta_K(s)/\zeta_F(s)$ is
 entire, and $L(1,\chi)>0$. Let
 \[
-   b=\sqrt{\frac{\rho_F\,L(1,\chi)\,E}{\pi}},\qquad\text{so that}\qquad
-   \beta_K=2^{1-r}\,\frac{b}{\rho_F}.
+   b_K=\sqrt{\frac{\rho_F\,L(1,\chi)\,E}{\pi}},\qquad\text{so that}\qquad
+   \beta_K=2^{1-r}\,\frac{b_K}{\rho_F}.
 \]
 
 \begin{lemma}[Sums over $S_a$]\label{lem:dirichlet}
 Let $V$ be a finite set of primes of $F$, $a\in\Z_{\ge0}^V$, and $\upsilon$ a character
 of $I_F$.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $\#\{\fm\in S_a:\ N\fm\le y\}=(d_a\,b+o(1))\,y/\sqrt{\log y}$ as $y\to\infty$.
+\item $\#\{\fm\in S_a:\ N\fm\le y\}=(d_a\,b_K+o(1))\,y/\sqrt{\log y}$ as $y\to\infty$.
 \item Let $\Sigma_1\supseteq V$ and $\Sigma_2\supseteq V\cup\Ram$ be finite sets of
 primes such that the restrictions of $\upsilon$ to $I^{\Sigma_1}$ and of $\upsilon\chi$ to
 $I^{\Sigma_2}$ are Gr\"ossencharacters, modulo ideals supported on $\Sigma_1$ and
@@ -870,7 +957,7 @@ on a neighbourhood of $\re s\ge1$, and the same holds for $\overline\upsilon$, w
 satisfies the same hypotheses. Apply (D) to the coefficients
 $\sum_{\fm\in S_a,N\fm=n}(1+\re\upsilon(\fm))\ge0$, whose Dirichlet series is
 $E_a\cD_1$ plus a function holomorphic near $\re s\ge1$: their sum up to $y$ is
-$(d_ab+o(1))y/\sqrt{\log y}$. Subtracting (a) gives
+$(d_ab_K+o(1))y/\sqrt{\log y}$. Subtracting (a) gives
 $\sum\re\upsilon(\fm)=o(y/\sqrt{\log y})$. The same argument with
 $1+\im\upsilon(\fm)$ gives the imaginary part.
 
@@ -894,7 +981,7 @@ Lebesgue measure on $[0,1]$.
 Let $f\colon\T_F\times[0,1]\to\C$ be bounded with $\mathsf m$-null set of
 discontinuities. As $y\to\infty$:
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $m^1_y(f)\to\dfrac{d_a\,b}{h}\displaystyle\int f(\vartheta,\zeta)\,
+\item $m^1_y(f)\to\dfrac{d_a\,b_K}{h}\displaystyle\int f(\vartheta,\zeta)\,
 \bigl(1+1[r=0]\,\sgn_E(\vartheta)\bigr)\,d\mathsf m$;
 \item $m^\xi_y(f)\to0$ if $\xi$ has the following property: for every class character
 $\psi$ of $F$ and every character $\omega$ of $\T_F$,
@@ -929,14 +1016,14 @@ which by (N) means $r=0$; and $\omega\sgn_E=1$. By Lemma~\ref{lem:hasse}(c),
 $\upsilon\chi$ is then trivial on all principal ideals, so it is a class character,
 trivial on $I^V$, hence trivial: $\upsilon=\chi$ on $I_F$, and $\upsilon=1$ on $S$.
 
-In both cases the inner sum is $(d_ab+o(1))\zeta_0y/\sqrt{\log y}$ by
+In both cases the inner sum is $(d_ab_K+o(1))\zeta_0y/\sqrt{\log y}$ by
 Lemma~\ref{lem:dirichlet}(a). The first case is $(\psi,\omega)=(1,1)$, with coefficient
 $1/h$ in \eqref{eq:mxi}. The second occurs only for $r=0$, $\omega=\sgn_E$,
 $\psi=\psi_0:=\chi\,\widetilde{\sgn_E}^{\,-1}$; its coefficient is
 $\widetilde{\sgn_E}(\fn_0)\overline{\psi_0}(\cC)/h=
 \widetilde{\sgn_E}(\fn_0)\psi_0(\fn_0)/h=\chi(\fn_0)/h=1/h$, by
 Lemma~\ref{lem:hasse}(c). (The two cases are different, since $\sgn_E\ne1$.) Hence
-$m^1_y(f)\to(d_ab/h)\,\zeta_0\,(1[\omega=1]+1[r=0,\ \omega=\sgn_E])$, which is the right
+$m^1_y(f)\to(d_ab_K/h)\,\zeta_0\,(1[\omega=1]+1[r=0,\ \omega=\sgn_E])$, which is the right
 side of (i) for this $f$, by orthogonality of characters on $\T_F$. Case (iii) is the
 same computation with Lemma~\ref{lem:dirichlet}(c): $\psi\tilde\omega$ is a
 Gr\"ossencharacter modulo $(1)$, of the form $N^{it}$ only for $(\psi,\omega)=(1,1)$.
@@ -1100,7 +1187,7 @@ unless the coset $\vartheta$ contains an element that is positive at the Euclide
 places; when $r=0$ this means $\sgn_E(\vartheta)=1$. By Lemma~\ref{lem:weak}(i),
 Lemma~\ref{lem:G0} and the same truncation,
 \[
-  Y_a=\Bigl(\frac{d_a\,b}{h}\bigl(1+1[r=0]\bigr)\,I_\cD+o(1)\Bigr)\frac{y}{\sqrt{\log y}},
+  Y_a=\Bigl(\frac{d_a\,b_K}{h}\bigl(1+1[r=0]\bigr)\,I_\cD+o(1)\Bigr)\frac{y}{\sqrt{\log y}},
   \qquad I_\cD:=\int_{\T_F\times[0,1]}G_1\,d\mathsf m<\infty .
 \]
 The same argument for all ideals of $\cC$ (Lemma~\ref{lem:weak}(iii), tails with
@@ -1109,7 +1196,7 @@ hand $\cD$ is bounded with null boundary, so
 $\#(\fn_0\cap\lambda\cD)=(\Leb(\cD)+o(1))\lambda^g/\covol(\fn_0)$. Comparing,
 \[
    I_\cD=\frac{h\,\Leb(\cD)\,N\fn_0}{\rho_F\,D_0\,\covol(\fn_0)},\qquad
-   Y_a=\Bigl(d_a\frac{b}{\rho_F}\bigl(1+1[r=0]\bigr)\Leb(\cD)+o(1)\Bigr)
+   Y_a=\Bigl(d_a\frac{b_K}{\rho_F}\bigl(1+1[r=0]\bigr)\Leb(\cD)+o(1)\Bigr)
    \frac{\lambda^g}{\covol(\fn_0)\sqrt{g\log\lambda}} .
 \]
 
@@ -1133,7 +1220,7 @@ $\sum_{J'\subseteq\Ram\cap V}\eta_{J'}(\delta)=2^{|\Ram\cap V|}\,1[\eta_v(\delta
   1[\eta_v=1\ \text{on}\ C(a,c),\ v\in\Ram\cap V]\cdot Y_a .
 \]
 With Step~3, Lemma~\ref{lem:cellmeasure} and
-$2^{-r}2^{1[r\ge1]}(1+1[r=0])\,b/\rho_F=2^{1-r}b/\rho_F=\beta_K$ this is the claim.
+$2^{-r}2^{1[r\ge1]}(1+1[r=0])\,b_K/\rho_F=2^{1-r}b_K/\rho_F=\beta_K$ this is the claim.
 \end{proof}
 
 \subsection{Integrality}
@@ -1148,15 +1235,15 @@ principal ideals into $\cP^1$, so it induces a surjection
 $\varphi\colon\mathrm{Cl}_K\to\cG$; $\cG$ is finite. For a split $\fp$ let
 $\gamma_\fp\in\cG$ be the class of $\tP/\fP$ (it depends on the choice of $\fP$ up to
 inversion), and for $\gamma\in\cG$ and an integral ideal $\fm$ of $F$ let
-$\omega_\gamma(\fm)$ be the number of distinct split primes $\fp\mid\fm$ with
+$\mathsf p_\gamma(\fm)$ be the number of distinct split primes $\fp\mid\fm$ with
 $\gamma\in\{\gamma_\fp,\gamma_\fp^{-1}\}$.
 
 \begin{lemma}\label{lem:integral}
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item Let $\nu\in\fn_0\cap N(K^\times)$ and suppose that $\omega_\gamma(\fm_\nu)\ge2|\cG|$
+\item Let $\nu\in\fn_0\cap N(K^\times)$ and suppose that $\mathsf p_\gamma(\fm_\nu)\ge2|\cG|$
 for every $\gamma\in\cG\setminus\{1\}$. Then $\nu\in\cN_\fa$.
-\item For $\gamma\ne1$ and every $k\ge0$:
-$\#\{\fm\in S:\ N\fm\le y,\ \omega_\gamma(\fm)<k\}\le C_{K,k}\,y\,(\log(2+y))^{-1/2-\kappa_0}$
+\item For $\gamma\ne1$ and every $n\ge0$:
+$\#\{\fm\in S:\ N\fm\le y,\ \mathsf p_\gamma(\fm)<n\}\le C_{K,n}\,y\,(\log(2+y))^{-1/2-\kappa_0}$
 with $\kappa_0=1/(4|\cG|)$.
 \end{enumerate}
 \end{lemma}
@@ -1168,16 +1255,16 @@ nonnegative; at a split $\fp$ they are $(\alpha_\fp,\beta_\fp)$ at $(\fP,\tP)$, 
 $\alpha_\fp+\beta_\fp=v_\fp(\fm_\nu)\ge0$. For integers $i_\fp$ with
 $0\le i_\fp\le v_\fp(\fm_\nu)$ the ideal
 $\fB\prod_\fp(\tP/\fP)^{i_\fp-\beta_\fp}$ is integral. The classes in $\cG$ of the ideals
-$\prod_\fp(\tP/\fP)^{i_\fp-\beta_\fp}$ are $g_1\prod_\fp\gamma_\fp^{\,i_\fp}$, where $g_1$
-is the class for $i=0$. If $g_1\ne1$: among the at least $2|\cG|$ split primes
-$\fp\mid\fm_\nu$ with $g_1\in\{\gamma_\fp^{\pm1}\}$ at least $|\cG|$ have the same
-$\gamma_\fp=\gamma'\in\{g_1,g_1^{-1}\}$; choosing $i_\fp\in\{0,1\}$ on them gives all
-powers $\gamma'^{\,j}$, $0\le j\le|\cG|$, among them $g_1^{-1}$. So one of these ideals
+$\prod_\fp(\tP/\fP)^{i_\fp-\beta_\fp}$ are $\gamma_0\prod_\fp\gamma_\fp^{\,i_\fp}$, where $\gamma_0$
+is the class for $i=0$. If $\gamma_0\ne1$: among the at least $2|\cG|$ split primes
+$\fp\mid\fm_\nu$ with $\gamma_0\in\{\gamma_\fp^{\pm1}\}$ at least $|\cG|$ have the same
+$\gamma_\fp=\gamma'\in\{\gamma_0,\gamma_0^{-1}\}$; choosing $i_\fp\in\{0,1\}$ on them gives all
+powers $\gamma'^{\,j}$, $0\le j\le|\cG|$, among them $\gamma_0^{-1}$. So one of these ideals
 is $(s)$ with $N(s)=1$, and $z=z_0s$ has $N(z)=\nu$ and $(z)\fa^{-1}$ integral, that is,
 $z\in\fa$.
 
 (b) For $0<z<1$,
-$\sum_{\fm\in S}z^{\omega_\gamma(\fm)}N\fm^{-s}=\cD_1(s)\prod_{\fp\in\cQ_\gamma}
+$\sum_{\fm\in S}z^{\mathsf p_\gamma(\fm)}N\fm^{-s}=\cD_1(s)\prod_{\fp\in\cQ_\gamma}
 (1-(1-z)N\fp^{-s})$, where $\cQ_\gamma$ is the set of split primes with
 $\gamma\in\{\gamma_\fp^{\pm1}\}$ (at such a prime the factor $(1-u)^{-1}$,
 $u=N\fp^{-s}$, is replaced by $1+zu/(1-u)$). The logarithm of the product is
@@ -1192,7 +1279,7 @@ near $\re s\ge1$, with $\kappa_\gamma=|\{\gamma,\gamma^{-1}\}|/(2|\cG|)$. So the
 is $(s-1)^{-\varpi}$ times a holomorphic function near $\re s\ge1$, with
 $\varpi=\frac12-(1-z)\kappa_\gamma>0$, and by (D) its coefficient sum is
 $O(y(\log y)^{\varpi-1})$. Take $z=\frac12$; the number of $\fm$ with
-$\omega_\gamma(\fm)<k$ is at most $2^k$ times that sum, and
+$\mathsf p_\gamma(\fm)<n$ is at most $2^n$ times that sum, and
 $\kappa_\gamma/2\ge\kappa_0$.
 \end{proof}
 
@@ -1224,7 +1311,7 @@ all $a_v<L$, and letting $L\to\infty$ (with $n$), gives \eqref{eq:EQdil}.
 
 \emph{Step 2: integrality.} By Lemma~\ref{lem:integral}(a) the elements of
 $N(K^\times)\cap\fn_0$ that are not in $\cN_\fa$ have $\fm_\nu$ in the set $\cA$ of
-$\fm\in S\cap\cC$ with $\omega_\gamma(\fm)<2|\cG|$ for some $\gamma\ne1$. By
+$\fm\in S\cap\cC$ with $\mathsf p_\gamma(\fm)<2|\cG|$ for some $\gamma\ne1$. By
 Lemma~\ref{lem:integral}(b), \eqref{eq:group} and Lemma~\ref{lem:G0}(c) with
 $\beta'=\frac12+\kappa_0$, $\zeta_0=1$, their number in $\lambda\cD$ is
 $O(\lambda^g(\log\lambda)^{-1/2-\kappa_0})$. So \eqref{eq:EQdil} holds for $\cN_\fa$ as
@@ -1257,8 +1344,9 @@ balanced $R$ with $x=x(R)\to\infty$,
 \end{lemma}
 
 \begin{proof}
-A point of $\FR^\circ$ has a neighbourhood base of open cells, and a point of $\hnM$ a
-neighbourhood base of compact open sets. So the open set $\cV$ is a countable union of
+A point of $\FR^\circ$ has a neighbourhood base of cells that are neighbourhoods of the
+point (they need not be open sets: polar rectangles are half-open), and a point of
+$\hnM$ a neighbourhood base of compact open sets. So the open set $\cV$ is a countable union of
 products $\cD\times\Omega$ with $\cD$ a cell and $\Omega$ compact open, and (differences
 of cells being finite disjoint unions of cells, and likewise for compact open sets) it
 contains finite disjoint unions of such products of measure arbitrarily close to its
@@ -1272,8 +1360,17 @@ Hasse's local test. Normalised by $x$ and $\sqrt{\log x}$ the counts are $5$ to 
 above the limit and decrease like $1/\log x$; normalised by the number $n$ of points of
 the box set and $\sqrt{\log n}$, as in the notes, the same data read $3\%$ below (this
 is fix~3 of the audit). The counts for the two signs at the Lorentzian place agree to
-$5\cdot10^{-5}$: differences between signs and shapes come from Dirichlet series that
+$5\cdot10^{-5}$: differences between signs (and likewise between arguments at complex
+places and between unit residue classes) come from Dirichlet series that
 are regular at $s=1$ and are far smaller than the Delange correction to the main term.
+This is not so for the shape of the cell: at the same $x$, two cells in which
+$|\mathrm Nt|$ is distributed differently give counts that differ at relative order
+$1/\log x$ (a cell that reaches $0$ contains more norms of small $|\mathrm N\nu|$, where
+the density $1/\sqrt{\log|\mathrm N\nu|}$ is larger). The audit of this paper
+(\texttt{journal/R-phase14-nc-paper-audit-A.md}, Section~4) found differences of $3.5\%$
+and $4\%$ between two cells in two fields, and agreement to $2\cdot10^{-4}$ and $10^{-3}$
+after dividing by the sum of $1/\sqrt{\log|\mathrm N\nu|}$ over the lattice points of the
+cell.
 The factor $2^{1-r}$ is confirmed for $r=0,1,2$. These computations test the case $M=1$,
 $s=0$ only; see also Section~\ref{sub:numerics}.
 \end{remark}
@@ -1282,13 +1379,13 @@ $s=0$ only; see also Section~\ref{sub:numerics}.
 
 This section replaces \cite[Section~3]{DSCM}. There the only use of the CM hypothesis is
 the equality $\{u\in\cO_K^\times:u\,\tau u=1\}=\mu_K$; here that group is $U^1$, and
-``a $w$-to-one map from $\Phi_\nu$'' becomes ``a bijection from $\Phi_\nu/U^1$''. The new
+``a $w_K$-to-one map from $\Phi_\nu$'' becomes ``a bijection from $\Phi_\nu/U^1$''. The new
 element is the choice of reduced representatives in Lemma~\ref{lem:reduced}.
 
 Let $K^1=\{s\in K:\ s\,\tau s=1\}$, so that $U^1=K^1\cap\cO_K^\times$. For a prime $\fp$
 of $F$ that splits in $K$ we write $\fp\cO_K=\fP\,\tP$. Let $\cJ$ be the group of
 fractional ideals $\fJ$ of $K$ with $N_{K/F}\fJ=(1)$, $\cP^1=\{(s):s\in K^1\}\subseteq\cJ$
-and $\cG=\cJ/\cP^1$. For an integral ideal $\fm$ of $F$ let $\omega_{\rm s}(\fm)$ be the
+and $\cG=\cJ/\cP^1$. For an integral ideal $\fm$ of $F$ let $\mathsf p_{\rm s}(\fm)$ be the
 number of split primes dividing $\fm$.
 
 \begin{lemma}\label{lem:fibre}
@@ -1307,7 +1404,7 @@ $\Phi_\nu/U^1$ onto
 \]
 In particular $r_*(\nu)=|\Phi_\nu/U^1|$ is finite, and
 $r_*(\nu)\le\prod_\fp(v_\fp(\fm_\nu)+1)$.
-\item \textup{(Lemma G.)} $r_*(\nu)\ \ge\ 2^{\,\omega_{\rm s}(\fm_\nu)-|\cG|^2}$ for every
+\item \textup{(Lemma G.)} $r_*(\nu)\ \ge\ 2^{\,\mathsf p_{\rm s}(\fm_\nu)-|\cG|^2}$ for every
 $\nu\in\cN_\fa$.
 \end{enumerate}
 \end{lemma}
@@ -1324,7 +1421,7 @@ $\Phi_\nu$ if and only if $s=d/d_0\in K^1$ and $(d)\fa^{-1}=(d_0)\fa^{-1}(s)$ is
 By (a), $(s)=\prod(\tP/\fP)^{k_\fp}$, and integrality means $a_\fp-k_\fp\ge0$ and
 $b_\fp+k_\fp\ge0$. The ideal $(s)$ determines $s$ up to $\cO_K^\times\cap K^1=U^1$.
 (c) The proof of \cite[Lemma~3.3]{DSCM} constructs at least
-$2^{\omega_{\rm s}(\fm_\nu)-|\cG|^2}$ different ideals in the set of (b); it uses only the
+$2^{\mathsf p_{\rm s}(\fm_\nu)-|\cG|^2}$ different ideals in the set of (b); it uses only the
 description (b) and the finiteness of $\cG$, and applies word for word. Each ideal is
 one orbit.
 \end{proof}
@@ -1540,7 +1637,7 @@ Let $c_1=9e^{2C_\Lambda}$. For radii $R$ let $R'=R'(R)$ be the radii
    R'_\sigma=\sqrt{c_1}\,e^{C_\Lambda}\sqrt{X_\rho(R)}\qquad(\sigma\mid\rho),
 \]
 so that $x(R')=C_5\,x(R)$ with $C_5=(c_1e^{2C_\Lambda})^g$. For $z\ge2$ and
-$y\in\fa\setminus\{0\}$ let $\omega^z(y)$ be the number of split primes of norm at most
+$y\in\fa\setminus\{0\}$ let $\mathsf p^z(y)$ be the number of split primes of norm at most
 $z$ dividing $\fm_{N(y)}$.
 
 \begin{lemma}[Counting lemma]\label{lem:count}
@@ -1548,7 +1645,7 @@ For every set $\cE\subseteq\cN_\fa$, all radii $R$ and every $z\ge2$,
 \[
   \#\{\nu\in\cE:\ t_R(\nu)\in\fT_{c_1}\}\ \le\sum_{0\ne y\in\fa\cap\sB(R')}
   \frac{1_\cE(N(y))}{r_*(N(y))}\ \le\ 2^{|\cG|^2}\sum_{0\ne y\in\fa\cap\sB(R')}
-  1_\cE(N(y))\,2^{-\omega^z(y)} .
+  1_\cE(N(y))\,2^{-\mathsf p^z(y)} .
 \]
 There are $C_4$ and $x_1$, depending on $K$ and $\fa$ only, such that for all radii $R$
 with $x=x(R)\ge x_1$
@@ -1564,13 +1661,14 @@ all $\rho$. Every orbit of $U^1$ in $\Phi_\nu$ contains a reduced element $y$
 $|\sigma y|\le e^{C_\Lambda}\sqrt{|\rho(\nu)|}\le R'_\sigma$ for $\sigma\mid\rho$ (at
 Euclidean places $|\sigma y|=\sqrt{\rho(\nu)}$). So $\Phi_\nu\cap\sB(R')$ has at least
 $r_*(\nu)$ elements, which is the first inequality. The second is
-Lemma~\ref{lem:fibre}(c), since $\omega^z(y)\le\omega_{\rm s}(\fm_{N(y)})$.
+Lemma~\ref{lem:fibre}(c), since $\mathsf p^z(y)\le\mathsf p_{\rm s}(\fm_{N(y)})$.
 
-For \eqref{eq:C4}: $2^{-\omega^z(y)}=\E\,\rho_{\bQ}(y)$ for the random set $\bQ$ that
+For \eqref{eq:C4}: $2^{-\mathsf p^z(y)}=\E\,\rho_{\bQ}(y)$ ($\E$ denotes expectation) for the random set $\bQ$ that
 contains each split prime of norm at most $z$ independently with probability $\frac12$,
 and $\E V_{\bQ}=\prod(1-\frac1{N\fp}+\frac1{2N\fp^2})\le C_0/\sqrt{\log z}$, the product
 over these primes, by \eqref{eq:Ppr}. Let $\gamma_1,Y_0$ be given by
-Lemma~\ref{lem:R} for $\eps_1=\frac12$, $x\ge x_1:=Y_0$ and $z=x^{\gamma_1}$; then
+Lemma~\ref{lem:R} for $\eps_1=\frac12$, $x\ge x_1:=\max(Y_0,2^{1/\gamma_1})$ and $z=x^{\gamma_1}$, so that $z\ge2$ as
+Lemma~\ref{lem:R} requires; then
 $z\le x(R')^{2\gamma_1}$. By \eqref{eq:R1} with $\fe=(1)$ for each realisation of $\bQ$,
 the right side of the first display for $\cE=\cN_\fa$ is at most
 $2^{|\cG|^2}\cdot\frac32\cdot C_0(\gamma_1\log x)^{-1/2}\vol(\sB_1)C_5\,x/\covol(\fa)$.
@@ -1587,13 +1685,13 @@ $x=x(R)\ge\max(Y_0,P_2^{1/\gamma_1},\exp(P_2^2))$,
 \end{lemma}
 
 \begin{proof}
-Let $z=x^{\gamma_1}\ge P_2$ and let $\omega_\cW(y)$ be the number of primes of $\cW$
+Let $z=x^{\gamma_1}\ge P_2$ and let $\mathsf p_\cW(y)$ be the number of primes of $\cW$
 dividing $\fm_{N(y)}$. By Lemma~\ref{lem:count} the left side is at most
-$2^{|\cG|^2}\sum_{0\ne y\in\fa\cap\sB(R')}1_\cE(N(y))2^{-\omega^z(y)}$ with
+$2^{|\cG|^2}\sum_{0\ne y\in\fa\cap\sB(R')}1_\cE(N(y))2^{-\mathsf p^z(y)}$ with
 $\cE=\{\nu:\nu_1\notin\cG_\cW\}$. From here the proof is that of
 \cite[Lemma~5.2]{DSCM}, with $\sB(R')$ in place of the polydisc $P(X)$ and
 $\vol\sB(R')/\covol(\fa)=Cx$ in place of $\pi^gx/\covol(\fa)$: if $\nu_1\notin\cG_\cW$
-then (i) $\omega_\cW<\vk/4$, or (ii) $\omega_\cW>4\vk$, or (iii) $\fp^2\mid\fm_\nu$ for some
+then (i) $\mathsf p_\cW<\vk/4$, or (ii) $\mathsf p_\cW>4\vk$, or (iii) $\fp^2\mid\fm_\nu$ for some
 $\fp\in\cW$. In each case the indicator is bounded by the expectation of $\rho_{\bQ'}$
 for a suitable random set of split primes of norm at most $z$ (in case (iii) after
 restricting $y$ to $\fe\fa$, $\fe\in\{\fP^2,\fP\tP,\tP^2\}$, $N\fe\le P_2^2\le\log x$),
@@ -1703,7 +1801,7 @@ orbit count in the first factor, the counting lemma in place of the asymptotic c
 norms, and the form of the boxes after the square is expanded. We give the whole proof.
 No assumption on the shape of $R$ is needed. Let
 \[
-  L'=L'(\eta_0)=w\,C'_\Lambda\bigl(1+\log(c_1/\eta_0)\bigr)^k,\qquad c_1=9e^{2C_\Lambda},
+  L'=L'(\eta_0)=w_K\,C'_\Lambda\bigl(1+\log(c_1/\eta_0)\bigr)^k,\qquad c_1=9e^{2C_\Lambda},
 \]
 with $C'_\Lambda$ as in Lemma~\ref{lem:orbit}; $L'$ and $L_3(\eta_0)$ depend on $K$ and
 $\eta_0$ only. We fix a window $\cW$ (chosen in Step~5), with the notation of
@@ -1928,7 +2026,8 @@ $b(x^*)\ge(1-\epsilon)|W'|/|B|$. The interval of radius $(1-\epsilon)|A|/2$ abou
 has length less than $|A|$, so it does not contain $A$: there is $x\in A$ with
 $|x-x^*|\ge(1-\epsilon)|A|/2$. Choose $y\in W_x$. The image set contains
 $(x-x^*)\,(y-W'_{x^*})$, of measure
-$|x-x^*|\,b(x^*)\ge(1-\epsilon)^2\frac{|A|}2\frac{|W'|}{|B|}\ge\frac{(1-\epsilon)^2}2|W'|$.
+$|x-x^*|\,b(x^*)\ge(1-\epsilon)^2\frac{|A|}2\frac{|W'|}{|B|}\ge\frac{(1-\epsilon)^2}2|W'|$,
+which is at least $\frac{(1-\epsilon)^2}2\min(|W|,|W'|)$.
 Let $\epsilon\to0$.
 
 (c) The same proof, with sections over the first coordinate $z_1\in\C$, the planar
@@ -2037,14 +2136,14 @@ Haar measure $d\varphi/2\pi$, $dx/|x|$, respectively $d^2u/|u|^2$ (planar Lebesg
 divided by $|u|^2$), and
 \[
    \mathrm{Haar}^1=\frac1{\cR}\prod_\rho\mathsf h_\rho,\qquad
-   \cR=\frac{2^l(2\pi)^s\covol(\Lambda)}{w} .
+   \cR=\frac{2^l(2\pi)^s\covol(\Lambda)}{w_K} .
 \]
 Then $\mathrm{Haar}^1$ gives mass $1$ to a fundamental domain of $U^1$ in $K^1_\R$.
 Indeed, the image of $\prod_\rho\mathsf h_\rho$ under $\pos\colon K^1_\R\to\R^k$ is
 $2^l(2\pi)^s$ times Lebesgue measure (at a Lorentzian place $x=\pm e^{p}$ and
 $dx/|x|=dp$ on each of the two branches; at a complex place $u=e^{p+i\varphi}$ and
 $d^2u/|u|^2=dp\,d\varphi$), $\pos(U^1)=\Lambda$, and the kernel $\mu_K$ of $\pos$ on $U^1$
-has $w$ elements and acts freely. $\cR$ plays the part of a relative regulator.
+has $w_K$ elements and acts freely. $\cR$ plays the part of a relative regulator.
 
 \begin{definition}\label{def:fibre}
 Let $\FR^\bullet=\{t\in\FR:\ t_\rho\ge0\ (\rho\ \text{Euclidean}),\ t_\rho\ne0\
@@ -2074,7 +2173,7 @@ When $k\ge1$ the measure $\sigma_{\infty,t}$ is \emph{infinite}: it is a Haar me
 on a product of circles, hyperbolas and complex hyperbolas. Boxes have finite measure:
 for $c>0$ and $t\in\FR^\bullet$ with $t_\rho\le c^2$ at the Euclidean places,
 \begin{equation}\label{eq:sigmabox}
-  \sigma_{\infty,t}(\sB_c)=\frac{w}{\covol(\Lambda)}\prod_{\rho\ \text{not Euclidean}}
+  \sigma_{\infty,t}(\sB_c)=\frac{w_K}{\covol(\Lambda)}\prod_{\rho\ \text{not Euclidean}}
   \log^+\frac{c^2}{|t_\rho|},
 \end{equation}
 because $\{x\in\R^\times:|x|\le c,\ |t_\rho/x|\le c\}$ has $dx/|x|$-measure
@@ -2088,7 +2187,7 @@ $H$ vanishes outside $\sB_c\times\ha$ and $t\notin\fT_{c^2}$.
 \item For $(t,\delta)\in\cD_\Psi$ the support of $\sigma_{t,\delta}$ is the whole fibre
 $\bN^{-1}(t,\delta)$.
 \item Let $\eta_0\in(0,1)$ and
-$\Lambda_3(\eta_0)=\frac{w}{\covol(\Lambda)}\bigl(\log\frac9{\eta_0}\bigr)^k$. If $H,H'$
+$\Lambda_3(\eta_0)=\frac{w_K}{\covol(\Lambda)}\bigl(\log\frac9{\eta_0}\bigr)^k$. If $H,H'$
 vanish outside $\sB_3\times\ha$ and $|t_\rho|\ge\eta_0$ at all places $\rho$ that are not
 Euclidean, then $|\Psi_H(t,\delta)-\Psi_{H'}(t,\delta)|\le\Lambda_3(\eta_0)\,\|H-H'\|_\infty$.
 \item If $H$ has level $M$ and is continuous with compact support, then
@@ -2303,7 +2402,7 @@ $\fa/M\fa=\prod_{v\mid M}\fa_v/M\fa_v$ of $c\tilde\gamma_f$ for any lift
 $\tilde\gamma_f\in\prod_v\cO^1_{K,v}$ (well defined, because
 $\fa_v(1+M\cO_{K,v})\subseteq\fa_v+M\fa_v$ coset by coset). The sum is finite: $H$
 vanishes unless $wu\in\sB_3$, and by Lemma~\ref{lem:orbit} at most
-$w\,C'_\Lambda\prod_\rho(1+\log^+(9/|\bN(w)_\rho|))$ elements $u$ qualify. Since
+$w_K\,C'_\Lambda\prod_\rho(1+\log^+(9/|\bN(w)_\rho|))$ elements $u$ qualify. Since
 $\bN(w\gamma_\infty)=\bN(w)$, the same bound holds for all $\gamma$. By construction
 $h_{\mathsf x}(\gamma\kappa(u))=h_{\mathsf x}(\gamma)$ for $u\in U^1$. Let
 $\mathsf D\subset K^1_\R$ be a compact set that meets every coset of $U^1$. If
@@ -2418,11 +2517,11 @@ $\eta\,(2|\Xi_0|C_H+4\Lambda_3(\eta_0)\|H\|_\infty)\le\eps/2$. This is (iii).
 $\gamma_1,Y_0$ be given by Lemma~\ref{lem:R} for $\eps_1=\frac12$, let $R$ be radii with
 $x=x(R)\ge Y_0$ and $z=x^{\gamma_1}$. Fix $\psi\in\Psi$ and let $\cE_\psi$ be the set of
 $\nu$ such that fewer than $k_1$ primes of $\cP_\psi$ divide $\fm_\nu$. With
-$\omega^z_\psi(y)$ the number of primes of $\cP_\psi$ of norm at most $z$ dividing
+$\mathsf p^z_\psi(y)$ the number of primes of $\cP_\psi$ of norm at most $z$ dividing
 $\fm_{N(y)}$, Lemma~\ref{lem:count} gives, as $\fT_9\subseteq\fT_{c_1}$,
 \[
   \#\{\nu\in\cE_\psi:\ t_R(\nu)\in\fT_9\}\le2^{|\cG|^2}\sum_{0\ne y\in\fa\cap\sB(R')}
-  2^{-\omega^z(y)}\,2^{k_1-\omega^z_\psi(y)}=2^{|\cG|^2}2^{k_1}\sum_y\E\rho_{\bQ_\psi}(y),
+  2^{-\mathsf p^z(y)}\,2^{k_1-\mathsf p^z_\psi(y)}=2^{|\cG|^2}2^{k_1}\sum_y\E\rho_{\bQ_\psi}(y),
 \]
 where $\bQ_\psi$ contains the primes of $\cP_\psi$ of norm at most $z$ with probability
 $\frac34$ and the other split primes of norm at most $z$ with probability $\frac12$,
@@ -2549,13 +2648,14 @@ So there are $c_0>0$ and $\eta_0\in(0,1)$, depending on $F$ and $c''$ only, with
 \end{equation}
 Let
 \[
-   \eps=\min\Bigl(\frac{c_0}{4\vol(\sB_1)\,L_3(\eta_0)},\ \frac{c_0\,c''}{2\vol(\sB_1)}\Bigr),
+   \eps=\min\Bigl(\frac12,\ \frac{c_0}{4\vol(\sB_1)\,L_3(\eta_0)},\ \frac{c_0\,c''}{2\vol(\sB_1)}\Bigr),
 \]
 and let $Q,\sK,x_0$ be given by Theorem~\ref{thm:E} for $\eps$ and $\eta_0$. Fix $k\ge1$
 such that
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $\Lambda_3(\eta_0)\,\|H_k-H\|_\infty\le c_0$ \textup{(}possible by
-\eqref{eq:Hk}\textup{)};
+\eqref{eq:Hk}; $\Lambda_3$ is decreasing in $\eta_0$, so this bound also serves where
+$|t_\rho|\ge2\eta_0$\textup{)};
 \item $k\ge Q$, so that every positive integer $n\le Q$ divides $M_k=k!$;
 \item $4\pi g\,\sK\,\eta_k\le\eps/2$.
 \end{enumerate}
@@ -2566,7 +2666,9 @@ We verify hypothesis (i) of Lemma~\ref{lem:red}. Let $\theta=t+\xi\in\fM_\fa(Q,\
 with $n:=N\ff_\fa(t)\le Q$ and $|\xi_\sigma|\le\sK/R_\sigma$ for all $\sigma$, and let
 $u\in B_{i,k}$, $u=Mt'$ with $t'\in\fa$. By (ii), $n\mid M$; since $nt\in\fa^*$
 (Section~\ref{sec:not}), $Mt\in\fa^*$ and $\ip tu=\ip{Mt}{t'}\in\Z$. Also
-$|u_\sigma|\le\eta_kR_\sigma$, so $|\ip\xi u|\le\sum_\sigma n_\sigma|\xi_\sigma||u_\sigma|\le
+$|u_\sigma|\le\eta_kR_\sigma$ (at a real place $|u_\sigma|\le\eta_kR_\sigma/2$; at a
+complex place each of the two real coordinates is at most $\eta_kR_\sigma/2$ in absolute
+value, so $|u_\sigma|\le\eta_kR_\sigma/\sqrt2$), so $|\ip\xi u|\le\sum_\sigma n_\sigma|\xi_\sigma||u_\sigma|\le
 2g\,\sK\eta_k$. Hence $|1-e(-\ip\theta u)|\le4\pi g\sK\eta_k\le\eps/2$ on the support of
 $\mu$, $|1-\hat\mu(\theta)|\le\eps/2$, and $0\le1-|\hat\mu(\theta)|^2\le\eps$. Hypothesis
 (ii) of Lemma~\ref{lem:red} holds by Theorem~\ref{thm:E} as soon as $x\ge x_0$.
@@ -2613,7 +2715,8 @@ $\fn_{0,v}$ \textup{(}\cite[Lemma~6.2(d)]{DSCM}\textup{)} and $\Psi_{H_k}$ is co
 $\Omega_M$ (Lemma~\ref{lem:fibreprops}(c)). Let $(t,\delta)\in V$ with $t\in\FR^\circ$;
 this excludes a null set of $V$. Then $|t_\rho|\le4$ for all $\rho$, because $H$ vanishes
 outside $\sB_2\times\ha$; and by (i) and Lemma~\ref{lem:fibreprops}(b) (both $H$ and $H_k$
-vanish outside $\sB_3\times\ha$, and $|t_\rho|\ge2\eta_0$),
+vanish outside $\sB_3\times\ha$, and $|t_\rho|\ge2\eta_0\ge\eta_0$; $\Lambda_3$ is
+decreasing in $\eta_0$),
 $\Psi_{H_k}(t,\delta)\ge\Psi_H(t,\delta)-c_0>2c_0$. Since $\Psi_{H_k}$ depends on
 $(\delta_v)_{v\mid M}$ only, the point $(t,(\delta_v)_{v\mid M})$ lies in $V^\circ_k$. As
 $\sn_M$ is the image of $\sn$, we get
@@ -2749,8 +2852,19 @@ $\kappa^{\rm sub}_K\ge m_K(2\vk_{\rm L})^l(\pi\vk_{\rm C})^s$. If the diamond we
 in Lemma~\ref{lem:twoset}(b), that is $\vk_{\rm L}=1$, then for $s=0$ we would have
 $\kappa^{\rm sub}_K=2^l\,m_K$ exactly. We do not know whether $\vk_{\rm L}=1$; this is a
 question about a Brunn--Minkowski inequality for the map $(x,y)\mapsto xy$ on $\R^2$.
-The campaign's notes state that among convex centrally symmetric $W=W'$ the diamond is
-optimal; we have not included a proof and do not use this.
+Among convex centrally symmetric windows the diamond is optimal: \emph{if
+$W=W'\subset\R^2$ is compact, convex and centrally symmetric, then the image set of
+Lemma~\ref{lem:twoset}(b) has measure at least $|W|$, with equality for the diamond.}
+Status of this statement: the proof was found by the referee of Sections 6 to 12
+(\texttt{journal/R-phase14-nc-paper-audit-B.md}, fix~5) and has been read by nobody
+else; it is not used in this paper. \emph{Proof.} Here $W-W=2W$, so the image set is
+the interval $[-4M_-,4M_+]$ with $M_\pm=\max_W(\pm xy)$. In the open first quadrant $W$
+is disjoint from the convex region $\{xy>M_+\}$ beyond the hyperbola, so a line
+separates them; it has intercepts $a,b>0$ on the axes, and since it does not enter that
+region, $ab/4\le M_+$ (the largest value of $xy$ on the line). So the part of $W$ in
+the first quadrant lies in a triangle of area $ab/2\le2M_+$ (if $M_+=0$ this part of $W$
+is a null set). The same holds in the third quadrant, and with $M_-$ in the second and
+the fourth. Hence $|W|\le4(M_++M_-)$, which is the measure of the image set. \qed
 (2) By Proposition~\ref{prop:limit},
 $\kappa^{\rm sub}_K\ge\beta_K\frac{\covol(\fa)}{\covol(\fn_0)}\inf_F
 (\Leb\times\sn)\{\Psi_{F\star\tilde F}>0\}/\int F$, the infimum over measurable
@@ -2774,22 +2888,41 @@ Theorem~\ref{thm:main} with $\delta=\delta'\sqrt{|d_{K_0}|}\,(2\pi)^{-e-2s}4^{-l
 $\tau_0=1-\kappa/m_{K_0}$: then $D(S)\ge\kappa|S|/\sqrt{\log|S|}$ for
 $|S|\ge n_1(K_0,[\fa],\delta,\tau_0)$.
 
-(b), (c) follow from (a), since $0.9730$ is smaller than $1.3780$ and than $0.983$. The
-signatures in (c) are those of \cite[Theorem~12.4]{QR}: $l\ge1$ and $e\ge3s+3$; or
-$s=0$ and ($e=2$, $l\ge9$) or ($e=1$, $l\ge14$). A quartic field that is not CM has
-$g=2$, $e\ge1$, $k\ge1$, hence signature $(1,1,0)$. (d) and (e) are statements of what
-is not established: the sextic bound of \cite[Statement~12.3(b)]{QR} is an unreviewed
-claim, and for the remaining signatures no bound $m_{K_0}>0.9730$ (or even $>0.783$) is
-available. \qed
+(b) follows from (a) once $m_{K_0}>0.9730$. Theorem~13.A of the note named in the
+corollary states $m_{K_0}^2\ge0.9467$, which is the square of $0.9730$ only after
+rounding, so we use the bounds for the single signatures, in the form certified by the
+audit of the note (Sections~2 and 3 of the audit). For $s=0$ a field that is not CM has
+$l\ge1$. For the signatures $(e,l)=(2,l)$ with $l\le8$ and $(1,l)$ with $2\le l\le13$
+the audit certifies $m_{K_0}^2\ge0.9566$ (the smallest value occurs for $(1,5)$); for
+$(1,1)$, $m_{K_0}\ge1.3780$ \cite[Statement~12.3(a)]{QR}; all other signatures with
+$s=0$ have $e\ge3$, or $e=2$ and $l\ge9$, or $e=1$ and $l\ge14$, and
+$m_{K_0}\ge0.983$ \cite[Theorem~12.4]{QR}. So $m_{K_0}\ge0.978$ whenever $s=0$. A quartic
+field that is not CM has $g=2$, $e\ge1$, $k\ge1$, hence signature $(1,1,0)$.
+
+(c) Since $2.4317^{2.068}\cdot0.15925>1$, for $e\ge2.068\,s+2.20$ the bound of
+Theorem~13b.1 is at least $0.1344\cdot2.4317^{2.20}>0.949$, so $m_{K_0}>0.974$, and (a)
+applies. (For $s=0$ the condition reads $e\ge3$, and for $s\le55$ it is equivalent to
+$0.1344\cdot2.4317^e\cdot0.15925^s\ge0.9467$.)
+
+(d) Proposition~13b.4 of the note gives, for $l=0$ and $s=1$: $m_{K_0}^2>2$ for $e\ge5$;
+$m_{K_0}^2\ge13.50/w_{K_0}$ for $e=4$, where $w_{K_0}\le18$ and $w_{K_0}\le14$ unless
+$w_{K_0}=18$, so that $m_{K_0}^2\ge0.964$; and $m_{K_0}^2\ge2.197/w_{K_0}$ for $e=3$,
+where $w_{K_0}\in\{2,4,6\}$. In each case listed in (d), $m_{K_0}>0.9730$.
+
+(e) is a statement of what is not established. The three families are the complement
+of (b), (c), (d) among the signatures with $k\ge1$: $s=0$ is (b); $s\ge1$, $l\ge1$ is
+(c) or (e)(i); $s=1$, $l=0$ is (d) or (e)(ii); $s\ge2$, $l=0$ is (e)(iii). For these
+fields no bound $m_{K_0}>0.9730$ has been proved and audited. \qed
 
 \paragraph{In the terms of \cite[Section~11]{QR}.} The conditional main theorem
 \cite[Theorem~11.1]{QR} assumes $\mathrm{MS}^*(K_0,\kappa_0)$ for every
 conjugation-stable field $K_0\ne\Q(\sqrt{-3})$ that is not real. With \cite{DSCM} for
 CM fields and Corollary~\ref{cor:MSstar}, this hypothesis is now established with
-$\kappa_0=0.9730$ for: all CM fields; all quartic fields; all fields with $l\ge1$ and
-$e\ge3s+3$ (and the two further families of (c)). It is not established for sextic
-fields that are not CM (it would follow from an unreviewed bound), nor for fields of
-degree at least $8$ that are not CM and are outside (c). For those fields the missing
+$\kappa_0=0.9730$, subject to the status of the cited bounds, for: all CM fields; all
+fields that are not CM with $F$ totally real, in particular all quartic fields; and the
+fields with a complex place of $F$ that are listed in (c) and (d). It is not established
+for the fields of (e): those with $l\ge1$, $s\ge1$, $e<2.068\,s+2.20$; four families with
+$l=0$, $s=1$ and $e\le4$; and all fields with $l=0$, $s\ge2$. For those fields the missing
 piece is only a numerical lower bound for $m_{K_0}$; the structural statement
 $\mathrm{MS}^*(K_0,\kappa)$ for all $\kappa<m_{K_0}$ holds. Any improvement of
 $\vk_{\rm L}$ beyond $\frac12$ would multiply the available constant by $(2\vk_{\rm L})^l$.
@@ -2802,7 +2935,8 @@ The thresholds $n_1$ depend on $K_0$, the class of $\fa$ and $\delta'$, as
 
 \begin{enumerate}[leftmargin=2em,itemsep=3pt]
 \item \emph{Section~\ref{sec:EQ} \textup{(}Theorem~\ref{thm:EQ}\textup{)}.} It is new,
-long, and has been read by its two writers only. Points to check:
+long, and was read by its two writers and then by the referee of Sections 1 to 5, who
+checked the points below and found them correct. Points to check:
 (a) Lemma~\ref{lem:char}(ii): that a character of ideals which agrees on principal
 ideals with (local character)$\times$(character at infinity) is a Gr\"ossencharacter in
 the sense of (H), and the argument by weak approximation that it is of the form $N^{it}$
@@ -2829,8 +2963,9 @@ the choices in Step~5.
 \cite[Section~4]{DSCM}. The list was written in the first sitting; in the second
 sitting items 2, 5 and 7 were rechecked (the inequality $|y|^2\ge g(N\fb)^{1/g}$, the
 dual basis for the indefinite pairing, the interval factor), but the proof of
-\cite[Lemma~4.7]{DSCM} was not reread line by line against item~3. A referee should do
-this.
+\cite[Lemma~4.7]{DSCM} was not reread line by line against item~3. The referee of
+Sections 1 to 5 has since done this, for \cite[Lemmas~4.1 to 4.8]{DSCM}, and found the
+transfer correct (\texttt{journal/R-phase14-nc-paper-audit-A.md}, Section~3).
 \item \emph{Proposition~\ref{prop:F}, Steps 1, 3, 4, 6.} The normalisation
 \eqref{eq:unfold} (covolume $1$); that $\psi'$ is a Gr\"ossencharacter modulo $M$ whose
 infinity type is not of finite order at the places that are not Euclidean, so that (H)
@@ -2854,7 +2989,8 @@ were checked against compiled copies of the versions of 19 December 2026.
 \item \emph{The cited theorems.} (H) is used for characters with arbitrary infinity
 type, including the non-vanishing on $\re s=1$; (D) is used with exponents $\frac12$
 and $\frac12-(1-z)\kappa_\gamma$ and in the form with an additional holomorphic term.
-Both are quoted from memory.
+Both are quoted from memory, by the writers and by the referees, and are still to be
+checked at a source, together with (N).
 \end{enumerate}
 
 \paragraph{The fixes requested by the audit of the notes.} The audit of the notes on
@@ -2901,14 +3037,94 @@ $1/\log x$); the equidistribution in argument and in unit residue classes is alr
 accurate to three digits. This is the same pattern as in the remark at the end of
 Section~\ref{sec:EQ}.
 
-\paragraph{Distances of subsets.} The script \texttt{code/N/phase12/subsets.py} of the
-notes computes $D(S)$ exactly for subsets of the box set of the quartic field of
-discriminant $-507$ ($e=l=1$, $m_K=1.378$) with $R$ up to $13$ ($n=31\,877$ points).
-With $\kappa(S)=D(S)\sqrt{\log|S|}/|S|$: full box $4.21$ (limit $4m_K=5.51$); diamond
-$2.63$ (limit at most $2m_K=2.76$); random subset of density $\frac12$: $8.12$; no set
-tried is below the diamond. At these sizes the full box is at $0.76$ of its limit. The
-data are consistent with Proposition~\ref{prop:D}; they cannot test the lower bound
-$m_K$, since no set near it is known.
+\paragraph{Distances of subsets: an attempt to break the lower bound.} The referee of
+Sections 6 to 12 computed $D(S)$ exactly for subsets of box sets of the quartic field of
+discriminant $-507$ ($e=l=1$, $m_K=1.378$; scripts and logs in
+\texttt{code/R/phase14b/}, \texttt{nc\_subsets.py}, \texttt{run\_R15.log}; the table is
+taken from Section~4 of \texttt{journal/R-phase14-nc-paper-audit-B.md}). Let
+$\kappa(S)=D(S)\sqrt{\log|S|}/|S|$. Each set is compared with the balanced diamond and
+the balanced full box of the same cardinality (within $0.4\%$). Here $R=15$, and the
+balanced box has $56\,481$ points; $x$, $y$ are the two coordinates at the Lorentzian
+place and $z$ is the coordinate at the Euclidean place. A violation of
+Theorem~\ref{thm:main} would need the ratio to the diamond to tend to less than
+$\frac12$.
+{\small
+\begin{longtable}{@{}p{66mm}rrrrr@{}}
+\toprule
+set & $|S|$ & $D(S)$ & $\kappa$ & $\kappa/\kappa_{\rm diamond}$ & $\kappa/\kappa_{\rm box}$\\
+\midrule
+\endhead
+full balanced box & 56481 & 72665 & 4.256 & 1.601 & 1.001\\
+full box $|x|\le4R$, $|y|\le R$ & 225997 & 305766 & 4.751 & 1.781 & 1.106\\
+diamond & 28209 & 23406 & 2.656 & 1.001 & 0.630\\
+eccentric diamond $|x|/4+|y|\le R$ & 112975 & 90092 & 2.720 & 1.020 & 0.635\\
+eccentric diamond $|x|/4+4|y|\le R$ & 28239 & 23695 & 2.686 & 1.012 & 0.637\\
+thin box $|y|\le R/8$ & 7045 & 10302 & 4.353 & 1.670 & 1.073\\
+$L^{1.5}$ ball & 38673 & 35982 & 3.024 & 1.141 & 0.715\\
+$L^{0.8}$ ball & 21779 & 21026 & 3.051 & 1.158 & 0.730\\
+coupled $|z|^2+(|x|+|y|)^2\le R^2$ & 14109 & 12069 & 2.644 & 1.005 & 0.636\\
+coupled cone $|z|+|x|+|y|\le R$ & 4715 & 4326 & 2.668 & 1.028 & 0.663\\
+hyperbola window $|xy|\le R^2/4$, balanced box & 33707 & 31907 & 3.056 & 1.149 & 0.726\\
+hyperbola window $|xy|\le R^2/16$, balanced box & 13293 & 21796 & 5.052 & 1.917 & 1.218\\
+hyperbola window $|xy|\le R^2/16$, eccentric box & 18169 & 79523 & 13.707 & 5.174 & 3.284\\
+one-sign hyperbola $0\le xy\le R^2/4$ & 16921 & 25452 & 4.694 & 1.782 & 1.122\\
+union of diamonds $c=1,2,\frac12$ (orbit-like) & 32961 & 31536 & 3.086 & 1.168 & 0.733\\
+union of diamonds $c=1,4$ & 45203 & 81187 & 5.880 & 2.209 & 1.386\\
+diamond cut by $|xy|\le R^2/8$ & 20677 & 22567 & 3.440 & 1.302 & 0.826\\
+rotated rectangle & 14029 & 14727 & 3.244 & 1.233 & 0.782\\
+diamond, disc $|z|\le R/2$ & 7033 & 6151 & 2.603 & 0.998 & 0.642\\
+quarter diamond & 7062 & 12178 & 5.134 & 1.970 & 1.267\\
+half diamond & 14105 & 22706 & 4.976 & 1.892 & 1.197\\
+diamond, Euclidean half disc & 14105 & 20419 & 4.475 & 1.701 & 1.076\\
+diamond, Euclidean annulus & 21176 & 23406 & 3.488 & 1.324 & 0.834\\
+diamond in $2\cO_K$ (an ideal) & 1727 & 1604 & 2.536 & 1.000 & 0.653\\
+diamond, $a$ even (index $2$, not an ideal) & 14115 & 21973 & 4.812 & 1.830 & 1.157\\
+diamond, $a\equiv0$ modulo $3$ & 9385 & 19704 & 6.350 & 2.426 & 1.545\\
+diamond, two cosets of $2\cO_K$ & 3449 & 6466 & 5.351 & 2.067 & 1.347\\
+diamond, norm in a class modulo $2$ & 10519 & 22651 & 6.553 & 2.490 & 1.594\\
+diamond, both coordinates of the norm divisible by $3$ & 1081 & 1036 & 2.533 & 1.022 & 0.692\\
+diamond, random half & 14185 & 23363 & 5.093 & 1.936 & 1.225\\
+\bottomrule
+\end{longtable}}
+\noindent The smallest ratio to the diamond of the same size, over all sets tried, is
+$0.953$ at $R=7$ ($327$ points), $0.975$ at $R=11$ ($311$ points) and $0.998$ at $R=15$:
+only sets that are model sets, or bodies with the same continuous ratio as the diamond,
+come within $3\%$ of the diamond, and the gap closes as $R$ grows. Nothing is below the
+diamond, whose limit is at most $2m_K$. The referee also solved, on grids of $60$, $120$
+and $240$ cells, the linear programme for the best window with sections that are
+symmetric intervals (maximise $\int a$ subject to $|x-x'|\,(a(x)+a(x'))\le1$): the ratios
+are $1.033$, $1.017$, $1.008$, with the diamond as optimiser. This supports
+$\vk_{\rm L}=1$ (Remark~\ref{rem:sharp}); it proves nothing.
+
+\paragraph{How many admissible norms are realised.} In the same field
+(\texttt{norm\_cover.py}) let $U$ be the number of norms whose type lies in the admissible
+region, which is the upper bound used in Proposition~\ref{prop:D}, and let ``limit''
+be $4m_K\,n/\sqrt{\log n}$ for the box and $2m_K\,n/\sqrt{\log n}$ for the diamond,
+$n$ the number of points.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{full box} & \multicolumn{4}{c}{diamond}\\
+$R$ & $n$ & $D$ & $D/U$ & $U/$limit & $n$ & $D$ & $D/U$ & $U/$limit\\
+\midrule
+7 & 2679 & 3762 & 0.749 & 0.956 & 1353 & 1277 & 0.926 & 0.993\\
+11 & 16319 & 21912 & 0.788 & 0.963 & 8197 & 7134 & 0.954 & 0.994\\
+13 & 31877 & 41712 & 0.794 & 0.963 & 15925 & 13458 & 0.957 & 0.997\\
+15 & 56481 & 72665 & 0.800 & 0.965 & 28205 & 23406 & 0.967 & 0.997\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts of norms agree with Theorem~\ref{thm:EQ} and the constants $4m_K$, $2m_K$ to
+within $4\%$ and $0.5\%$. At this size the full box realises only $80\%$ of its
+admissible norms as distances, the diamond $97\%$. The reason is this. A fibre with a
+single orbit of $U^1$ is certain to meet $\sB(2R)$ only if the arc of the hyperbola
+inside the window is longer than one period of $U^1$, which is $\log1.7221$ in this
+field. For the box this holds for $|t|\le2.32$, out of the range $|t|\le4$; for the
+doubled diamond it holds for $|t|\le0.93$, out of $|t|\le1$. Norms with few orbits thin
+out only like a power of $1/\log x$. So the ratio of the diamond to the box, $0.63$
+here, tends to $\frac12$ very slowly. This is consistent with Proposition~\ref{prop:D}
+and is not evidence against the constant $4m_K$ of the full box. The data cannot test
+the lower bound $m_K$ itself, since no set near it is known.
 
 \paragraph{Earlier checks.} See the remark at the end of Section~\ref{sec:EQ} for the
 counts of the audit (signatures $(1,1,0)$ and $(2,1,0)$, $r=0,1,2$, both signs).
