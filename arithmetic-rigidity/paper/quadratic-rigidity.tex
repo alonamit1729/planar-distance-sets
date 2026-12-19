@@ -74,7 +74,7 @@
 \title{Toward quadratic arithmetic rigidity\\ of extremal planar distance sets\\[4pt]
 \large A research report}
 \author{Alon Amit and Claude (Anthropic)}
-\date{19 December 2026\\[3pt] \textsc{Draft for review, second version}}
+\date{19 December 2026\\[3pt] \textsc{Draft for review, second version, updated after phases 11 and 12}}
 
 \begin{document}
 \maketitle
@@ -88,29 +88,34 @@ extremal set $P$ should be $\Q(\sqrt{-3})$. On 18 December 2026 L.~Price posted 
 manuscript \cite{price} (research credited to the model GPT-6.3 Astra, unrefereed), which
 claims $D(P)\ge c\,n/\sqrt{\log n}$ for all planar $n$-point sets, by a route that first
 puts every set with few distances into a number field. This report records what a one-day
-investigation could extract from that manuscript and from independent arguments. The main
-outcome is a conditional theorem: if three assertions extracted from the manuscript hold
-with the constants that we read off its proofs, and if a sharp lower bound for the number
-of distances of dense subsets of cut-and-project sets (hypothesis $\mathrm{MS}^*$) holds
-for every conjugation-stable number field other than $\Q(\sqrt{-3})$, then every
-sufficiently large planar set with $D(P)\le c\,n/\sqrt{\log 2n}$, $c<0.8757$, has
-$K(P)=\Q(\sqrt{-3})$; in particular every large extremal set lies in the triangular
-lattice. Proved here without any use of the manuscript, with the status of each proof
-stated: the structure of the field of a configuration; a robustness theorem (every subset
-with more than $2D(P)$ points generates the field); the classification of the Galois
-conjugates of a configuration; the asymptotic number of distances
+investigation could extract from that manuscript and from independent arguments. There
+are three outcomes. \emph{(i) Proved without any use of the manuscript}, with the status
+of each proof stated: the structure of the field of a configuration; a robustness theorem
+(every subset with more than $2D(P)$ points generates the field); the classification of
+the Galois conjugates of a configuration; the asymptotic number of distances
 $c_K\,n/\sqrt{\log n}$ of cut-and-project sets of CM fields, with $c_K\ge1.066$ for every
 CM field other than $\Q(\sqrt{-3})$ and $\Q(i)$; an inequality of Kneser type for the norm
 map on difference sets, which shows that no periodic subset of such a set beats the
-whole set; and, with full proof in the companion paper \cite{DS}, the hypothesis
-$\mathrm{MS}^*$ for $\Q(i)$: a subset of positive density of a disc of Gaussian integers
-has at least $(1-o(1))\,0.9730\,|S|/\sqrt{\log|S|}$ distances. For all other CM fields the
-corresponding statement is a proof draft. For conjugation-stable fields that are not CM it
-is open; the constant $m_K$ that the method would give is at least $1.378$ for quartic
-fields (checked by one independent reader) and is claimed, in notes that are not
-reviewed, to be at least $1.154$ for sextic fields. Every statement carries a status
-label. Nothing here verifies
-the manuscript's main theorem, and all thresholds are ineffective.
+whole set; and dense-subset theorems with the sharp constant for every CM field $K$: a
+subset $S$ of positive density of a cut-and-project set of $K$ has at least
+$(1-o(1))\,c_K\,|S|/\sqrt{\log|S|}$ distances. The proofs of the last statement are in two
+companion papers, \cite{DS} for $\Q(i)$ and $\Q(\sqrt{-3})$ and \cite{DSCM} for all CM
+fields; they use theorems of Hecke, Delange and Hasse, are ineffective, and have been
+audited once, by AI sessions only. \emph{(ii) Conditional on the manuscript only}: if three
+assertions extracted from the manuscript hold with the constants that we read off its
+proofs, then every sufficiently large planar set with $D(P)\le c\,n/\sqrt{\log 2n}$,
+$c<0.8757$, has $K(P)=\Q(\sqrt{-3})$ or $K(P)$ is not a CM field. \emph{(iii) Open}: the
+correctness of the manuscript; the conjugation-stable fields that are not CM; exact
+extremal sets, as opposed to near-extremal ones; and effectivity. For fields that are not
+CM the number of distances of a full box set is now known,
+$(4^l16^s m_K+o(1))\,n/\sqrt{\log n}$ (proved in notes, audited once), and a dense-subset
+theorem with the smaller constant $m_K$ is written in notes that depend on one unwritten
+input and are not reviewed. If that theorem holds, then under the same three assertions
+the fields that are not CM and are quartic ($m_K\ge1.378$, checked by one independent reader) or have signature $l\ge1$,
+$e\ge3s+3$ ($m_K\ge0.983$, audited once) are excluded as well, and what remains are the
+fields that are not CM, of degree at least $6$, outside that range of signatures. Every
+statement carries a status label. Nothing here verifies the manuscript's main theorem,
+and all thresholds are ineffective.
 \end{abstract}
 
 \tableofcontents
@@ -157,7 +162,7 @@ it.
 \paragraph{Who did what.} The work was carried out between 18 December 2026, 22:48 UTC,
 and 19 December 2026 by several sessions of Claude (Anthropic) with separate roles and
 separate notes: a coordinator; investigators called A, B, C (phases 1 to 4), D, E
-(phases 5 to 7) and N (phase 8); a reviewer role R, filled by several sessions; five
+(phases 5 to 7, and D again in phase 11) and N (phases 8, 9, 11, 12); a reviewer role R, filled by several sessions; five
 readers of segments of the manuscript; a literature reviewer L; and writers of the three
 documents. The research proposal, the targets and the direction are Alon Amit's. All
 notes are in the folder \texttt{arithmetic-rigidity/journal/} next to this document; the
@@ -165,7 +170,11 @@ coordinator's log is \texttt{arithmetic-rigidity/JOURNAL.md}. The present versio
 this document was assembled by a writer session from those notes (phase 9) and then
 read from beginning to end by one further session (the final reader, phase 10), which
 re-derived the passages that the writer had added. Section~\ref{sub:unreviewed} says
-which of these passages now have one independent reader and which have none.
+which of these passages now have one independent reader and which have none. After that
+reading, phases 11 and 12 produced the companion paper \cite{DSCM} and its audit, notes
+and an audit on fields that are not CM, and a second reading of Sections 18 to 22 of the
+manuscript. A writer session (phase 13) then changed the passages listed at the end of
+Section~\ref{sub:unreviewed}; these changes have not been read by a second session.
 
 \section{Introduction and summary of results}\label{sec:intro}
 
@@ -188,37 +197,53 @@ $c_{\Q(\sqrt{-3})}=0.7045$, $c_{\Q(i)}=0.9730$ and $c_K\ge1.066$ for every other
 (Section~\ref{sec:modelsets}; the two values are classical);
 \item the norm Kneser inequality, and its consequence that no periodic subset of such a
 set has asymptotically fewer distances than the set (Section~\ref{sec:periodic});
-\item every subset $S$ of positive density of a disc of $\Z[i]$ has
-$D(S)\ge(1-o(1))\,0.9730\,|S|/\sqrt{\log|S|}$ (Theorem~\ref{thm:MSQi}; the proof is in the
-companion paper \cite{DS}, it is ineffective, and it has been checked only by AI
-sessions).
+\item dense-subset theorems for all CM fields, with the sharp constant: for every CM
+field $K$, every subset $S$ of positive density of a cut-and-project set of $K$, of any
+shape, has $D(S)\ge(1-o(1))\,c_K\,|S|/\sqrt{\log|S|}$ (Theorems~\ref{thm:MSQi}
+and~\ref{st:MSCM}). The proofs are in the companion papers \cite{DS} (for $\Z[i]$ and
+$\Z[\omega]$) and \cite{DSCM} (all CM fields). They use Hecke's theorems on
+Gr\"ossencharacters, Delange's Tauberian theorem and Hasse's norm theorem, they are
+ineffective, and each has been audited once, by AI sessions only. The auditor of
+\cite{DSCM} recorded the probabilities $0.95$ that the theorem is true and $0.85$ that
+its written proof is complete.
 \end{itemize}
 
-\paragraph{(ii) The conditional main theorem} (Theorem~\ref{thm:main}). Assume
-\begin{itemize}[leftmargin=2em,itemsep=1pt]
-\item three assertions (A), (B$'[c_1,c_0,\delta]$), (C$[\theta,\dots]$) about arbitrary
-planar sets with few distances (Hypothesis~\ref{hyp:BC}, with $\delta<\delta_0/3$), whose
-only source is the unrefereed manuscript \cite{price}, and
-\item $\mathrm{MS}^*(\kappa_0)$: for every conjugation-stable non-real number field
-$K_0\ne\Q(\sqrt{-3})$, subsets $S$ of positive density of cut-and-project sets of $K_0$
-have $D(S)\ge\kappa_0|S|/\sqrt{\log|S|}$ (Definition~\ref{def:MSstar}).
-\end{itemize}
-Then every sufficiently large planar set with $D(P)\le c\,n/\sqrt{\log 2n}$, where
-$c\le\min(c_1,1)$ and $c<c_0\min(\theta,\kappa_0)$, has $K(P)=\Q(\sqrt{-3})$. With the
-constants that our readers believe the manuscript's proofs give ($c_1$ and $\theta$ any
-numbers below $1$, $c_0$ any number below $0.9$) and $\kappa_0$ just below $0.9730$, the
-range is $c<0.9\times0.9730=0.8757$. It contains $0.7045$, so it contains all large
-extremal sets, and the strong Erd\H{o}s--Fishburn conjecture for all large $k$ would
-follow. The implication itself is proved and audited; neither group of hypotheses is.
+\paragraph{(ii) Conditional on Price's manuscript only} (Theorem~\ref{thm:priceonly}).
+Assume three assertions (A), (B$'[c_1,c_0,\delta]$), (C$[\theta,\dots]$) about arbitrary
+planar sets with few distances (Hypothesis~\ref{hyp:BC}, with $\delta<\delta_0/3$), with
+the constants that our readers believe the manuscript's proofs give: $c_1$ and $\theta$
+any numbers below $1$, $c_0$ any number below $0.9$. Their only source is the unrefereed
+manuscript \cite{price}. Then every sufficiently large planar set with
+$D(P)\le c\,n/\sqrt{\log 2n}$, $c<0.9\times0.9730=0.8757$, has
+\[
+   K(P)=\Q(\sqrt{-3})\qquad\text{or}\qquad K(P)\ \text{is not a CM field}.
+\]
+The range contains $0.7045$, so it contains all large extremal sets. This is the
+conditional main theorem (Theorem~\ref{thm:main}) with its second hypothesis,
+$\mathrm{MS}^*(\kappa_0)$ (Definition~\ref{def:MSstar}), supplied for CM fields by
+item~(i). If $\mathrm{MS}^*(\kappa_0)$ held for the fields that are not CM as well, the
+conclusion would be $K(P)=\Q(\sqrt{-3})$, which is the strong Erd\H{o}s--Fishburn
+conjecture for all large $k$. The implication is proved and audited; the three assertions
+are not verified.
 
 \paragraph{(iii) Open.} (1) The correctness of the manuscript, and of (B$'$) and (C)
 with the constants above, which are readings of its proofs and not statements in it.
-(2) $\mathrm{MS}^*$ for fields other than $\Q(i)$: for the other CM fields it is a proof
-draft (Statement~\ref{st:MSCM}); for fields that are not CM it is not even written, and
-the inequality for the constant that it would need is established only in degree $4$ and
-claimed, in notes that are not reviewed, in degree $6$ (Section~\ref{sec:noncm}). (3) Everything about a particular $k$: all thresholds are
-ineffective, and the theorem describes neither $g(k)$ nor the extremal subsets of the
-triangular lattice (Section~\ref{sub:gap}).
+Sections 18 to 22 have now been read twice, independently, with no error found; every
+other segment of Parts II to IV has had one reader (Section~\ref{sub:audit}). (2) The
+conjugation-stable fields that are not CM. For a full box set $M$ of such a field of
+signature $(e,l,s)$ we now have
+$D(M)=(4^l16^s\,m_K+o(1))\,n/\sqrt{\log n}$ (Theorem~\ref{thm:NCB}; proved in notes,
+audited once). For dense subsets, Theorem~\ref{thm:MSnc} gives the constant $m_K$; it is
+written in notes that depend on one unwritten input (NC-EQ) and have not been reviewed,
+and a paper is being written. Granting it, the fields that are not CM and are quartic, or
+have $l\ge1$ and $e\ge3s+3$, are excluded as well (Corollary~\ref{cor:noncm}), and what
+remains are the fields that are not CM, of degree at least $6$, outside that range: $l=0$,
+or $l\ge1$ with $e\le3s+2$ and $l$ small, including $18$ signatures with $F$ totally real
+(for sextic fields a bound $m_K\ge1.1549$ is claimed in notes that are not reviewed).
+(3) Exact extremal sets, as opposed to near-extremal ones: the theorems concern all sets
+with $D(P)\le c\,n/\sqrt{\log 2n}$ and describe neither $g(k)$ nor the extremal subsets of
+the triangular lattice (Section~\ref{sub:gap}). (4) Effectivity: all thresholds are
+ineffective, so nothing is said about any particular $k$.
 
 \subsection{The problem}
 
@@ -324,7 +349,8 @@ field of degree at most $100W^2$.
 The report establishes the following chain. The first arrow is conditional on the
 unrefereed manuscript; the second is a problem of analytic number theory that is
 independent of the manuscript, and most of the mathematics produced in the campaign went
-into it.
+into it. For CM fields the second arrow is now a theorem (given classical theorems, and
+checked by AI sessions only).
 
 \begin{enumerate}[leftmargin=2em,itemsep=4pt]
 \item \emph{From few distances to a bounded box} (Section~\ref{sec:box}). Assume
@@ -364,23 +390,30 @@ notes of its proof were audited once, in two halves by two sessions, and the tex
 \cite{DS} was then read once by a referee session; no error was found. The subjective
 probabilities recorded for ``the theorem is true'' are about $0.85$ (the auditor of the
 structural half) and $0.93$ (the referee).
-\item Other CM fields: $\mathrm{MS}^*(K_0,\kappa)$ for every $\kappa<c_{K_0}$ is a
-\emph{proof draft} (Statement~\ref{st:MSCM}). The audit found no error; several steps
-are stated as transfers from the case $\Q(i)$ and are not written out. The field
-$\Q(\sqrt{-3})$ itself is not needed for the main theorem; for it \cite{DS} gives a proof
-in the form of a list of changes, read by the referee session only.
+\item All CM fields: $\mathrm{MS}^*(K_0,\kappa)$ for every $\kappa<c_{K_0}$ is
+Theorem~1.1 of the companion paper \cite{DSCM} (Theorem~\ref{st:MSCM} and
+Corollary~\ref{cor:MSstarCM} here), for every ideal class and every shape of the window.
+The paper was audited once (R, phase 12): signed as stated, no gap found; the auditor's
+probabilities are $0.95$ for ``true'' and $0.85$ for ``the written proof is complete''.
+The proof uses Hecke's theorems for Gr\"ossencharacters, Delange's theorem and Hasse's
+norm theorem, and it is ineffective. Until phase 11 this statement was a proof draft.
+The field $\Q(\sqrt{-3})$ itself is not needed for the main theorem; it is covered by
+\cite{DSCM} and, in the form of a list of changes, by \cite{DS}.
 \item Fields that are not CM (for example $\Q(\sqrt[4]{2}\,i)$ or the splitting field of
-$x^3-2$): open. Such fields are not excluded by the box structure
-(Section~\ref{sec:noncm}). The constant $m_K$ that the method would give is at least
+$x^3-2$): not established. Such fields are not excluded by the box structure
+(Section~\ref{sec:noncm}). For them the dense-subset statement with the constant $m_K$
+of \eqref{eq:mK} is Theorem~\ref{thm:MSnc}: written in notes, conditional on one
+unwritten input (NC-EQ), not reviewed. The constant $m_K$ is at least
 $1.3780$ for all quartic fields of this kind (one independent reader) and is claimed to
 be at least $1.1549$ for all sextic ones (not reviewed). In every degree
 $m_K\ge0.983$ when $l\ge1$ and $e\ge3s+3$ (Theorem~\ref{thm:N9}, audited once); other
-signatures of degree $8$ and higher are open, and the analogue of the dense-subset
-theorem has not been written.
+signatures of degree $8$ and higher are open.
 \end{itemize}
-Consequently, conditionally on Price's three assertions and on the proof draft for CM
-fields, every large near-extremal set has $K(P)=\Q(\sqrt{-3})$ or $K(P)$ is not a CM
-field (Corollary~\ref{cor:CMcase}).
+Consequently, conditionally on Price's three assertions alone, every large near-extremal
+set has $K(P)=\Q(\sqrt{-3})$ or $K(P)$ is not a CM field (Corollary~\ref{cor:CMcase},
+Theorem~\ref{thm:priceonly}). Conditionally, in addition, on Theorem~\ref{thm:MSnc}, the
+fields that are not CM and are quartic or have $l\ge1$, $e\ge3s+3$ are excluded too
+(Corollary~\ref{cor:noncm}).
 
 A second, independent route to T4 avoids the manuscript's Parts II to IV: Theorem~R
 (Theorem~\ref{thm:R}) derives $F(P)=\Q$ from algebraicity, a CM hypothesis, and two
@@ -436,10 +469,21 @@ text of \cite{DS} read once by a referee session (R, phase 9); ineffective\\
 $\mathrm{MS}^*(\Q(\sqrt{-3}),\kappa)$ for all $\kappa<0.7045$: dense subsets of triangular
 discs (used only in Remark~\ref{rem:lower}) & \cite{DS}, as a list of changes to the
 proof for $\Z[i]$; one reader only (R, phase 9)\\
+$\mathrm{MS}^*(K,\kappa)$, $\kappa<c_K$, for every CM field $K$ (MS$_{\mathrm{CM}}$): dense
+subsets of model sets, every ideal class, all shapes of the window; hence
+$\mathrm{MS}^*(K,\kappa_0)$, $\kappa_0<0.9730$, uniformly for CM fields
+$K\ne\Q(\sqrt{-3})$ &
+Thm.~\ref{st:MSCM}, Cor.~\ref{cor:MSstarCM}; proof in \cite{DSCM}, given Hecke, Delange,
+Hasse; audited once (R, phase 12: signed as stated; true $0.95$, proof complete $0.85$);
+one input typeset only in notes; ineffective\\
+Fields that are not CM: norms in signed boxes (NC-A); positions of a fibre are dense
+(Proposition R); full box sets have
+$D(M)=(4^l16^sm_K+o(1))\,n/\sqrt{\log n}$ (NC-B) &
+Thms.~\ref{thm:NCA}, \ref{thm:NCB}, Prop.~\ref{prop:R}; proved in notes (N, phase 11),
+given Hecke, Delange, Hasse and a lemma of Hall--Tenenbaum type; audited once (R,
+phase 12)\\
 \addlinespace
 \multicolumn{2}{@{}l}{\textbf{Proof draft (not claimed as theorems)}}\\
-$\mathrm{MS}^*(K,\kappa)$, $\kappa<c_K$, for every CM field (MS$_{\mathrm{CM}}$) &
-Statement~\ref{st:MSCM}; audit R, phase 8: no error, steps not written out\\
 Equality in NK with split factors: only ideal cosets, for $\Z[i]$, $\Z[\omega]$ &
 Remark~\ref{rem:NKeqsplit}; supported by exhaustive enumeration\\
 \addlinespace
@@ -451,8 +495,21 @@ Thm.~\ref{thm:B2}; on (A), (B$'$), (C$_\theta$); implication reviewed (R, phase 
 $K(P)=\Q(\sqrt{-3})$ for all large $P$ with $D(P)\le c\,n/\sqrt{\log2n}$,
 $c<c_0\min(\theta,\kappa_0)$ & Thm.~\ref{thm:main}; on (A), (B$'$), (C$_\theta$) and
 $\mathrm{MS}^*(\kappa_0)$; implication audited (R, phase 8)\\
-$K(P)=\Q(\sqrt{-3})$ or $K(P)$ not CM & Cor.~\ref{cor:CMcase}; on (A), (B$'$),
-(C$_\theta$) and the proof draft MS$_{\mathrm{CM}}$\\
+$K(P)=\Q(\sqrt{-3})$ or $K(P)$ not CM, for $c<c_0\min(\theta,0.9730)$; with our
+readings, $c<0.8757$ & Cor.~\ref{cor:CMcase}, Thm.~\ref{thm:priceonly}; on (A), (B$'$),
+(C$_\theta$) only; the second hypothesis is now Thm.~\ref{st:MSCM}\\
+The same, and moreover $K(P)$ is not a quartic field and not a field with $l\ge1$,
+$e\ge3s+3$ & Cor.~\ref{cor:noncm}; on (A), (B$'$), (C$_\theta$) and
+Thm.~\ref{thm:MSnc}, which is conditional on Input NC-EQ and not reviewed\\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Written in notes, conditional on an unwritten input, not
+reviewed}}\\
+$\mathrm{MS}_{\mathrm{nc}}$: dense subsets of box sets of a field that is not CM have
+$D(S)\ge(1-o(1))\,m_K|S|/\sqrt{\log|S|}$ & Thm.~\ref{thm:MSnc}; N, phase 12; given Input
+NC-EQ; relies on transfers from \cite{DSCM}; a paper is being written\\
+The dense-subset constant is not the full-box constant: diamond subsets have at most
+$(2^lm_K+o(1))\,|S|/\sqrt{\log|S|}$ distances ($s=0$) & Prop.~\ref{prop:D}; N,
+phase 12; given Thm.~\ref{thm:NCA}; not reviewed\\
 \addlinespace
 \multicolumn{2}{@{}l}{\textbf{Computed}}\\
 $[F:\Q]=[\Aut(\sim):\Sym(P)]$ for the $13$ catalogued extremizers, $2\le k\le7$ &
@@ -469,8 +526,9 @@ Fields that are not CM: $m_K\ge1.1549$ (sextic, attained at $d_K=-22707$); finit
 each degree & Statement~\ref{thm:N}(b), (c); claims of the notes, not reviewed\\
 \addlinespace
 \multicolumn{2}{@{}l}{\textbf{Conjectured or open}}\\
-$\mathrm{MS}^*$ for fields that are not CM; $m_K\ge0.79$ in degree $\ge8$ &
-Section~\ref{sec:noncm}\\
+Input NC-EQ; $m_K\ge0.79$ for fields that are not CM of degree $\ge8$ outside the
+range of Thm.~\ref{thm:N9}; the sharp dense-subset constant for fields that are not CM
+(in $[m_K,2^lm_K]$ when $s=0$) & Section~\ref{sec:noncm}\\
 Dense-subset theorems with density tending to $0$, or effective &
 Section~\ref{sec:open}\\
 Hypotheses (U), (E), (CM) for large extremizers & Section~\ref{sec:galois}\\
@@ -489,7 +547,12 @@ Assertion~B. Document~3 \cite{DS} is a paper in the usual form on dense subsets 
 square and triangular lattices; it contains the full proofs of the
 results of Section~\ref{sec:periodic} for imaginary quadratic fields of class number one,
 and of Theorem~\ref{thm:MSQi}; we do not repeat its long proofs. It was being edited while this version
-was written, so we cite its results by name and not by number.
+was written, so we cite its results by name and not by number. The companion paper
+\cite{DSCM} (phase 11, 30 pages) proves the dense-subset theorem for all CM fields
+(Theorem~\ref{st:MSCM} here). It cites the present report for Theorems~\ref{thm:A},
+\ref{thm:B}, \ref{thm:C} and~\ref{thm:PCM}(a), Definition~\ref{def:MSstar},
+Theorem~\ref{thm:main}, Remark~\ref{rem:mainremarks}(3) and Corollary~\ref{cor:CMcase} by
+number, and these numbers have been kept.
 
 \paragraph{Section numbers of the manuscript.} We number the sections of \cite{price} as
 in its \TeX{} source: Part~I is Sections 2 to 8, Part~II is Sections 9 to 17, Part~III is
@@ -858,24 +921,28 @@ Target & statement for all large $k$ & status\\
 is reviewed (Theorem~\ref{thm:B2}, Corollary~\ref{cor:T2})\\
 3 & some extremizer quadratic & follows from 4 or 5; no independent route known\\
 4 & every extremizer quadratic & conditional on Price and on $\mathrm{MS}^*(K_0,\kappa)$,
-$\kappa>0.783$, for all fields $K_0$ of degree at least $4$. For CM fields this is the
-proof draft $\mathrm{MS}_{\mathrm{CM}}$; for other fields it is open
-(Section~\ref{sec:noncm}). Alternative: Theorem~R with (A), (CM), (U), (E)\\
+$\kappa>0.783$, for all fields $K_0$ of degree at least $4$. For CM fields this is now a
+theorem (Theorem~\ref{st:MSCM}, audited once). For fields that are not CM it would
+follow from Theorem~\ref{thm:MSnc} (conditional on Input NC-EQ, not reviewed) where
+$m_{K_0}>0.783$ is known, and it is open elsewhere (Section~\ref{sec:noncm}).
+Alternative: Theorem~R with (A), (CM), (U), (E)\\
 5 & weak Erd\H{o}s--Fishburn & same inputs as 6; we know no route to 5 that does not
 give 6\\
 6 & strong Erd\H{o}s--Fishburn & conditional on Price and on $\mathrm{MS}^*(\kappa_0)$
-with $\kappa_0>0.783$ (Theorem~\ref{thm:main}). Of $\mathrm{MS}^*$: the case $\Q(i)$ is a
-theorem audited once; other CM fields are a proof draft; fields that are not CM are
-open\\
+with $\kappa_0>0.783$ (Theorem~\ref{thm:main}). Of $\mathrm{MS}^*$: all CM fields are
+theorems audited once (Theorems~\ref{thm:MSQi}, \ref{st:MSCM}); fields that are not CM
+are not established (Theorem~\ref{thm:MSnc} is conditional and not reviewed, and the
+bound for $m_K$ is missing in part of the signatures). On Price alone the conclusion is:
+$K(P)=\Q(\sqrt{-3})$ or $K(P)$ is not CM (Theorem~\ref{thm:priceonly})\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 What does not depend on the manuscript: by Theorem~\ref{thm:MSQi}, a large set $P$
 that contains a subset of proportion $c'$ in a bounded box with field $\Q(i)$ has
-$D(P)\ge(0.9730\,c'-o(1))\,n/\sqrt{\log n}$, so for $c'>0.724$ it is not extremal. The
-same holds for the other CM fields once the proof draft is completed, with $0.9730$
-replaced by $c_{K_0}$. No target is proved unconditionally.
+$D(P)\ge(0.9730\,c'-o(1))\,n/\sqrt{\log n}$, so for $c'>0.724$ it is not extremal. By
+Theorem~\ref{st:MSCM} the same holds for every other CM field $K_0$, with $0.9730$
+replaced by $c_{K_0}\ge1.066$. No target is proved unconditionally.
 
 
 \section{What Assertion A gives}\label{sec:A}
@@ -1724,7 +1791,8 @@ subsets of $(1-o(1))n$ points (\src{6224, 7120}), and a fixed $c_1<1$ does that 
 well. First stated by B (tables of all occurrences in Sections 21, 22 and 25); confirmed
 by R (phase 3) for Sections 21, 22, 25; confirmed by the four segment readers for
 Sections 9 to 11, 12 to 17, 18 to 22 and 23 to 25, each of whom listed every occurrence of
-the distance hypothesis in their segment. The value $c_1=1$ itself is not covered.
+the distance hypothesis in their segment; for Sections 18 to 22 the second reader
+(phase 11) confirmed the list line by line. The value $c_1=1$ itself is not covered.
 \item[(b) (B$'$) holds with $c_0=0.9-o(1)$.] Reading: the proposition that builds the
 first box (``From rotations to a box'', Section~22 of \cite{price}) has, by its proof, a
 quantitative form: if the retained collection contains a proportion $c_{\mathrm{ret}}$ of
@@ -1736,7 +1804,8 @@ the manuscript's choice $\eta=a/10^5$ and gives $c_0=1-1/K-o(1)$. First stated b
 (labelled plausible); the arithmetic was re-derived by R (phase 3, verdict: plausible,
 because it extends a proposition beyond its statement inside a part whose proof R had not
 verified); the reader of Sections 18 to 22 verified the quantitative form from the proof
-of the proposition; the reader of Sections 23 to 25 confirmed the arithmetic in
+of the proposition, and the second reader of that segment (phase 11) confirmed it
+independently; the reader of Sections 23 to 25 confirmed the arithmetic in
 Section~25, conditional on Section~22.
 \item[(c) (C) holds for every $\theta<1$.] Reading: in the proof of Assertion~C the
 hypothesis $D(P)\le n/(2\sqrt L)$ is used only as $D(P)\le n/\sqrt L$ for the current
@@ -1779,7 +1848,8 @@ Five readers, one per segment, read the remaining $5800$ lines of the manuscript
 bookkeeping, checking that cited results are used inside their hypotheses, testing
 statements on lattice examples, and checking the external citations.
 Table~\ref{tab:audit} summarizes their reports. \textbf{Each segment has had exactly one
-reader, working for a few hours. This is a first pass and not a verification of the
+reader, working for a few hours, except Sections 18 to 22, which have had two
+independent readers (see below). This is a first pass and not a verification of the
 manuscript's main theorem.} Each reader took the statements of earlier segments as given.
 The probabilities are the readers' subjective estimates for their own segment,
 conditional on its inputs; they are not calibrated.
@@ -1816,7 +1886,8 @@ estimates of Section~11 exactly as stated.\\
 \addlinespace
 Sections 18--22: first doubling, algebraic models, factorizations, heights, rotations
 to a box (5471--6731) &
-none found; six minor remarks & $0.65$ / $0.90$ &
+none found; six minor remarks. Second reading (phase 11): none found; three wording
+points & first reader $0.65$ / $0.90$; second reader $0.80$ / $0.95$ &
 (i) the hand-over from Part~II at the start of Section~18: the lists of orders must
 control a displacement at every finite place, and this was checked against statements
 only; (ii) elimination with a parameter and the lemma on short products on which
@@ -1863,9 +1934,30 @@ sieve sections and Guth--Katz alone (about $400$ lines), and would make a good
 independent test of the sieve by a human referee. Compare Theorem~\ref{thm:S}.
 \end{itemize}
 
+\paragraph{Second reading of Sections 18 to 22 (phase 11).} The segment with the lowest
+first-pass figure was read a second time by a session that formed its verdicts before
+opening the first reader's report (\texttt{journal/P2-audit-sec18-22.md}). Result: all
+$23$ statements into which that reader divided the segment are correct; no error and no
+gap. Three wording points need a one-line repair or a fixed reading, and none changes an
+estimate: ``all orders in the first coordinate are fixed'' \src{5564}; the definition of
+``log size'' \src{5595--5597}, which must be read with cleared denominators; and the
+bound on the exponent $\rho$ \src{6247}, where the later use needs $a/200$ in place of
+$a/100$. The three riskiest steps named by the first reader were each re-derived and
+found complete; the hand-over from Part~II at the start of Section~18 remains a
+dependency on the statements of Sections 13 to 17, whose proofs are another segment. The
+second reader's probabilities, conditional on the statements cited from earlier
+sections: correct as written, $0.80$; correct or repairable without a new idea, $0.95$.
+The second reader also confirmed the two readings of Section~\ref{sub:reading} that
+concern this segment: nothing in it uses $D\sqrt L/n\to0$, and the proposition that
+builds the box yields a proportion $c_{\mathrm{ret}}-o(1)$ of the points when the upper
+passing bound holds with constant $1+o(1)$. Both readers
+quote two external statements (Sanders; Guth--Katz, Proposition~2.5) from memory. This is
+still a reading by AI sessions and not a verification.
+
 Multiplying the readers' numbers, which is our arithmetic and not a claim of any reader,
 gives about $0.25$ for ``Parts II to IV correct as written'' and about $0.65$ for
-``correct up to repairable gaps''. For Assertion~A the estimates recorded in \cite{doc1}
+``correct up to repairable gaps'' with the first reader's figures for Sections 18 to 22,
+and about $0.31$ and $0.69$ with the second reader's. For Assertion~A the estimates recorded in \cite{doc1}
 are $0.6$ as written and $0.8$ for ``provable this way''.
 
 \subsection{Non-effectivity and thresholds}
@@ -3137,7 +3229,7 @@ timing lines.) For a subset $S$ of a model set, $D(S)$ was computed exactly as t
 of values of the norm form on the support of the autocorrelation of the indicator of $S$
 (by FFT). Because $y=D\sqrt{\log n}/n$ converges slowly, each subset is compared with
 the disc of the same lattice with the same number of points; ``ratio'' is the quotient
-of the two values of $y$. Theorem~\ref{thm:MSQi} (for $\Z[i]$) and Statement~\ref{st:MSCM}
+of the two values of $y$. Theorem~\ref{thm:MSQi} (for $\Z[i]$) and Theorem~\ref{st:MSCM}
 predict that the ratio is at least $1-o(1)$.
 Table~\ref{tab:families} gives the results for subsets of the disc of radius $240$ in
 $\Z[i]$ ($180917$ points, $y=1.0217$) and in $\Z[\omega]$ ($208933$ points, $y=0.7441$).
@@ -3648,8 +3740,9 @@ relevant group $\mathcal G_\fm$ is not trivial.
 Periodic sets are a countable family, and Theorem~\ref{thm:PCM} is not uniform in the
 period. The box route needs a bound for every subset of positive density of a model set,
 with a constant that does not depend on the density. For the Gaussian integers this is
-now a theorem; its proof is the content of the companion paper \cite{DS}. For other CM
-fields it is a proof draft.
+a theorem whose proof is the content of the companion paper \cite{DS}. For all CM
+fields it is now a theorem as well, proved in the companion paper \cite{DSCM}; until
+phase 11 it was a proof draft.
 
 \subsection{The hypothesis \texorpdfstring{$\mathrm{MS}^*$}{MS*}}
 
@@ -3686,9 +3779,10 @@ is $\mathrm{MS}_{\mathrm{abs}}(K,\kappa)$ with the density measured as in the bo
 definition, and it makes sense for fields that are not CM, where $c_K$ is not defined.
 $\mathrm{MS}(K,1)$ in the old notation is $\mathrm{MS}^*(K,\kappa)$ for all
 $\kappa<c_K$. What is now known: $\mathrm{MS}(\Q(i),1)$ is a theorem
-(Theorem~\ref{thm:MSQi}); $\mathrm{MS}(K,1)$ for the other CM fields is a proof draft
-(Statement~\ref{st:MSCM}), so MS4 for CM fields has the same status; MS4 for fields that
-are not CM is open (Section~\ref{sec:noncm}). The old conjectures were stated for every
+(Theorem~\ref{thm:MSQi}); $\mathrm{MS}(K,1)$ for every CM field is a theorem, audited
+once (Theorem~\ref{st:MSCM}), so MS4 for CM fields has the same status; MS4 for fields
+that are not CM is not established (Section~\ref{sec:noncm}: Theorem~\ref{thm:MSnc} is
+conditional and not reviewed). The old conjectures were stated for every
 fixed density. None of the results below is uniform as the density tends to zero.
 \end{remark}
 
@@ -3844,51 +3938,107 @@ $0.77$). In this report the case $\Z[\omega]$ therefore has the status ``proved 
 is used only in Remark~\ref{rem:lower}.
 \end{itemize}
 
-\subsection{Other CM fields: a proof draft}
+\subsection{All CM fields}
 
 \newcommand{\MSCM}{\mathrm{MS}_{\mathrm{CM}}}
-\begin{statement}[$\MSCM$]\label{st:MSCM}
-\status{Proof draft: notes \texttt{journal/D-phase7-general-fields.md}, Sections 2 to 6.
-Audited once (R, phase 8): no error found that changes a statement; parts are not
-written out. Not claimed as a theorem}
-Let $K$ be a CM field of degree $2g$, $\fa$ a fractional ideal, $\delta>0$ and
-$\tau_0>0$. There is $n_1=n_1(K,[\fa],\delta,\tau_0)$ such that for all radii
-$R\in\R^g_{>0}$ and all $S\subseteq M(\fa,R)$ with $|S|\ge\max(n_1,\delta\,|M(\fa,R)|)$,
+\begin{theorem}[$\MSCM$; Theorem~1.1 of \cite{DSCM}]\label{st:MSCM}
+\status{Theorem, audited once; full proof in \cite{DSCM}. Given Hecke's theorems for
+Gr\"ossencharacters, Delange's Tauberian theorem and Hasse's norm theorem. Audit: R,
+phase 12, signed as stated, no gap found; the auditor's probabilities: true $0.95$,
+written proof complete $0.85$. Ineffective. Checked by AI sessions only. See ``Status''
+below}
+Let $K$ be a CM field of degree $2g$, $\fa$ a fractional ideal of $K$, $\delta>0$ and
+$\tau_0\in(0,1)$. There is $n_1=n_1(K,[\fa],\delta,\tau_0)$, depending on $\fa$ only
+through its ideal class, such that for all radii $R\in\R^g_{>0}$ and all sets
 \[
-   D(S)\ \ge\ (1-\tau_0)\,c_K\,\frac{|S|}{\sqrt{\log|S|}} .
+   S\subseteq M(\fa,R)\qquad\text{with}\qquad
+   |S|\ \ge\ \max\Bigl(n_1,\ \delta\,\frac{(2\pi)^g\prod_jR_j^2}{\sqrt{|d_K|}\,N\fa}\Bigr)
 \]
-In particular $\mathrm{MS}^*(K,\kappa)$ holds for every $\kappa<c_K$.
-\end{statement}
+one has
+\[
+   D(S)\ \ge\ (1-\tau_0)\,c_K\,\frac{|S|}{\sqrt{\log|S|}} ,
+\]
+where $c_K$ is the constant of Theorem~\ref{thm:B}. No condition is put on the shape of
+$R$. The proof gives no bound for $n_1$.
+\end{theorem}
 
-The draft follows the five steps above with $\cO$ replaced by $\fa$, the circle by the
-torus fibre $\{z\in\fa:N_{K/F}(z)=\nu\}$, the frequency $\theta$ by a point of the torus
-dual to $\fa$, Theorem~\ref{thm:LG} by Theorem~\ref{thm:PCM}(a), and
-Theorem~\ref{thm:NKinf} with $e=g$. New features are the class group (the fibre is
-described by ideals, not elements, and one needs that a typical norm of an ideal in the
-right class is a norm of an element, as in Lemma~\ref{lem:38}), units of infinite order
-(used to balance the radii), and a sieve over prime ideals.
+The quantity $(2\pi)^g\prod_jR_j^2/(\sqrt{|d_K|}N\fa)$ is the volume of the window divided
+by the covolume of $\fa$, and it is asymptotic to $|M(\fa,R)|$ uniformly in the shape
+(Theorem~\ref{thm:B}); so the hypothesis says that $S$ is large and has density at least
+about $\delta$ in $M(\fa,R)$. By Theorem~\ref{thm:B} the constant $c_K$ is attained by
+the full model set, so it is sharp. This is the statement that the previous form of this
+report listed as the proof draft ``Statement~10.4''; the number is unchanged.
 
-\paragraph{What the audit found (R, phase 8).}
+\begin{corollary}[$\mathrm{MS}^*$ for CM fields; Corollary~1.2 of \cite{DSCM}]
+\label{cor:MSstarCM}
+\status{Follows from Theorem~\ref{st:MSCM}, with the same status; the uniform value uses
+Theorem~\ref{thm:C}. The deduction was checked by the auditor of \cite{DSCM} (R,
+phase 12)}
+For every CM field $K_0$ and every $\kappa<c_{K_0}$ the statement
+$\mathrm{MS}^*(K_0,\kappa)$ of Definition~\ref{def:MSstar} holds. Consequently
+$\mathrm{MS}^*(K_0,\kappa_0)$ holds for every $\kappa_0<0.9730$, uniformly over all CM
+fields $K_0\ne\Q(\sqrt{-3})$.
+\end{corollary}
+
+\begin{proof}
+In Definition~\ref{def:MSstar} the radii are indexed by all $2g$ embeddings and are equal
+at conjugate ones, so $\prod_\sigma R_\sigma=\prod_jR_j^2$. Given $\delta'$ and
+$\kappa<c_{K_0}$, apply Theorem~\ref{st:MSCM} with
+$\delta=\delta'\sqrt{|d_{K_0}|}/(2\pi)^g$ and $\tau_0=1-\kappa/c_{K_0}$. For the second
+sentence, $c_{K_0}\ge0.97304$ for every CM field $K_0\ne\Q(\sqrt{-3})$ by
+Theorem~\ref{thm:C}.
+\end{proof}
+
+The value needed in Theorem~\ref{thm:main} for extremal sets is $\kappa_0>0.783$
+(Section~\ref{sec:main}). For $K_0=\Q(\sqrt{-3})$ the corollary gives
+$\mathrm{MS}^*(\Q(\sqrt{-3}),\kappa)$ for $\kappa<0.7045$.
+
+\paragraph{How the proof goes.} It follows the five steps above with $\cO$ replaced by
+$\fa$, the circle by the torus fibre $\{z\in\fa:N_{K/F}(z)=\nu\}$, the frequency $\theta$
+by a point of the torus dual to $\fa$, Theorem~\ref{thm:LG} by Theorem~\ref{thm:PCM}(a),
+and Theorem~\ref{thm:NKinf} with $e=g$. New features are the class group (the fibre is
+described by ideals, not elements; the window primes are taken with principal prime
+factors, and the equidistribution of fibres is carried out on a ray class group), units
+of infinite order (they act on model sets by similarities, so the radii may be assumed
+balanced, and this is the source of the uniformity in the shape), a sieve over prime
+ideals, and frequencies in a torus of dimension $2g$.
+
+\paragraph{Status.} We record what the author of \cite{DSCM} and its auditor wrote; their
+notes are the files \texttt{D-phase11-ms-cm.md} and \texttt{R-phase12-ms-cm-audit.md} in
+the folder \texttt{journal}.
 \begin{itemize}[leftmargin=2em,itemsep=2pt]
-\item \emph{Audited and found correct:} the algebra of the fibres (finiteness, the
-description by ideals, the window factorization), the minor arc theorem
-``E$_{\mathrm{CM}}$'' and its sieve lemma after one correction, the fibre
-equidistribution ``F$_{\mathrm{CM}}$'', the equidistribution of types, and
-Lemma~\ref{lem:boxfield}.
-\item \emph{The correction.} The sieve in the lemma for the minor arcs has dimension
-$2$, not $2g$: the product over sifting primes satisfies
-$V\ge c(\log z)^{-2}$. With this change the estimates go through. The fundamental lemma
-of the sieve for prime ideals of a number field is cited and was not checked at a
-source.
-\item \emph{Not written out:} the measurable form of the norm Kneser inequality for
-$g\ge2$ (``Proposition N$_{\mathrm{CM}}$''), and Steps 0, 1 and 3 of the final assembly
-for $g\ge2$, which the draft describes as substitutions in the proof for $\Z[i]$.
-\item \emph{The auditor's subjective probabilities:} $\MSCM$ is true, $0.90$; the
-written proof is complete and correct after the correction, $0.60$.
+\item \emph{What \cite{DSCM} proves in full:} the algebra of the fibres; a
+self-contained sieve of Brun--Hooley type for prime ideals, which replaces the cited
+fundamental lemma of the earlier draft and needs no hypothesis on the sieve dimension;
+exponential sums over sifted ideal lattices; the minor arc theorem; the equidistribution
+of fibres; the norm Kneser inequality with $g$ archimedean places for measurable sets;
+the reduction, the compactness argument and the constant. This closes each item that the
+audit of the earlier draft (R, phase 8) had listed as not written out.
+\item \emph{The two inputs from this report.} Theorem~\ref{thm:A} (norms in boxes), and
+the equidistribution statement of Theorem~\ref{thm:PCM}(a) (norms in boxes in residue
+classes). The proof of the second is typeset in no paper; it is in the notes
+\texttt{journal/E-phase6-cm-periodic.md}, Section~2.3. It was covered by the audit of
+phase 7 and was re-derived by the auditor of phase 12, whose probability that it is
+correct as stated is $0.95$. Both inputs rest on Hecke's theorem for Gr\"ossencharacters
+of $F$ (non-vanishing on $\operatorname{Re}s=1$), Delange's theorem and Hasse's norm
+theorem; \cite{DSCM} uses in addition Hecke's prime ideal theorem for Gr\"ossencharacters
+of $K$.
+\item \emph{The audit} (R, phase 12). One session read the whole paper and re-derived
+every proof. Verdict: Theorem~1.1 and Corollary~1.2 of \cite{DSCM} signed exactly as
+stated; no gap found; no change made to the paper. The uniformity in the shape of $R$
+was confirmed, also numerically in $\Q(\zeta_8)$. The auditor's probabilities: the
+theorem is true, $0.95$; the written proof is complete and correct given the two inputs
+and the classical theorems, $0.85$; a repairable slip remains, $0.25$; a slip that
+changes the statement, $0.04$. The author's own figures before the audit were $0.90$
+and $0.70$.
+\item \emph{Not done.} The classical citations (Hecke, Mertens for number fields, local
+class field theory) are given by author and book and were not checked at the source. The
+second input is not typeset. Nothing tests the equidistribution of fibres or the final
+constant numerically for $g\ge2$ beyond exact counts of $D$ for a few families of subsets
+in $\Q(\zeta_8)$. The paper has had one reader besides its author, and no human reader.
+\item \emph{Ineffective.} As for $\Z[i]$, the threshold $n_1$ comes from a compactness
+argument.
 \end{itemize}
-We therefore use $\MSCM$ only as a named hypothesis. For the seven imaginary quadratic
-fields of class number one other than $\Q(i)$ and $\Q(\sqrt{-3})$ the statement is also
-listed in \cite{DS} as a proof draft that is not claimed.
 
 \section{The conditional main theorem}\label{sec:main}
 
@@ -3906,8 +4056,10 @@ believe the manuscript's proofs give (Section~\ref{sub:reading}). \emph{None of 
 has been verified.}
 \item \emph{$\mathrm{MS}^*(\kappa_0)$} of Definition~\ref{def:MSstar}: a statement of
 analytic number theory about subsets of model sets, independent of the manuscript. It is
-a theorem for $\Q(i)$, a proof draft for the other CM fields, and open for fields that
-are not CM.
+a theorem, audited once, for every CM field (Theorems~\ref{thm:MSQi}
+and~\ref{st:MSCM}, Corollary~\ref{cor:MSstarCM}). For fields that are not CM it is not
+established: Theorem~\ref{thm:MSnc} would give it for the fields with $m_{K_0}>\kappa_0$,
+but that theorem is conditional on an unwritten input and has not been reviewed.
 \end{itemize}
 
 \begin{theorem}[Conditional main theorem]\label{thm:main}
@@ -4002,32 +4154,35 @@ conclusion is: $K(P)=\Q(\sqrt{-3})$ or $K(P)\notin\mathcal F$.
 \end{remark}
 
 \begin{corollary}[The CM case]\label{cor:CMcase}
-\Scond{\textup{(A)}, \textup{(B$'$)}, \textup{(C)} as in Theorem~\ref{thm:main}, and the
-proof draft $\mathrm{MS}_{\mathrm{CM}}$ (Statement~\ref{st:MSCM}) for CM fields other
-than $\Q(i)$.} The implication is audited (R, phase 8).
+\Scond{\textup{(A)}, \textup{(B$'$)}, \textup{(C)} as in Theorem~\ref{thm:main}, and
+nothing else: the second hypothesis of the earlier form of this corollary, the proof
+draft $\mathrm{MS}_{\mathrm{CM}}$, is now Theorem~\ref{st:MSCM}, which is used with its
+status (audited once; given Hecke, Delange, Hasse).} The implication is audited (R,
+phase 8; the discharge of the second hypothesis was checked by the auditor of
+\cite{DSCM}, R, phase 12).
 
 Let $0<c\le\min(c_1,1)$ and $c<c_0\min(\theta,0.9730)$. Then every sufficiently large
 planar set $P$ with $D(P)\le c\,n/\sqrt{\log 2n}$ has
 \[
    K(P)=\Q(\sqrt{-3})\qquad\text{or}\qquad K(P)\ \text{is not a CM field}.
 \]
-If the proof draft is not used, and only Theorem~\ref{thm:MSQi} is used in its place,
-the same hypotheses \textup{(A)}, \textup{(B$'$)}, \textup{(C)} give the weaker
-conclusion $K(P)\ne\Q(i)$.
+If only Theorem~\ref{thm:MSQi} is used in place of Theorem~\ref{st:MSCM}, the same
+hypotheses give the weaker conclusion $K(P)\ne\Q(i)$.
 \end{corollary}
 \begin{proof}
-By Theorem~\ref{thm:C} every CM field $K_0\ne\Q(\sqrt{-3})$ has $c_{K_0}\ge0.97304$, so
-Statement~\ref{st:MSCM} and Theorem~\ref{thm:MSQi} give $\mathrm{MS}^*(K_0,\kappa_0)$ for
-every $\kappa_0<0.9730$ and every such field. Choose $\kappa_0$ with
+By Corollary~\ref{cor:MSstarCM}, $\mathrm{MS}^*(K_0,\kappa_0)$ holds for every
+$\kappa_0<0.9730$ and every CM field $K_0\ne\Q(\sqrt{-3})$. Choose $\kappa_0$ with
 $c<c_0\kappa_0$ and apply Remark~\ref{rem:mainremarks}(3) with $\mathcal F$ the family of
 CM fields other than $\Q(\sqrt{-3})$, and Remark~\ref{rem:mainremarks}(1). For the last
 sentence take $\mathcal F=\{\Q(i)\}$.
 \end{proof}
 
-The proof was re-derived by the final reader (phase 10). The corollary is a conditional
-statement twice over: \textup{(A)}, \textup{(B$'$)}, \textup{(C)} are unverified claims
-about the manuscript, and for CM fields other than $\Q(i)$ the second hypothesis is a
-proof draft. Only the implication is established.
+The proof was re-derived by the final reader (phase 10), in the form with the proof
+draft as a hypothesis. The corollary is now conditional once: \textup{(A)},
+\textup{(B$'$)}, \textup{(C)} are unverified claims about the manuscript. The
+number-theoretic input is a theorem with the status stated at Theorem~\ref{st:MSCM}; it
+has been checked by AI sessions only. The corollary is restated with the numerical
+constants as Theorem~\ref{thm:priceonly} below.
 
 \subsection{The numbers}
 
@@ -4055,9 +4210,10 @@ re-derived by the final reader, phase 10: single independent reader} Assume all 
 hypotheses of Theorem~\ref{thm:main}, that is, \textup{(A)}, \textup{(B$'$)},
 \textup{(C)} with constants satisfying $c_0\ctri<\min(c_1,1,c_0\theta,c_0\kappa_0)$, and
 $\mathrm{MS}^*(\kappa_0)$ for every field other than $\Q(\sqrt{-3})$, including the fields
-that are not CM, for which it is open. Assume in addition
-$\mathrm{MS}^*(\Q(\sqrt{-3}),\kappa)$ for every $\kappa<\ctri$ (the case $\Z[\omega]$ of
-\cite{DS}, which has had one reader). Then for every $\varepsilon>0$ every sufficiently
+that are not CM, for which it is not established. The statement
+$\mathrm{MS}^*(\Q(\sqrt{-3}),\kappa)$ for every $\kappa<\ctri$, which is also used, is
+the case $\Z[\omega]$ of \cite{DS} (one reader) and a case of
+Corollary~\ref{cor:MSstarCM} (audited once). Then for every $\varepsilon>0$ every sufficiently
 large planar set has
 \[
    D(P)\ \ge\ (c_0\,\ctri-\varepsilon)\,\frac{n}{\sqrt{\log n}} .
@@ -4075,6 +4231,95 @@ factor $c_0$, which comes from the points outside the box. This is a statement a
 order of constants only: like Theorem~\ref{thm:main} it has an ineffective threshold and
 rests on unverified readings of an unrefereed manuscript.
 \end{remark}
+
+\subsection{What follows from Price's assertions alone}\label{sub:priceonly}
+
+With the numbers of the previous subsection, Corollary~\ref{cor:CMcase} reads as follows.
+
+\begin{theorem}[On Price's assertions alone]\label{thm:priceonly}
+\Scond{only \textup{(A)}, \textup{(B$'[c_1,c_0,\delta]$)} and
+\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} of Hypothesis~\ref{hyp:BC}, with
+$\delta<\delta_0/3$ and with the campaign's readings of the constants
+(Section~\ref{sub:reading}): every $c_1<1$, every $c_0<0.9$, every $\theta<1$.} This is
+Corollary~\ref{cor:CMcase} with these constants. It uses Theorem~\ref{st:MSCM} (audited
+once; given Hecke, Delange, Hasse) and Theorem~\ref{thm:C}. The readings of the constants
+are not statements of the manuscript and are not verified.
+
+Let $c<0.8757$. There is $n_0=n_0(c)$ such that every planar set $P$ with $n\ge n_0$
+points and
+\[
+   D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}
+\]
+has
+\[
+   K(P)=\Q(\sqrt{-3})\qquad\text{or}\qquad K(P)\ \text{is not a CM field}.
+\]
+In particular, for all sufficiently large $k$, the field of every set with at most $k$
+distinct distances and $g(k)$ points is $\Q(\sqrt{-3})$ or is not CM. The threshold $n_0$
+is ineffective.
+\end{theorem}
+
+\begin{proof}
+Given $c<0.8757=0.9\times0.9730$, choose $c_0<0.9$ and $\kappa_0<0.9730$ with
+$c<c_0\kappa_0$, then $\theta<1$ with $c<c_0\theta$ and $c_1\in(c,1)$ (note $c<1$).
+Apply Corollary~\ref{cor:CMcase}. The statement on extremal sets follows from
+Proposition~\ref{prop:applies}, since $\ctri=0.7045<0.8757$.
+\end{proof}
+
+By Remark~\ref{rem:mainremarks}(1) the alternative ``$K(P)$ is not CM'' means that the
+field of the bounded box of $P$ has a Lorentzian or a complex place in the sense of
+Section~\ref{sec:noncm}. The next corollary says which of these fields can be excluded
+with the results of that section, and at what price.
+
+\begin{corollary}[Fields that are not CM, conditionally]\label{cor:noncm}
+\Scond{those of Theorem~\ref{thm:priceonly}, and Theorem~\ref{thm:MSnc}
+\textup{(}$\mathrm{MS}_{\mathrm{nc}}$\textup{)}, which is itself conditional on Input
+NC-EQ, exists only in notes, and has not been reviewed.} The deduction is by the writer
+of this update (phase 13) and has not been read by a second session. It uses
+Statement~\ref{thm:N}\textup{(a)} (single independent reader) and Theorem~\ref{thm:N9}
+(audited once).
+
+Let $c<0.8757$. Every sufficiently large planar set $P$ with
+$D(P)\le c\,n/\sqrt{\log 2n}$ has $K(P)=\Q(\sqrt{-3})$, or $K(P)$ is a field that is not
+CM and belongs to neither of the following two families:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+\item quartic fields;
+\item fields of signature $(e,l,s)$ with $l\ge1$ and $e\ge3s+3$, in any degree.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:MSnc}, $\mathrm{MS}^*(K_0,\kappa)$ holds for every
+conjugation-stable non-real field $K_0$ that is not CM and every $\kappa<m_{K_0}$: the
+quantity $\prod_\sigma R_\sigma/N\fa$ of Definition~\ref{def:MSstar} is a constant
+multiple, depending on $K_0$ only, of the density scale $\vol\mathsf B(R)/\operatorname{covol}\fa$ of
+that theorem. By Statement~\ref{thm:N}(a), $m_{K_0}\ge1.3780$ for the fields in (i), and
+by Theorem~\ref{thm:N9}, $m_{K_0}\ge0.983$ for the fields in (ii). Both numbers exceed
+$0.9730$. So $\mathrm{MS}^*(K_0,\kappa_0)$ holds for every $\kappa_0<0.9730$ and every
+$K_0$ in the family $\mathcal F$ consisting of the CM fields other than $\Q(\sqrt{-3})$
+(Corollary~\ref{cor:MSstarCM}) and of the fields in (i) and (ii). Apply
+Remark~\ref{rem:mainremarks}(3) as in the proof of Theorem~\ref{thm:priceonly}.
+\end{proof}
+
+\paragraph{What remains, precisely.} After Corollary~\ref{cor:noncm} the fields $K(P)$
+that are not excluded, even granting Price's assertions and
+Theorem~\ref{thm:MSnc}, are the conjugation-stable fields that are not CM, of degree at
+least $6$, outside the range of Theorem~\ref{thm:N9}, that is, with
+\[
+   l=0\ (\text{and } s\ge1),\qquad\text{or}\qquad l\ge1\ \text{and}\ e\le3s+2 .
+\]
+For $s=0$ (the real subfield $F$ totally real) the finer statement of
+Theorem~\ref{thm:N9} leaves $l$ small: together with the bounds in degrees $4$ and $6$
+exactly $18$ signatures remain, $(e,l)=(1,l)$ with $3\le l\le13$ and $(2,l)$ with
+$2\le l\le8$. For such a field $K_0$ Theorem~\ref{thm:MSnc} still gives
+$\mathrm{MS}^*(K_0,\kappa)$ for $\kappa<m_{K_0}$, and what is missing is only the
+numerical inequality $m_{K_0}>c/c_0$ (for extremal sets, $m_{K_0}>0.783$). For sextic
+fields the bound $m_K\ge1.1549$ is claimed (Statement~\ref{thm:N}(b)) and would remove
+degree $6$ from the list, but it has not been reviewed; the count of $18$ signatures
+uses it for the signatures $(1,2)$ and $(2,1)$, and without it the count is $20$. In
+degree $8$ and higher no bound is known for the signatures listed; no field with
+$m_K<0.973$ is known in any degree. Since the degree of the box field is bounded only
+by a function of the ineffective $T_*$, all degrees are needed.
 
 \subsection{What the theorem does not say}\label{sub:gap}
 
@@ -4105,17 +4350,21 @@ $k$ with $g(k-1)<g(k)$ (Remark~\ref{rem:exactly}).
 
 \section{Fields that are not CM}\label{sec:noncm}
 
-This section describes the part of the problem that is open. \emph{Nothing in it has been
-audited by the reviewer role}, except Proposition~\ref{prop:diamond},
-Theorem~\ref{thm:NKinf} and Lemma~\ref{lem:boxfield}. The final reader (phase 10)
-re-derived the identity \eqref{eq:mK2} and the proof of Statement~\ref{thm:N}(a) and
-reran its finite computation with independent code; everything else in the section has
-had no reader other than its author. The source is the notes of investigator N
-(\texttt{journal/N-phase8-non-cm.md}), with the scripts in \texttt{code/N}. A later note
-of the same investigator (\texttt{journal/N-phase9-non-cm.md}) is the source of
-Theorem~\ref{thm:N9}, which was audited independently in phase 10
-(\texttt{journal/R-phase10-non-cm-audit.md}); the rest of that note, which also states
-$\mathrm{MS}_{\mathrm{nc}}$ as a conjecture with a plan of proof, has had no other reader.
+This section describes the part of the problem that is open. It has four layers of
+status, and we keep them apart. (1) Audited by the reviewer role:
+Proposition~\ref{prop:diamond}, Theorem~\ref{thm:NKinf}, Lemma~\ref{lem:boxfield},
+Theorem~\ref{thm:N9} (phase 10, \texttt{journal/R-phase10-non-cm-audit.md}), and the
+results of phase 11 on full box sets, Theorems~\ref{thm:NCA} and~\ref{thm:NCB} and
+Proposition~\ref{prop:R} (phase 12, \texttt{journal/R-phase12-nc-audit.md}). (2) With a
+single independent reader, the final reader of phase 10: the identity \eqref{eq:mK2} and
+Statement~\ref{thm:N}(a), whose finite computation was rerun with independent code.
+(3) Written in notes and read by nobody but their author: the dense-subset theorem
+$\mathrm{MS}_{\mathrm{nc}}$ (Theorem~\ref{thm:MSnc}, conditional on Input NC-EQ) and
+Proposition~\ref{prop:D} (phase 12, \texttt{journal/N-phase12-ms-nc-dense.md}), and
+Statement~\ref{thm:N}(b), (c). (4) Everything else in the section, which comes from the
+notes of investigator N (\texttt{journal/N-phase8-non-cm.md},
+\texttt{journal/N-phase9-non-cm.md}, scripts in \texttt{code/N}) and has had no reader
+other than its author.
 
 \subsection{Why these fields are not excluded}
 
@@ -4142,7 +4391,8 @@ by conjugation, pairs on the unit circle, and quadruples
 $\lambda,\bar\lambda,1/\lambda,1/\bar\lambda$ \src{2568--2581}, and its count of
 multipliers allows units of infinite order \src{7853--7857}. No statement of the
 manuscript forces $|\sigma u|=1$ at all embeddings.
-\item \status{Proved in the notes given an upper bound sieve in $\cO_F$; not reviewed}
+\item \status{Proved in the notes given an upper bound sieve in $\cO_F$; not reviewed.
+Superseded by Theorem~\ref{thm:NCB}, which gives the asymptotic and is audited}
 For every such $K$ the balanced model sets $\{z\in\cO_K:|\sigma z|\le\varrho\ \text{for
 all}\ \sigma\}$ admit boxes of bounded parameter and have
 $D\le C_K\,n/\sqrt{\log n}$, because their squared distances are relative norms and at
@@ -4172,36 +4422,33 @@ $l=s=0$ this is $c_K$. By the class number formulas,
 where $R_K$ is the regulator of $K$; the places that are not Euclidean enter only
 through $R_K$ and $\rho_F$.
 
-\paragraph{What $m_K$ is and is not.} \status{Proof draft and heuristic; not reviewed}
-The number $m_K$ is the constant that the method of Section~\ref{sec:dense} would give as
-a \emph{lower bound} for dense subsets of model sets of $K$, namely the target statement
-\begin{quote}
-$\mathrm{MS}_{\mathrm{nc}}$: for $K$ not CM, $\delta,\tau_0>0$, and $S$ of density at
-least $\delta$ in a model set of $K$ with $|S|$ large,
-$D(S)\ge(1-\tau_0)\,m_K\,|S|/\sqrt{\log|S|}$.
-\end{quote}
-It is not claimed to be the constant of any set. The constants $\frac12$ and
-$\frac1{2\pi}$ per place come from the two-set inequalities in the proof of
-Theorem~\ref{thm:NKinf}, which are not claimed to be sharp; for the quartic model sets that were computed, the
-value of $D\sqrt{\log n}/n$ at the largest size is between $1.5$ and $1.95$ times $m_K$
-(Computation~\ref{comp:nonCM}). The derivation of
+\paragraph{What $m_K$ is and is not.} The number $m_K$ is the constant that the method of
+Section~\ref{sec:dense} gives as a \emph{lower bound} for dense subsets of box sets of
+$K$: this is the statement $\mathrm{MS}_{\mathrm{nc}}$, now Theorem~\ref{thm:MSnc} below
+(written in notes, conditional on Input NC-EQ, not reviewed). It is not claimed to be
+the constant of any set. The constants $\frac12$ and $\frac1{2\pi}$ per place come from
+the two-set inequalities in the proof of Theorem~\ref{thm:NKinf}, which are not claimed
+to be sharp. The full box set has $4^l16^s\,m_K$ (Theorem~\ref{thm:NCB}), and the sharp
+constant for dense subsets lies strictly below that and at least at $m_K$
+(Proposition~\ref{prop:D} and the discussion after it). For the quartic model sets that
+were computed, the value of $D\sqrt{\log n}/n$ at the largest size is between $1.5$ and
+$1.95$ times $m_K$ (Computation~\ref{comp:nonCM}). The derivation of
 $\beta^{\mathrm{nc}}_K$ (the density of relative norms among the elements of a box of
-$F\otimes\R$, the same for every sign pattern at the Lorentzian places) is a proof draft.
-The statement $\mathrm{MS}_{\mathrm{nc}}$ has not been written: the notes list the
-changes to the proof draft of Statement~\ref{st:MSCM} (fibres become finite unions of
-orbits of $U^1$, truncated by the window) and name three lemmas that would have to be
-proved: a count of relative norms of $\fa$ in signed boxes with local conditions, fibre
-equidistribution for truncated fibres, and the minor arc estimate for windows with
-interval factors. The investigator's own estimate that $\mathrm{MS}_{\mathrm{nc}}$ is
-true, given $\mathrm{MS}_{\mathrm{CM}}$, is $0.8$.
+$F\otimes\R$, the same for every sign pattern at the Lorentzian places), which was a
+proof draft in the previous form of this report, is Theorem~\ref{thm:NCA}.
 
 \paragraph{The heuristic formula of the first version.} The first version of this report
 contained a heuristic formula for the constant of a model set of a field that is not CM
 with a window that is a product of discs at Euclidean places and squares or diamonds at
 Lorentzian places. In the present notation it is $2^l\,m_K$ for diamonds and
-$4^l\,m_K$ for squares (and $16^sm_K$ at complex places for bidiscs). It remains a
-heuristic for the full model set, because the lower bound needs equidistribution of the
-orbits of $U^1$ in the window. The following two items are kept from the first version.
+$4^l\,m_K$ for squares (and $16^sm_K$ at complex places for bidiscs). For squares and
+bidiscs, that is, for full box sets, the formula is now a theorem
+(Theorem~\ref{thm:NCB}): the equidistribution of the orbits of $U^1$ in the window, which
+the lower bound was thought to need, is replaced by the statement that the positions of
+a fibre are dense (Proposition~\ref{prop:R}). For diamonds, $2^lm_K$ is proved as an upper
+bound when $s=0$ (Proposition~\ref{prop:D}); that it is the limit is stated in the notes
+given Input NC-EQ and has not been reviewed. The following two items are kept from the
+first version.
 
 \begin{proposition}[Diamonds at Lorentzian places]\label{prop:diamond}
 \Srev{R, phase 3; the reviewer added the restriction to convex sets}
@@ -4224,7 +4471,8 @@ $t=t'$.
 
 \begin{computation}\label{comp:nonCM}
 \Scomp{} (C, phase 2, and N, phase 8; not rerun by a reviewer.) Diamond windows,
-enumeration at $n=10^6$ against the heuristic limit $2m_K$:
+enumeration at $n=10^6$ against $2m_K$ (an upper bound for the limit by
+Proposition~\ref{prop:D}; the limit, according to notes that are not reviewed):
 \begin{center}
 \begin{tabular}{@{}lllll@{}}
 \toprule
@@ -4236,11 +4484,13 @@ $x^4-2$ & $\Q(\sqrt2)$ & $7.914$, rising & $10.27$ & $5.137$\\
 \bottomrule
 \end{tabular}
 \end{center}
-For $x^4-2$ with a square window the enumeration gives $9.71$ against $4m_K=20.5$. For
+For $x^4-2$ with a square window the enumeration gives $9.71$ against $4m_K=20.5$,
+which is the limit by Theorem~\ref{thm:NCB}; the convergence is very slow. For
 the quartic field of smallest $m_K$ (discriminant $-507$, see below) at
 $n=3.7\cdot10^5$: diamond window $2.69$ against $2m_K=2.76$, square window $4.34$ against
 $4m_K=5.51$. For the sextic field of smallest $m_K$ (discriminant $-22707$) with a window
-of three discs, at $n=4969$: $10.08$, against the heuristic limit $16m_K=18.5$; the
+of three discs, at $n=4969$: $10.08$, against $16m_K=18.5$, the limit by
+Theorem~\ref{thm:NCB}; the
 number of all relative norms in the difference window, counted separately, is
 $16.7\,n/\sqrt{\log n}$ at that size.
 \end{computation}
@@ -4365,6 +4615,226 @@ in its reciprocal case. Since the degree of the fields in
 Theorem~\ref{thm:B2} is bounded by a function of the ineffective $T_*$, all degrees are
 needed.
 
+\subsection{Full box sets and dense subsets (phases 11 and 12)}\label{sub:ncnew}
+
+Notation. $K$ is conjugation-stable and non-real of signature $(e,l,s)$, $N=N_{K/F}$,
+$k=l+s$, and $\beta=\beta^{\mathrm{nc}}_K$ as in \eqref{eq:mK}. A \emph{box set} is
+$M(\fa,R)=\{z\in\fa:|\sigma z|\le R_\sigma\ \text{for all embeddings}\ \sigma\}$ with radii
+equal at complex conjugate embeddings; at a Lorentzian place the two radii are
+independent, and the window there is a rectangle. Put $F_\R=F\otimes\R=\R^{e+l}\times\C^s$.
+A \emph{sign pattern} $\varsigma$ assigns a sign to each real place of $F$, positive at the
+Euclidean places. For $X=(X_\rho)_\rho$ with positive entries indexed by the places of $F$
+let
+\begin{gather*}
+  \mathsf E(X,\varsigma)=\{v\in F_\R:\ 0<\varsigma_\rho v_\rho\le X_\rho\ (\rho\ \text{real}),\
+  0<|v_\rho|\le X_\rho\ (\rho\ \text{complex})\},\\
+  x=\prod_{\rho\ \mathrm{real}}X_\rho\prod_{\rho\ \mathrm{complex}}X_\rho^2 .
+\end{gather*}
+
+\begin{theorem}[NC-A: norms in signed boxes]\label{thm:NCA}
+\status{Proved in the notes \texttt{journal/N-phase11-ms-nc.md}; audited once (R,
+phase 12: correct; probabilities: true $0.97$, proof complete as written $0.90$). Given
+Hecke's theorem \textup{(H)}, Delange's theorem \textup{(D)} and Hasse's norm theorem
+\textup{(N)}}
+Let $\fa$ be a fractional ideal of $K$ and $\varsigma$ a sign pattern. Let
+$A_\fa(X,\varsigma)$ be the number of $\nu\in\mathsf E(X,\varsigma)$ of the form
+$\nu=N(z)$, $z\in\fa$. As $x\to\infty$, uniformly in the shape of $X$,
+\[
+   A_\fa(X,\varsigma)=(\beta+o(1))\,\frac{(2\pi)^s\,x}{\sqrt{|d_F|}\,N\fa\,\sqrt{\log x}} ,
+\]
+which is $(\beta+o(1))/\sqrt{\log x}$ times the number of elements of
+$N_{K/F}\fa$ in $\mathsf E(X,\varsigma)$. The main term is the same for all $2^l$ sign
+patterns. The same holds for the number of $\nu\in N_{K/F}\fa\cap\mathsf E(X,\varsigma)$
+that are norms from $K^\times$, and the two counts differ by
+$O\big(x(\log x)^{-1/2-\kappa}\big)$ with $\kappa=\kappa(K)>0$.
+\end{theorem}
+
+For CM fields this is Theorem~\ref{thm:A}. The proof is that of Theorem~\ref{thm:A} with
+the cone of totally positive elements replaced by the group $F_\R^\times$ modulo units and
+scalars. No sign pattern at the Lorentzian places is favoured, because the local norm
+condition is empty at Lorentzian and complex places.
+
+For $d\in K^\times$ with $\nu=N(d)$ let the \emph{position} of $d$ be
+$p(d)=\big(\log|\sigma_\rho d|-\tfrac12\log|\rho\nu|\big)_\rho\in\R^k$, where $\rho$ runs over
+the Lorentzian and complex places of $F$ and $\sigma_\rho$ is a fixed place of $K$ above
+$\rho$. Multiplication by a unit $u\in U^1$ keeps the norm and translates the position by
+a vector of a lattice of full rank in $\R^k$.
+
+\begin{proposition}[Proposition R: the positions of a fibre are dense]\label{prop:R}
+\status{Proved in the same notes of N, phase 11; audited once (R,
+phase 12: correct; $0.96$, $0.92$). Given \textup{(H)}, Hecke's prime ideal theorem for
+Gr\"ossencharacters, and an upper bound for sums of nonnegative multiplicative functions
+of Hall--Tenenbaum type, in a form that the auditor verified in a secondary source only}
+For every $\varepsilon>0$ there are $\kappa_\varepsilon>0$ and a set
+$\mathcal X_\varepsilon$ of relative norms of elements of $\fa$, with
+$O_\varepsilon\big(x(\log x)^{-1/2-\kappa_\varepsilon}\big)$ elements in every signed box
+$\mathsf E(X,\varsigma)$, such that for every $\nu\in N(\fa\setminus0)$ outside
+$\mathcal X_\varepsilon$ and every $c\in\R^k$ there is $d\in\fa$ with $N(d)=\nu$ and
+$\|p(d)-c\|_\infty\le\varepsilon$.
+\end{proposition}
+
+The mechanism: if the ideal $\nu\,(N_{K/F}\fa)^{-1}$ is divisible by split primes of $F$ from
+each of finitely many prescribed classes (classes defined by the position of a generator
+of $\fP/\bar\fP$, equidistributed by Hecke's theorem), then exchanging $\fP$ and
+$\bar\fP$ at two such primes moves a representative of $\nu$ to within $\varepsilon$ of
+any prescribed position. So no equidistribution theorem for orbits is needed.
+
+\begin{theorem}[NC-B: distances of full box sets]\label{thm:NCB}
+\status{Proved in the same notes of N, phase 11; audited once (R,
+phase 12: correct, constant recomputed from the definitions; $0.95$, $0.88$). Given the
+theorems named at Theorem~\ref{thm:NCA} and Proposition~\ref{prop:R}. No rate}
+Let $K$ be conjugation-stable and non-real of signature $(e,l,s)$, $\fa$ a fractional
+ideal, and $M=M(\fa,R)$ a box set with $n$ points. As $\prod_\sigma R_\sigma\to\infty$,
+uniformly in the shape of the window,
+\[
+   D(M)=\big(4^l\,16^s\,m_K+o(1)\big)\,\frac{n}{\sqrt{\log n}} .
+\]
+\end{theorem}
+
+For $l=s=0$ this is Theorem~\ref{thm:B}. The upper bound counts the relative norms in the
+$2^l$ signed boxes that contain $N(M-M)$, by Theorem~\ref{thm:NCA}; the lower bound says
+that almost every such norm is realised inside the window, by Proposition~\ref{prop:R}.
+For the quartic field of discriminant $-507$ the limit is $4m_K=5.512$, and for the sextic
+field of discriminant $-22707$ it is $16m_K=18.5$.
+
+\paragraph{Status of these three results.} The audit
+(\texttt{journal/R-phase12-nc-audit.md}) re-derived each proof and found each statement
+correct. One citation was repaired: the inequality quoted in the notes as Theorem~01 of
+\cite{hall-tenenbaum} is not that theorem as worded, and a form that suffices was found
+quoted in arXiv:1404.6867, Lemma~2.1; the book was not opened. The statements of Hecke's,
+Delange's and Hasse's theorems were used from memory, as elsewhere in the campaign.
+Numerics of the auditor on four fields (three quartic, one sextic with $F$ totally real
+cubic), with independent code, agree with $\beta$ to about $3\%$ after extrapolation, and
+the counts for different sign patterns and shapes agree to about $5\cdot10^{-5}$. Not
+tested: fields with $s\ge1$ or class number greater than $1$. The convergence in
+Theorem~\ref{thm:NCB} is very slow: for discriminant $-507$ the fraction of norms near
+the edge of the image box that are realised in the window is still far from $1$ at
+$n=10^6$, so the numerics show the direction of the limit and cannot confirm it. The
+same notes observe that the norm Kneser inequality of Theorem~\ref{thm:NK} holds for
+every quadratic extension, since it is local at the finite places (audited as an
+inequality between local measures), and they sketch the analogue of
+Theorem~\ref{thm:PCM}(b) for periodic subsets of box sets, with the constant
+$4^l16^sm_K$; the sketch was not audited.
+
+\paragraph{Dense subsets.} For the conditional main theorem one needs all dense subsets,
+not only full box sets. The types of the norms are described as follows. For radii $R$
+and $\nu\in F^\times$ let $t_R(\nu)\in F_\R$ have the coordinates $\rho\nu/R_\sigma^2$ at
+Euclidean places and $\rho\nu/(R_\sigma R_{\sigma'})$ at the other places, $\sigma,\sigma'$
+being the two places of $K$ above $\rho$. A \emph{cell} is a product of bounded intervals
+(inside $(0,\infty)$ at Euclidean places, not containing $0$ at Lorentzian places) and of
+polar rectangles at complex places. For an integer $M\ge1$ let $\hat\fn_{0,M}$ be the
+completion of $\fn_0=N_{K/F}\fa$ at the primes dividing $M$ and $\nu_M$ the measure on it
+that describes the distribution of local norms (as in Section~\ref{sec:periodic}).
+
+\begin{quote}
+\textbf{Input NC-EQ.} For every $M\ge1$, every compact open
+$\Omega\subseteq\hat\fn_{0,M}$ and every cell $\cD$, as $x=\prod_\sigma R_\sigma\to\infty$
+(the product over all embeddings of $K$) over balanced radii, with
+$\operatorname{covol}\fn_0$ the covolume of $\fn_0$ in $F_\R$,
+\[
+  \#\{\nu\in N(\fa\setminus0):\ t_R(\nu)\in\cD,\ \nu\in\Omega\}
+  =\big(\nu_M(\Omega)\,\mathrm{Leb}(\cD)+o(1)\big)\,
+  \frac{\beta}{\operatorname{covol}\fn_0}\,\frac{x}{\sqrt{\log x}} .
+\]
+\end{quote}
+\status{Not proved anywhere in this generality} For $M=1$ and $s=0$ it follows from
+Theorem~\ref{thm:NCA} by inclusion and exclusion over signed boxes. For $s\ge1$, and for
+$M>1$ (local conditions), the notes contain a sketch only: the argument should be that
+of Theorem~\ref{thm:PCM}(a) with the changes made in the proof of
+Theorem~\ref{thm:NCA}. The investigator's probability that NC-EQ is true is $0.95$, and
+the estimate of the length of a proof is five to eight pages.
+
+\begin{theorem}[$\mathrm{MS}_{\mathrm{nc}}$: dense subsets of box sets]\label{thm:MSnc}
+\status{Conditional; hypothesis: Input NC-EQ. Written in the notes
+\texttt{journal/N-phase12-ms-nc-dense.md} (N, phase 12); read by nobody but its author.
+Parts of the proof are given as transfers of proofs of \cite{DSCM} with named
+substitutions and are not written out. Given also Hecke's theorems and Mertens' theorem
+for number fields. The author's probabilities: true with the constant $m_K$, $0.9$; the
+proof as organised complete given NC-EQ and \cite{DSCM}, $0.7$. A paper is being
+written. Not claimed here as an established theorem}
+Let $K$ be conjugation-stable and non-real, of any signature, and assume Input NC-EQ
+for $K$ and every fractional ideal of $K$. Let $\fa$ be a fractional ideal, $\delta>0$ and
+$\tau_0\in(0,1)$. There is
+$n_1=n_1(K,[\fa],\delta,\tau_0)$ such that for all radii $R$ and all
+\[
+   S\subseteq M(\fa,R)\qquad\text{with}\qquad
+   |S|\ \ge\ \max\Bigl(n_1,\ \delta\,\frac{\vol\mathsf B(R)}{\operatorname{covol}\fa}\Bigr),
+   \qquad \mathsf B(R)=\{w\in K\otimes\R:\ |w_\sigma|\le R_\sigma\},
+\]
+one has
+\[
+   D(S)\ \ge\ (1-\tau_0)\,m_K\,\frac{|S|}{\sqrt{\log|S|}} .
+\]
+The threshold $n_1$ is ineffective. More precisely, $m_K$ may be replaced by
+$m_K\,(2\varkappa_{\mathrm L})^l(\pi\varkappa_{\mathrm C})^s$, where
+$\varkappa_{\mathrm L}\in[\frac12,1]$ and $\varkappa_{\mathrm C}\in[\frac1\pi,\frac6\pi]$
+are the best constants in the two-set inequalities at a Lorentzian and at a complex place
+that enter Theorem~\ref{thm:NKinf}.
+\end{theorem}
+
+In particular, given Input NC-EQ, $\mathrm{MS}^*(K,\kappa)$ holds for every
+$\kappa<m_K$. The proof follows the five steps of Section~\ref{sec:dense}. What changes,
+according to the notes: the fibre $\{d\in\fa:N(d)=\nu\}$ is infinite, a finite union of
+orbits of $U^1$, and the count is normalised by the number of orbits, with the window put
+into the fibre sum; representatives of bounded position are used so that the constants of
+the minor arc estimate do not depend on the window; the exponential sums are over boxes
+with interval factors at the real places of $K$; and the norm Kneser inequality is used
+in the form of Theorem~\ref{thm:NKinf} for all kinds of places. When the notes were
+written \cite{DSCM} had not been audited; it has been since, but the transfers
+themselves have not been checked by anyone but their author.
+
+\begin{proposition}[Proposition D: the full-box constant is not the dense-subset
+constant]\label{prop:D}
+\status{Proved in the notes of N, phase 12, for $s=0$, given Theorem~\ref{thm:NCA}; not
+reviewed (the author's probability: $0.97$). The case $s\ge1$ is a sketch}
+Let $s=0$ and let $S^\diamond\subset M(\fa,R)$ consist of the points with
+$|\sigma z|/R_\sigma+|\sigma'z|/R_{\sigma'}\le1$ at every Lorentzian place, $\sigma,\sigma'$
+being the two real places of $K$ above it. Then $S^\diamond$ has density $2^{-l}$ in
+$M(\fa,R)$ and
+\[
+   D(S^\diamond)\ \le\ \big(2^l\,m_K+o(1)\big)\,\frac{|S^\diamond|}{\sqrt{\log|S^\diamond|}} .
+\]
+\end{proposition}
+
+The reason is the inequality between the arithmetic and the geometric mean: a
+difference $d$ of two points of the diamond has $|\sigma d|\,|\sigma'd|\le R_\sigma
+R_{\sigma'}$, against $4R_\sigma R_{\sigma'}$ for the rectangle, while the diamond has half
+the area. Compare Proposition~\ref{prop:diamond}.
+
+\paragraph{Correction: the constant for dense subsets is not $4^l16^sm_K$.} One might
+expect, by analogy with CM fields, that dense subsets of box sets of a field that is not
+CM have at least $(1-o(1))$ times the constant $4^l16^sm_K$ of the full box set. This is
+false for every field that is not CM with $s=0$, given Proposition~\ref{prop:D}, since
+$2^lm_K<4^lm_K$ (for $s\ge1$ the notes sketch the bound $2^l6^sm_K<4^l16^sm_K$). Let
+$\kappa^{\mathrm{sub}}_K$ be the sharp constant for dense subsets of box sets, that is, the
+infimum over $\delta>0$ of the lower limit of the least value of
+$D(S)\sqrt{\log|S|}/|S|$ over subsets of density at least $\delta$. Then, for $s=0$,
+\[
+    m_K\ \le\ \kappa^{\mathrm{sub}}_K\ \le\ 2^l\,m_K\ <\ 4^l\,m_K ,
+\]
+where the lower bound is Theorem~\ref{thm:MSnc} (conditional on NC-EQ, not reviewed) and
+the upper bound is Proposition~\ref{prop:D} (not reviewed). The exact value is not known:
+it depends on the best constant $\varkappa_{\mathrm L}$ in a two-set inequality for the
+hyperbolic norm $xy$ on $\R^2$, for which the diamond is extremal among convex centrally
+symmetric sets (Proposition~\ref{prop:diamond}) and nothing is known for other sets. In
+the CM case the full model set and the extremal dense subset have the same constant
+because discs are extremal for the corresponding inequality; rectangles are not extremal
+for the hyperbolic norm. For the conditional main theorem only the lower bound $m_K$
+matters.
+
+\begin{computation}\label{comp:diamond507}
+\Scomp{} (N, phase 12, \texttt{code/N/phase12/subsets.py}; exact $D$ by a
+four-dimensional FFT; not rerun by a second session.) Quartic field of discriminant
+$-507$, $(e,l,s)=(1,1,0)$, $m_K=1.378$, $2m_K=2.756$, $4m_K=5.512$; window a disc times a
+square of radius $R=13$, $n=31877$. Values of $D(S)\sqrt{\log|S|}/|S|$: the Lorentzian
+diamond (density $\frac12$) $2.63$; the full box $4.21$; a random subset of density
+$\frac12$ $8.12$. The diamond is the smallest of fifteen families tried, among them
+half and quarter boxes, a hyperbolic cross, residue classes and an ideal. All values are
+far above $m_K$; no set near $m_K$ is known, so the numerics test
+Proposition~\ref{prop:D} and orders of magnitude, and they cannot test the lower bound of
+Theorem~\ref{thm:MSnc}.
+\end{computation}
+
 \subsection{Routes that failed}
 
 \status{From the notes of N; not reviewed}
@@ -4387,15 +4857,18 @@ that few distances force a rational triangle would be equivalent to excluding $l
 
 \subsection{The best statement}
 
-\status{Conditional; hypotheses: Price's (A), (B$'$), (C) with our readings; the proof
-draft $\mathrm{MS}_{\mathrm{CM}}$; the unwritten $\mathrm{MS}_{\mathrm{nc}}$; and
-Statement~\ref{thm:N}, of which parts (b) and (c) are not reviewed} Let $c<0.8757$. Every
-sufficiently large planar set $P$ with $D(P)\le c\,n/\sqrt{\log 2n}$ has
-$K(P)=\Q(\sqrt{-3})$, or $K(P)$ is a field that is not CM, of degree at least $8$, with
-$m_{K(P)}<0.973$. No field of the second kind is known, and by the claim
-Statement~\ref{thm:N}(c) there are finitely many in each degree. This follows from
-Remark~\ref{rem:mainremarks}(3). We do not state it as a theorem because two of its
-hypotheses are not written.
+The statement that uses only reviewed bounds for $m_K$ is Corollary~\ref{cor:noncm}:
+on Price's assertions and Theorem~\ref{thm:MSnc}, a large set with
+$D(P)\le c\,n/\sqrt{\log 2n}$, $c<0.8757$, has $K(P)=\Q(\sqrt{-3})$, or $K(P)$ is a field
+that is not CM, of degree at least $6$, with $l=0$ or with $l\ge1$ and $e\le3s+2$. If one
+adds the claim Statement~\ref{thm:N}(b), which is not reviewed, the second alternative
+becomes: $K(P)$ is not CM, of degree at least $8$, outside the range of
+Theorem~\ref{thm:N9}, with $m_{K(P)}<0.973$. No field of this kind is known, and by the
+claim Statement~\ref{thm:N}(c) there are finitely many in each degree. Both forms follow
+from Remark~\ref{rem:mainremarks}(3). Compared with the previous form of this report,
+two hypotheses have changed status: $\mathrm{MS}_{\mathrm{CM}}$ is a theorem
+(Theorem~\ref{st:MSCM}), and $\mathrm{MS}_{\mathrm{nc}}$ is written, conditionally on
+Input NC-EQ, and awaits a review.
 
 \section{Earlier work, and what we did not find}\label{sec:lit}
 
@@ -4489,21 +4962,29 @@ statement about exactly $k$ distances (Remark~\ref{rem:exactly}).
 \begin{enumerate}[leftmargin=2.2em,itemsep=3pt]
 \item \textbf{The manuscript.} Every statement about arbitrary planar sets in this
 report rests on \cite{price}. Assertion~A was audited in \cite{doc1}. Parts II to IV
-received one first pass, by one reader per segment, with no fatal gap found and no step
-re-derived in full (Section~\ref{sub:audit}). The readers' own estimates multiply to
-about $0.25$ for ``correct as written''.
+received one first pass, by one reader per segment, with no fatal gap found
+(Section~\ref{sub:audit}); Sections 18 to 22 were then read a second time,
+independently: all $23$ statements correct, three wording points, probabilities $0.80$
+for ``correct as written'' and $0.95$ for ``repairable''. The readers' own estimates
+multiply to about $0.25$ for ``correct as written'' ($0.31$ with the second reader's
+figure for Sections 18 to 22).
 \item \textbf{The strengthened readings.} Theorem~\ref{thm:main} needs (B$'$) and (C)
 with constants that cover $\ctri=0.7045$. The manuscript states weaker forms. The
 stronger forms are readings of its proofs (Section~\ref{sub:reading}). A referee of the
 manuscript would have to be asked this specific question.
-\item \textbf{Fields that are not CM.} $\mathrm{MS}^*$ is open for them
-(Section~\ref{sec:noncm}): the analogue of the dense-subset theorem is not written, and
-the inequality $m_K\ge0.79$ is established only in degree $4$ (one independent reader)
-and claimed in degree $6$, in notes that no one has reviewed. This is now the main mathematical gap of the programme that does not
+\item \textbf{Fields that are not CM.} $\mathrm{MS}^*$ is not established for them
+(Section~\ref{sec:noncm}). Two things are missing. First, the dense-subset theorem
+(Theorem~\ref{thm:MSnc}) is written only in notes, depends on the unwritten Input
+NC-EQ and on transfers from \cite{DSCM}, and has not been reviewed. Second, the
+inequality $m_K\ge0.79$ is established in degree $4$ (one independent reader) and for
+$l\ge1$, $e\ge3s+3$ in every degree (Theorem~\ref{thm:N9}, audited once), is claimed in
+degree $6$ in notes that no one has reviewed, and is open for the other signatures in
+degree $8$ and higher. This is the main mathematical gap of the programme that does not
 depend on the manuscript.
-\item \textbf{The proof draft for CM fields.} Statement~\ref{st:MSCM} needs to be written
-out for $g\ge2$ and audited; the auditor's probability that the written proof is
-complete is $0.60$.
+\item \textbf{The theorem for CM fields.} Theorem~\ref{st:MSCM} has been written out
+\cite{DSCM} and audited once, in a day, by AI sessions; the auditor's probability that
+the written proof is complete is $0.85$. One of its inputs
+(Theorem~\ref{thm:PCM}(a)) is typeset only in notes. It has not been read by a human.
 \item \textbf{The theorem for $\Z[i]$.} Theorem~\ref{thm:MSQi} has been audited once in
 the form of notes and read once in the form of the paper \cite{DS}, by AI sessions, in a
 day. The recorded probabilities that it is true are about $0.85$ and $0.93$. It has not
@@ -4528,34 +5009,46 @@ Section~\ref{sub:reading}. The implication is Theorem~\ref{thm:B2}, which is rev
 \item[Target 3 (some extremizer quadratic).] No route is known that does not give
 Target~4.
 \item[Target 4 (every extremizer quadratic).] Target~$2^+$, and $\mathrm{MS}^*(K_0,
-\kappa)$ with $\kappa>0.783$ for all fields of degree at least $4$: the completion of
-Statement~\ref{st:MSCM}, the statement $\mathrm{MS}_{\mathrm{nc}}$ of
-Section~\ref{sec:noncm}, and $m_K\ge0.79$ in all degrees. Or Assertion~A with (CM), (U),
+\kappa)$ with $\kappa>0.783$ for all fields of degree at least $4$:
+Theorem~\ref{st:MSCM} for CM fields (now proved, audited once), and for the other fields
+a proof of Input NC-EQ, a review of Theorem~\ref{thm:MSnc}, and $m_K\ge0.79$ for all
+signatures in all degrees. Or Assertion~A with (CM), (U),
 (E) (Theorem~\ref{thm:R}).
 \item[Targets 5 and 6 (triangular lattice).] Target~4 through the box route, and
 $\mathrm{MS}^*(K_0,\kappa)$, $\kappa>0.783$, for imaginary quadratic $K_0\ne\Q(\sqrt{-3})$:
-a theorem for $\Q(i)$, a proof draft for the others, where the room is larger and only
-the class group is new. Alternatively Target~4 and Theorem~\ref{thm:piece}.
+now a theorem for all of them (Theorems~\ref{thm:MSQi} and~\ref{st:MSCM}, each audited
+once). Alternatively Target~4 and Theorem~\ref{thm:piece}.
 \end{description}
 
 \subsection{Open problems}
 
 Ranked by our estimate of value for the programme divided by difficulty.
 \begin{enumerate}[leftmargin=2.2em,itemsep=3pt]
-\item \emph{Write and audit $\mathrm{MS}_{\mathrm{CM}}$ for $g\ge2$}
-(Statement~\ref{st:MSCM}): the measurable norm Kneser inequality in $\C^g$, the assembly,
-and a source for the fundamental lemma of the sieve over prime ideals.
-\item \emph{Dense subsets for fields that are not CM} ($\mathrm{MS}_{\mathrm{nc}}$): the
-three lemmas named in Section~\ref{sec:noncm}. A first step is an asymptotic, or any
-lower bound $D(M)\ge(\ctri+\varepsilon)n/\sqrt{\log n}$, for full model sets of one
-quartic field of signature $(1,1,0)$.
+\item \emph{Dense subsets for fields that are not CM}: prove Input NC-EQ (the count of
+relative norms by archimedean type and local conditions, including arguments at complex
+places), and write and audit Theorem~\ref{thm:MSnc} as a paper. (The first step named in
+the previous form of this report, an asymptotic for full model sets of a field that is
+not CM, is done: Theorem~\ref{thm:NCB}.)
 \item \emph{The inequality $m_K\ge0.79$ for the signatures not covered by
-Theorem~\ref{thm:N9}}: a lower bound for the regulator of the group of relative units of
-norm $1$ of a quadratic extension at the complex places of $F$, for fields of small root
-discriminant.
+Theorem~\ref{thm:N9}}: $l=0$; $l\ge1$ with $e\le3s+2$; the $18$ signatures with $F$
+totally real. What is needed is a lower bound for the regulator of the group of relative
+units of norm $1$ of a quadratic extension at the complex places of $F$, for fields of
+small root discriminant. An improvement of the two-set constant
+$\varkappa_{\mathrm L}$ above $\frac12$ would multiply the bound of
+Theorem~\ref{thm:MSnc} by $(2\varkappa_{\mathrm L})^l$ and help where $l\ge1$.
+\item \emph{The sharp constant for dense subsets of box sets of a field that is not CM.}
+It lies in $[m_K,2^lm_K]$ for $s=0$ (Section~\ref{sub:ncnew}). Is the diamond extremal,
+that is, is $\varkappa_{\mathrm L}=1$? This is a Brunn--Minkowski problem for the
+hyperbolic norm $xy$ on $\R^2$.
+\item \emph{Exact extremal sets.} All results here concern sets with
+$D(P)\le c\,n/\sqrt{\log 2n}$, that is, near-extremal sets. Nothing identifies the sets
+that attain $g(k)$, even conditionally (see the last problem of this list).
+\item \emph{A human reading of \cite{DSCM}}, and a typeset proof of its second input,
+the equidistribution statement of Theorem~\ref{thm:PCM}(a), which exists only in notes.
 \item \emph{A review of Statement~\ref{thm:N}}, including Louboutin's constant at the
 source.
-\item \emph{An effective or uniform version of Theorem~\ref{thm:MSQi}}: is there a
+\item \emph{An effective or uniform version of Theorems~\ref{thm:MSQi}
+and~\ref{st:MSCM}}: is there a
 function $\delta(R)\to0$ such that the theorem holds for subsets of density
 $\delta(R)$? The proof gives none. Theorem~\ref{thm:S} gives the weaker bound
 $0.10/\sqrt{\log(26/\delta)}$ with explicit dependence. For fields of degree at least $4$
@@ -4598,11 +5091,12 @@ complex places (our reading: nothing does).
 before any sentence about the novelty of Section~\ref{sec:modelsets} is written, and
 Erd\H{o}s and Fishburn \cite{erdos-fishburn}, to check the wording of the conjecture and
 the definition of $g$.
-\item \textbf{Write out $\mathrm{MS}_{\mathrm{CM}}$} (problem 1) and have it audited
-together with the minor arc estimate for fields that are not CM (problem 2), since they
-are one argument.
-\item \textbf{Review Section~\ref{sec:noncm}} (problem 4) and run the octic computation
-(problem 3 in degree $8$).
+\item \textbf{A human reading of \cite{DSCM}} as well; it was written out in phase 11
+and audited once in phase 12.
+\item \textbf{Prove Input NC-EQ and review Theorem~\ref{thm:MSnc}} (problem 1). A paper
+is being written.
+\item \textbf{Review Statement~\ref{thm:N}(b), (c)} (problem 6) and run the octic
+computation (problem 2 in degree $8$).
 \end{enumerate}
 
 \subsection{Material added in this version, and who has read it}\label{sub:unreviewed}
@@ -4654,11 +5148,13 @@ case $\Z[\omega]$; the fields that are not CM).
 \paragraph{Still read by nobody but the author.}
 \begin{itemize}[leftmargin=2em,itemsep=2pt]
 \item Statement~\ref{thm:N}(b) and (c) (sextic fields; finiteness in each degree), the
-derivation of $\beta_K^{\mathrm{nc}}$, the three facts of Section~\ref{sec:noncm} about
-the manuscript and about balanced model sets, the scans in degree $8$, and the notes of
-phase 9 on fields that are not CM. The identification of the heuristic formula of the
-first version with $2^lm_K$ and $4^lm_K$ was checked only against the numbers of
-Computation~\ref{comp:nonCM}.
+three facts of Section~\ref{sec:noncm} about the manuscript and about balanced model
+sets, the scans in degree $8$, and the parts of the notes of phase 9 on fields that are
+not CM other than Theorem~\ref{thm:N9}. (The derivation of $\beta_K^{\mathrm{nc}}$ and the
+constant $4^l16^sm_K$ of full box sets, which stood in this list, were audited in
+phase 12: Theorems~\ref{thm:NCA} and~\ref{thm:NCB}.)
+\item Theorem~\ref{thm:MSnc}, Input NC-EQ (which is not proved), Proposition~\ref{prop:D}
+and Computation~\ref{comp:diamond507}: notes of N, phase 12.
 \item The abbreviated statements of Section~\ref{sec:periodic} whose proofs are not
 given here (Theorems~\ref{thm:LG}, \ref{thm:P}, \ref{thm:PCM}, \ref{thm:SCM}) were
 compared with the audit notes for their status, not re-derived by the final reader.
@@ -4666,6 +5162,40 @@ compared with the audit notes for their status, not re-derived by the final read
 re-checked the reviewer's searches.
 \item No computation was rerun by the final reader except the one for
 Statement~\ref{thm:N}(a).
+\end{itemize}
+
+\paragraph{After the final reading: phases 11 to 13.} The final reader of phase 10 saw
+none of what follows.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{New mathematics and who has read it.} The companion paper \cite{DSCM}
+(author: D, phase 11) was read in full by one auditor (R, phase 12), who re-derived
+every proof and also the proof, in notes, of its second input. The notes on full box
+sets of fields that are not CM (N, phase 11) were read in full by one auditor (R,
+phase 12). The notes on dense subsets of such sets (N, phase 12) have been read by
+nobody but their author. Sections 18 to 22 of the manuscript \cite{price} have been read
+by two sessions independently (phases 4 and 11); every other segment of its Parts II
+to IV by one. No human has read any of these.
+\item \emph{What the writer of phase 13 changed in this document.} The abstract; the
+summary of Section~\ref{sub:onepage}; the list on $\mathrm{MS}^*$ in
+Section~\ref{sub:chain}; both status tables (Sections~\ref{sub:status},
+\ref{sub:targetstatus}); the paragraph on the second reading in Section~\ref{sub:audit}
+and the row of Table~\ref{tab:audit} for Sections 18 to 22; the last subsection of
+Section~\ref{sec:dense}, where Statement~10.4 became Theorem~\ref{st:MSCM} with
+Corollary~\ref{cor:MSstarCM}; Corollary~\ref{cor:CMcase} (hypothesis discharged), the new
+Section~\ref{sub:priceonly} with Theorem~\ref{thm:priceonly} and
+Corollary~\ref{cor:noncm}; in Section~\ref{sec:noncm} the introduction, the paragraphs on
+$m_K$ and on the heuristic formula, the new Section~\ref{sub:ncnew} and ``The best
+statement''; and Section~\ref{sec:open}. The numbers of all earlier statements are
+unchanged.
+\item \emph{What in these changes is new and unread.} The statements of
+Theorems~\ref{st:MSCM}, \ref{thm:NCA}, \ref{thm:NCB}, \ref{thm:MSnc} and
+Propositions~\ref{prop:R}, \ref{prop:D} are transcriptions from the sources named at
+each; the writer did not re-derive their proofs. The proof of
+Corollary~\ref{cor:MSstarCM} repeats the deduction checked by the auditor of
+\cite{DSCM}. Theorem~\ref{thm:priceonly} is Corollary~\ref{cor:CMcase} with numbers.
+The deduction of Corollary~\ref{cor:noncm} and the paragraph ``What remains, precisely''
+(including the count of $18$, respectively $20$, signatures) are the writer's and have
+had no second reader. Nobody has read this update as a whole.
 \end{itemize}
 
 \appendix
@@ -4768,7 +5298,11 @@ not recorded\\
 of dense subsets of Gaussian discs, $R\le800$; fibre laws & not recorded\\
 \texttt{D/p7/cm\_fibres.py}, \texttt{cm\_quartic\_fibres.py}; \texttt{R/p8/t1\_forms.py} &
 fibres for class number greater than one and for quartic CM fields
-(Statement~\ref{st:MSCM}) & not recorded\\
+(Theorem~\ref{st:MSCM}, earlier draft) & not recorded\\
+\texttt{D/p11/sieve\_check.py}; \texttt{R/phase12/checks\_g1.py},
+\texttt{zeta8\_subsets.py} & \cite{DSCM}: checks of the block sieve; fibre algebra for
+class number greater than one; exact $D$ of subsets of model sets of $\Q(\zeta_8)$ (audit,
+phase 12) & not recorded\\
 \addlinespace
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:noncm} (not reviewed)}}\\
 \texttt{N/quad\_hR.gp}, \texttt{quartic\_min.gp}, \texttt{certify.gp} &
@@ -4781,6 +5315,12 @@ Section~8 & not recorded\\
 \texttt{N/brute\_quartic.py}, \texttt{brute\_sextic.gp}, \texttt{brute\_sextic\_all.gp},
 \texttt{lorentz\_lattice.py} & model sets of the fields of smallest $m_K$; intervals of
 real quadratic lattices in the Minkowski plane & not recorded\\
+\texttt{N/phase11/signs.py}; \texttt{R/phase12nc/} (logs \texttt{fields.log},
+\texttt{count\_K*.log}, \texttt{theta.log}, \texttt{lemma32.log}) &
+Theorems~\ref{thm:NCA}, \ref{thm:NCB}, Proposition~\ref{prop:R}: counts of norms by sign
+pattern; the audit's independent counts on four fields & not recorded\\
+\texttt{N/phase12/subsets.py} & Computation~\ref{comp:diamond507} (not reviewed) & not
+recorded\\
 \bottomrule
 \end{longtable}
 
@@ -4824,9 +5364,17 @@ margin of $7\%$.
 bibliographic data are not verified.
 \item For Section~\ref{sec:dense}: Hecke's prime ideal theorem for Gr\"ossencharacters
 modulo $M$ and \cite[Theorem~01]{hall-tenenbaum} were not re-read at the source;
-\cite[Lemma~6.3]{iwaniec-kowalski} was checked against a quotation in a later paper; the
-fundamental lemma of the sieve for prime ideals of a number field, used in
-Statement~\ref{st:MSCM}, is cited without a checked source.
+\cite[Lemma~6.3]{iwaniec-kowalski} was checked against a quotation in a later paper. The
+fundamental lemma of the sieve for prime ideals of a number field, which the earlier
+draft of Theorem~\ref{st:MSCM} cited without a checked source, is no longer used:
+\cite{DSCM} proves the sieve it needs. The classical theorems cited in \cite{DSCM}
+(Hecke, Mertens for number fields, local class field theory) are given by author and
+book and were not checked at the source.
+\item For Theorem~\ref{thm:NCB} and Proposition~\ref{prop:R}: the notes quote an
+inequality for sums of nonnegative multiplicative functions as
+\cite[Theorem~01]{hall-tenenbaum} in a wording that the auditor could not match; the
+auditor found a sufficient form quoted from that theorem in a secondary source
+(arXiv:1404.6867, Lemma~2.1). The book was not opened.
 \item For Section~\ref{sec:noncm}: Hua's inequality, Dobrowolski's bound and the
 completeness of PARI's tables of cubic fields are used as recorded in the notes of N.
 \item The papers \cite{katai-kornyei}, \cite{erdos-hall}, \cite{bjorklund-bulinski},
@@ -4863,6 +5411,9 @@ document.
 \bibitem{DS} A.~Amit and Claude (Anthropic), \emph{Dense subsets of the square and
 triangular lattices determine as many distances as discs}, draft, 19 December 2026; file
 \texttt{dense-subsets.pdf} next to this document. Unrefereed.
+\bibitem{DSCM} A.~Amit and Claude (Anthropic), \emph{Dense subsets of model sets in CM
+fields}, draft, 19 December 2026; file \texttt{dense-subsets-cm.pdf} next to this
+document. Unrefereed.
 \bibitem{balaji} V.~Balaji, O.~Edwards, A.~M.~Loftin, S.~Mcharo, L.~Phillips, A.~Rice and
 B.~Tsegaye, \emph{Lattice configurations determining few distances}, arXiv:1911.11688v3,
 2023.
