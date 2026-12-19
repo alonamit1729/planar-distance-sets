@@ -4,6 +4,8 @@ import ArithmeticRigidity.PartII.ReductionProofs
 import ArithmeticRigidity.PartII.BrunnMinkowski
 import ArithmeticRigidity.PartII.LemmaRProof
 import ArithmeticRigidity.PartII.PropFProof
+import ArithmeticRigidity.PartII.LemmaRCoset
+import ArithmeticRigidity.PartII.PropFHaar
 
 /-!
 # Part II: the Main Theorem for `ℤ[i]`, final assembled form
@@ -53,5 +55,22 @@ theorem mainTheoremGauss_classical
     MainTheoremGauss :=
   mainTheoremGauss_final (LemmaRProof.lemmaR_of_classical hFL hMP hM hT hSm hB)
     (PropFProof.propositionF_of_classical hHecke hPIT hHRI hM hL hFF) hL hP hH hHRI hM
+
+/-- **The Main Theorem of Part II for `ℤ[i]` from classical statements only.**
+Every step of the paper's proof is machine-checked; the hypotheses are ten statements of the
+literature: Landau, Prachar, Mertens for ray classes of `ℚ(i)` (lower bound), Mertens for
+primes `≡ 1 mod 4` (upper bound), Mertens' product formula, the Halberstam–Richert
+inequality, the fundamental lemma of the sieve, the decay of the Bessel-type integral `J`,
+Hecke's equidistribution theorem for `ℚ(i)`, and the prime ideal theorem for `ℚ(i)`. -/
+theorem mainTheoremGauss_of_literature
+    (hL : Classical.LandauTheorem) (hP : Classical.PracharTheorem)
+    (hH : Classical.HeckeMertensRayClasses)
+    (hHRI : HRProof.HalberstamRichertInequality) (hM : HRProof.MertensOneModFour)
+    (hFL : LemmaRProof.FundamentalLemma) (hMP : LemmaRProof.MertensProduct)
+    (hB : LemmaRProof.BesselDecay)
+    (hHecke : PropFProof.HeckeEquidistribution) (hPIT : PropFProof.GaussPrimeIdealTheorem) :
+    MainTheoremGauss :=
+  mainTheoremGauss_classical hL hP hH hHRI hM hFL hMP hB hHecke hPIT
+    LemmaRTypeI.typeIBound LemmaRCoset.smallTypeI PropFHaar.fibreFourier
 
 end ArithmeticRigidity.PartII.Final

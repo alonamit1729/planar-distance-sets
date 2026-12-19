@@ -136,5 +136,25 @@ Main Theorem for `ℤ[i]` from ten classical statements and those three unformal
 axioms `propext`, `Classical.choice`, `Quot.sound` only. The classical statements are transcribed
 from the paper's quotations or written from memory; none was compared with the source books.
 
+Round seven (19 December, 22:30 UTC). The whole project is about 52,000 lines and `lake build`
+passes.
+
+- **`ℤ[i]` is complete relative to the literature.** `Final.mainTheoremGauss_of_literature` proves
+  `MainTheoremGauss` from ten classical statements and nothing else (axioms `propext`,
+  `Classical.choice`, `Quot.sound`). New: `LemmaRTypeI.lean`, `LemmaRCoset.lean` (the two
+  exponential-sum estimates of Lemma R), `PropFFourier.lean`, `PropFHaar.lean` (Steps 1, 2, 5, 6 of
+  Proposition F, with an explicit Hilbert 90 in `𝒪_p`).
+- **Part I** (`PartI/`): `exactKConstruction_of_bernays` (Lemma `qr:lem:exactk`; it needs Bernays's
+  theorem as a classical input, so the `sorry` `paper_exact_k_construction` in `Inputs.lean` is
+  superseded), the paper's own Steps 1 to 5 of that lemma (`ExactKPaper.lean`), the remaining
+  statements of Theorem D (`TheoremDFull.lean`: spectrum, sharpness of `c_□`, both bounds for the
+  minimum number of distances) and all of Corollary E (`CorollaryEFull.lean`: (i), (ii), (iii), the
+  form on Hypothesis P, sharpness of the proportion), as deductions from Goel's or Price's
+  hypothesis, Theorems A and B, Landau and Bernays. Not formalized: the field `K(P)` and its
+  identification with the field of Goel's box.
+- **`ℤ[ω]`** (`PartII/Eis/`, 16 files, 12,100 lines, no `sorry`): Sections 2 to 6 ported except
+  the proofs of Lemma R and Proposition F; see `Eis/Plan.lean`. Section 7 (`MainProofCounting`,
+  `MainProof`, `Assembly`, `Final`), Lemma R and Proposition F remain.
+
 Each file has an ISSUES block recording modelling choices and points where the paper had to be
 made precise.
