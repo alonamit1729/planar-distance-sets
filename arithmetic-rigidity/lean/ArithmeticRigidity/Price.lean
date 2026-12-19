@@ -247,18 +247,6 @@ def RigidityBelow' (c₀ : ℝ) : Prop :=
   ∀ c : ℝ, c < c₀ → ∃ n₀ : ℕ, ∀ P : Finset ℂ, n₀ ≤ P.card → FewDistances c P →
     SimilarToSubsetOfTriLattice P
 
-/-- Theorem C (deduction): Hypothesis `qr:hyp:P`, the dense-subset theorem for all fields
-and the gap imply that every large planar set with `D(P) ≤ c n / √(log 2n)`,
-`c < 0.9 c_□`, is similar to a subset of the triangular lattice. -/
-theorem theoremC_of_inputs (hP : PriceHypothesis) (κ : CField → ℝ)
-    (hA : DenseSubsetBoundGeneral κ) (hB : Gap κ) : RigidityBelow' (0.9 * cSq) := by
-  sorry -- PAPER-DEDUCTION: Section qr:sub:pricemain (Theorems qr:thm:B2, qr:thm:main, qr:thm:headline); not yet formalized
-
-/-- Theorem C (`qr:thm:introC`, `qr:thm:headline`, first sentence). Depends on
-`price_P1`, `price_P2_P3` (PRICE), `paper_dense_subsets_general` (PAPER) and
-`theoremC_of_inputs` (PAPER-DEDUCTION). -/
-theorem theoremC : RigidityBelow' (0.9 * cSq) := by
-  obtain ⟨κ, hA, hB⟩ := paper_dense_subsets_general
-  exact theoremC_of_inputs price_hypothesis κ hA hB
+/-! Theorem C itself (`theoremC_of_inputs`, `theoremC`) is in `PriceDeduction.lean`. -/
 
 end ArithmeticRigidity

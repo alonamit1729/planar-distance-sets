@@ -1,6 +1,8 @@
 import ArithmeticRigidity.Defs
+import ArithmeticRigidity.Constants
 import ArithmeticRigidity.Inputs
 import ArithmeticRigidity.Geometry
 import ArithmeticRigidity.Main
 import ArithmeticRigidity.ErdosFishburn
 import ArithmeticRigidity.Price
+import ArithmeticRigidity.PriceDeduction

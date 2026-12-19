@@ -2,6 +2,7 @@
 Theorem D of the paper: rigidity on Goel's structure theorem.
 -/
 import ArithmeticRigidity.Inputs
+import ArithmeticRigidity.Constants
 import ArithmeticRigidity.Geometry
 
 namespace ArithmeticRigidity
@@ -81,7 +82,10 @@ imply that every large planar set with `D(P) ≤ c n / √(log 2n)`, `c < c_□`
 subset of the triangular lattice. -/
 theorem theoremD_of_inputs (hG : GoelHypothesis) (κ : CField → ℝ)
     (hA : DenseSubsetBound κ) (hB : Gap κ) : RigidityBelow cSq := by
-  obtain ⟨hω, hi, hother, hTri0, hTriSq, hSq⟩ := hB
+  obtain ⟨hω, hi, hother⟩ := hB
+  have hTri0 : 0 < cTri := cTri_pos
+  have hTriSq : cTri < cSq := cTri_lt_cSq
+  have hSq : cSq < 1.066 := cSq_lt
   have hSq0 : 0 < cSq := hTri0.trans hTriSq
   intro c₁ hc₁
   -- enlarge `c` so that it is positive

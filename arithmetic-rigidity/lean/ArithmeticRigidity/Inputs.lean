@@ -27,13 +27,12 @@ def DenseSubsetBound (κ : CField → ℝ) : Prop :=
     (S : Set ℂ) ⊆ intBox K.K R → n₁ ≤ S.card → δ * R ^ K.degree ≤ S.card →
       (1 - τ) * κ K * S.card / Real.sqrt (Real.log S.card) ≤ D S
 
-/-- Theorem B of the paper (the gap), together with the numerical facts
-`c_△ < c_□ < 1.066` (certified by `hexagon/anc/constants.py`). -/
+/-- Theorem B of the paper (the gap). The numerical facts `0 < c_△ < c_□ < 1.066` that go
+with it are proved in `Constants.lean`. -/
 def Gap (κ : CField → ℝ) : Prop :=
   (∀ K : CField, K.K = Qω → κ K = cTri) ∧
   (∀ K : CField, K.K = Qi → κ K = cSq) ∧
-  (∀ K : CField, K.K ≠ Qω → K.K ≠ Qi → 1.066 ≤ κ K) ∧
-  0 < cTri ∧ cTri < cSq ∧ cSq < 1.066
+  (∀ K : CField, K.K ≠ Qω → K.K ≠ Qi → 1.066 ≤ κ K)
 
 /-- The lower bound for the extremal function with exactly `k` distances (paper,
 Lemma `qr:lem:exactk`: truncated discs of the triangular lattice with a few added points):

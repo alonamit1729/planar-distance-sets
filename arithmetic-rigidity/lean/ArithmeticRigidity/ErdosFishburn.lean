@@ -152,8 +152,8 @@ to a subset of the triangular lattice. Depends on GOEL and PAPER inputs. -/
 theorem erdos_fishburn_strong_large_k :
     ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ P : Finset ℂ, D P = k →
       (∀ Q : Finset ℂ, D Q = k → Q.card ≤ P.card) → SimilarToSubsetOfTriLattice P := by
-  obtain ⟨κ, -, hB⟩ := paper_dense_subsets_and_gap
-  obtain ⟨-, -, -, h0, h1, -⟩ := hB
+  have h0 : 0 < cTri := cTri_pos
+  have h1 : cTri < cSq := cTri_lt_cSq
   have hSq : 0 < cSq := h0.trans h1
   obtain ⟨k₀, hk₀⟩ := corollaryE_of_inputs theoremD paper_exact_k_construction ⟨h0, h1⟩ 1
     (by rw [div_lt_one hSq]; exact h1)
