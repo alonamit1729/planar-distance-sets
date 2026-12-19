@@ -1,0 +1,55 @@
+--- R=(5.50,5.50), volume/covol=2258
+model set                                               n=  2241 D=   1728 D*sqrt(log n)/n=2.1417
+  coset of ideal (1-zeta): a+b+c+d even                 n=  1129 D=    896 D*sqrt(log n)/n=2.1041
+  classes {0,1} mod 2                                   n=   295 D=    508 D*sqrt(log n)/n=4.1066
+  O_F+2O: b=-d mod 2... (a,c any; b,d even)             n=   597 D=    757 D*sqrt(log n)/n=3.2058
+  z not in (1-zeta)                                     n=  1112 D=    867 D*sqrt(log n)/n=2.0649
+  random half                                           n=  1143 D=   1726 D*sqrt(log n)/n=4.0070
+  classes mod 3: a=0 mod 3                              n=   777 D=   1298 D*sqrt(log n)/n=4.3097
+  hyperbolic cross t1*t2<=0.1 (unit-orbit shaped)       n=   761 D=    610 D*sqrt(log n)/n=2.0647
+  sub-polydisc (0.8R1,0.8R2)                            n=   905 D=    714 D*sqrt(log n)/n=2.0585
+  thin sub-box (R1,0.5R2)                               n=   553 D=    429 D*sqrt(log n)/n=1.9495
+--- R=(13.28,2.28), volume/covol=2258
+model set                                               n=  2241 D=   1728 D*sqrt(log n)/n=2.1417
+  coset of ideal (1-zeta): a+b+c+d even                 n=  1129 D=    896 D*sqrt(log n)/n=2.1041
+  classes {0,1} mod 2                                   n=   289 D=    477 D*sqrt(log n)/n=3.9289
+  O_F+2O: b=-d mod 2... (a,c any; b,d even)             n=   585 D=    725 D*sqrt(log n)/n=3.1283
+  z not in (1-zeta)                                     n=  1112 D=    867 D*sqrt(log n)/n=2.0649
+  random half                                           n=  1117 D=   1726 D*sqrt(log n)/n=4.0936
+  classes mod 3: a=0 mod 3                              n=   759 D=   1307 D*sqrt(log n)/n=4.4346
+  hyperbolic cross t1*t2<=0.1 (unit-orbit shaped)       n=   761 D=    610 D*sqrt(log n)/n=2.0647
+  sub-polydisc (0.8R1,0.8R2)                            n=   905 D=    714 D*sqrt(log n)/n=2.0585
+  thin sub-box (R1,0.5R2)                               n=   553 D=    429 D*sqrt(log n)/n=1.9495
+--- R=(32.06,0.94), volume/covol=2258
+model set                                               n=  2241 D=   1728 D*sqrt(log n)/n=2.1417
+  coset of ideal (1-zeta): a+b+c+d even                 n=  1129 D=    896 D*sqrt(log n)/n=2.1041
+  classes {0,1} mod 2                                   n=   295 D=    508 D*sqrt(log n)/n=4.1066
+  O_F+2O: b=-d mod 2... (a,c any; b,d even)             n=   597 D=    757 D*sqrt(log n)/n=3.2058
+  z not in (1-zeta)                                     n=  1112 D=    867 D*sqrt(log n)/n=2.0649
+  random half                                           n=  1126 D=   1726 D*sqrt(log n)/n=4.0632
+  classes mod 3: a=0 mod 3                              n=   765 D=   1318 D*sqrt(log n)/n=4.4395
+  hyperbolic cross t1*t2<=0.1 (unit-orbit shaped)       n=   761 D=    610 D*sqrt(log n)/n=2.0647
+  sub-polydisc (0.8R1,0.8R2)                            n=   905 D=    714 D*sqrt(log n)/n=2.0585
+  thin sub-box (R1,0.5R2)                               n=   553 D=    429 D*sqrt(log n)/n=1.9495
+--- R=(7.00,7.00), volume/covol=5924
+model set                                               n=  5945 D=   4297 D*sqrt(log n)/n=2.1307
+  coset of ideal (1-zeta): a+b+c+d even                 n=  2969 D=   2204 D*sqrt(log n)/n=2.0991
+  classes {0,1} mod 2                                   n=   777 D=   1334 D*sqrt(log n)/n=4.4292
+  O_F+2O: b=-d mod 2... (a,c any; b,d even)             n=  1545 D=   1911 D*sqrt(log n)/n=3.3517
+  z not in (1-zeta)                                     n=  2976 D=   2184 D*sqrt(log n)/n=2.0755
+  random half                                           n=  2925 D=   4296 D*sqrt(log n)/n=4.1492
+  classes mod 3: a=0 mod 3                              n=  1991 D=   3320 D*sqrt(log n)/n=4.5959
+  hyperbolic cross t1*t2<=0.1 (unit-orbit shaped)       n=  1945 D=   1669 D*sqrt(log n)/n=2.3614
+  sub-polydisc (0.8R1,0.8R2)                            n=  2449 D=   1837 D*sqrt(log n)/n=2.0954
+  thin sub-box (R1,0.5R2)                               n=  1489 D=   1122 D*sqrt(log n)/n=2.0367
+--- R=(16.90,2.90), volume/covol=5924
+model set                                               n=  5945 D=   4297 D*sqrt(log n)/n=2.1307
+  coset of ideal (1-zeta): a+b+c+d even                 n=  2969 D=   2204 D*sqrt(log n)/n=2.0991
+  classes {0,1} mod 2                                   n=   753 D=   1266 D*sqrt(log n)/n=4.3271
+  O_F+2O: b=-d mod 2... (a,c any; b,d even)             n=  1497 D=   1816 D*sqrt(log n)/n=3.2801
+  z not in (1-zeta)                                     n=  2976 D=   2184 D*sqrt(log n)/n=2.0755
+  random half                                           n=  2961 D=   4295 D*sqrt(log n)/n=4.1010
+  classes mod 3: a=0 mod 3                              n=  1973 D=   3289 D*sqrt(log n)/n=4.5918
+  hyperbolic cross t1*t2<=0.1 (unit-orbit shaped)       n=  1945 D=   1669 D*sqrt(log n)/n=2.3614
+  sub-polydisc (0.8R1,0.8R2)                            n=  2449 D=   1837 D*sqrt(log n)/n=2.0954
+  thin sub-box (R1,0.5R2)                               n=  1489 D=   1122 D*sqrt(log n)/n=2.0367

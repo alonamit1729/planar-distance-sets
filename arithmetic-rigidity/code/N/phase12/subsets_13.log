@@ -1,0 +1,17 @@
+limits if the per-place constants were sharp: full box 4 m_K = 5.512; lower bound of the note m_K = 1.378
+R=13  n=|M|=31877
+   full box M                                 |S|=  31877 dens=1.000 D=   41712 kappa=4.2137 ratio to full=1.0000
+   half box x>=0 (rectangle)                  |S|=  15939 dens=0.500 D=   23395 kappa=4.5659 ratio to full=1.0836
+   quarter box x,y>=0 (rectangle)             |S|=   7967 dens=0.250 D=   11046 kappa=4.1555 ratio to full=0.9862
+   Eucl. half disc Re z>=0                    |S|=  15940 dens=0.500 D=   32028 kappa=6.2503 ratio to full=1.4833
+   Lorentz diamond |x|+|y|<=R                 |S|=  15927 dens=0.500 D=   13461 kappa=2.6290 ratio to full=0.6239
+   Lorentz disc x^2+y^2<=R^2                  |S|=  25017 dens=0.785 D=   25662 kappa=3.2644 ratio to full=0.7747
+   star |x|^.5+|y|^.5<=R^.5                   |S|=   5329 dens=0.167 D=    8738 kappa=4.8032 ratio to full=1.1399
+   hyperbolic cross |xy|<=R^2/4               |S|=  18957 dens=0.595 D=   18349 kappa=3.0378 ratio to full=0.7209
+   random density 1/2                         |S|=  15861 dens=0.498 D=   41404 kappa=8.1182 ratio to full=1.9266
+   random density 1/4                         |S|=   8011 dens=0.251 D=   40403 kappa=15.1207 ratio to full=3.5884
+   periodic: a even (index 2, not an ideal)   |S|=  15967 dens=0.501 D=   36600 kappa=7.1311 ratio to full=1.6924
+   periodic: a+b+c+d even (index 2)           |S|=  15943 dens=0.500 D=   37189 kappa=7.2562 ratio to full=1.7220
+   periodic: 2 O_K (ideal)                    |S|=   1993 dens=0.063 D=    2740 kappa=3.7894 ratio to full=0.8993
+   periodic: {0,1} mod 2 O_K                  |S|=   3991 dens=0.125 D=    9275 kappa=6.6920 ratio to full=1.5881
+   diamond, a even                            |S|=   7995 dens=0.251 D=   12620 kappa=4.7319 ratio to full=1.1230

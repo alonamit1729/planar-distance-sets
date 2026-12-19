@@ -1,0 +1,35 @@
+limits if the per-place constants were sharp: full box 4 m_K = 5.512; lower bound of the note m_K = 1.378
+R=6  n=|M|=1435
+/home/user/planar-distance-sets/arithmetic-rigidity/code/N/phase12/subsets.py:24: DeprecationWarning: `axes` should not be `None` if `s` is not `None` (Deprecated in NumPy 2.0). In a future version of NumPy, this will raise an error and `s[i]` will correspond to the size along the transformed axis specified by `axes[i]`. To retain current behaviour, pass a sequence [0, ..., k-1] to `axes` for an array of dimension k.
+  f = np.fft.rfftn(ind); ac = np.fft.irfftn(f*np.conj(f), s=shp)
+   full box M                                 |S|=   1435 dens=1.000 D=    2070 kappa=3.8891 ratio to full=1.0000
+   half box x>=0 (rectangle)                  |S|=    718 dens=0.500 D=    1156 kappa=4.1289 ratio to full=1.0616
+   quarter box x,y>=0 (rectangle)             |S|=    362 dens=0.252 D=     532 kappa=3.5671 ratio to full=0.9172
+   Eucl. half disc Re z>=0                    |S|=    718 dens=0.500 D=    1505 kappa=5.3754 ratio to full=1.3821
+   Lorentz diamond |x|+|y|<=R                 |S|=    707 dens=0.493 D=     687 kappa=2.4890 ratio to full=0.6400
+   Lorentz disc x^2+y^2<=R^2                  |S|=   1115 dens=0.777 D=    1260 kappa=2.9934 ratio to full=0.7697
+   star |x|^.5+|y|^.5<=R^.5                   |S|=    247 dens=0.172 D=     318 kappa=3.0219 ratio to full=0.7770
+   hyperbolic cross |xy|<=R^2/4               |S|=    847 dens=0.590 D=     883 kappa=2.7068 ratio to full=0.6960
+   random density 1/2                         |S|=    713 dens=0.497 D=    1980 kappa=7.1177 ratio to full=1.8302
+   random density 1/4                         |S|=    356 dens=0.248 D=    1757 kappa=11.9625 ratio to full=3.0759
+   periodic: a even (index 2, not an ideal)   |S|=    717 dens=0.500 D=    1738 kappa=6.2156 ratio to full=1.5982
+   periodic: a+b+c+d even (index 2)           |S|=    721 dens=0.502 D=    1787 kappa=6.3580 ratio to full=1.6348
+   periodic: 2 O_K (ideal)                    |S|=     95 dens=0.066 D=     128 kappa=2.8753 ratio to full=0.7393
+   periodic: {0,1} mod 2 O_K                  |S|=    183 dens=0.128 D=     401 kappa=5.0014 ratio to full=1.2860
+   diamond, a even                            |S|=    351 dens=0.245 D=     612 kappa=4.2211 ratio to full=1.0853
+R=9  n=|M|=7337
+   full box M                                 |S|=   7337 dens=1.000 D=   10009 kappa=4.0699 ratio to full=1.0000
+   half box x>=0 (rectangle)                  |S|=   3669 dens=0.500 D=    5614 kappa=4.3836 ratio to full=1.0771
+   quarter box x,y>=0 (rectangle)             |S|=   1830 dens=0.249 D=    2626 kappa=3.9330 ratio to full=0.9664
+   Eucl. half disc Re z>=0                    |S|=   3669 dens=0.500 D=    7566 kappa=5.9078 ratio to full=1.4516
+   Lorentz diamond |x|+|y|<=R                 |S|=   3625 dens=0.494 D=    3299 kappa=2.6053 ratio to full=0.6401
+   Lorentz disc x^2+y^2<=R^2                  |S|=   5761 dens=0.785 D=    6235 kappa=3.1847 ratio to full=0.7825
+   star |x|^.5+|y|^.5<=R^.5                   |S|=   1213 dens=0.165 D=    1787 kappa=3.9257 ratio to full=0.9646
+   hyperbolic cross |xy|<=R^2/4               |S|=   4373 dens=0.596 D=    4418 kappa=2.9252 ratio to full=0.7187
+   random density 1/2                         |S|=   3655 dens=0.498 D=    9862 kappa=7.7283 ratio to full=1.8989
+   random density 1/4                         |S|=   1765 dens=0.241 D=    9287 kappa=14.3867 ratio to full=3.5349
+   periodic: a even (index 2, not an ideal)   |S|=   3661 dens=0.499 D=    8629 kappa=6.7517 ratio to full=1.6589
+   periodic: a+b+c+d even (index 2)           |S|=   3657 dens=0.498 D=    8785 kappa=6.8808 ratio to full=1.6907
+   periodic: 2 O_K (ideal)                    |S|=    449 dens=0.061 D=     627 kappa=3.4509 ratio to full=0.8479
+   periodic: {0,1} mod 2 O_K                  |S|=    917 dens=0.125 D=    2148 kappa=6.1178 ratio to full=1.5032
+   diamond, a even                            |S|=   1801 dens=0.245 D=    3052 kappa=4.6397 ratio to full=1.1400

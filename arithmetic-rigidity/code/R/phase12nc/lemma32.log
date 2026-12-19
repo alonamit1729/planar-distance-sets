@@ -1,0 +1,14 @@
+N=1 k=1: pairs (D1,D2) tested 1, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 1 of 1 choices
+N=2 k=1: pairs (D1,D2) tested 1, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 1 of 1 choices
+N=3 k=1: pairs (D1,D2) tested 4, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 2 of 2 choices
+N=4 k=1: pairs (D1,D2) tested 4, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 2 of 2 choices
+N=5 k=1: pairs (D1,D2) tested 16, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 4 of 4 choices
+N=6 k=1: pairs (D1,D2) tested 16, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 4 of 4 choices
+N=7 k=1: pairs (D1,D2) tested 64, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 8 of 8 choices
+N=8 k=1: pairs (D1,D2) tested 64, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 8 of 8 choices
+N=9 k=1: pairs (D1,D2) tested 256, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 16 of 16 choices
+N=2 k=2: pairs (D1,D2) tested 1, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 1 of 1 choices
+N=3 k=2: pairs (D1,D2) tested 256, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 16 of 16 choices
+N=4 k=2: pairs (D1,D2) tested 4096, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 64 of 64 choices
+N=2 k=3: pairs (D1,D2) tested 1, failures of Lemma 3.2: 0; one family with two distinct grid points fails for 1 of 1 choices
+two-prime move, 20000 random instances (k=1,2; N<=5): max over instances of N * (distance to target after best move) = 0.5427  (Prop. R claims <= 1)
