@@ -201,3 +201,13 @@ No `sorry` in these files. Use `PartII.BM.lem_Linf_proved`, not `PartII.NormKnes
 | `PartIV/Fib*.lean` | `fibrePropsB`, `propositionN_final`, `propNStep`, `propositionF_of` | (P) `HaarOneNeZero`, `FibrePropsAFin`, `RegularAE`, `NormSetOpen`, `SigmaLocMap`, `PropFTypical`, `PropFExceptional` |
 
 No `sorry` in these files. Project total 92,345 lines.
+
+## Round eleven (20 December, 02:40 UTC)
+
+New packages in `PartIV/`: `Lim*` (limit theorem, complete), `Wild*` (`NKLevel.normKneserLevel`,
+complete), `Loc*` (local theory, complete), `Haar*` (complete), `LemG*`, `LemX*` (complete given
+`SplitMertens`), `PF*`, `LemR*`, `EQS*`, `Adl*`, `Asm*`. Start with `PartIV/AsmSummary.lean`.
+Remaining for `NcMainAt K`, as of this round: (L) `EQ.EQLiterature`, `Sieve.SplitMertens`,
+`Sieve.WindowsExist`, `LemR.VLower`, `LemR.BlockMertens`; (P) `Adl.NormClassCount`,
+`LemR.SplitPair`, `LemR.Dichotomy`, `LemR.CaseII`, `EQS.OneCell`, `EQS.IntegralB`,
+`PF.WithinPattern`, `PF.PatternCount`, `PF.PatternAverage`. Project total 112,200 lines.
