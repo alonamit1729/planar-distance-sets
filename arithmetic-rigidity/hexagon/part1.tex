@@ -66,27 +66,23 @@ Fishburn conjectured that for every $k\ge3$ some set with exactly $k$ distances 
 $g_=(k)$ points is similar to a subset of the triangular lattice, and that for every
 $k\ge7$ every such set is \cite[Conjecture~1]{erdos-fishburn}; their notion of similarity
 allows reflections, as ours does, and their function $g$ is defined with exactly $k$
-distances. They also write that their evidence ``suggests that'' the constant of the
-triangular lattice is smaller than that of the square lattice, and observe from a table
-of hexagonal and square arrays that for about equal $n$ the triangular lattice determines
-about $26\%$ fewer distances; for the best dense subsets of the two lattices the asymptotic
-proportion is $1-\ctri/\csq=27.6\%$ (Theorem~\ref{qr:thm:introB}). (The first version of this paper was written
-without access to \cite{erdos-fishburn}; the statements have now been compared with it and
-agree. See also \cite{balaji}, \cite{bao-yu}, \cite{wei}.) The values $g_=(1),\dots,g_=(6)=3,5,7,9,12,13$ are
-known (\cite{shinohara},
-\cite{wei} for $k=5,6$), and for $k=2,3,4,6$ regular polygons are among the extremal
-sets, so the restriction to large $k$ is necessary.
+distances. See also \cite{balaji}, \cite{bao-yu}. The values
+$g_=(1),\dots,g_=(7)=3,5,7,9,12,13,16$ are known (\cite{shinohara}, \cite{wei} for
+$k=5,6$, \cite{amit-g7} for $k=7$), and for $k=2,3,4,6$ regular polygons are among the
+extremal sets, so the restriction to large $k$ is necessary. For $k=7$ both extremal sets
+are pieces of the triangular lattice \cite{amit-g7}, so the conjecture holds for $k=7$.
 
-A disc of the triangular lattice has $D\sim\ctri\,n/\sqrt{\log n}$ and a disc of $\Z[i]$
-has $D\sim\csq\,n/\sqrt{\log n}$, where
+Define two constants
 \begin{equation}\label{qr:eq:twoconstants}
   \ctri=\frac{2\sqrt3}{\pi}\,C_3=0.70449\ldots,\qquad
   \csq=\frac4\pi\,b=0.97303\ldots,
 \end{equation}
-$C_3=0.638909\ldots$ is the constant in Bernays's theorem \cite{bernays} that the number
+where $C_3=0.638909\ldots$ is the constant in Bernays's theorem \cite{bernays} that the number
 of integers up to $x$ of the form $u^2+uv+v^2$ is $(C_3+o(1))\,x/\sqrt{\log x}$, and
 $b=2^{-1/2}\prod_{p\equiv3\,(4)}(1-p^{-2})^{-1/2}=0.764223\ldots$ is the
-Landau--Ramanujan constant. Rigorous enclosures are
+Landau--Ramanujan constant. They are the constants of the triangular and the square
+lattice: a disc of the triangular lattice has $D\sim\ctri\,n/\sqrt{\log n}$ and a disc of $\Z[i]$ has
+$D\sim\csq\,n/\sqrt{\log n}$. Rigorous enclosures are
 \begin{equation}\label{qr:eq:enclosures}
   0.70449843<\ctri<0.70449847,\qquad 0.97303977<\csq<0.97303983,
 \end{equation}
@@ -100,7 +96,12 @@ $\ctri\,n/\sqrt{\log n}$ is the asymptotic minimum of $D$ over all planar $n$-po
 sets, are in Balaji et al.\ \cite[Section~4.3 and Conjecture~4.1]{balaji}; the constants
 are $4/\pi$ times the ``Erd\H{o}s numbers'' of the two lattices computed by Moree and
 Osburn \cite{moree-osburn}, who also proved that the hexagonal lattice has the smallest
-such number among planar lattices.
+such number among planar lattices. Erd\H{o}s and Fishburn \cite{erdos-fishburn} write
+that their evidence ``suggests that'' the triangular lattice determines asymptotically
+fewer distances than the square lattice, that is, $\ctri<\csq$, and observe from a table
+of hexagonal and square arrays that for about equal $n$ the triangular lattice determines
+about $26\%$ fewer distances; for the best dense subsets of the two lattices the
+asymptotic proportion is $1-\ctri/\csq=27.6\%$ (Theorem~\ref{qr:thm:introB}).
 
 \subsection{Two recent manuscripts}\label{qr:sub:manuscripts}
 
@@ -3640,8 +3641,7 @@ Section~\ref{qr:sub:results} do not use them.
 strong conjecture for $k\ge7$ to the monotonicity of $g$. We could not check this.
 Erd\H{o}s and Fishburn define their function
 with exactly $k$ distances \textup{(}p.~115 of \cite{erdos-fishburn}\textup{)}, so that
-Corollary~\ref{qr:cor:introE}(i) addresses their conjecture directly; since the first
-version of this paper we have read \cite{erdos-fishburn} and compared the statements.
+Corollary~\ref{qr:cor:introE}(i) addresses their conjecture directly.
 
 \subsection{Open problems}\label{qr:sec:open}
 
@@ -3810,9 +3810,8 @@ Mertens' theorem needed the form for primes $p\equiv1$ modulo $4$. None of these
 changes a statement of a theorem.
 
 \emph{Changes in version 2.} The abstract names the conjecture of Erd\H{o}s and Fishburn
-at the start. The paper \cite{erdos-fishburn} has now been read, and the statements of
-Section~\ref{qr:sub:problem} and of Corollary~\ref{qr:cor:introE} were compared with it;
-the remarks that it had not been consulted are removed. The paragraph on the
+at the start. The statements of Section~\ref{qr:sub:problem} and of
+Corollary~\ref{qr:cor:introE} were compared with \cite{erdos-fishburn}. The paragraph on the
 formalization is new, and the slips listed there are corrected. No theorem, constant or
 hypothesis has changed.
 
