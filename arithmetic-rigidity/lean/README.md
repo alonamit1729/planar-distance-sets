@@ -187,3 +187,17 @@ made precise.
 
 No `sorry` in these files. Use `PartII.BM.lem_Linf_proved`, not `PartII.NormKneser.lem_Linf_min`
 (the latter still carries the old `sorry`).
+
+## Round ten (20 December, 01:30 UTC): seven packages of Parts III and IV
+
+| Files | Main theorems | Remaining hypotheses |
+|---|---|---|
+| `PartIII/Reg*.lean`, `GapAll.lean` | `gapOther`, `otherFields`, `inputs_of_literature` | (L) `ChevalleyAmbiguous`, `XiMonotone`, `DedekindZetaTwoLe`, `DedekindRamified`; and `NcMainAt K` for the main theorem |
+| `PartIV/Arch*.lean` | `signatureAgrees`, `twoSetLorentzian`, `twoSetComplex`, `thm_NKinf_level`, `ncMainAt_of_sections''` | (P) `NKinfAdelicStep` |
+| `PartIV/NKLevel*.lean` | `normKneserLevel_of_wild`, `normKneserLevel_of_two_unramified` | (L) `UnitNormsWild` |
+| `PartIV/Geo*.lean` | `balancing`, `boxCount`, `fibreFinite`, `orbitCount`, `step0` | none |
+| `PartIV/EQ*.lean` | `lemmaTStep`, `theoremEQ_of_literature`, `hasse_a` | (L) `EQLiterature`; (P) `Step1`, `Step2`, `LocalBridge` |
+| `PartIV/Sieve*.lean` | `reductionLemma`, `countingBound`, `theoremE` | (L) `SplitMertens`, `WindowsExist`; (P) `LemmaRBalanced`, `FibreMajorant`, `LemmaX` |
+| `PartIV/Fib*.lean` | `fibrePropsB`, `propositionN_final`, `propNStep`, `propositionF_of` | (P) `HaarOneNeZero`, `FibrePropsAFin`, `RegularAE`, `NormSetOpen`, `SigmaLocMap`, `PropFTypical`, `PropFExceptional` |
+
+No `sorry` in these files. Project total 92,345 lines.
