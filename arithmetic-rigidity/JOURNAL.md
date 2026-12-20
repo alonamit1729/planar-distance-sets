@@ -454,3 +454,25 @@ with the dual lattice; the quoted Hecke theorem and prime ideal theorem are thos
 for the complete sum the characters are in p^{-1}O*/O*. No error in a statement.
 Build tool: Lake's "module system" warning was logged once per import path; traces reached 1 GB
 and Lake crashed; fixed with `allowNonModules = true`.
+
+## Phase 31 (19 Dec 23:40 to 20 Dec 00:30 UTC): Lean round nine, first packages of Parts III and IV
+
+Alon chose (23:51 UTC) to go for all of Parts III and IV until the deadline. Four workers; full
+build passes (73,086 lines), `#print axioms` clean for every theorem named here.
+- CM gap (`PartIII/GapCM*.lean`, `ClassNumberForm`, `EulerE`, `UnitIndexCM`):
+  `cmGap_of_four : ChevalleyAmbiguous -> XiMonotone -> DedekindZetaTwoLe -> DedekindRamified -> CMGap`.
+  Lemma `qr:lem:51`, the genus bound, the unit index step and the fields Q(zeta_8), Q(zeta_5),
+  Q(zeta_12) are machine-checked.
+- Non-CM gap (`PartIII/GapNonCM*.lean`): `NonCM.nonCMGap_of` from the same literature plus `OddRam`
+  and three paper steps still hypotheses (`RamificationBound`, which follows from
+  `DedekindRamified`; `PackingRegulator`; `MinkowskiRegulator`).
+- Two-set inequalities (`PartIV/TwoSet*.lean`): `thm_twoset`, `prop_geomean` proved in full with
+  sharp constants and equality cases; Prekopa-Leindler on the line (`pl_line`).
+- General setting (`PartIV/Setting*.lean`): objects for K/F, section statements as Props,
+  `ncMainAt_of_sections'`, `msstar_of_sections`, the limit argument of Section 10.
+Paper findings (for v3, none changes a theorem): `qr:rem:shortgap` prints t'(7) >= 1.5434 (true
+value 1.54335; write 1.5433), and its route gives only about 1.019 for Q(zeta_12), so the three
+cyclotomic quartic fields need the actual class number and regulator (done in Lean);
+`nc:thm:kappa` can be sharpened to kappa^2 >= 1.42; `nc:lem:oddram` holds for every l; part (c)
+of `nc:lem:twoset` has a shorter proof by Prekopa-Leindler (constant from the integral of
+cosh^{-4}); nonemptiness is not needed in `nc:lem:twoset`.
