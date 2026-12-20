@@ -211,3 +211,12 @@ Remaining for `NcMainAt K`, as of this round: (L) `EQ.EQLiterature`, `Sieve.Spli
 `Sieve.WindowsExist`, `LemR.VLower`, `LemR.BlockMertens`; (P) `Adl.NormClassCount`,
 `LemR.SplitPair`, `LemR.Dichotomy`, `LemR.CaseII`, `EQS.OneCell`, `EQS.IntegralB`,
 `PF.WithinPattern`, `PF.PatternCount`, `PF.PatternAverage`. Project total 112,200 lines.
+
+## Round twelve (20 December, 05:50 UTC)
+
+New packages in `PartIV/`: `NCC*`, `Dich*`, `CaseII*`, `Mert*` (all complete: norm Kneser and
+Lemma R have no hypotheses left), `Asm2*` (inventory in `Asm2Summary.lean`, to be updated),
+`PFC*`, `PFW*`, `EQI*`, `EQO*`. Remaining for `NcMainAt K`: (L) `EQ.EQLiterature`,
+`Mert.MertensK`, `Sieve.WindowsExist`, `PFC.ThickChar`, `PFW.HeckeThick`; (P) the fields of
+`EQO.Chain`, `EQI.D1Form`, `EQI.PrimeSum`, `PFW.XiAvgStep`, `PFW.Unfold`, `PFW.Approx`,
+`PFW.OrbitsOccur`. Project total 127,930 lines.
