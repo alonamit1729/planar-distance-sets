@@ -551,3 +551,37 @@ Step 1 of Prop F: the second claim needs only CRT, not weak approximation; the H
 the cited list should say "no zero in Re s >= 1" (only Re s = 1 is stated);
 `nc:eq:J` does not need the Bessel bound. Main-term constant of `nc:prop:onecell` re-checked
 against Landau's constants for Q(i) and Q(omega): no discrepancy.
+
+## Phase 35 (20 Dec, 05:50 to 06:50 UTC): Lean round thirteen
+
+Eight workers. Full build passes (141,120 lines); axioms of the headline theorems are
+`propext`, `Classical.choice`, `Quot.sound`.
+- `Asm3*`: `Asm3.ncMainAt_of_remaining` from 5 (L) fields and 13 (P) fields (written before the
+  other packages of this round finished; status text copied to `lean/PARTS-III-IV-STATUS.md`).
+- Proved outright: `EQL.latticeCount` (lattice points of an ideal in a dilated cell);
+  `PFU.unfold` (`nc:eq:unfold`); `EQL.localNorms`.
+- Proved from the cited theorems: `EQE.d1Form`, `EQE.primeSum`, `EQE.integralB`
+  (Lemma `nc:lem:integral`(b)), `EQE.lemDirichlet_of_literature` (Lemma `nc:lem:dirichlet`
+  (a), (b), (c)), with Euler products over ideals and a holomorphic logarithm near Re s >= 1;
+  `PFO.orbitsOccur_of_thickChar` (every family of local orbits occurs; no Hilbert 90 and no
+  case distinction by splitting type was needed).
+- Hecke inputs consolidated: `Hecke.HeckeMertensWeak k` (Mertens for prime ideals, and
+  character sums over primes are o(log log y)) gives `MertensK`, `WindowsExist`, `ThickChar`,
+  `HeckeThick` (`Hecke.consequences_of_weak`).
+- Reduced: `PFW.Approx` to (L) `PFU.CompactAbelianSeparates` (characters of a compact abelian
+  group separate points); `PFW.XiAvgStep` to (P) `PFX.KapSep`, which follows from (P)
+  `PFX.KapDense` (density of kappa(K^{1,(M)}) in Gamma^+); `EQO.CellMeasureEq` to (P)
+  `EQL.NormIffEta`; the fields `weak`, `step2`, `step3` of `EQO.Chain` to seven (P) statements
+  `EQW.TildeExists`, `WeakDich`, `ChiSgn`, `SgnNe`, `WeakTrunc`, `TwistTrunc`, `TailsZ`
+  (the torus T_F is not constructed yet; the abstract sandwich `riemann_of_characters` is proved).
+- Still (P) and untouched: `EQO.LemChar`.
+Finding about the Lean statements: `PFW.XiAvgStep` (`HeckeThick -> XiAvg`) was one hypothesis
+short: it needs the density of kappa (paper line 2697 uses it; the paper is correct).
+Paper findings (for v3; no statement wrong): the quoted form of the prime ideal theorem gives
+o(log log y) for character sums over primes, where the text writes O(1) (the weak form
+suffices everywhere); `nc:lem:weak` does not use Delange directly; part4 941-944: chi on
+I^{Ram} has to be extended before it is used; 964 "since sgn_E != 1" uses e >= 1; Step 4 of
+`nc:prop:F` reuses the letter D and uses the vanishing of the integral of a nontrivial
+character without saying so, and does not need reducedness; the proof of `nc:lem:dirichlet`
+can use D_1^2 = zeta_K e^h directly. Residual doubt recorded by the audit of the (L)
+statements: `EQ.LocalSymbols` relies on `IsRamPrime` at dyadic primes (to be re-read).
