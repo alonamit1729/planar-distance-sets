@@ -220,3 +220,14 @@ Lemma R have no hypotheses left), `Asm2*` (inventory in `Asm2Summary.lean`, to b
 `Mert.MertensK`, `Sieve.WindowsExist`, `PFC.ThickChar`, `PFW.HeckeThick`; (P) the fields of
 `EQO.Chain`, `EQI.D1Form`, `EQI.PrimeSum`, `PFW.XiAvgStep`, `PFW.Unfold`, `PFW.Approx`,
 `PFW.OrbitsOccur`. Project total 127,930 lines.
+
+## Round thirteen (20 December, 06:50 UTC)
+
+New packages in `PartIV/`: `Asm3*` (third assembly), `EQLat*` (namespace `EQL`), `EQE*`, `EQW*`,
+`PFU*`, `PFX*`, `PFO*`, `Hecke*`. Status text: `PARTS-III-IV-STATUS.md` (it is the header of
+`Asm3Summary.lean`, written before the other packages of the round; the list below is newer).
+Remaining for `NcMainAt K` after this round: (L) `EQ.EQLiterature K`,
+`Hecke.HeckeMertensWeak K.K`, `PFU.CompactAbelianSeparates`; (P) `EQO.LemChar`,
+`EQL.NormIffEta`, `EQW.TildeExists`, `WeakDich`, `ChiSgn`, `SgnNe`, `WeakTrunc`, `TwistTrunc`,
+`TailsZ`, `PFX.KapDense`. A fourth assembly that states this in one theorem is not written yet.
+Project total 141,120 lines.
