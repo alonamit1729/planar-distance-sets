@@ -526,3 +526,28 @@ Paper findings (for v3; no statement wrong): part3.tex proof of `cm:lem:fibrepro
 sentence about open images is not a valid reason (correct: N(1+M O) contains 1+4M O by Hensel);
 part4.tex 2866-2869 needs the conductor ideal nonzero; wording points at 841-843, 965, 1125,
 1238-1251; `nc:lem:integral`(a) holds with |G|-1 in place of 2|G|.
+
+## Phase 34 (20 Dec, 02:40 to 05:50 UTC): Lean round twelve
+
+The Fable limit was hit at about 02:45 UTC when round twelve was launched; Alon bought credits
+at 04:35 UTC and the nine workers were relaunched. Full build passes (127,930 lines).
+- Proved outright: `NCC.normClassCount` (index of local norms at least 2, including wild primes;
+  hence `NCC.normKneserInf`: `nc:thm:NKinf` with no hypothesis); `Dich.dichotomy`
+  (`cm:lem:dich`, without reduced bases); `CaseII.caseII` (items 5-7 of `nc:lem:R`, discrete
+  route without the integral J); `Mert.blockMertens`, `Mert.vLower` (from Chebyshev in Mathlib);
+  `Asm2.splitPair`. So Lemma `nc:lem:R` is proved for every K (`Mert.lemmaR` + the two above).
+  Also `nc:lem:hasse`(a),(b),(c) from the cited (N); `EQI.normLocallyConstant`,
+  `SNorm_eq_SPaper`, the Euler product `EQI.eulerFactor`, Rankin's trick.
+- Reduced: `Sieve.SplitMertens` to (L) `Mert.MertensK` (Mertens for prime ideals of K; the
+  quadratic character is not needed); `PF.PatternCount` to (L) `PFC.ThickChar`;
+  `EQS.IntegralB` to (P) `EQI.D1Form`, `PrimeSum`; `EQS.OneCell` to `EQO.Chain` (7 (P) fields);
+  `PF.WithinPattern`, `PatternAverage` to (L) `PFW.HeckeThick` and (P) `XiAvgStep`, `Unfold`,
+  `Approx`, `OrbitsOccur`.
+- `Asm2Summary.lean`: inventory (written before the other packages of the round finished).
+Paper findings (for v3; no statement wrong): part3 `cm:lem:lattice`(c) is stated for t <= rho
+but used with t <= C rho; block bound constant is g(3+zeta(2))+1, not g (prime powers);
+`nc:eq:Ppr` follows from Mertens for K alone; part4 1124-1126 "this means" should be "then";
+Step 1 of Prop F: the second claim needs only CRT, not weak approximation; the Hecke fields of
+the cited list should say "no zero in Re s >= 1" (only Re s = 1 is stated);
+`nc:eq:J` does not need the Bessel bound. Main-term constant of `nc:prop:onecell` re-checked
+against Landau's constants for Q(i) and Q(omega): no discrepancy.
