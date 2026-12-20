@@ -504,3 +504,25 @@ line 2351 of part4.tex gives an incomplete reason for measurability of h; cells 
 `nc:thm:EQ` need rho' small and empty intervals allowed; in `nc:lem:reduced`(c) surjectivity
 does not need coprimality to the window. Lean statement issues: `PropNStep` needs `RegularAE`;
 `PropositionF`(ii) uses `ncard` (finiteness separate); `levelFactor` is for the ideal O_K only.
+
+## Phase 33 (20 Dec, 01:30 to 02:40 UTC): Lean round eleven
+
+Ten workers; full build passes (112,200 lines); axioms clean.
+- Proved outright: `Lim.limitStep` (Proposition `nc:prop:limit`, with a continuous kernel in place
+  of the indicator in Step 1); `NKLevel.normKneserLevel` (wild case by two explicit families of
+  norms and one exceptional level; (LC) no longer cited); `Loc.regularAE`, `normSetOpen`,
+  `fibrePropsAFin`, `sigmaLocMap` (orbit measures constructed); `HaarOne.haarOneNeZero`;
+  `LemG.fibreMajorant` (Lemma G); `LemX.lemmaX` from `SplitMertens`; `PF.propFExceptional`;
+  `EQS.localBridge`, `rangePos`, `tails`, `nc:lem:integral`(a); `nc:lem:fibre`(a),(b)
+  (`PF.hilbert90`, `fibre_box`); the block sieve `cm:lem:splitsieve` and the uniform lattice count.
+- Reduced: `Adl.nkinfAdelicStep` from `NormClassCount` (index of local norms >= 2 at finite level);
+  `LemR.lemmaR_of_blocks` from (L) `VLower`, `BlockMertens` and (P) `SplitPair`, `Dichotomy`,
+  `CaseII`; `EQS.theoremEQ_of'` from (P) `OneCell` (`nc:prop:onecell`), `IntegralB`
+  (`nc:lem:integral`(b)); `PF.propositionF_of_steps` from (P) `WithinPattern`, `PatternCount`,
+  `PatternAverage`.
+- `Asm.ncMainAt_of_remaining`, `AsmSummary.lean`: inventory of hypotheses (written before the
+  other packages of this round finished; to be updated).
+Paper findings (for v3; no statement wrong): part3.tex proof of `cm:lem:fibreprops`(c), the
+sentence about open images is not a valid reason (correct: N(1+M O) contains 1+4M O by Hensel);
+part4.tex 2866-2869 needs the conductor ideal nonzero; wording points at 841-843, 965, 1125,
+1238-1251; `nc:lem:integral`(a) holds with |G|-1 in place of 2|G|.
