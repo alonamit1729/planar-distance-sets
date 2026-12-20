@@ -476,3 +476,31 @@ cyclotomic quartic fields need the actual class number and regulator (done in Le
 `nc:thm:kappa` can be sharpened to kappa^2 >= 1.42; `nc:lem:oddram` holds for every l; part (c)
 of `nc:lem:twoset` has a shorter proof by Prekopa-Leindler (constant from the integral of
 cosh^{-4}); nonemptiness is not needed in `nc:lem:twoset`.
+
+## Phase 32 (20 Dec, 00:30 to 01:30 UTC): Lean round ten, seven packages of Parts III and IV
+
+Seven workers; full build passes (92,345 lines); axioms clean for every theorem named.
+- Gap (`PartIII/Reg*.lean`, `GapAll.lean`): `gapOther`: kappa_K >= 1.066 for every field other
+  than Q(i), Q(omega), from four literature statements only (Chevalley, xi monotone, zeta_F(2)
+  bound, Dedekind). `nc:thm:packing`, `nc:lem:plus`, `nc:lem:reg`(b) machine-checked.
+- Archimedean side (`PartIV/Arch*.lean`): `signatureAgrees`, `twoSetLorentzian`, `twoSetComplex`,
+  `KneserOne.prod` (the induction step of `nc:thm:NKinf`), `thm_NKinf_level` for every signature.
+  Open: `NKinfAdelicStep` (limit over levels).
+- Finite level (`PartIV/NKLevel*.lean`): `normKneserLevel_of_wild`; split, inert and tamely
+  ramified primes proved; one hypothesis `UnitNormsWild` (ramified primes above 2).
+- Geometry (`PartIV/Geo*.lean`): `balancing`, `boxCount`, `fibreFinite`, `orbitCount`, `step0`
+  proved outright.
+- Norms by type (`PartIV/EQ*.lean`): `lemmaTStep`, Step 3 and the Step 2 deduction of
+  `nc:thm:EQ`, `nc:lem:hasse`(a); open (P): `Step1`, `Step2`, `LocalBridge`.
+- Sieve (`PartIV/Sieve*.lean`): `reductionLemma` outright; `countingBound`, `theoremE` from
+  (L) `SplitMertens`, `WindowsExist` and (P) `LemmaRBalanced`, `FibreMajorant`, `LemmaX`.
+- Fibres (`PartIV/Fib*.lean`): `fibrePropsB`, `sigmaBoxFinite`, `psiContT`, adelic norm map
+  constructed; `propositionN_final`, `propositionF_of` from named (P) hypotheses
+  (`HaarOneNeZero`, `FibrePropsAFin`, `RegularAE`, `NormSetOpen`, `SigmaLocMap`, `PropFTypical`,
+  `PropFExceptional`).
+Paper findings (for v3; no error in a statement): thresholds in the proof of `nc:eq:C4` and in
+Theorem E Steps 3-4 omit conditions (z >= 3, x(R') >= e, z >= P_2; repaired by enlarging x_0);
+line 2351 of part4.tex gives an incomplete reason for measurability of h; cells in Step 3 of
+`nc:thm:EQ` need rho' small and empty intervals allowed; in `nc:lem:reduced`(c) surjectivity
+does not need coprimality to the window. Lean statement issues: `PropNStep` needs `RegularAE`;
+`PropositionF`(ii) uses `ncard` (finiteness separate); `levelFactor` is for the ideal O_K only.
