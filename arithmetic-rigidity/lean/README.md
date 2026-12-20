@@ -175,3 +175,15 @@ Round eight (19 December, 23:30 UTC). **Start with `ArithmeticRigidity/Summary.l
 
 Each file has an ISSUES block recording modelling choices and points where the paper had to be
 made precise.
+
+## Round nine (20 December, 00:30 UTC): Parts III and IV, first packages
+
+| File(s) | Content | State |
+|---|---|---|
+| `PartIII/ClassNumberForm.lean`, `GapCM.lean`, `EulerE.lean`, `GapCMQuadratic.lean`, `GapCMBridge.lean`, `UnitIndexCM.lean`, `GapCMCyclotomic.lean` | CM gap: `cmGap_of_four` | proved from 4 literature statements (`NonCM.ChevalleyAmbiguous`, `NonCM.XiMonotone`, `NonCM.DedekindZetaTwoLe`, `DedekindRamified`) |
+| `PartIII/GapNonCM.lean`, `GapNonCMNumerics.lean`, `GapNonCMSignature.lean`, `GapNonCMUnits.lean` | non-CM gap: `NonCM.nonCMGap_of`, `nonCMGapWeak_of` | literature plus paper steps `RamificationBound`, `PackingRegulator`, `MinkowskiRegulator` as hypotheses |
+| `PartIV/TwoSet.lean` and `TwoSet{Basic,Lorentz,PL,Radial,Complex,Sharp}.lean` | Theorem `nc:lem:twoset`, Proposition `nc:prop:geomean` | proved in full |
+| `PartIV/Setting.lean`, `SettingAdelic.lean`, `SettingStatements.lean`, `SettingMain.lean`, `SettingGauss.lean` | general K/F setting, section statements, `ncMainAt_of_sections'`, `msstar_of_sections` | skeleton proved; the sections are hypotheses |
+
+No `sorry` in these files. Use `PartII.BM.lem_Linf_proved`, not `PartII.NormKneser.lem_Linf_min`
+(the latter still carries the old `sorry`).
