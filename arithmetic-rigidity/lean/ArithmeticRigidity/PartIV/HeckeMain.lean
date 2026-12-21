@@ -53,7 +53,7 @@ Lean statement is a correct statement of (or a direct consequence of) the cited 
 **New.**
 * `Hecke.HeckeMertens k`. True. (i): Landau 1903 (Math. Ann. 56, prime ideal theorem with
   remainder); in this form M. Rosen, *A generalization of Mertens' theorem*, J. Ramanujan Math.
-  Soc. 14 (1999) (theorem and lemma numbers not re-checked against the printed paper).
+  Soc. 14 (1999), Lemma 2.4 (checked against the paper).
   (ii): Hecke 1918/1920 (Math. Z. 1, 357-376; 6, 11-51): `L(s,υ)` entire, non-vanishing on
   `Re s = 1`; the boundedness (indeed convergence) of `∑ υ(𝔓)/N𝔓` then follows from a zero-free
   region with the standard remainder (Landau 1918; Mitsui 1956, *Generalized prime number
