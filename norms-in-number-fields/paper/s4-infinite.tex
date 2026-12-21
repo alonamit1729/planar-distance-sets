@@ -1,0 +1,472 @@
+\section{The norm Kneser inequality at the infinite places}\label{nf:sec:infinite}
+
+At an infinite place $\rho$ of $F$ the norm $\bN_\rho\colon K_\rho\to F_\rho$ is
+$w\mapsto|w|^2$ on $\C$ (Euclidean), $(x,y)\mapsto xy$ on $\R^2$ (Lorentzian) or
+$(z_1,z_2)\mapsto z_1z_2$ on $\C^2$ (complex). The analogue of
+Lemma~\ref{nf:lem:onefactor} is a two-set inequality for the image of a difference set
+under these maps, with Lebesgue measure on both sides. Unlike the finite places, the
+three kinds of infinite places have three different sharp constants, and the extremal
+sets are a disc, a diamond and the set $\{|z_1|+|z_2|\le1\}$; the box
+$\{|x|,|y|\le1\}$ and the bidisc are not extremal. This is the reason why the constant
+$\kappa_K$ of a field that is not CM is attained by diamond-shaped windows and not by
+boxes (Section~\ref{nf:sec:differences}).
+
+\subsection{Two sets at one infinite place: the sharp constants}\label{nc:sub:twoset}
+
+\begin{lemma}[Euclidean place]\label{ds:lem:Linf}
+For nonempty compact sets $W,W'\subset\C$,
+\[
+\Leb\bigl\{|w-w'|^2:\ w\in W,\ w'\in W'\bigr\}\ \ge\ \frac1\pi\,\bigl(\sqrt{|W|}+\sqrt{|W'|}\bigr)^2
+\ \ge\ \frac4\pi\,\sqrt{|W|\,|W'|} .
+\]
+\end{lemma}
+
+\begin{proof}
+The map $w\mapsto|w|^2$ sends the area measure of $\C$ to $\pi$ times Lebesgue measure on
+$[0,\infty)$. Hence for a compact set $Z\subset\C$ the compact set
+$E=\{|w|^2:w\in Z\}$ satisfies $\pi\,\Leb(E)=|\{w:|w|^2\in E\}|\ge|Z|$. Apply this to
+$Z=W-W'$ and use (BM): $|W-W'|^{1/2}\ge|W|^{1/2}+|W'|^{1/2}$.
+\end{proof}
+
+For one set this is the inequality $\vol(\Sq(\cW-\cW))\ge(4/\pi)\vol(\cW)$ for
+$\cW\subset\C$, with equality for discs centred at $0$; in several Euclidean places it is
+Proposition~\ref{qr:prop:BM}.
+
+\begin{theorem}[Two sets]\label{nc:lem:twoset}
+Let $W,W'$ be nonempty compact sets, and let $|\cdot|$ denote Lebesgue measure.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Euclidean.)} If $W,W'\subset\C$, then
+$\Leb\{|w-w'|^2:\ w\in W,\ w'\in W'\}\ge\frac4\pi\min(|W|,|W'|)$.
+\item \textup{(Lorentzian.)} If $W,W'\subset\R^2$, then
+\[
+  \Leb\{(x-x')(y-y'):\ (x,y)\in W,\ (x',y')\in W'\}\ \ge\ \min(|W|,|W'|).
+\]
+\item \textup{(Complex.)} If $W,W'\subset\C^2$, then the planar measure of
+$\{(z_1-z'_1)(z_2-z'_2):\ z\in W,\ z'\in W'\}\subset\C$ is at least
+$\frac6\pi\min(|W|,|W'|)$, where $|W|$, $|W'|$ are four-dimensional volumes.
+\end{enumerate}
+The constants $\frac4\pi$, $1$ and $\frac6\pi$ are best possible: there is equality for
+$W=W'$ equal to the unit disc in \textup{(a)}, to the diamond $\{|x|+|y|\le1\}$ in
+\textup{(b)}, and to the set $\{|z_1|+|z_2|\le1\}$ in \textup{(c)}.
+\end{theorem}
+
+Part (a) is Lemma~\ref{ds:lem:Linf}. Parts (b) and (c) are proved below. In both proofs the image set is unchanged when $W$ and $W'$ are exchanged,
+because $(x-x')(y-y')=(x'-x)(y'-y)$; it is compact, being a continuous image of
+$W\times W'$; and there is nothing to prove unless $|W|>0$ and $|W'|>0$, which we
+assume. We use three elementary lemmas.
+
+\begin{lemma}[Sections]\label{nc:lem:sections}
+Let $W\subset\R^m\times\R^n$ be compact with $|W|>0$, $W_x=\{y:(x,y)\in W\}$ and
+$a(x)=|W_x|$ \textup{(}Lebesgue measure in $\R^n$\textup{)}. Then $a$ is upper
+semicontinuous and vanishes outside a compact set; it attains its maximum $h_a>0$; for
+$0<t\le h_a$ the set $A_t=\{x:a(x)\ge t\}$ is nonempty and compact, and $W_x\ne\emptyset$
+for $x\in A_t$; the function $\alpha(t)=|A_t|$ is nonincreasing on $(0,h_a]$; and
+$|W|=\int_0^{h_a}\alpha(t)\,dt$.
+\end{lemma}
+
+\begin{proof}
+Let $x_j\to x$ and let $O\supseteq W_x$ be open. By compactness of $W$, $W_{x_j}\subseteq O$
+for large $j$; so $\limsup a(x_j)\le|O|$, and the infimum over $O$ is $a(x)$. Hence $a$ is
+upper semicontinuous; it vanishes outside the projection of $W$, so it attains its
+maximum, and the sets $A_t$, $t>0$, are closed and bounded. By Fubini's theorem
+$|W|=\int a(x)\,dx=\int_0^\infty|\{a\ge t\}|\,dt$, and $\{a\ge t\}$ is empty for $t>h_a$;
+as $|W|>0$, $h_a>0$.
+\end{proof}
+
+\begin{lemma}\label{nc:lem:line}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $A,B\subset\R$ are nonempty and compact, then $|A+B|\ge|A|+|B|$.
+\item Let $E,E'\subset\R$ be nonempty measurable sets and $D\ge0$ such that
+$|\vartheta-\vartheta'|\le D$ for all $\vartheta\in E$, $\vartheta'\in E'$. Then
+$|E|+|E'|\le2D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $A+B$ contains $A+\min B$ and $\max A+B$, which meet in the single point
+$\max A+\min B$. (ii) $E'$ is bounded; let $m=\inf E'$ and $m'=\sup E'$. Then
+$E\subseteq[m'-D,\,m+D]$, an interval of length $2D-(m'-m)$, and $E'\subseteq[m,m']$.
+\end{proof}
+
+\begin{lemma}\label{nc:lem:hyp}
+For $x>0$: $x<\sinh x$ and
+$3(x\cosh x-\sinh x)<\sinh^3x\le\sinh^3x\,\cosh2x$.
+\end{lemma}
+
+\begin{proof}
+The first inequality is clear from the power series. For the second,
+\[
+  3(x\cosh x-\sinh x)=\sum_{n\ge1}3\Bigl(\frac1{(2n)!}-\frac1{(2n+1)!}\Bigr)x^{2n+1}
+  =\sum_{n\ge1}\frac{6n}{(2n+1)!}\,x^{2n+1},
+\]
+and, since $\sinh^3x=\frac14(\sinh3x-3\sinh x)$,
+\[
+  \sinh^3x=\sum_{n\ge1}\frac{3^{2n+1}-3}{4}\cdot\frac{x^{2n+1}}{(2n+1)!}
+\]
+(the term $n=0$ vanishes). Now $24n+3\le3^{2n+1}$ for $n\ge1$: there is equality for
+$n=1$, and if it holds for $n$ then $3^{2n+3}\ge9(24n+3)>24(n+1)+3$. So the coefficients
+of the first series are at most those of the second, with strict inequality for
+$n\ge2$. Finally $\cosh2x\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nc:lem:twoset}\textup{(b)}]
+Let $M$ be the measure of the image set $I=\{(x-x')(y-y')\}$. Apply
+Lemma~\ref{nc:lem:sections} to $W$ and to $W'$ with $m=n=1$ (sections over the first
+coordinate): we get $a$, $h_a$, $A_t$, $\alpha$ for $W$ and $b$, $h_b$, $B_u$, $\beta$ for
+$W'$. Exchanging $W$ and $W'$ if necessary we assume $h_a\le h_b$, and put
+$\lambda=h_a/h_b\in(0,1]$.
+
+\emph{Step 1.} Let $x,x'$ be such that $W_x$ and $W'_{x'}$ are not empty. Then $I$
+contains $(x-x')\,(W_x-W'_{x'})$, and $|W_x-W'_{x'}|\ge a(x)+b(x')$ by
+Lemma~\ref{nc:lem:line}(i). So
+\[
+   |x-x'|\,\bigl(a(x)+b(x')\bigr)\le M .
+\]
+
+\emph{Step 2.} Let $0<t\le h_a$ and $0<u\le h_b$. For $x\in A_t$ and $x'\in B_u$, Step~1
+gives $|x-x'|\le M/(t+u)$. By Lemma~\ref{nc:lem:line}(ii), applied to the nonempty sets
+$A_t$ and $B_u$,
+\begin{equation}\label{nc:eq:Lor1}
+   \alpha(t)+\beta(u)\ \le\ \frac{2M}{t+u}\qquad(0<t\le h_a,\ 0<u\le h_b).
+\end{equation}
+
+\emph{Step 3.} For $t\in(0,h_a)$ let $u(t)=h_b(1-t/h_a)\in(0,h_b)$. Then
+$t+u(t)=h_b-t(1-\lambda)/\lambda$, and by Lemma~\ref{nc:lem:sections} and the substitution
+$u=u(t)$, $du=-dt/\lambda$,
+\[
+  \int_0^{h_a}\alpha(t)\,dt=|W|,\qquad
+  \int_0^{h_a}\beta(u(t))\,dt=\lambda\int_0^{h_b}\beta(u)\,du=\lambda|W'| .
+\]
+Integrating \eqref{nc:eq:Lor1} along $u=u(t)$,
+\[
+  |W|+\lambda|W'|\ \le\ 2M\int_0^{h_a}\frac{dt}{h_b-t(1-\lambda)/\lambda}
+  =\begin{cases}2M\,\dfrac{\lambda\log(1/\lambda)}{1-\lambda}&(\lambda<1),\\[2mm]
+  2M&(\lambda=1);\end{cases}
+\]
+for $\lambda<1$ the integral is
+$\frac\lambda{1-\lambda}\log\frac{h_b}{h_b-h_a(1-\lambda)/\lambda}$ and
+$h_b-h_a(1-\lambda)/\lambda=\lambda h_b$. The left side is at least
+$(1+\lambda)\min(|W|,|W'|)$. For $\lambda=1$ this gives $\min(|W|,|W'|)\le M$. For
+$\lambda<1$ put $x=\log(1/\lambda)>0$; then
+\[
+  \min(|W|,|W'|)\ \le\ M\,\frac{2\lambda\log(1/\lambda)}{1-\lambda^2}
+  =M\,\frac{2x}{e^{x}-e^{-x}}=M\,\frac{x}{\sinh x}\ <\ M
+\]
+by Lemma~\ref{nc:lem:hyp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nc:lem:twoset}\textup{(c)}]
+Let $M$ be the planar measure of the image set $I=\{(z_1-z_1')(z_2-z_2')\}$ and
+\[
+   c=\sqrt{\pi M}.
+\]
+Apply Lemma~\ref{nc:lem:sections} with $m=n=2$ (sections over the first coordinate
+$z_1\in\C$; $a(z)$ is the planar measure of $W_z=\{z_2:(z,z_2)\in W\}$): we get $a$,
+$h_a$, $A_t$, $\alpha$ for $W$ and $b$, $h_b$, $B_u$, $\beta$ for $W'$. Here $A_t$,
+$B_u$ are subsets of $\C$ and $\alpha$, $\beta$ are planar measures.
+
+\emph{Step 1 \textup{(}Brunn--Minkowski in the fibre\textup{)}.} Let $z,z'\in\C$ be such
+that $W_z$ and $W'_{z'}$ are not empty. Then $I$ contains $(z-z')\,(W_z-W'_{z'})$, of
+planar measure $|z-z'|^2\,|W_z-W'_{z'}|$, and by (BM) in $\R^2$,
+$|W_z-W'_{z'}|\ge\bigl(\sqrt{a(z)}+\sqrt{b(z')}\bigr)^2$. So
+\[
+   |z-z'|\,\bigl(\sqrt{a(z)}+\sqrt{b(z')}\bigr)\le\sqrt M .
+\]
+
+\emph{Step 2 \textup{(}Brunn--Minkowski in the base\textup{)}.} Let $0<t\le h_a$ and
+$0<u\le h_b$. By Step~1 the compact set $A_t-B_u$ lies in the closed disc of radius
+$\sqrt M/(\sqrt t+\sqrt u)$ about $0$, and by (BM)
+$|A_t-B_u|^{1/2}\ge\alpha(t)^{1/2}+\beta(u)^{1/2}$. Hence
+\begin{equation}\label{nc:eq:cx1}
+  \bigl(\sqrt{\alpha(t)}+\sqrt{\beta(u)}\bigr)\bigl(\sqrt t+\sqrt u\bigr)\ \le\ c
+  \qquad(0<t\le h_a,\ 0<u\le h_b).
+\end{equation}
+
+\emph{Step 3 \textup{(}a planar picture\textup{)}.} Let
+\[
+  G_a=\bigl\{(x,y)\in\R^2:\ 0<y\le\sqrt{h_a},\ 0\le x\le\sqrt{\alpha(y^2)}\bigr\},
+\]
+and define $G_b$ in the same way from $\beta$ and $h_b$. These are Borel sets, because
+$\alpha$ and $\beta$ are monotone. Since $\alpha(y^2)=\int_0^{\sqrt{\alpha(y^2)}}2x\,dx$,
+the substitution $t=y^2$ in Lemma~\ref{nc:lem:sections} gives
+\begin{equation}\label{nc:eq:cx2}
+  |W|=\int_0^{h_a}\alpha(t)\,dt=\int_{G_a}4xy\,dx\,dy,\qquad
+  |W'|=\int_{G_b}4xy\,dx\,dy .
+\end{equation}
+By \eqref{nc:eq:cx1} with $t=y^2$, $u=y'^2$,
+\begin{equation}\label{nc:eq:cx3}
+  (x+x')(y+y')\le c\qquad\text{for all }(x,y)\in G_a,\ (x',y')\in G_b .
+\end{equation}
+The sets $G_a$ and $G_b$ are star-shaped about the origin: if $(x,y)\in G_a$ and
+$0<\theta\le1$, then $(\theta x,\theta y)\in G_a$, because $\alpha$ is nonincreasing and
+so $\theta x\le x\le\sqrt{\alpha(y^2)}\le\sqrt{\alpha(\theta^2y^2)}$. (For $W=\{|z_1|+|z_2|\le1\}$ the set $G_a$ is, up to a null set, the triangle $x,y\ge0$, $x+y\le\sqrt\pi$.)
+
+\emph{Step 4 \textup{(}hyperbolic coordinates\textup{)}.} The map
+$(q,\vartheta)\mapsto(x,y)=(qe^{-\vartheta/2},\,qe^{\vartheta/2})$ is a diffeomorphism of
+$(0,\infty)\times\R$ onto the open quadrant $\{x>0,\ y>0\}$, with
+$dx\,dy=q\,dq\,d\vartheta$ and $xy=q^2$. For $q>0$ let
+\[
+  E_q=\{\vartheta\in\R:\ (qe^{-\vartheta/2},qe^{\vartheta/2})\in G_a\},\qquad
+  \eps_a(q)=|E_q|,
+\]
+and define $E'_q$ and $\eps_b(q)$ in the same way from $G_b$. The part of $G_a$ on the
+line $x=0$ is a null set, so by \eqref{nc:eq:cx2}
+\begin{equation}\label{nc:eq:cx4}
+  |W|=\int_0^\infty4q^3\,\eps_a(q)\,dq,\qquad|W'|=\int_0^\infty4q^3\,\eps_b(q)\,dq .
+\end{equation}
+Let $\vartheta\in E_q$ and $\vartheta'\in E'_{q'}$, with corresponding points
+$(x,y)\in G_a$ and $(x',y')\in G_b$. Then
+\[
+  (x+x')(y+y')=q^2+q'^2+qq'\bigl(e^{(\vartheta'-\vartheta)/2}+e^{(\vartheta-\vartheta')/2}\bigr)
+  =q^2+q'^2+2qq'\cosh\frac{\vartheta-\vartheta'}2 ,
+\]
+and this is at most $c$ by \eqref{nc:eq:cx3}. As $\cosh\ge1$ it follows that
+$(q+q')^2\le c$, and that
+\[
+  |\vartheta-\vartheta'|\ \le\ D(q,q'):=2\operatorname{arcosh}\frac{c-q^2-q'^2}{2qq'} .
+\]
+By Lemma~\ref{nc:lem:line}(ii),
+\begin{equation}\label{nc:eq:cx5}
+  \eps_a(q)+\eps_b(q')\ \le\ 2D(q,q')\qquad\text{whenever }E_q\ne\emptyset\text{ and }
+  E'_{q'}\ne\emptyset .
+\end{equation}
+Let $q_a=\sup\{q>0:E_q\ne\emptyset\}$ and $q_b=\sup\{q>0:E'_q\ne\emptyset\}$. Both are
+positive, because $|W|,|W'|>0$ in \eqref{nc:eq:cx4}. Because $G_a$ is star-shaped,
+$E_{\theta q}\supseteq E_q$ for $0<\theta\le1$; so $E_q\ne\emptyset$ for every $q<q_a$, and
+likewise $E'_{q'}\ne\emptyset$ for every $q'<q_b$. For such $q,q'$ we saw
+$q+q'\le\sqrt c$; hence
+\begin{equation}\label{nc:eq:cx6}
+   q_a+q_b\le\sqrt c .
+\end{equation}
+
+\emph{Step 5 \textup{(}pairing\textup{)}.} Exchanging $W$ and $W'$ if necessary we assume
+$q_b\le q_a$, and put $\kappa=q_b/q_a\in(0,1]$. For $q\in(0,q_a)$ we have $\kappa q<q_b$,
+so \eqref{nc:eq:cx5} applies to the pair $(q,\kappa q)$:
+\[
+  \eps_a(q)+\eps_b(\kappa q)\ \le\ 2D(q,\kappa q)
+  =4\operatorname{arcosh}\frac{c-(1+\kappa^2)q^2}{2\kappa q^2}.
+\]
+By \eqref{nc:eq:cx4}, since $\eps_a$ vanishes beyond $q_a$ and $\eps_b$ beyond $q_b=\kappa q_a$,
+\[
+  \int_0^{q_a}4q^3\eps_a(q)\,dq=|W|,\qquad
+  \int_0^{q_a}4q^3\eps_b(\kappa q)\,dq=\kappa^{-4}\int_0^{q_b}4q'^3\eps_b(q')\,dq'
+  =\kappa^{-4}|W'| .
+\]
+By \eqref{nc:eq:cx6}, $q_a\le\sqrt c/(1+\kappa)$, and the argument of $\operatorname{arcosh}$
+above is at least $1$ exactly for $q\le\sqrt c/(1+\kappa)$. So, substituting $q=\sqrt c\,\varsigma$,
+\begin{equation}\label{nc:eq:cx7}
+  |W|+\kappa^{-4}|W'|\ \le\ \int_0^{\sqrt c/(1+\kappa)}16q^3
+  \operatorname{arcosh}\frac{c-(1+\kappa^2)q^2}{2\kappa q^2}\,dq=c^2\,I(\kappa),
+\end{equation}
+where
+\[
+  I(\kappa)=\int_0^{1/(1+\kappa)}16\,\varsigma^3
+  \operatorname{arcosh}\frac{1-(1+\kappa^2)\varsigma^2}{2\kappa\varsigma^2}\,d\varsigma .
+\]
+
+\emph{Step 6 \textup{(}the integral\textup{)}.} Put $p_\pm=(1\pm\kappa)^2$, $w=\varsigma^2$
+and $h(w)=(1/w-1-\kappa^2)/2\kappa$, so that
+$I(\kappa)=\int_0^{1/p_+}8w\operatorname{arcosh}h(w)\,dw$. We have $h(1/p_+)=1$,
+\begin{align*}
+  h(w)^2-1&=\frac{(1/w-p_+)(1/w-p_-)}{4\kappa^2}=\frac{(1-p_+w)(1-p_-w)}{4\kappa^2w^2},\\
+  \frac{d}{dw}\operatorname{arcosh}h(w)&=\frac{h'(w)}{\sqrt{h(w)^2-1}}
+  =-\frac1{w\sqrt{(1-p_+w)(1-p_-w)}}\qquad\Bigl(h'(w)=-\frac1{2\kappa w^2}\Bigr),
+\end{align*}
+and $w^2\operatorname{arcosh}h(w)\to0$ as $w\to0$. Integrating by parts,
+\[
+  I(\kappa)=4\int_0^{1/p_+}\frac{w\,dw}{\sqrt{Q(w)}},\qquad
+  Q(w)=(1-p_+w)(1-p_-w)=1-2(1+\kappa^2)\,w+(1-\kappa^2)^2w^2 .
+\]
+\emph{Case $\kappa=1$.} Then $Q(w)=1-4w$, and with $m=\sqrt{1-4w}$:
+$I(1)=4\int_0^1\frac{1-m^2}4\cdot\frac12\,dm=\frac13$. By \eqref{nc:eq:cx7},
+$2\min(|W|,|W'|)\le|W|+|W'|\le c^2/3$.
+
+\noindent\emph{Case $\kappa<1$.} Let $x=\log(1/\kappa)>0$, $\mathsf A=(1-\kappa^2)^2$ and
+$\mathsf B=1+\kappa^2$, so $Q(w)=\mathsf Aw^2-2\mathsf Bw+1$. Since
+$\frac{d}{dw}\sqrt Q=(\mathsf Aw-\mathsf B)/\sqrt Q$,
+\[
+  \frac w{\sqrt Q}=\frac1{\mathsf A}\,\frac{d}{dw}\sqrt Q+\frac{\mathsf B}{\mathsf A}\cdot
+  \frac1{\sqrt Q},\qquad
+  \frac{d}{dw}\log\bigl(\mathsf B-\mathsf Aw-\sqrt{\mathsf A\,Q(w)}\bigr)
+  =\frac{\sqrt{\mathsf A}}{\sqrt{Q(w)}}
+\]
+on $[0,1/p_+)$; the logarithm is defined because
+$(\mathsf B-\mathsf Aw)^2-\mathsf AQ(w)=\mathsf B^2-\mathsf A=4\kappa^2>0$ and
+$\mathsf B-\mathsf Aw\ge\mathsf B-\mathsf A/p_+=1+\kappa^2-(1-\kappa)^2=2\kappa>0$ there.
+At the ends: $Q(0)=1$ and $\mathsf B-\sqrt{\mathsf A}=2\kappa^2$; $Q(1/p_+)=0$ and
+$\mathsf B-\mathsf A/p_+=2\kappa$. Hence
+\[
+  \int_0^{1/p_+}\frac{dw}{\sqrt Q}=\frac1{\sqrt{\mathsf A}}\log\frac{2\kappa}{2\kappa^2}
+  =\frac{x}{1-\kappa^2},\qquad
+  I(\kappa)=4\Bigl(-\frac1{\mathsf A}+\frac{\mathsf B}{\mathsf A}\cdot\frac x{1-\kappa^2}\Bigr)
+  =\frac{4\bigl[(1+\kappa^2)x-(1-\kappa^2)\bigr]}{(1-\kappa^2)^3} .
+\]
+With $\kappa=e^{-x}$: $1-\kappa^2=2e^{-x}\sinh x$, $1+\kappa^2=2e^{-x}\cosh x$ and
+$1+\kappa^{-4}=2e^{2x}\cosh2x$, so
+\[
+  I(\kappa)=\frac{e^{2x}(x\cosh x-\sinh x)}{\sinh^3x},\qquad
+  \frac{I(\kappa)}{1+\kappa^{-4}}=\frac{x\cosh x-\sinh x}{2\sinh^3x\,\cosh2x}\ <\ \frac16
+\]
+by Lemma~\ref{nc:lem:hyp}. By \eqref{nc:eq:cx7},
+$(1+\kappa^{-4})\min(|W|,|W'|)\le|W|+\kappa^{-4}|W'|\le c^2I(\kappa)$.
+
+In both cases $\min(|W|,|W'|)\le c^2/6=\pi M/6$, which is the claim.
+\end{proof}
+
+\begin{proof}[Proof that the constants are best possible]
+(a) The unit disc has area $\pi$, and the squared distances between its points fill
+$[0,4]$. (b) The diamond $\{|x|+|y|\le1\}\subset\R^2$ has area $2$; its difference set is
+$\{|x|+|y|\le2\}$, on which $|xy|\le1$, and the image is $[-1,1]$, of measure $2$. (c)
+The set $\{|z_1|+|z_2|\le1\}\subset\C^2$ has volume
+$\int_{|z_1|\le1}\pi(1-|z_1|)^2\,d^2z_1=\pi^2/6$; its difference set is
+$\{|z_1|+|z_2|\le2\}$, and the image is the closed unit disc, of area
+$\pi=\frac6\pi\cdot\frac{\pi^2}6$.
+\end{proof}
+
+\begin{remark}\label{nc:rem:twoset}
+(1) For comparison, squares $[-1,1]^2$ and bidiscs give the ratios $2$ and $16/\pi$, the
+Euclidean disc in $\R^2$ gives $4/\pi$ in \textup{(b)}, and the unit ball of $\C^2$ gives
+$8/\pi$ in \textup{(c)}. (2) Both proofs use only pairs of sections. In \textup{(b)} the
+problem for arbitrary compact sets is reduced to the inequality \eqref{nc:eq:Lor1} for the
+two distribution functions, and in \textup{(c)} to \eqref{nc:eq:cx3} for two star-shaped
+plane sets; this is why the diamond is extremal among all compact sets, convex or not.
+(3) The hyperbolic coordinates of Step~4 give a second proof of \textup{(b)} (with
+$|W|=\int_{G}dx\,dy$ and the weight $q$ in place of $4q^3$); we do not write it out.
+(4) The inequalities are stated with $\min(|W|,|W'|)$, which is the form that
+Theorem~\ref{nc:thm:NKinf} needs. They also hold with $\sqrt{|W|\,|W'|}$; see
+Proposition~\ref{nc:prop:geomean}.
+\end{remark}
+
+\begin{proposition}[Geometric mean form]\label{nc:prop:geomean}
+Let $W,W'$ be nonempty compact sets as in Theorem~\ref{nc:lem:twoset}. Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $W,W'\subset\C$, then
+$\Leb\{|w-w'|^2:\ w\in W,\ w'\in W'\}\ge\frac4\pi\sqrt{|W|\,|W'|}$;
+\item if $W,W'\subset\R^2$, then
+$\Leb\{(x-x')(y-y'):\ (x,y)\in W,\ (x',y')\in W'\}\ge\sqrt{|W|\,|W'|}$;
+\item if $W,W'\subset\C^2$, then the planar measure of
+$\{(z_1-z'_1)(z_2-z'_2):\ z\in W,\ z'\in W'\}$ is at least $\frac6\pi\sqrt{|W|\,|W'|}$.
+\end{enumerate}
+The constants are best possible, by the examples of Theorem~\ref{nc:lem:twoset}, in which
+$W=W'$.
+\end{proposition}
+
+Parts (b) and (c) are due to the referee report \cite{chatgpt-report}, which observed that the proofs of
+Theorem~\ref{nc:lem:twoset}(b), (c) give them if the weighted sum of the two measures is
+kept until the last step. Since $\min(|W|,|W'|)\le\sqrt{|W|\,|W'|}$, the proposition
+contains Theorem~\ref{nc:lem:twoset}. It concerns the local inequalities only: a theorem on
+the norms of the differences between two different dense subsets of a box would need its own
+transfer argument, which we do not give.
+
+\begin{proof}
+We may assume $|W|>0$ and $|W'|>0$, and we write $A=|W|$, $B=|W'|$. Both sides of each
+inequality are unchanged when $W$ and $W'$ are exchanged.
+
+(a) By Lemma~\ref{ds:lem:Linf} the measure is at least
+$\frac1\pi(\sqrt A+\sqrt B)^2\ge\frac4\pi\sqrt{AB}$.
+
+(b) We use the notation of the proof of Theorem~\ref{nc:lem:twoset}(b), with $h_a\le h_b$
+and $\lambda=h_a/h_b$. Step~3 of that proof gives $A+\lambda B\le2M$ if $\lambda=1$, and
+\[
+   A+\lambda B\ \le\ 2M\,\frac{\lambda x}{1-\lambda}\qquad(\lambda=e^{-x}<1,\ x>0).
+\]
+By the inequality of arithmetic and geometric means, $A+\lambda B\ge2\sqrt{\lambda AB}$. For
+$\lambda=1$ this gives $\sqrt{AB}\le M$. For $\lambda<1$ it gives
+\[
+   \sqrt{AB}\ \le\ M\,\frac{x\sqrt\lambda}{1-\lambda}=M\,\frac{x}{e^{x/2}-e^{-x/2}}
+   =M\,\frac{x/2}{\sinh(x/2)}\ <\ M
+\]
+by Lemma~\ref{nc:lem:hyp}.
+
+(c) We use the notation of the proof of Theorem~\ref{nc:lem:twoset}(c), with $q_b\le q_a$,
+$\kappa=q_b/q_a$ and $c^2=\pi M$. By \eqref{nc:eq:cx7}, $A+\kappa^{-4}B\le c^2I(\kappa)$, and
+$A+\kappa^{-4}B\ge2\kappa^{-2}\sqrt{AB}$. For $\kappa=1$ we have $I(1)=\frac13$, so
+$2\sqrt{AB}\le\pi M/3$. For $\kappa=e^{-x}<1$ the value of $I(\kappa)$ found in Step~6 gives
+\[
+   2e^{2x}\sqrt{AB}\ \le\ \pi M\,\frac{e^{2x}(x\cosh x-\sinh x)}{\sinh^3x},\qquad
+   \sqrt{AB}\ \le\ \frac{\pi M}2\cdot\frac{x\cosh x-\sinh x}{\sinh^3x}\ <\ \frac{\pi M}6
+\]
+by Lemma~\ref{nc:lem:hyp}. In both cases $M\ge\frac6\pi\sqrt{AB}$.
+\end{proof}
+
+\subsection{The inequality}
+
+We combine the infinite places with the finite places of Section~\ref{nf:sec:local}.
+For an integer $M\ge1$ we use the compact groups $\ha_M$ and $\hnM$, the norm
+$N\colon\ha_M\to\hnM$ and the measure $\sn_M$ of Section~\ref{nf:sub:localnotation}.
+
+For a place $\rho\mid\infty$ of $F$ let $K_\rho=K\otimes_FF_\rho$ ($\C$, $\R^2$ or $\C^2$)
+and $\bN_\rho\colon K_\rho\to F_\rho$ the corresponding coordinate of $\bN$. For a set
+$P$ of infinite places of $F$ let $K_P=\prod_{\rho\in P}K_\rho$,
+$F_P=\prod_{\rho\in P}F_\rho$, both with Lebesgue measure, and let $e_P,l_P,s_P$ be the
+numbers of Euclidean, Lorentzian and complex places in $P$. A set $X\subseteq K_P\times\ha_M$
+is \emph{of level $M$ with compact windows} if
+$X=\bigcup_{a\in\fa/M\fa}W_a\times(a+M\ha_M)$ with compact $W_a\subseteq K_P$. On
+$K_P\times\ha_M$ we use $m=\Leb\times\mathrm{Haar}$ and the map
+$\bN(w,x)=((\bN_\rho(w_\rho))_{\rho\in P},N(x))\in F_P\times\hnM$.
+
+\begin{theorem}[Norm Kneser inequality with places of all kinds]\label{nc:thm:NKinf}
+Let $P$ be a set of infinite places of $F$ and let $X\subseteq K_P\times\ha_M$ be
+nonempty, of level $M$ with compact windows. Then $\bN(X-X)$ is compact and
+\[
+  (\Leb_{F_P}\times\sn_M)\bigl(\bN(X-X)\bigr)\ \ge\
+  \Bigl(\frac4\pi\Bigr)^{e_P}\Bigl(\frac6\pi\Bigr)^{s_P}\ m(X).
+\]
+For $P$ the set of all infinite places the constant is
+\[
+  c_\infty:=\Bigl(\frac4\pi\Bigr)^{e}\Bigl(\frac6\pi\Bigr)^{s}
+\]
+\textup{(}the factor at a Lorentzian place is $1$\textup{)}.
+\end{theorem}
+
+\begin{proof}
+We add one place of $F$ at a time. Compactness is clear. For $P=\emptyset$ the statement is Theorem~\ref{cm:thm:NK}.
+Let $P=P'\cup\{\rho\}$, $Y=K_{P'}\times\ha_M$ with its map $\bN_1$ and measure $m_1$, and
+let $c_\rho\in\{\frac4\pi,1,\frac6\pi\}$ be the constant of
+Theorem~\ref{nc:lem:twoset} for the kind of $\rho$. For $y=(w',a)\in Y$ let
+$X_y=\{w\in K_\rho:(w',w)\in W_a\}$, a compact subset of $K_\rho$ that depends on $w'$ and
+on $a$ modulo $M$. For $\tau>0$ let
+\[
+  A_\tau=\{y\in Y:\ |X_y|\ge\tau\}=\bigcup_{a\in\fa/M\fa}W^\tau_a\times(a+M\ha_M),\qquad
+  W^\tau_a=\{w'\in K_{P'}:\ |(W_a)_{w'}|\ge\tau\}.
+\]
+For a compact set $W_a$ the function $w'\mapsto|(W_a)_{w'}|$ is upper semicontinuous, so
+$W^\tau_a$ is compact, and $A_\tau$ is of level $M$ with compact windows. The section of
+$\bN(X-X)$ over a point $s\in F_{P'}\times\hnM$ contains
+$\{\bN_\rho(w-w''):\ w\in X_y,\ w''\in X_{y'}\}$ for every pair $y,y'\in Y$ with
+$\bN_1(y-y')=s$ and $X_y,X_{y'}\ne\emptyset$; by Theorem~\ref{nc:lem:twoset} this set has
+measure at least $c_\rho\min(|X_y|,|X_{y'}|)$. Hence the section over $s$ has measure at
+least $c_\rho\,h(s)$, where $h(s)=\sup\{\tau>0:\ s\in\bN_1(A_\tau-A_\tau)\}$ ($h(s)=0$ if
+there is no such $\tau$). The sets $\bN_1(A_\tau-A_\tau)$ are compact and decrease as
+$\tau$ increases, so $h$ is measurable and
+$\{h\ge\tau\}\supseteq\bN_1(A_\tau-A_\tau)$. By Fubini's theorem, the layer cake formula
+and the induction hypothesis for the nonempty sets among the $A_\tau$,
+\[
+  (\Leb_{F_P}\times\sn_M)\bigl(\bN(X-X)\bigr)\ge c_\rho\int_0^\infty
+  (\Leb_{F_{P'}}\times\sn_M)\bigl(\bN_1(A_\tau-A_\tau)\bigr)\,d\tau\ge
+  c_\rho\,c_{P'}\int_0^\infty m_1(A_\tau)\,d\tau ,
+\]
+with $c_{P'}$ the constant for $P'$, and
+$\int_0^\infty m_1(A_\tau)\,d\tau=\int_Y|X_y|\,dm_1(y)=m(X)$.
+\end{proof}
+
+
+\begin{remark}[Extremal sets and equality]\label{nf:rem:NKinfequality}
+(1) The constant $c_\infty$ is attained: for $X=\mathsf D\times\ha_M$, where
+$\mathsf D\subset\KR$ is the product of unit discs at the Euclidean places, diamonds
+$\{|x|+|y|\le1\}$ at the Lorentzian places and sets $\{|z_1|+|z_2|\le1\}$ at the
+complex places, both sides equal $c_\infty\,m(X)$; this is the computation of
+Theorem~\ref{nc:lem:twoset} at each place, since $\bN(2\mathsf D)$ is the product of
+$[0,4]$, $[-1,1]$ and the unit disc over the three kinds of places
+(Section~\ref{nf:sec:differences}). For a CM field the box $\sB(R)\times\ha_M$ itself is
+extremal.
+(2) When $P$ consists of Euclidean places only and $F=\Q$, so that $K$ is an imaginary
+quadratic field and $X\subseteq\C\times\ha_M$, the cases of equality are known:
+$X$ is extremal if and only if $X=\Delta\times U$ with $\Delta$ a closed disc and $U$ a
+coset of an open subgroup of $\ha_M$ of the form of
+Theorem~\ref{ds:thm:astraB}(a) \cite{astra}. The proof combines Step~4 of the proof of
+Theorem~\ref{ds:thm:astraB} with the case of equality of the Brunn--Minkowski inequality
+for measurable sets \cite{figalli-jerison}; we do not reproduce it. We do not classify the
+cases of equality at Lorentzian and complex places, nor the extremal sets in
+Theorem~\ref{nc:thm:NKinf} for fields of higher degree.
+\end{remark}

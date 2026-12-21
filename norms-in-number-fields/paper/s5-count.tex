@@ -1,0 +1,759 @@
+\section{Relative norms in boxes}\label{nc:sec:EQ}\label{nf:sec:count}
+
+This section counts the relative norms of the elements of a fractional ideal $\fa$ of
+$K$ that lie in a large box of $\FR$, with prescribed signs at the Lorentzian places,
+arguments at the complex places, and residue classes at finitely many primes. The answer
+is a proportion $\beta_K/\sqrt{\log x}$ of the points of the lattice $\fn_0=N_{K/F}\fa$,
+distributed in residue classes according to the measure $\sn_M$ of
+Definition~\ref{cm:def:local} and independently of signs and arguments. The proof uses
+(H) for $F$ and for class characters of $K$, (D), (N), (P), (SW), (WA), and nothing else.
+For CM fields the statement and a proof along the same lines are in
+\cite[Theorems~4.1 and~4.23]{amit-ar}; the proof below, which treats all signatures at
+once, is that of \cite[Section~31]{amit-ar}, with the cone of totally positive elements
+replaced by a compact group that remembers signs and arguments.
+
+\subsection{Statement}
+
+\paragraph{Cells.} A \emph{cell} is a product $\cD=\prod_\rho\cD_\rho\subset\FR$ where
+$\cD_\rho$ is a bounded interval contained in $(0,\infty)$ if $\rho$ is Euclidean; a
+bounded interval contained in $(0,\infty)$ or in $(-\infty,0)$ if $\rho$ is Lorentzian;
+and a polar rectangle $\{v\in\C:\ r_1<|v|\le r_2,\ \alpha_1<\arg v\le\alpha_2\}$ with
+$0\le r_1<r_2$, $\alpha_1<\alpha_2\le\alpha_1+2\pi$, if $\rho$ is complex. Intervals may
+be open, closed or half-open. For $c\in\R_{>0}^{e+l+s}$ the set
+$c\,\cD=\{(c_\rho t_\rho)_\rho:t\in\cD\}$ is again a cell.
+
+\begin{theorem}[Norms by type]\label{nc:thm:EQ}
+Let $K$, $\fa$ be as in Section~\ref{nc:sub:setting}, $M\ge1$, $\Omega\subseteq\hnM$ compact
+and open, and $\cD$ a cell. As $x=x(R)\to\infty$, uniformly over balanced radii $R$,
+\[
+  \#\{\nu\in\cN_\fa:\ t_R(\nu)\in\cD,\ \nu\in\Omega\}
+  =\bigl(\sn_M(\Omega)\,\Leb(\cD)+o(1)\bigr)\,\frac{\beta_K}{\covol(\fn_0)}\,
+  \frac{x}{\sqrt{\log x}} .
+\]
+The same holds with $\cN_\fa$ replaced by $N(K^\times)\cap\fn_0$.
+\end{theorem}
+
+Since $t_R(\nu)\in\cD$ means $\nu\in X\cD$ with
+$X=(X_\rho(R))_\rho$, a set of volume $\Leb(\cD)\,x$, the theorem says: among the points
+of the lattice $\fn_0$ in a large cell, a proportion $\beta_K/\sqrt{\log x}$ are norms
+of elements of $\fa$, and these are distributed in $\hnM$ according to $\sn_M$,
+independently of signs and arguments at the infinite places.
+
+\subsection{Coordinates}
+
+Let $|\mathrm N t|=\prod_\rho|t_\rho|^{n_\rho}$ for $t\in\FR$,
+$F^1_\R=\{t\in\FR^\times:|\mathrm Nt|=1\}$, so that $\FR^\times=F^1_\R\times\R_{>0}$ by
+$t=|\mathrm Nt|^{1/g}\,t^1$ ($\R_{>0}$ embedded diagonally). By Dirichlet's unit theorem
+$U$ is a discrete subgroup of $F^1_\R$ with compact quotient
+\[
+   \T_F=F^1_\R/U ,
+\]
+a compact abelian group, in general not connected. Its characters are the continuous
+characters of $\FR^\times$ that are trivial on $U$ and on $\R_{>0}$. For a real place
+$\rho$ let $\sgn_\rho(t)=\sgn(t_\rho)$, and $\sgn_E=\prod_{\rho\ \text{Euclidean}}\sgn_\rho$.
+There is $C_F$ such that for every $A\ge1$ and every coset $\vartheta\in\T_F$
+\begin{equation}\label{nc:eq:cosetcount}
+  \#\{t\in\vartheta:\ |t_\rho|\le A\ \text{for all }\rho\}\le C_F(1+\log A)^{e+l+s-1},
+\end{equation}
+because $t\mapsto(\log|t_\rho|)_\rho$ maps $\vartheta$, with fibres of cardinality
+$|\mu_F|$, into a translate of a lattice in the hyperplane $\sum n_\rho a_\rho=0$, and the
+part of that hyperplane with all $a_\rho\le\log A$ is a simplex of diameter $O(1+\log A)$.
+
+Let $I_F$ be the group of fractional ideals of $F$, $\cC$ the ideal class of
+$\fn_0^{-1}$. For an integral ideal $\fm\in\cC$ the ideal $\fm\fn_0$ is principal,
+$\fm\fn_0=(\nu)$ with $\nu$ unique up to $U$; put
+$\theta(\fm)=\nu^1U\in\T_F$. The nonzero elements of $\fn_0$ are exactly these
+generators, and $|\mathrm N\nu|=N\fm\cdot N\fn_0$. For every character $\omega$ of
+$\T_F$ the map $(\nu)\mapsto\omega(\nu)$ is a well defined character of the group of
+principal ideals; we fix an extension $\tilde\omega$ to $I_F$ by (P), with
+$\tilde\omega=1$ for $\omega=1$. Then
+\begin{equation}\label{nc:eq:thetachar}
+  \omega(\theta(\fm))=\tilde\omega(\fm\fn_0)\qquad(\fm\in\cC),\qquad
+  1_{\cC}(\fm)=\frac1h\sum_\psi\overline{\psi}(\cC)\,\psi(\fm),
+\end{equation}
+the sum over the characters $\psi$ of the class group of $F$.
+
+Let $S$ be the set of integral ideals of $F$ with even valuation at every inert prime.
+Let $V$ be a finite set of primes of $F$. For $a=(a_v)\in\Z_{\ge0}^V$ let
+\[
+  S_a=\{\fm\in S:\ v(\fm)=a_v\ \forall v\in V\},\qquad d_a=\prod_{v\in V}d_v(a_v),
+\]
+where $d_v(j)=q_v^{-j}(1-q_v^{-1})$ if $v$ is split or ramified, $d_v(j)=q_v^{-j}(1-q_v^{-2})$
+if $v$ is inert and $j$ is even, and $d_v(j)=0$ if $v$ is inert and $j$ is odd. For
+$V=\emptyset$: $S_a=S$, $d_a=1$.
+
+\subsection{Norms and characters}
+
+For $J\subseteq\Ram$ let $\eta_J=\prod_{v\in J}\eta_v$, a character of $F^\times$.
+
+\begin{lemma}[Local description of norms]\label{nc:lem:hasse}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\nu\in\fn_0\setminus\{0\}$ be positive at every Euclidean place, and
+$\fm=\fm_\nu$. Then $\nu\in N(K^\times)$ if and only if $\fm\in S$ and $\eta_v(\nu)=1$ for
+all $v\in\Ram$. If $\fm\in S$ then $\eta_{\Ram}(\nu)=1$. Hence
+\[
+  1[\nu\in N(K^\times)]=1_S(\fm)\,2^{-r}\sum_{J\subseteq\Ram}\eta_J(\nu),\qquad
+  \eta_J(\nu)=\eta_{\Ram\setminus J}(\nu)\ \text{ if }\fm\in S .
+\]
+\item For $\nu\in F^\times$ that is a unit at every prime of $\Ram$:
+$\chi((\nu))=\eta_{\Ram}(\nu)\,\sgn_E(\nu)$.
+\item If $r=0$ then $\chi$ is a character of $I_F$ with $\chi((\nu))=\sgn_E(\nu)$ for
+all $\nu\in F^\times$; $\sgn_E$ is trivial on $U$ \textup{(}so $e$ is even, and $\sgn_E$
+is a character of $\T_F$\textup{)}; $\chi=1$ on $S$; and $\chi(\fn_0)=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By (N), $\eta_v(\nu)=1$ at split primes, at Lorentzian and complex places, at
+Euclidean places (positivity), and at an inert prime if and only if $v(\nu)$ is even,
+that is, $v(\fm)$ is even (Lemma~\ref{nc:lem:localnorms}). So if $\fm\in S$ the product
+formula gives $\eta_{\Ram}(\nu)=1$, and Hasse's theorem gives the first statement. The
+formula follows from $\sum_J\eta_J(\nu)=\prod_{v\in\Ram}(1+\eta_v(\nu))$. (b) For a
+prime $\fp\notin\Ram$, $\eta_\fp$ is trivial on units and takes the value $\chi(\fp)$ on
+uniformisers. So $\chi((\nu))=\prod_{\fp\notin\Ram}\eta_\fp(\nu)$, which by the product
+formula equals $\prod_{v\in\Ram}\eta_v(\nu)\prod_{\rho\mid\infty}\eta_\rho(\nu)$. (c)
+The first statement is (b). For $u\in U$: $\sgn_E(u)=\chi((u))=1$; with $u=-1$,
+$(-1)^e=1$. $\chi(\fp)=1$ for split and $\chi(\fp^2)=1$ for inert $\fp$, and there are
+no other primes; $\fn_0$ is a product of relative norms of primes of $K$, which are
+split primes and squares of inert primes.
+\end{proof}
+
+\begin{remark}
+When $r=0$ the signs at the Euclidean places are not independent of the ideal: for
+$\fm\in S\cap\cC$ every generator of $\fm\fn_0$ has $\sgn_E=+1$. This is the only sign
+obstruction. It produces a factor $2$ that is already contained in
+$\beta_K=2^{1-r}\dots$, and it does not involve the Lorentzian places. As $r=0$ forces
+$e$ to be even, it does not occur for quartic fields that are not CM; the first
+instance has $(e,l,s)=(2,1,0)$.
+\end{remark}
+
+A character $\alpha_v$ of $F_v^\times$ is \emph{unramified} if it is trivial on
+$\cO_v^\times$. For a finite set $V'$ of primes, a \emph{local character on $V'$} is a
+product $\alpha=\prod_{v\in V'}\alpha_v$ of characters of finite order of the groups
+$F_v^\times$; it is a character of $F^\times$ by the diagonal embedding. It is
+\emph{unramified} if every $\alpha_v$ is. Let $I^{V'}$ be the group of fractional ideals
+prime to $V'$.
+
+\begin{lemma}[Local characters are Gr\"ossencharacters up to a factor at infinity]
+\label{nc:lem:char}
+Let $\alpha$ be a local character on a finite set $V'$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There are a continuous character $\alpha_\infty$ of $\FR^\times$, trivial on
+$\R_{>0}$, and a character $\xi$ of $I_F$ such that
+$\alpha(\nu)=\alpha_\infty(\nu)\,\xi((\nu))$ for all $\nu\in F^\times$.
+\item Let $\upsilon$ be a character of $I_F$ and $\omega_\infty$ a continuous character of
+$\FR^\times$, trivial on $\R_{>0}$, such that
+$\upsilon((\nu))=\alpha(\nu)\,\omega_\infty(\nu)$ for every $\nu\in F^\times$ that is a unit
+at all $v\in V'$. Then the restriction of $\upsilon$ to $I^{V'}$ is a Gr\"ossencharacter
+of $F$ modulo an ideal supported on $V'$. If this restriction is of the form $N^{it}$,
+then $t=0$, $\omega_\infty=1$, and $\alpha$ is unramified.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The restriction of $\alpha$ to $U$ is a character of the closed subgroup $U$ of
+$F^1_\R$; by (P) it extends to a continuous character of $F^1_\R$, and then to
+$\FR^\times=F^1_\R\times\R_{>0}$, trivially on the second factor. This is
+$\alpha_\infty$. Now $(\nu)\mapsto\alpha(\nu)\alpha_\infty(\nu)^{-1}$ is well defined on
+principal ideals; extend it to $I_F$ by (P).
+
+(ii) Each $\alpha_v$ is continuous of finite order, hence trivial on $1+\fp_v^{f_v}$ for
+some $f_v\ge1$. Let $\ff=\prod_{v\in V'}\fp_v^{f_v}$. For $a\in\cO_F$ prime to $V'$,
+$\alpha(a)$ depends only on $a$ modulo $\ff$ and defines a character of
+$(\cO_F/\ff)^\times$, and $\upsilon((a))=\alpha(a)\omega_\infty(a)$: this is the
+definition in (H). Suppose $\upsilon=N^{it}$ on $I^{V'}$. Then
+$\omega_\infty(b)=|\mathrm Nb|^{it}$ for all $b\in F^\times$ with
+$b\equiv1$ modulo $\ff$ in every $\cO_v$, $v\in V'$. By (WA) these $b$ are dense in
+$\FR^\times$, so $\omega_\infty=|\mathrm N|^{it}$ on $\FR^\times$; on the scalars
+$c\in\R_{>0}$ this reads $1=c^{git}$, so $t=0$ and $\omega_\infty=1$. Then
+$\alpha(a)=1$ for every $a\in\cO_F$ prime to $V'$, and these $a$ map onto
+$\prod_{v\in V'}\cO_v^\times/(1+\fp_v^{f_v})$; so each $\alpha_v$ is trivial on
+$\cO_v^\times$.
+\end{proof}
+
+\subsection{Dirichlet series}
+
+For a finite set $\Sigma$ of primes and a character $\upsilon$ of $I_F$ let
+$L^\Sigma(s,\upsilon)=\prod_{\fp\notin\Sigma}(1-\upsilon(\fp)N\fp^{-s})^{-1}$. If the
+restriction of $\upsilon$ to $I^\Sigma$ is a Gr\"ossencharacter modulo an ideal supported
+on $\Sigma$, this is its $L$-function. The character $\chi$, restricted to $I^{\Ram}$,
+is a Gr\"ossencharacter (Lemma~\ref{nc:lem:hasse}(b)), $L(s,\chi)=\zeta_K(s)/\zeta_F(s)$ is
+entire, and $L(1,\chi)>0$. Let
+\[
+   b_K=\sqrt{\frac{\rho_F\,L(1,\chi)\,E}{\pi}},\qquad\text{so that}\qquad
+   \beta_K=2^{1-r}\,\frac{b_K}{\rho_F}.
+\]
+
+\begin{lemma}[Sums over $S_a$]\label{nc:lem:dirichlet}
+Let $V$ be a finite set of primes of $F$, $a\in\Z_{\ge0}^V$, and $\upsilon$ a character
+of $I_F$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\#\{\fm\in S_a:\ N\fm\le y\}=(d_a\,b_K+o(1))\,y/\sqrt{\log y}$ as $y\to\infty$.
+\item Let $\Sigma_1\supseteq V$ and $\Sigma_2\supseteq V\cup\Ram$ be finite sets of
+primes such that the restrictions of $\upsilon$ to $I^{\Sigma_1}$ and of $\upsilon\chi$ to
+$I^{\Sigma_2}$ are Gr\"ossencharacters, modulo ideals supported on $\Sigma_1$ and
+$\Sigma_2$, neither of the form $N^{it}$. Then
+$\sum_{\fm\in S_a,\ N\fm\le y}\upsilon(\fm)=o(y/\sqrt{\log y})$.
+\item $\#\{\fm\subseteq\cO_F:\ N\fm\le y\}=(\rho_F+o(1))\,y$, and
+$\sum_{N\fm\le y}\upsilon(\fm)=o(y)$ if $\upsilon$ is a Gr\"ossencharacter modulo $(1)$
+not of the form $N^{it}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\upsilon$ is completely multiplicative and unimodular, for $\re s>1$
+\[
+  \sum_{\fm\in S_a}\frac{\upsilon(\fm)}{N\fm^{s}}=P_a(s)\,\cD^{(V)}_\upsilon(s),\qquad
+  \cD^{(V)}_\upsilon(s)=\prod_{\substack{\fp\notin V\\ \text{split or ramified}}}
+  \frac1{1-\upsilon(\fp)N\fp^{-s}}\prod_{\substack{\fp\notin V\\ \text{inert}}}
+  \frac1{1-\upsilon(\fp)^2N\fp^{-2s}},
+\]
+where $P_a(s)=\prod_{v\in V}\epsilon_v\,\upsilon(\fp_v)^{a_v}q_v^{-a_vs}$ is entire;
+$\epsilon_v=0$ if $v$ is inert and $a_v$ odd, and $\epsilon_v=1$ otherwise. For finite
+sets $\Sigma_1\supseteq V$, $\Sigma_2\supseteq V\cup\Ram$ we compare Euler factors:
+\begin{equation}\label{nc:eq:Dsquare}
+  \cD^{(V)}_\upsilon(s)^2=L^{\Sigma_1}(s,\upsilon)\,L^{\Sigma_2}(s,\upsilon\chi)\,
+  \mathcal H(s),
+\end{equation}
+with $\mathcal H$ holomorphic and without zeros in $\re s>\frac12$. Indeed, at a split
+prime outside $\Sigma_1\cup\Sigma_2$ both sides have the factor
+$(1-\upsilon(\fp)N\fp^{-s})^{-2}$. At an inert prime outside $\Sigma_1\cup\Sigma_2$ the
+left side has $(1-\upsilon(\fp)^2N\fp^{-2s})^{-2}$ and the two $L$-functions contribute
+$(1-\upsilon(\fp)N\fp^{-s})^{-1}(1+\upsilon(\fp)N\fp^{-s})^{-1}$; the quotient
+$(1-\upsilon(\fp)^2N\fp^{-2s})^{-1}$ goes into $\mathcal H$, and the product of these
+quotients converges absolutely for $\re s>\frac12$. All ramified primes are in
+$\Sigma_2$. At the finitely many primes of $\Sigma_1\cup\Sigma_2$ each side has a
+factor that is holomorphic without zeros in $\re s>0$ (or no factor).
+
+(a) For $\upsilon=1$ and $V=\emptyset$ let $\cD_1=\cD_1^{(\emptyset)}$. Then
+\eqref{nc:eq:Dsquare} with $\Sigma_1=\emptyset$, $\Sigma_2=\Ram$ reads
+$\cD_1^2=\zeta_F\,L(\cdot,\chi)\,\mathcal H_1$ with
+$\mathcal H_1(s)=\prod_{\Ram}(1-N\fp^{-s})^{-1}\prod_{\rm inert}(1-N\fp^{-2s})^{-1}$,
+$\mathcal H_1(1)=E$. By (H) the function $(s-1)\cD_1(s)^2$ is holomorphic without zeros
+on an open set $\Omega_0\supseteq\{\re s\ge1\}$ of the form
+$\{\re s>1-\epsilon(\im s)\}$ with $\epsilon>0$ continuous; $\Omega_0$ is simply
+connected, so there is a holomorphic square root $g_1$ on $\Omega_0$, positive for real
+$s>1$, with $\cD_1(s)=(s-1)^{-1/2}g_1(s)$ and
+$g_1(1)=\sqrt{\rho_FL(1,\chi)E}$. For general $V$ and $a$,
+$\sum_{\fm\in S_a}N\fm^{-s}=E_a(s)\cD_1(s)$ where $E_a(s)$ is the product over $v\in V$
+of $\epsilon_vq_v^{-a_vs}$ times the inverse of the Euler factor of $\cD_1$ at $v$;
+$E_a$ is entire and $E_a(1)=d_a$. If $d_a=0$ then $S_a$ is empty. Otherwise (D) with
+exponent $\frac12$ and $\Gamma(\frac12)=\sqrt\pi$ gives (a).
+
+(b) We may assume $d_a\ne0$. By (H) and \eqref{nc:eq:Dsquare}, $(\cD^{(V)}_\upsilon)^2$
+extends to a holomorphic function without zeros on a simply connected open set
+containing $\{\re s\ge1\}$; a holomorphic square root on that set agrees with
+$\pm\cD^{(V)}_\upsilon$ on $\re s>1$. So $\sum_{S_a}\upsilon(\fm)N\fm^{-s}$ is holomorphic
+on a neighbourhood of $\re s\ge1$, and the same holds for $\overline\upsilon$, which
+satisfies the same hypotheses. Apply (D) to the coefficients
+$\sum_{\fm\in S_a,N\fm=n}(1+\re\upsilon(\fm))\ge0$, whose Dirichlet series is
+$E_a\cD_1$ plus a function holomorphic near $\re s\ge1$: their sum up to $y$ is
+$(d_ab_K+o(1))y/\sqrt{\log y}$. Subtracting (a) gives
+$\sum\re\upsilon(\fm)=o(y/\sqrt{\log y})$. The same argument with
+$1+\im\upsilon(\fm)$ gives the imaginary part.
+
+(c) (H) and (D) with exponent $1$, applied to $1$, to $1+\re\upsilon$ and to
+$1+\im\upsilon$.
+\end{proof}
+
+\subsection{From ideals to elements of a cell}
+
+Fix $V$ and $a$. For $y\ge2$ and a character $\xi$ of $I_F$ let $m^{\xi}_y$ and
+$m^{\rm all}_y$ be the (complex) measures on $\T_F\times[0,1]$
+\[
+  m^\xi_y=\frac{\sqrt{\log y}}{y}\sum_{\substack{\fm\in S_a\cap\cC\\ N\fm\le y}}
+  \xi(\fm)\,\delta_{(\theta(\fm),\,N\fm/y)},\qquad
+  m^{\rm all}_y=\frac1y\sum_{\fm\in\cC,\ N\fm\le y}\delta_{(\theta(\fm),\,N\fm/y)},
+\]
+and let $\mathsf m$ be the product of the Haar probability measure of $\T_F$ and
+Lebesgue measure on $[0,1]$.
+
+\begin{lemma}[Weak convergence]\label{nc:lem:weak}
+Let $f\colon\T_F\times[0,1]\to\C$ be bounded with $\mathsf m$-null set of
+discontinuities. As $y\to\infty$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $m^1_y(f)\to\dfrac{d_a\,b_K}{h}\displaystyle\int f(\vartheta,\zeta)\,
+\bigl(1+1[r=0]\,\sgn_E(\vartheta)\bigr)\,d\mathsf m$;
+\item $m^\xi_y(f)\to0$ if $\xi$ has the following property: for every class character
+$\psi$ of $F$ and every character $\omega$ of $\T_F$,
+$\sum_{\fm\in S_a,\,N\fm\le y}(\xi\psi\tilde\omega)(\fm)=o(y/\sqrt{\log y})$;
+\item $m^{\rm all}_y(f)\to\dfrac{\rho_F}h\displaystyle\int f\,d\mathsf m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f=\omega(\vartheta)1_{[0,\zeta_0]}(\zeta)$ with $\omega$ a character of $\T_F$ and
+$0<\zeta_0\le1$. By \eqref{nc:eq:thetachar},
+\begin{equation}\label{nc:eq:mxi}
+  m^\xi_y(f)=\frac{\sqrt{\log y}}{y}\cdot\frac{\tilde\omega(\fn_0)}{h}\sum_\psi
+  \overline\psi(\cC)\sum_{\fm\in S_a,\ N\fm\le\zeta_0y}(\xi\psi\tilde\omega)(\fm).
+\end{equation}
+In case (ii) this tends to $0$. In case (i), $\xi=1$, we determine for which
+$(\psi,\omega)$ the inner sum is not $o(y/\sqrt{\log y})$. Let
+$\upsilon=\psi\tilde\omega$; then $\upsilon((\nu))=\omega(\nu)$ for all $\nu\in F^\times$,
+and $(\upsilon\chi)((\nu))=\eta_{\Ram}(\nu)\,(\omega\sgn_E)(\nu)$ for $\nu$ a unit at
+$\Ram$ (Lemma~\ref{nc:lem:hasse}(b)). We apply Lemma~\ref{nc:lem:char}(ii) to $\upsilon$ (with
+the trivial local character on $V$) and to $\upsilon\chi$ (with the local character
+$\eta_{\Ram}$ on $V\cup\Ram$), and Lemma~\ref{nc:lem:dirichlet}(b) with $\Sigma_1=V$,
+$\Sigma_2=V\cup\Ram$. The inner sum is $o(y/\sqrt{\log y})$ unless one of the following
+holds.
+
+\emph{$\upsilon$ is trivial on $I^V$.} Then $\omega=1$, so $\upsilon=\psi$ is a class
+character that is trivial on the ideals prime to $V$; every ideal class contains such
+ideals, so $\psi=1$ and $\upsilon=1$.
+
+\emph{$\upsilon\chi$ is trivial on $I^{V\cup\Ram}$.} Then $\eta_{\Ram}$ is unramified,
+which by (N) means $r=0$; and $\omega\sgn_E=1$. By Lemma~\ref{nc:lem:hasse}(c),
+$\upsilon\chi$ is then trivial on all principal ideals, so it is a class character,
+trivial on $I^V$, hence trivial: $\upsilon=\chi$ on $I_F$, and $\upsilon=1$ on $S$.
+
+In both cases the inner sum is $(d_ab_K+o(1))\zeta_0y/\sqrt{\log y}$ by
+Lemma~\ref{nc:lem:dirichlet}(a). The first case is $(\psi,\omega)=(1,1)$, with coefficient
+$1/h$ in \eqref{nc:eq:mxi}. The second occurs only for $r=0$, $\omega=\sgn_E$,
+$\psi=\psi_0:=\chi\,\widetilde{\sgn_E}^{\,-1}$; its coefficient is
+$\widetilde{\sgn_E}(\fn_0)\overline{\psi_0}(\cC)/h=
+\widetilde{\sgn_E}(\fn_0)\psi_0(\fn_0)/h=\chi(\fn_0)/h=1/h$, by
+Lemma~\ref{nc:lem:hasse}(c). (The two cases are different, since $\sgn_E\ne1$.) Hence
+$m^1_y(f)\to(d_ab_K/h)\,\zeta_0\,(1[\omega=1]+1[r=0,\ \omega=\sgn_E])$, which is the right
+side of (i) for this $f$, by orthogonality of characters on $\T_F$. Case (iii) is the
+same computation with Lemma~\ref{nc:lem:dirichlet}(c): $\psi\tilde\omega$ is a
+Gr\"ossencharacter modulo $(1)$, of the form $N^{it}$ only for $(\psi,\omega)=(1,1)$.
+
+The total masses of $m^1_y$ and $m^{\rm all}_y$ are bounded, and $|m^\xi_y|\le m^1_y$.
+Finite linear combinations of the functions $\omega(\vartheta)1_{[0,\zeta_0]}(\zeta)$
+approximate every continuous function on $\T_F\times[0,1]$ uniformly outside sets
+$\T_F\times[0,\zeta_1]$ with $\zeta_1$ arbitrarily small, by (SW) and uniform
+continuity in $\zeta$; and $\limsup_ym^1_y(\T_F\times[0,\zeta_1])\le C\zeta_1$. So
+(i), (ii), (iii) hold for continuous $f$. For real bounded $f$ with $\mathsf m$-null
+discontinuity set and $\epsilon>0$ there are continuous $f_1\le f\le f_2$ with
+$\int(f_2-f_1)\,d\mathsf m<\epsilon$. This gives (i) and (iii), since the limit
+measures have bounded densities; and (ii), from
+$|m^\xi_y(f)|\le|m^\xi_y(f_1)|+m^1_y(f_2-f_1)$. For complex $f$ take real and imaginary
+parts.
+\end{proof}
+
+Now let $\cD$ be a cell and $\lambda\ge1$. Let $D_0=\sup\{|\mathrm Nt|:t\in\cD\}$,
+\[
+   y=y(\lambda)=\frac{D_0\,\lambda^g}{N\fn_0},
+\]
+and for a bounded continuous function $h_0$ on $F^1_\R$, $\vartheta\in\T_F$,
+$\zeta\in(0,1]$:
+\[
+   G_{h_0}(\vartheta,\zeta)=\sum_{t\in\vartheta}h_0(t)\,
+   1\bigl[(\zeta D_0)^{1/g}\,t\in\cD\bigr].
+\]
+If $\fm\in\cC$ and $\nu$ is a generator of $\fm\fn_0$, then $\nu\in\lambda\cD$ if and only
+if $(\zeta D_0)^{1/g}\nu^1\in\cD$ with $\zeta=N\fm/y$ (because
+$|\mathrm N\nu|^{1/g}/\lambda=(\zeta D_0)^{1/g}$), and this requires $\zeta\le1$. Hence
+for every function $\Xi$ on ideals and every $h_0$
+\begin{equation}\label{nc:eq:group}
+  \sum_{\nu\in\fn_0\cap\lambda\cD}\Xi(\fm_\nu)\,h_0(\nu^1)=
+  \sum_{\fm\in\cC,\ N\fm\le y}\Xi(\fm)\,G_{h_0}\bigl(\theta(\fm),N\fm/y\bigr).
+\end{equation}
+
+\begin{lemma}\label{nc:lem:G0}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|G_{h_0}(\vartheta,\zeta)|\le\|h_0\|_\infty\,G_1(\vartheta,\zeta)\le
+C_\cD\|h_0\|_\infty(1+\log\frac1\zeta)^{g}$.
+\item For every $\zeta_0\in(0,1)$ the function $G_{h_0}1[\zeta\ge\zeta_0]$ on
+$\T_F\times[0,1]$ is bounded and its set of discontinuities is $\mathsf m$-null.
+\item \textup{(Tails.)} Let $\cA$ be a set of integral ideals of $\cC$ with
+$\#\{\fm\in\cA:N\fm\le y'\}\le C_0\,y'(\log(2+y'))^{-\beta'}$ for all $y'\ge1$, where
+$\beta'\ge0$. Then for $y\ge3$ and $0<\zeta_0\le1$
+\[
+  \sum_{\fm\in\cA,\ N\fm\le\zeta_0y}G_1\bigl(\theta(\fm),N\fm/y\bigr)\le
+  C_1C_0\frac{y}{(\log y)^{\beta'}}\,\zeta_0\Bigl(1+\log\frac1{\zeta_0}\Bigr)^{g}
+  +C_1\sqrt y\,(\log y)^{g},
+\]
+with $C_1$ depending on $F$, $\cD$ and $\beta'$ only.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $(\zeta D_0)^{1/g}t\in\cD$ then $|t_\rho|\le C\zeta^{-1/g}$ for all $\rho$; use
+\eqref{nc:eq:cosetcount}. (b) Boundedness is (a). The map
+$(t,\zeta)\mapsto(\zeta D_0)^{1/g}t$ is a homeomorphism from $F^1_\R\times[\zeta_0,1]$
+onto $\{u\in\FR^\times:\zeta_0D_0\le|\mathrm Nu|\le D_0\}$. The measure $du/|\mathrm Nu|$
+is a Haar measure of $\FR^\times=F^1_\R\times\R_{>0}$, hence a product of a Haar measure
+of $F^1_\R$ and $d\zeta/\zeta$; so the homeomorphism maps null sets for
+$\mathrm{Haar}\times\Leb$ to Lebesgue null sets and conversely. The boundary of the cell
+$\cD$ is Lebesgue null. So the set of $(t,\zeta)$ with
+$(\zeta D_0)^{1/g}t\in\partial\cD$ is null, and so is its image in $\T_F\times[\zeta_0,1]$
+under the covering map. Off this image, $G_{h_0}$ is locally a finite sum of continuous
+functions.
+(c) Split according to $N\fm\in(ye^{-j-1},ye^{-j}]$, $j\ge j_0=\lfloor\log(1/\zeta_0)
+\rfloor$; there $G_1\le C_\cD(2+j)^{g}$ by (a). If $e^j\le\sqrt y$ the number of
+$\fm\in\cA$ in the range is at most $C_0ye^{-j}(\log(2+\sqrt y))^{-\beta'}$, and
+$\sum_{j\ge j_0}e^{-j}(2+j)^{g}\le C\zeta_0(1+\log(1/\zeta_0))^{g}$. The ideals with
+$N\fm<\sqrt y$ number $O(\sqrt y)$, each with weight $O((\log y)^{g})$.
+\end{proof}
+
+(The exponent $g$ in (a) and (c) can be replaced by $e+l+s-1$; this is not needed.)
+
+\subsection{One local cell}
+
+Let $M\ge1$ and let $V$ be the set of primes of $F$ dividing $M$. For each $v\in V$ fix
+a uniformiser $p_v$ of $F_v$ and an integer $k_v\ge1$, with $k_v\ge f_v$ if
+$v\in\Ram$ ($f_v$ as in (N)). Let $G'=\prod_{v\in V}\cO_v^\times/(1+\fp_v^{k_v})$. For
+$a\in\Z^V_{\ge0}$ and $c\in G'$ the \emph{local cell} is
+\[
+  C(a,c)=\bigl\{\delta\in\hnM:\ v(\delta)=a_v+v(\fn_0),\
+  \delta\,p_v^{-v(\delta)}\in c_v(1+\fp_v^{k_v})\ \ \forall v\in V\bigr\}.
+\]
+The local cells are disjoint, compact and open, and every $\nu\in\fn_0\setminus\{0\}$
+lies in exactly one of them, with $a_v=v(\fm_\nu)$.
+
+\begin{lemma}\label{nc:lem:cellmeasure}
+The values $\eta_v(\delta)$, $v\in\Ram\cap V$, are constant on $C(a,c)$, and
+\[
+  \sn_M\bigl(C(a,c)\bigr)=d_a\,\frac{2^{|\Ram\cap V|}}{|G'|}\,
+  1\bigl[\eta_v=1\ \text{on}\ C(a,c)\ \text{for all}\ v\in\Ram\cap V\bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+One prime at a time. The Haar measure (of mass $1$ on $\fn_{0,v}$) of the set
+$\{v(\delta)=a_v+v(\fn_0)\}$ is $q_v^{-a_v}(1-q_v^{-1})$, and it is divided equally among
+the $|G'_v|$ classes $c_v$. By Lemma~\ref{nc:lem:localnorms}: if $v$ splits, $\sn_v$ is the
+Haar measure. If $v$ is inert, the local cell lies in $N(\fa_v)$ if $a_v$ is even and is
+disjoint from it otherwise, and the normalisation multiplies by $(q_v+1)/q_v$:
+$q_v^{-a_v}(1-q_v^{-1})(1+q_v^{-1})=d_v(a_v)$. If $v$ is ramified, $\eta_v$ is constant
+on the local cell because $k_v\ge f_v$; the cell lies in $N(\fa_v)$ or is disjoint from
+it accordingly, and the normalisation multiplies by $2$.
+\end{proof}
+
+\begin{proposition}[One local cell, one cell, dilation]\label{nc:prop:onecell}
+Let $\cD$ be a cell, $a\in\Z_{\ge0}^V$, $c\in G'$. As $\lambda\to\infty$,
+\[
+  \#\{\nu\in N(K^\times)\cap\fn_0:\ \nu\in\lambda\cD,\ \nu\in C(a,c)\}=
+  \bigl(\sn_M(C(a,c))\,\Leb(\cD)+o(1)\bigr)\frac{\beta_K}{\covol(\fn_0)}\,
+  \frac{\lambda^g}{\sqrt{g\log\lambda}} .
+\]
+\end{proposition}
+
+\begin{proof}
+Throughout, $y=y(\lambda)$, so $\log y\sim g\log\lambda$, and ``negligible'' means
+$o(y/\sqrt{\log y})$. All $\nu\in\lambda\cD$ are positive at the Euclidean places.
+
+\emph{Step 1: characters.} For a character $\phi$ of $G'$ let $\phi$ also denote the
+local character on $V$ that is $\phi_v$ on $\cO_v^\times$ and $1$ at $p_v$. For
+$\nu\in F^\times$ with $v(\nu)=a_v+v(\fn_0)$ for all $v\in V$ we have
+$1[\nu\in C(a,c)]=|G'|^{-1}\sum_\phi\overline\phi(c)\,\phi(\nu)$. With
+Lemma~\ref{nc:lem:hasse}(a) the count of the proposition is
+\begin{equation}\label{nc:eq:countchar}
+  \frac{2^{-r}}{|G'|}\sum_\phi\overline\phi(c)\sum_{J\subseteq\Ram}\Sigma(\phi\eta_J),
+  \qquad\Sigma(\alpha):=\sum_{\nu\in\fn_0\cap\lambda\cD,\ \fm_\nu\in S_a}\alpha(\nu),
+\end{equation}
+for local characters $\alpha$ on $V\cup\Ram$. By the last statement of
+Lemma~\ref{nc:lem:hasse}(a),
+\begin{equation}\label{nc:eq:Jswap}
+   \Sigma(\phi\eta_J)=\Sigma(\phi\eta_{\Ram\setminus J}).
+\end{equation}
+
+\emph{Step 2: if neither $\alpha$ nor $\alpha\eta_{\Ram}$ is unramified, then
+$\Sigma(\alpha)$ is negligible.} Take $\alpha_\infty$, $\xi$ as in
+Lemma~\ref{nc:lem:char}(i). For a generator $\nu$ of $\fm\fn_0$,
+$\alpha(\nu)=\xi(\fm)\xi(\fn_0)\alpha_\infty(\nu^1)$, so by \eqref{nc:eq:group}
+\[
+  \Sigma(\alpha)=\xi(\fn_0)\sum_{\fm\in S_a\cap\cC,\ N\fm\le y}\xi(\fm)\,
+  G_{\alpha_\infty}\bigl(\theta(\fm),N\fm/y\bigr)
+  =\xi(\fn_0)\frac{y}{\sqrt{\log y}}\,m^\xi_y(G_{\alpha_\infty}).
+\]
+We check the hypothesis of Lemma~\ref{nc:lem:weak}(ii). Let $\upsilon=\xi\psi\tilde\omega$.
+Then $\upsilon((\nu))=\alpha(\nu)\,(\omega\alpha_\infty^{-1})(\nu)$ for all
+$\nu\in F^\times$, and
+$(\upsilon\chi)((\nu))=(\alpha\eta_{\Ram})(\nu)\,(\omega\alpha_\infty^{-1}\sgn_E)(\nu)$ for
+$\nu$ a unit at $\Ram$. By Lemma~\ref{nc:lem:char}(ii), neither the restriction of
+$\upsilon$ to $I^{V\cup\Ram}$ nor that of $\upsilon\chi$ is of the form $N^{it}$, and
+Lemma~\ref{nc:lem:dirichlet}(b) with $\Sigma_1=\Sigma_2=V\cup\Ram$ gives the hypothesis.
+So $m^\xi_y(G_{\alpha_\infty}1[\zeta\ge\zeta_0])\to0$ for every $\zeta_0>0$, by
+Lemma~\ref{nc:lem:G0}(b). The part $\zeta<\zeta_0$ is bounded by Lemma~\ref{nc:lem:G0}(a), (c)
+with $\cA=S\cap\cC$, $\beta'=\frac12$ (Lemma~\ref{nc:lem:dirichlet}(a)): it is at most
+$C\zeta_0(1+\log\frac1{\zeta_0})^g\,y/\sqrt{\log y}$ for large $y$. Let $\zeta_0\to0$.
+
+\emph{Step 3: the untwisted count.} Let
+$Y_a=\Sigma(1)=\#\{\nu\in\fn_0\cap\lambda\cD:\fm_\nu\in S_a\}$. By \eqref{nc:eq:group},
+$Y_a=(y/\sqrt{\log y})\,m^1_y(G_1)$. The function $G_1$ vanishes at $(\vartheta,\zeta)$
+unless the coset $\vartheta$ contains an element that is positive at the Euclidean
+places; when $r=0$ this means $\sgn_E(\vartheta)=1$. By Lemma~\ref{nc:lem:weak}(i),
+Lemma~\ref{nc:lem:G0} and the same truncation,
+\[
+  Y_a=\Bigl(\frac{d_a\,b_K}{h}\bigl(1+1[r=0]\bigr)\,I_\cD+o(1)\Bigr)\frac{y}{\sqrt{\log y}},
+  \qquad I_\cD:=\int_{\T_F\times[0,1]}G_1\,d\mathsf m<\infty .
+\]
+The same argument for all ideals of $\cC$ (Lemma~\ref{nc:lem:weak}(iii), tails with
+$\beta'=0$) gives $\#(\fn_0\cap\lambda\cD)=(\frac{\rho_F}hI_\cD+o(1))\,y$. On the other
+hand $\cD$ is bounded with null boundary, so
+$\#(\fn_0\cap\lambda\cD)=(\Leb(\cD)+o(1))\lambda^g/\covol(\fn_0)$. Comparing,
+\[
+   I_\cD=\frac{h\,\Leb(\cD)\,N\fn_0}{\rho_F\,D_0\,\covol(\fn_0)},\qquad
+   Y_a=\Bigl(d_a\frac{b_K}{\rho_F}\bigl(1+1[r=0]\bigr)\Leb(\cD)+o(1)\Bigr)
+   \frac{\lambda^g}{\covol(\fn_0)\sqrt{g\log\lambda}} .
+\]
+
+\emph{Step 4: the main terms.} Let $\alpha=\phi\eta_J$ be unramified. Since $\eta_v$ is
+ramified for $v\in\Ram$ and $\phi$ lives on $V$, this means $J\subseteq\Ram\cap V$, and
+$\phi=\phi_J$, the character of $G'$ that equals $\eta_v$ on $\cO_v^\times$ for $v\in J$
+and is trivial for $v\in V\setminus J$ (it exists because $k_v\ge f_v$). On the $\nu$ of
+the sum $\Sigma(\alpha)$ the valuations at $V$ are fixed, so $\alpha(\nu)$ is the
+constant $\kappa_J=\prod_{v\in J}\eta_v(p_v)^{a_v+v(\fn_0)}$, and
+$\Sigma(\phi_J\eta_J)=\kappa_JY_a$. If instead $\alpha\eta_{\Ram}=\phi\eta_{\Ram\setminus J}$
+is unramified, then $\Ram\setminus J=:J'\subseteq\Ram\cap V$, $\phi=\phi_{J'}$, and by
+\eqref{nc:eq:Jswap} $\Sigma(\phi_{J'}\eta_J)=\Sigma(\phi_{J'}\eta_{J'})=\kappa_{J'}Y_a$. For
+$r\ge1$ the two families of pairs $(\phi,J)$ are disjoint; for $r=0$ there is the single
+pair $(1,\emptyset)$. All other pairs are negligible by Step~2. For $\delta\in C(a,c)$
+and $J'\subseteq\Ram\cap V$ we have
+$\overline{\phi_{J'}}(c)\,\kappa_{J'}=\eta_{J'}(\delta)$, and
+$\sum_{J'\subseteq\Ram\cap V}\eta_{J'}(\delta)=2^{|\Ram\cap V|}\,1[\eta_v(\delta)=1\
+\forall v\in\Ram\cap V]$. So \eqref{nc:eq:countchar} equals, up to a negligible error,
+\[
+  \frac{2^{-r}}{|G'|}\cdot2^{1[r\ge1]}\cdot2^{|\Ram\cap V|}\,
+  1[\eta_v=1\ \text{on}\ C(a,c),\ v\in\Ram\cap V]\cdot Y_a .
+\]
+With Step~3, Lemma~\ref{nc:lem:cellmeasure} and
+$2^{-r}2^{1[r\ge1]}(1+1[r=0])\,b_K/\rho_F=2^{1-r}b_K/\rho_F=\beta_K$ this is the claim.
+\end{proof}
+
+\subsection{Integrality}
+
+Not every norm from $K^\times$ that lies in $\fn_0$ is the norm of an element of $\fa$;
+the exceptions are few. Let $\cJ$ be the group of fractional ideals $\fJ$ of $K$ with
+$N_{K/F}\fJ=(1)$, $\cP^1=\{(s):s\in K^\times,\ N(s)=1\}$ and $\cG=\cJ/\cP^1$. The group
+$\cJ$ is free on the ideals $\tP/\fP$, $\fp=\fP\,\tP$ split (a prime of $K$ above an
+inert or ramified prime is fixed by $\tau$ and cannot occur in an ideal of relative norm
+$1$). The homomorphism $\fc\mapsto\tau\fc/\fc$ from the ideals of $K$ onto $\cJ$ maps
+principal ideals into $\cP^1$, so it induces a surjection
+$\varphi\colon\mathrm{Cl}_K\to\cG$; $\cG$ is finite. For a split $\fp$ let
+$\gamma_\fp\in\cG$ be the class of $\tP/\fP$ (it depends on the choice of $\fP$ up to
+inversion), and for $\gamma\in\cG$ and an integral ideal $\fm$ of $F$ let
+$\mathsf p_\gamma(\fm)$ be the number of distinct split primes $\fp\mid\fm$ with
+$\gamma\in\{\gamma_\fp,\gamma_\fp^{-1}\}$.
+
+\begin{lemma}\label{nc:lem:integral}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\nu\in\fn_0\cap N(K^\times)$ and suppose that $\mathsf p_\gamma(\fm_\nu)\ge2|\cG|$
+for every $\gamma\in\cG\setminus\{1\}$. Then $\nu\in\cN_\fa$.
+\item For $\gamma\ne1$ and every $n\ge0$:
+$\#\{\fm\in S:\ N\fm\le y,\ \mathsf p_\gamma(\fm)<n\}\le C_{K,n}\,y\,(\log(2+y))^{-1/2-\kappa_0}$
+with $\kappa_0=1/(4|\cG|)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\nu=N(z_0)$, $z_0\in K^\times$, and $\fB=(z_0)\fa^{-1}$, so $N_{K/F}\fB=\fm_\nu$
+is integral. The exponents of $\fB$ at primes above inert and ramified primes are
+nonnegative; at a split $\fp$ they are $(\alpha_\fp,\beta_\fp)$ at $(\fP,\tP)$, with
+$\alpha_\fp+\beta_\fp=v_\fp(\fm_\nu)\ge0$. For integers $i_\fp$ with
+$0\le i_\fp\le v_\fp(\fm_\nu)$ the ideal
+$\fB\prod_\fp(\tP/\fP)^{i_\fp-\beta_\fp}$ is integral. The classes in $\cG$ of the ideals
+$\prod_\fp(\tP/\fP)^{i_\fp-\beta_\fp}$ are $\gamma_0\prod_\fp\gamma_\fp^{\,i_\fp}$, where $\gamma_0$
+is the class for $i=0$. If $\gamma_0\ne1$: among the at least $2|\cG|$ split primes
+$\fp\mid\fm_\nu$ with $\gamma_0\in\{\gamma_\fp^{\pm1}\}$ at least $|\cG|$ have the same
+$\gamma_\fp=\gamma'\in\{\gamma_0,\gamma_0^{-1}\}$; choosing $i_\fp\in\{0,1\}$ on them gives all
+powers $\gamma'^{\,j}$, $0\le j\le|\cG|$, among them $\gamma_0^{-1}$. So one of these ideals
+is $(s)$ with $N(s)=1$, and $z=z_0s$ has $N(z)=\nu$ and $(z)\fa^{-1}$ integral, that is,
+$z\in\fa$.
+
+(b) For $0<z<1$,
+$\sum_{\fm\in S}z^{\mathsf p_\gamma(\fm)}N\fm^{-s}=\cD_1(s)\prod_{\fp\in\cQ_\gamma}
+(1-(1-z)N\fp^{-s})$, where $\cQ_\gamma$ is the set of split primes with
+$\gamma\in\{\gamma_\fp^{\pm1}\}$ (at such a prime the factor $(1-u)^{-1}$,
+$u=N\fp^{-s}$, is replaced by $1+zu/(1-u)$). The logarithm of the product is
+$-(1-z)\sum_{\fp\in\cQ_\gamma}N\fp^{-s}$ plus a function holomorphic in
+$\re s>\frac12$. Each $\fp\in\cQ_\gamma$ has exactly two primes of $K$ above it, both
+with class in $\varphi^{-1}(\{\gamma,\gamma^{-1}\})$, a union of
+$|\{\gamma,\gamma^{-1}\}|\,h_K/|\cG|$ ideal classes, and both of norm $N\fp$; primes of
+$K$ not above split primes contribute a function holomorphic in $\re s>\frac12$. By (H)
+for the class characters of $K$,
+$\sum_{\fp\in\cQ_\gamma}N\fp^{-s}=\kappa_\gamma\log\frac1{s-1}+$ a function holomorphic
+near $\re s\ge1$, with $\kappa_\gamma=|\{\gamma,\gamma^{-1}\}|/(2|\cG|)$. So the series
+is $(s-1)^{-\varpi}$ times a holomorphic function near $\re s\ge1$, with
+$\varpi=\frac12-(1-z)\kappa_\gamma>0$, and by (D) its coefficient sum is
+$O(y(\log y)^{\varpi-1})$. Take $z=\frac12$; the number of $\fm$ with
+$\mathsf p_\gamma(\fm)<n$ is at most $2^n$ times that sum, and
+$\kappa_\gamma/2\ge\kappa_0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{nc:thm:EQ}}
+
+\emph{Step 1: norms from $K^\times$, one cell, dilation.} Let $\cD$ be a cell and
+$\Omega\subseteq\hnM$ compact open. We claim that, as $\lambda\to\infty$,
+\begin{equation}\label{nc:eq:EQdil}
+  \#\{\nu\in N(K^\times)\cap\fn_0\cap\lambda\cD:\ \nu\in\Omega\}=
+  \bigl(\sn_M(\Omega)\Leb(\cD)+o(1)\bigr)\frac{\beta_K}{\covol(\fn_0)}
+  \frac{\lambda^g}{\sqrt{g\log\lambda}} .
+\end{equation}
+$\Omega$ is a finite union of cosets of $\prod_{v\in V}\fp_v^{n}\fn_{0,v}$ for some
+$n\ge1$. Let $L\le n$ and choose all $k_v\ge n$. A local cell $C(a,c)$ with all
+$a_v<L$ is contained in one such coset (two of its elements differ by an element of
+$\fp_v^{k_v+a_v}\fn_{0,v}$ at each $v$). So
+$\Omega\cap\{\delta:\ v(\delta)<v(\fn_0)+L\ \forall v\}$ is a finite union of local
+cells, and the rest of $\Omega$ lies in the tail
+$\mathcal Z_L=\{\delta:\ v(\delta)\ge v(\fn_0)+L\ \text{for some }v\in V\}$, with
+$\sn_M(\mathcal Z_L)\le2\sum_vq_v^{-L}$. The ideals $\fm\in S$ divisible by $\fp_v^L$ are
+the products $\fp_v^{j}\fm'$ with $j\ge L$ and $\fm'\in S$; by
+Lemma~\ref{nc:lem:dirichlet}(a) (and the trivial bound $O(y'/q_v^j)$ when
+$q_v^j>\sqrt{y'}$) their number up to $y'$ is at most
+$C\,q_v^{-L/2}\,y'(\log(2+y'))^{-1/2}$. By \eqref{nc:eq:group} and Lemma~\ref{nc:lem:G0}(c)
+with $\zeta_0=1$, the number of $\nu\in N(K^\times)\cap\fn_0\cap\lambda\cD$ in
+$\mathcal Z_L$ is at most $C\sum_vq_v^{-L/2}\lambda^g/\sqrt{\log\lambda}$ for large
+$\lambda$. Summing Proposition~\ref{nc:prop:onecell} over the local cells in $\Omega$ with
+all $a_v<L$, and letting $L\to\infty$ (with $n$), gives \eqref{nc:eq:EQdil}.
+
+\emph{Step 2: integrality.} By Lemma~\ref{nc:lem:integral}(a) the elements of
+$N(K^\times)\cap\fn_0$ that are not in $\cN_\fa$ have $\fm_\nu$ in the set $\cA$ of
+$\fm\in S\cap\cC$ with $\mathsf p_\gamma(\fm)<2|\cG|$ for some $\gamma\ne1$. By
+Lemma~\ref{nc:lem:integral}(b), \eqref{nc:eq:group} and Lemma~\ref{nc:lem:G0}(c) with
+$\beta'=\frac12+\kappa_0$, $\zeta_0=1$, their number in $\lambda\cD$ is
+$O(\lambda^g(\log\lambda)^{-1/2-\kappa_0})$. So \eqref{nc:eq:EQdil} holds for $\cN_\fa$ as
+well.
+
+\emph{Step 3: balanced radii.} Let $R$ be balanced, $X=(X_\rho(R))_\rho$,
+$x=x(R)=\prod X_\rho^{n_\rho}$, $\lambda=x^{1/g}$ and $X^1=X/\lambda$. Then
+$t_R(\nu)\in\cD$ if and only if $\nu\in\lambda\,(X^1\cD)$, the set $X^1\cD$ is a cell with
+$\Leb(X^1\cD)=\Leb(\cD)$, and by \eqref{nc:eq:balanced} $X^1$ lies in the compact set
+$\mathfrak X=\{c\in[b_0^{-2},b_0^2]^{e+l+s}:\prod c_\rho^{n_\rho}=1\}$. Given
+$\epsilon>0$ choose $\varrho'>0$ and a finite set $\mathfrak X_0\subset\mathfrak X$ such
+that every $c\in\mathfrak X$ satisfies $|\log(c_\rho/c^0_\rho)|\le\varrho'$ for all $\rho$,
+for some $c^0\in\mathfrak X_0$. For such $c$, $c\,\cD=c^0\cdot(c/c^0)\cD$, and
+$(c/c^0)\cD$ contains the cell $\cD^-$ and is contained in the cell $\cD^+$ obtained from
+$\cD$ by multiplying the end points of the intervals, and the radii $r_1,r_2$ of the
+polar rectangles, by $e^{\pm\varrho'}$ (inwards for $\cD^-$, outwards for $\cD^+$; the
+arguments are not changed, because the $c_\rho$ are positive reals). The cells $\cD^\pm$
+depend only on $\cD$ and $\varrho'$, and $\Leb(\cD^+\setminus\cD^-)\le\epsilon$ if
+$\varrho'$ is small. The count of the theorem is monotone in the cell, so it lies
+between the counts for $\lambda c^0\cD^-$ and $\lambda c^0\cD^+$; apply Steps 1 and 2 to
+the finitely many cells $c^0\cD^\pm$ and let $\epsilon\to0$. \qed
+
+\begin{lemma}[Types of norms]\label{nc:lem:T}
+Let $M\ge1$ and let $\cV\subseteq\FR^\circ\times\hnM$ be open and bounded. Then, for
+balanced $R$ with $x=x(R)\to\infty$,
+\[
+  \liminf\ \frac{\#\{\nu\in\cN_\fa:\ (t_R(\nu),\nu)\in\cV\}}{\sa(x)}\ \ge\
+  \frac{\beta_K}{\covol(\fn_0)}\,(\Leb\times\sn_M)(\cV).
+\]
+\end{lemma}
+
+\begin{proof}
+A point of $\FR^\circ$ has a neighbourhood base of cells that are neighbourhoods of the
+point (they need not be open sets: polar rectangles are half-open), and a point of
+$\hnM$ a neighbourhood base of compact open sets. So the open set $\cV$ is a countable union of
+products $\cD\times\Omega$ with $\cD$ a cell and $\Omega$ compact open, and (differences
+of cells being finite disjoint unions of cells, and likewise for compact open sets) it
+contains finite disjoint unions of such products of measure arbitrarily close to its
+own. Apply Theorem~\ref{nc:thm:EQ} to each product.
+\end{proof}
+
+\begin{remark}[Numerical checks]\label{nf:rem:EQnum}
+We counted norms in signed boxes for four
+fields with signatures $(1,1,0)$ and $(2,1,0)$, $r\in\{0,1,2\}$, up to $x=2^{27}$, by
+Hasse's local test. Normalised by $x$ and $\sqrt{\log x}$ the counts are $5$ to $7\%$
+above the limit and decrease like $1/\log x$; normalised by the number $n$ of points of
+the box set and $\sqrt{\log n}$, the same data read $3\%$ below. The counts for the two signs at the Lorentzian place agree to
+$5\cdot10^{-5}$: differences between signs (and likewise between arguments at complex
+places and between unit residue classes) come from Dirichlet series that
+are regular at $s=1$ and are far smaller than the Delange correction to the main term.
+This is not so for the shape of the cell: at the same $x$, two cells in which
+$|\mathrm Nt|$ is distributed differently give counts that differ at relative order
+$1/\log x$ (a cell that reaches $0$ contains more norms of small $|\mathrm N\nu|$, where
+the density $1/\sqrt{\log|\mathrm N\nu|}$ is larger). A further computation found differences of $3.5\%$
+and $4\%$ between two cells in two fields, and agreement to $2\cdot10^{-4}$ and $10^{-3}$
+after dividing by the sum of $1/\sqrt{\log|\mathrm N\nu|}$ over the lattice points of the
+cell.
+The factor $2^{1-r}$ is confirmed for $r=0,1,2$. These computations test the case $M=1$,
+$s=0$ only; see also Section~\ref{nf:sec:numerics}.
+\end{remark}
+
+
+\subsection{All radii, and the case of CM fields}\label{nf:sub:allradii}
+
+A finite union $\cD$ of cells is \emph{symmetric} if it is invariant under
+$t_\rho\mapsto-t_\rho$ at every Lorentzian place and under rotations
+$t_\rho\mapsto e^{i\phi}t_\rho$ at every complex place; for example $\fT_c$, or the set of
+$t\in\fT_c$ with $|t_\rho|\ge\eta_0$ at the places that are not Euclidean. For a CM field
+every finite union of cells is symmetric.
+
+\begin{corollary}[All radii]\label{nf:cor:allradii}
+Let $K$, $\fa$, $M$, $\Omega$ be as in Theorem~\ref{nc:thm:EQ} and let $\cD$ be a
+symmetric finite union of cells. Then the conclusion of Theorem~\ref{nc:thm:EQ} holds
+uniformly over all radii $R$, balanced or not.
+\end{corollary}
+
+\begin{proof}
+Write $R=\epsilon R'$ with $\epsilon\in\cO_K^\times$ and $R'$ balanced
+(Section~\ref{nf:sub:infinity}), and put $\eta=N(\epsilon)\in U$. For
+$\nu\in F^\times$, $t_{R}(\eta\nu)_\rho=(\rho(\eta)/|\rho(\eta)|)\,t_{R'}(\nu)_\rho$, a
+change of sign or of argument at the places that are not Euclidean (at a Euclidean
+place $\rho(\eta)=|\sigma_\rho\epsilon|^2>0$). Multiplication by $\eta$ maps $\cN_\fa$
+and $N(K^\times)\cap\fn_0$ onto themselves, so
+\[
+  \#\{\nu\in\cN_\fa:\ t_R(\nu)\in\cD,\ \nu\in\Omega\}
+  =\#\{\nu\in\cN_\fa:\ t_{R'}(\nu)\in\cD,\ \nu\in\eta^{-1}\Omega\} .
+\]
+The set $\eta^{-1}\Omega$ is compact open, and $\sn_M(\eta^{-1}\Omega)=\sn_M(\Omega)$,
+because multiplication by the unit $\eta$ preserves the Haar measure of $\fn_{0,v}$ and
+the set $N(\fa_v)$ at every $v\mid M$. A compact open set $\Omega$ is a finite union of
+cosets of $M^j\hnM$ for some $j\ge1$, so $\eta^{-1}\Omega$ depends only on the class of
+$\eta$ modulo $M^j$, and only finitely many sets $\eta^{-1}\Omega$ occur. Apply
+Theorem~\ref{nc:thm:EQ}, cell by cell, to each of them.
+\end{proof}
+
+For a CM field of degree $2g$ the places of $F$ are the $g$ real embeddings
+$\sigma_1=\mathrm{id},\dots,\sigma_g$, all Euclidean, and $\covol(\fn_0)=\sqrt{d_F}\,N\fa$.
+For $X\in\R^g_{>0}$ let $B(X)=\{\delta\in F:\ 0<\sigma_j\delta\le X_j\ (1\le j\le g)\}$,
+which is $\{\delta:t_R(\delta)\in(0,1]^g\}$ for $R_j=\sqrt{X_j}$, and $x=\prod_jX_j$.
+
+\begin{corollary}[Norms in boxes, CM fields]\label{qr:thm:A}
+Let $K$ be a CM field, $\fa$ a fractional ideal of $K$ and $\fn_0=N_{K/F}\fa$. Let
+\[
+   A_\fa(X)=\#\bigl(\cN_\fa\cap B(X)\bigr),\qquad
+   A'_\fa(X)=\#\bigl(N(K^\times)\cap\fn_0\cap B(X)\bigr)\ \ge\ A_\fa(X).
+\]
+As $x\to\infty$, uniformly in $X\in\R^g_{>0}$,
+\[
+  A_\fa(X)=(\beta_K+o(1))\,\frac{x}{\sqrt{d_F}\;N\fa\;\sqrt{\log x}},
+\]
+and the same holds for $A'_\fa$; moreover
+$A'_\fa(X)-A_\fa(X)=O\bigl(x(\log x)^{-1/2-\kappa_0}\bigr)$ with $\kappa_0=1/(4|\cG|)$,
+$\cG$ the finite group of Lemma~\ref{nc:lem:integral}. For every $M\ge1$ and every
+compact open $\Omega\subseteq\hnM$ with boundary of measure zero,
+\[
+   \#\{\nu\in\cN_\fa\cap B(X):\ \nu\in\Omega\}=\bigl(\sn_M(\Omega)+o(1)\bigr)\,A_\fa(X),
+\]
+uniformly in $X$; the same holds for $N(K^\times)\cap\fn_0$ and $A'_\fa$.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{nf:cor:allradii} with $\cD=(0,1]^g$, $\Leb(\cD)=1$, and $\Omega$ or
+$\hnM$; the bound for $A'_\fa-A_\fa$ is Step~2 of the proof of
+Theorem~\ref{nc:thm:EQ}, made uniform in the same way.
+\end{proof}
+
+\begin{remark}[Imaginary quadratic fields]\label{nf:rem:bernays}
+For $g=1$, $K=\Q(\sqrt{-D})$, the count $A_\fa(X)$ is the number of integers $n\le x/N\fa$
+represented by the positive definite binary quadratic form $N(z)/N\fa$, $z\in\fa$, of
+discriminant $d_K$. Corollary~\ref{qr:thm:A} is then Bernays's theorem
+\cite{bernays}: the number of such integers is $(\kappa_D+o(1))\,y/\sqrt{\log y}$ with
+$\kappa_D=\beta_K$, independent of the class of the form; see Blomer and Granville
+\cite[pp.~261 and~268]{blomer-granville}, whose $\kappa_D=a_{1/2}$ agrees with
+$\beta_K=2^{1-r}\sqrt{L(1,\chi)E/\pi}$, and Moree and Osburn \cite{moree-osburn}. For
+$\Z[i]$ it is Landau's theorem \cite{landau}, $\beta_K=b=0.764223\ldots$, the
+Landau--Ramanujan constant, and for $\Z[\omega]$ it gives Bernays's constant
+$0.638909\ldots$ for the form $X^2+XY+Y^2$. The equidistribution in residue classes is,
+for $\Z[i]$ and $\cO=\Z$, the theorem of Prachar \cite{prachar} on sums of two squares
+in arithmetic progressions.
+\end{remark}
+
+\begin{remark}[Odoni's theorem]\label{nf:rem:odoni}
+For an extension $K_2/K_1$ of number fields and a full module $M\subseteq\cO_{K_2}$,
+Odoni \cite[Theorem~S]{odoni3} counts the principal ideals of $K_1$ of norm at most $x$
+that are relative norms of principal ideals generated by elements of $M$, and proves
+an asymptotic expansion with main term of order $x(\log x)^{\alpha-1}$, where $\alpha$
+is the Dirichlet density of the primes of $K_1$ that are norms of primes of $K_2$; for a
+quadratic extension $\alpha=\frac12$. The exponent and the existence of an asymptotic
+ordered by the norm of the ideal are therefore his. Theorem~\ref{nc:thm:EQ} differs in
+three ways: it counts elements of $F$, with their signs, arguments and residue classes,
+in boxes rather than principal ideals ordered by norm; it is uniform in the shape of the
+box; and it evaluates the constant $\beta_K$, which Odoni does not identify. The value
+of the constant is what Sections~\ref{nf:sec:differences} and~\ref{nf:sec:gap} need.
+\end{remark}

@@ -1,0 +1,68 @@
+\section{AI Provenance}\label{nf:sec:provenance}
+
+This section says who produced what, so that the reader can judge how much weight the
+paper can bear.
+
+\emph{The mathematics.} The statements, proofs and computations of this paper were
+produced by Claude Fable~5.2, an AI model of Anthropic, in the work for \cite{amit-ar}
+(18 to 21 December 2026), where most of them appear in a less general form. The
+generalisations made here (Theorem~\ref{cm:thm:NK} and Theorem~\ref{ds:thm:astraB}(a),
+(b) over an arbitrary nonarchimedean local field, where \cite{amit-ar} treats
+$F_v=\Q_p$; the norm count for all signatures as the single route to the CM case; the
+upper bounds of Theorem~\ref{nf:thm:diamond}) and the text of this paper were written by
+Claude Opus~5.5, also an AI model of Anthropic, on 21 December 2026. The model is the
+author of the results and of the text.
+
+\emph{The human contribution.} Alon Amit proposed the problem from which the results
+arose, proposed separating the results on norms into this paper, supplied the note
+\cite{astra}, the referee report \cite{chatgpt-report} and the pages of the printed
+sources against which the cited theorems were checked, and takes responsibility for
+posting the paper. He did not write or verify the proofs.
+
+\emph{Contributions of ChatGPT \textup{(}OpenAI\textup{)}.} The note ``Products of local
+norm maps'' \cite{astra} of ChatGPT-Astra contains the two-set form with the geometric mean
+of Theorem~\ref{cm:thm:NK}, its synchronized induction, the classification of the cases
+of equality in Theorem~\ref{ds:thm:astraB} and the example of the dyadic ramified
+factors; its results are used with credit. A referee report by ChatGPT
+\cite{chatgpt-report} on \cite{amit-ar} proposed the certificate for the constants
+$\ctri$ and $\csq$, the shorter proof of Remark~\ref{qr:rem:shortgap}, and the form of
+Proposition~\ref{nc:prop:geomean}.
+
+\emph{Checks.} The proofs taken from \cite{amit-ar} were read there by further sessions
+of the same model, which had not written the proof in question and derived the
+statements again independently, and were tested numerically
+(Section~\ref{nf:sec:numerics}). The generalisations listed above have been read once,
+by the session that wrote them. Independent sessions of one model can share blind
+spots, so this checking is weaker than a reading by a mathematician. \emph{No human has
+verified the proofs.}
+
+\emph{Formalization in Lean.} The results of \cite{amit-ar} were formalized in Lean~4
+with Mathlib; the files are in the folder \texttt{arithmetic-rigidity/lean} of the
+repository \cite{repo}, whose file \texttt{PARTS-III-IV-STATUS.md} lists what is checked
+and what is assumed. For the results of this paper, the following are machine-checked
+as deductions from classical statements that enter as hypotheses: the norm Kneser
+inequality at a finite level for every quadratic extension of number fields, tame and
+wild (the two-set form for the factor at one prime, and $\nu(N(X-X))\ge|X|$ at every
+level), the cases of
+equality for $\Z[i]$ and $\Z[\omega]$, the two-set inequalities of
+Theorem~\ref{nc:lem:twoset} with their equality cases, Proposition~\ref{nc:prop:geomean},
+Theorem~\ref{nc:thm:NKinf}, the count of Theorem~\ref{nc:thm:EQ}, and the lower bound
+$\kappa_K\ge1.066$ for $K\ne\Q(\sqrt{-3}),\Q(i)$ (for fields that are not CM in the
+weaker form $\kappa_K^2\ge1.186$). Not formalized: Theorem~\ref{ds:thm:astraB} in
+general, Corollaries~\ref{nf:cor:allradii} and \ref{qr:thm:A}, Theorems~\ref{qr:thm:B}
+and \ref{nf:thm:diamond}, the values in Theorem~\ref{qr:thm:gap}(a), the refined
+constants of Theorems~\ref{qr:thm:C} and \ref{nc:thm:kappa}, and Lemma~\ref{nc:lem:oddram}.
+The formalization found no false statement among the results of this paper.
+
+\emph{Classical inputs.} Section~\ref{nc:sub:cited} lists the classical theorems that
+the proofs use, and says for each whether its statement was compared with a printed
+source; the comparisons are recorded in the file \texttt{LITERATURE-CHECK.md} of the same
+folder. They found no mismatch.
+
+\emph{Computations.} Apart from the certified constants \eqref{qr:eq:enclosures} and the
+nine certified cyclotomic values in the proof of Theorem~\ref{qr:thm:C}, no proof
+depends on a computation. The programs and logs are in the repository \cite{repo}.
+
+\emph{What we ask of the reader.} The results should be treated as announced and
+unverified until a human reader has checked them. Corrections are welcome at the
+repository.

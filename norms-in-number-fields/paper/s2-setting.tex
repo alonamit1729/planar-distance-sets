@@ -1,0 +1,299 @@
+\section{The setting, and the classical theorems we use}\label{nf:sec:setting}
+
+\subsection{Fields and places}\label{nc:sub:setting}
+
+Throughout, $K\subset\C$ is a number field with $\overline K=K$ and $K\not\subset\R$;
+$\tau$ is the restriction of complex conjugation to $K$, $F=K\cap\R$ is its fixed field,
+so $[K:F]=2$, and $N=N_{K/F}$, $N(z)=z\,\tau z$. Let $g=[F:\Q]$. A place $\rho$ of $F$ is
+of one of three kinds:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \emph{Euclidean}: $\rho$ is real and $K\otimes_FF_\rho\cong\C$. Above $\rho$ there is
+one complex place $\sigma_\rho$ of $K$, and $\rho(N(z))=|\sigma_\rho z|^2$.
+\item \emph{Lorentzian}: $\rho$ is real and $K\otimes_FF_\rho\cong\R\times\R$. Above
+$\rho$ there are two real places $\sigma_\rho$ and $\sigma'_\rho=\sigma_\rho\circ\tau$ of
+$K$, and $\rho(N(z))=\sigma_\rho(z)\,\sigma'_\rho(z)$.
+\item \emph{complex}: then $K\otimes_FF_\rho\cong\C\times\C$, there are two complex
+places $\sigma_\rho$, $\sigma'_\rho=\sigma_\rho\circ\tau$ of $K$ above $\rho$, and
+$\rho(N(z))=\sigma_\rho(z)\,\sigma'_\rho(z)$ for an embedding $\rho$ and the embedding
+$\sigma_\rho$ of $K$ that extends it.
+\end{itemize}
+Let $e$, $l$, $s$ be the numbers of Euclidean, Lorentzian and complex places, so
+$g=e+l+2s$, and let $k=l+s$. The triple $(e,l,s)$ is the \emph{signature} of $K$. The
+place $\rho_1$ given by the inclusion $F\subset\R$ is Euclidean, with $\sigma_{\rho_1}$ the
+inclusion $K\subset\C$; so $e\ge1$. The field $K$ is a CM field if and only if $k=0$.
+We write $n_\rho\in\{1,2\}$ and $n_\sigma\in\{1,2\}$ for the local degrees of places of
+$F$ and of $K$ ($1$ for real, $2$ for complex places).
+
+Every quadratic extension $K/F$ of number fields in which at least one real place of $F$
+becomes complex arises in this way, after an embedding of $K$ in $\C$ that extends such
+a place; so the setting is that of an arbitrary quadratic extension with a
+distinguished Euclidean place. The local statements of
+Sections~\ref{nf:sec:local} and~\ref{nf:sec:infinite} hold for every quadratic
+extension of number fields, and we say so where it matters.
+
+\emph{Radii} are vectors $R=(R_\sigma)_\sigma\in\R_{>0}^{e+2k}$ indexed by the places
+$\sigma$ of $K$. For a fractional ideal $\fa$ of $K$ the \emph{box} (or \emph{model set})
+is
+\[
+   M(\fa,R)=\{z\in\fa:\ |\sigma z|\le R_\sigma\ \text{for every place $\sigma$ of $K$}\}
+   \subset\C .
+\]
+With $\KR=K\otimes_\Q\R=\prod_\sigma K_\sigma=\C^e\times(\R^2)^l\times(\C^2)^s$ and
+\[
+  \sB(R)=\{w\in\KR:\ |w_\sigma|\le R_\sigma\ \forall\sigma\},\qquad
+  x(R)=\prod_\sigma R_\sigma^{\,n_\sigma},\qquad
+  \vol\sB(R)=\pi^{e+2s}\,4^{l}\,x(R),
+\]
+we have $M(\fa,R)=\fa\cap\sB(R)$; the covolume of $\fa$ in $\KR$ is
+$\covol(\fa)=2^{-e-2s}\sqrt{|d_K|}\,N\fa$.
+
+\paragraph{Arithmetic invariants.} Let $d_F$, $d_K$ be the discriminants and $\fd=\fd_{K/F}$
+the relative discriminant, so $|d_K|=d_F^2\,N\fd$. Let $\Ram$ be the set of finite
+primes of $F$ that ramify in $K$, $r=|\Ram|$, $\chi$ the quadratic Hecke character of
+$K/F$ \textup{(}$\chi(\fp)=1$ for split and $-1$ for inert primes\textup{)}, $\rho_F$ the
+residue of $\zeta_F$ at $1$, and
+\begin{equation}\label{nc:eq:mK}
+\begin{gathered}
+  E=\prod_{\fp\in\Ram}\Bigl(1-\frac1{N\fp}\Bigr)^{-1}\prod_{\fp\ \mathrm{inert}}
+  \Bigl(1-\frac1{N\fp^2}\Bigr)^{-1},\qquad
+  \beta_K=2^{1-r}\sqrt{\frac{L(1,\chi)\,E}{\pi\,\rho_F}},\\
+  m_K=\beta_K\Bigl(\frac2\pi\Bigr)^{e}\Bigl(\frac12\Bigr)^{l}\Bigl(\frac1{2\pi}\Bigr)^{s}
+  \sqrt{|d_F|\,N\fd},\qquad
+  \kappa_K=2^l\,6^s\,m_K=\beta_K\Bigl(\frac2\pi\Bigr)^{e}\Bigl(\frac3\pi\Bigr)^{s}
+  \sqrt{|d_F|\,N\fd}.
+\end{gathered}
+\end{equation}
+For a CM field $\kappa_K=m_K$, and we also write $c_K$ for it. Norms of ideals written
+$N\fc$ without a subscript are absolute norms, for ideals of $K$ and of $F$;
+$N_{K/F}\fc$ is the relative norm of an ideal. $\mu_K$ is the group of roots of unity
+of $K$, $w_K=|\mu_K|$, $U=\cO_F^\times$, $U^1=\{u\in\cO_K^\times:N(u)=1\}$, and $h=h_F$
+and $h_K$ are the class numbers. Logarithms are natural, $e(t)=e^{2\pi it}$, and
+$\sa(x)=x/\sqrt{\log x}$ is the unit in which norms are counted.
+
+\subsection{The norm at infinity, types, and balanced radii}\label{nf:sub:infinity}
+
+$\FR=F\otimes_\Q\R=\R^{e+l}\times\C^s$, with Lebesgue measure, and
+\[
+  \bN\colon\KR\to\FR,\qquad \bN(w)_\rho=|w_{\sigma_\rho}|^2\ \ (\rho\ \text{Euclidean}),
+  \qquad \bN(w)_\rho=w_{\sigma_\rho}w_{\sigma'_\rho}\ \ (\text{otherwise}).
+\]
+For $z\in K$, $\bN(z)=N(z)$ under the embeddings $K\subset\KR$, $F\subset\FR$. The
+automorphism $\tau$ extends to $\KR$: it is complex conjugation on the factor
+$\C$ at a Euclidean place and exchanges the coordinates $\sigma_\rho,\sigma'_\rho$
+elsewhere; $\bN(w)=w\,\tau w$. For $c>0$ let $\sB_c=\sB((c,\dots,c))$ and
+\[
+  \fT_c=\bN(\sB_{\sqrt c})=[0,c]^e\times[-c,c]^l\times\{v\in\C:|v|\le c\}^s,\qquad
+  \vol\fT_c=c^{g}\,2^l\,\pi^s ,
+\]
+and let
+$\FR^\circ=\{t\in\FR:\ t_\rho>0\ (\rho\ \text{Euclidean}),\ t_\rho\ne0\
+(\text{otherwise})\}$.
+
+Let $\fn_0=N_{K/F}\fa$, with $\covol(\fn_0)=2^{-s}\sqrt{|d_F|}\,N\fa$ in $\FR$; thus
+\begin{equation}\label{nc:eq:covolratio}
+   \frac{\covol(\fa)}{\covol(\fn_0)}=2^{-e-s}\sqrt{|d_F|\,N\fd}.
+\end{equation}
+For $\nu\in\fn_0\setminus\{0\}$ let $\fm_\nu=\nu\fn_0^{-1}$, an integral ideal of $F$.
+Put
+\[
+  \cN_\fa=\{N(y):\ y\in\fa,\ y\ne0\}\subseteq\fn_0 .
+\]
+Elements of $\cN_\fa$ lie in $\FR^\circ$. With \eqref{nc:eq:covolratio} the constant
+$\kappa_K$ of \eqref{nc:eq:mK} reads
+\begin{equation}\label{nf:eq:kappacinf}
+   \kappa_K\ =\ c_\infty\,\beta_K\,\frac{\covol(\fa)}{\covol(\fn_0)},\qquad
+   c_\infty:=\Bigl(\frac4\pi\Bigr)^{e}\Bigl(\frac6\pi\Bigr)^{s};
+\end{equation}
+this is the form in which it arises (Section~\ref{nf:sec:differences}).
+
+\paragraph{Types.} For radii $R$ let $X_\rho=X_\rho(R)$ be $R_{\sigma_\rho}^2$ at
+Euclidean places and $R_{\sigma_\rho}R_{\sigma'_\rho}$ at the others; then
+$x(R)=\prod_\rho X_\rho^{\,n_\rho}$. For $w\in\KR$ write $w/R=(w_\sigma/R_\sigma)_\sigma$.
+The \emph{type of $\nu\in F^\times$ at scale $R$} is
+\[
+   t_R(\nu)=\bigl(\rho(\nu)/X_\rho\bigr)_\rho\in\FR ;\qquad
+   t_R(N(d))=\bN(d/R)\quad(d\in K^\times).
+\]
+In particular $z\in\sB(R)$ implies $t_R(N(z))\in\fT_1$.
+
+\paragraph{Units and balanced radii.}\label{nc:sub:units}
+For $\epsilon\in\cO_K^\times$ and radii $R$ let
+$\epsilon R=(|\sigma\epsilon|R_\sigma)_\sigma$; then $x(\epsilon R)=x(R)$. Multiplication
+by $\epsilon$ maps $\fa$ onto $\fa$, $M(\fa,R)$ onto $M(\fa,\epsilon R)$ and $\cN_\fa$
+onto $N(\epsilon)\cN_\fa=\cN_\fa$, it leaves $\fm_\nu$ and all $|t_\rho|$ unchanged
+($|t_{\epsilon R}(N(\epsilon)\nu)_\rho|=|t_R(\nu)_\rho|$), and it is a similarity of the
+plane $\C\supset K$. By Dirichlet's unit theorem for $K$ the vectors
+$(\log|\sigma\epsilon|)_\sigma$ form a lattice of full rank in
+$\{v:\sum_\sigma n_\sigma v_\sigma=0\}$. Hence there is $b_0\ge1$, depending on $K$ only, such that every $R$ is
+of the form $\epsilon R'$ with $R'$ \emph{balanced}:
+\begin{equation}\label{nc:eq:balanced}
+   b_0^{-1}\varrho\le R'_\sigma\le b_0\,\varrho\quad\text{for all }\sigma,\qquad
+   \varrho=x(R)^{1/2g}.
+\end{equation}
+The sign of
+$\rho(N(\epsilon))$ at a Lorentzian place, and its argument at a complex place, are
+arbitrary; statements about types that are not invariant under changes of sign or
+argument are therefore made for balanced radii only.
+
+\begin{lemma}\label{nc:lem:U1}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $u\in U^1$: $|\sigma_\rho u|=1$ at Euclidean places and
+$|\sigma_\rho u|\,|\sigma'_\rho u|=1$ at the others. The map
+$\pos\colon U^1\to\R^k$, $\pos(u)=(\log|\sigma_\rho u|)_{\rho\ \text{not Euclidean}}$, has
+kernel $\mu_K$, and $\Lambda=\pos(U^1)$ is a lattice of full rank in $\R^k$.
+\item Let $K^1_\R=\{w\in\KR:\bN(w)=1\}\cong(S^1)^e\times(\R^\times)^l\times(\C^\times)^s$.
+Then $U^1$ is a discrete subgroup of $K^1_\R$ with compact quotient.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $u\,\tau u=1$ and $\sigma_\rho\tau=\overline{\sigma_\rho}$ at Euclidean places,
+$\sigma_\rho\tau=\sigma'_\rho$ at the others. An element of the kernel is an algebraic
+integer all of whose conjugates have absolute value $1$, a root of unity (Kronecker).
+The norm $N\colon\cO_K^\times\to U$ has image of finite index (it contains $U^2$) and
+kernel $U^1$, so by Dirichlet's theorem
+$\operatorname{rank}U^1=(e+2l+2s-1)-(e+l+s-1)=k$. The image of $\cO_K^\times$ under
+$\epsilon\mapsto(\log|\sigma\epsilon|)_\sigma$ is discrete, hence so is $\Lambda$, which
+has rank $k$. (b) Extend $\pos$ to $K^1_\R$ by the same formula; it is a continuous
+surjection onto $\R^k$ with compact kernel, and $\Lambda$ is cocompact in $\R^k$.
+\end{proof}
+
+\subsection{Local notation}\label{nf:sub:localnotation}
+
+For a finite prime $v$ of $F$ let $F_v$ be the completion, $\cO_v$ its ring of
+integers, $\fp_v$ its maximal ideal, $q_v$ the cardinality of the residue field, and
+$v(\cdot)$ the normalised valuation. Let $K_v=K\otimes_FF_v$, with the norm
+$N\colon K_v\to F_v$; it is $F_v\times F_v$ with $N(x_1,x_2)=x_1x_2$ if $v$ splits in
+$K$, and a quadratic field extension of $F_v$ otherwise (unramified if $v$ is inert).
+Let $\cO_{K,v}=\cO_K\otimes_{\cO_F}\cO_v$, $\fa_v=\fa\otimes_{\cO_F}\cO_v$, and
+$\fn_{0,v}=\fn_0\otimes_{\cO_F}\cO_v$. Then $\fa_v=\alpha_v\cO_{K,v}$ for some
+$\alpha_v\in K_v^\times$, and $\fn_{0,v}=N(\alpha_v)\cO_v$. For an integer $M\ge1$ let
+$\ha_M=\prod_{v\mid M}\fa_v$ and $\hnM=\prod_{v\mid M}\fn_{0,v}$, the products over the
+primes of $F$ dividing $M$, with the product norm $N\colon\ha_M\to\hnM$; $\fa$ and
+$\fn_0$ are embedded diagonally, densely, and $\ha_M/M\ha_M=\fa/M\fa$. Haar measures of
+compact groups are normalised to total mass $1$ and written $|\cdot|$.
+
+\begin{definition}\label{cm:def:local}
+For a finite prime $v$ of $F$ let $\sn_v$ be the Haar measure of $\fn_{0,v}$, restricted
+to the closed set $N(\fa_v)$ and normalised to total mass $1$. For $M\ge1$ let
+$\sn_M=\prod_{v\mid M}\sn_v$, a probability measure on $\hnM$.
+\end{definition}
+
+Section~\ref{nf:sec:local} shows that $\sn_v$ is the image of the Haar measure of
+$\fa_v$ under $N$ when $v$ is inert or ramified, and that $N(\fa_v)$ has Haar measure
+$1$, $q_v/(q_v+1)$, $\frac12$ in $\fn_{0,v}$ for $v$ split, inert, ramified. The measure
+$\sn_M$ is the distribution of the relative norms in residue classes
+(Theorem~\ref{nc:thm:EQ}).
+
+\subsection{Cited theorems}\label{nc:sub:cited}
+
+The proofs use the following classical theorems and nothing else beyond textbook
+algebraic number theory. For each we say where it was compared with a printed source;
+the comparison was made by the method described in Section~\ref{nf:sec:provenance}.
+
+\begin{description}[leftmargin=1.5em,itemsep=3pt]
+\item[(H) Hecke.] Let $k_0$ be a number field ($F$ or $K$). A
+\emph{Gr\"ossencharacter of $k_0$ modulo an integral ideal $\fm$} is a character
+$\omega$ of the group $I^\fm$ of fractional ideals prime to $\fm$ such that
+$\omega((\alpha))=\omega_f(\alpha)\,\omega_\infty(\alpha)$ for all integers $\alpha$ prime
+to $\fm$, with $\omega_f$ a character of $(\cO/\fm)^\times$ and $\omega_\infty$ a
+continuous character of $(k_0\otimes\R)^\times$. No restriction is put on
+$\omega_\infty$: it may have factors $|x|^{iy}\sgn(x)^a$ at real places and
+$|z|^{iy}(z/|z|)^n$ at complex places. If $\omega$ is not of the form
+$\fc\mapsto N\fc^{\,it}$ on $I^\fm$, then $L(s,\omega)=\sum_{\fc}\omega(\fc)N\fc^{-s}$,
+the sum over the integral ideals $\fc$ prime to $\fm$, extends to an entire function
+without zeros on $\re s=1$; $\zeta_{k_0}$ is meromorphic with a single simple pole at
+$1$, residue $\rho_{k_0}$, and no zero on $\re s=1$. Sources: Hecke \cite{hecke};
+Neukirch \cite[Ch.~VII, (6.1), (5.11), (8.5)]{neukirch}; Lang \cite[Ch.~XIV, Thms~12
+and~14; Ch.~XV, \S4, Thms~2 and~3]{lang-ant}. Checked at these sources; the passage
+between idelic Hecke characters (Lang) and Gr\"ossencharacters modulo $\fm$
+(Neukirch) and the omission of the finitely many Euler factors at primes dividing
+$\fm$ are standard and were not read at a source.
+\item[(D) Delange.] Let $a_n\ge0$ and suppose that $f(s)=\sum_na_nn^{-s}$ converges
+for $\re s>1$ and equals $(s-1)^{-\varpi}g(s)+h(s)$ there, with $\varpi>0$ real and
+$g,h$ holomorphic on an open set containing $\{\re s\ge1\}$. Then
+$\sum_{n\le y}a_n=(g(1)/\Gamma(\varpi)+o(1))\,y(\log y)^{\varpi-1}$. Source: Delange
+\cite[Th\'eor\`eme~III]{delange}; checked in the form of Tenenbaum
+\cite[Ch.~II.7, Thm~7.28]{tenenbaum}, which needs less. For $\varpi=1$ this is the
+Wiener--Ikehara theorem.
+\item[(N) Hasse's norm theorem and local symbols.] For a place $v$ of $F$ let
+$\eta_v\colon F_v^\times\to\{\pm1\}$ be the norm residue symbol of $K/F$:
+$\eta_v(a)=1$ if and only if $a$ is a norm from $K\otimes_FF_v$. Then: $\eta_v=1$ if $v$
+is a split prime, a Lorentzian place or a complex place; $\eta_v(a)=(-1)^{v(a)}$ if $v$
+is an inert prime; if $v\in\Ram$ then $\eta_v$ is not trivial on $\cO_v^\times$ and is
+trivial on $1+\fp_v^{f_v}$ for some $f_v\ge1$; $\eta_v=\sgn$ at Euclidean places;
+$\prod_v\eta_v(a)=1$ for $a\in F^\times$; and $a\in N(K^\times)$ if and only if
+$\eta_v(a)=1$ for all $v$. Sources: Neukirch \cite[Ch.~VI, (4.5)]{neukirch} (Hasse's
+theorem); Lang \cite[Ch.~IX, \S3, Lemma~4; Ch.~VII, \S4; Ch.~X, \S3; Ch.~XI, \S4,
+Thm~3]{lang-ant}, from which the statements on local symbols and the product formula
+follow for quadratic extensions. Checked.
+\item[(LC) Local class field theory, quadratic case.] For a quadratic field extension
+$L/F_v$ of nonarchimedean local fields, $N(L^\times)$ has index $2$ in $F_v^\times$; if
+$L/F_v$ is unramified, $N$ maps the units of $L$ onto $\cO_v^\times$; if it is
+ramified, $N(\cO_L^\times)$ has index $2$ in $\cO_v^\times$, and the norm of a
+uniformiser of $L$ is a uniformiser of $F_v$. Source: Lang \cite[Ch.~IX, \S3, Lemma~4
+and Ch.~VII, \S4]{lang-ant}; checked. This holds for wildly ramified extensions too.
+\item[(WA) Weak approximation.] $k_0^\times$ is dense in $\prod_{v\in\Sigma}k_{0,v}^\times$
+for every finite set $\Sigma$ of places of $k_0$, archimedean places included.
+\item[(P) Pontryagin.] A continuous character of a closed subgroup of a locally compact
+abelian group extends to a continuous character of the group; a character of a
+subgroup of a discrete abelian group extends. \textbf{(SW)} On a compact abelian group the
+finite linear combinations of continuous characters are dense in the continuous
+functions, for the supremum norm. Source: Hewitt and Ross, \emph{Abstract Harmonic
+Analysis~I}, (24.12) and (22.17).
+\item[(BM) Brunn--Minkowski.] For nonempty compact $A,B\subset\R^n$:
+$|A+B|^{1/n}\ge|A|^{1/n}+|B|^{1/n}$. Used for $n=2$. Source: the survey of
+Gardner \cite{gardner}.
+\item[(Mk) Minkowski's convex body theorem.] A compact convex set in $\R^n$ that is
+symmetric about $0$ and has volume at least $2^n\covol(L)$ contains a nonzero point of
+the lattice $L$. \textbf{(Kr) Kronecker.} An algebraic integer all of whose conjugates
+have absolute value $1$ is a root of unity.
+\item[(CNF) Class number formula.] Let $k_0$ be a number field with $r_1$ real and
+$r_2$ complex places, class number $h_{k_0}$, $w_{k_0}$ roots of unity and discriminant
+$d_{k_0}$. Its \emph{regulator} $R_{k_0}$ is $|\det(n_v\log|\epsilon_i|_v)_{i,\,v\ne v_0}|$,
+where $\epsilon_1,\dots,\epsilon_{r_1+r_2-1}$ is a basis of the units modulo roots of unity,
+$v$ runs over the infinite places except one place $v_0$, $|\cdot|_v$ is the ordinary
+absolute value and $n_v\in\{1,2\}$. Then
+\[
+  \rho_{k_0}=\frac{2^{r_1}(2\pi)^{r_2}\,h_{k_0}R_{k_0}}{w_{k_0}\sqrt{|d_{k_0}|}} .
+\]
+Moreover $\zeta_K(w)=\zeta_F(w)L(w,\chi)$, so $L(1,\chi)=\rho_K/\rho_F$, and
+$|d_K|=d_F^2N\fd$ with $\fd$ divisible exactly by the primes of $\Ram$ (Dedekind).
+Sources: Neukirch \cite[Ch.~VII, \S5]{neukirch}; Lang \cite[Ch.~VIII, XIII]{lang-ant}.
+\item[(Ch) Chevalley's formula for ambiguous classes.] Let $\mathrm{Cl}_K^\tau$ be
+the group of ideal classes of $K$ that are fixed by $\tau$. Then
+\[
+  |\mathrm{Cl}_K^\tau|=\frac{h_F\,2^{\,t}}{2\,[\cO_F^\times:\cO_F^\times\cap N(K^\times)]},
+\]
+where $t$ is the number of places of $F$, finite or infinite, that ramify in $K$, a real
+place of $F$ being ramified when the places of $K$ above it are complex; so $t=r+e$.
+Source: Chevalley \cite{chevalley}; checked in the form of Lang \cite[Ch.~13, \S4,
+Lemma~4.1]{lang-cyc} (for $K/F$ cyclic, $|\mathrm{Cl}_K^G|=h_F\,e(K/F)/([K:F]\,
+[\cO_F^\times:N K^\times\cap\cO_F^\times])$, with $e(K/F)$ the product of the
+ramification indices over all places of $F$). Only $h_K\ge|\mathrm{Cl}_K^\tau|$ and this
+formula are used.
+\item[($\Xi$) Monotonicity of the completed zeta function.] For a number field
+$k_0$ with $r_1$ real and $r_2$ complex places let
+\[
+  \xi_{k_0}(\sigma)=\sigma(\sigma-1)\,|d_{k_0}|^{\sigma/2}
+  \bigl(\pi^{-\sigma/2}\Gamma(\sigma/2)\bigr)^{r_1}
+  \bigl((2\pi)^{-\sigma}\Gamma(\sigma)\bigr)^{r_2}\zeta_{k_0}(\sigma).
+\]
+Then $\xi_{k_0}$ is positive and nondecreasing on $[1,\infty)$; in particular
+$\xi_{k_0}(1)\le\xi_{k_0}(2)$, where $\xi_{k_0}(1)$ is the limit at $1$. Reason: $\xi_{k_0}$
+is, up to a constant factor, $\sigma(\sigma-1)$ times the completed Dedekind zeta
+function, which is entire of order $1$ after this multiplication and satisfies
+$\xi_{k_0}(\sigma)=\xi_{k_0}(1-\sigma)$; its zeros $\varrho$ are those of $\zeta_{k_0}$
+with $0<\re\varrho<1$; the Hadamard product and the functional equation give
+$\xi_{k_0}'/\xi_{k_0}(\sigma)=\sum_\varrho\re(\sigma-\varrho)^{-1}$ for real $\sigma$,
+and every term is positive for $\sigma\ge1$. Source: Stark \cite[Lemma~3]{stark}; not
+compared with the source.
+\item[(L1), (L2) Louboutin.] (L1) For every number field $F$ of degree $m>1$:
+$\rho_F\le\big(\mathrm e\log d_F/(2(m-1))\big)^{m-1}$ \cite[Theorem~1]{louboutin00},
+\cite{louboutin01}. (L2) For a primitive even Dirichlet character $\chi$ of conductor
+$f>1$: $|L(1,\chi)|\le\frac12(\log f+c_0)$ with $c_0=2+\gamma-\log(4\pi)=0.0462$
+\cite{louboutin93,louboutin04}; Ramar\'e \cite{ramare} has the sharper $\frac12\log f$.
+Not compared with the sources. They are used only for the constant $1.066$ in
+Theorem~\ref{qr:thm:C}; the weaker gap $c_K>1$ of Remark~\ref{qr:rem:shortgap} does not
+use them.
+\end{description}

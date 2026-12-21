@@ -1,0 +1,129 @@
+\section{Numerical checks}\label{nf:sec:numerics}
+
+None of the following is part of a proof. The scripts and their logs are in the folder
+\texttt{arithmetic-rigidity/code/} of the repository \cite{repo}; the folder
+\texttt{norms-in-number-fields/} there maps each of them to the result it tests.
+
+\paragraph{Norms by type with a complex place and local conditions.} A script in
+\texttt{code/N/phase13/} (\texttt{eq\_check.gp}, log \texttt{eq\_check.log}; about six
+minutes) tests Theorem~\ref{nc:thm:EQ} in a case with a complex place: $F=\Q(\theta)$,
+$\theta^3=2$, and $K=F(\sqrt{-3})$, of signature $(e,l,s)=(1,0,1)$, with $h_F=h_K=1$,
+one ramified prime $\fp_3$ ($r=1$), $\fa=\cO_K$, $\beta_K=0.63891$. It counts the
+$\nu\in\cO_F$ with $0<\rho_1(\nu)\le\lambda$, $|\rho_{\rm c}(\nu)|\le\lambda$ that are norms
+from $K$ (global Hilbert symbol), for $x=\lambda^3$ up to $1.06\cdot10^7$, and splits the
+count by the argument of $\rho_{\rm c}(\nu)$ in $8$ sectors and by local type at the
+primes $\fp_2$ (inert), $\fp_3$ (ramified) and $\fp_5$ (inert, of norm $5$). Results:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item count divided by $\pi\beta_K\,x/(\covol(\fn_0)\sqrt{\log x})$: $1.118$, $1.097$,
+$1.083$, $1.076$, $1.069$, $1.064$ at $\lambda=30,50,80,110,160,220$. The excess
+decreases roughly like $1/\log x$, as for the fields of Remark~\ref{nf:rem:EQnum}.
+\item the $8$ sectors of the argument: each holds between $0.12490$ and $0.12509$ of
+the $1\,087\,579$ norms at $\lambda=220$ (predicted $0.125$).
+\item residues modulo $\fp_5$ at $\lambda=220$: the four unit classes hold
+$0.2387$, $0.2386$, $0.2386$, $0.2386$ (predicted $0.24$ each) and the class $0$ holds
+$0.0456$ (predicted $0.04$).
+\item valuation at $\fp_2$ equal to $0$, $1$, $2$: $0.737$, $0$, $0.194$ (predicted $0.75$, $0$,
+$0.1875$); valuation at $\fp_3$ equal to $0$, $1$: $0.653$, $0.226$ (predicted $0.6667$,
+$0.2222$); all norms prime to $\fp_3$ lie in the residue class $1$ modulo $\fp_3$, as
+Lemma~\ref{nc:lem:cellmeasure} predicts.
+\end{itemize}
+The proportions that depend on a valuation approach their limits slowly (the count of
+$\fm\in S$ with a prescribed valuation has its own correction of relative size
+$1/\log x$); the equidistribution in argument and in unit residue classes is already
+accurate to three digits.
+
+\paragraph{The two-set inequalities.} We searched for counterexamples to
+Theorem~\ref{nc:lem:twoset}(b), (c) (scripts and logs in
+\texttt{code/R/phase16/}). In $\R^2$: an optimiser over pairs of
+convex polygons with $3$ to $8$ vertices and exact image measure found no ratio of the
+image measure to $\min(|W|,|W'|)$ below $1.0058$; unions of grid cells, by annealing,
+none below $1.333$; staircase approximations of the diamond with $2$ to $32$ steps give
+$2$, $1.33$, $1.14$, $1.067$, $1.032$. In $\C^2$: the set $\{|z_1|+|z_2|\le1\}$ gives
+$1.9106$ in a discretisation ($6/\pi=1.9099$); the ball gives $8/\pi$, the bidisc
+$16/\pi$, the sets $|z_1|^p+|z_2|^p\le1$ with $p\in\{0.5,0.7,1.5,3\}$ at least $2.27$;
+the planar problem of \eqref{nc:eq:cx3} for pairs of star-shaped sets with $3$ to $13$
+knots stays above the bound by a factor $1.0036$ for equal sets and $1.025$ for
+different sets. With $\sqrt{|W|\,|W'|}$ in place of the minimum the
+optimiser found no ratio below $1.0078$ in $\R^2$, in agreement with
+Proposition~\ref{nc:prop:geomean}(b). We also
+solved, on grids of $60$, $120$ and $240$ cells, the linear programme for the best
+window with sections that are symmetric intervals (maximise $\int a$ subject to
+$|x-x'|\,(a(x)+a(x'))\le1$): the ratios are $1.033$, $1.017$, $1.008$, with the diamond
+as optimiser, in agreement with Theorem~\ref{nc:lem:twoset}(b).
+
+\paragraph{Boxes and diamonds.} In the quartic field of discriminant $-507$
+($e=l=1$, $m_K=1.378$; \texttt{code/R/phase14b/}, \texttt{norm\_cover.py}) let $U$ be the
+number of norms whose type lies in the admissible region, which is the upper bound used
+in the proof of Theorem~\ref{nf:thm:diamond}, and let ``limit'' be
+$4m_K\,n/\sqrt{\log n}$ for the box and $2m_K\,n/\sqrt{\log n}=\kappa_K\,n/\sqrt{\log n}$
+for the diamond, $n$ the number of points.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{full box} & \multicolumn{4}{c}{diamond}\\
+$R$ & $n$ & $\cN^\Delta$ & $\cN^\Delta/U$ & $U/$limit & $n$ & $\cN^\Delta$ & $\cN^\Delta/U$ & $U/$limit\\
+\midrule
+7 & 2679 & 3762 & 0.749 & 0.956 & 1353 & 1277 & 0.926 & 0.993\\
+11 & 16319 & 21912 & 0.788 & 0.963 & 8197 & 7134 & 0.954 & 0.994\\
+13 & 31877 & 41712 & 0.794 & 0.963 & 15925 & 13458 & 0.957 & 0.997\\
+15 & 56481 & 72665 & 0.800 & 0.965 & 28205 & 23406 & 0.967 & 0.997\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts of admissible norms agree with Theorem~\ref{nc:thm:EQ} and the constants
+$4m_K$, $2m_K$ to within $4\%$ and $0.5\%$. At this size the full box realises only $80\%$
+of its admissible norms as norms of differences, the diamond $97\%$. A fibre of the norm
+map with a single orbit of $U^1$ is certain to meet the doubled box only if the arc of
+the hyperbola inside the window is longer than one period of $U^1$, which is
+$\log1.7221$ in this field; for the box this holds for $|t|\le2.32$ out of the range
+$|t|\le4$, and for the doubled diamond for $|t|\le0.93$ out of $|t|\le1$. So the upper
+bound of Theorem~\ref{nf:thm:diamond} for boxes is approached slowly, if at all; the
+lower bound of \cite[Proposition~29.2]{amit-ar} for boxes is $2m_K$.
+
+\paragraph{The lower bound for $\kappa_K$.} We computed, in PARI/GP
+\cite{pari}, for $1347$ fields $K=F(\sqrt d)$ with $l=0$ or $l=1$, of degree up to $24$
+and with $w_K$ up to $30$ (scripts and logs in \texttt{code/R/phase17/}):
+the group $U^1$, the lattice $\Lambda$, the function $\Phi$ on about $30\,000$ units,
+$m_K^2$ from the definition \eqref{nc:eq:mK}, and $\prod t'(\fp)$. In all of them:
+$\Phi^2$ is an integer to $10^{-36}$ and $\min\Phi\ge1$, with equality exactly when
+$3\mid w_K$ and for some units of infinite order; $\covol(\Lambda)$ exceeds the bound
+of Theorem~\ref{nc:thm:packing} by a factor at least $3.72$; $m_K^2$ exceeds the right
+side of \eqref{nc:eq:23} by a factor between $1.001$ and $1.008$ at the minimum of each
+family; $\Psi_F$ exceeds the bound of Lemma~\ref{nc:lem:residue} by a factor at least
+$2.49$; and $\kappa_K^2$ exceeds the bound of Theorem~\ref{nc:thm:l0} by a factor at
+least $29.9$. Class groups were certified for a part of the fields only; in degree $12$
+and above they rest on GRH.
+
+\paragraph{Chevalley's formula and the lower bound, a second search.} We computed, in
+PARI/GP, for $11\,624$ fields $K=F(\sqrt d)$ that are not CM (scripts and logs in
+\texttt{code/R/phase19/}: \texttt{chev.gp}, \texttt{scan.gp}, \texttt{aggregate.log};
+$F$ real quadratic with $D\le110$, $28$ cubic, $19$ quartic and $8$ quintic fields $F$,
+with $h_F\in\{1,2,3,4,6\}$; $17$ signatures with $e\le4$, $l\le4$, $s\le2$; $r$ from
+$0$ to $6$; class groups certified for $[F:\Q]\le3$, under GRH otherwise):
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item the number of ideal classes of $K$ fixed by $\tau$, from the action of $\tau$ on
+the class group, and the index $[\cO_F^\times:\cO_F^\times\cap N(K^\times)]$, from global
+Hilbert symbols. The formula (Ch), in exactly the form stated in
+Section~\ref{nc:sub:cited} with $t=r+e$, holds in all $11\,624$ fields; they have $t$
+from $2$ to $7$, unit index from $2$ to $32$, and $3\,317$ of them have $h_F>1$.
+\item the index $\iota$ from the norms of the units of $K$: the inequality of
+Lemma~\ref{nc:lem:chev} holds in all fields, with equality in $9\,785$ of them.
+\item $U^1$ as the kernel of the norm on units, $\mathrm{Reg}^1$, and $m_K^2$ from
+\eqref{nc:eq:mK} with both kinds of Euler factors of $E$ (the product over the inert primes
+up to $3000$): \eqref{nc:eq:cnf1}, hence Lemma~\ref{nc:lem:reg}(b), holds to $15$ digits;
+\eqref{nc:eq:23} holds, the smallest ratio of the two sides being $1.0019$; $\Psi_F$ is at
+least $2.22$ times the bound of Lemma~\ref{nc:lem:residue}, and ($\Xi$) in the form
+$\xi_F(1)\le\xi_F(2)$ holds; the bounds for $\covol(\Lambda)$ and $\mathrm{Reg}^1$ in
+the proofs of Theorems~\ref{nc:thm:l0} and \ref{nc:thm:l1} hold, the latter with ratio only
+$1.098$ in the field of discriminant $-507$.
+\item $\kappa_K^2$ against the bound of Theorem~\ref{nc:thm:kappa}. The smallest values
+are: signature $(1,1,0)$, $\kappa_K^2=7.596$ (discriminant $-507$, $F=\Q(\sqrt{13})$;
+then $9.996$ for discriminant $-448$ and $13.25$ for $-1156$), $5.81$ times the bound
+$1.307$; $(2,1,0)$: $49.72$ (discriminant $52441$), ratio $15.6$; $(1,0,1)$: $48.02$
+(discriminant $-22707$), ratio $29.9$; $(1,2,0)$: $203.0$, ratio $38.8$; $(2,0,1)$:
+$375.0$, ratio $245$; $(3,1,0)$: $444.9$, ratio $57.6$; every other signature tested
+has $\kappa_K^2>2000$ and a ratio above $180$.
+\end{itemize}
+So the smallest value of $\kappa_K$ for a field that is not CM that we know is
+$\sqrt{7.596}=2.756$, for the quartic field of discriminant $-507$, against
+$c_{\Q(\sqrt{-7})}=1.2207$ for CM fields other than $\Q(\sqrt{-3})$ and $\Q(i)$.
