@@ -1,0 +1,25 @@
+# Lattice points on almost all circles against additive characters
+
+Paper: [`paper/lattice-circles.tex`](paper/lattice-circles.tex), [PDF](paper/lattice-circles.pdf). Author Alon Amit;
+draft of 21 December 2026, not refereed (see its AI Provenance section).
+
+This is the second of the papers split off from *Arithmetic rigidity of planar sets with few distinct distances*
+([Hexagon 2612.04304](https://hexagonmath.org/2612.04304), sources in [`../arithmetic-rigidity/hexagon/`](../arithmetic-rigidity/hexagon)).
+It contains Theorem E of Part II of that paper and its versions in Parts III and IV, made self-contained and
+stated without reference to distances. It does not depend on the companion paper on norms in number fields.
+
+## Results and where they are checked
+
+| paper | statement | source in 2612.04304 | checks |
+|---|---|---|---|
+| Thm 1.1 | fibre sums over almost all circles, Z[i], off the major arcs | Part II, Thm E | `arithmetic-rigidity/code/D/p6/fibre_sums.py`, `window_check.py`; `R/p7/` |
+| Lemma 2.4 | exponential sums over sifted Gaussian integers | Part II, Lemma R | `arithmetic-rigidity/code/D/p6/rough_sums.py`; `R/phase9/checks.py` |
+| Section 3 | the same for Z[omega] | Part II, Eisenstein section | `arithmetic-rigidity/code/D/p7/cm_fibres.py`; `R/phase9/eisenstein_checks.py` |
+| Thm 1.2 = Thm 7.2 | any number field stable under complex conjugation, truncated fibre sums | Part IV, Thm E | Lean: `arithmetic-rigidity/lean`, `PartIV.Asm4.theoremE` (from classical results stated as hypotheses) |
+| Cor 7.4 | CM fields | Part III, Thm E | follows from Thm 7.2 |
+
+Numbers quoted in Section 9 of the paper are printed in the log files next to the scripts above.
+
+## Build
+
+`cd paper && latexmk -pdf lattice-circles.tex` (run twice if references changed).
