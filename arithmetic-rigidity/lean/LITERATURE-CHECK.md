@@ -33,7 +33,7 @@ Result: **no mismatch found.** Caveats are listed at the end.
 | `EQ.LocalSymbols`, `EQ.SymbolProductFormula` | local norm index e at units; product formula for the quadratic Hilbert symbol | M; ramified clause "[U_F : N U_K] = 2" holds at dyadic primes too |
 | `EQ.WeakApproximation` | weak approximation theorem | M |
 | `EQ.CharacterExtension`, `EQ.CharactersDense`, `PFU.CompactAbelianSeparates` | Hewitt–Ross I, (24.12), (22.17); Peter–Weyl / Stone–Weierstrass | M |
-| `Hecke.HeckeMertensWeak` | (i) Mertens for prime ideals (Landau 1903; Rosen 1999); (ii) Hecke, from the prime ideal theorem with Grössencharacters | M |
+| `Hecke.HeckeMertensWeak` | (i) Mertens for prime ideals (Landau 1903; Rosen 1999); (ii) Hecke, from the prime ideal theorem with Grössencharacters | (i) **S**: Rosen 1999, Lemma 2.4: sum_{NP <= x} 1/NP = log log x + B_K + O_K(1/log x), which is stronger than the Lean clause (log log y + O(1) for y >= 3). Rosen derives it from Landau's prime ideal theorem with remainder (his Theorem 2.2, Landau Satz 190). (ii) not in Rosen: M |
 
 Other sources read for this check:
 - Odoni, J. Number Theory 10 (1978) 324–333 (sent by Alon, 21 Dec). Theorem S: the number of
