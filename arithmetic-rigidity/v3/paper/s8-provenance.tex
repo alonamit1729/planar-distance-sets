@@ -1,0 +1,104 @@
+\section{AI Provenance}\label{qr:sec:produced}\label{qr:sec:provenance}
+
+This section says who produced what, and lets the reader judge how much weight the
+paper can bear.
+
+\emph{The solution.} The solution presented in this paper, meaning the statements, the
+proofs, the computations and the text, was produced by Claude
+Fable~5.2, an AI model of Anthropic. The model is the author of the solution.
+
+\emph{The human contribution.} Alon Amit proposed the problem and the plan: to study
+Price's manuscript \cite{Price} as a statement about arithmetic rigidity, and to aim at
+the conjectures of Erd\H{o}s and Fishburn. He directed the work, supplied the
+manuscripts \cite{Price} and \cite{Goel}, the note \cite{astra} and the referee report
+\cite{chatgpt-report}, and takes responsibility for posting the paper. He did not write or
+verify the proofs.
+
+\emph{When.} The work was done on 18 and 19 December 2026; the formalization in Lean
+followed on 19 to 21 December. On 21 December the paper was divided into three: the
+results on norms went to \cite{norms}, the estimate for lattice points on circles to
+\cite{circles}, and the present paper keeps the dense-subset theorem and the rigidity
+theorems. The division was carried out by Claude Opus~5.5, which rearranged and
+re-edited the text; it changed no statement.
+
+\emph{Checks.} The checks were made by further sessions of the same model, which had
+not written the proof in question and derived the statements again independently, and
+by numerical tests. These readings found and repaired mistakes.
+The proofs of Theorem~D, of Theorem~\ref{qr:thm:spectrum}, of
+Corollary~\ref{qr:cor:sharpconstant} and of the part of Corollary~E that assumes Goel's
+theorem were re-derived line by line by a second session, which also compared
+Hypothesis~\ref{qr:hyp:G} with the text of Theorems~4.10 and~6.1 of \cite{Goel} and
+recomputed the constants $\ctri$, $\csq$ and their ratio; no error was found.
+Independent sessions of one model can
+share the same blind spots, so this checking is weaker than a reading by a
+mathematician. \emph{No human has verified the proofs.}
+
+\emph{Contributions of ChatGPT \textup{(}OpenAI\textup{)}.} A referee report on earlier
+drafts, dated 19 December 2026 \cite{chatgpt-report}. It recommended a major revision and
+found no obstruction to the main conditional theorems. Its corrections are incorporated;
+in the present paper these are the following.
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Thresholds are stated with the constants $\ctri$ and $\csq$ themselves, and not
+with rounded decimals \textup{(}an earlier draft used $0.97304$, which is slightly
+larger than $\csq$\textup{)}; the enclosures \eqref{qr:eq:enclosures} are certified by
+the integer computation that the report proposed.
+\item The dependence on \cite{Price} is one self-contained statement,
+Hypothesis~\ref{qr:hyp:P}, and Remark~\ref{qr:rem:readings} says that the stated
+assertions of \cite{Price} do not imply it and where its constants come from, including
+the passage from retained pairs to points.
+\item The order of the choices in the proofs of Theorems~\ref{qr:thm:B2},
+\ref{qr:thm:main} and~\ref{qr:thm:headline} is explicit: constants, then $T_*$ and the
+finite list of fields, then $n$. The second paragraph of Theorem~\ref{qr:thm:headline}
+is stated for every $c'<0.9$.
+\item The lower bound for dense subsets is proved for all signatures at once
+\textup{(}Theorem~\ref{nc:thm:main}\textup{)}, from the count of norms by type of
+\cite{norms}.
+\item The functions $g_=$ and $g_\le$ are distinguished from the start; the theorem of
+Guth and Katz is no longer used in Section~\ref{qr:sub:EF}; and
+Section~\ref{qr:sub:gap} says that the results do not prove $g_==g_\le$, give no
+explicit threshold and do not classify the extremal sets inside the lattice.
+\end{itemize}
+The report also proposed a retuning of the first box in \cite{Price}
+\textup{(}Remark~\ref{qr:rem:readings}\textup{)}, which is its author's and is not used
+here. The report did not verify the proof in \cite{Price}.
+
+\emph{Formalization in Lean.} The model formalized the paper and its two companions in
+Lean~4 with Mathlib; the files are in the folder \texttt{lean} of the repository named
+below, whose \texttt{README} lists exactly what is checked and what is assumed. In
+summary: \textup{(a)} the lower bound of Theorem~\ref{qr:thm:introA} and the gap of
+Theorem~\ref{qr:thm:introB} are machine-checked as deductions from classical theorems
+alone, with no step of the paper left as a hypothesis; the classical theorems enter as
+hypotheses, and each was compared with a printed source (the file
+\texttt{lean/LITERATURE-CHECK.md}). \textup{(b)} The deductions of the rigidity
+statements of Theorems C and D and of the main statement and \textup{(i)} of
+Corollary~E from Hypotheses~\ref{qr:hyp:P} and~\ref{qr:hyp:G} are machine-checked.
+The sharpness statements, the asymptotics for the minimum number of distances, and the
+form of Corollary~E on Hypothesis~\ref{qr:hyp:P} are not formalized. The formalization
+found no false theorem, proposition or lemma; it found some slips in quotations and in
+proofs, which were corrected and none of which changed a statement. The Lean files
+follow the numbering of the earlier, undivided version of the paper.
+
+\emph{Computations.} The constants $\ctri$ and $\csq$ can be certified with the
+ancillary file \texttt{anc/constants.py} and from the programs and data at
+\begin{center}
+\url{https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity}
+\end{center}
+No proof in this paper depends on a computation other than these enclosures.
+
+\emph{Conditional results.} Theorems~\ref{qr:thm:introC} and~\ref{qr:thm:introD} and
+Corollary~\ref{qr:cor:introE} rest on the manuscripts \cite{Price} and \cite{Goel},
+which were posted on 18 December 2026 and are not refereed. Sessions of the model read
+\cite{Price} in full and recorded gaps that they could not close; this is not a
+verification, and the referee report \cite{chatgpt-report} did not verify \cite{Price}
+either. Of \cite{Goel}
+we use one statement, quoted as Hypothesis~\ref{qr:hyp:G}; we
+read its statements and not its proofs. The constants in
+Hypothesis~\ref{qr:hyp:P} are our readings of proofs in \cite{Price}
+(Remark~\ref{qr:rem:readings}) and are not statements of its author.
+
+\emph{What we ask of the reader.} The unconditional results
+(Theorems~\ref{qr:thm:introA} and~\ref{qr:thm:introB}) should be treated as announced
+and unverified until a human reader has checked Section~\ref{nc:sec:dense} and the
+companion papers \cite{norms} and \cite{circles}. The deductions in Section~\ref{qr:sec:main} are short
+and can be checked in an hour, given the unconditional results and the hypotheses.
+Corrections are welcome at the repository above.

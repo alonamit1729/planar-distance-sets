@@ -1,0 +1,490 @@
+\section{Boxes, model sets, and the structure hypotheses}\label{qr:sec:box}
+
+This section defines the boxes of \cite{Price} and the model sets of
+Section~\ref{qr:sub:results}, shows that a set in a box of bounded parameter is a subset
+of positive density of a model set, for every signature, and formulates precisely what
+we assume from \cite{Price} and from \cite{Goel}. The only result of this section that
+depends on a hypothesis is Theorem~\ref{qr:thm:B2}.
+
+\subsection{Boxes}
+
+\begin{definition}[Box; {\cite[Definition~1.1]{Price}}]\label{qr:def:box}
+A \emph{box of parameter $T$ and degree $d$} for a finite set $S\subset\C$ consists of a
+direct similarity $\varphi$, a subfield $K_0\subset\C$ of degree $d$ over $\Q$ that is
+stable under complex conjugation, a nonzero fractional ideal $\fa$ of $K_0$, and positive
+radii $R_\sigma$, one for each embedding $\sigma:K_0\to\C$, equal at complex conjugate
+embeddings, such that
+\[
+   \log|\disc K_0|\le T,\qquad \prod_\sigma R_\sigma\le|S|\,e^T\,N\fa,
+\]
+and every $z\in\varphi(S)$ lies in $K_0$, satisfies $|\sigma z|\le R_\sigma$ for all
+$\sigma$, and has an integer $1\le m_z\le e^T$ with $m_zz\in\fa$. Products over
+embeddings include both members of each conjugate pair. Enlarging $T$ preserves all
+conditions.
+\end{definition}
+
+\begin{definition}[Model set]\label{qr:def:modelset}
+Let $K\subset\C$ be a number field stable under conjugation, $\fa$ a fractional ideal and
+$R=(R_\sigma)_\sigma$ positive radii, equal at conjugate embeddings. The \emph{model set}
+is
+\[
+   M(\fa,R)=\{z\in\fa:\ |\sigma z|\le R_\sigma\ \text{for all embeddings}\ \sigma\}
+   \subset K\subset\C .
+\]
+It is a cut-and-project set: the lattice is the image of $\fa$ in $K\otimes\R$, the
+physical space is the factor $\C$ of the identity embedding, and the window is a product
+of intervals and discs in the remaining factors, cut by the disc of radius
+$R_{\mathrm{id}}$ in the physical space.
+\end{definition}
+
+For $\alpha\in K^\times$ the map $z\mapsto\alpha z$ is a similarity of $\C$ and maps
+$M(\fa,R)$ onto $M(\alpha\fa,(|\sigma\alpha|R_\sigma)_\sigma)$. In particular units of
+$K$ change the shape of the radius vector without changing the similarity class, and
+model sets of ideals in the same class are similar to each other after a change of radii.
+
+\begin{lemma}[A box set is a dense subset of a model set]\label{qr:lem:boxdense}
+Let $K_0\subset\C$ be a number field of degree $d$, stable under conjugation, and
+$T\ge0$. Fix representatives $\fc_1,\dots,\fc_h$ of the ideal classes of $K_0$. There are
+constants $C=C(K_0,T)$ and $n_1=n_1(K_0)$ such that every finite set $S$ with $|S|\ge n_1$
+that admits a box of parameter $T$ with field $K_0$ is similar to a subset of a model set
+$M(\fc_i,R')$ with $|M(\fc_i,R')|\le C\,|S|$.
+\end{lemma}
+\begin{proof}
+Let $m$ be the least common multiple of the integers up to $e^T$. Then
+$\varphi(S)\subseteq M(m^{-1}\fa,R)$. Write $m^{-1}\fa=\alpha\fc$ with $\fc=\fc_i$ and
+$\alpha\in K_0^\times$; dividing by $\alpha$ gives a similar copy of $S$ inside
+$M(\fc,R^{(1)})$, $R^{(1)}_\sigma=R_\sigma/|\sigma\alpha|$, and
+\[
+   \frac{\prod_\sigma R^{(1)}_\sigma}{N\fc}=\frac{\prod_\sigma R_\sigma}{N(m^{-1}\fa)}
+   =\frac{m^d\prod_\sigma R_\sigma}{N\fa}\le m^de^T|S| .
+\]
+By Dirichlet's unit theorem there are a constant $\kappa=\kappa(K_0)$ and a unit
+$\varepsilon$ such that $R'_\sigma=|\sigma\varepsilon|R^{(1)}_\sigma$ satisfies
+$\varrho/\kappa\le R'_\sigma\le\kappa\varrho$ for all $\sigma$, where
+$\varrho^d=\prod_\sigma R^{(1)}_\sigma=\prod_\sigma R'_\sigma$. Multiplying by
+$\varepsilon$ we may replace $R^{(1)}$ by $R'$. View $\fc$ as a lattice in
+$K_0\otimes\R=\R^{r_1}\times\C^{r_2}$, of covolume $2^{-r_2}\sqrt{|\disc K_0|}\,N\fc$, and
+let $\delta$ be the diameter, in the norm $\max_v|x_v|$, of a fundamental parallelotope
+$\Pi$. The translates $z+\Pi$, $z\in M(\fc,R')$, are disjoint and lie in the polydisc
+with radii $R'_\sigma+\delta$. If $\varrho\ge\kappa\delta$, all $R'_\sigma\ge\delta$, that
+polydisc has volume at most $2^d\cdot2^{r_1}\pi^{r_2}\prod_\sigma R'_\sigma$, and
+$|M(\fc,R')|\le8^d\prod_\sigma R'_\sigma/N\fc\le8^dm^de^T|S|$. If
+$\varrho<\kappa\delta$, then $M(\fc,R')$ is contained in the polydisc with all radii
+$\kappa^2\delta$, which holds a number $C_2(\fc)$ of points of $\fc$ depending only on
+$\fc$; this is excluded if $|S|>\max_iC_2(\fc_i)=:n_1-1$.
+\end{proof}
+
+\begin{lemma}[The field of a bounded box]\label{qr:lem:boxfield}
+Let $K_0\subset\C$ be a number field stable under conjugation and $T\ge0$. There is
+$n_2=n_2(K_0,T)$ such that every finite set $S\subset\C$ with $|S|\ge n_2$ that admits a
+box of parameter $T$ with field $K_0$ satisfies $K(S)=K_0$.
+\end{lemma}
+\begin{proof}
+We may replace $S$ by $\varphi(S)$, so that $S\subset K_0$. Fix $a\ne b$ in $S$ and let
+$S'=\{(z-a)/(b-a):z\in S\}$, a normalized copy of $S$; then $S'\subset K':=K(S)$, and
+$K'\subseteq K_0$ because $K_0$ is stable under conjugation. Let $k=[K_0:K']$ and let $m$
+be the least common multiple of the integers up to $e^T$. Then $S'\subseteq\fa''$ with
+$\fa''=m^{-1}(b-a)^{-1}\fa$, and $|\sigma z'|\le R''_\sigma:=2R_\sigma/|\sigma(b-a)|$ for
+$z'\in S'$ and every embedding $\sigma$ of $K_0$. Moreover
+\[
+  \frac{\prod_\sigma R''_\sigma}{N\fa''}=\frac{2^dm^d\prod_\sigma R_\sigma}{N\fa}
+  \le C_T\,|S|,\qquad C_T=2^dm^de^T,\quad d=[K_0:\Q].
+\]
+For $z\in K'$ the number $\sigma z$ depends only on the restriction $\sigma'$ of $\sigma$
+to $K'$, and each embedding $\sigma'$ of $K'$ has $k$ extensions. So $S'$ lies in
+$\fa'=\fa''\cap K'$, a fractional ideal of $K'$ (it contains $1\in S'$), and in the box
+with radii $\rho_{\sigma'}=\min_{\sigma|\sigma'}R''_\sigma$. An ideal lattice of $K'$ has
+at most $C_{K'}(1+\prod_{\sigma'}\rho_{\sigma'}/N\fa')$ points in such a box (reduce to a
+fixed representative of the ideal class and balance the radii by a unit, as in the proof
+of Lemma~\ref{qr:lem:boxdense}). Now
+$\prod_{\sigma'}\rho_{\sigma'}^{\,k}\le\prod_\sigma R''_\sigma$, and
+$(N_{K'}\fa')^k=N_{K_0}(\fa'\cO_{K_0})\ge N_{K_0}\fa''$ because
+$\fa'\cO_{K_0}\subseteq\fa''$. Hence
+\[
+   |S|=|S'|\ \le\ C_{K'}\big(1+(C_T|S|)^{1/k}\big).
+\]
+If $k\ge2$ this bounds $|S|$ in terms of $K'$ and $T$. As $K_0$ has finitely many
+subfields, $k=1$ once $|S|\ge n_2(K_0,T)$.
+\end{proof}
+
+For example, a disc of radius $R$ of the triangular lattice lies in ideals of
+$\Q(\zeta_{12})$, but a box with that field needs the radius at the second pair of
+embeddings to be at least of order $R$ as well, so $\prod_\sigma R_\sigma\gg R^4\gg|S|$:
+it is not a box of bounded parameter. In Theorem~\ref{qr:thm:B2} below, Lemma~\ref{qr:lem:boxfield} upgrades
+$K(P)=K(S)\subseteq K_0$ to $K(P)=K_0$ for large $n$.
+
+In Theorem~\ref{qr:thm:introA} and in Definition~\ref{qr:def:MSstar} below the density
+of a subset of a model set is measured by $\prod_\sigma R_\sigma/N\fa$. The next lemma
+puts a box set in that form. It makes no assumption on the signature.
+
+\begin{lemma}[A box set in the normalisation of the dense-subset theorems]
+\label{qr:lem:boxMS}
+Let $S\subset\C$ be a finite set that admits a box of parameter $T$, with similarity
+$\varphi$, field $K_0$ of degree $d$, ideal $\fa$ and radii $R=(R_\sigma)_\sigma$. Let
+$M=\operatorname{lcm}(1,\dots,\lfloor e^T\rfloor)$ and $\fa_1=M^{-1}\fa$. Then
+$M\le\exp(1.04\,e^T)$,
+\[
+   \varphi(S)\subseteq M(\fa_1,R)\qquad\text{and}\qquad
+   |S|\ \ge\ \delta'\,\frac{\prod_\sigma R_\sigma}{N\fa_1},\qquad \delta'=e^{-T}M^{-d}.
+\]
+\end{lemma}
+\begin{proof}
+For $z\in\varphi(S)$ the integer $m_z\le e^T$ divides $M$, so $Mz\in\fa$, that is,
+$z\in\fa_1$; and $|\sigma z|\le R_\sigma$ for every embedding $\sigma$ of $K_0$, real or
+complex. The radii of a box are equal at complex conjugate embeddings, as
+Definition~\ref{qr:def:modelset} requires. So $\varphi(S)\subseteq M(\fa_1,R)$. Further
+$N\fa_1=M^{-d}N\fa$, and the box condition $\prod_\sigma R_\sigma\le|S|e^TN\fa$ gives
+$|S|\ge e^{-T}\prod_\sigma R_\sigma/N\fa=e^{-T}M^{-d}\prod_\sigma R_\sigma/N\fa_1$. The
+bound for $M$ is $\log\operatorname{lcm}(1,\dots,m)=\psi(m)\le1.04\,m$
+\cite{rosser-schoenfeld}.
+\end{proof}
+
+In terms of the signature $(e,l,s)$ of $K_0$: a Euclidean place of $F_0=K_0\cap\R$
+carries one pair of complex conjugate embeddings of $K_0$ and one radius; a Lorentzian
+place carries two real embeddings $\sigma$ and $\sigma\circ c$, with independent radii;
+a complex place of $F_0$ carries two pairs of complex conjugate embeddings, with two
+independent radii. So the window of $M(\fa,R)$ in $K_0\otimes\R=\C^e\times(\R^2)^l
+\times(\C^2)^s$ is a product of $e$ discs, $l$ rectangles and $s$ bidiscs. This is the
+window of Section~\ref{nc:sec:dense}.
+
+\subsection{The assertions taken from Price's manuscript}\label{qr:sub:hyp}
+
+Everything that Theorem~\ref{qr:thm:introC} takes from \cite{Price} is contained in the
+following statement. Recall that $L=\log(2n)$ and $W=\log L$ for a set of $n$ points,
+and that boxes are those of Definition~\ref{qr:def:box}.
+
+\begin{hypothesis}[Price's assertions with the constants read from the proofs]
+\label{qr:hyp:P}
+There is a constant $\delta_0>0$ for which the following three assertions hold.
+\begin{itemize}[leftmargin=3.4em,itemsep=2pt]
+\item[\textup{(P1)}] \emph{Degree.} There is $n_A$ such that for every $n\ge n_A$ and
+every $n$-point set $P\subset\C$ with $D(P)\le n/\sqrt L$, normalized so that
+$0,1\in P$, the field $\Q(P)$ is a number field, stable under complex conjugation, of
+degree at most $100W^2$.
+\item[\textup{(P2)}] \emph{The first box.} For every $c_1<1$ and every $c_0<0.9$ there
+are $\delta\in(0,\delta_0/3)$ and $n_1$ such that every set $P\subset\C$ with $n\ge n_1$
+points and $D(P)\le c_1\,n/\sqrt L$ that lies, after a similarity, in a number field
+that is stable under complex conjugation and of degree at most $100W^2$, has a subset
+with at least $c_0n$ points that admits a box of parameter $L^\delta$ and degree at most
+$100W^2$. Here $L$ and $W$ are those of $P$.
+\item[\textup{(P3)}] \emph{Improving a box.} For every $\theta<1$ there are $C_0$ and
+$T_\theta$ such that every finite set $P\subset\C$ with $n$ points and
+$D(P)\le\theta\,n/\sqrt L$ that admits a box of parameter $T$ and degree
+$d\le(\log T)^3$, where $T_\theta\le T\le L^{\delta_0}$, has a subset with at least
+$n\,(1-C_0/(\log T)^4)$ points that admits a box of parameter $\sqrt T$ and degree at
+most $(\log\sqrt T)^3$.
+\end{itemize}
+\end{hypothesis}
+
+In the proofs it is convenient to name the constants. The next statement introduces
+the three assertions with parameters; it is notation and adds nothing to
+Hypothesis~\ref{qr:hyp:P}, which says: \textup{(A)} holds; for every $\theta<1$ there
+are $C_0$ and $T_\theta$ for which \textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} holds;
+and for every $c_1<1$ and $c_0<0.9$ there is $\delta\in(0,\delta_0/3)$ for which
+\textup{(B$'[c_1,c_0,\delta]$)} holds.
+
+\begin{hypothesis}[The assertions with named constants]\label{qr:hyp:BC}
+Let $c_1,c_0,\delta,\theta,\delta_0,C_0,T_\theta$ be positive constants.
+\begin{itemize}[leftmargin=3.4em,itemsep=2pt]
+\item[\textup{(A)}] There is $n_A$ such that for every $n\ge n_A$ and every $n$-point
+set $P\subset\C$ with $D(P)\le n/\sqrt{L}$, normalized so that $0,1\in P$, the field
+$\Q(P)$ is a number field, stable under complex conjugation, of degree at most $100W^2$.
+\item[\textup{(B$'[c_1,c_0,\delta]$)}] There is $n_1$ such that every $P$ with $n\ge n_1$
+points and $D(P)\le c_1\,n/\sqrt L$ that lies, after a similarity, in a conjugation-stable
+number field of degree at most $100W^2$, has a subset of size at least $c_0n$ admitting a
+box of parameter $L^\delta$ and degree at most $100W^2$ \textup{(}with $L$, $W$ of the
+original size\textup{)}.
+\item[\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)}] If $D(P)\le\theta\,n/\sqrt L$ and $P$
+admits a box of parameter $T$ and degree $d\le(\log T)^3$ with
+$T_\theta\le T\le L^{\delta_0}$, then a subset of size at least $n(1-C_0/(\log T)^4)$
+admits a box of parameter $\sqrt T$ and degree at most $(\log\sqrt T)^3$.
+\end{itemize}
+We write \textup{(C$_\theta$)} for \textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} when the
+other constants are understood.
+\end{hypothesis}
+
+\begin{remark}[What Hypothesis~\ref{qr:hyp:P} rests on in \cite{Price}]
+\label{qr:rem:readings}
+\emph{The stated assertions of \cite{Price} do not give these constants.} Assertion
+(P1) is Assertion~A of \cite{Price} as stated there. The manuscript states its
+Assertion~B only along sequences with $D(P)=o(n/\sqrt L)$, for every $\delta>0$, with a
+subset of size $\gg_\delta n$, and it states its Assertion~C under the hypothesis
+$D(P)\le n/(2\sqrt L)$, with $\delta_0=10^{-13}$. The literal Assertion~B implies
+\textup{(B$'[c_1,c_0,\delta]$)} for some $c_1=c_1(\delta)>0$ and $c_0=c_0(\delta)>0$ by a
+formal argument (otherwise sets $P_j$ with $D(P_j)\le n_j/(j\sqrt{L_j})$ and no such
+subset would form a sequence contradicting it), but these constants are not explicit.
+With them and with $\theta=\frac12$, Theorem~\ref{qr:thm:B2} below holds for
+$c<\min(c_1,c_0/2)$, a range that may contain no sets at all, and no rigidity statement
+follows. Even the truth of the final bound $D(P)\ge c\,n/\sqrt{\log n}$ of \cite{Price}
+would leave this open. Hypothesis~\ref{qr:hyp:P} is therefore \emph{not} a statement of
+\cite{Price}. It is our reading of what the proofs in \cite{Price} give when the losses
+are followed: Assertion~B at every fixed $c_1<1$ with retention $c_0<0.9$, and
+Assertion~C at every fixed $\theta<1$.
+
+\emph{Where the margins come from.} The following account combines our own readings of
+\cite{Price} with the independent reading in the referee report \cite{chatgpt-report}, which
+examined the same passages and agrees with ours; section numbers are those of
+\cite{Price}, version~1.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item \emph{\textup{(P2)}, the distance hypothesis \textup{(}Sections 18 and
+21\textup{)}.} In the proof of Assertion~B the hypothesis on distances is used only in
+the form $D(P')\le n'/\sqrt{L'}$ for the current set $P'$: in applications of the
+Cauchy--Schwarz inequality over lengths, in the number of colours, and in the number of
+points on a line. The successive large subsets still have $(1-o(1))n$ points, so at
+each relabelling $D(P')\sqrt{L'}/n'\le c_1n/n'<1$ for large $n$ when $c_1<1$ is fixed.
+The hypothesis $D(P)=o(n/\sqrt L)$ serves only to preserve the inequality under these
+passages, and a fixed margin does that as well; in particular the bound for bad pairs
+in Section~21 and the temporary allowance in the degree are not affected.
+\item \emph{\textup{(P2)}, the retention $0.9$ \textup{(}Section 25\textup{)}.} With the
+parameters $a=\delta/100$, $R=L^a$, $\eta=a/10^5$ of Section~25, the passing pairs have
+density $(1+o(1))\omega$ on every product of two sets that are not too small, the
+preliminary exceptional pairs cost $o(\omega n^2)$, and the pairs with more than
+$10\,\eta W$ hits are discarded. By the estimate for the sum of the hits and Markov's
+inequality the discarded pairs are at most $(\frac1{10}+o(1))\,\omega n^2$. So a
+proportion at least $0.9-o(1)$ of the passing pairs is retained.
+\item \emph{\textup{(P2)}, from retained pairs to points \textup{(}Section
+22\textup{)}.} This is the step where a hidden constant could spoil the conclusion.
+Proposition~22.1 of \cite{Price}, as stated, yields a subset of size $\gg n$; its
+stronger alternative carries a further small-loss hypothesis. What is needed is the
+following refinement, read from its proof: the retained passing pairs outside the
+relation $E$ that the proof constructs number $o(\omega n^2)$; the relation $E$ is a
+disjoint union of products of label classes; the products with one small side
+contribute $o(\omega n^2)$; and on the other products the upper bound
+$(1+o(1))\omega$ for the density of passing pairs holds uniformly, so that
+\[
+   (0.9-o(1))\,\omega n^2\ \le\ (1+o(1))\,\omega\,|E| ,
+\]
+with no error multiplied by the number of labels. A point with at least the average
+number of partners in $E$ then has at least $(0.9-o(1))n$ partners, and these form the
+set that is put in a box, of parameter within the allowance $L^\delta$. The leading
+coefficient one in this passage, that is, the uniform density $(1+o(1))\omega$ on large
+products, is essential: a bound $C\omega$ with $C>1$ would give $c_0=0.9/C$.
+\item \emph{\textup{(P3)} \textup{(}Sections 28 to 32\textup{)}.} In the proof of
+Assertion~C the hypothesis $D(P)\le n/(2\sqrt L)$ is used only as $D(P)\le n/\sqrt L$
+for the current set. The reduction of the degree and the deletion leave
+$n'\ge n(1-O((\log T)^{-12}))$ points, and the factor $2$ is consumed once, in the
+relabelling after this deletion; for a fixed $\theta<1$ one has $\theta n/n'<1$ as soon
+as $T\ge T_\theta$, and the rest of the argument is unchanged.
+\end{enumerate}
+\emph{Status.} These are assertions about the proofs of an unrefereed manuscript. Neither
+we nor the referee verified the proof of \cite{Price}; the readings above say only that,
+if the estimates in \cite{Price} are valid, they give the constants of
+Hypothesis~\ref{qr:hyp:P}. Theorem~\ref{qr:thm:introC} is conditional on
+Hypothesis~\ref{qr:hyp:P} as stated, and on nothing else from \cite{Price}.
+
+\emph{Retention closer to one.} The cutoff $10\,\eta W$ in \textup{(b)} is tied to other
+parameters of Section~25, so the constant $10$ cannot simply be enlarged. The referee
+report \cite{chatgpt-report} proposes a retuning of those parameters that would give every
+retention $c_0<1$, and hence Theorem~\ref{qr:thm:introC} for every $c<\csq$; we have not
+verified this suggestion and do not use it. Goel's theorem
+(Hypothesis~\ref{qr:hyp:G}), if correct, gives the same conclusion
+(Theorem~\ref{qr:thm:introD}). Goel \cite{Goel} carries out versions of the steps above
+in detail, with a constant $C\ge1$ in place of $c_1$ and $\theta$ (his
+Propositions~3.9 and~4.5). The constants that he states for the first box (a proportion
+$\frac15$ in his Proposition~3.9, and $\frac1{10}$ in the proof of his Theorem~4.10) are
+introduced with the words ``one may take'' and are not optimised, so they neither
+confirm nor contradict reading \textup{(b)}; he recovers the proportion $1-\varepsilon$
+afterwards, in his Theorems~5.2 and~6.1.
+\end{remark}
+
+\subsection{The circumcentre lemma}
+
+\begin{lemma}[Circumcentre lemma]\label{qr:lem:circum}
+Let $K_0\subset\C$ be a number field of degree $d$ stable under complex conjugation
+$\tau$, $\fa$ a fractional ideal, and $R_\sigma>0$ radii, equal at conjugate embeddings,
+with $\prod_\sigma R_\sigma\le n\,e^TN\fa$. Let $s_1,s_2,s_3\in K_0$ be non-collinear points
+with $|\sigma s_i|\le R_\sigma$ for all $\sigma$ and $m_is_i\in\fa$ for integers
+$1\le m_i\le e^T$. Let $x\in\C$ be their circumcentre and $z=x-s_1$. Then $z\in K_0$, and
+\[
+   mz\in\fa\ \text{ for an integer }\ 1\le m\le8^de^{(6d+5)T}n^2,\qquad
+   |\sigma z|\le2\cdot8^de^{(6d+2)T}n^2\,R_\sigma\ \text{ for all }\sigma .
+\]
+\end{lemma}
+\begin{proof}
+Put $a=s_2-s_1$, $b=s_3-s_1$. The conditions $|z|^2=|z-a|^2=|z-b|^2$ read
+$z\,\tau(a)+\tau(z)\,a=a\,\tau(a)$ and the same with $b$, whence
+\[
+   z=\frac{a\,b\,\tau(a-b)}{\Delta},\qquad \Delta=\tau(a)\,b-a\,\tau(b)\ne0 .
+\]
+Let $M=m_1m_2m_3\le e^{3T}$, so $Ma,Mb\in\fa$, and let $\fb=\fa\,\tau(\fa)$, with
+$N\fb=(N\fa)^2$. Then $M^3ab\,\tau(a-b)\in\fa\fb$ and $M^2\Delta\in\fb$, so
+$(M^2\Delta)=\fb\fd$ with an integral ideal $\fd$, and $z\in M^{-1}\fa\fd^{-1}$, whence
+$(M\,N\fd)\,z\in\fa$. For an embedding $\sigma$ we have
+$|\sigma(\tau s)|=|(\sigma\tau)(s)|\le R_{\sigma\tau}$, hence
+$|\sigma\Delta|\le8R_\sigma R_{\sigma\tau}$; and
+$\prod_\sigma R_\sigma R_{\sigma\tau}=(\prod_\sigma R_\sigma)^2$ because
+$\sigma\mapsto\sigma\tau$ permutes the embeddings. So
+\[
+  N\fd=\frac{M^{2d}\prod_\sigma|\sigma\Delta|}{(N\fa)^2}
+  \le\frac{e^{6dT}8^d(\prod_\sigma R_\sigma)^2}{(N\fa)^2}\le8^de^{(6d+2)T}n^2 ,
+\]
+which gives $m=M\,N\fd\le8^de^{(6d+5)T}n^2$. For the sizes, $N\fd\ge1$ gives
+$\prod_\sigma|\sigma\Delta|\ge M^{-2d}(N\fa)^2$, and dividing by the upper bounds at the
+other embeddings,
+\[
+   |\sigma\Delta|\ \ge\ \frac{M^{-2d}(N\fa)^2\,R_\sigma R_{\sigma\tau}}
+   {8^{d-1}(\prod_{\sigma'}R_{\sigma'})^2}\ \ge\
+   8^{1-d}e^{-(6d+2)T}n^{-2}\,R_\sigma R_{\sigma\tau},
+\]
+while $|\sigma(ab\,\tau(a-b))|\le16R_\sigma^2R_{\sigma\tau}$. Divide.
+\end{proof}
+
+Note that $\sigma\tau$ is in general not the complex conjugate of $\sigma$ (it is, for CM
+fields), so the bound for $\sigma(\tau s)$ must use $R_{\sigma\tau}$.
+
+\subsection{Theorem B2}
+
+\begin{theorem}[Bounded box and bounded degree]\label{qr:thm:B2}
+Assume \textup{(A)}, \textup{(B$'[c_1,c_0,\delta]$)} and
+\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} of Hypothesis~\ref{qr:hyp:BC}, with
+$\delta<\delta_0/3$.
+Let $0<c\le\min(c_1,1)$ with $c<\theta c_0$, and let $0<s\le1-c/(\theta c_0)$. Then there
+are $T_*$, depending only on $s$, $C_0$, $T_\theta$, and $n_0$, such that every planar set
+$P$ with $n\ge n_0$ points and $D(P)\le c\,n/\sqrt{\log 2n}$ satisfies:
+\begin{enumerate}[leftmargin=2.2em,itemsep=2pt]
+\item There is $S\subseteq P$ with $|S|\ge(1-s)\,c_0\,n$ that admits a box of parameter
+$T_*$ and degree at most $(\log T_*)^3$; call its field $K_0$, its ideal $\fa$, its radii
+$R_\sigma$ and its similarity $\varphi$.
+\item $K(P)=K(S)$ is a subfield of $K_0$. Hence $[K(P):\Q]\le(\log T_*)^3$,
+$|\disc K(P)|\le e^{T_*}$, and $K(P)$ belongs to a finite set of subfields of $\C$ that
+depends only on $T_*$. Moreover $\varphi(P)\subset K_0$.
+\item For every $x\in P\setminus S$ there is $s_1\in S$ such that
+$z=\varphi(x)-\varphi(s_1)$ satisfies $mz\in\fa$ for an integer
+$1\le m\le8^de^{(6d+5)T_*}n^2$ and
+$|\sigma z|\le2\cdot8^de^{(6d+2)T_*}n^2R_\sigma$ for all $\sigma$, where $d=[K_0:\Q]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Order of the choices.} The constants $c_1,c_0,\delta,\theta,\delta_0,C_0,T_\theta$,
+$c$ and $s$ are fixed. First choose $T_*\ge\max(T_\theta,e)$ with
+$\frac{16}{15}C_0/(\log T_*)^4\le s$; it depends on $s$, $C_0$ and $T_\theta$ only. Only
+then is $n$ taken large: all conditions ``$n$ large'' below are of the form
+$n\ge n_0(T_*,c_0,\delta,\delta_0)$. The field of the box varies with $P$ and with the
+step of the iteration, and no uniformity in the field is needed, because
+\textup{(B$'$)} and \textup{(C)} are assumed for all sets and all boxes with the stated
+parameters.
+
+\emph{Step 0.} Since $c\le1$, (A) puts $P$ in a conjugation-stable number field of degree
+at most $100W^2$. Since $c\le c_1$, (B$'$) gives $P_0\subseteq P$ with
+$n'_0=|P_0|\ge c_0n$ in a box of parameter $L^\delta$ and degree at most $100W^2$. Put
+$T_0=(\log 2n'_0)^{\delta_0/2}$. For large $n$ we have $L^\delta\le T_0$ (because
+$\delta<\delta_0/3$ and $n'_0\ge c_0n$), so the parameter may be enlarged to $T_0$; also
+$100W^2\le(\log T_0)^3$ and $T_0>T_*$.
+
+\emph{Step 1 (iteration).} Let $T_i=T_0^{2^{-i}}$ and let $j\ge1$ be the first index with
+$T_j\le T_*$. We claim that for $0\le i\le j$ there is $P_i\subseteq P_0$ with a box of
+parameter $T_i$ and degree at most $(\log T_i)^3$, and
+\[
+   n_i=|P_i|\ \ge\ n'_0\Big(1-\sum_{l<i}\frac{C_0}{(\log T_l)^4}\Big).
+\]
+For every $l<j$ we have $T_l>T_*$, and $\log T_{j-1-m}=2^m\log T_{j-1}>2^m\log T_*$, so
+\[
+   \sum_{l<j}\frac{C_0}{(\log T_l)^4}\le\frac{C_0}{(\log T_*)^4}\sum_{m\ge0}2^{-4m}
+   =\frac{16}{15}\cdot\frac{C_0}{(\log T_*)^4}\le s .
+\]
+Hence $n_i\ge(1-s)n'_0\ge\alpha n$ throughout, where $\alpha=(1-s)c_0$; the hypothesis
+on $s$ says $c/\alpha\le\theta$. Suppose the claim holds for some $i<j$,
+and write $L_i=\log 2n_i\le L$. Then
+\[
+   D(P_i)\le D(P)\le\frac{c\,n}{\sqrt L}\le\frac{c}{c_0(1-s)}\cdot\frac{n_i}{\sqrt{L_i}}
+   \le\theta\,\frac{n_i}{\sqrt{L_i}},
+\]
+the last step being the condition $s\le1-c/(\theta c_0)$. Also
+$T_\theta\le T_*<T_i\le T_0=(\log 2n'_0)^{\delta_0/2}\le(\log 2n_i)^{\delta_0}$ for large
+$n$, since $n_i\ge(1-s)n'_0$. So (C) applies to $P_i$ and yields $P_{i+1}$ with parameter
+$\sqrt{T_i}=T_{i+1}$, degree at most $(\log T_{i+1})^3$ and
+$n_{i+1}\ge n_i(1-C_0/(\log T_i)^4)$, which gives the claim for $i+1$ (the product of the
+factors is at least one minus the sum). Put $S=P_j$. Its parameter $T_j\le T_*$ may be
+enlarged to $T_*$, its degree is at most $(\log T_j)^3\le(\log T_*)^3$, and
+$|S|\ge(1-s)c_0n$. This is 1.
+
+\emph{Step 2.} $|S|\ge(1-s)c_0n\ge(c/\theta)n>2c\,n/\sqrt L\ge2D(P)$ as soon as
+$\sqrt L>2\theta$. By Theorem~\ref{qr:thm:robust}(b), $K(P)=K(S)$. The field $K(S)$ is
+generated by ratios of differences of points of $S$ and their conjugates
+(Lemma~\ref{qr:lem:invariance}); computed in box coordinates these lie in $K_0$, which is
+stable under conjugation. So $K(P)=K(S)\subseteq K_0$. For $x\in P$ and $a\ne b$ in $S$,
+the ratio $(x-a)/(b-a)$ lies in $K(P)\subseteq K_0$ and is unchanged by $\varphi$, so
+$\varphi(x)=\varphi(a)+\frac{x-a}{b-a}(\varphi(b)-\varphi(a))\in K_0$. For a subfield
+$E\subseteq K_0$, $|\disc K_0|=|\disc E|^{[K_0:E]}\cdot N(\fd_{K_0/E})\ge|\disc E|$, so
+$|\disc K(P)|\le e^{T_*}$, and by the Hermite--Minkowski theorem there are finitely many
+number fields, hence finitely many subfields of $\C$, with discriminant bounded by
+$e^{T_*}$. This is 2.
+
+\emph{Step 3.} Let $x\in P\setminus S$. By Theorem~\ref{qr:thm:robust}(b), $x$ is the
+circumcentre of three points of $S$; apply Lemma~\ref{qr:lem:circum} in box coordinates with
+$T=T_*$ and $|S|\le n$.
+\end{proof}
+
+\begin{remark}\label{qr:rem:B2}
+(1) $T_*\to\infty$ as $c\to\theta c_0$. The free parameter $s$ records that the subset
+has proportion $(1-s)c_0$, not merely $c/\theta$.
+(2) Hypothesis (A) can be weakened to any degree bound of the form $(\log L)^{O(1)}$ that
+(B$'$) accepts. (3) Item~3 is weak: it gives, for the points outside $S$, denominators and
+conjugates bounded by a power of $n$ instead of a constant. We do not see how to get a
+bounded parameter for every point by an equidistance argument, because the circumcentre
+formula divides by $\Delta$. (4) Goel's Theorem~5.2 \cite{Goel} is much stronger than item~3: it bounds the product of
+the denominator and the height of every point by $O(\sqrt{\log n})$.
+\end{remark}
+
+\subsection{Goel's structure theorem}\label{qr:sub:goel}
+
+We quote the theorem of \cite{Goel} that Theorem~\ref{qr:thm:introD} uses. In
+\cite{Goel}, $L=\log(2n)$ as here, and the finite set $\mathcal K_C$ is introduced in
+his Theorem~4.10.
+
+\begin{hypothesis}[Theorem~6.1 of Goel \cite{Goel}, with the list of fields of his
+Theorem~4.10]\label{qr:hyp:G}
+For every $C\ge1$ there is a finite set $\mathcal K_C$ of number fields $K\subset\C$,
+each stable under complex conjugation and not contained in $\R$, and for every $C\ge1$
+and $\varepsilon\in(0,\frac12]$ there are $n_2=n_2(C,\varepsilon)$ and
+$M_\varepsilon=M_\varepsilon(C)$ such that the following holds for $n\ge n_2$. If
+$|P|=n$ and $D(P)\le C\,n/\sqrt{\log 2n}$, then there are a field $K\in\mathcal K_C$,
+of degree $d=[K:\Q]$, and a direct similarity $\varphi$ of $\C$ such that at least
+$(1-\varepsilon)n$ points $z$ of $P$ satisfy
+\[
+   \varphi(z)\in\cO_K\qquad\text{and}\qquad|\sigma\varphi(z)|\le M_\varepsilon\,n^{1/d}
+   \quad\text{for every embedding }\sigma:K\to\C .
+\]
+\end{hypothesis}
+
+Goel's statement adds that $K$ is the field of his Theorem~4.10 and does not depend on
+$\varepsilon$; we do not need this. Three further results of \cite{Goel} are relevant
+here, and none of them is used in our proofs. His Theorem~4.10(1) is the same statement
+for a proportion $c_1(C)>0$ of the points. His Theorem~5.2 says that, in the coordinates
+of Theorem~4.10, every point of $P$ lies in $K$; we obtain this from field robustness
+(Theorem~\ref{qr:thm:robust}). His Theorem~7.1 is a converse: for every such $K$ and
+$M\ge1$ the set $B_K(N,M)=\{x\in\cO_K:|\sigma x|\le MN^{1/d}\ \text{for all }\sigma\}$
+has about $N$ points, and each of its subsets has $O_{K,M}(N/\sqrt{\log N})$ distances;
+his Example~7.5 is the case $K=\Q(\zeta_5)$. In our notation $B_K(N,M)$ is the model set
+$M(\cO_K,R)$ with all radii equal to $MN^{1/d}$, and the sharp form of his converse for
+dense subsets is Theorem~\ref{qr:thm:introA}: such subsets have at least
+$(\kappa_K-o(1))\,|S|/\sqrt{\log|S|}$ distances, and subsets of positive density with
+$(\kappa_K+o(1))\,|S|/\sqrt{\log|S|}$ distances exist. For $\Q(\zeta_5)$ the constant is
+$1.8085$ \cite[Table~\ref*{P1:qr:tab:cK}]{norms}.
+
+\begin{lemma}[Goel's box is a dense subset of a model set]\label{qr:lem:goelbox}
+Assume Hypothesis~\ref{qr:hyp:G}, and let $C\ge1$ and $\varepsilon\in(0,\frac12]$. Let
+$P$ be a planar set with $n\ge n_2(C,\varepsilon)$ points and
+$D(P)\le C\,n/\sqrt{\log 2n}$, and let $K$, $d$, $\varphi$ be as in the hypothesis and
+$S\subseteq P$ the set of the points $z$ with the two displayed properties. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $|S|\ge(1-\varepsilon)n$, and $\varphi(S)\subseteq M(\cO_K,R)$ with
+$R_\sigma=M_\varepsilon n^{1/d}$ for all $\sigma$;
+\item $|S|\ge\delta'\prod_\sigma R_\sigma/N\cO_K$ with
+$\delta'=(1-\varepsilon)M_\varepsilon^{-d}$;
+\item $S$ admits a box, in the sense of Definition~\ref{qr:def:box}, with field $K$,
+ideal $\cO_K$, radii $R$, similarity $\varphi$, and parameter
+$T=\max(\log|\disc K|,\ d\log M_\varepsilon+\log2)$.
+\end{enumerate}
+The triple $(K,\delta',T)$ belongs to a finite set that depends only on $C$ and
+$\varepsilon$.
+\end{lemma}
+\begin{proof}
+(a) is the hypothesis; the radii are all equal, in particular equal at conjugate
+embeddings. (b) There are $d$ embeddings, so $\prod_\sigma R_\sigma=M_\varepsilon^dn$,
+and $N\cO_K=1$; hence $\delta'\prod_\sigma R_\sigma=(1-\varepsilon)n\le|S|$. (c) The field
+$K$ is stable under conjugation, the points of $\varphi(S)$ lie in $\cO_K$, so the
+integers $m_z=1$ serve, and $\prod_\sigma R_\sigma=M_\varepsilon^dn\le2M_\varepsilon^d|S|
+\le|S|e^T$ because $|S|\ge n/2$. Finally $K$ ranges over the finite set $\mathcal K_C$,
+and $\delta'$ and $T$ are functions of $K$, $\varepsilon$ and $M_\varepsilon(C)$.
+\end{proof}

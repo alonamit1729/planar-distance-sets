@@ -1,0 +1,320 @@
+\subsection{Equidistribution of the fibres}\label{nc:sub:F}
+
+\begin{proposition}[Proposition F]\label{nc:prop:F}
+Let $M\ge1$, let $H\colon\KR\times\fa/M\fa\to\R$ be continuous and zero outside
+$\sB_3\times\fa/M\fa$, and let $\eps>0$, $\eta_0\in(0,1)$. There is a set
+$\cE=\cE(M,H,\eps,\eta_0)\subseteq\cN_\fa$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item whether $\nu$ belongs to $\cE$ depends only on the ideal $\fm_\nu$;
+\item $\#\{\nu\in\cE:\ t_R(\nu)\in\fT_9\}=o\bigl(\sa(x)\bigr)$ as $x=x(R)\to\infty$,
+uniformly in the radii $R$;
+\item for all radii $R$ and all $\nu\in\cN_\fa\setminus\cE$ with $t_R(\nu)\in\fT_9^{\eta_0}$
+\[
+  \Bigl|\frac1{r_*(\nu)}\sum_{d\in\Phi_\nu}H\bigl(d/R,\ d\bmod M\fa\bigr)
+  -\Psi_H\bigl(t_R(\nu),\nu\bigr)\Bigr|\le\eps .
+\]
+\end{enumerate}
+\end{proposition}
+
+The sum runs over the whole infinite fibre; it has finitely many nonzero terms because
+$H$ has compact support. For a CM field ($k=0$) the fibre is finite, $r_*(\nu)=r(\nu)/w_K$,
+and the statement is a form of Hecke's equidistribution theorem for the lattice points on
+the fibres, jointly in direction and residue class.
+
+\begin{proof}
+Let $\Sigma_M$ be the set of primes of $F$ dividing $M$, $K^1_v$ the group of elements
+of $K_v$ of norm $1$, and $K^{1,(M)}=\{s\in K^1:\ s\in\cO_{K,v}^\times\ \forall v\in\Sigma_M\}$;
+it contains $U^1$.
+
+\emph{Step 1: the group.} Let
+\begin{gather*}
+  \Gamma_f=\prod_{v\in\Sigma_M}\cO^1_{K,v}\big/\bigl(\cO^1_{K,v}\cap(1+M\cO_{K,v})\bigr),
+  \qquad\Gamma^+=K^1_\R\times\Gamma_f,\\
+  \kappa\colon K^{1,(M)}\to\Gamma^+,\qquad\kappa(s)=\bigl((\sigma s)_\sigma,\ (s\bmod M)_v\bigr).
+\end{gather*}
+$\Gamma_f$ is finite and $\Gamma^+$ is a locally compact abelian group. Since $U^1$ is
+discrete in $K^1_\R$ with compact quotient and $\Gamma_f$ is finite, $\kappa(U^1)$ is a
+discrete subgroup of $\Gamma^+$ with compact quotient
+\[
+   \Gamma_{\rm nc}=\Gamma^+/\kappa(U^1),
+\]
+a compact abelian group. Let $\gamma^+$ be the product of $\mathrm{Haar}^1$
+(Section~\ref{nc:sub:fibre}) and the uniform probability measure of $\Gamma_f$. A
+fundamental domain of $\kappa(U^1)$ in $\Gamma^+$ is $\mathsf D\times\Gamma_f$ with
+$\mathsf D$ a measurable fundamental domain of $U^1$ in $K^1_\R$, so it has
+$\gamma^+$-measure $1$. The Haar probability measure of $\Gamma_{\rm nc}$ is the image,
+under the quotient map, of the restriction of $\gamma^+$ to $\mathsf D\times\Gamma_f$:
+this image has mass $1$, and it is invariant because $\gamma^+$ is invariant and every
+translate of $\mathsf D\times\Gamma_f$ is again a fundamental domain. The translates
+$(\mathsf D\times\Gamma_f)\kappa(u)$, $u\in U^1$, are disjoint and cover $\Gamma^+$.
+Summing the integrals of $h_0$ over these translates we get, for every continuous function
+$h$ on $\Gamma^+$ of the form $h(\gamma)=\sum_{u\in U^1}h_0(\gamma\kappa(u))$ with $h_0$
+continuous of compact support,
+\begin{equation}\label{nc:eq:unfold}
+   \int_{\Gamma_{\rm nc}}h=\int_{\Gamma^+}h_0\,d\gamma^+ .
+\end{equation}
+\emph{Claim: $\kappa$ has dense image in $\Gamma^+$; and for every choice of integers
+$(k_v)$ at the split $v\in\Sigma_M$ there is $s\in K^1$ with valuations $(-k_v,k_v)$ at
+$(\fP_v,\tau\fP_v)$.} Let $\mathsf T=K^1_\R\times\prod_{v\in\Sigma_M}K^1_v$. The map
+$u\mapsto\tau u/u$ maps $K^\times$ into $K^1$ and
+$\KR^\times\times\prod_{v\in\Sigma_M}K_v^\times$ \emph{onto} $\mathsf T$, continuously: at a
+Euclidean place every $e^{i\varphi}$ is $\bar u/u$; at a factor $\R^2$, $\C^2$ or
+$F_v\times F_v$, where $\tau$ exchanges the coordinates, $(t,t^{-1})=\tau u/u$ with
+$u=(1,t)$; for a field $K_v$ this is (H90). By (WA) for $K$, $K^\times$ is dense in the
+source, so $K^1$ is dense in $\mathsf T$. The subgroup
+$\mathsf T_0=K^1_\R\times\prod_v\cO^1_{K,v}$ is open in $\mathsf T$, the intersection of a
+dense subgroup with an open subgroup is dense in the latter,
+$K^1\cap\mathsf T_0=K^{1,(M)}$, and $\Gamma^+$ is a quotient of $\mathsf T_0$. The second
+claim holds because the set of elements of $\mathsf T$ with prescribed valuations at the
+split $v$ is open and not empty.
+
+\emph{Step 2: the fibre as a set of ideals with a condition on a class.} Let
+$\cJ^{(M)}\subseteq\cJ$ be the subgroup of ideals prime to $M$ (free on the $\tP/\fP$,
+$\fp$ split, $\fp\nmid M$), $\cP^{1,(M)}=\{(s):s\in K^{1,(M)}\}$ and
+$\cG^{(M)}=\cJ^{(M)}/\cP^{1,(M)}$. If $\fJ\in\cJ^{(M)}$ equals $(s)$ with $s\in K^1$, then $s$
+is a unit at every $v\in\Sigma_M$; so $\cP^{1,(M)}=\cP^1\cap\cJ^{(M)}$, and $\cG^{(M)}$ embeds
+in $\cG$ and is finite. The map $s\mapsto(s)$ induces an isomorphism
+$K^{1,(M)}/U^1\cong\cP^{1,(M)}$, since $(s)$ determines $s$ up to $\cO_K^\times\cap K^1=U^1$.
+
+Fix $\nu\in\cN_\fa$ and $d_0\in\Phi_\nu$. For $d\in\Phi_\nu$ and a split $\fp$ let
+$i_\fp(d)\in[0,e_\fp]$, $e_\fp=v_\fp(\fm_\nu)$, be the exponent of $\tP$ in $(d)\fa^{-1}$
+(the exponent of $\fP$ is $e_\fp-i_\fp$). The \emph{pattern} of $d$ is
+$\pi(d)=(i_\fp(d))_{\fp\mid M\ \mathrm{split}}$; there are
+$n_\pi=\prod_{\fp\mid M\ \mathrm{split}}(e_\fp+1)$ possible patterns. Let $\Phi^\pi_\nu$ be the
+set of $d\in\Phi_\nu$ with pattern $\pi$, a union of orbits of $U^1$, and let
+$\mathrm{Box}'=\prod_{\fp\nmid M\ \mathrm{split}}[0,e_\fp]$ and
+$\fJ'(i')=\prod_{\fp\nmid M}(\tP/\fP)^{i_\fp}\in\cJ^{(M)}$ for $i'\in\mathrm{Box}'$.
+
+\emph{Claim: for every pattern $\pi$ there is a class $g_\pi\in\cG^{(M)}$ such that
+$dU^1\mapsto(i_\fp(d))_{\fp\nmid M}$ is a bijection from $\Phi^\pi_\nu/U^1$ onto
+$\{i'\in\mathrm{Box}':[\fJ'(i')]=g_\pi\}$.} By Step~1 there is $s_\pi\in K^1$ whose
+valuations at the split $v\in\Sigma_M$ are such that $d_0s_\pi$ has pattern $\pi$. By the
+description of $K^1$ in Section~\ref{nc:sub:dset},
+$(s_\pi)=\prod_{\fp\mid M}(\tP/\fP)^{\pi_\fp-i_\fp(d_0)}\cdot\mathfrak L_\pi$ with
+$\mathfrak L_\pi\in\cJ^{(M)}$. An element $d\in K$ lies in $\Phi^\pi_\nu$ if and only if
+$d=d_0s_\pi s'$ with $s'\in K^1$ a unit at $\Sigma_M$, that is, $s'\in K^{1,(M)}$, and
+$(d)\fa^{-1}$ integral; then $(s')=\fJ'(i'(d))\,\fJ'(i'(d_0))^{-1}\mathfrak L_\pi^{-1}$. So
+the condition is $i'(d)\in\mathrm{Box}'$ and
+$\fJ'(i'(d))\in\fJ'(i'(d_0))\mathfrak L_\pi\cP^{1,(M)}$; put
+$g_\pi=[\fJ'(i'(d_0))\mathfrak L_\pi]$. Conversely each such $i'$ comes from an $s'$, unique
+up to $U^1$. This proves the claim. Moreover, if $d_\pi\in\Phi^\pi_\nu$, the elements of
+$\Phi^\pi_\nu$ are the $d_\pi s'$ with $s'\in K^{1,(M)}$ and
+$(s')=\fJ'(i'(d_\pi s'))\fJ'(i'(d_\pi))^{-1}$.
+
+For a character $\psi$ of $\cJ^{(M)}$ and a split $\fp\nmid M$ dividing $\fm_\nu$ let
+$E_\fp(\psi)=(e_\fp+1)^{-1}\sum_{i=0}^{e_\fp}\psi(\tP/\fP)^i$. By orthogonality of the
+characters $\chi$ of the finite group $\cG^{(M)}$ (regarded as characters of $\cJ^{(M)}$
+trivial on $\cP^{1,(M)}$), for every character $\tilde\xi$ of $\cJ^{(M)}$,
+\begin{equation}\label{nc:eq:orth}
+  \sum_{\substack{i'\in\mathrm{Box}'\\ [\fJ'(i')]=g_\pi}}\tilde\xi(\fJ'(i'))=
+  \frac{|\mathrm{Box}'|}{|\cG^{(M)}|}\sum_\chi\overline\chi(g_\pi)
+  \prod_{\fp\nmid M,\ \fp\mid\fm_\nu}E_\fp(\chi\tilde\xi).
+\end{equation}
+
+\emph{Step 3: Hecke characters.} Let $\psi$ be a character of $\cJ^{(M)}$ for which there
+is a continuous character $\xi=(\xi_\infty,\xi_f)$ of $\Gamma^+$ with
+$\psi((s))=\xi(\kappa(s))$ for all $s\in K^{1,(M)}$. (Characters trivial on $\cP^{1,(M)}$
+are of this kind, with $\xi=1$.) For fractional ideals $\fc$ of $K$ prime to $M$ put
+$\psi'(\fc)=\psi(\tau\fc/\fc)$. For $\alpha\in\cO_K$ prime to $M$ we have
+$\tau\alpha/\alpha\in K^{1,(M)}$ and
+\[
+  \psi'((\alpha))=\xi_\infty\bigl(\tau\alpha/\alpha\bigr)\,\xi_f\bigl(\tau\alpha/\alpha\bmod M\bigr).
+\]
+The first factor is the value at $\alpha$ of the continuous character
+$u\mapsto\xi_\infty(\tau u/u)$ of $\KR^\times$; at the places that are not Euclidean it
+may have factors $|u_\sigma/u_{\sigma'}|^{iy}$, signs, and their complex analogues, which
+(H) allows. The second factor depends only on $\alpha$ modulo $M$ (if
+$\alpha\equiv\alpha'$ modulo $M\cO_K$, both prime to $M$, then $\beta=\alpha'/\alpha\in1+M\cO_{K,v}$
+for $v\mid M$, and $\tau\beta/\beta\in\cO^1_{K,v}\cap(1+M\cO_{K,v})$) and is a character of
+$(\cO_K/M)^\times$. So $\psi'$ is a Gr\"ossencharacter of $K$ modulo $M$ in the sense of
+(H). It satisfies $\psi'(\tau\fc)=\overline{\psi'(\fc)}$ and $N\tau\fc=N\fc$; so if
+$\psi'=N^{it}$ on the ideals prime to $M$, then $N\fc^{\,2it}=1$ for all such $\fc$,
+hence $t=0$ (take prime ideals above two different rational primes), $\psi'=1$, and
+$\psi=1$ because $\fc\mapsto\tau\fc/\fc$ maps the ideals prime to $M$ onto $\cJ^{(M)}$.
+So if $\psi\ne1$, the prime ideal theorem in (H) gives
+$\sum_{N\fP\le y,\,\fP\nmid M}\psi'(\fP)=o(y/\log y)$. The prime ideals of $K$ of norm at
+most $y$ that do not lie above a split prime of $F$ number $O(\sqrt y)$, and the others
+come in pairs $\fP,\tP$ above the split primes $\fp$ with $N\fp\le y$, with
+$\psi'(\fP)+\psi'(\tP)=2\re\psi(\tP/\fP)$. So
+\[
+  \sum_{\fp\ \mathrm{split},\ \fp\nmid M,\ N\fp\le y}\re\psi(\tP/\fP)=o\Bigl(\frac y{\log y}\Bigr),
+  \qquad\#\{\fp\ \mathrm{split}:N\fp\le y\}\sim\frac{y}{2\log y}.
+\]
+Let $\cP_\psi$ be the set of split primes $\fp\nmid M$ with $\re\psi(\tP/\fP)\le\frac12$.
+Since $\re\psi>\frac12$ off $\cP_\psi$ and $\re\psi\ge-1$ on it, $\cP_\psi$ contains at least
+$(\frac16-o(1))\,y/\log y$ primes of norm at most $y$, and by partial summation
+\begin{equation}\label{nc:eq:Ppsi}
+  \sum_{\fp\in\cP_\psi,\ N\fp\le y}\frac1{N\fp}\ \ge\ \frac17\log\log y-C_\psi .
+\end{equation}
+For $\fp\in\cP_\psi$ dividing $\fm_\nu$ write $\psi(\tP/\fP)=e^{i\alpha}$,
+$\frac\pi3\le|\alpha|\le\pi$. If $e_\fp=1$ then $|E_\fp(\psi)|=|\cos(\alpha/2)|\le\sqrt3/2$;
+if $e_\fp\ge2$ then
+$|E_\fp(\psi)|\le\bigl((e_\fp+1)\sin(|\alpha|/2)\bigr)^{-1}\le\frac23$. In all cases
+\begin{equation}\label{nc:eq:Ebound}
+   |E_\fp(\psi)|\le\frac{\sqrt3}2\quad(\fp\in\cP_\psi,\ \fp\mid\fm_\nu),\qquad
+   |E_\fp(\psi)|\le1\quad\text{always}.
+\end{equation}
+
+\emph{Step 4: periodisation, and the characters that occur.} For
+$\mathsf x=(w,c)\in\KR\times\fa/M\fa$ with $\bN(w)\in\FR^\bullet$ put
+\[
+  H^\natural(w,c)=\sum_{u\in U^1}H(wu,\,cu),\qquad
+  h_{\mathsf x}(\gamma)=H^\natural(w\gamma_\infty,\,c\gamma_f)\quad
+  (\gamma=(\gamma_\infty,\gamma_f)\in\Gamma^+).
+\]
+Here $cu$ is the action of the unit $u$ on $\fa/M\fa$, and $c\gamma_f$ is the class in
+$\fa/M\fa=\prod_{v\mid M}\fa_v/M\fa_v$ of $c\tilde\gamma_f$ for any lift
+$\tilde\gamma_f\in\prod_v\cO^1_{K,v}$ (well defined, because
+$\fa_v(1+M\cO_{K,v})\subseteq\fa_v+M\fa_v$ coset by coset). The sum is finite: $H$
+vanishes unless $wu\in\sB_3$, and by the orbit count at most
+$w_K\,C'_\Lambda\prod_\rho(1+\log^+(9/|\bN(w)_\rho|))$ elements $u$ qualify. Since
+$\bN(w\gamma_\infty)=\bN(w)$, the same bound holds for all $\gamma$. By construction
+$h_{\mathsf x}(\gamma\kappa(u))=h_{\mathsf x}(\gamma)$ for $u\in U^1$. Let
+$\mathsf D\subset K^1_\R$ be a compact set that meets every coset of $U^1$. If
+$\mathcal K\subset\{w:\bN(w)\in\FR^\bullet\}$ is compact, then $\mathcal K\mathsf D$ is
+compact, the set $U_0$ of $u\in U^1$ with $\mathcal K\mathsf Du\cap\sB_3\ne\emptyset$ is
+finite ($\pos(u)$ is bounded on it), and on $\mathcal K\mathsf D\times\fa/M\fa$ the function
+$H^\natural$ is the sum over $u\in U_0$ of the uniformly continuous functions
+$(w,c)\mapsto H(wu,cu)$. Consequently $h_{\mathsf x}$ is a continuous function on
+$\Gamma_{\rm nc}$, and $\mathsf x\mapsto h_{\mathsf x}$ is continuous from
+$\mathcal K\times\fa/M\fa$ to $C(\Gamma_{\rm nc})$ with the supremum norm, because
+$\sup_\gamma|h_{(w,c)}-h_{(w',c)}|$ is a supremum over $\gamma_\infty\in\mathsf D$, and
+$|w\gamma_\infty-w'\gamma_\infty|\le C_{\mathsf D}|w-w'|$ there.
+
+Let
+\[
+  Z_0=\bigl\{(w,c)\in\KR\times\fa/M\fa:\ \bN(w)\in\fT_9^{\eta_0}\cap\FR^\bullet,\
+  w\ \text{reduced}\bigr\}.
+\]
+It is compact: by \eqref{nc:eq:reducedsize} it is closed and bounded. So
+$\{h_{\mathsf x}:\mathsf x\in Z_0\}$ is a compact subset of $C(\Gamma_{\rm nc})$. By (SW)
+the finite linear combinations of characters of $\Gamma_{\rm nc}$ are dense in
+$C(\Gamma_{\rm nc})$. Cover the family by finitely many balls of radius $\eps/8$ with
+centres $h_{\mathsf x_j}$, and choose trigonometric polynomials $q_j$ with
+$\|q_j-h_{\mathsf x_j}\|_\infty\le\eps/8$. Let $\Xi_0$ be the finite set of characters of
+$\Gamma_{\rm nc}$ occurring in the $q_j$, together with $1$, and $C_H$ the largest
+absolute value of a coefficient. Then for every $\mathsf x\in Z_0$ there is
+$q=\sum_{\xi\in\Xi_0}c_\xi\xi$ with
+\begin{equation}\label{nc:eq:approx}
+  \|h_{\mathsf x}-q\|_\infty\le\frac\eps4,\qquad|c_\xi|\le C_H,\qquad
+  \Bigl|c_1-\int_{\Gamma_{\rm nc}}h_{\mathsf x}\Bigr|\le\frac\eps4 .
+\end{equation}
+The set $\Xi_0$ and $C_H$ depend on $M$, $H$, $\eps$ and $\eta_0$. The characters of
+$\Gamma_{\rm nc}$ are the continuous characters $\xi$ of $\Gamma^+$ that are trivial on
+$\kappa(U^1)$. For such $\xi$ the character $\xi\circ\kappa$ of $K^{1,(M)}$ factors through
+$K^{1,(M)}/U^1\cong\cP^{1,(M)}$; choose an extension $\tilde\xi$ of the resulting character
+of $\cP^{1,(M)}$ to $\cJ^{(M)}$ by (P), with $\tilde\xi=1$ for $\xi=1$. Let
+\[
+  \Psi=\bigl\{\chi\tilde\xi:\ \chi\in\widehat{\cG^{(M)}},\ \xi\in\Xi_0,\
+  (\chi,\xi)\ne(1,1)\bigr\},
+\]
+a finite set of characters of $\cJ^{(M)}$, each of the kind considered in Step~3.
+\emph{Each $\psi=\chi\tilde\xi\in\Psi$ is nontrivial:} if $\xi\ne1$ then $\xi\circ\kappa$
+is not trivial because $\kappa$ has dense image (Step~1), so $\tilde\xi$ is not trivial on
+$\cP^{1,(M)}$, where $\chi$ is trivial; if $\xi=1$ then $\chi\ne1$.
+
+Let $k_1\ge1$ be an integer, chosen in Step~6. Call $\nu\in\cN_\fa$ \emph{typical} if for
+every $\psi\in\Psi$ at least $k_1$ primes of $\cP_\psi$ divide $\fm_\nu$, and let $\cE$ be
+the set of $\nu$ that are not typical. This gives (i). Put
+$\eta=|\cG^{(M)}|(\sqrt3/2)^{k_1}$ and assume $\eta\le\frac12$.
+
+\emph{Step 5: consequences for typical $\nu$.} Let $\nu$ be typical. Apply
+\eqref{nc:eq:orth} with $\tilde\xi=1$: by \eqref{nc:eq:Ebound} every term with $\chi\ne1$
+is at most $(\sqrt3/2)^{k_1}$ in absolute value, so for every pattern $\pi$
+\begin{equation}\label{nc:eq:patterns}
+  |\Phi^\pi_\nu/U^1|=\frac{|\mathrm{Box}'|}{|\cG^{(M)}|}(1+\vartheta_\pi\eta),\quad
+  |\vartheta_\pi|\le1;\qquad\text{hence}\quad
+  \Bigl|\frac{|\Phi^\pi_\nu/U^1|}{r_*(\nu)}-\frac1{n_\pi}\Bigr|\le\frac{4\eta}{n_\pi} .
+\end{equation}
+In particular every pattern occurs. Fix $d_\pi\in\Phi^\pi_\nu$. For $\xi\in\Xi_0$ and
+$d=d_\pi s'\in\Phi^\pi_\nu$ the number
+$\xi(\kappa(s'))=\tilde\xi(\fJ'(i'(d)))\,\overline{\tilde\xi(\fJ'(i'(d_\pi)))}$ depends only
+on the orbit $dU^1$, and by \eqref{nc:eq:orth} for $\tilde\xi$ and for $1$, and
+\eqref{nc:eq:Ebound} (all $\chi\tilde\xi$ lie in $\Psi$): for $1\ne\xi\in\Xi_0$,
+\begin{equation}\label{nc:eq:xiavg}
+  \Bigl|\frac1{|\Phi^\pi_\nu/U^1|}\sum_{d_\pi s'U^1\in\Phi^\pi_\nu/U^1}\xi(\kappa(s'))\Bigr|
+  \le\frac\eta{1-\eta}\le2\eta .
+\end{equation}
+
+\emph{Step 6: comparison with Haar measure.} Let $R$ be radii and $\nu$ typical with
+$t=t_R(\nu)\in\fT_9^{\eta_0}$. The group $U^1$ preserves patterns, and
+$p(du/R)=p(d/R)+\pos(u)$; so for each pattern we can choose $d_\pi\in\Phi^\pi_\nu$ with
+$d_\pi/R$ reduced. Then $\mathsf x_\pi:=(d_\pi/R,\ d_\pi\bmod M\fa)$ lies in $Z_0$, because
+$\bN(d_\pi/R)=t$. For $d=d_\pi s'\in\Phi^\pi_\nu$, $s'\in K^{1,(M)}$, we have
+$d/R=(d_\pi/R)\cdot(\sigma s')_\sigma$ and $d\equiv d_\pi\cdot(s'\bmod M)$ modulo $M\fa$.
+The set of admissible $s'$ is stable under $U^1$. Summing first over the orbit,
+\[
+  \sum_{d\in\Phi^\pi_\nu}H(d/R,\ d\bmod M\fa)=\sum_{d_\pi s'U^1\in\Phi^\pi_\nu/U^1}
+  h_{\mathsf x_\pi}\bigl(\kappa(s')\bigr).
+\]
+Take $q$ as in \eqref{nc:eq:approx} for $\mathsf x=\mathsf x_\pi$. By \eqref{nc:eq:xiavg},
+\[
+  \Bigl|\frac1{|\Phi^\pi_\nu/U^1|}\sum_{d\in\Phi^\pi_\nu}H(d/R,d\bmod M\fa)
+  -\int_{\Gamma_{\rm nc}}h_{\mathsf x_\pi}\Bigr|\le\frac\eps4+2\eta\,|\Xi_0|\,C_H+\frac\eps4 .
+\]
+By \eqref{nc:eq:unfold} with $h_0(\gamma)=H((d_\pi/R)\gamma_\infty,\ d_\pi\gamma_f)$,
+\[
+  I_\pi:=\int_{\Gamma_{\rm nc}}h_{\mathsf x_\pi}=\int_{K^1_\R}\int_{\Gamma_f}
+  H\bigl((d_\pi/R)\gamma_\infty,\ d_\pi\gamma_f\bigr)\,d\gamma_f\,d\mathrm{Haar}^1(\gamma_\infty).
+\]
+This is the integral of $H$ with respect to the product of $\sigma_{\infty,t}$
+(Definition~\ref{nc:def:fibre}; $\bN(d_\pi/R)=t\in\FR^\circ$) and the image in $\fa/M\fa$ of
+the product over $v\mid M$ of the invariant probability measures on the orbits
+$d_\pi\cO^1_{K,v}\subseteq N^{-1}(\nu)\cap\fa_v$. At a split $v\mid M$ the orbit of $d_\pi$
+is the one with valuations $(e_\fp-\pi_\fp,\pi_\fp)$, so the patterns correspond
+bijectively to the choices of one orbit at each split $v\mid M$; at inert and ramified
+$v$ there is one orbit (Lemma~\ref{cm:lem:local}(b)). Therefore the average of the $I_\pi$
+over all patterns, with equal weights, is $\Psi_H(t,\nu)$ ($H$ has level $M$). Moreover
+$|I_\pi|\le\Lambda_3(\eta_0)\|H\|_\infty$ by \eqref{nc:eq:sigmabox}. Combining with
+\eqref{nc:eq:patterns},
+\[
+  \Bigl|\frac1{r_*(\nu)}\sum_{d\in\Phi_\nu}H(d/R,d\bmod M\fa)-\Psi_H(t,\nu)\Bigr|\le
+  \frac\eps2+2\eta\,|\Xi_0|\,C_H+4\eta\,\Lambda_3(\eta_0)\,\|H\|_\infty\le\eps,
+\]
+if $k_1$ is chosen so large that
+$\eta\,(2|\Xi_0|C_H+4\Lambda_3(\eta_0)\|H\|_\infty)\le\eps/2$. This is (iii).
+
+\emph{Step 7: the exceptional set is small.} We use the sieve of \cite{circles}. Let
+$\gamma_1,Y_0$ be given by Lemma~R \Ptwo[Lemma]{nc:lem:R} for $\eps_1=\frac12$, let $R$ be
+radii with $x=x(R)\ge Y_0$ and $z=x^{\gamma_1}$, and let $c_1$ and the radii $R'$ be those
+of the counting lemma \Ptwo[Lemma]{nc:lem:count}, for which $x(R')=C_5x$ and
+$\fT_9\subseteq\fT_{c_1}$. For $y\in\fa\setminus\{0\}$ let $\mathsf p^z(y)$ be the number of
+split primes of norm at most $z$ dividing $\fm_{N(y)}$. Fix $\psi\in\Psi$, let
+$\mathsf p^z_\psi(y)$ be the number of primes of $\cP_\psi$ of norm at most $z$ dividing
+$\fm_{N(y)}$, and let $\cE_\psi$ be the set of $\nu$ such that fewer than $k_1$ primes of
+$\cP_\psi$ divide $\fm_\nu$. Then $1_{\cE_\psi}(N(y))\le2^{k_1-\mathsf p^z_\psi(y)}$, and the
+counting lemma gives
+\[
+  \#\{\nu\in\cE_\psi:\ t_R(\nu)\in\fT_9\}\le2^{|\cG|^2}\sum_{0\ne y\in\fa\cap\sB(R')}
+  2^{-\mathsf p^z(y)}\,2^{k_1-\mathsf p^z_\psi(y)}=2^{|\cG|^2}2^{k_1}\sum_y\ncE\rho_{\bQ_\psi}(y),
+\]
+where $\rho_\cQ(y)=1$ if no prime of $\cQ$ divides $\fm_{N(y)}$ and $0$ otherwise
+\cite[Section~\ref*{P2:nc:sec:sieve}]{circles}, and the random set $\bQ_\psi$ contains the primes of
+$\cP_\psi$ of norm at most $z$ with probability $\frac34$ and the other split primes of norm
+at most $z$ with probability $\frac12$, independently. By
+\cite[(\ref*{P2:nc:eq:R1})]{circles} with $\fe=(1)$ and $Y=R'$, for each realisation of
+$\bQ_\psi$ the inner sum is at most $\frac32V_{\bQ_\psi}\vol\sB(R')/\covol(\fa)$, where
+$V_\cQ=\prod_{\fp\in\cQ}(1-1/N\fp)^2$. Taking expectations, the factor of a split prime
+$\fp$ of norm at most $z$ in $\ncE V_{\bQ_\psi}$ is $1-\frac1{N\fp}+\frac1{2N\fp^2}$ if
+$\fp\notin\cP_\psi$ and $1-\frac3{2N\fp}+\frac3{4N\fp^2}$ if $\fp\in\cP_\psi$. By the second
+part of \cite[(\ref*{P2:nc:eq:Ppr})]{circles} and \eqref{nc:eq:Ppsi},
+\[
+  \ncE V_{\bQ_\psi}\le C\,(\log z)^{-1/2}\exp\Bigl(-\frac12\sum_{\fp\in\cP_\psi,\ N\fp\le z}\frac1{N\fp}\Bigr)
+  \le C_\psi\,(\log z)^{-1/2-1/14}.
+\]
+So the left side is at most $C_{\psi,k_1}\,x\,(\log x)^{-1/2-1/14}$, which is $o(\sa(x))$,
+uniformly in $R$. Sum over
+the finitely many $\psi\in\Psi$. This is (ii).
+\end{proof}
+
+\begin{remark}\label{nc:rem:Fremarks}
+(1) The test functions live on $\KR\times\fa/M\fa$ and have compact support; periodising
+over $U^1$ moves them to the compact group $\Gamma_{\rm nc}$, which is built from the
+torus $\R^k/\Lambda$ of positions, the angles and signs, and the finite part, glued along
+$U^1$. The limit is the infinite Haar measure on the fibre, normalised by $\cR$.
+(2) The constants $\Xi_0$, $C_H$, $k_1$ depend on $\eta_0$. This is why, in
+Section~\ref{nc:sub:proof}, $\eta_0$ is fixed before $\eps$ and before the level $k$ of the
+smoothing. (3) Compactness of the family $\{h_{\mathsf x}\}$ needs both restrictions:
+$H=0$ outside $\sB_3$, and $|t_\rho|\ge\eta_0$. Without the second the number of terms of
+$H^\natural$ is unbounded.
+\end{remark}

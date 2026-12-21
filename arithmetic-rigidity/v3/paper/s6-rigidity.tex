@@ -1,0 +1,778 @@
+\section{Proofs of the rigidity theorems}\label{qr:sec:main}
+
+We prove Theorems~\ref{qr:thm:introC} and~\ref{qr:thm:introD} and
+Corollary~\ref{qr:cor:introE}. The arithmetic input is the same in all of them: the
+statement $\mathrm{MS}^*(K_0,\kappa)$ for $\kappa<\kappa_{K_0}$
+(Theorem~\ref{qr:thm:MSall}) and the gap (Theorem~\ref{qr:thm:gap}). The structural
+input is Theorem~\ref{qr:thm:B2} in Section~\ref{qr:sub:pricemain} and
+Hypothesis~\ref{qr:hyp:G} in Section~\ref{qr:sub:goelmain}.
+
+\subsection{Rigidity on Price's assertions}\label{qr:sub:pricemain}
+
+\begin{theorem}[Conditional main theorem]\label{qr:thm:main}
+Assume \textup{(A)}, \textup{(B$'[c_1,c_0,\delta]$)} and
+\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} of Hypothesis~\ref{qr:hyp:BC}, with
+$\delta<\delta_0/3$, and let $\kappa_0>0$ be such that $\mathrm{MS}^*(\kappa_0)$ of
+Definition~\ref{qr:def:MSstar} holds. Let
+\[
+   0<c\le\min(c_1,1),\qquad c<c_0\,\min(\theta,\kappa_0).
+\]
+Then there are $n_0$, $T_*$ and $s\in(0,1)$ such that every planar set $P$ with
+$n\ge n_0$ points and $D(P)\le c\,n/\sqrt{\log 2n}$ satisfies:
+\begin{enumerate}[leftmargin=2.2em,itemsep=2pt]
+\item $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ is similar to a subset of the triangular
+lattice $\Z[\omega]$.
+\item There are a similarity $\varphi$ with $\varphi(P)\subset\Q(\omega)$, an integer
+$1\le M\le\exp(1.04\,e^{T_*})$, a radius $R$ and a subset $S\subseteq P$ with
+$|S|\ge(1-s)c_0n$ such that $\varphi(S)$ lies in the disc $\{|z|\le R\}$ of the lattice
+$\frac1M\Z[\omega]$, and this disc contains at most $C(T_*)\,n$ lattice points. So a
+positive proportion of $P$ is a subset of bounded density of a lattice disc.
+\item Every $x\in P\setminus S$ has $\varphi(x)\in\frac1m\Z[\omega]$ with
+$m\le C(T_*)\,n^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose $s\in(0,1)$ with $s\le1-c/(\theta c_0)$ and $c<\kappa_0(1-s)c_0$; this is possible
+because $c<\theta c_0$ and $c<\kappa_0c_0$. Let $T_*$ and $n_0'$ be given by
+Theorem~\ref{qr:thm:B2} for $c$ and $s$, and let $n\ge n_0'$. By that theorem there is
+$S\subseteq P$ with $|S|\ge(1-s)c_0n$ that admits a box of parameter $T_*$ with a field
+$K_0$, an ideal $\fa$, radii $R_\sigma$ and a similarity $\varphi$; moreover
+$K(P)=K(S)\subseteq K_0$ and $\varphi(P)\subset K_0$. The field $K_0$ is stable under
+conjugation by the definition of a box. It is not real: $\varphi(S)\subset K_0$, and
+$S$ is not collinear, since a collinear set of $|S|$ points has at least
+$|S|-1>D(P)$ distances for large $n$. By the Hermite--Minkowski theorem $K_0$ belongs to
+a finite set $\cL(T_*)$ of subfields of $\C$, because $\log|\disc K_0|\le T_*$: there
+are finitely many number fields of bounded discriminant, and each has finitely many
+embeddings in $\C$. The set $\cL(T_*)$ is determined before $n$ is taken large.
+
+\emph{The box set is a dense subset of a model set.} By Lemma~\ref{qr:lem:boxMS}, with
+$M=\operatorname{lcm}(1,\dots,\lfloor e^{T_*}\rfloor)\le\exp(1.04\,e^{T_*})$,
+$\fa_1=M^{-1}\fa$ and $d=[K_0:\Q]$,
+\[
+  \varphi(S)\subseteq M(\fa_1,R)\qquad\text{and}\qquad
+  |S|\ \ge\ \delta'\,\frac{\prod_\sigma R_\sigma}{N\fa_1},\qquad \delta'=e^{-T_*}M^{-d}>0 .
+\]
+Since $d\le(\log T_*)^3$, the number $\delta'$ is bounded below in terms of $T_*$ alone.
+The ideal class of $\fa_1$ is one of the $h_{K_0}$ classes of a field $K_0\in\cL(T_*)$.
+Let $n_1^*$ be the maximum of the numbers $n_1(K_0,[\fa_1],\delta',\kappa_0)$ of
+$\mathrm{MS}^*(K_0,\kappa_0)$ over these finitely many data: the fields of $\cL(T_*)$
+other than $\Q(\sqrt{-3})$ that are not real, their ideal classes, and the finitely many
+values of $\delta'=e^{-T_*}M^{-d}$, $d\le(\log T_*)^3$ (a smaller $\delta'$ is a weaker
+hypothesis on $S$, so one may also take the smallest of them).
+
+\emph{Contradiction unless $K_0=\Q(\sqrt{-3})$.} Suppose $K_0\ne\Q(\sqrt{-3})$ and
+$n\ge\max(n_0',\,n_1^*/((1-s)c_0))$, so that $|S|\ge n_1^*$. By
+$\mathrm{MS}^*(K_0,\kappa_0)$, by the monotonicity of $t/\sqrt{\log t}$ for $t\ge2$, and
+by the choice of $s$,
+\[
+  D(P)\ \ge\ D(S)\ \ge\ \kappa_0\frac{|S|}{\sqrt{\log|S|}}\ \ge\
+  \kappa_0(1-s)c_0\,\frac{n}{\sqrt{\log n}}\ >\ c\,\frac{n}{\sqrt{\log 2n}}\ \ge\ D(P),
+\]
+which is absurd. Hence $K_0=\Q(\sqrt{-3})$. The field $K(P)\subseteq K_0$ is not real, so
+$K(P)=\Q(\sqrt{-3})$, and item~1 follows from Proposition~\ref{qr:prop:quadratic}.
+
+\emph{Items 2 and 3.} $\fa_1$ is a fractional ideal of the principal ideal domain
+$\Z[\omega]$; after composing $\varphi$ with a multiplication by an element of
+$\Q(\omega)$ we may assume $\fa_1=\frac1M\Z[\omega]$. The two radii of the box are equal,
+$R_\sigma=R$, the model set $M(\fa_1,R)$ is the disc of radius $R$ of the lattice
+$\frac1M\Z[\omega]$, and the number of its points is at most
+$C\,(1+R^2/N\fa_1)\le C'|S|/\delta'$. Item~3 is item~3 of Theorem~\ref{qr:thm:B2}.
+
+\end{proof}
+
+\begin{remark}\label{qr:rem:mainremarks}
+(1) The proof does not use Lemma~\ref{qr:lem:boxfield}. By that lemma $K(S)=K_0$ for large
+$n$, so the hypothesis $\mathrm{MS}^*(K_0,\cdot)$ is used only for $K_0=K(P)$, and
+``$K_0$ is a CM field'' is a property of $P$. This is what makes the next corollary
+meaningful. (2) Item~1 is a statement about the field. Items 2 and 3 are statements
+about the position of $P$ in the lattice; item~3 is weak, as in Theorem~\ref{qr:thm:B2}.
+(3) If $\mathrm{MS}^*(K_0,\kappa_0)$ is known only for the fields $K_0$ in a family
+$\mathcal F$ of fields, the same proof gives that the box field $K_0$ is
+$\Q(\sqrt{-3})$ or is not in $\mathcal F$; since $K_0=K(P)$ for large $n$ by
+Lemma~\ref{qr:lem:boxfield}, applied to the finitely many fields of $\cL(T_*)$, the
+conclusion is: $K(P)=\Q(\sqrt{-3})$ or $K(P)\notin\mathcal F$.
+\end{remark}
+
+\begin{corollary}[The CM case]\label{qr:cor:CMcase}
+Assume \textup{(A)}, \textup{(B$'[c_1,c_0,\delta]$)} and
+\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} of Hypothesis~\ref{qr:hyp:BC}, with
+$\delta<\delta_0/3$. Let $0<c\le\min(c_1,1)$ and $c<c_0\min(\theta,\csq)$. Then every
+sufficiently large planar set $P$ with $D(P)\le c\,n/\sqrt{\log 2n}$ has
+\[
+   K(P)=\Q(\sqrt{-3})\qquad\text{or}\qquad K(P)\ \text{is not a CM field}.
+\]
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{qr:cor:MSstarCM}, $\mathrm{MS}^*(K_0,\kappa_0)$ holds for every
+$\kappa_0<\csq$ and every CM field $K_0\ne\Q(\sqrt{-3})$. Choose $\kappa_0$ with
+$c<c_0\kappa_0$ and apply Remark~\ref{qr:rem:mainremarks}(3) with $\mathcal F$ the family
+of CM fields other than $\Q(\sqrt{-3})$.
+\end{proof}
+
+The next theorem has no exceptional fields; it uses Theorem~\ref{nc:thm:main} for all
+fields, through Theorem~\ref{qr:thm:MSall}. It is Theorem~\ref{qr:thm:introC}.
+
+\begin{theorem}[Theorem C]\label{qr:thm:headline}
+Assume Hypothesis~\ref{qr:hyp:P}, and let $c<0.9\,\csq$ \textup{(}by
+\eqref{qr:eq:enclosures}, $0.9\,\csq=0.87573\ldots$\,, so every $c\le0.8757$ is
+allowed\textup{)}. There is $n_0=n_0(c)$ such that
+every planar set $P$ with $n\ge n_0$ points and
+\[
+   D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}
+\]
+has $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ is similar to a subset of the triangular
+lattice $\Z[\omega]$.
+
+Moreover, let $c'$ be any number with $c'<0.9$. There are constants $T_*$ and $C$,
+depending only on $c$ and $c'$, such that for $n\ge n_0(c,c')$ there are a similarity
+$\varphi$ with $\varphi(P)\subset\Q(\omega)$, an integer $1\le M\le\exp(1.04\,e^{T_*})$
+and a subset $S\subseteq P$ with $|S|\ge c'n$ for which $\varphi(S)$ lies in a disc of
+the lattice $\frac1M\Z[\omega]$ that contains at most $C\,n$ lattice points; and every
+$x\in P\setminus S$ has $\varphi(x)\in\frac1m\Z[\omega]$ for an integer
+$1\le m\le C\,n^2$. The thresholds are not effective.
+\end{theorem}
+
+\begin{proof}
+We may assume $c>0$. \emph{The constants.} Since $c<0.9\,\csq$ and $\csq<1$ we can
+choose, in this order, numbers $\kappa_0$, $\alpha$, $c_0$, $\theta$, $c_1$ with
+\begin{equation}\label{qr:eq:constants}
+   \kappa_0<\csq,\qquad \frac{c}{\kappa_0}<\alpha<c_0<0.9,\qquad
+   \frac c\alpha<\theta<1,\qquad c<c_1<1 ,
+\end{equation}
+so that $c<\alpha\min(\theta,\kappa_0)$. \textup{(}For instance, for every
+$c\le0.8755$: $\kappa_0=0.9730$, $\alpha=0.89995$, $c_0=0.89999$, $\theta=0.99$,
+$c_1=0.95$, since $0.9730\cdot0.89995=0.87565\ldots$\,.\textup{)} By
+Hypothesis~\ref{qr:hyp:P} there are $\delta_0$, $C_0$, $T_\theta$ and
+$\delta<\delta_0/3$ such that \textup{(A)}, \textup{(B$'[c_1,c_0,\delta]$)} and
+\textup{(C$[\theta,\delta_0,C_0,T_\theta]$)} hold. Put $s=1-\alpha/c_0\in(0,1)$, so that
+$(1-s)c_0=\alpha$, $s\le1-c/(\theta c_0)$ and $c<\kappa_0(1-s)c_0$; this $s$ is an
+admissible choice in the proof of Theorem~\ref{qr:thm:main}. After the constants, the
+number $T_*$ is chosen \textup{(}in Theorem~\ref{qr:thm:B2}, in terms of $s$, $C_0$,
+$T_\theta$\textup{)}, then the finite list $\cL(T_*)$ of fields and the thresholds of
+$\mathrm{MS}^*$ for them, and only then is $n$ taken large. The statement
+$\mathrm{MS}^*(\kappa_0)$ holds: for every number field $K_0\subset\C$ that is stable
+under conjugation, not real and different from $\Q(\sqrt{-3})$ we have
+$\kappa_{K_0}\ge\csq>\kappa_0$ by Theorem~\ref{qr:thm:gap}, and then
+$\mathrm{MS}^*(K_0,\kappa_0)$ holds by Theorem~\ref{qr:thm:MSall}. So all hypotheses of
+Theorem~\ref{qr:thm:main} hold, with $0<c\le\min(c_1,1)$ and
+$c<c_0\min(\theta,\kappa_0)$, and its item~1 is the first assertion.
+
+\emph{The second paragraph.} Let $c'<0.9$. Make the choices
+\eqref{qr:eq:constants} with the additional requirement $\alpha>c'$, that is,
+\[
+   \max\Bigl(c',\frac c{\kappa_0}\Bigr)<\alpha<c_0<0.9 ,
+\]
+which is possible because $c/\kappa_0<0.9$ for $\kappa_0<\csq$ close to $\csq$. With
+$s=1-\alpha/c_0$ as above, the set $S$ of Theorem~\ref{qr:thm:main} has
+$|S|\ge(1-s)c_0n=\alpha n\ge c'n$. Items 2 and 3 of that theorem, with this
+$s$ and with $C$ the larger of the constants that occur, are the assertion. In item~3
+the integer is $m=m_1M$, where $m_1\le8^de^{(6d+5)T_*}n^2$ is the integer of
+Theorem~\ref{qr:thm:B2}, item~3, with $d=2$: after the normalisation
+$\fa_1=\frac1M\Z[\omega]$ one has $\fa=\Z[\omega]$, the point $\varphi(s_1)$ lies in
+$\frac1M\Z[\omega]$, and $m_1(\varphi(x)-\varphi(s_1))\in\Z[\omega]$.
+\end{proof}
+
+\begin{remark}[The numbers]\label{qr:rem:thresholds}
+(1) The proof needs $c<c_0\kappa_0$ with $c_0<0.9$ and $\kappa_0$ below the constants
+$\kappa_K$ of all fields other than $\Q(\sqrt{-3})$. The smallest of these is
+$\csq=0.97303\ldots$\,, so the admissible range is $c<0.9\,\csq=0.87573\ldots$\,; it
+contains every $c\le0.8757$. The number $0.9$ is a reading
+of \cite{Price} (Remark~\ref{qr:rem:readings}(b)). The number $\theta$ is not binding,
+since every $\theta<1$ is allowed. The binding field is $\Q(i)$; the fields that are not
+CM play no role in the constant, but they must be excluded, and this needs
+$\kappa_K\ge\csq$ for them, which Theorem~\ref{qr:thm:gap}(c) gives with a margin of a
+factor $1.38$ in $\kappa_K^2$.
+
+(2) For $c<0.9\,\ctri=0.63404\ldots$ the theorem is true and, by Remark~\ref{qr:rem:lower},
+empty for large $n$. For $K_0=\Q(\sqrt{-3})$ the proof yields no contradiction, as it
+must be: discs of $\Z[\omega]$ satisfy the hypothesis for every $c>\ctri$.
+
+(3) What is not claimed. The lattice $\frac1M\Z[\omega]$ is similar to $\Z[\omega]$, so
+the second paragraph says that $S$ has density at least $c'/C$ in a disc of a triangular
+lattice. Nothing of this kind is claimed for $P$ as a whole. The lattice
+$\frac1m\Z[\omega]$ of a point outside $S$ depends on the point and may be finer by a
+factor of order $n^2$; so the similarity that maps all of $P$ into $\Z[\omega]$, which
+exists because $P$ is finite and $\varphi(P)\subset\Q(\omega)$, may place $P$ very
+sparsely.
+\end{remark}
+
+\begin{remark}[A lower bound on the same hypothesis]\label{qr:rem:lower}
+Assume Hypothesis~\ref{qr:hyp:P}. Then for every $\varepsilon>0$ every sufficiently
+large planar set has
+\[
+   D(P)\ \ge\ (0.9\,\ctri-\varepsilon)\,\frac{n}{\sqrt{\log n}},\qquad
+   0.9\,\ctri=0.63404\ldots .
+\]
+Indeed, fix $c$ with $0.9\,\ctri<c<0.9\,\csq$, and let $c'<0.9$ be given.
+If $D(P)>c\,n/\sqrt{\log 2n}$ there is nothing to prove for large $n$. Otherwise the
+proof of Theorem~\ref{qr:thm:headline} gives a subset $S$ with $|S|\ge c'n$ and
+$|S|\ge\delta'\prod_\sigma R_\sigma/N\fa_1$ inside a model set $M(\fa_1,R)$ of
+$\Q(\sqrt{-3})$, with $\delta'>0$ depending only on $c$ and $c'$. By
+$\mathrm{MS}^*(\Q(\sqrt{-3}),\kappa)$, which holds for every $\kappa<\ctri$
+(Theorem~\ref{qr:thm:MSall}),
+$D(P)\ge D(S)\ge\kappa\,c'\,n/\sqrt{\log n}$ for large $n$; let $\kappa\to\ctri$ and
+$c'\to0.9$. The loss against the conjectured value $\ctri$ is the factor $0.9$, which
+comes from the points outside the box. On Goel's theorem there is no loss
+(Corollary~\ref{qr:cor:sharpconstant}).
+\end{remark}
+
+\subsection{Rigidity on Goel's structure theorem}\label{qr:sub:goelmain}
+
+Goel's Theorem~6.1 places all but $\varepsilon n$ points in a box with a field from a
+finite list, for every $\varepsilon>0$. This removes the factor $0.9$ of the previous
+subsection, and it makes the constant $\kappa_{K(P)}$ a lower bound for
+$D(P)\sqrt{\log n}/n$, up to $o(1)$, for every set with $O(n/\sqrt{\log n})$ distances.
+
+\begin{theorem}[The constant of the field of a set with few distances]
+\label{qr:thm:spectrum}
+Assume Hypothesis~\ref{qr:hyp:G}, and let $c>0$. There is $n_0=n_0(c)$ such that for
+every planar set $P$ with $n\ge n_0$ points and
+\[
+   D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}
+\]
+the field $K(P)$ is a number field, stable under complex conjugation and not real, with
+\[
+   \kappa_{K(P)}\ \le\ c .
+\]
+Moreover $K(P)$ belongs to the finite set $\mathcal K_{\max(c,1)}$ of
+Hypothesis~\ref{qr:hyp:G}, and for every $\varepsilon\in(0,\frac12]$ and
+$n\ge n_0(c,\varepsilon)$ the field $K$ and the similarity $\varphi$ that
+Hypothesis~\ref{qr:hyp:G} provides for $P$, $C=\max(c,1)$ and $\varepsilon$ satisfy
+$K=K(P)$ and $\varphi(P)\subset K(P)$.
+\end{theorem}
+
+\begin{proof}
+Put $C=\max(c,1)$, so that $D(P)\le C\,n/\sqrt{\log 2n}$, and let $\mathcal K_C$ be the
+finite set of fields of Hypothesis~\ref{qr:hyp:G}.
+
+\emph{Step 1: the field of Goel's box is $K(P)$.} Let $\varepsilon\in(0,\frac12]$ and
+$n\ge n_2(C,\varepsilon)$, and let $K\in\mathcal K_C$, $\varphi$ and $S\subseteq P$ be
+as in Lemma~\ref{qr:lem:goelbox}. By part (c) of that lemma $S$ admits a box with field
+$K$ and a parameter $T$, where the pair $(K,T)$ belongs to a finite set determined by
+$C$ and $\varepsilon$. By Lemma~\ref{qr:lem:boxfield}, $K(S)=K$ as soon as $|S|$ exceeds
+the largest of the finitely many numbers $n_2(K,T)$ of that lemma; since
+$|S|\ge n/2$, this holds for $n\ge n_3(C,\varepsilon)$. Next, $2D(P)\le
+2C\,n/\sqrt{\log 2n}<n/2\le|S|$ as soon as $\log 2n>16C^2$, and then
+Theorem~\ref{qr:thm:robust}(b) gives $K(S)=K(P)$. So $K(P)=K$ for
+$n\ge n_0(c,\varepsilon)$. In particular $K(P)$ is a number field, stable under
+conjugation and not real, and $K(P)\in\mathcal K_C$. Finally $\varphi(P)\subset K$: fix
+two points $a\ne b$ of $S$; for $z\in P$,
+\[
+   \frac{\varphi(z)-\varphi(a)}{\varphi(b)-\varphi(a)}=\frac{z-a}{b-a}\in K(P)=K,
+\]
+because $\varphi$ is a direct similarity, and $\varphi(a),\varphi(b)\in K$.
+
+\emph{Step 2: the constant.} Let $\mathcal K'$ be the set of the fields
+$K\in\mathcal K_C$ with $\kappa_K>c$. It is finite, so there is $\eta\in(0,\frac12]$ with
+\[
+   (1-\eta)^2\,\kappa_K\ >\ c\qquad\text{for all }K\in\mathcal K' .
+\]
+Apply Step 1 with $\varepsilon=\eta$. By Lemma~\ref{qr:lem:goelbox}(a),(b),
+$\varphi(S)\subseteq M(\cO_K,R)$ and $|S|\ge\delta'\prod_\sigma R_\sigma/N\cO_K$, where
+$(K,\delta')$ belongs to a finite set determined by $C$ and $\eta$. By
+Theorem~\ref{qr:thm:MSall} the statement $\mathrm{MS}^*(K,(1-\eta)\kappa_K)$ holds. Let
+$n_1^*$ be the largest of the numbers $n_1(K,[\cO_K],\delta',(1-\eta)\kappa_K)$ over
+these finitely many pairs, and let $n\ge2n_1^*$, so that $|S|\ge n_1^*$. Distances are
+preserved up to a common factor by $\varphi$, so $D(S)=D(\varphi(S))$. Suppose that
+$K\in\mathcal K'$. The function $t\mapsto t/\sqrt{\log t}$ increases for $t\ge2$, and
+$|S|\ge(1-\eta)n$, so
+\[
+  D(P)\ \ge\ D(S)\ \ge\ (1-\eta)\kappa_K\frac{|S|}{\sqrt{\log|S|}}\ \ge\
+  (1-\eta)^2\kappa_K\,\frac{n}{\sqrt{\log n}}\ >\ c\,\frac{n}{\sqrt{\log 2n}}\ \ge\ D(P),
+\]
+which is absurd. Hence $K\notin\mathcal K'$, that is, $\kappa_K\le c$; and $K=K(P)$ by
+Step 1.
+\end{proof}
+
+The threshold $n_0(c)$ depends on the unspecified thresholds and constants of
+Hypothesis~\ref{qr:hyp:G} and on the thresholds of Theorem~\ref{qr:thm:MSall}, which are
+not effective. The proof uses from \cite{Goel} only the statement quoted as
+Hypothesis~\ref{qr:hyp:G}; that every point of $P$ lies in the field, which is his
+Theorem~5.2, came from Theorem~\ref{qr:thm:robust}.
+
+\begin{theorem}[Theorem D]\label{qr:thm:goelmain}
+Assume Hypothesis~\ref{qr:hyp:G}, and let $c<\csq=0.97303\ldots$\,. There is $n_0=n_0(c)$
+such that every planar set $P$ with $n\ge n_0$ points and
+\[
+   D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}
+\]
+has $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ is similar to a subset of the triangular
+lattice $\Z[\omega]$. Moreover, for every $\varepsilon\in(0,\frac12]$ there are
+$C=C(c,\varepsilon)$ and $n_0(c,\varepsilon)$ such that for $n\ge n_0(c,\varepsilon)$
+there is a direct similarity $\varphi$ with $\varphi(P)\subset\Q(\omega)$ that maps all
+but at most $\varepsilon n$ points of $P$ into a disc of $\Z[\omega]$ containing at most
+$C\,n$ lattice points. The constant $\csq$ cannot be replaced by a larger one: for every
+$c>\csq$ the sets $P_\varrho=\{z\in\Z[i]:|z|\le\varrho\}$ satisfy
+$D(P_\varrho)\le c\,n/\sqrt{\log 2n}$ for all large $\varrho$, and $K(P_\varrho)=\Q(i)$.
+The thresholds are not effective.
+\end{theorem}
+
+\begin{proof}
+We may assume $c>0$. By Theorem~\ref{qr:thm:spectrum}, for $n\ge n_0(c)$ the field
+$K(P)$ is a number field, stable under conjugation and not real, with
+$\kappa_{K(P)}\le c<\csq$. By Theorem~\ref{qr:thm:gap} every such field other than
+$\Q(\sqrt{-3})$ has $\kappa_K\ge\csq$: this is the value for $\Q(i)$, the bound
+$1.066$ for the other CM fields, and the bound $1.143$ for the fields that are not CM.
+Hence $K(P)=\Q(\sqrt{-3})$, and $P$ is similar to a subset of $\Z[\omega]$ by
+Proposition~\ref{qr:prop:quadratic}.
+
+Let $\varepsilon\in(0,\frac12]$. By the last sentence of
+Theorem~\ref{qr:thm:spectrum}, for $n\ge n_0(c,\varepsilon)$ the field of
+Hypothesis~\ref{qr:hyp:G} for $P$ and $\varepsilon$ is $K=K(P)=\Q(\omega)$, of degree
+$d=2$ and with $\cO_K=\Z[\omega]$, and $\varphi(P)\subset\Q(\omega)$. So at least
+$(1-\varepsilon)n$ points $z$ of $P$ have $\varphi(z)\in\Z[\omega]$ and
+$|\varphi(z)|\le M_\varepsilon\sqrt n$. A disc of radius $\varrho\ge1$ contains at most
+$9\varrho^2$ points of $\Z[\omega]$ (the open discs of radius $\frac12$ about them are
+disjoint and lie in the disc of radius $\varrho+\frac12\le\frac32\varrho$; compare
+areas), so $C=9M_\varepsilon^2$ serves, with
+$M_\varepsilon=M_\varepsilon(\max(c,1))$, which we may assume to be at least $1$.
+
+\emph{Sharpness.} The set $P_\varrho$ has $n=\pi\varrho^2+O(\varrho)$ points, and its
+squared distances are the positive integers up to $4\varrho^2$ that are sums of two
+squares and occur as $|z-w|^2$; there are at most $(b+o(1))\,4\varrho^2/
+\sqrt{\log(4\varrho^2)}$ of them by the theorem of Landau, so
+$D(P_\varrho)\le(\frac4\pi b+o(1))\,n/\sqrt{\log n}=(\csq+o(1))\,n/\sqrt{\log n}$. (There
+is equality, by Theorem~\ref{qr:thm:B}(a); only the upper bound is needed.) The set
+$P_\varrho$ contains $0,1,i$, so $K(P_\varrho)=\Q(i)$, and $P_\varrho$ is not similar to
+a subset of $\Z[\omega]$ by Proposition~\ref{qr:prop:quadratic}.
+\end{proof}
+
+\begin{corollary}[The sharp constant in the distinct distances problem]
+\label{qr:cor:sharpconstant}
+Assume Hypothesis~\ref{qr:hyp:G}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item For every $c<1.066$ there is $n_0(c)$ such that every planar set $P$ with
+$n\ge n_0(c)$ points and $D(P)\le c\,n/\sqrt{\log 2n}$ has $K(P)=\Q(\sqrt{-3})$ or
+$K(P)=\Q(i)$; so $P$ is similar to a subset of $\Z[\omega]$ or to a subset of a lattice
+$\frac1m\Z[i]$.
+\item As $n\to\infty$,
+\[
+   \min_{|P|=n}D(P)\ =\ (\ctri+o(1))\,\frac{n}{\sqrt{\log n}} ,
+\]
+where the minimum is over all planar sets with $n$ points.
+\item As $k\to\infty$,
+\[
+   g(k)=\Bigl(\frac1{\ctri}+o(1)\Bigr)\,k\sqrt{\log k}\qquad\text{and}\qquad
+   g_=(k)=\Bigl(\frac1{\ctri}+o(1)\Bigr)\,k\sqrt{\log k} .
+\]
+\end{enumerate}
+The upper bound in \textup{(b)} and the lower bounds in \textup{(c)} are unconditional.
+\end{corollary}
+
+\begin{proof}
+(a) By Theorem~\ref{qr:thm:spectrum}, $\kappa_{K(P)}\le c<1.066$, and by
+Theorem~\ref{qr:thm:gap} this leaves the two fields. If $K(P)=\Q(i)$, then $P$ is
+similar to a subset of $\Q(i)$ by Proposition~\ref{qr:prop:quadratic}, and a finite
+subset of $\Q(i)$ lies in $\frac1m\Z[i]$ for a suitable integer $m$.
+
+(b) \emph{Lower bound.} Let $\varepsilon>0$ and $c=\ctri-\varepsilon$. If a set $P$ with
+$n\ge n_0(c)$ points had $D(P)\le c\,n/\sqrt{\log 2n}$, then
+$\kappa_{K(P)}\le c<\ctri$ by Theorem~\ref{qr:thm:spectrum}, which contradicts the last
+sentence of Theorem~\ref{qr:thm:gap}. So $D(P)>(\ctri-\varepsilon)\,n/\sqrt{\log 2n}\ge
+(\ctri-2\varepsilon)\,n/\sqrt{\log n}$ for all large $n$.
+
+\emph{Upper bound.} Let $N(\varrho)=(2\pi/\sqrt3)\varrho^2+O(\varrho)$ be the number of
+points of $\Z[\omega]$ in the disc $|z|\le\varrho$. Given $n$, let $\varrho$ be the
+smallest radius with $N(\varrho)\ge n$; then $(2\pi/\sqrt3)\varrho^2=n+O(\sqrt n)$. Let
+$P$ consist of $n$ points of that disc. The squared distances of $P$ are integers of the
+form $a^2+ab+b^2$ not exceeding $4\varrho^2$, so by Bernays's theorem
+\[
+   D(P)\ \le\ B(4\varrho^2)=(C_3+o(1))\,\frac{4\varrho^2}{\sqrt{\log(4\varrho^2)}}
+   =\Bigl(C_3\,\frac{2\sqrt3}{\pi}+o(1)\Bigr)\frac{n}{\sqrt{\log n}}
+   =(\ctri+o(1))\,\frac{n}{\sqrt{\log n}} .
+\]
+
+(c) The lower bounds are Proposition~\ref{qr:prop:applies}(a) and
+Lemma~\ref{qr:lem:exactk} below, which do not depend on this corollary, and
+$g_=(k)\le g(k)$. For the upper bound let $P$ have $n=g(k)$ points and at most $k$
+distances; $n\ge k+1\to\infty$. By (b), $k\ge D(P)\ge(\ctri-\varepsilon)\,
+n/\sqrt{\log n}$ for large $k$. Hence $n\le C\,k\sqrt{\log n}$, so
+$\log n\le\log k+O(\log\log n)$ and $\log n\sim\log k$, and then
+$n\le(1/(\ctri-\varepsilon)+o(1))\,k\sqrt{\log k}$.
+\end{proof}
+
+Part (b) is the conjecture of Balaji et al.\ \cite[Conjecture~4.1]{balaji}. It is a
+statement about constants, and it is as conditional as Hypothesis~\ref{qr:hyp:G}.
+
+\begin{remark}[The spectrum of constants]\label{qr:rem:spectrum}
+Theorem~\ref{qr:thm:spectrum} attaches to a sequence of sets $P_j$ with
+$|P_j|\to\infty$ and $D(P_j)\le C\,|P_j|/\sqrt{\log|P_j|}$ a sequence of fields from a
+finite list, and bounds $\liminf D(P_j)\sqrt{\log|P_j|}/|P_j|$ from below by the
+smallest constant $\kappa_K$ of a field that occurs infinitely often. Every value is
+attained: by Theorem~\ref{qr:thm:introA}, for every $K$ there are sets with field $K$
+and $D\sim\kappa_K\,n/\sqrt{\log n}$ (that the field of a model set or of a diamond
+subset of $K$ is $K$ follows from Lemma~\ref{qr:lem:boxfield}). So, on
+Hypothesis~\ref{qr:hyp:G}, the numbers $\kappa_K$ are exactly the possible asymptotic
+minima of $D(P)\sqrt{\log n}/n$ over the sets with a given field, and the three smallest
+levels are $\ctri$, $\csq$ and a number that is at least $1.066$. We do not know the
+third level: it is at most $c_{\Q(\sqrt{-7})}=1.2207$ \cite[Table~\ref*{P1:qr:tab:cK}]{norms}, and a
+smaller value could only belong to a CM field of degree at least $4$ or to a field that
+is not CM. Unconditionally we
+do not know that the set of fields $K$ with $\kappa_K<c$ is finite for every $c$; on
+Hypothesis~\ref{qr:hyp:G} this follows for the fields that occur as $K(P)$ for
+arbitrarily large sets with $D(P)\le c\,n/\sqrt{\log 2n}$, which by
+Theorem~\ref{qr:thm:introA} are all fields with $\kappa_K<c$. So Goel's finiteness
+theorem implies a statement of pure number theory: for every $c$ there are only finitely
+many number fields $K\subset\C$, stable under conjugation and not real, with
+$\kappa_K<c$.
+\end{remark}
+
+\subsection{Extremal sets: the conjectures of Erd\H{o}s and Fishburn}\label{qr:sub:EF}
+
+Let $B(x)$ be the number of integers $1\le m\le x$ of the form $a^2+ab+b^2$; we call
+these integers \emph{Loeschian}. They are the squared distances between distinct points
+of $\Z[\omega]$. Bernays \cite{bernays} proved $B(x)=(C_3+o(1))\,x/\sqrt{\log x}$; we use
+the statement and the value $C_3=0.638909\ldots$ as given by Moree and Osburn
+\cite[(2.3) and Theorem~4]{moree-osburn}. Recall $\ctri=C_3\cdot2\sqrt3/\pi$ and
+$1/\ctri=1.41944\ldots$\,.
+
+\begin{proposition}[Large sets with at most $k$ distances have few distances]
+\label{qr:prop:applies}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $g_\le(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$ as $k\to\infty$.
+\item Fix $\vartheta>0$, and let $\gamma(k)$ be a function with
+$k+1\le\gamma(k)$ and $\gamma(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$, for instance
+$\gamma=g_\le$. Every planar set $P$ with $D(P)\le k$ and
+$n=|P|\ge\vartheta\,\gamma(k)$ points satisfies
+\[
+   D(P)\ \le\ \Bigl(\frac{\ctri}{\vartheta}+o(1)\Bigr)\frac{n}{\sqrt{\log 2n}},
+\]
+where $o(1)$ tends to $0$ as $k\to\infty$, uniformly in $P$; and
+$n\ge\vartheta(k+1)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $x_k$ be the largest integer with $B(x_k)\le k$ and $\varrho=\sqrt{x_k}/2$. The
+disc $\{z\in\Z[\omega]:|z|\le\varrho\}$ has $(2\pi/\sqrt3)\varrho^2+O(\varrho)$ points,
+and its squared distances are Loeschian numbers not exceeding $4\varrho^2=x_k$. So it
+has at most $k$ distances, and $g_\le(k)\ge(\pi/(2\sqrt3))\,x_k(1+o(1))$. Since
+$B(x_k+1)>k$, Bernays's theorem gives $x_k\ge(1/C_3-o(1))\,k\sqrt{\log x_k}$ and
+$\log x_k\sim\log k$. (The construction and the constant are those of
+\cite[Section~4.3]{balaji}.)
+
+(b) First $g_\le(k)\ge k+1$, because $k+1$ equally spaced points on a line have $k$
+distances; so $\gamma=g_\le$ is admissible by (a), and $n\ge\vartheta(k+1)$ for every
+admissible $\gamma$. The function $t\mapsto\sqrt{\log(2t)}/t$ is decreasing for
+$t\ge1$, hence
+\[
+   \frac{D(P)\sqrt{\log 2n}}{n}\ \le\ \frac{k\sqrt{\log 2n}}{n}\ \le\
+   \frac{k\sqrt{\log(2m)}}{m}\qquad\text{for every real }m\text{ with }1\le m\le n .
+\]
+By the hypothesis on $\gamma$ there are numbers $\epsilon_k\to0$, depending on $\gamma$
+and $\vartheta$ only, such that $n\ge\vartheta\,\gamma(k)\ge m(k):=
+(\vartheta/\ctri-\epsilon_k)\,k\sqrt{\log k}$, and $m(k)\ge1$ for large $k$. Take
+$m=m(k)$. Then $\log(2m)=\log k+O(\log\log k)$, and the right-hand side is
+$(\ctri/\vartheta+o(1))\sqrt{\log(2m)/\log k}=\ctri/\vartheta+o(1)$. The bound depends
+on $k$, $\gamma$ and $\vartheta$ only, so it is uniform in $P$. \textup{(}An earlier form of this
+proof bounded $n$ from above by the theorem of Guth and Katz; as the referee report
+\cite{chatgpt-report} observed, the monotonicity makes this unnecessary.\textup{)}
+\end{proof}
+
+The convergence in (a) is slow. For discs of $\Z[\omega]$ the ratio
+$D\sqrt{\log n}/n$ is $0.795$, $0.789$, $0.772$, $0.766$ at $n=367$, $1075$, $3259$,
+$5815$, and $0.738$ at $n=10^6$, against the limit $\ctri=0.70449\ldots$\,; for discs of
+$\Z[i]$ the limit is $\csq=0.97303\ldots$ and the value at $n=10^6$ is $1.014$.
+
+\begin{corollary}[Large sets with $g_\le(k)$ points]\label{qr:cor:extremizers}
+Assume Hypothesis~\ref{qr:hyp:G} and let $\vartheta>\ctri/\csq=0.72401\ldots$\,; or
+assume Hypothesis~\ref{qr:hyp:P} and let
+$\vartheta>\ctri/(0.9\,\csq)=0.80446\ldots$\,, for instance $\vartheta\ge0.805$. There is
+$k_0=k_0(\vartheta)$ such that for every $k\ge k_0$ every planar set $P$ with at most $k$
+distinct distances and at least $\vartheta\,g_\le(k)$ points has $K(P)=\Q(\sqrt{-3})$,
+that is, is similar to a subset of the triangular lattice $\Z[\omega]$. In particular
+this holds for the sets with at most $k$ distances and $g_\le(k)$ points, and
+$g_\le(k)$ is attained by a subset of $\Z[\omega]$. The threshold is not effective.
+\end{corollary}
+\begin{proof}
+On Hypothesis~\ref{qr:hyp:G} fix $c$ with $\ctri/\vartheta<c<\csq$; on
+Hypothesis~\ref{qr:hyp:P} fix $c$ with $\ctri/\vartheta<c<0.9\,\csq$ \textup{(}for
+$\vartheta\ge0.805$ one can take $c=0.8755$, since by \eqref{qr:eq:enclosures}
+$\ctri/0.805<0.87516$ and $0.9\,\csq>0.87573$\textup{)}. By
+Proposition~\ref{qr:prop:applies}(b) with $\gamma=g_\le$ there is $k_1$ such that
+for $k\ge k_1$ every such $P$ has $D(P)\le c\,n/\sqrt{\log 2n}$. Let $n_0=n_0(c)$ be the
+threshold of Theorem~\ref{qr:thm:goelmain}, respectively of
+Theorem~\ref{qr:thm:headline}, and let $k_0\ge k_1$ be such that
+$\vartheta(k_0+1)\ge n_0$. For $k\ge k_0$ the set $P$ has $n\ge\vartheta(k+1)\ge n_0$
+points, and that theorem gives $K(P)=\Q(\sqrt{-3})$. A set with at most $k$ distances
+and $g_\le(k)$ points exists, and it is similar to a subset of $\Z[\omega]$, with the same
+number of points and of distances.
+\end{proof}
+
+Erd\H{o}s and Fishburn consider sets with exactly $k$ distances. We do not know that
+$g_\le$ is strictly increasing, so $g_=(k)$ could be smaller than $g_\le(k)$ for some
+$k$, and
+then Corollary~\ref{qr:cor:extremizers} would not cover the sets with exactly $k$
+distances and $g_=(k)$ points. The next lemma closes this gap. It is unconditional. Let
+$g^\Lambda_=(k)$ be the largest size of a subset of $\Z[\omega]$ with exactly $k$
+distinct distances. Both $g_=(k)$ and $g^\Lambda_=(k)$ are defined for every $k\ge1$,
+since $k+1$ equally spaced points on a line of the lattice have exactly $k$ distances;
+so $g_\le(k)\ge g_=(k)\ge g^\Lambda_=(k)\ge k+1$.
+
+\begin{lemma}[Subsets of the triangular lattice with exactly $k$ distances]
+\label{qr:lem:exactk}
+As $k\to\infty$,
+\[
+   g_=(k)\ \ge\ g^\Lambda_=(k)\ \ge\ \Big(\frac1{\ctri}-o(1)\Big)\,k\sqrt{\log k} .
+\]
+The sets that show this are of the following kind: for $\varepsilon\in(0,\frac14]$ and
+$k\ge k(\varepsilon)$, a set $Q^*\subset\Z[\omega]$ with exactly $k$ distinct distances
+that consists of the points of $\Z[\omega]$ in a disc $\{|z|\le r\}$ with
+$|\operatorname{Re}z|\le(1-\varepsilon)r$, of some further points of the disc
+$\{|z|\le r+1\}$, and of at most $104\sqrt{r+1}+1$ points outside it.
+\end{lemma}
+
+\begin{proof}
+Fix $\varepsilon\in(0,\frac14]$. For $\rho>0$ let
+$\Omega_\rho=\{z\in\C:|z|\le\rho,\ |\operatorname{Re}z|\le(1-\varepsilon)\rho\}$, a convex
+set symmetric about $0$, and $V_\rho=\Omega_\rho\cap\Z[\omega]$. These sets increase with
+$\rho$. For a finite set $Q\subset\Z[\omega]$ let $\Delta(Q)$ be the set of the squared
+distances $|p-q|^2$, $p\ne q$ in $Q$; its elements are Loeschian numbers, and
+$D(Q)=|\Delta(Q)|$.
+
+\emph{Step 1: all small Loeschian numbers occur.} Let $\rho\ge3$. Then every Loeschian
+number $m\le(2\rho-2)^2$ lies in $\Delta(V_\rho)$. Indeed, $m=|d|^2$ for some
+$d\in\Z[\omega]$. The six numbers $\pm d$, $\pm\omega d$, $\pm\omega^2d$ have the same
+absolute value and their arguments differ by multiples of $60^\circ$, so we may assume
+that the argument of $d$ lies in $[60^\circ,120^\circ]$; then
+$|\operatorname{Re}d|\le|d|/2$. Every point of the plane is within $1/\sqrt3$ of a point
+of $\Z[\omega]$. Choose $z\in\Z[\omega]$ with $|z+d/2|\le1/\sqrt3$. Then $z$ and $z+d$
+are at distance at most $1/\sqrt3$ from $-d/2$ and $d/2$, so both have absolute value at
+most $|d|/2+1/\sqrt3\le\rho-1+0.58<\rho$ and real part of absolute value at most
+$|d|/4+0.58\le\rho/2+0.58\le\frac34\rho\le(1-\varepsilon)\rho$. So $z,z+d\in V_\rho$, and
+$|(z+d)-z|^2=m$.
+
+\emph{Step 2: one more point gives few new distances.} Let $r\ge7$ be an integer,
+$R=r+1$, and let $V_r\subseteq Q\subseteq V_R$ and $p\in V_R\setminus Q$. Then
+\[
+   D(Q\cup\{p\})-D(Q)\ \le\ 104\sqrt R .
+\]
+Indeed, a new squared distance is $|p-q|^2$ for some $q\in Q$, it is a Loeschian number,
+and by Step 1 it is larger than $(2r-2)^2=(2R-4)^2$. We count the points
+$q\in\Z[\omega]$ with $|q|\le R$ and $|q-p|>2R-4$. Since $|q-p|\le|q|+|p|$ and $R\ge8$,
+we have $p\ne0$. Write $q=-s\,e+u\,ie$ with $e=p/|p|$ and real $s,u$, so that
+$s^2+u^2\le R^2$ and $|q-p|^2=(|p|+s)^2+u^2$. If $s<0$ then $(|p|+s)^2\le R^2$ and
+$|q-p|^2\le2R^2<(2R-4)^2$, which is excluded. So $s\ge0$, and
+\[
+   (2R-4)^2<(R+s)^2+R^2-s^2=2R^2+2Rs,\qquad\text{hence}\qquad s>R-8+\frac8R>R-8 .
+\]
+Then $u^2\le R^2-s^2<R^2-(R-8)^2<16R$. So $q$ lies in a rectangle with sides $8$ and
+$8\sqrt R$. The open discs of radius $\frac12$ about the points of $\Z[\omega]$ are
+disjoint, so a rectangle with sides $a$ and $b$ contains at most $4(a+1)(b+1)/\pi$ of
+these points; here this is at most $\frac{36}\pi(8\sqrt R+1)<104\sqrt R$.
+
+\emph{Step 3: a chain of sets.} Let $r_0\ge7$ be an integer, to be chosen in Step 4 in
+terms of $\varepsilon$. List the points of $\Z[\omega]\setminus V_{r_0}$ so that the
+points of $V_{r+1}\setminus V_r$ come before those of $V_{r+2}\setminus V_{r+1}$, for
+every integer $r\ge r_0$, and let $Q_0=V_{r_0}\subset Q_1\subset Q_2\subset\cdots$ be
+obtained by adding the points one at a time in this order. The numbers $D(Q_i)$ do not
+decrease, and they tend to infinity by Step 1. Let $k\ge D(Q_0)$ and let $i$ be the
+largest index with $D(Q_i)\le k$. There is an integer $r\ge r_0$ with
+$V_r\subseteq Q_i\subset Q_{i+1}\subseteq V_{r+1}$, and by Step 2 the number
+$g:=k-D(Q_i)$ satisfies
+\[
+    0\ \le\ g\ <\ D(Q_{i+1})-D(Q_i)\ \le\ 104\sqrt{r+1} .
+\]
+Put $Q=Q_i$.
+
+\emph{Step 4: exactly $g$ more distances.} Let $R=r+1$ as before, and consider the
+points
+\[
+   y=r+2,\qquad w_t=-(r+2)+t\,(1+2\omega)=-(r+2)+t\sqrt3\,i\quad(0\le t\le g-1)
+\]
+of $\Z[\omega]$. They lie outside the disc $\{|z|\le R\}$, hence outside $Q$. We claim
+that for $r\ge r_0(\varepsilon)$ the set $Q^*=Q\cup\{y,w_0,\dots,w_{g-1}\}$ (and $Q^*=Q$
+if $g=0$) has exactly $D(Q)+g=k$ distinct distances.
+
+The largest distance from the point $Y>R$ of the real axis to a point of $\Omega_R$ is
+attained on the boundary of $\Omega_R$. On the two arcs of the circle $|z|=R$ the squared
+distance is $Y^2+R^2-2Y\operatorname{Re}z$ with
+$|\operatorname{Re}z|\le(1-\varepsilon)R$, and on the two vertical segments it is largest
+at the end points, which lie on the arcs. So the largest squared distance is
+$Y^2+R^2+2YR(1-\varepsilon)$. For $Y\le(1+\frac\varepsilon4)R$ this is at most
+\[
+   R^2\Big(\big(1+\tfrac\varepsilon4\big)^2+1+2\big(1+\tfrac\varepsilon4\big)(1-\varepsilon)\Big)
+   =R^2\big(4-\varepsilon-\tfrac7{16}\varepsilon^2\big)\ \le\
+   \Big(2R\big(1-\tfrac\varepsilon8\big)\Big)^2 .
+\]
+Let $r_0=r_0(\varepsilon)$ be so large that for $R\ge r_0+1$ one has $\varepsilon R\ge4$
+and $\frac\varepsilon4R\ge4+104\sqrt{3R}$. Then $Y=r+2=R+1\le(1+\frac\varepsilon4)R$, so
+every point of $\Omega_R$ is at distance at most $2R-\frac\varepsilon4R\le2R-4=2r-2$
+from $y$. By the symmetry of $\Omega_R$ the same holds for $w_0=-y$, and since
+$|w_t-w_0|=\sqrt3\,t<104\sqrt{3R}$, every point of $\Omega_R$ is at distance at most
+$2R-\frac\varepsilon4R+104\sqrt{3R}\le2r-2$ from $w_t$. Moreover
+$|w_t-w_{t'}|=\sqrt3\,|t-t'|<104\sqrt{3R}\le2r-2$. Therefore all the squared distances
+between two points of $Q^*$, other than the numbers $|y-w_t|^2$, are Loeschian numbers
+that are at most $(2R)^2=(2r+2)^2$ if both points are in $Q$ and at most $(2r-2)^2$
+otherwise; those of the second kind lie in $\Delta(V_r)\subseteq\Delta(Q)$ by Step 1.
+The remaining $g$ numbers are
+\[
+   |y-w_t|^2=(2r+4)^2+3t^2\qquad(0\le t\le g-1),
+\]
+which are distinct and larger than $(2r+2)^2$, hence not in $\Delta(Q)$. So
+$\Delta(Q^*)$ is $\Delta(Q)$ together with these $g$ numbers, and $D(Q^*)=D(Q)+g=k$.
+
+\emph{Step 5: the size.} The set $Q^*$ contains $V_r$. The region $\Omega_r$ is the disc
+of radius $r$ without two caps, each contained in a rectangle with sides
+$\varepsilon r$ and $2r\sqrt{2\varepsilon}$; so its area is at least
+$\pi r^2(1-2\varepsilon^{3/2})$, and since it is convex with perimeter at most $2\pi r$,
+\[
+   |Q^*|\ \ge\ |V_r|\ \ge\ \frac{2}{\sqrt3}\,\pi r^2\big(1-2\varepsilon^{3/2}\big)-O(r) .
+\]
+On the other hand $k<D(Q_{i+1})\le D(V_{r+1})\le B(4(r+1)^2)$, because the squared
+distances of $V_{r+1}$ are Loeschian numbers not exceeding $4(r+1)^2$. In particular
+$r\to\infty$ as $k\to\infty$, and $\log k\le\log(4(r+1)^2)$. By Bernays's theorem,
+$k\le(C_3+o(1))\,4r^2/\sqrt{\log(4(r+1)^2)}\le(C_3+o(1))\,4r^2/\sqrt{\log k}$, that is,
+$4r^2\ge(1/C_3-o(1))\,k\sqrt{\log k}$. With $\ctri=C_3\cdot2\sqrt3/\pi$ this gives
+\[
+   g^\Lambda_=(k)\ \ge\ |Q^*|\ \ge\ \big(1-2\varepsilon^{3/2}-o(1)\big)\,
+   \frac{\pi}{2\sqrt3}\cdot4r^2\ \ge\
+   \big(1-2\varepsilon^{3/2}-o(1)\big)\,\frac{k\sqrt{\log k}}{\ctri} .
+\]
+Since $\varepsilon$ is arbitrary, the lemma follows.
+\end{proof}
+
+The truncation of the disc in the direction of the real axis is what makes Step 4
+possible: a point just outside a full disc is far from many points near the opposite
+end of the disc, and adding it creates up to about $\sqrt r$ new distances at once; a
+point on the real axis outside the truncated disc is far from none of its points. The
+lemma does not show that $g_\le$ or $g_=$ is strictly increasing, and it does not show
+that $g_=(k)=g_\le(k)$; it bridges the two extremal problems only to first order, which
+is what Corollary~\ref{qr:cor:exactk} needs. No eventual strict increase of either
+function is used.
+
+\begin{corollary}[Corollary E]\label{qr:cor:exactk}
+Assume Hypothesis~\ref{qr:hyp:G} and let $\vartheta>\ctri/\csq=0.72401\ldots$\,; or
+assume Hypothesis~\ref{qr:hyp:P} and let
+$\vartheta>\ctri/(0.9\,\csq)=0.80446\ldots$\,, for instance $\vartheta\ge0.805$. There is
+$k_0=k_0(\vartheta)$ such that for every $k\ge k_0$ every planar set $P$ with at most $k$
+distinct distances and at least $\vartheta\,g_=(k)$ points has $K(P)=\Q(\sqrt{-3})$, that
+is, is similar to a subset of the triangular lattice $\Z[\omega]$. In particular, for
+every $k\ge k_0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item every planar set with exactly $k$ distinct distances and $g_=(k)$ points is
+similar to a subset of the triangular lattice;
+\item every planar set with at most $k$ distinct distances and $g_\le(k)$ points is
+similar to a subset of the triangular lattice;
+\item $g_\le(k)$ and $g_=(k)$ are attained by subsets of the triangular lattice, and
+$g_=(k)=g^\Lambda_=(k)$.
+\end{enumerate}
+On Hypothesis~\ref{qr:hyp:G} the proportion $\ctri/\csq$ cannot be replaced by a smaller
+one: for every $\vartheta<\ctri/\csq$ and every large $k$ there is a subset of $\Z[i]$
+with at most $k$ distinct distances and at least
+$\vartheta\,g_\le(k)\ge\vartheta\,g_=(k)$
+points that contains $0$, $1$ and $i$, and so is not similar to a subset of $\Z[\omega]$.
+The threshold $k_0$ is not effective.
+\end{corollary}
+
+\begin{proof}
+The statement for a number $\vartheta>1$ is contained in the statement for
+$\vartheta=1$, so we assume $\vartheta\le1$. Let $P$ have at most $k$ distances and
+$n=|P|\ge\vartheta\,g_=(k)$ points. By Lemma~\ref{qr:lem:exactk},
+$g_=(k)\ge(1/\ctri-o(1))\,k\sqrt{\log k}$, and $g_=(k)\ge k+1$. So
+Proposition~\ref{qr:prop:applies}(b) applies with $\gamma=g_=$ and gives
+$D(P)\le(\ctri/\vartheta+o(1))\,n/\sqrt{\log 2n}$, uniformly in $P$, and
+$n\ge\vartheta(k+1)$. The theorem of Guth and Katz is not needed.
+From here the proof is that of Corollary~\ref{qr:cor:extremizers}, with the same choice
+of $c$: for $k\ge k_0$ the set $P$ satisfies the hypothesis of
+Theorem~\ref{qr:thm:goelmain}, respectively of Theorem~\ref{qr:thm:headline}, and
+$K(P)=\Q(\sqrt{-3})$.
+
+(i) Such a set has at most $k$ distances and $g_=(k)\ge\vartheta\,g_=(k)$ points.
+(ii) Such a set has $g_\le(k)\ge g_=(k)$ points. (iii) Sets as in (i)
+and (ii) exist, and their similar copies in $\Z[\omega]$ have the same numbers of points
+and of distances; so $g^\Lambda_=(k)\ge g_=(k)$, and the reverse inequality is trivial.
+
+\emph{Sharpness.} Let $r_2(x)$ be the number of integers $1\le m\le x$ that are sums of
+two squares, so that $r_2(x)=(b+o(1))\,x/\sqrt{\log x}$ by Landau's theorem. Let $y_k$ be
+the largest integer with $r_2(y_k)\le k$ and $\varrho=\sqrt{y_k}/2$. As in the proof of
+Proposition~\ref{qr:prop:applies}(a), the disc $\{z\in\Z[i]:|z|\le\varrho\}$ has at most
+$k$ distances and $(\pi/4)\,y_k(1+o(1))=(\pi/(4b)+o(1))\,k\sqrt{\log k}=
+(1/\csq+o(1))\,k\sqrt{\log k}$ points. On Hypothesis~\ref{qr:hyp:G},
+$g_\le(k)=(1/\ctri+o(1))\,k\sqrt{\log k}$ by
+Corollary~\ref{qr:cor:sharpconstant}(c). So the
+number of points of this disc is $(\ctri/\csq+o(1))\,g_\le(k)$, which exceeds
+$\vartheta\,g_\le(k)$ for large $k$ if $\vartheta<\ctri/\csq$.
+\end{proof}
+
+Corollary~\ref{qr:cor:exactk} is Corollary~\ref{qr:cor:introE}. Since
+$g_=(k)\le g_\le(k)$,
+it contains Corollary~\ref{qr:cor:extremizers}. In \cite{erdos-fishburn} the function
+$g(k)$ is the maximum number of points in the plane that determine exactly $k$ distances,
+which is $g_=$, and Conjecture~1 there has two parts: for every $k\ge3$ some $g(k)$-point
+subset of the triangular lattice has exactly $k$ distances, and for $k\ge7$ every
+$g(k)$-point planar set that determines $k$ distances is similar to a subset of the
+triangular lattice. Statement (i) is the second part
+for every $k\ge k_0$, and the first part follows for these $k$, since such sets exist.
+Among the questions at the end of \cite{erdos-fishburn}, our results do not address
+whether $g(k)=g(k+1)$ for some $k$, whether $g(k+1)-g(k)\to\infty$, or whether in every
+maximum set some point has all $k$ distances to the others. They also ask whether the
+regular hexagonal pieces of the triangular lattice are maximum sets; we have not examined
+this.
+
+\begin{remark}[The proportions]\label{qr:rem:proportions}
+(1) On Hypothesis~\ref{qr:hyp:G} the picture is complete at the level of proportions: a
+set with at most $k$ distances and more than the proportion $\ctri/\csq$ (about
+$72.4\%$) of the maximal number
+of points lies in the triangular lattice, and below that proportion sets in the square
+lattice appear. By Corollary~\ref{qr:cor:sharpconstant}(a) and the same argument, a set
+with at most $k$ distances and at least $\vartheta\,g_\le(k)$ points, where
+$\vartheta>\ctri/1.066=0.6608\ldots$\,, lies in the triangular lattice or in a square
+lattice. We do not know what happens at the proportion $\ctri/\csq$ itself.
+
+(2) On Hypothesis~\ref{qr:hyp:P} the proportion is $\ctri/(0.9\,\csq)=0.80446\ldots$\,,
+so every $\vartheta\ge0.805$ is allowed. For the corollary to hold on that hypothesis
+for the sets with $g_=(k)$ points one needs $\ctri<0.9\,\csq$; more generally a
+retention $c_0$ in \textup{(P2)} with a strict margin over $\ctri/\csq=0.72401\ldots$
+would suffice for these sets, and the claim for $\vartheta=0.805$ needs retention above
+$\ctri/(0.805\,\csq)=0.8994\ldots$\,, together with $\theta$ close enough to $1$.
+
+(3) The asymptotic value of $g_\le(k)$ and of $g_=(k)$ is determined on
+Hypothesis~\ref{qr:hyp:G} (Corollary~\ref{qr:cor:sharpconstant}); on
+Hypothesis~\ref{qr:hyp:P}, Remark~\ref{qr:rem:lower} gives
+$g_\le(k)\le(1/(0.9\,\ctri)+o(1))\,k\sqrt{\log k}$, so $g_\le(k)/(k\sqrt{\log k})$ and
+$g_=(k)/(k\sqrt{\log k})$ lie between $1.419$ and $1.578$ for large $k$.
+\end{remark}
+
+\subsection{What the theorems do not say}\label{qr:sub:gap}
+
+Theorems~\ref{qr:thm:headline} and~\ref{qr:thm:goelmain} concern all sets with
+$D(P)\le c\,n/\sqrt{\log 2n}$ for a constant $c$ below a threshold. This is a wide class:
+it contains the extremal sets for large $k$, and it also contains every subset of
+proportion $0.73$ of a large disc of the triangular lattice. The theorems put every such
+set in the triangular lattice. They should not be read as a description of extremal
+sets.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{No finite $k$, and no explicit threshold.} The results give no explicit
+value of $n_0$ or $k_0$, and no conclusion for every $k\ge7$. The thresholds are not
+effective, for several independent
+reasons: the dense-subset theorem of Section~\ref{nc:sec:dense} is proved through a limit object;
+the thresholds of Hypothesis~\ref{qr:hyp:G} are not specified; and in \cite{Price} the
+first box is obtained by a compactness argument, and the thresholds that are explicit
+there are beyond $\exp\exp(10^{42})$. The theorems say nothing about any particular $k$.
+For small $k$ the extremal sets are known, and for $k=2,3,4,6$ some of them are not in
+any lattice.
+\item \emph{No exact extremal sets.} Even for large $k$ the results do not determine
+$g_=(k)$ or $g_\le(k)$ beyond the asymptotic of Corollary~\ref{qr:cor:sharpconstant},
+do not classify the extremal sets inside the triangular lattice, and do not say that
+they resemble discs. They reduce the determination of $g_=(k)$ and $g_\le(k)$ to a
+problem inside one lattice, which is open.
+\item \emph{No equality $g_=(k)=g_\le(k)$.} The two rigidity statements of
+Corollary~\ref{qr:cor:exactk}, for exactly $k$ and for at most $k$ distances, do not by
+themselves prove that $g_=(k)=g_\le(k)$ for large $k$, nor that either function is
+strictly increasing. Lemma~\ref{qr:lem:exactk} compares the two functions only to first
+order.
+\item \emph{The threshold constant itself.} Square discs show that rigidity fails for
+every $c>\csq$. The case $c=\csq$ is not decided by the leading asymptotic.
+\item \emph{No bounded structure for all points.} In Theorem~\ref{qr:thm:headline} the
+points outside $S$ may have denominators up to $Cn^2$ relative to the lattice of $S$,
+and in Theorem~\ref{qr:thm:goelmain} nothing is said about the position of the
+exceptional $\varepsilon n$ points beyond $\varphi(P)\subset\Q(\omega)$.
+\item \emph{Nothing unconditional about planar sets.} Without
+Hypothesis~\ref{qr:hyp:G} or Hypothesis~\ref{qr:hyp:P} the results of this paper concern
+sets that are already known to lie in a box of a number field. What is unconditional is
+this: if a positive proportion $\lambda n$ of an $n$-point set $P$ lies in a box of
+bounded parameter of a field $K$, then
+$D(P)\ge(\lambda\kappa_K-o(1))\,n/\sqrt{\log n}$ (Lemma~\ref{qr:lem:boxMS} and
+Theorem~\ref{qr:thm:MSall}).
+\end{itemize}

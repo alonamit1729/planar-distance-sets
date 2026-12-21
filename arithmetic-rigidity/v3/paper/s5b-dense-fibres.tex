@@ -1,0 +1,179 @@
+\subsection{The fibre measure}\label{nc:sub:fibre}
+
+Let $\ha=\prod_v\fa_v$ (all finite places of $F$) with its Haar measure of mass $1$,
+$\hn=\prod_v\fn_{0,v}$ with the probability measure $\sn=\prod_v\sn_v$, and
+\[
+  G=\KR\times\ha,\qquad m=\Leb\times\mathrm{Haar},\qquad\bN\colon G\to\FR\times\hn,\quad
+  \bN(w,x)=\bigl(\bN(w),(N(x_v))_v\bigr).
+\]
+$\fa$ and $\fn_0$ are embedded diagonally in $\ha$ and $\hn$. A function on $G$ has
+\emph{level $M$} if it is invariant under $\{0\}\times M\ha$; functions of level $M$ are
+the functions on $\KR\times\fa/M\fa$. For $\nu\in\cN_\fa$, $d\in\Phi_\nu$ and radii $R$ we
+have $\bN(d/R,d)=(t_R(\nu),\nu)$.
+
+\paragraph{The measure on the norm one group.} On
+$K^1_\R=\prod_\rho K^1_\rho$, with $K^1_\rho=\{w\in K_\rho:\bN_\rho(w)=1\}$ equal to $S^1$,
+$\{(x,x^{-1}):x\in\R^\times\}$ or $\{(u,u^{-1}):u\in\C^\times\}$, let $\mathsf h_\rho$ be the
+Haar measure $d\varphi/2\pi$, $dx/|x|$, respectively $d^2u/|u|^2$ (planar Lebesgue measure
+divided by $|u|^2$), and
+\[
+   \mathrm{Haar}^1=\frac1{\cR}\prod_\rho\mathsf h_\rho,\qquad
+   \cR=\frac{2^l(2\pi)^s\covol(\Lambda)}{w_K} .
+\]
+Then $\mathrm{Haar}^1$ gives mass $1$ to a fundamental domain of $U^1$ in $K^1_\R$.
+Indeed, the image of $\prod_\rho\mathsf h_\rho$ under $\pos\colon K^1_\R\to\R^k$ is
+$2^l(2\pi)^s$ times Lebesgue measure (at a Lorentzian place $x=\pm e^{p}$ and
+$dx/|x|=dp$ on each of the two branches; at a complex place $u=e^{p+i\varphi}$ and
+$d^2u/|u|^2=dp\,d\varphi$), $\pos(U^1)=\Lambda$, and the kernel $\mu_K$ of $\pos$ on $U^1$
+has $w_K$ elements and acts freely.
+
+\begin{definition}\label{nc:def:fibre}
+Let $\FR^\bullet=\{t\in\FR:\ t_\rho\ge0\ (\rho\ \text{Euclidean}),\ t_\rho\ne0\
+(\text{otherwise})\}$. For $t\in\FR^\bullet$ and a place $\rho$ let $\sigma_{\rho,t_\rho}$ be
+the image of $\mathsf h_\rho$ under $\gamma\mapsto w_\rho\gamma$, for any $w_\rho\in K_\rho$
+with $\bN_\rho(w_\rho)=t_\rho$ (the point mass at $0$ if $\rho$ is Euclidean and
+$t_\rho=0$); it does not depend on $w_\rho$. Let
+$\sigma_{\infty,t}=\cR^{-1}\prod_\rho\sigma_{\rho,t_\rho}$, a measure on the fibre
+$\bN^{-1}(t)\subset\KR$. For $\delta_v\in N(\fa_v)\setminus\{0\}$ let $\sigma_{v,\delta_v}$
+be the average, with equal weights, of the $\cO^1_{K,v}$-invariant probability measures on
+the orbits of $\cO^1_{K,v}$ in $N^{-1}(\delta_v)\cap\fa_v$
+\textup{(}Lemma~\ref{cm:lem:local}(b)\textup{)}. Let
+$\cD_\Psi=\{(t,\delta)\in\FR^\bullet\times\hn:\ \delta_v\in N(\fa_v)\setminus\{0\}\ \forall v\}$.
+For $(t,\delta)\in\cD_\Psi$ and a bounded Borel function $H\colon G\to\R$ that vanishes
+outside $\sB_c\times\ha$ for some $c$, let
+\[
+  \sigma_{t,\delta}=\sigma_{\infty,t}\times\prod_v\sigma_{v,\delta_v},\qquad
+  \Psi_H(t,\delta)=\int_GH\,d\sigma_{t,\delta}.
+\]
+\end{definition}
+
+When $k\ge1$ the measure $\sigma_{\infty,t}$ is infinite: it is a Haar measure on a
+product of circles, hyperbolas and complex hyperbolas. Boxes have finite measure: for
+$c>0$ and $t\in\FR^\bullet$ with $t_\rho\le c^2$ at the Euclidean places,
+\begin{equation}\label{nc:eq:sigmabox}
+  \sigma_{\infty,t}(\sB_c)=\frac{w_K}{\covol(\Lambda)}\prod_{\rho\ \text{not Euclidean}}
+  \log^+\frac{c^2}{|t_\rho|},
+\end{equation}
+because $\{x\in\R^\times:|x|\le c,\ |t_\rho/x|\le c\}$ has $dx/|x|$-measure
+$2\log^+(c^2/|t_\rho|)$ and the corresponding subset of $\C^\times$ has measure
+$2\pi\log^+(c^2/|t_\rho|)$. The complement of $\cD_\Psi$ in $\FR^\bullet\times\supp\sn$ is a
+null set for $\Leb\times\sn$, by Lemma~\ref{cm:lem:local}(a); and $\Psi_H(t,\delta)=0$ if
+$H$ vanishes outside $\sB_c\times\ha$ and $t\notin\fT_{c^2}$.
+
+\begin{lemma}\label{nc:lem:fibreprops}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $(t,\delta)\in\cD_\Psi$ the support of $\sigma_{t,\delta}$ is the whole fibre
+$\bN^{-1}(t,\delta)$.
+\item Let $\eta_0\in(0,1)$ and
+$\Lambda_3(\eta_0)=\frac{w_K}{\covol(\Lambda)}\bigl(\log\frac9{\eta_0}\bigr)^k$. If $H,H'$
+vanish outside $\sB_3\times\ha$ and $|t_\rho|\ge\eta_0$ at all places $\rho$ that are not
+Euclidean, then $|\Psi_H(t,\delta)-\Psi_{H'}(t,\delta)|\le\Lambda_3(\eta_0)\,\|H-H'\|_\infty$.
+\item If $H$ has level $M$ and is continuous with compact support, then
+$\Psi_H(t,\delta)$ depends only on $t$ and $(\delta_v)_{v\mid M}$, and it is continuous on
+\[
+  \Omega_M=\{(t,\delta)\in\FR^\bullet\times\hnM:\ \delta_v\in N(\fa_v)\setminus\{0\}\
+  \forall v\mid M\}.
+\]
+\item If $H$ is bounded, uniformly continuous and vanishes outside $\sB_c\times\ha$, then
+$\Psi_H$ is measurable on $\cD_\Psi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) At an infinite place $\sigma_{\rho,t_\rho}$ is a Haar measure transported to the
+torsor $\bN_\rho^{-1}(t_\rho)$ of $K^1_\rho$, or the point mass on a one-point fibre. At a
+finite place $\sigma_{v,\delta_v}$ charges each orbit of the finitely many that make up
+the fibre (Lemma~\ref{cm:lem:local}(b)) with a Haar measure, which has full support on it.
+
+(b) $|\Psi_H-\Psi_{H'}|\le\|H-H'\|_\infty\,\sigma_{\infty,t}(\sB_3)$, the finite part being a
+probability measure; use \eqref{nc:eq:sigmabox}.
+
+(c) Since $H$ has level $M$, only the images of the $\sigma_{v,\delta_v}$, $v\mid M$, in
+$\fa_v/M\fa_v$ matter, and the measures at $v\nmid M$ are probability measures; so
+$\Psi_H$ depends only on $t$ and $(\delta_v)_{v\mid M}$. If $v\mid M$ and
+$\delta'_v/\delta_v=N(u)$ with $u\in1+M\cO_{K,v}$, then multiplication by $u$ maps
+$N^{-1}(\delta_v)\cap\fa_v$ onto $N^{-1}(\delta'_v)\cap\fa_v$, orbit to orbit, commutes
+with $\cO^1_{K,v}$, and is the identity on $\fa_v/M\fa_v$; so $\sigma_{v,\delta_v}$ and
+$\sigma_{v,\delta'_v}$ have the same image in $\fa_v/M\fa_v$. The group $N(1+M\cO_{K,v})$
+is open in $\cO_v^\times$, as the image of a compact open subgroup under a homomorphism with
+open image. Hence $\Psi_H$ is locally constant in $(\delta_v)_{v\mid M}$ on $\Omega_M$.
+For the dependence on $t$, fix $\delta$ and let $t_0\in\FR^\bullet$. Choose $\eta>0$ with
+$|t_{0,\rho}|>2\eta$ at the places that are not Euclidean, and $c$ with $H=0$ outside
+$\sB_c\times\ha$. For $t$ near $t_0$ parametrise the fibre by $w_t(\varphi,x,u)$ with
+coordinates $\sqrt{t_\rho}\,e^{i\varphi_\rho}$, $(x_\rho,t_\rho/x_\rho)$,
+$(u_\rho,t_\rho/u_\rho)$. Then $\Psi_H(t,\delta)$ is the integral of a function of
+$(t;\varphi,x,u)$ against
+$\cR^{-1}\prod d\varphi_\rho/2\pi\prod dx_\rho/|x_\rho|\prod d^2u_\rho/|u_\rho|^2$; the
+function is jointly continuous and vanishes unless $\eta/c\le|x_\rho|,|u_\rho|\le c$ for
+all $\rho$, a fixed compact domain of finite measure. So the integral is continuous in
+$t$, uniformly for $\delta$ in each of the finitely many classes that matter.
+
+(d) Let $M_k=k!$ and let $H^{(k)}(w,a)$ be the average of $H(w,\cdot)$ over the coset
+$a+M_k\ha$. It is continuous of level $M_k$ with compact support in $\sB_c\times\ha$, and
+$\|H^{(k)}-H\|_\infty\to0$ because $H$ is uniformly continuous and the groups $M_k\ha$
+form a neighbourhood base of $0$ in $\ha$. As in (b),
+$|\Psi_{H^{(k)}}-\Psi_H|\le\|H^{(k)}-H\|_\infty\,\sigma_{\infty,t}(\sB_c)\to0$ pointwise on
+$\cD_\Psi$, and each $\Psi_{H^{(k)}}$ is continuous on $\cD_\Psi$ by (c).
+\end{proof}
+
+\subsection{The norm Kneser inequality for measurable functions}
+
+For real $F,F'\in L^2(G)$ put $(F\star\tilde F)(d)=\int_GF(u)F(u-d)\,dm(u)$. This function
+is uniformly continuous on $G$, and
+\begin{equation}\label{cm:eq:starcont}
+  \|F\star\tilde F-F'\star\tilde F'\|_\infty\le\|F-F'\|_2\,(\|F\|_2+\|F'\|_2).
+\end{equation}
+If $F$ vanishes outside $\sB_c\times\ha$, then $F\star\tilde F$ vanishes outside
+$\sB_{2c}\times\ha$. Let
+\[
+  c_\infty=\Bigl(\frac4\pi\Bigr)^e\Bigl(\frac6\pi\Bigr)^s
+\]
+be the constant of the norm Kneser inequality with all infinite places
+\Pone{nc:thm:NKinf}: for every nonempty set $X\subseteq\KR\times\ha_M$ of level $M$
+with compact windows, that is $X=\bigcup_{a\in\fa/M\fa}W_a\times(a+M\ha_M)$ with compact
+$W_a\subseteq\KR$, the set $\bN(X-X)$ is compact and
+$(\Leb\times\sn_M)(\bN(X-X))\ge c_\infty\,m(X)$.
+
+\begin{proposition}[Proposition N]\label{nc:prop:N}
+Let $F\colon G\to[0,1]$ be measurable and zero outside $\sB_c\times\ha$ for some $c$, and
+$H=F\star\tilde F$. Then
+\[
+  (\Leb\times\sn)\bigl\{(t,\delta)\in\cD_\Psi:\ \Psi_H(t,\delta)>0\bigr\}\ \ge\
+  c_\infty\,m(\{F>0\})\ \ge\ c_\infty\int_GF\,dm .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\tau>0$, $A=\{F\ge\tau\}$, $M_k=k!$, and for $x=(w,a)\in G$ let
+$U_k(x)=\{w'\in\KR:|w'-w|<2^{-k}\}\times(a+M_k\ha)$.
+
+\emph{Density points.} The sets $U_k(x)$ form a neighbourhood base at $x$. If
+$U_k(x)\cap U_j(y)\ne\emptyset$ with $j\ge k$, then $U_j(y)$ is contained in
+$\{|w'-w|<3\cdot2^{-k}\}\times(a+M_k\ha)$, of measure $3^{2g}m(U_k(x))$. With this
+engulfing property the weak type $(1,1)$ inequality for the maximal function and
+Lebesgue's differentiation theorem follow in the standard way (Vitali's covering
+argument), so the set $A^*$ of density points of $A$ has $m(A\setminus A^*)=0$. If
+$x,y\in A^*$ and $d=x-y$, then for large $k$ more than half of $U_k(x)$ lies in $A$ and
+more than half of $U_k(y)=U_k(x)-d$ lies in $A$, so $m(A\cap(A+d))>0$ and
+\begin{equation}\label{cm:eq:Hpos}
+   H(d)\ge\tau^2\,m\bigl(A\cap(A+d)\bigr)>0\qquad(d\in A^*-A^*).
+\end{equation}
+
+\emph{Compact exhaustion.} Choose a compact $Z\subseteq A^*$ with $m(Z)\ge m(A)-\tau$ and
+let $Z_j=Z+(\{0\}\times M_j\ha)$. The sets $Z_j$ are compact, they decrease to $Z$, and
+$Z_j$ is the preimage in $G$ of a set of level $M_j$ with compact windows in
+$\KR\times\ha_{M_j}$ (the window $W_a$ is the compact set
+$\{w:(w,a')\in Z\ \text{for some}\ a'\in a+M_j\ha\}$). The image $\bN(Z_j-Z_j)$ is the
+product of its projection to $\FR\times\widehat{\mathfrak n}_{0,M_j}$ with
+$\prod_{v\nmid M_j}N(\fa_v)$, and $\sn_v(N(\fa_v))=1$. So by \Pone{nc:thm:NKinf},
+$(\Leb\times\sn)(\bN(Z_j-Z_j))\ge c_\infty m(Z_j)\ge c_\infty m(Z)$. The compact sets
+$\bN(Z_j-Z_j)$ decrease to $\bN(Z-Z)$, hence
+$(\Leb\times\sn)(\bN(Z-Z))\ge c_\infty(m(A)-\tau)$.
+
+\emph{Fibre averages.} Let $(t,\delta)\in\bN(Z-Z)\cap\cD_\Psi$; this excludes a null set,
+namely the points with some $\delta_v=0$ or with $t_\rho=0$ at a place $\rho$ that is not
+Euclidean. There is $d\in Z-Z$ in the fibre $\bN^{-1}(t,\delta)$, $H(d)>0$ by
+\eqref{cm:eq:Hpos}, $H$ is continuous and nonnegative, and $\sigma_{t,\delta}$ charges every
+neighbourhood of $d$ (Lemma~\ref{nc:lem:fibreprops}(a)). So $\Psi_H(t,\delta)>0$. Let
+$\tau\to0$.
+\end{proof}
