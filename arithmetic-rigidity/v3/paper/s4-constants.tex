@@ -1,0 +1,154 @@
+\section{The constants \texorpdfstring{$\kappa_K$}{kappa K}}\label{qr:sec:constants}
+
+In this section $K\subset\C$ is a number field that is stable under complex conjugation
+and not real, of signature $(e,l,s)$, with $F=K\cap\R$, and $\fa$ is a fractional ideal
+of $K$. We recall the constants of \cite{norms}, state what we use from that paper, and
+put the dense-subset theorem of Section~\ref{nc:sec:dense} in the form in which
+Section~\ref{qr:sec:main} uses it.
+
+\subsection{The constant}\label{qr:sub:kappa}
+
+With $r$, $\fd$, $\chi$, $E$, $\rho_F$ as in Section~\ref{qr:sub:results} let
+\begin{equation}\label{qr:eq:mK}
+  \beta_K=2^{1-r}\sqrt{\frac{L(1,\chi)\,E}{\pi\,\rho_F}},\qquad
+  m_K=\beta_K\Big(\frac2\pi\Big)^{e}\Big(\frac12\Big)^{l}
+  \Big(\frac1{2\pi}\Big)^{s}\sqrt{|d_F|\,N\fd},
+\end{equation}
+and
+\begin{equation}\label{qr:eq:kappaK}
+   \kappa_K\ =\ 2^l\,6^s\,m_K\ =\ \beta_K\Big(\frac2\pi\Big)^{e}\Big(\frac3\pi\Big)^{s}
+   \sqrt{|d_F|\,N\fd}\ ,
+\end{equation}
+as in \cite[(\ref*{P1:nc:eq:mK})]{norms}. This is the constant \eqref{qr:eq:kappaintro}.
+For a CM field $l=s=0$, $e=g=[F:\Q]$, and we also write $c_K=\kappa_K=m_K$.
+
+The number $\beta_K$ is the density of relative norms: among the elements of the lattice
+$\fn_0=N_{K/F}\fa$ in a large cell of $\FR$, a proportion $(\beta_K+o(1))/\sqrt{\log x}$
+are relative norms of elements of $\fa$, and these are equidistributed in residue classes
+with respect to the local norm measures, independently of the signs at the Lorentzian
+places and the arguments at the complex places. This is the count of norms by type
+\Pone{nc:thm:EQ}, which we use in Section~\ref{nc:sec:dense}. For CM fields and boxes it is
+a theorem of Landau's type: for $X\in\R^g_{>0}$ and $x=\prod_jX_j$ the number $A_\fa(X)$
+of relative norms $N(z)$, $z\in\fa$, with $0<\sigma_j N(z)\le X_j$ for all $j$ satisfies
+\begin{equation}\label{qr:eq:A}
+  A_\fa(X)=(\beta_K+o(1))\,\frac{x}{\sqrt{d_F}\;N\fa\;\sqrt{\log x}}
+\end{equation}
+uniformly in $X$ \Pone[Corollary]{qr:thm:A}. For $g=1$ this is Bernays's theorem
+\cite{bernays}. The geometric factors in \eqref{qr:eq:kappaK} are the sharp constants of
+two-set inequalities for the norm map at the places of $F$: $4/\pi$ at a Euclidean place,
+$1$ at a Lorentzian place and $6/\pi$ at a complex place \Pone{nc:lem:twoset}. The norm
+Kneser inequality \Pone{nc:thm:NKinf} combines them with the finite places.
+
+\subsection{Model sets and diamonds}
+
+The number of distances of a set $S\subset\fa$ is the number of relative norms of the
+nonzero elements of $S-S$, by \eqref{nc:eq:DS}. So the counts of norms of differences in
+\cite[Section~\ref*{P1:nf:sec:differences}]{norms} are counts of distances.
+
+\begin{theorem}[Distances of model sets of CM fields; {\Pone{qr:thm:B}}]\label{qr:thm:B}
+Let $K$ be a CM field of degree $2g$ and $\fa$ a fractional ideal.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=1pt]
+\item Let $n=|M(\fa,R)|$. As $\prod_jR_j\to\infty$, uniformly in $R$,
+\[
+  n=(1+o(1))\,\frac{(2\pi)^g\prod_jR_j^2}{\sqrt{|d_K|}\,N\fa},\qquad
+  D(M(\fa,R))=(c_K+o(1))\,\frac{n}{\sqrt{\log n}} .
+\]
+\item The same holds for the sets $M_t=\{z\in\fa:(\sigma_jz)_j\in t\cW\}$, $t\to\infty$, for
+every compact convex window $\cW\subset\C^g$ with nonempty interior that is invariant under
+$(w_j)\mapsto(e^{i\theta_j}w_j)$.
+\end{enumerate}
+\end{theorem}
+
+For a field that is not CM the full box is not extremal. The diamond subsets
+$S^\diamond(\fa,R)$ of Section~\ref{nc:sub:sharp} have density $2^{-l}6^{-s}$ in $M(\fa,R)$,
+and by Proposition~\ref{nc:prop:D}
+\[
+   D(S^\diamond)=(\kappa_K+o(1))\frac{|S^\diamond|}{\sqrt{\log|S^\diamond|}},\qquad
+   D(M(\fa,R))=(4^l16^sm_K+o(1))\frac{|M(\fa,R)|}{\sqrt{\log|M(\fa,R)|}};
+\]
+the upper bounds are \Pone{nf:thm:diamond} and the lower bounds come from
+Section~\ref{nc:sec:dense}.
+
+\subsection{The gap}\label{qr:sub:gap0}
+
+\begin{theorem}[The gap; {\Pone{qr:thm:gap}}]\label{qr:thm:gap}
+Let $K\subset\C$ be a number field that is stable under complex conjugation and not
+real.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $\kappa_{\Q(\sqrt{-3})}=\ctri$ and $\kappa_{\Q(i)}=\csq$.
+\item If $K$ is a CM field other than $\Q(\sqrt{-3})$ and $\Q(i)$, then
+$\kappa_K=c_K\ge1.066$.
+\item If $K$ is not a CM field, then $\kappa_K^2\ge1.307$, so $\kappa_K>1.143$.
+\end{enumerate}
+In particular Theorem~\ref{qr:thm:introB} holds, and $\kappa_K\ge\ctri$ for every $K$, with
+equality only for $K=\Q(\sqrt{-3})$.
+\end{theorem}
+
+For imaginary quadratic fields, part (b) and the ranking of the fields are due to Moree
+and Osburn \cite{moree-osburn}. The smallest value of $\kappa_K$ after $\csq$ that is known
+is $c_{\Q(\sqrt{-7})}=1.2207$; values for other fields are tabulated in
+\cite[Table~\ref*{P1:qr:tab:cK}]{norms}. The enclosures \eqref{qr:eq:enclosures} of
+$\ctri$ and $\csq$ are certified by the script \texttt{anc/constants.py}.
+
+\subsection{The statement \texorpdfstring{$\mathrm{MS}^*$}{MS*}}
+
+\begin{definition}\label{qr:def:MSstar}
+Let $K_0\subset\C$ be a number field that is stable under complex conjugation and not
+contained in $\R$, and let $\kappa>0$. \textbf{$\mathrm{MS}^*(K_0,\kappa)$} is the
+statement: for every fractional ideal $\fa$ of $K_0$ and every $\delta'>0$ there is $n_1$
+such that for all radii $(R_\sigma)_\sigma$, equal at conjugate embeddings, and all sets
+\[
+   S\subseteq M(\fa,R)\qquad\text{with}\qquad
+   |S|\ \ge\ \max\Big(n_1,\ \delta'\,\frac{\prod_\sigma R_\sigma}{N\fa}\Big),
+\]
+one has $D(S)\ge\kappa\,|S|/\sqrt{\log|S|}$. \textbf{$\mathrm{MS}^*(\kappa_0)$} is the
+statement that $\mathrm{MS}^*(K_0,\kappa_0)$ holds for every such field
+$K_0\ne\Q(\sqrt{-3})$.
+\end{definition}
+
+The statement is invariant under $\fa\mapsto\alpha\fa$, $\alpha\in K_0^\times$, since
+$z\mapsto\alpha z$ is a similarity and $\prod_\sigma|\sigma\alpha|R_\sigma/N(\alpha\fa)=
+\prod_\sigma R_\sigma/N\fa$. So $n_1$ may be taken to depend only on $K_0$, the ideal
+class of $\fa$, $\delta'$ and $\kappa$; we write $n_1(K_0,[\fa],\delta',\kappa)$.
+
+\begin{theorem}[Dense subsets of model sets, all fields]\label{qr:thm:MSall}
+Let $K_0\subset\C$ be a number field that is stable under complex conjugation and not
+real. Then $\mathrm{MS}^*(K_0,\kappa)$ holds for every $\kappa<\kappa_{K_0}$, and it
+fails for every $\kappa>\kappa_{K_0}$. In particular Theorem~\ref{qr:thm:introA} holds.
+\end{theorem}
+
+\begin{proof}
+Let $\fa$, $\delta'$ and $\kappa<\kappa_{K_0}$ be given, and put
+$\tau_0=1-\kappa/\kappa_{K_0}$. Theorem~\ref{nc:thm:main} gives
+$D(S)\ge(1-\tau_0)\kappa_{K_0}|S|/\sqrt{\log|S|}$ for all $S\subseteq M(\fa,R)$ with
+$|S|\ge\max(n_1,\delta\,\vol\sB(R)/\covol(\fa))$. Here
+$\vol\sB(R)=\pi^{e+2s}4^l\prod_\sigma R_\sigma$ (a disc at each Euclidean place, two
+intervals at each Lorentzian place, two discs at each complex place) and
+$\covol(\fa)=2^{-e-2s}\sqrt{|d_{K_0}|}\,N\fa$. Apply the theorem with
+$\delta=\delta'\sqrt{|d_{K_0}|}\,(2\pi)^{-e-2s}4^{-l}$.
+
+\emph{Sharpness.} Let $\kappa>\kappa_{K_0}$ and take $\fa=\cO_{K_0}$ and all radii equal
+to $\varrho\to\infty$. If $K_0$ is CM, then by Theorem~\ref{qr:thm:B}(a) the set
+$S=M(\fa,R)$ has $|S|\sim(2\pi)^g\prod_\sigma R_\sigma/(\sqrt{|d_{K_0}|}N\fa)$ and
+$D(S)=(c_{K_0}+o(1))\,|S|/\sqrt{\log|S|}<\kappa|S|/\sqrt{\log|S|}$ for large $\varrho$.
+If $K_0$ is not CM, the diamond subsets $S^\diamond(\fa,R)$ of Proposition~\ref{nc:prop:D}
+have $|S^\diamond|\sim2^{-l}6^{-s}|M(\fa,R)|$, hence at least a fixed positive multiple of
+$\prod_\sigma R_\sigma/N\fa$ points, and
+$D(S^\diamond)=(\kappa_{K_0}+o(1))\,|S^\diamond|/\sqrt{\log|S^\diamond|}$. In both cases
+$\mathrm{MS}^*(K_0,\kappa)$ fails for a suitable $\delta'$.
+
+\emph{Theorem~\ref{qr:thm:introA}.} Its first assertion is
+$\mathrm{MS}^*(K,(1-\tau)\kappa_K)$ with $\delta'=\delta$, together with the remark after
+Definition~\ref{qr:def:MSstar}; its second assertion was just proved for arbitrary
+ideals $\fa$ and radii, by the same two references.
+\end{proof}
+
+\begin{corollary}\label{qr:cor:MSstarCM}
+For every $\kappa_0<\csq$ the statement $\mathrm{MS}^*(\kappa_0)$ holds, and for every
+$\kappa_0>\csq$ it fails.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{qr:thm:gap}, $\kappa_{K_0}\ge\csq$ for every $K_0\ne\Q(\sqrt{-3})$, with
+equality for $\Q(i)$; apply Theorem~\ref{qr:thm:MSall}.
+\end{proof}

@@ -1,0 +1,326 @@
+\subsection{The limit theorem}\label{nc:sub:proof}
+
+\emph{Reductions.} For $\alpha\in K^\times$ the map $z\mapsto\alpha z$ is a similarity of the
+plane that maps $M(\fa,R)$ onto $M(\alpha\fa,(|\sigma\alpha|R_\sigma)_\sigma)$ and leaves
+$\vol\sB(R)/\covol(\fa)$ unchanged. So the statements of Theorem~\ref{nc:thm:main} for
+$\fa$ and for $\alpha\fa$ are equivalent, and $n_1$ depends on the class of $\fa$ only. By
+Section~\ref{nc:sub:dset} we may also assume $R$ balanced, with $\varrho=x(R)^{1/2g}$. Let
+\[
+   W_R:=\frac{x(R)}{\covol(\fa)},\qquad\text{so that}\qquad
+   \frac{\vol\sB(R)}{\covol(\fa)}=\vol(\sB_1)\,W_R .
+\]
+For balanced $R$ the lattice point count gives $|M(\fa,R)|=\vol(\sB_1)W_R\,(1+O(1/\varrho))$
+once $\varrho\ge C$, and $|M(\fa,R)|\le C(1+W_R)$ always. The hypothesis of
+Theorem~\ref{nc:thm:main} reads $|S|\ge\max(n_1,\delta\vol(\sB_1)W_R)$, and $|S|\ge n_1$
+forces $W_R\ge n_1/C-1$.
+
+\begin{proposition}\label{nc:prop:limit}
+Let $R^{(i)}$ be balanced radii with $x_i=x(R^{(i)})\to\infty$, $W_i=x_i/\covol(\fa)$, and
+let $S_i\subseteq M(\fa,R^{(i)})$. Suppose that the measures
+\[
+   \lambda_i=\frac1{W_i}\sum_{z\in S_i}\delta_{(z/R^{(i)},\,z)}
+\]
+on the compact set $\sB_1\times\ha\subset G$ converge weakly to a measure $\lambda$. Then
+$\lambda=F\,dm$ with a measurable $F\colon G\to[0,1]$ that vanishes outside
+$\sB_1\times\ha$, $\int_GF\,dm=\lim_i|S_i|/W_i$, and
+\[
+  \liminf_{i\to\infty}\frac{D(S_i)}{\sa(x_i)}\ \ge\ \frac{\beta_K}{\covol(\fn_0)}\,
+  (\Leb\times\sn)\bigl\{(t,\delta)\in\cD_\Psi:\ \Psi_{F\star\tilde F}(t,\delta)>0\bigr\}.
+\]
+\end{proposition}
+
+The order of the choices in the proof is: the limit function $F$; the constants $c_0$
+and $\eta_0$; $\eps$; $(Q,\sK)$; the smoothing level $k$; the index $i$.
+
+\begin{proof}
+\emph{Step 0: the limit object.} Let $I\subset\KR=\R^{2g}$ be a box with sides at most
+$6$ parallel to the real coordinate axes, $M\ge1$ and $a\in\fa/M\fa$. The points $z\in\fa$
+with $z/R^{(i)}\in I$ and $z\equiv a$ modulo $M\fa$ are the points of a coset of the lattice
+$M\fa$ in the box $R^{(i)}I$, whose sides are comparable to $\varrho_i=x_i^{1/2g}$ times
+those of $I$. Attaching to each of them a fundamental cell of $M\fa$, of diameter at most
+$CM$, we get
+\begin{equation}\label{nc:eq:boxcount}
+  \lambda_i\bigl(I\times(a+M\ha)\bigr)\le\frac{\vol\bigl(R^{(i)}I+\text{ball of radius}\ CM\bigr)}
+  {W_i\,M^{2g}\covol(\fa)}\le m\bigl(I\times(a+M\ha)\bigr)+O_M(\varrho_i^{-1}).
+\end{equation}
+Hence $\lambda(\mathcal U)\le m(\mathcal U)$ for every product $\mathcal U$ of an open box
+and a coset $a+M\ha$. Every open subset of $G$ is a countable disjoint union of products of
+half-open boxes and such cosets, each contained in an open product set of measure
+arbitrarily close to its own, so $\lambda\le m$ on Borel sets by outer regularity. So
+$\lambda=F\,dm$ with $0\le F\le1$ and $F=0$ outside $\sB_1\times\ha$; the total masses
+converge, $\int F\,dm=\lim|S_i|/W_i$. Let $H=F\star\tilde F$; it is uniformly continuous,
+nonnegative, and zero outside $\sB_2\times\ha$. Let
+\[
+   \mathfrak m:=(\Leb\times\sn)\{\Psi_H>0\}.
+\]
+It is finite, because $\Psi_H(t,\delta)=0$ unless $t\in\fT_4$. If $\mathfrak m=0$ there
+is nothing to prove.
+
+\emph{Step 1: smoothing at level $k$.} For $k\ge1$ let $\eta_k=2^{-k}$, $M_k=k!$,
+$B_k=[-\eta_k/2,\eta_k/2]^{2g}\times M_k\ha$, a symmetric neighbourhood of $0$ in $G$ of
+measure $\eta_k^{2g}M_k^{-2g}$, and
+\[
+   F_k(\mathsf x)=\frac{\lambda(\mathsf x-B_k)}{m(B_k)},\qquad H_k=F_k\star\tilde F_k .
+\]
+Then $0\le F_k\le1$ (because $\lambda\le m$), $F_k$ has level $M_k$, is Lipschitz in $w$
+with constant $4g/\eta_k$, and vanishes outside $\sB_{1+\eta_k}\times\ha$; so $H_k$ is a
+continuous function on $\KR\times\fa/M_k\fa$ that vanishes outside
+$\sB_{2+2\eta_k}\times\ha\subseteq\sB_3\times\ha$. The sets $B_k$ form a neighbourhood base
+at $0$, so $F_k\to F$ in $L^2(m)$ and, by \eqref{cm:eq:starcont},
+\begin{equation}\label{nc:eq:Hk}
+   \|H_k-H\|_\infty\to0\qquad(k\to\infty).
+\end{equation}
+On the side of the lattice let $\mu_{i,k}$ be the uniform probability measure on
+$B_{i,k}=\{u\in M_k\fa:\ u/R^{(i)}\in[-\eta_k/2,\eta_k/2]^{2g}\}$ and
+$F_{i,k}=1_{S_i}*\mu_{i,k}$. The support of $\mu_{i,k}$ lies in
+$\sB(\eta_kR^{(i)})\subseteq\sB(R^{(i)}/2)$. For $z\in\fa$ and $\mathsf x=(z/R^{(i)},z)$ we
+have $\#(S_i\cap(z-B_{i,k}))=W_i\lambda_i(\mathsf x-B_k)$ (note $\fa\cap M_k\ha=M_k\fa$), and
+$|B_{i,k}|=W_i\,m(B_k)(1+o(1))$ as $i\to\infty$ by the cell count used for
+\eqref{nc:eq:boxcount}. So $F_{i,k}(z)=(1+o(1))\lambda_i(\mathsf x-B_k)/m(B_k)$.
+
+\begin{lemma}\label{nc:lem:transfer}
+For fixed $k$, as $i\to\infty$,
+\[
+  \sup_{z\in\fa}\bigl|F_{i,k}(z)-F_k(z/R^{(i)},z)\bigr|\to0,\qquad
+  \sup_{d\in\fa}\bigl|W_i^{-1}(F_{i,k}*\tilde F_{i,k})(d)-H_k(d/R^{(i)},d)\bigr|\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $\mathsf x=(w,a)$ the numbers $\lambda_i(\mathsf x-B_k)$, $\lambda(\mathsf x-B_k)$
+depend on $w$ and on $a$ modulo $M_k$ and vanish unless $w\in\sB_{1+\eta_k}$. For fixed
+$\mathsf x$ the boundary of $\mathsf x-B_k$ is $m$-null, hence $\lambda$-null, so
+$\lambda_i(\mathsf x-B_k)\to\lambda(\mathsf x-B_k)$. The symmetric difference of
+$(w,a)-B_k$ and $(w',a)-B_k$ is contained in $4g$ boxes with one side $|w-w'|$ and the
+others at most $\eta_k$, times the coset; by \eqref{nc:eq:boxcount},
+$|\lambda_i((w,a)-B_k)-\lambda_i((w',a)-B_k)|\le C_k(|w-w'|+\varrho_i^{-1})$. Pointwise
+convergence on a finite net and this bound give uniform convergence: the first
+statement. For the second, $(F_{i,k}*\tilde F_{i,k})(d)=\sum_{u\in\fa}F_{i,k}(u)F_{i,k}(u-d)$
+has $O(W_i)$ nonzero terms, so by the first statement it equals
+\[
+  \sum_{a\in\fa/M_k\fa}\ \sum_{u\in\fa,\ u\equiv a}g_{a,d}(u/R^{(i)})+o(W_i),\qquad
+  g_{a,d}(w)=F_k(w,a)\,F_k(w-d/R^{(i)},a-d),
+\]
+uniformly in $d$. The functions $g_{a,d}$ are supported in $\sB_{1+\eta_k}$ and Lipschitz
+with constant $8g/\eta_k$, uniformly in $d$. The points $u/R^{(i)}$, $u\equiv a$, form a
+coset of a lattice with cells of volume $M_k^{2g}/W_i$ and diameter $O_k(\varrho_i^{-1})$
+(the balance of $R^{(i)}$), so the inner sum is a Riemann sum:
+$\sum_{u\equiv a}g_{a,d}(u/R^{(i)})=W_iM_k^{-2g}\int_{\KR}g_{a,d}+O_k(W_i/\varrho_i)$.
+Finally $H_k(d/R^{(i)},d)=\sum_aM_k^{-2g}\int_{\KR}g_{a,d}(w)\,dw$ by the definition of
+$\star$.
+\end{proof}
+
+So, for fixed $k$,
+\begin{equation}\label{nc:eq:transfer}
+  \sup_{d\in\fa}\bigl|W_i^{-1}(F_{i,k}*\tilde F_{i,k})(d)-H_k(d/R^{(i)},d)\bigr|\to0
+  \qquad(i\to\infty).
+\end{equation}
+
+\emph{Step 2: the parameters.} Let $c''>0$. The set $\{\Psi_H>0\}\subseteq\cD_\Psi$ is the
+increasing union, as $c_0\to0$ and $\eta_0\to0$, of the sets
+\[
+  V=V(c_0,\eta_0)=\bigl\{(t,\delta)\in\cD_\Psi:\ \Psi_H(t,\delta)>3c_0,\ |t_\rho|\ge2\eta_0\
+  \text{at every place $\rho$ that is not Euclidean}\bigr\}.
+\]
+So there are $c_0>0$ and $\eta_0\in(0,1)$, depending on $F$ and $c''$ only, with
+\begin{equation}\label{nc:eq:c0}
+   (\Leb\times\sn)(V)\ \ge\ \mathfrak m-c'' .
+\end{equation}
+Let
+\[
+   \eps=\min\Bigl(\frac12,\ \frac{c_0}{4\vol(\sB_1)\,L_3(\eta_0)},\ \frac{c_0\,c''}{2\vol(\sB_1)}\Bigr),
+\]
+and let $Q,\sK,x_0$ be given by Theorem~E \Ptwo{nc:thm:E} for $\eps$ and $\eta_0$. Fix
+$k\ge1$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Lambda_3(\eta_0)\,\|H_k-H\|_\infty\le c_0$ \textup{(}possible by
+\eqref{nc:eq:Hk}; $\Lambda_3$ is decreasing in $\eta_0$, so this bound also serves where
+$|t_\rho|\ge2\eta_0$\textup{)};
+\item $k\ge Q$, so that every positive integer $n\le Q$ divides $M_k=k!$;
+\item $4\pi g\,\sK\,\eta_k\le\eps/2$.
+\end{enumerate}
+From now on $k$ is fixed, $M=M_k$, and for each $i$ we write $R=R^{(i)}$, $x=x_i$,
+$S=S_i$, $W=W_i$, $\mu=\mu_{i,k}$.
+
+We verify hypothesis (i) of Lemma~\ref{nc:lem:red}. Let $\theta=t+\xi\in\fM_\fa(Q,\sK;R)$
+with $n:=N\ff_\fa(t)\le Q$ and $|\xi_\sigma|\le\sK/R_\sigma$ for all $\sigma$, and let
+$u\in B_{i,k}$, $u=Mt'$ with $t'\in\fa$. By (ii), $n\mid M$; since $nt\in\fa^*$, also
+$Mt\in\fa^*$ and $\ip tu=\ip{Mt}{t'}\in\Z$. Also $|u_\sigma|\le\eta_kR_\sigma$ (at a real
+place $|u_\sigma|\le\eta_kR_\sigma/2$; at a complex place each of the two real coordinates is
+at most $\eta_kR_\sigma/2$ in absolute value), so
+$|\ip\xi u|\le\sum_\sigma n_\sigma|\xi_\sigma||u_\sigma|\le2g\,\sK\eta_k$. Hence
+$|1-e(-\ip\theta u)|\le4\pi g\sK\eta_k\le\eps/2$ on the support of $\mu$,
+$|1-\hat\mu(\theta)|\le\eps/2$, and $0\le1-|\hat\mu(\theta)|^2\le\eps$. Hypothesis (ii) of
+Lemma~\ref{nc:lem:red} holds by Theorem~E as soon as $x\ge x_0$.
+
+\emph{Step 3: most norms of the right type are distances.} Let $i$ be large. By
+Lemma~\ref{nc:lem:red}, for every $\nu\in\cN_\fa$ with $t_R(\nu)\in\fT_9^{\eta_0}$,
+\[
+  T_\nu\ge\sum_{d\in\Phi_\nu}(F_{i,k}*\tilde F_{i,k})(d)-\eps|S|L_3(\eta_0)r_*(\nu)-e_\nu,
+  \qquad\sum_{t_R(\nu)\in\fT_9^{\eta_0}}\frac{e_\nu}{r_*(\nu)}\le\eps|S|\,\sa(x).
+\]
+Recall $|S|\le(\vol(\sB_1)+o(1))W$.
+\begin{itemize}[leftmargin=2em]
+\item $\eps|S|L_3(\eta_0)r_*(\nu)\le(1+o(1))\frac{c_0}4Wr_*(\nu)\le\frac{c_0}2Wr_*(\nu)$.
+\item By Markov's inequality, $e_\nu\le c_0Wr_*(\nu)$ for all $\nu$ with
+$t_R(\nu)\in\fT_9^{\eta_0}$ outside a set of at most
+$\eps|S|\sa(x)/(c_0W)\le(1+o(1))\frac{c''}2\sa(x)\le c''\sa(x)$ norms.
+\item Both functions in \eqref{nc:eq:transfer} vanish for $d\notin\sB(3R)$. So by
+\eqref{nc:eq:transfer} and \eqref{nc:eq:Lc},
+\[
+  \sum_{d\in\Phi_\nu}(F_{i,k}*\tilde F_{i,k})(d)\ge W\sum_{d\in\Phi_\nu}H_k(d/R,d)
+  -o(W)\,L_3(\eta_0)\,r_*(\nu).
+\]
+By Proposition~\ref{nc:prop:F} applied to $H_k$ (continuous, of level $M$, zero outside
+$\sB_3$) with accuracy $c_0/8$ and with $\eta_0$: for all $\nu$ with
+$t_R(\nu)\in\fT_9^{\eta_0}$ outside a set $\cE$ containing $o(\sa(x))$ norms with type in
+$\fT_9$, the right side is at least
+$W\,r_*(\nu)\bigl(\Psi_{H_k}(t_R(\nu),\nu)-\frac{c_0}4\bigr)$ for large $i$.
+\end{itemize}
+Let
+\[
+  V^\circ_k=\bigl\{(t,\delta)\in\Omega_M:\ t\in\FR^\circ,\ \ |t_\rho|<5\ \ \forall\rho,\ \
+  |t_\rho|>\eta_0\ \ \forall\rho\ \text{not Euclidean},\ \ \Psi_{H_k}(t,\delta)>2c_0\bigr\},
+\]
+with $\Omega_M$ as in Lemma~\ref{nc:lem:fibreprops}(c). If $\nu$ is in neither exceptional
+set and $(t_R(\nu),\nu)\in V^\circ_k$, then $t_R(\nu)\in\fT_9^{\eta_0}$ and
+\[
+  T_\nu\ \ge\ W\,r_*(\nu)\Bigl(2c_0-\frac{c_0}4-\frac{c_0}2-c_0\Bigr)=\frac{c_0}4\,W\,r_*(\nu)>0,
+\]
+so $\nu$ is a squared distance of $S$ (Lemma~\ref{nc:lem:ident}).
+
+It remains to count the norms with type in $V^\circ_k$. The set $V^\circ_k$ is bounded,
+and it is open in $\FR^\circ\times\hnM$: the set $N(\fa_v)\setminus\{0\}$ is open in
+$\fn_{0,v}$ (Lemma~\ref{cm:lem:local}(a)) and $\Psi_{H_k}$ is continuous on $\Omega_M$
+(Lemma~\ref{nc:lem:fibreprops}(c)). Let $(t,\delta)\in V$ with $t\in\FR^\circ$; this
+excludes a null set of $V$. Then $|t_\rho|\le4$ for all $\rho$, because $H$ vanishes
+outside $\sB_2\times\ha$; and by (i) and Lemma~\ref{nc:lem:fibreprops}(b) (both $H$ and
+$H_k$ vanish outside $\sB_3\times\ha$, and $|t_\rho|\ge2\eta_0\ge\eta_0$),
+$\Psi_{H_k}(t,\delta)\ge\Psi_H(t,\delta)-c_0>2c_0$. Since $\Psi_{H_k}$ depends on
+$(\delta_v)_{v\mid M}$ only, the point $(t,(\delta_v)_{v\mid M})$ lies in $V^\circ_k$. As
+$\sn_M$ is the image of $\sn$, we get
+$(\Leb\times\sn_M)(V^\circ_k)\ge(\Leb\times\sn)(V)\ge\mathfrak m-c''$ by \eqref{nc:eq:c0}.
+By the lemma on types of norms \Pone[Lemma]{nc:lem:T}, which is a consequence of the count
+of norms by type \Pone{nc:thm:EQ} (the radii are balanced),
+\[
+  \#\{\nu\in\cN_\fa:\ (t_R(\nu),\nu)\in V^\circ_k\}\ \ge\
+  \Bigl(\frac{\beta_K}{\covol(\fn_0)}(\mathfrak m-c'')-o(1)\Bigr)\sa(x).
+\]
+Removing the two exceptional sets,
+\[
+  D(S_i)\ \ge\ \Bigl(\frac{\beta_K}{\covol(\fn_0)}(\mathfrak m-c'')-c''-o(1)\Bigr)\sa(x_i)
+  \qquad(i\to\infty).
+\]
+Since $c''>0$ was arbitrary, the proposition follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{nc:thm:main}}
+
+Suppose that the theorem fails for some $K$, $\fa$, $\delta$, $\tau_0$. By the
+reductions there are balanced radii $R^{(i)}$ and sets $S_i\subseteq M(\fa,R^{(i)})$ with
+$|S_i|\to\infty$, hence $x_i=x(R^{(i)})\to\infty$, and
+\begin{equation}\label{nc:eq:counter}
+  |S_i|\ge\delta\,\vol(\sB_1)\,W_i,\qquad
+  D(S_i)<(1-\tau_0)\,\kappa_K\,\frac{|S_i|}{\sqrt{\log|S_i|}} .
+\end{equation}
+The total masses $|S_i|/W_i$ of the measures $\lambda_i$ of
+Proposition~\ref{nc:prop:limit} are bounded by $\vol(\sB_1)+o(1)$. Passing to a
+subsequence, $\lambda_i\to\lambda=F\,dm$ weakly and
+$|S_i|/W_i\to\vol(\sB_1)\,\delta_\infty$ with $\delta_\infty\ge\delta$; so
+$\int F\,dm=\vol(\sB_1)\delta_\infty$. By Proposition~\ref{nc:prop:N},
+$(\Leb\times\sn)\{\Psi_{F\star\tilde F}>0\}\ge c_\infty\vol(\sB_1)\delta_\infty$, and by
+Proposition~\ref{nc:prop:limit}
+\[
+  \liminf_i\frac{D(S_i)}{\sa(x_i)}\ \ge\ \frac{\beta_K}{\covol(\fn_0)}\,c_\infty\,
+  \vol(\sB_1)\,\delta_\infty .
+\]
+On the other hand $|S_i|\sim\vol(\sB_1)\delta_\infty\,x_i/\covol(\fa)$ with
+$\delta_\infty>0$, so $\log|S_i|\sim\log x_i$ and
+$|S_i|/\sqrt{\log|S_i|}\sim\vol(\sB_1)\delta_\infty\,\sa(x_i)/\covol(\fa)$. With
+\eqref{nc:eq:covolratio} and \eqref{qr:eq:kappaK},
+\[
+\begin{aligned}
+  \liminf_i\frac{D(S_i)\sqrt{\log|S_i|}}{|S_i|}\ &\ge\ \beta_K\,c_\infty\,
+  \frac{\covol(\fa)}{\covol(\fn_0)}=\beta_K\Bigl(\frac4\pi\Bigr)^e\Bigl(\frac6\pi\Bigr)^{s}
+  2^{-e-s}\sqrt{|d_F|N\fd}\\
+  &=\beta_K\Bigl(\frac2\pi\Bigr)^e\Bigl(\frac3\pi\Bigr)^{s}\sqrt{|d_F|N\fd}=\kappa_K .
+\end{aligned}
+\]
+This contradicts \eqref{nc:eq:counter}, and proves Theorem~\ref{nc:thm:main}. \qed
+
+\begin{remark}[Ineffectivity]\label{nc:rem:ineff}
+The threshold $n_1$ comes from a compactness argument and from the count of norms by type,
+Theorem~E and Proposition~\ref{nc:prop:F}, none of which has a rate here. The count of
+norms approaches its asymptotic value slowly \cite[Section~\ref*{P1:nf:sec:numerics}]{norms},
+so $n_1$ cannot be small and numerical tests of the constant are uninformative.
+\end{remark}
+
+\subsection{Sharpness: diamonds and full boxes}\label{nc:sub:sharp}
+
+For a place $\rho$ of $F$ that is not Euclidean let $\sigma_\rho,\sigma'_\rho$ be the two
+embeddings above it, and let
+\[
+  S^\diamond(\fa,R)=\Bigl\{z\in M(\fa,R):\
+  \frac{|\sigma_\rho z|}{R_{\sigma_\rho}}+\frac{|\sigma'_\rho z|}{R_{\sigma'_\rho}}\le1\
+  \text{at every place $\rho$ of $F$ that is not Euclidean}\Bigr\}.
+\]
+For a CM field $S^\diamond(\fa,R)=M(\fa,R)$.
+
+\begin{proposition}[Diamonds are extremal]\label{nc:prop:D}
+Let $K$ be as in Theorem~\ref{nc:thm:main}. As $x(R)\to\infty$, uniformly in $R$:
+$|S^\diamond|\sim2^{-l}6^{-s}\,|M(\fa,R)|$,
+\[
+  D(S^\diamond)=\bigl(\kappa_K+o(1)\bigr)\frac{|S^\diamond|}{\sqrt{\log|S^\diamond|}},
+  \qquad
+  D(M(\fa,R))=\bigl(4^l16^s\,m_K+o(1)\bigr)\frac{|M(\fa,R)|}{\sqrt{\log|M(\fa,R)|}} .
+\]
+Consequently the sharp constant
+$\kappa^{\rm sub}_K=\inf_{\delta>0}\liminf\,\min\{D(S)\sqrt{\log|S|}/|S|\}$ \textup{(}the
+minimum over $S\subseteq M(\fa,R)$ with $|S|\ge\delta\vol\sB(R)/\covol(\fa)$, the lower
+limit as $x(R)\to\infty$\textup{)} is $\kappa^{\rm sub}_K=\kappa_K=2^l6^s\,m_K$. When $l+s\ge1$
+it is smaller than the constant $4^l16^sm_K=2^l(8/3)^s\kappa_K$ of the full box.
+\end{proposition}
+
+\begin{proof}
+The cardinalities and the upper bounds
+$D(S^\diamond)\le(\kappa_K+o(1))|S^\diamond|/\sqrt{\log|S^\diamond|}$ and
+$D(M(\fa,R))\le(4^l16^sm_K+o(1))|M(\fa,R)|/\sqrt{\log|M(\fa,R)|}$ are \Pone{nf:thm:diamond}:
+$D(S)$ is the number of norms of nonzero differences of $S$, by \eqref{nc:eq:DS}, and these
+are counted by type with the count of norms by type. All quantities are unchanged when $R$
+is replaced by $\epsilon R$, $\epsilon\in\cO_K^\times$, so we may take $R$ balanced.
+
+\emph{Lower bound for the diamond.} For large $x(R)$ the sets $S^\diamond(\fa,R)$ satisfy
+the hypothesis of Theorem~\ref{nc:thm:main} with $\delta=\frac12\,2^{-l}6^{-s}$, for every
+$R$, because $\vol(R\cdot\mathsf D^\diamond)=2^{-l}6^{-s}\vol\sB(R)$ for the window
+$\mathsf D^\diamond$ of the diamond. So for every $\tau_0\in(0,1)$,
+$D(S^\diamond)\ge(1-\tau_0)\kappa_K|S^\diamond|/\sqrt{\log|S^\diamond|}$ once
+$|S^\diamond|\ge n_1(K,[\fa],\delta,\tau_0)$.
+
+\emph{Lower bound for the full box.} Let $R^{(i)}$ be balanced with $x_i\to\infty$ and
+$S_i=M(\fa,R^{(i)})$. For every box $I$ and coset $a+M\ha$ the lattice point count gives
+$\lambda_i(I\times(a+M\ha))\to m((I\cap\sB_1)\times(a+M\ha))$; so $\lambda_i\to F\,dm$ with
+$F$ the indicator function of $\sB_1\times\ha$. Then $H=F\star\tilde F$ is
+$H(w,a)=\Leb(\sB_1\cap(\sB_1+w))$, which is positive exactly when $|w_\sigma|<2$ for all
+$\sigma$. Let $(t,\delta)\in\cD_\Psi$ with $|t_\rho|<4$ for all $\rho$. The fibre
+$\bN^{-1}(t)$ contains a point $w$ with $|w_{\sigma_\rho}|=|w_{\sigma'_\rho}|=\sqrt{|t_\rho|}<2$;
+$H$ is positive and continuous there, and $\sigma_{t,\delta}$ charges every neighbourhood of
+$(w,y)$ for $y$ in the finite part of the fibre (Lemma~\ref{nc:lem:fibreprops}(a)). So
+$\Psi_H(t,\delta)>0$, and $(\Leb\times\sn)\{\Psi_H>0\}\ge\vol\fT_4=4^g2^l\pi^s$. By
+Proposition~\ref{nc:prop:limit}, $\liminf D(S_i)/\sa(x_i)\ge\vol(\fT_4)\,\beta_K/\covol(\fn_0)$,
+which is the upper bound.
+
+\emph{The sharp constant.} $\kappa^{\rm sub}_K\ge\kappa_K$ is Theorem~\ref{nc:thm:main}. For
+$\delta<2^{-l}6^{-s}$ the sets $S^\diamond(\fa,R)$ are admissible when $x(R)$ is large, so
+$\kappa^{\rm sub}_K\le\kappa_K$.
+\end{proof}
+
+\begin{remark}[On the sharp constant]\label{nc:rem:sharp}
+(1) In a CM field discs are extremal for the Euclidean two-set inequality, and for this
+reason the full model set has the extremal constant. Boxes are not extremal for the
+hyperbolic norm: the full box has $4^l16^sm_K$, while the diamond, a subset of positive
+density, has $2^l6^sm_K$, and by Theorem~\ref{nc:thm:main} no dense subset has less.
+(2) The diamond is not the only extremal window. The problem at a Lorentzian place is
+invariant under $(x,y)\mapsto(ax,y/a)$, and correspondingly $S^\diamond(\fa,R)$ attains the
+constant for every shape of $R$. We do not classify the limit functions $F$ of
+Proposition~\ref{nc:prop:limit} that attain $\kappa_K$.
+\end{remark}

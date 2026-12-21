@@ -1,0 +1,123 @@
+\section{Earlier work and open problems}\label{qr:sec:lit}
+
+\subsection{Earlier work}
+
+Earlier work on the counts of norms that this paper uses, among them Odoni's theorems
+\cite{odoni3} and the theorems of Bernays, Moree and Osburn, is discussed in
+\cite{norms}, and earlier work on lattice points on circles in \cite{circles}. Here we
+discuss what concerns distances.
+
+\paragraph{The two manuscripts.} The lower bound $D(P)\ge c\,n/\sqrt{\log n}$, the
+passage from few distances to number fields, and the boxes are due to Price
+\cite{Price}. The structure theorem for sets with $D(P)\le C\,n/\sqrt{\log n}$ (a field
+from a finite list, all but $\varepsilon n$ points in a bounded box of its integers,
+every point in the field, rich lines, line covers, and the converse for boxes) is due to
+Goel \cite{Goel}. Our Theorem~\ref{qr:thm:B2} is a weaker statement of the same kind,
+obtained from three assertions read from \cite{Price}; it is superseded by Goel's
+Theorem~6.1, and we claim nothing for it. Our
+field robustness theorem (Theorem~\ref{qr:thm:robust}) gives another proof of the
+statement of Goel's Theorem~5.2 that all points lie in the field, once most of them do.
+Neither manuscript contains sharp constants, a comparison of fields, or a statement
+about the triangular lattice; Goel's Example~7.5 points out that windows of
+$\Z[\zeta_5]$ are near-optimal, and our results add that their constant is $1.8085$
+against $\ctri=0.70449\ldots$\,.
+
+\paragraph{Published, and not claimed here.}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{The constants $\ctri$ and $\csq$, and the conjecture that $\ctri$ is
+optimal.} Balaji, Edwards, Loftin, Mcharo, Phillips, Rice and Tsegaye \cite{balaji}
+compute the number of distances of discs of the triangular and the square lattice and
+conjecture (their Conjecture~4.1) that the minimum number of distances of $n$ points in
+the plane is $(\ctri+o(1))\,n/\sqrt{\log n}$. Our
+Corollary~\ref{qr:cor:sharpconstant}(b) is their conjecture, conditionally on
+\cite{Goel}.
+\item \emph{The constant $c_K$ for imaginary quadratic fields, and the optimality of the
+hexagonal lattice among lattices.} Bernays \cite{bernays}; Moree and Osburn
+\cite{moree-osburn}, whose ``Erd\H{o}s number'' $E$ of a planar lattice satisfies
+$c=(4/\pi)E$, with $E(-3)=0.5533$, $E(-4)=0.7642$, $E(-7)=0.9587$, and whose Theorem~1
+says that the hexagonal lattice has the least. So for imaginary quadratic fields and
+their orders the formula for $c_K$, the ranking of the fields and the statement that
+only the discriminants $-3$ and $-4$ give a constant below $1$ are known.
+\item \emph{Rational squared distances and quadratic fields.} The statement that a planar
+point set with rational ratios of squared distances lies, up to similarity, in
+$\Q\times\sqrt{-m}\,\Q$ (part of Proposition~\ref{qr:prop:quadratic}) is classical in the
+theory of integral point sets, where it is attributed to Kemnitz \cite{kemnitz}. We read
+it only as quoted in a later paper.
+\item \emph{Angular equidistribution on circles.} That the lattice points on almost all
+circles are equidistributed in angle goes back to K\'atai and K\"ornyei
+\cite{katai-kornyei} and to Erd\H{o}s and Hall \cite{erdos-hall}; Fainsilber, Kurlberg
+and Wennberg \cite{fkw} bound the mean of angular exponential sums by a method similar
+to the minor arc estimates of \cite{circles}.
+\end{itemize}
+
+\paragraph{Nearest results that we found.}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item Croot, Mao, Pohoata, Sheffer and Yip \cite{croot} bound the size of sets
+$A\subset[N]^2$ on whose difference set a positive definite form, or a norm form, takes
+no value too often, using the residues of $A$ modulo primes and a large sieve. This
+concerns multiplicities of distances and has no sharp constant, but it is the nearest
+published use of the idea that residues of a set control the norms of its differences.
+\item Distance sets and values of forms on difference sets of subsets of positive
+density of $\Z^d$: Magyar \cite{magyar} ($d\ge5$), Bj\"orklund and Bulinski
+\cite{bjorklund-bulinski} (indefinite forms in at least three variables), Fish
+\cite{fish}, Goswami and Liu \cite{goswami-liu} and Skinner \cite{skinner} (the form
+$xy$ and forms rationally equivalent to $x_1x_2+Q'$). The form $x^2+y^2$ in two variables
+is outside every result found. Palsson and Wang \cite{palsson-wang} work at the level of
+exponents. Cilleruelo, Sharir and Sheffer \cite{css} and Sheffer's survey \cite{sheffer}
+treat full lattices and upper bounds.
+\end{itemize}
+
+\paragraph{Not found.} We are not aware of an earlier lower bound of order
+$|S|/\sqrt{\log|S|}$, sharp or not, for the number of distances of every subset of
+positive density of a lattice disc (the theorem of Guth and Katz gives $|S|/\log|S|$),
+of earlier statements of the constants $\kappa_K$ of fields that are not CM, or of field
+robustness for sets with few distances.
+
+\paragraph{On the function $g$.} Erd\H{o}s and Fishburn define their function with
+exactly $k$ distances \textup{(}p.~115 of \cite{erdos-fishburn}\textup{)}, so that
+Corollary~\ref{qr:cor:introE}(i) addresses their conjecture directly.
+
+\subsection{Open problems}\label{qr:sec:open}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=3pt]
+\item \emph{Remove the dependence on unrefereed work.} Theorems~\ref{qr:thm:introC}
+and~\ref{qr:thm:introD} and Corollary~\ref{qr:cor:introE} are as reliable as
+\cite{Price} and \cite{Goel}. The first task is the verification of these two
+manuscripts by the community. From the present paper they need exactly one statement:
+Hypothesis~\ref{qr:hyp:G}, or the three assertions of Hypothesis~\ref{qr:hyp:P}. A
+direct proof of a statement of the following kind would make the rigidity theorems
+independent of the rest of both manuscripts: every $n$-point set with
+$D(P)\le C\,n/\sqrt{\log n}$ has a subset of $(1-\varepsilon)n$ points in a box of
+bounded parameter.
+\item \emph{Effectivity.} No threshold in this paper is effective. On our side the
+obstruction is the compactness argument in the dense-subset theorem of Section~\ref{nc:sec:dense},
+which passes to a limit object; an effective form would need a quantitative inverse
+theorem for the norm Kneser inequality. On the side of the structure theorems, the
+thresholds of \cite{Price} that are explicit are beyond $\exp\exp(10^{42})$. So the
+conjecture of Erd\H{o}s and Fishburn for any particular $k\ge7$ is untouched; the known
+values end at small $k$.
+\item \emph{The exact extremal sets inside the lattice.} For large $k$ the determination
+of $g_=(k)$, of $g_\le(k)$ and of the extremal sets is reduced, conditionally, to a
+question about subsets of $\Z[\omega]$: which subsets with exactly, or with at most, $k$
+distances have the most points?
+Corollary~\ref{qr:cor:sharpconstant} gives $g_\le(k)\sim k\sqrt{\log k}/\ctri$, which
+discs attain to first order. We do not know whether extremal sets are close to discs in
+any sense, whether $g_\le$ is strictly increasing, whether $g_==g_\le$ for large $k$, or
+the second term of $g_\le(k)$. Theorem~\ref{qr:thm:introA} bounds the number of distances of dense subsets of a disc
+from below and shows that dense subsets cannot beat the disc to first order; a stability
+version (a subset with nearly the minimal number of distances is nearly a disc of a
+sublattice) is open.
+\item \emph{The equality $\vartheta=\ctri/\csq$, and the next levels.} What are the sets
+with at most $k$ distances and about $(\ctri/\csq)\,g_\le(k)$ points? Does rigidity hold
+at $c=\csq$ in Theorem~\ref{qr:thm:introD}? What is the third smallest
+value of $\kappa_K$ (Remark~\ref{qr:rem:spectrum})? Is $c_{\Q(\zeta_{12})}=1.5513\ldots$ the
+least constant of a CM field of degree at least $4$?
+\item \emph{An unconditional finiteness statement.} Prove without
+Hypothesis~\ref{qr:hyp:G} that for every $c$ only finitely many fields have
+$\kappa_K<c$ (Remark~\ref{qr:rem:spectrum}). The bounds of the gap theorem \Pone{qr:thm:gap} are uniform lower bounds; we have not examined whether their proofs give bounds
+that tend to infinity with the discriminant.
+\item \emph{Higher dimensions and other norms.} The method attaches a constant to a
+field through the relative norm of a quadratic extension. We have not considered
+distances in $\R^3$ or other norm forms.
+\end{enumerate}
+
