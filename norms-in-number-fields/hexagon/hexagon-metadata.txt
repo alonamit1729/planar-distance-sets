@@ -17,8 +17,8 @@ AUTHOR COMMENTS
 PRIMARY SUBJECT
 math.NT — Number Theory
 
-TAGS
-norm Kneser inequality, relative norms, quadratic extensions, CM fields, norms in boxes, Landau-Ramanujan constant, Bernays constant, local norm maps, Brunn-Minkowski inequality, units of relative norm one, Chevalley ambiguous class formula, distinct distances, AI-generated proof
+TAGS (Hexagon limit about 64 characters)
+relative norms, Kneser inequality, CM fields
 
 CROSS-LIST SUBJECTS
 math.CO — Combinatorics
