@@ -3,14 +3,14 @@
 Paper: [`paper/lattice-circles.tex`](paper/lattice-circles.tex), [PDF](paper/lattice-circles.pdf). Author Alon Amit;
 draft of 21 December 2026, not refereed (see its AI Provenance section).
 
-This is the second of the papers split off from *Arithmetic rigidity of planar sets with few distinct distances*
-([Hexagon 2612.04304](https://hexagonmath.org/2612.04304), sources in [`../arithmetic-rigidity/hexagon/`](../arithmetic-rigidity/hexagon)).
-It contains Theorem E of Part II of that paper and its versions in Parts III and IV, made self-contained and
-stated without reference to distances. It does not depend on the companion paper on norms in number fields.
+Its results first appeared in the first version of *Arithmetic rigidity of planar sets with few distinct distances*
+([Hexagon 2612.04304v1](https://hexagonmath.org/2612.04304v1), sources in [`../arithmetic-rigidity/hexagon/`](../arithmetic-rigidity/hexagon)),
+as Theorem E of Part II and its versions in Parts III and IV. Here they are self-contained and stated without
+reference to distances; the rewritten 2612.04304 ([`../arithmetic-rigidity/v3/`](../arithmetic-rigidity/v3)) cites this paper. It does not depend on the companion paper on norms in number fields.
 
 ## Results and where they are checked
 
-| paper | statement | source in 2612.04304 | checks |
+| paper | statement | source in 2612.04304v1 | checks |
 |---|---|---|---|
 | Thm 1.1 | fibre sums over almost all circles, Z[i], off the major arcs | Part II, Thm E | `arithmetic-rigidity/code/D/p6/fibre_sums.py`, `window_check.py`; `R/p7/` |
 | Lemma 2.4 | exponential sums over sifted Gaussian integers | Part II, Lemma R | `arithmetic-rigidity/code/D/p6/rough_sums.py`; `R/phase9/checks.py` |

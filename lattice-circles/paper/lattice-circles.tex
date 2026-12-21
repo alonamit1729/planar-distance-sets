@@ -156,10 +156,10 @@ divisible by $5$ exactly once. For $|\theta|\le K/\sqrt X$ it is close to the Be
 value $J_0(2\pi|\theta|\sqrt n)$. And an exceptional set of radii cannot be avoided,
 since circles with few lattice points carry no cancellation.
 
-The theorem was proved, as a step towards a result on distinct distances in dense
-subsets of the lattice, in \cite{amit-ar}; this paper gives it a self-contained
-treatment, in the generality of the relative norms of any number field that is stable
-under complex conjugation, and in a form that does not refer to distances.
+We treat the theorem in the generality of the relative norms of any number field that
+is stable under complex conjugation, and in a form that does not refer to distances. Its
+application to distinct distances in dense subsets of the lattice is in \cite{amit-ar},
+which uses it.
 
 \subsection{Relation to earlier work}
 
@@ -204,8 +204,7 @@ of $\log X$. The proof below avoids this by taking out of $n$ only a bounded par
 
 Let $K\subset\C$ be a number field with $\conj K=K$ and $K\not\subset\R$; $\tau$ is the
 restriction of complex conjugation, $F=K\cap\R$ its fixed field, $N=N_{K/F}$,
-$N(z)=z\,\tau z$, and $g=[F:\Q]$. Section~\ref{nc:sec:not} recalls the language of
-Part~IV of \cite{amit-ar}: the places of $F$ are \emph{Euclidean}, \emph{Lorentzian} or
+$N(z)=z\,\tau z$, and $g=[F:\Q]$. Section~\ref{nc:sec:not} sets up the language: the places of $F$ are \emph{Euclidean}, \emph{Lorentzian} or
 \emph{complex} according as $K\otimes_FF_\rho$ is $\C$, $\R\times\R$ or $\C\times\C$, with
 numbers $e\ge1$, $l$, $s$; the field is CM exactly when $l=s=0$. For a fractional ideal
 $\fa$ of $K$, radii $R=(R_\sigma)_\sigma$ indexed by the places $\sigma$ of $K$ and the box
@@ -1857,7 +1856,7 @@ the sense of Lemma~\ref{nc:lem:reduced}. The price is the factor
 $\#(\Phi_\nu\cap\sB(3R))/r_*(\nu)$, which is of the order of
 $\prod_\rho(1+\log(9/|t_\rho|))$ and unbounded; it is bounded for types in
 $\fT_9^{\eta_0}$, and the types outside $\fT_9^{\eta_0}$ fill a set of measure
-$O(\eta_0)$. In applications (see \cite{amit-ar}) the sum $S^R_\nu$ arises from a set
+$O(\eta_0)$. In the application in \cite{amit-ar} the sum $S^R_\nu$ arises from a set
 $S\subseteq\sB(R)$ through $\#\{(z,z')\in S^2:N(z-z')=\nu\}=\int|\widehat{1_S}|^2S^R_\nu$;
 the truncation at $3R$ instead of $2R$ leaves room for a smoothing of $1_S$ by a measure
 supported in $\sB(R/2)$.
@@ -2244,8 +2243,8 @@ $\frac1{36}$, $\frac1{12}$, $0$, $0$, $0$.
 \addcontentsline{toc}{section}{AI Provenance}
 
 The results and proofs in this paper were found by Claude Fable~5.2 (Anthropic), working
-in sessions directed by the author, as part of the paper \cite{amit-ar}, where they
-appear as Theorem~E of Part~II and its versions in Parts~III and~IV. This paper was
+in sessions directed by the author, in the work for the first version \cite{amit-ar-v1} of \cite{amit-ar}, where they
+first appeared in a less general form. This paper was
 assembled from that text, made self-contained and edited by Claude Opus~5.5; the
 literature search in Section~\ref{sec:intro} was done in the same way. The numerical
 checks of Section~\ref{sec:num} were written and run by Claude sessions; some were
@@ -2256,12 +2255,15 @@ The deduction of Theorem~\ref{thm:introgeneral} was formalised in Lean~4 with Ma
 \texttt{PartIV.Asm4.theoremE}), from classical results stated as hypotheses (Hecke's
 theorems on $L$-functions of Gr\"ossencharacters and their consequences); the
 statements of these hypotheses were checked against the literature. The formal
-statements follow the text of \cite{amit-ar}, of which this paper is a rearrangement;
-no theorem was changed. The mathematics has not been checked by a human referee.
+statements follow the text of \cite{amit-ar-v1}; no theorem of it was changed here. The mathematics has not been checked by a human referee.
 
 
 \begin{thebibliography}{99}
 \bibitem{amit-ar} A.~Amit, \emph{Arithmetic rigidity of planar sets with few distinct distances}, Hexagon 2612.04304 (2026), \url{https://hexagonmath.org/2612.04304}.
+
+\bibitem{amit-ar-v1} A.~Amit, \emph{Arithmetic rigidity of planar sets with few distinct
+distances}, first version, Hexagon 2612.04304v1, 19 December 2026,
+\url{https://hexagonmath.org/2612.04304v1}.
 
 \bibitem{bdk} N.~L.~Bassily, J.-M.~De~Koninck and I.~K\'atai, \emph{On a theorem of Daboussi related to the set of Gaussian integers}, Math. Pannon. 14 (2003), 267--272.
 
