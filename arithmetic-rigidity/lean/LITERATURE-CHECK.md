@@ -9,7 +9,7 @@ Result: **no mismatch found.** Caveats are listed at the end.
 
 | Lean statement | classical statement and reference (numbering from memory unless S) | status |
 |---|---|---|
-| `PartI.BernaysTheorem` | Bernays 1912; constant C(X^2+XY+Y^2) = 0.6389094054 = (pi/(2 sqrt 3)) c_tri | **S**: Moree–Osburn, arXiv math/0604163, (2.3), Thm 4, P(-3), table in Section 4 |
+| `PartI.BernaysTheorem` | Bernays 1912; constant C(X^2+XY+Y^2) = 0.6389094054 = (pi/(2 sqrt 3)) c_tri | **S**: Moree–Osburn, arXiv math/0604163, (2.3), Thm 4, P(-3), table in Section 4. Second source: Blomer–Granville, Duke Math. J. 135 (2006), p. 261 (Bernays, pp. 91–92 of the thesis: N_f(x) ~ kappa_D x/sqrt(log x) for every form of fundamental discriminant -D) and p. 268 (error term O_D(x/(log x)^{1/2+delta}), kappa_D = a_{1/2} in (1.5)). Putting K = 1/2 in (1.5), (1.6) gives kappa_D = (1/(g sqrt pi)) L(1,chi_{-D})^{1/2} prod_{p divides D} (1-1/p)^{-1/2} prod_{p inert} (1-p^{-2})^{-1/2}; for D = 3 this is kappa^2 = P_3/(2 sqrt 3), exactly the square of the Lean limit; for D = 4 it gives Landau's b^2 = P_4/2 |
 | `PartII.Classical.LandauTheorem` | Landau 1908; Landau–Ramanujan constant 0.7642236536 = (pi/4) c_sq | **S**: Moree–Osburn, Section 2 and table |
 | `PartII.Eis.Classical.LandauTheorem` | same as Bernays for D = -3 | **S** (as above) |
 | `GoelHypothesis` | Goel, Hexagon 2612.04101v1, Thm 6.1 with the finite list of Thm 4.10 | **S**: text in `sources/`; Lean lets the field depend on epsilon (weaker than Goel) |
