@@ -4,10 +4,10 @@ This section says who produced what, so that the reader can judge how much weigh
 paper can bear.
 
 \emph{The mathematics.} The statements, proofs and computations of this paper were
-produced by Claude Fable~5.2, an AI model of Anthropic, in the work for \cite{amit-ar}
+produced by Claude Fable~5.2, an AI model of Anthropic, in the work for the first version \cite{amit-ar-v1} of \cite{amit-ar}
 (18 to 21 December 2026), where most of them appear in a less general form. The
 generalisations made here (Theorem~\ref{cm:thm:NK} and Theorem~\ref{ds:thm:astraB}(a),
-(b) over an arbitrary nonarchimedean local field, where \cite{amit-ar} treats
+(b) over an arbitrary nonarchimedean local field, where \cite{amit-ar-v1} treats
 $F_v=\Q_p$; the norm count for all signatures as the single route to the CM case; the
 upper bounds of Theorem~\ref{nf:thm:diamond}) and the text of this paper were written by
 Claude Opus~5.5, also an AI model of Anthropic, on 21 December 2026. The model is the
@@ -24,11 +24,11 @@ norm maps'' \cite{astra} of ChatGPT-Astra contains the two-set form with the geo
 of Theorem~\ref{cm:thm:NK}, its synchronized induction, the classification of the cases
 of equality in Theorem~\ref{ds:thm:astraB} and the example of the dyadic ramified
 factors; its results are used with credit. A referee report by ChatGPT
-\cite{chatgpt-report} on \cite{amit-ar} proposed the certificate for the constants
+\cite{chatgpt-report} on \cite{amit-ar-v1} proposed the certificate for the constants
 $\ctri$ and $\csq$, the shorter proof of Remark~\ref{qr:rem:shortgap}, and the form of
 Proposition~\ref{nc:prop:geomean}.
 
-\emph{Checks.} The proofs taken from \cite{amit-ar} were read there by further sessions
+\emph{Checks.} The proofs taken from \cite{amit-ar-v1} were read there by further sessions
 of the same model, which had not written the proof in question and derived the
 statements again independently, and were tested numerically
 (Section~\ref{nf:sec:numerics}). The generalisations listed above have been read once,
@@ -36,7 +36,7 @@ by the session that wrote them. Independent sessions of one model can share blin
 spots, so this checking is weaker than a reading by a mathematician. \emph{No human has
 verified the proofs.}
 
-\emph{Formalization in Lean.} The results of \cite{amit-ar} were formalized in Lean~4
+\emph{Formalization in Lean.} The results of \cite{amit-ar-v1} were formalized in Lean~4
 with Mathlib; the files are in the folder \texttt{arithmetic-rigidity/lean} of the
 repository \cite{repo}, whose file \texttt{PARTS-III-IV-STATUS.md} lists what is checked
 and what is assumed. For the results of this paper, the following are machine-checked

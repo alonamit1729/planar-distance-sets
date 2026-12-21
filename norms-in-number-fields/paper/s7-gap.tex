@@ -16,8 +16,9 @@ Landau--Ramanujan constant \cite{landau}. Rigorous enclosures are
 \begin{equation}\label{qr:eq:enclosures}
   0.70449843<\ctri<0.70449847,\qquad 0.97303977<\csq<0.97303983 .
 \end{equation}
-They are certified in integer arithmetic by the script \texttt{anc/constants.py} of
-\cite{amit-ar}, a certificate proposed in the referee report \cite{chatgpt-report}: it
+They are certified in integer arithmetic by the script
+\texttt{arithmetic-rigidity/hexagon/anc/constants.py} of the repository \cite{repo}, a
+certificate proposed in the referee report \cite{chatgpt-report}: it
 bounds the two Euler products over $p\le10^7$ with outward rounding, and the omitted
 factors by $\prod_{j>N}(1-j^{-2})^{-1}=(N+1)/N$.
 
@@ -199,9 +200,9 @@ below $\frac\pi4$ only for discriminants $-3$ and $-4$.
 \end{remark}
 
 \begin{remark}[A shorter proof that $c_K>1$]\label{qr:rem:shortgap}
-For the applications in \cite{amit-ar} only $c_K\ge\csq$ is needed for the CM fields other than
+For the application in \cite{amit-ar} only $c_K\ge\csq$ is needed for the CM fields other than
 $\Q(\sqrt{-3})$ and $\Q(i)$. The following argument, proposed in the
-referee report \cite{chatgpt-report} on \cite{amit-ar}, proves $c_K>1$ for all these fields. It
+referee report \cite{chatgpt-report}, proves $c_K>1$ for all these fields. It
 uses the residue bound of Lemma~\ref{nc:lem:residue} below \textup{(}which rests on
 the monotonicity of the completed zeta function on $[1,\infty)$, item \textup{($\Xi$)}
 of Section~\ref{nc:sub:cited}\textup{)} in place of \textup{(L1)} and \textup{(L2)}, and
