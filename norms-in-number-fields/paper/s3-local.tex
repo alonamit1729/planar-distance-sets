@@ -1,0 +1,465 @@
+\section{The norm Kneser inequality at the finite places}\label{nf:sec:local}
+
+This section is purely local. Its statements hold for every quadratic extension $K/F$
+of number fields, and more generally for products of quadratic \'etale algebras over
+nonarchimedean local fields of characteristic $0$; the hypotheses of
+Section~\ref{nc:sub:setting} on $K\subset\C$ play no part.
+
+\subsection{Local factors}\label{nf:sub:factors}
+
+Let $F_v$ be a nonarchimedean local field of characteristic $0$, with ring of integers
+$\cO_v$, uniformiser $\varpi$, residue field of $q=q_v$ elements, and normalised
+absolute value $|\cdot|_v$, so that $|\varpi|_v=q^{-1}$ and the Haar probability
+measure $\lambda$ of $\cO_v$ satisfies $\lambda(c\,Z)=|c|_v\,\lambda(Z)$ for
+$c\in\cO_v$ and measurable $Z\subseteq\cO_v$. A \emph{local factor} is a triple
+$(\Lambda,N,\nu)$ of one of the following three kinds.
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \emph{Split:} $\Lambda=\cO_v\times\cO_v$ and $N(x,y)=xy$.
+\item \emph{Inert:} $\Lambda$ is the ring of integers of the unramified quadratic
+extension $L$ of $F_v$ and $N$ is the norm to $\cO_v$.
+\item \emph{Ramified:} $\Lambda$ is the ring of integers of a ramified quadratic extension
+$L$ of $F_v$ and $N$ is the norm.
+\end{itemize}
+In each case $\nu$ is the Haar measure $\lambda$ of $\cO_v$ restricted to the closed set
+$N(\Lambda)$ and divided by $\lambda(N(\Lambda))$. The inert and ramified factors are
+called \emph{nonsplit}; in them $\Lambda^1=\{u\in\Lambda^\times:N(u)=1\}$ is the group of
+units of norm $1$. Haar measures of compact groups have mass $1$ and are written
+$|\cdot|$.
+
+If $v$ is a finite prime of $F$, then dividing by $\alpha_v$ (Section~\ref{nf:sub:localnotation})
+identifies $(\fa_v,N,\sn_v)$ with the local factor $(\cO_{K,v},N,\nu)$ of the kind
+given by the splitting of $v$ in $K$, the norm being multiplied by the constant
+$N(\alpha_v)$; the identification preserves the Haar probability measures of $\fa_v$ and
+$\cO_{K,v}$ and maps $\sn_v$ to $\nu$. All statements below are therefore stated for
+local factors and apply to $(\fa_v,N,\sn_v)$ and to the products
+$(\ha_M,N,\sn_M)$.
+
+\begin{lemma}\label{cm:lem:local}
+Let $(\Lambda,N,\nu)$ be a local factor.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\lambda(N(\Lambda))$ equals $1$, $q/(q+1)$, $\frac12$ in the split, inert and
+ramified case.
+\item In the nonsplit cases the image of the Haar measure of $\Lambda$ under $N$ is
+$\nu$. Consequently $\nu(N(Z))=|N^{-1}(N(Z))|\ge|Z|$ for every compact
+$Z\subseteq\Lambda$.
+\item In the split case $\nu=\lambda$, and the image of the Haar measure of $\Lambda$ under
+$N$ has density $(v(t)+1)(1-1/q)$ with respect to $\lambda$ at
+$t\in\cO_v\setminus\{0\}$.
+\item $N(\Lambda)\setminus\{0\}$ is open in $\cO_v$, $\nu(\{0\})=0$, and $\nu$ has full
+support on $N(\Lambda)$: every nonempty relatively open subset of $N(\Lambda)$ has
+positive $\nu$-measure. For every compact open $C\subseteq\Lambda$ the set $N(C)$ is
+compact and relatively open in $N(\Lambda)$.
+\item In the nonsplit cases, for $\delta\in N(\Lambda)\setminus\{0\}$ the fibre
+$N^{-1}(\delta)$ is a single orbit of $\Lambda^1$. In the split case it is the union of
+the $e+1$ orbits $\{(x_1,x_2):x_1x_2=\delta,\ (v(x_1),v(x_2))=(e-i,i)\}$, $0\le i\le e$,
+$e=v(\delta)$, of the group $\{(u,u^{-1}):u\in\cO_v^\times\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Inert case: $\Lambda\setminus\{0\}$ is the disjoint union of the sets
+$\varpi^j\Lambda^\times$, $j\ge0$, and $N(\varpi^ju)=\varpi^{2j}N(u)$. By (LC) the norm
+$\Lambda^\times\to\cO_v^\times$ is a surjective continuous homomorphism of compact groups,
+so it maps Haar measure to Haar measure. Now $|\varpi^j\Lambda^\times|=q^{-2j}(1-q^{-2})$
+and $\lambda(\varpi^{2j}\cO_v^\times)=q^{-2j}(1-q^{-1})$. Summing over $j$ gives
+$\lambda(N(\Lambda))=q/(q+1)$, and
+$\nu(\varpi^{2j}\cO_v^\times)=q^{-2j}(1-q^{-1})(q+1)/q=|\varpi^j\Lambda^\times|$. This proves
+(a) and (b) in the inert case. Ramified case: let $\pi$ be a uniformiser of $\Lambda$.
+Then $N(\pi^ju)=N(\pi)^jN(u)$, $N(\pi)$ is a uniformiser of $F_v$, and
+$N(\Lambda^\times)$ is a subgroup of index $2$ in $\cO_v^\times$, by (LC). The norm maps
+the Haar measure of $\Lambda^\times$ to that of $N(\Lambda^\times)$;
+$|\pi^j\Lambda^\times|=q^{-j}(1-q^{-1})$ and
+$\lambda(N(\pi)^jN(\Lambda^\times))=\frac12q^{-j}(1-q^{-1})$. Hence
+$\lambda(N(\Lambda))=\frac12$ and the image of Haar measure is $\nu$. The consequence in
+(b) is immediate, since $N(Z)$ is compact. Split case: $N$ is onto, and the set
+$\{(x,y):v(x)=a,\ v(y)=b\}$ has Haar measure $(1-1/q)^2q^{-a-b}$ and is mapped onto
+$\varpi^{a+b}\cO_v^\times$ with uniform image; there are $e+1$ pairs $(a,b)$ with
+$a+b=e$, and $\lambda(\varpi^e\cO_v^\times)=q^{-e}(1-1/q)$. This proves (a), (c).
+
+(d) $N(\Lambda)\setminus\{0\}$ is $\cO_v\setminus\{0\}$ in the split case and the union
+of the open sets $N(\pi)^jN(\Lambda^\times)$ ($\pi$ a uniformiser of $\Lambda$) in the
+others, since $N(\Lambda^\times)$ is an open subgroup of $\cO_v^\times$. A nonempty
+relatively open subset of $N(\Lambda)$ contains a point of $N(\Lambda)\setminus\{0\}$,
+hence a nonempty open subset of $\cO_v$, which has positive measure. Let $C$ be compact
+open and $c\in C$. Nonsplit case, $c\ne0$: for $k$ large,
+$c(1+\varpi^k\Lambda)\subseteq C$, and $N(c(1+\varpi^k\Lambda))\supseteq
+N(c)\,(1+\varpi^k\cO_v)^2$, a neighbourhood of $N(c)$ in $\cO_v$, because the squares of
+$1+\varpi^k\cO_v$ form an open subgroup of $\cO_v^\times$. Nonsplit case, $c=0$: $C$
+contains $\varpi^k\Lambda$ for some $k$, and every $y\in N(\Lambda)$ with $v(y)\ge2k$ is
+$N(\lambda)$ with $\lambda\in\varpi^k\Lambda$, because $v(N(\lambda))$ is twice the
+valuation of $\lambda$ in $L$ if $L/F_v$ is unramified and equal to it if $L/F_v$ is
+ramified; so $N(C)$ contains a relative neighbourhood of $0$. Split
+case, $c=(c_1,c_2)$: if $c_1\ne0$, $N(C)\supseteq c_1(c_2+\varpi^k\cO_v)$, an open set
+containing $N(c)$; likewise if $c_2\ne0$; and if $c=0$,
+$N(C)\supseteq N(\varpi^k\cO_v\times\varpi^k\cO_v)=\varpi^{2k}\cO_v$. Compactness of
+$N(C)$ is clear.
+
+(e) In a field two elements of the same norm have the same valuation, so their quotient
+is a unit of norm $1$. The split case is clear.
+\end{proof}
+
+For $\Z_2[i]$ one has $N(\Lambda^\times)=1+4\Z_2$, and for $\Z_3[\omega]$,
+$N(\Lambda^\times)=1+3\Z_3$. Part~(c) is the reason why the inequalities below have
+content: at a split prime the norm map concentrates mass on the norms of high
+valuation, and a set can lie in the cone $\{xy\equiv0\}$.
+
+The global form of (a) is the following description of the local norm images of an
+ideal.
+
+\begin{lemma}\label{nc:lem:localnorms}
+Let $v$ be a finite prime of $F$ and $v(\fn_0)$ the valuation of $\fn_0$ at $v$. The set
+$N(\fa_v)\setminus\{0\}$ is $\fn_{0,v}\setminus\{0\}$ if $v$ splits;
+$\{\delta\in\fn_{0,v}\setminus0:\ v(\delta)-v(\fn_0)\ \text{even}\}$ if $v$ is inert;
+$\{\delta\in\fn_{0,v}\setminus0:\ \eta_v(\delta)=1\}$ if $v$ is ramified. Its Haar
+measure in $\fn_{0,v}$ is $1$, $q_v/(q_v+1)$, $\frac12$ respectively. Moreover
+$v(\fn_0)$ is even at inert $v$, and every $\delta\in\fn_0$ that is a norm from
+$K^\times$ lies in $N(\fa_v)$ for every $v$.
+\end{lemma}
+
+\begin{proof}
+$\fa_v=\alpha_v\cO_{K,v}$ and $\fn_{0,v}=N(\alpha_v)\cO_v$, so it suffices to treat
+$\fa_v=\cO_{K,v}$ and to note $\eta_v(N(\alpha_v))=1$. Split: $N(x_1,x_2)=x_1x_2$.
+Inert: by (LC) the norm maps $\cO_{K,v}^\times$ onto $\cO_v^\times$, and a uniformiser of
+$F_v$ is one of $K_v$, with norm of valuation $2$. Ramified: an element of $K_v^\times$
+is integral if and only if its norm is, so
+$N(\cO_{K,v})\setminus0=N(K_v^\times)\cap\cO_v$, which is $\{\eta_v=1\}$ by (N). The
+measures are Lemma~\ref{cm:lem:local}(a). $v(\fn_0)$ is even at inert $v$ because
+$N_{K/F}\fP=\fp^2$ for the prime $\fP$ above an inert $\fp$. A global norm is a local
+norm at every $v$, and in all three cases
+$N(\fa_v)\setminus\{0\}=N(K_v^\times)\cap\fn_{0,v}$.
+\end{proof}
+
+\subsection{Two sets in one factor}
+
+\begin{lemma}\label{nf:lem:onefactor}
+Let $(\Lambda,N,\nu)$ be a local factor and $X,Y\subseteq\Lambda$ nonempty compact open
+sets. Then
+\[
+\nu\bigl(N(X-Y)\bigr)\ \ge\ \sqrt{|X|\,|Y|}\ \ge\ \min(|X|,|Y|).
+\]
+In the nonsplit cases even $\nu(N(X-Y))\ge\max(|X|,|Y|)$.
+\end{lemma}
+
+\begin{proof}
+Nonsplit cases: $X-Y$ contains a translate of $X$ and one of $Y$, so by
+Lemma~\ref{cm:lem:local}(b), $\nu(N(X-Y))\ge|X-Y|\ge\max(|X|,|Y|)$.
+
+Split case, $\Lambda=\cO_v\times\cO_v$. Let $A,B\subseteq\cO_v$ be the projections of $X$ and $Y$
+to the first coordinate, $\alpha=\lambda(A)$, $\beta=\lambda(B)$, and for $x\in A$ let
+$X_x=\{y:(x,y)\in X\}$; define $Y_x$ likewise. Then $|X|=\int_A\lambda(X_x)\,dx$, so some
+$x\in A$ has $\lambda(X_x)\ge|X|/\alpha$. The set $\{x'\in\cO_v:|x-x'|_v<\beta\}$ is a
+closed ball of radius $q^{-j}<\beta$ for some $j$, so it has measure less than $\beta$
+and does not contain $B$: there is $x'\in B$ with $|x-x'|_v\ge\beta$. Pick $y'\in Y_{x'}$.
+Then
+\[
+  N(X-Y)\ \supseteq\ \{(x-x')(y-y'):\ y\in X_x\}=(x-x')(X_x-y'),
+\]
+a set of measure $|x-x'|_v\,\lambda(X_x)\ge\beta|X|/\alpha$. By symmetry also
+$\nu(N(X-Y))\ge\alpha|Y|/\beta$. The product of the two lower bounds is $|X|\,|Y|$, so
+the larger of them is at least $\sqrt{|X||Y|}$.
+\end{proof}
+
+The bound with $\max(|X|,|Y|)$ is false for split factors: take
+$X=\{xy\equiv0\bmod\varpi\}$ and $Y$ a small neighbourhood of $0$.
+
+\subsection{The inequality}
+
+Let $(\Lambda_i,N_i,\nu_i)$, $1\le i\le m$, be local factors, over local fields $F_{v_i}$
+that need not be distinct or have distinct residue characteristics,
+$G=\prod_i\Lambda_i$ with its Haar probability measure, $N=(N_i)_i$ and
+$\nu=\prod_i\nu_i$. For nonempty compact open $X,Y\subseteq G$ put
+\[
+   \mathsf M(X,Y)=\nu\bigl(N(X-Y)\bigr).
+\]
+
+\begin{theorem}[Norm Kneser inequality]\label{cm:thm:NK}
+For all nonempty compact open sets $X,Y\subseteq G$,
+\[
+  \mathsf M(X,Y)\ =\ \nu\bigl(N(X-Y)\bigr)\ \ge\ \sqrt{|X|\,|Y|} .
+\]
+In particular $\nu(N(X-X))\ge|X|$. For a fractional ideal $\fa$ of $K$, an integer
+$M\ge1$ and a nonempty compact open $X\subseteq\ha_M$: $\sn_M(N(X-X))\ge|X|$.
+\end{theorem}
+
+The one-set inequality and the case with $\min(|X|,|Y|)$ were proved in \cite{amit-ar}
+(Theorem~11.3 there, for imaginary quadratic fields, and Theorem~25.3, for every
+quadratic extension). The form with the geometric mean, and the proof below,
+are due to the note \cite{astra} of ChatGPT-Astra (Section~\ref{nf:sec:provenance}).
+
+\begin{proof}
+By induction on $m$; the case $m=1$ is Lemma~\ref{nf:lem:onefactor}. Let $m\ge2$ and
+write $G=G_1\times G_2$, where $G_2=\Lambda_m$ and $G_1$ is the product of the other
+factors, with norms $N^{(1)}$, $N^{(2)}$ and measures $\nu^{(1)}$, $\nu^{(2)}$; the
+inequality holds on $G_1$ by induction and on $G_2$ by Lemma~\ref{nf:lem:onefactor}.
+
+The sets $X$, $Y$ are finite unions of cosets of an open subgroup of the form
+$L_1\times L_2$. For $x\in G_1$ let $X_x=\{y\in G_2:(x,y)\in X\}$ and $a(x)=|X_x|$, and
+define $Y_x$ and $b(x)=|Y_x|$ likewise; $a$ and $b$ are constant on the cosets of
+$L_1$ and take finitely many values. For $t,s\ge0$ let
+\[
+  E_t=\{a>t\},\quad F_s=\{b>s\},\quad u(t)=|E_t|,\quad v(s)=|F_s|,\qquad
+  A=|X|=\int_0^\infty u,\quad B=|Y|=\int_0^\infty v .
+\]
+The sets $E_t$, $F_s$ are compact open; $u$ and $v$ are nonincreasing step functions,
+positive on $[0,\max a)$ and $[0,\max b)$. The functions $t\mapsto\int_0^tu$ and
+$s\mapsto\int_0^sv$ are continuous, piecewise linear and strictly increasing on these
+intervals, so for $0<r<1$ there are unique $t(r)\in(0,\max a)$, $s(r)\in(0,\max b)$ with
+\[
+   \int_0^{t(r)}u=rA,\qquad\int_0^{s(r)}v=rB ;
+\]
+$t$ and $s$ are continuous, increasing and piecewise linear, with $t'(r)=A/u(t(r))$ and
+$s'(r)=B/v(s(r))$ except at finitely many $r$.
+
+For $z$ in the target of $N^{(1)}$ let $h(z)$ be the $\nu^{(2)}$-measure of the section
+of $N(X-Y)$ over $z$. If $z=N^{(1)}(x-x')$ with $x\in E_t$, $x'\in F_s$, then the
+section contains $N^{(2)}(X_x-Y_{x'})$, whose measure is at least
+$\sqrt{a(x)b(x')}>\sqrt{ts}$ by the inequality on $G_2$. Hence, by the inequality on
+$G_1$,
+\begin{equation}\label{nf:eq:synch}
+  \nu^{(1)}\{h>\sqrt{ts}\}\ \ge\ \nu^{(1)}\bigl(N^{(1)}(E_t-F_s)\bigr)\ \ge\
+  \sqrt{u(t)\,v(s)}\qquad(0\le t<\max a,\ 0\le s<\max b).
+\end{equation}
+Let $\phi(r)=\sqrt{t(r)s(r)}$, a continuous increasing function on $(0,1)$ with
+$\phi(0+)=0$, which is absolutely continuous on every compact subinterval. By Fubini's
+theorem and the layer cake formula, and the substitution $\lambda=\phi(r)$,
+\[
+  \mathsf M(X,Y)=\int h\,d\nu^{(1)}=\int_0^\infty\nu^{(1)}\{h>\lambda\}\,d\lambda
+  \ \ge\ \int_0^1\nu^{(1)}\{h>\phi(r)\}\,\phi'(r)\,dr
+  \ \ge\ \int_0^1\sqrt{u(t(r))\,v(s(r))}\;\phi'(r)\,dr .
+\]
+By the inequality between the arithmetic and the geometric mean,
+\[
+   \phi'=\frac{t's+ts'}{2\sqrt{ts}}\ \ge\ \sqrt{t's'}
+   =\sqrt{\frac{AB}{u(t)\,v(s)}}
+\]
+almost everywhere, so the integrand is at least $\sqrt{AB}$, and
+$\mathsf M(X,Y)\ge\sqrt{AB}$. The last sentence of the theorem is the case of the
+factors $(\fa_v,N,\sn_v)$, $v\mid M$.
+\end{proof}
+
+The synchronisation of the two thresholds $t(r)$, $s(r)$, so that each has swept the same
+proportion of its set, is what allows two different sets. For one set ($Y=X$) one may take
+$t=s$, and the proof becomes the induction of \cite[Theorem~11.3]{amit-ar}.
+
+\begin{corollary}\label{ds:cor:NK}
+Let $\fa$ be a fractional ideal of $K$, $M\ge1$, and $A\subseteq\fa/M\fa$ nonempty. Let
+$\tilde A\subseteq\ha_M$ be the preimage of $A$ and $\mu_M(B)=\sn_M(N(\tilde B))$ for
+$B\subseteq\fa/M\fa$. Then $\mu_M(A-A)\ge|A|/[\fa:M\fa]$.
+\end{corollary}
+
+\begin{proof}
+$\tilde A$ is compact open of Haar measure $|A|/[\fa:M\fa]$, and
+$\tilde A-\tilde A$ is the preimage of $A-A$.
+\end{proof}
+
+In words: among the unions of residue classes modulo $M$, the cosets of ideals lose no
+more norms than they lose points. The measure $\sn_M$ is the right one because the
+relative norms of the elements of $\fa$ are equidistributed with respect to it
+(Theorem~\ref{nc:thm:EQ}). For example, in $\Z[i]$ the sublattice $\Z+2i\Z$ (index $2$)
+has $\mu_2(A-A)=\frac34$, so it loses half as many norms as points, while the ideal
+$(1+i)$ has $\mu_2=\frac12$.
+
+\subsection{The cases of equality}\label{nf:sub:equality}
+
+Write $G=G_0\times G_{\mathrm s}$, where $G_0$ is the product of the nonsplit factors and
+$G_{\mathrm s}$ the product of the split factors (an empty product is a point), and let
+$N_0$ be the norm map of $G_0$. An open subgroup $H\subseteq G_0$ is \emph{saturated} if
+$H=N_0^{-1}(N_0(H))$. An \emph{open ideal} of $G_{\mathrm s}$ is a product, over the
+split factors $\cO_v\times\cO_v$, of ideals $\varpi^a\cO_v\times\varpi^b\cO_v$.
+
+\begin{theorem}[Equality, after ChatGPT-Astra]\label{ds:thm:astraB}
+Let $X\subseteq G$ be nonempty and compact open.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\nu(N(X-X))=|X|$ if and only if $X$ is a translate of $H\times I$, where $H$ is a
+saturated open subgroup of $G_0$ and $I$ is an open ideal of $G_{\mathrm s}$.
+\item An open subgroup of one nonsplit factor $\Lambda$ is saturated if and only if it
+is a module over the closed $\Z_p$-subalgebra $R_\Lambda$ of $\Lambda$ generated by
+$\Lambda^1$ \textup{(}$p$ the residue characteristic\textup{)}. If the nonsplit
+factors lie over pairwise distinct rational primes, the saturated open subgroups of
+$G_0$ are the products $\prod_iH_i$ of saturated open subgroups of the factors.
+\item Let $F_v=\Q_p$. Then $R_\Lambda=\Lambda$ for every inert factor, for every ramified
+factor with $p$ odd, and for $\Lambda=\Z_2[\sqrt d]$ with $d\equiv3\bmod4$. In the
+remaining case $\Lambda=\Z_2[\sqrt d]$ with $d$ even, $R_\Lambda=\Z_2+2\Lambda$ has index
+$2$, and the saturated open subgroups of $\Lambda$ are the sets $xR_\Lambda$ and
+$x\Lambda$ with $x\ne0$; the sets $xR_\Lambda$ are not ideals.
+\end{enumerate}
+\end{theorem}
+
+So for the ring of integers of an imaginary quadratic field and residue classes modulo
+$m$ (Corollary~\ref{ds:cor:NK} with $F=\Q$), equality holds for every coset of an ideal,
+and for $\Z[i]$ and $\Z[\omega]$ only for these; in $\Z[\sqrt{-2}]$ it also holds for
+the order $\Z[2\sqrt{-2}]=\Z+2\sqrt{-2}\,\Z$, which is not an ideal ($A=\{0,1\}$ modulo
+$2$). In a split factor equality forces an ideal; in a nonsplit factor it forces the
+weaker property of saturation, and the difference appears only at dyadic ramified
+primes (over $\Q_2$). The equality statement concerns one set. For two sets, equality
+in Theorem~\ref{cm:thm:NK} occurs for other pairs: in $\Z_2\times\Z_2$ with
+$N(x,y)=xy$ the sets $X=\{x\equiv y\bmod2\}$ and $Y=\{x\not\equiv y\bmod2\}$ have
+measure $\frac12$ and $N(X-Y)=2\Z_2$ \cite{astra}.
+
+The theorem, its proof below and the examples are due to \cite{astra}, which treats
+$F_v=\Q_p$; we follow it, supplying details, and we extend part~(a) to arbitrary local
+fields. In a split factor over a field $F_v\ne\Q_p$ one more step is needed, because an
+open additive subgroup of $\cO_v$ need not be an ideal (Step~2 below).
+
+\begin{proof}
+\emph{Step 0: the converse.} If $X=c+H\times I$, then $X-X=H\times I$ and
+$N(X-X)=N_0(H)\times N_{\mathrm s}(I)$. By Lemma~\ref{cm:lem:local}(b) and saturation,
+$\nu(N_0(H))=|N_0^{-1}(N_0(H))|=|H|$. For a split factor and
+$I_v=\varpi^a\cO_v\times\varpi^b\cO_v$, $N(I_v)=\varpi^{a+b}\cO_v$ has measure
+$q^{-a-b}=|I_v|$. So $\nu(N(X-X))=|X|$.
+
+\emph{Step 1: the nonsplit block alone} ($G=G_0$). By Lemma~\ref{cm:lem:local}(b),
+$\nu(N(X-X))=|N^{-1}(N(X-X))|\ge|X-X|\ge|X|$. If equality holds, then for every
+$x_0\in X$ the compact open set $X-x_0\subseteq X-X$ has the same measure as $X-X$, so
+$X-x_0=X-X$ (a nonempty open set has positive measure). Hence $H:=X-X$ satisfies
+$H-H=(X-x_0)-(X-x_0)=H$ and contains $0$: it is an open subgroup, and $X=x_0+H$.
+Moreover $|N^{-1}(N(H))|=|H|$. The set $N^{-1}(N(H))$ contains $H$, and it is open: by
+Lemma~\ref{cm:lem:local}(e) it is the union of the sets $uH$ over the tuples $u$ of
+units of norm $1$ of the factors (each factor is a domain, and the fibre over a tuple
+with a zero coordinate is handled coordinatewise). So $N^{-1}(N(H))=H$: $H$ is
+saturated. No hypothesis on the primes is used.
+
+\emph{Step 2: one split factor} ($G=\cO_v\times\cO_v$). Suppose $\nu(N(X-X))=|X|$. Let
+$A$ be the projection of $X$ to the first coordinate and $d=\max\{|x-x'|_v:x,x'\in A\}$;
+$A$ is open, so $d>0$, and $A$ lies in a closed ball $D$ of radius $d$, which has measure
+$d$. Every $x\in A$ has a point $x'\in A$ with $|x-x'|_v=d$: if $|a-b|_v=d$ with
+$a,b\in A$, then $\max(|x-a|_v,|x-b|_v)\ge d$. For such $x'$ and $y'\in X_{x'}$,
+$N(X-X)\supseteq(x-x')(X_x-y')$, of measure $d\,\lambda(X_x)$. So
+$d\,\lambda(X_x)\le|X|$ for every $x\in A$, and
+\[
+   |X|=\int_A\lambda(X_x)\,dx\ \le\ \lambda(A)\,\frac{|X|}d\ \le\ |X| .
+\]
+Hence $\lambda(A)=d$, so $A=D$ ($A$ is open in $D$, $D\setminus A$ is open, and a nonempty
+open set has positive measure), and $\lambda(X_x)=|X|/d=:b$ for almost every, hence (by
+local constancy) every, $x\in A$.
+
+Let $x,x'\in A$ with $|x-x'|_v=d$. The set $(x-x')(X_x-X_{x'})$ is compact, open,
+contained in $N(X-X)$, and has measure $d\,\lambda(X_x-X_{x'})\ge db=|X|=\nu(N(X-X))$. By
+Lemma~\ref{cm:lem:local}(d) the set $N(X-X)$ is compact and open in $\cO_v$, so
+$(x-x')(X_x-X_{x'})=N(X-X)$ and $\lambda(X_x-X_{x'})=b$. Since $0\in N(X-X)$, also
+$0\in X_x-X_{x'}$. Two compact open sets $P,Q\subseteq\cO_v$ of measure $b$ with
+$\lambda(P-Q)=b$ are cosets of one open subgroup: $P-q\subseteq P-Q$ has the same measure
+for every $q\in Q$, so $P-q=P-Q$ for all $q$, and $P$ is invariant under translation by
+$Q-Q$; the stabiliser $J=\{c:P+c=P\}$ is an open subgroup containing $Q-Q$, $P$ is a
+union of cosets of $J$, so $\lambda(J)\le b$; and $Q\subseteq q+J$ with $\lambda(Q)=b$,
+so $Q=q+J$, $\lambda(J)=b$, and $P$ is a single coset of $J$. As $P\cap Q\ne\emptyset$
+here, $X_x=X_{x'}$. If $x,x''\in A$ with $|x-x''|_v<d$, choose $x'\in D=A$ with
+$|x-x'|_v=d$; then $|x''-x'|_v=d$, and $X_x=X_{x'}=X_{x''}$. So all sections equal one
+coset $y_0+J$, and $X=D\times(y_0+J)$, with $D-D=\varpi^m\cO_v$, $d=q^{-m}$.
+
+Finally $N(X-X)=\{cj:\ c\in\varpi^m\cO_v,\ j\in J\}$ contains $\varpi^mJ$, which has
+measure $d\,\lambda(J)=|X|$. The difference is open (it is a union of the open sets
+$cJ$, $c\ne0$, minus $\varpi^mJ$, the point $0$ lying in $\varpi^mJ$) and null, hence
+empty. So $\varpi^m uJ\subseteq\varpi^mJ$ for every unit $u$: $J$ is stable under
+multiplication by $\cO_v^\times$. Every element of $\cO_v$ is a sum of at most two
+units ($x=(x-1)+1$, and $x-1$ is a unit when $x$ is not), so $J$ is an $\cO_v$-module,
+that is, an ideal $\varpi^{m'}\cO_v$, and $X$ is a translate of
+$\varpi^m\cO_v\times\varpi^{m'}\cO_v$.
+
+\emph{Step 3: cross inequality for ideal cosets of the split block.} Let $U,V$ be cosets
+of open ideals of $G_{\mathrm s}$. We claim $\mathsf M(U,V)\ge\sqrt{|U||V|}$, with
+equality only if $U=V$. Both sides are products over the split factors, so it suffices
+to treat one factor, $U=u+\varpi^a\cO_v\times\varpi^b\cO_v$,
+$V=u'+\varpi^{a'}\cO_v\times\varpi^{b'}\cO_v$. Put $\alpha=\min(a,a')$,
+$\beta=\min(b,b')$; then $U-V=(c_1+\varpi^\alpha\cO_v)\times(c_2+\varpi^\beta\cO_v)$ with
+$c=u-u'$. If $c_1\in\varpi^\alpha\cO_v$, the first coset contains an element of absolute
+value $q^{-\alpha}$; otherwise all its elements have absolute value $|c_1|_v>q^{-\alpha}$.
+Fixing such a first coordinate gives $\mathsf M(U,V)\ge q^{-\alpha}q^{-\beta}$, with strict
+inequality if $c_1\notin\varpi^\alpha\cO_v$, and symmetrically for the second coordinate.
+Since $q^{-\alpha-\beta}\ge\sqrt{q^{-a-b}q^{-a'-b'}}=\sqrt{|U||V|}$ with equality only if
+$a=a'$ and $b=b'$, equality forces $a=a'$, $b=b'$ and $c\in\varpi^a\cO_v\times\varpi^b\cO_v$,
+that is, $U=V$.
+
+\emph{Step 4: adding an outer block.} Let $G=G_1\times G_2$, where the equality sets of
+$G_1$ are known to be cosets of open subgroups, and $G_2$ is a product of split factors
+whose equality sets are cosets of open ideals, so that Step~3 applies in $G_2$; the
+inequality of Theorem~\ref{cm:thm:NK} holds in both. We show that if
+$\nu(N(X-X))=|X|$, then $X=E\times P$ with $E$ an equality set of $G_1$ and $P$ a coset
+of an open ideal of $G_2$. With $a(x)=|X_x|$, $E_t=\{a>t\}$ and $h$ as in the proof of
+Theorem~\ref{cm:thm:NK} (now with $Y=X$), for $z=N^{(1)}(x-x')$, $x,x'\in E_t$, the
+section of $N(X-X)$ over $z$ contains $N^{(2)}(X_x-X_{x'})$, of measure
+$>t$; so $\nu^{(1)}\{h>t\}\ge\nu^{(1)}(N^{(1)}(E_t-E_t))\ge|E_t|$, and
+\[
+   |X|=\nu(N(X-X))=\int_0^\infty\nu^{(1)}\{h>t\}\,dt\ \ge\ \int_0^\infty|E_t|\,dt=|X| .
+\]
+So $\nu^{(1)}(N^{(1)}(E_t-E_t))=|E_t|$ for almost every $t$, and since $E_t$ is constant
+on the intervals between consecutive values of $a$, for every $t\in[0,\max a)$. In
+particular $E=E_0=\{a>0\}$ is an equality set of $G_1$, a coset of an open subgroup.
+Let $b=\min_Ea$ and $B=\max a$, and suppose $b<B$. Pick $y\in\{a=B\}$. Since $E$ is a
+coset and $y\in E$, every $z\in N^{(1)}(E-E)$ is $N^{(1)}(x-y)$ for some $x\in E$, so
+$h(z)\ge\sqrt{a(x)B}\ge\sqrt{bB}$. For $b<t<\sqrt{bB}$ this gives
+$\nu^{(1)}\{h>t\}\ge\nu^{(1)}(N^{(1)}(E-E))=|E|>|E_t|$, because $E\setminus E_t=\{a=b\}$
+is a nonempty open set; this contradicts the equality for almost every $t$. So $a=b$
+on $E$, and $h\ge b$ on $N^{(1)}(E-E)$, whence
+$|X|=\int h\,d\nu^{(1)}\ge b\,|E|=|X|$: $h=b$ almost everywhere on $N^{(1)}(E-E)$.
+
+The function $h$ is constant on the cells of a finite partition of the target into
+relatively open sets: if $X=\bigcup_iC_i\times P_i$ with cosets $C_i$ of an open
+subgroup of $G_1$, then $N(X-X)=\bigcup_{i,j}N^{(1)}(C_i-C_j)\times N^{(2)}(P_i-P_j)$, and
+$h(z)$ depends only on the set of pairs $(i,j)$ with $z\in N^{(1)}(C_i-C_j)$; these sets
+are relatively open and closed in the support of $\nu^{(1)}$ by
+Lemma~\ref{cm:lem:local}(d), and nonempty relatively open sets have positive measure.
+Hence $h=b$ everywhere on $N^{(1)}(E-E)$. For $x,x'\in E$ this gives
+$\nu^{(2)}(N^{(2)}(X_x-X_{x'}))\le b=\sqrt{|X_x||X_{x'}|}$, so equality holds in
+Theorem~\ref{cm:thm:NK} for the pair $(X_x,X_{x'})$. Taking $x=x'$, each $X_x$ is an
+equality set of $G_2$, a coset of an open ideal; by Step~3 all $X_x$, $x\in E$,
+coincide. So $X=E\times P$.
+
+\emph{Assembly.} Build $G_{\mathrm s}$ one split factor at a time, each new factor being
+the outer block $G_1$ of Step~4 (classified by Step~2) and the product of the previous
+ones the inner block $G_2$; this classifies the equality sets of $G_{\mathrm s}$ as the
+cosets of open ideals. Then take $G_1=G_0$ (classified by Step~1) and
+$G_2=G_{\mathrm s}$. This proves (a).
+
+(b) If $H$ is saturated and $u\in\Lambda^1$, then $N(uh)=N(h)$, so $uH\subseteq H$; and
+$H$ is closed, hence a $\Z_p$-module; so $H$ is an $R_\Lambda$-module. Conversely, if
+$H$ is an $R_\Lambda$-module and $N(\lambda)=N(h)$ with $h\in H$, then $\lambda=uh$ with
+$u\in\Lambda^1$ (Lemma~\ref{cm:lem:local}(e); trivially if $h=0$), so $\lambda\in H$. If
+the nonsplit factors lie over distinct rational primes $p_i$, an open subgroup $H$
+contains $\prod_ip_i^n\Lambda_i$ for some $n$, and $G_0/\prod_ip_i^n\Lambda_i$ is a finite
+abelian group whose primary components are the $\Lambda_i/p_i^n\Lambda_i$; every subgroup
+of it is the product of its primary components. So $H=\prod_iH_i$, and
+$N_0^{-1}(N_0(H))=\prod_iN_i^{-1}(N_i(H_i))$.
+
+(c) Inert, $F_v=\Q_p$: the elements of norm $1$ of $\mathbb F_{p^2}^\times$ form a cyclic
+group of order $p+1$, and a generator $\bar\zeta$ does not lie in $\mathbb F_p$ (for
+$p=2$ it has order $3$). Its Teichm\"uller lift $\zeta$ is a root of unity of order
+$p+1$ prime to $p$; the Frobenius acts as $\zeta\mapsto\zeta^p$, so
+$N(\zeta)=\zeta^{p+1}=1$, and $\Z_p[\zeta]=\Lambda$ by Nakayama's lemma. Ramified, $p$
+odd: $\Lambda=\Z_p[\sqrt d]$ with $v_p(d)=1$, and $1+d$ is a square $a^2$ in $\Z_p$, so
+$a+\sqrt d$ has norm $1$ and generates $\Lambda$. Dyadic, $d\equiv3\bmod 8$: take $a=2$,
+$b^2=3/d\equiv1\bmod8$; $d\equiv7\bmod8$: take $a=0$, $b^2=-1/d\equiv1\bmod8$; in both
+cases $b\in\Z_2^\times$, $a+b\sqrt d$ has norm $a^2-db^2=1$ and generates $\Lambda$. Dyadic,
+$d=2d'$ with $d'$ odd: if $a^2-db^2=1$ with $b$ odd then $a^2=1+2d'b^2\equiv3\bmod4$,
+impossible; so $\Lambda^1\subseteq\Z_2+2\sqrt d\,\Z_2=\Z_2+2\Lambda$, and $b=2$,
+$a^2=1+4d\equiv1\bmod8$ is solvable, so $R_\Lambda=\Z_2+2\Lambda$. If $H$ is a saturated
+open subgroup and $x\in H$ has minimal valuation, then $x^{-1}H$ is an
+$R_\Lambda$-module with $1\in x^{-1}H\subseteq\Lambda$, so $R_\Lambda\subseteq
+x^{-1}H\subseteq\Lambda$, and $H\in\{xR_\Lambda,x\Lambda\}$. The set $xR_\Lambda$ is an
+$R_\Lambda$-module, hence saturated, and it is not $\Lambda$-stable.
+\end{proof}
+
+\begin{remark}[Repeated primes]\label{ds:rem:repeated}
+The hypothesis in the second sentence of (b) cannot be dropped. Let
+$G=\Z_2[i]\times\Z_2[i]$ and $H=\{(x,y):x\equiv y\bmod(1+i)\}$, a subgroup of index $2$.
+The norm of an element of $\Z_2[i]$ is odd exactly when the element is a unit, so $H$ is
+the set of pairs whose two norms have the same parity; hence $H=N^{-1}(N(H))$ and
+$\nu(N(H))=|H|=\frac12$. Each factor has $R_\Lambda=\Lambda$, but $H$ is not a product:
+$(1,1)\in H$ and $(1,0)\notin H$. Such products arise from $\ha_M$ when two primes of
+$F$ above the same rational prime are inert or ramified in $K$; in particular they do
+not arise for $F=\Q$. The same example (from \cite{astra}) shows that for two different
+residue classes of a nonsplit block there is no strict cross inequality: in $\Z_2[i]$
+the two classes modulo $1+i$ have cross norm image of measure $\frac12$, and each has
+measure $\frac12$. This is why the nonsplit block is added last in the assembly.
+\end{remark}
+
+\begin{remark}[Fields other than $\Q_p$]
+For a nonsplit factor over a local field $F_v\ne\Q_p$ the ring $R_\Lambda$ is generated
+over $\Z_p$, not over $\cO_v$, and it can be smaller than $\Lambda$ also when $v$ is not
+dyadic; saturated open subgroups need not then be ideals or $\cO_v$-modules. If one
+restricts to $\cO_v$-submodules, the saturated ones are the modules over the
+$\cO_v$-algebra generated by $\Lambda^1$, which is $\Lambda$ when $v$ is inert (the
+Teichm\"uller lift of an element of order $q_v+1$ generates the residue extension) or
+ramified with $q_v$ odd (as above, with $d$ a uniformiser times a unit). We do not
+pursue the classification further.
+\end{remark}

@@ -1,0 +1,900 @@
+\section{The gap}\label{nf:sec:gap}
+
+By Theorems~\ref{qr:thm:B} and \ref{nf:thm:diamond}, the number $\kappa_K$ measures how
+few relative norms the differences of a box can have. This section shows that two
+fields stand apart. Define
+\begin{equation}\label{qr:eq:twoconstants}
+  \ctri=\frac{2\sqrt3}{\pi}\,C_3,\qquad
+  \csq=\frac4\pi\,b,
+\end{equation}
+where
+$C_3=2^{-1/2}3^{-1/4}\prod_{p\equiv2\,(3)}(1-p^{-2})^{-1/2}=0.638909\ldots$ is the
+constant in Bernays's theorem \cite{bernays} that the number of integers up to $x$ of the
+form $u^2+uv+v^2$ is $(C_3+o(1))\,x/\sqrt{\log x}$, and
+$b=2^{-1/2}\prod_{p\equiv3\,(4)}(1-p^{-2})^{-1/2}=0.764223\ldots$ is the
+Landau--Ramanujan constant \cite{landau}. Rigorous enclosures are
+\begin{equation}\label{qr:eq:enclosures}
+  0.70449843<\ctri<0.70449847,\qquad 0.97303977<\csq<0.97303983 .
+\end{equation}
+They are certified in integer arithmetic by the script \texttt{anc/constants.py} of
+\cite{amit-ar}, a certificate proposed in the referee report \cite{chatgpt-report}: it
+bounds the two Euler products over $p\le10^7$ with outward rounding, and the omitted
+factors by $\prod_{j>N}(1-j^{-2})^{-1}=(N+1)/N$.
+
+\begin{theorem}[The gap]\label{qr:thm:gap}
+Let $K\subset\C$ be a number field that is stable under complex conjugation and not
+real.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $\kappa_{\Q(\sqrt{-3})}=\ctri=0.70449\ldots$ and $\kappa_{\Q(i)}=\csq=0.97303\ldots$\,.
+\item If $K$ is a CM field other than $\Q(\sqrt{-3})$ and $\Q(i)$, then
+$\kappa_K=c_K\ge1.066$.
+\item If $K$ is not a CM field, then $\kappa_K^2\ge1.307$, so $\kappa_K>1.143$.
+\end{enumerate}
+In particular $\ctri\le\kappa_K$ for every $K$, with equality only for
+$K=\Q(\sqrt{-3})$, and $\kappa_K>1>\csq$ for every $K$ other than $\Q(\sqrt{-3})$ and
+$\Q(i)$.
+\end{theorem}
+
+\begin{proof}
+(a) For $K=\Q(\sqrt{-3})$: $F=\Q$, $e=1$, $d_F=1$, $\rho_F=1$, $N\fd=3$, $r=1$,
+$L(1,\chi)=\pi/(3\sqrt3)$, and $E=\frac32\prod_{p\equiv2\,(3)}(1-p^{-2})^{-1}$. By
+\eqref{nc:eq:mK},
+$\kappa_K=\frac2\pi\sqrt3\,\sqrt{E/(3\sqrt3)}=\frac{2\sqrt3}{\pi}\cdot
+2^{-1/2}3^{-1/4}\prod_{p\equiv2\,(3)}(1-p^{-2})^{-1/2}$. For $K=\Q(i)$: $N\fd=4$, $r=1$,
+$L(1,\chi)=\pi/4$, $E=2\prod_{p\equiv3\,(4)}(1-p^{-2})^{-1}$, and
+$\kappa_K=\frac2\pi\cdot2\cdot\sqrt{E/4}=\frac4\pi\cdot2^{-1/2}\prod_{p\equiv3\,(4)}
+(1-p^{-2})^{-1/2}$. (b) is Theorem~\ref{qr:thm:C} below, and (c) is
+Theorem~\ref{nc:thm:kappa} below.
+\end{proof}
+
+Together with Theorem~\ref{nf:thm:dense} of \cite{amit-ar}, the theorem says: the
+asymptotically least number of relative norms of differences, among dense subsets of
+boxes in all fields $K$, is attained by $\Z[\omega]$, $\omega=e(1/3)$, then by $\Z[i]$, and every
+other field is above $1$. For CM fields the theorem gives this ranking for the boxes
+themselves, by Theorem~\ref{qr:thm:B}, without Theorem~\ref{nf:thm:dense}.
+
+\subsection{CM fields}\label{nf:sub:gapCM}
+
+\begin{theorem}[Only two CM fields have $c_K<1$]\label{qr:thm:C}
+Let $K$ be a CM field of degree $2g$ other than $\Q(\sqrt{-3})$ and $\Q(i)$. Then
+$c_K\ge1.066$. More precisely $c_K\ge1.118$ if $g=1$, $c_K\ge1.089$ if $g=2$,
+$c_K\ge1.066$ if $g=3$, $c_K\ge1.19$ if $g\ge4$; for $g\ge2$,
+\[
+   c_K^2\ \ge\ \frac{3\sqrt3}{4\pi}\cdot\frac{(8/\pi)^g}{w_K};
+\]
+and $c_K\ge0.227\,(8/\pi)^{g/2}/g\to\infty$ as $g\to\infty$.
+\end{theorem}
+
+For $g=1$, $c_K^2=4^{1-r}(8/\pi^2)\sqrt{|d_K|}\,h_KE/w_K$. The factor $1/w_K$ is the
+reason why $\Q(\sqrt{-3})$ ($w_K=6$) and $\Q(i)$ ($w_K=4$) win. For $g=1$ the constant,
+the ranking of the fields and the fact that only these two have $c_K<1$ are due to
+Moree and Osburn \cite{moree-osburn}, also for non-maximal orders.
+
+\subsection{Proof of Theorem~\ref{qr:thm:C}}\label{qr:sub:proofC}
+
+In this subsection $K$ is a CM field of degree $2g$, so $e=g$ and $l=s=0$, $d_F>0$, and $c_K=\kappa_K=m_K$. Let $w=w_K$ be the number of roots of unity of $K$, $h^-=h_K/h_F$,
+$Q=[\cO_K^\times:\mu_KU]\in\{1,2\}$ the Hasse unit index, and $R_F$, $R_K$ the regulators.
+
+\begin{lemma}[Class number form]\label{qr:lem:51}
+\begin{gather*}
+  c_K^2=\frac{T'(K)}{Q\,w}\cdot\frac1\pi\Big(\frac8\pi\Big)^g\cdot
+  \frac{\sqrt{d_F}}{\rho_F}\cdot E_{\mathrm{in}},\\
+  T'(K)=4^{1-r}\,h^-\prod_{\fp\in\Ram}\frac{\sqrt{N\fd_\fp}}{1-N\fp^{-1}},\qquad
+  E_{\mathrm{in}}=\prod_{\fp\ \mathrm{inert}}\frac1{1-N\fp^{-2}}\ \ge1,
+\end{gather*}
+where $\fd_\fp$ is the $\fp$-part of $\fd$.
+\end{lemma}
+\begin{proof}
+By definition $c_K^2=4^{1-r}(2/\pi)^{2g}d_F\,N\fd\,L(1,\chi)E/(\pi\rho_F)$, and
+$L(1,\chi)=\rho_K/\rho_F$ with
+\[
+  \rho_K=\frac{(2\pi)^gh_KR_K}{w\sqrt{|d_K|}},\qquad
+  \rho_F=\frac{2^{g-1}h_FR_F}{\sqrt{d_F}},\qquad
+  \frac{R_K}{R_F}=\frac{2^{g-1}}Q,\qquad |d_K|=d_F^2\,N\fd,
+\]
+so $L(1,\chi)=(2\pi)^gh^-/(Qw\sqrt{d_F\,N\fd})$. Substituting,
+\[
+  c_K^2=4^{1-r}h^-\sqrt{N\fd}\,E\cdot\frac{2\,(4/\pi)^g\,d_F}{\pi\,Q\,w\,h_FR_F},
+\]
+and $d_F/(h_FR_F)=2^{g-1}\sqrt{d_F}/\rho_F$.
+\end{proof}
+
+As a numerical check, the identity was verified to $10^{-9}$ on $7444$ CM fields
+($3546$ quartic, $3898$ sextic).
+
+\begin{lemma}[Genus bound]\label{qr:lem:52}
+$h^-\ge2^{r-1}$. Consequently $T'(K)\ge4$ if $r=0$, and
+$T'(K)\ge2\prod_{\fp\in\Ram}t'(\fp)$ if $r\ge1$, where
+\[
+  t'(\fp)=\frac{\sqrt{N\fd_\fp}}{2(1-N\fp^{-1})}\ \ge\
+  \begin{cases}\dfrac{N\fp^{3/2}}{2(N\fp-1)}\ \ge\ \dfrac{3\sqrt3}4=1.2990,&\fp\nmid2,\\[8pt]
+  \dfrac{N\fp^2}{2(N\fp-1)}\ \ge\ 2,&\fp\mid2 .\end{cases}
+\]
+So $T'(K)\ge\frac{3\sqrt3}2=2.598$ always, and $T'(K)\ge4$ if no odd prime ramifies in
+$K/F$.
+\end{lemma}
+\begin{proof}
+In (Ch) for $K/F$: $\prod_ve_v=2^{r+g}$, since $r$ finite primes and all $g$ real places
+ramify; $[K:F]=2$; and $[U:U\cap N(K^\times)]\le[U:U^2]=2^g$. So
+$h_K\ge|\mathrm{Cl}_K^\tau|\ge h_F\,2^{r-1}$. For the values: an odd ramified prime is
+tamely ramified, so $\fd_\fp=\fp$, and $N^{3/2}/(2(N-1))$ is increasing for $N\ge3$
+(values $1.299$, $1.398$, $1.543$, $1.688$ at $N=3,5,7,9$); a prime above $2$ has
+$v_\fp(\fd)\ge2$. Finally
+$T'=4^{1-r}h^-\prod2t'(\fp)\ge4^{1-r}2^{r-1}2^r\prod t'=2\prod t'$.
+\end{proof}
+
+\begin{lemma}\label{qr:lem:53}
+For $g\ge2$:
+$\Psi_F:=\sqrt{d_F}/\rho_F\ge\sqrt{d_F}\big/\big(\mathrm e\log d_F/(2(g-1))\big)^{g-1}\ge1$, where $\mathrm e=\exp(1)$.
+\end{lemma}
+\begin{proof}
+(L1), and $\min_{\ell>0}\mathrm e^{\ell/2}\big(2(g-1)/(\mathrm e\ell)\big)^{g-1}=1$, attained at
+$\ell=2(g-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{qr:thm:C}]
+By Lemmas~\ref{qr:lem:51} to \ref{qr:lem:53} and $Q\le2$, $E_{\mathrm{in}}\ge1$, for $g\ge2$:
+\begin{equation}\label{qr:eq:51}
+  c_K^2\ \ge\ \frac{T'(K)}{2w}\cdot\frac1\pi\Big(\frac8\pi\Big)^g\Psi_F\ \ge\
+  \frac{3\sqrt3}{4\pi}\cdot\frac{(8/\pi)^g}{w}=\frac{0.41350\cdot(2.54648)^g}{w} .
+\end{equation}
+The number $w$ is even and $\varphi(w)\mid2g$, because $\Q(\zeta_w)\subseteq K$; if
+$\varphi(w)=2g$ then $K=\Q(\zeta_w)$.
+
+\emph{$g=1$.} $c_K^2=\frac{T'}{w}\cdot\frac8{\pi^2}E_{\mathrm{in}}$ (Lemma~\ref{qr:lem:51}
+with $\rho_\Q=1$, $Q=1$). For $d_K\ne-3,-4$: $w=2$, $r\ge1$ and
+$T'\ge2\prod_{p\mid d_K}t'(p)$. If one prime ramifies it is $p=2$ with $d_K=-8$ and
+$t'=\sqrt8$, or $p\ge7$ with $t'\ge1.543$; if two or more, $\prod t'\ge
+t'(3)t'(5)=1.815$. So $c_K^2\ge\frac8{\pi^2}\cdot1.5434=1.2510$ and $c_K\ge1.118$. (The
+true minimum is $c_{\Q(\sqrt{-7})}=1.2207$.)
+
+\emph{$g=2$.} $\rho_F=L(1,\chi_{d_F})\le\frac12(\log d_F+0.0462)$ by (L2), so
+$\Psi_F\ge2\sqrt{d_F}/(\log d_F+0.0462)\ge \mathrm e^{1-0.0231}=2.656$, the minimum over real
+$d>1$. If $w=2$: $c_K^2\ge\frac{2.598}{4}\cdot2.0641\cdot2.656=3.56$. If $w=4$:
+$K=F(i)$ is unramified outside $2$ over $F$, so $T'\ge4$ and
+$c_K^2\ge\frac48\cdot2.0641\cdot2.656=2.74$. If $w=6$:
+$c_K^2\ge\frac{2.598}{12}\cdot2.0641\cdot2.656=1.187$, $c_K\ge1.089$. If $w=8,10,12$:
+$K=\Q(\zeta_8),\Q(\zeta_5),\Q(\zeta_{12})$ with $c_K\ge2.2186$, $1.8085$, $1.5513$ (see
+below). With (L1) alone, $\Psi_F\ge1$, the cases $w=2$ and $w=4$ still give
+$c_K^2\ge1.34$ and $1.03$; only $w=6$ needs (L2).
+
+\emph{$g=3$.} $w\in\{2,4,6,14,18\}$. By \eqref{qr:eq:51}: $c_K^2\ge3.41$, $1.71$, $1.138$
+for $w=2,4,6$, so $c_K\ge1.066$. If $w=14,18$: $K=\Q(\zeta_7),\Q(\zeta_9)$ with
+$c_K\ge5.2566$, $4.3153$.
+
+\emph{$g=4$.} $w\in\{2,4,6,8,10,12,16,20,24,30\}$; \eqref{qr:eq:51} gives
+$c_K^2\ge17.387/w\ge1.449$ for $w\le12$. If $w=16,20,24,30$:
+$K=\Q(\zeta_{16}),\Q(\zeta_{20}),\Q(\zeta_{24}),\Q(\zeta_{15})$ with $c_K\ge18.79$,
+$13.97$, $12.75$, $10.69$.
+
+\emph{$g=5,6,7$.} The even $w$ with $\varphi(w)\mid2g$ are $\{2,4,6,22\}$, a set with
+largest element $42$, and $\{2,4,6\}$; \eqref{qr:eq:51} gives $c_K^2\ge44.27/22$, $112.7/42$,
+$287.1/6$, all greater than $2$.
+
+\emph{$g\ge8$.} $w\le2\varphi(w)^2\le8g^2$, and $0.4135\,(8/\pi)^g/(8g^2)\ge1.428$ at
+$g=8$ and is increasing in $g$.
+
+\emph{The nine cyclotomic values.} The lower bounds $c_K\ge1.55135$, $1.80853$,
+$2.21864$, $5.25665$, $4.31537$, $10.69414$, $18.79956$, $13.97454$, $12.75609$ for the
+cyclotomic fields of conductor $12$, $5$, $8$, $7$, $9$, $15$, $16$, $20$, $24$ were
+computed from $c_K^2=4^{1-r}(2/\pi)^{2g}d_FN\fd\,\rho_KE/(\pi\rho_F^2)$ with class
+numbers, regulators and roots of unity from PARI/GP, certified unconditionally, and
+with $E$ replaced by the partial product over the primes above $p\le20000$. Every omitted
+factor is greater than $1$, so the computed values are lower bounds.
+\end{proof}
+
+\begin{remark}
+(1) No lower bound for an $L$-value is used: (L1), (L2) are upper bounds, and Siegel
+zeros play no role. (2) The decisive ingredient is the
+genus bound $h^-\ge2^{r-1}$, which makes every ramified prime help; after it,
+Lemma~\ref{qr:lem:53} holds for all $d_F$ and no discriminant bounds of Odlyzko type are
+needed. (3) The bound $1.066$ is far from sharp. The smallest values met are
+$1.5513$ ($\Q(\zeta_{12})$) among $3546$ quartic CM fields, and $4.315$ ($\Q(\zeta_9)$)
+among $3898$ sextic CM fields over the $96$ totally real cubic fields with $d_F\le3000$.
+That $\Q(\zeta_{12})$ is the minimizer in degree at least $4$ is not proved; it would
+need a finite enumeration of ray class fields with small ramification. (4) For $g=1$ and
+all orders, maximal or not, the corresponding statement is the theorem of Moree and
+Osburn \cite{moree-osburn}: in their normalization the constant is $\frac\pi4c$, and it is
+below $\frac\pi4$ only for discriminants $-3$ and $-4$.
+\end{remark}
+
+\begin{remark}[A shorter proof that $c_K>1$]\label{qr:rem:shortgap}
+For the applications in \cite{amit-ar} only $c_K\ge\csq$ is needed for the CM fields other than
+$\Q(\sqrt{-3})$ and $\Q(i)$. The following argument, proposed in the
+referee report \cite{chatgpt-report} on \cite{amit-ar}, proves $c_K>1$ for all these fields. It
+uses the residue bound of Lemma~\ref{nc:lem:residue} below \textup{(}which rests on
+the monotonicity of the completed zeta function on $[1,\infty)$, item \textup{($\Xi$)}
+of Section~\ref{nc:sub:cited}\textup{)} in place of \textup{(L1)} and \textup{(L2)}, and
+it uses neither the nine certified cyclotomic values nor any other computation.
+
+\emph{The inequality.} For every CM field $K$ of degree $2g$,
+\begin{equation}\label{qr:eq:shortgap}
+   c_K^2\ \ge\ \frac{(48/\pi^2)^g}{\pi\,w}\;T\,J,\qquad
+   T=\prod_{\fp\in\Ram}t'(\fp)\ \ge1,\qquad
+   J=\frac{\zeta(2)^g}{\zeta_F(2)}\,E_{\mathrm{in}}\ \ge1 ,
+\end{equation}
+with $t'(\fp)$ as in Lemma~\ref{qr:lem:52}. Indeed, Lemma~\ref{qr:lem:52} can be
+sharpened to $h^-\ge Q\,2^{r-1}$: if $Q=2$ there is a unit $\varepsilon$ of $K$ outside
+$\mu_KU$, and $N(\varepsilon)=\varepsilon\bar\varepsilon\in U$ is not a square in $U$
+\textup{(}if $N(\varepsilon)=u^2$ then $\varepsilon/u$ has absolute value $1$ at every
+embedding, so it is a root of unity\textup{)}; hence
+$[U:U\cap N(K^\times)]\le2^g/Q$ in \textup{(Ch)}. So
+$T'(K)=4\cdot2^{-r}h^-T\ge2QT$, and the unit index cancels in
+Lemma~\ref{qr:lem:51}. By Lemma~\ref{nc:lem:residue} for the totally real field $F$,
+$\rho_F\le2\sqrt{d_F}\,\zeta_F(2)/\pi^g$, that is,
+$\sqrt{d_F}/\rho_F\ge\pi^g/(2\zeta_F(2))$. Substituting both in
+Lemma~\ref{qr:lem:51} and using $\zeta(2)=\pi^2/6$,
+\[
+  c_K^2\ \ge\ \frac{2T}{w}\cdot\frac1\pi\Big(\frac8\pi\Big)^g\cdot
+  \frac{\pi^g}{2\,\zeta_F(2)}\cdot E_{\mathrm{in}}
+  =\frac{8^g\,T\,E_{\mathrm{in}}}{\pi\,w\,\zeta_F(2)}
+  =\frac{(48/\pi^2)^g}{\pi\,w}\,T\,J .
+\]
+Here $T\ge1$ because every $t'(\fp)\ge3\sqrt3/4>1$, and $J\ge1$ because the Euler
+factor of $\zeta_F(2)$ at a rational prime $p$ is at most $(1-p^{-2})^{-g}$. More
+precisely, when $g=2$ the factor of $\zeta(2)^2/\zeta_F(2)$ at $p$ is $p^2/(p^2-1)$ if
+$p$ ramifies in $F$, $(p^2+1)/(p^2-1)$ if $p$ is inert, and $1$ if $p$ splits.
+
+\emph{The cases.} Recall that $w$ is even, $\varphi(w)\mid2g$, and $K=\Q(\zeta_w)$ if
+$\varphi(w)=2g$; and $48/\pi^2=4.8634\ldots$\,.
+For $g=1$ and $K\ne\Q(\sqrt{-3}),\Q(i)$ the proof of Theorem~\ref{qr:thm:C} gives
+$c_K^2\ge1.2510$ directly. For $g=3$ one has $w\le18$ and \eqref{qr:eq:shortgap} gives
+$c_K^2\ge115.03/(18\pi)>2.03$. For $g=4$, $w\le30$ and $c_K^2\ge559.4/(30\pi)>5.93$. For
+$g\ge5$, $w\le2\varphi(w)^2\le8g^2$ and $c_K^2\ge(48/\pi^2)^g/(8\pi g^2)$, which is
+greater than $4.33$ at $g=5$ and increases with $g$, since
+$(48/\pi^2)\,g^2/(g+1)^2>1$. For $g=2$, $(48/\pi^2)^2/\pi=7.5289\ldots$ and
+$w\in\{2,4,6,8,10,12\}$:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$w$ & $F$ & lower bound for $J$ & lower bound for $c_K^2$\\
+\midrule
+$2,4,6$ & any & $1$ & $7.5289/6>1.254$\\
+$8$ & $\Q(\sqrt2)$ & $\frac43$ \ ($2$ ramified) & $7.5289\cdot\frac43/8>1.254$\\
+$10$ & $\Q(\sqrt5)$ & $\frac53$ \ ($2$ inert) & $7.5289\cdot\frac53/10>1.254$\\
+$12$ & $\Q(\sqrt3)$ & $\frac43\cdot\frac98\cdot\frac{26}{24}$ \ ($2,3$ ramified, $5$ inert)
+ & $7.5289\cdot1.625/12>1.019$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last three rows $K=\Q(\zeta_w)$. So $c_K>1>\csq$ for every CM field other than
+$\Q(\sqrt{-3})$ and $\Q(i)$. This argument does not give the bound $1.066$ of
+Theorem~\ref{qr:thm:C} when $g=2$ and $w=12$, and it does not attempt the numerical
+ranking of Subsection~\ref{qr:sub:values}.
+\end{remark}
+
+\subsection{Values of \texorpdfstring{$c_K$}{cK}}\label{qr:sub:values}
+
+Table~\ref{qr:tab:cK} lists $c_K$ for some CM fields, by two methods. The column
+``formula'' is $c_K$ computed from \eqref{nc:eq:mK}, with the Euler product $E$ taken
+over the primes of $F$ above $p\le5000$ and class numbers and regulators from PARI/GP.
+The column ``enum'' is $\cN^\Delta(M)\sqrt{\log n}/n$, or rather its upper bound $\#N\big((\cO_K\cap2\cW)\setminus\{0\}\big)\sqrt{\log n}/n$ of Theorem~\ref{qr:thm:B}(c), for a box $M=\cO_K\cap\cW$ of $n$ points with a
+balanced polydisc window $\cW$, at the largest computed $n$ (about $10^6$), computed in exact integer arithmetic; the column ``extrap'' is
+the linear extrapolation in $1/\log n$ from the two largest $n$. The table is an
+illustration and a check of the formula; no proof depends on it, except that the nine
+cyclotomic values used in the proof of Theorem~\ref{qr:thm:C} were computed separately
+with certified class groups, as described there.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Values of $c_K$ for CM fields. $r$: number of primes of $F$ ramified in $K$;
+$w$: number of roots of unity. Enumerations are at $n=10^6$, except those marked
+$\dagger$, at $n=10^5$; $\uparrow$ means that the values are still rising with $n$. A
+dash means not computed.}\label{qr:tab:cK}
+\begin{tabular}{@{}lrrrrllll@{}}
+\toprule
+field & deg & $d_F$ & $r$ & $w$ & enum & extrap & formula & $c_K/\ctri$\\
+\midrule
+$\Q(\sqrt{-3})$ & 2 & 1 & 1 & 6 & $0.7383$ & $0.690$ & $0.7045$ & $1.000$\\
+$\Q(i)$ & 2 & 1 & 1 & 4 & $1.0140$ & $0.959$ & $0.9730$ & $1.381$\\
+$\Q(\sqrt{-7})$ & 2 & 1 & 1 & 2 & $1.2560$ & $1.207$ & $1.2207$ & $1.733$\\
+$\Q(\sqrt{-15})$, $h=2$ & 2 & 1 & 2 & 2 & $1.2696$ & $1.221$ & $1.2375$ & $1.757$\\
+$\Q(\sqrt{-11})$ & 2 & 1 & 1 & 2 & -- & -- & $1.4302$ & $2.030$\\
+$\Q(\sqrt{-5})$, $h=2$ & 2 & 1 & 2 & 2 & -- & -- & $1.5237$ & $2.163$\\
+$\Q(\sqrt{-2})$ & 2 & 1 & 1 & 2 & -- & -- & $1.5717$ & $2.231$\\
+$\Q(\sqrt{-23})$, $h=3$ & 2 & 1 & 1 & 2 & $1.9844$$\,\uparrow$ & $2.06$ & $2.5692$ & $3.647$\\
+\midrule
+$\Q(\zeta_{12})$ & 4 & 12 & 0 & 12 & $1.5617$ & $1.536$ & $1.5513$ & $2.202$\\
+$\Q(\zeta_5)$ & 4 & 5 & 1 & 10 & $1.8183$ & $1.788$ & $1.8085$ & $2.567$\\
+$\Q(\zeta_8)$ & 4 & 8 & 1 & 8 & $2.2218$ & $2.200$ & $2.2186$ & $3.149$\\
+$\Q(\sqrt{-3},\sqrt{-2})$ & 4 & 24 & 0 & 6 & -- & -- & $2.2931$ & $3.255$\\
+$\Q(\sqrt{-3},\sqrt{-11})$ & 4 & 33 & 0 & 6 & -- & -- & $2.319$ & $3.29$\\
+$\Q(\sqrt{-3},\sqrt{-7})$ & 4 & 21 & 0 & 6 & $2.3586$ & $2.344$ & $2.3855$ & $3.386$\\
+$\Q(\sqrt{-3},\sqrt{13})$, $h=2$ & 4 & 13 & 2 & 6 & $2.4962$ & $2.52$ & $2.5322$ & $3.594$\\
+$\Q(\sqrt{-3},\sqrt5)$ & 4 & 5 & 1 & 6 & $2.5221$ & $2.516$ & $2.5347$ & $3.598$\\
+$\Q(i,\sqrt{-7})$ & 4 & 28 & 0 & 4 & -- & -- & $2.6101$ & $3.705$\\
+$\Q(i,\sqrt5)$ & 4 & 5 & 1 & 4 & $3.7902$ & $3.80$ & $3.8315$ & $5.438$\\
+\midrule
+$\Q(\zeta_9)$ & 6 & 81 & 1 & 18 & $4.146$$\,\dagger$ & $3.8$ to $4.4$ & $4.3154$ & $6.125$\\
+$\Q(\zeta_7)$ & 6 & 49 & 1 & 14 & $5.016$$\,\dagger$ & $5.1$ to $5.8$ & $5.2566$ & $7.461$\\
+$\Q(\zeta_7)^+(\sqrt{-3})$ & 6 & 49 & 1 & 6 & -- & -- & $10.62$ & $15.1$\\
+cubic $d_F=148$ with $\sqrt{-3}$ & 6 & 148 & 1 & 6 & -- & -- & $12.14$ & $17.2$\\
+\midrule
+$\Q(\zeta_{15})$; $\Q(\zeta_{24})$ & 8 & 1125; 2304 & 0 & 30; 24 & -- & -- & $10.69$; $12.76$ & $15.2$; $18.1$\\
+$\Q(\zeta_{20})$; $\Q(\zeta_{16})$ & 8 & 2000; 2048 & 0; 1 & 20; 16 & -- & -- & $13.97$; $18.80$ & $19.8$; $26.7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two methods agree to between $0.2\%$ and $1.5\%$ at $n=10^6$ for the seven quartic
+CM fields that were enumerated, including cases with $r=0$ and $r=2$, which test the
+factor $2^{1-r}$. The quadratic rows show the known slow drift in $1/\log n$: the
+triangular lattice has $0.7383$ at $n=10^6$ against the limit $\ctri=0.70449\ldots$\,.
+A scan of the
+$4496$ quartic CM fields $\Q\big(\sqrt{-(a\pm\sqrt{a^2-4b})/2}\big)$ with $1\le a\le40$
+found no value below $c_{\Q(\zeta_{12})}=1.5513$, and among $3898$ sextic CM fields over
+the totally real cubic fields with $d_F\le3000$ the smallest value is
+$c_{\Q(\zeta_9)}=4.315$. This supports the following, which Theorem~\ref{qr:thm:C} does
+not prove.
+
+\begin{conjecture}\label{qr:conj:zeta12}
+Among CM fields of degree at least $4$ the minimum of $c_K$ is
+$c_{\Q(\zeta_{12})}=1.5513\ldots$\,.
+\end{conjecture}
+
+By the last bound of Theorem~\ref{qr:thm:C} the inequality $c_K\ge1.5513$ holds for all\subsection{Fields that are not CM}\label{nc:sec:kappa}
+
+In this subsection $K$ is as in Section~\ref{nc:sub:setting}, of signature $(e,l,s)$ with
+$k=l+s$, and $\kappa_K=2^l6^sm_K$ is the constant \eqref{nc:eq:mK}. Apart from
+Lemma~\ref{nc:lem:hasse}(c), the subsection does not use Sections~\ref{nf:sec:local}
+to \ref{nf:sec:differences}: it is a statement about
+the number $\kappa_K$. It uses the classical theorems (CNF), (Ch), ($\Xi$), (Mk), (Kr)
+and (N) of Section~\ref{nc:sub:cited}, Lemma~\ref{nc:lem:U1} and Lemma~\ref{nc:lem:hasse}(c).
+
+\subsubsection*{Statement}
+
+Recall $\Lambda=\pos(U^1)\subset\R^k$ from Lemma~\ref{nc:lem:U1}, the set $\Ram$ of the $r$
+finite primes of $F$ that ramify in $K$, and $w_K=|\mu_K|$. Put
+\[
+  \mathrm{Reg}^1=2^s\covol(\Lambda),\qquad\Psi_F=\frac{\sqrt{|d_F|}}{\rho_F},\qquad
+  t'(\fp)=\frac{\sqrt{N\fd_\fp}}{2\,(1-N\fp^{-1})}\quad(\fp\in\Ram),
+\]
+where $\fd_\fp$ is the $\fp$-part of the relative discriminant $\fd$, and
+$\covol(\Lambda)=1$, $\mathrm{Reg}^1=1$ when $k=0$. If $u_1,\dots,u_k$ is a basis of $U^1$
+modulo $\mu_K$ then $\mathrm{Reg}^1=|\det(n_\rho\log|\sigma_\rho u_i|)_{i,\rho}|$, with $\rho$
+running over the places of $F$ that are not Euclidean; we call it the relative
+regulator.
+
+\begin{theorem}[Lower bound for $\kappa_K$]\label{nc:thm:kappa}
+Let $K\subset\C$ be a number field that is stable under complex conjugation, not real
+and not CM. Then
+\[
+   \kappa_K^2\ \ge\ 1.307 ,\qquad\text{so}\qquad\kappa_K>1.143 .
+\]
+More precisely:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $l\ge1$, then $m_K^2\ge0.1344\cdot2.4317^{\,e}\cdot0.15925^{\,s}$, and
+$\kappa_K^2=4^l36^sm_K^2\ge0.1344\cdot2.4317^{\,e}\cdot4^{\,l}\cdot5.733^{\,s}\ge1.307$
+\textup{(}Theorem~\ref{nc:thm:l1}\textup{)};
+\item if $l=0$, then $s\ge1$ and $\kappa_K^2\ge1.533$
+\textup{(}Theorem~\ref{nc:thm:l0}\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+For comparison, $\csq^2<0.94673$. The proof has three parts. Subsection~\ref{nc:sub:cnf} writes $m_K^2$, by the class
+number formula, as a product of an explicit factor for each place of $F$, the quantity
+$\Psi_F$ and the relative regulator, and bounds $\Psi_F$ from below
+(Proposition~\ref{nc:prop:23}, Lemma~\ref{nc:lem:residue}). Section~\ref{nc:sub:packing} bounds
+$\covol(\Lambda)$ from below by a packing argument in the group $K^1_\R$
+(Theorem~\ref{nc:thm:packing}). Subsections~\ref{nc:sub:l0} and \ref{nc:sub:l1} combine the two, for
+$l=0$ directly and for $l\ge1$ through Minkowski's theorem for the sublattice of units
+that are positive at the Lorentzian places.
+
+\subsubsection{The class number form of \texorpdfstring{$m_K$}{mK}}\label{nc:sub:cnf}
+
+\begin{lemma}[Regulators]\label{nc:lem:reg}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mu_K\subseteq U^1$ and $\cO_F^\times\cap U^1=\{\pm1\}$. The group
+$\cO_F^\times U^1$ is the kernel of the homomorphism
+$\cO_K^\times\to\cO_F^\times/(\cO_F^\times)^2$, $v\mapsto N(v)(\cO_F^\times)^2$; so its index
+\[
+  \iota:=[\cO_K^\times:\cO_F^\times U^1]=[N(\cO_K^\times):(\cO_F^\times)^2]
+\]
+is finite and divides $[\cO_F^\times:(\cO_F^\times)^2]=2^{e+k}$.
+\item $\displaystyle\frac{R_K}{R_F}=\frac{2^{\,e+k-1}\,\mathrm{Reg}^1}{\iota}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For a root of unity $\zeta\in K$, $\zeta\,\tau\zeta=|\zeta|^2=1$, because $\tau$ is the
+restriction of complex conjugation. If $\eta\in\cO_F^\times\cap U^1$ then
+$\eta^2=\eta\,\tau\eta=1$. If $N(v)=\eta^2$ with $\eta\in\cO_F^\times$, then
+$v/\eta\in U^1$; conversely $N(\eta u)=\eta^2$ for $u\in U^1$. So the kernel is
+$\cO_F^\times U^1$, and the image is $N(\cO_K^\times)/(\cO_F^\times)^2$; note
+$(\cO_F^\times)^2=N(\cO_F^\times)\subseteq N(\cO_K^\times)$. By Dirichlet's theorem
+$\cO_F^\times\cong\{\pm1\}\times\Z^{e+k-1}$, so $[\cO_F^\times:(\cO_F^\times)^2]=2^{e+k}$.
+
+(b) Let $\eta_1,\dots,\eta_{e+k-1}$ be a basis of $\cO_F^\times$ modulo $\{\pm1\}$ and
+$u_1,\dots,u_k$ a basis of $U^1$ modulo $\mu_K$ (Lemma~\ref{nc:lem:U1}(a)). Their classes
+generate $\cO_F^\times U^1/\mu_K$, and they are independent: if
+$\prod\eta_j^{a_j}\prod u_i^{b_i}\in\mu_K$, the norm gives $\prod\eta_j^{2a_j}=1$, so all
+$a_j=0$, and then all $b_i=0$. Their number is $e+2k-1$, the rank of $\cO_K^\times$. As
+$\mu_K\subseteq\cO_F^\times U^1$, the index of $\cO_F^\times U^1/\mu_K$ in
+$\cO_K^\times/\mu_K$ is $\iota$, and therefore
+\[
+   \iota\,R_K=|\det\mathsf M|,
+\]
+where $\mathsf M$ is the square matrix of size $e+2k-1$ with rows indexed by
+$\eta_1,\dots,\eta_{e+k-1},u_1,\dots,u_k$, columns indexed by the places $\sigma$ of $K$
+other than $\sigma_{\rho_1}$ ($\rho_1$ the Euclidean place of Section~\ref{nc:sub:setting}),
+and entries $n_\sigma\log|\sigma(\cdot)|$. Write $\ell_\rho(\eta)=\log|\rho(\eta)|$ and
+$a_\rho(u)=\log|\sigma_\rho(u)|$. The entries are as follows.
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item At a Euclidean place $\rho\ne\rho_1$ (one column, $n_\sigma=2$): $2\ell_\rho(\eta_j)$
+in the row of $\eta_j$, and $0$ in the row of $u_i$, since $|\sigma_\rho u_i|=1$.
+\item At a place $\rho$ that is not Euclidean (two columns $\sigma_\rho$, $\sigma'_\rho$,
+with $n_\sigma=n_\rho$): $(n_\rho\ell_\rho(\eta_j),\,n_\rho\ell_\rho(\eta_j))$ in the row of
+$\eta_j$, and $(n_\rho a_\rho(u_i),\,-n_\rho a_\rho(u_i))$ in the row of $u_i$, since
+$\sigma'_\rho(u_i)=\sigma_\rho(u_i)^{-1}$.
+\end{itemize}
+For each $\rho$ that is not Euclidean, add the column $\sigma'_\rho$ to the column
+$\sigma_\rho$, and then subtract half of the new column $\sigma_\rho$ from the column
+$\sigma'_\rho$. The determinant does not change. The new columns are
+$(2n_\rho\ell_\rho(\eta_j),\,0)$ in the row of $\eta_j$ and $(0,\,-n_\rho a_\rho(u_i))$ in
+the row of $u_i$. After reordering the columns the matrix is block diagonal. The first
+block has rows $\eta_j$ and one column for each place $\rho\ne\rho_1$ of $F$, with
+entries $2n_\rho\ell_\rho(\eta_j)$; it is twice the regulator matrix of $F$ with the
+place $\rho_1$ omitted, so its determinant is $\pm2^{e+k-1}R_F$. The second block has
+rows $u_i$ and one column for each $\rho$ that is not Euclidean, with entries
+$-n_\rho a_\rho(u_i)$; its determinant is $\pm\mathrm{Reg}^1$, because
+$|\det(a_\rho(u_i))|=\covol(\Lambda)$ and there are $s$ columns with $n_\rho=2$. Hence
+$\iota R_K=2^{e+k-1}R_F\,\mathrm{Reg}^1$.
+\end{proof}
+
+\begin{lemma}[Class numbers]\label{nc:lem:chev}
+Given \textup{(Ch)}: $\displaystyle\frac{h_K}{h_F}\ \ge\ \iota\,2^{\,r-1-k}$.
+\end{lemma}
+
+\begin{proof}
+The places of $F$ that ramify in $K$ are the $r$ primes of $\Ram$ and the $e$ Euclidean
+places; so $t=r+e$ in (Ch). Since $N(\cO_K^\times)\subseteq\cO_F^\times\cap N(K^\times)$,
+Lemma~\ref{nc:lem:reg}(a) gives
+\[
+  [\cO_F^\times:\cO_F^\times\cap N(K^\times)]\ \le\ [\cO_F^\times:N(\cO_K^\times)]
+  =\frac{[\cO_F^\times:(\cO_F^\times)^2]}{[N(\cO_K^\times):(\cO_F^\times)^2]}
+  =\frac{2^{e+k}}{\iota}.
+\]
+So $h_K\ge|\mathrm{Cl}_K^\tau|\ge h_F\,2^{r+e-1}\,\iota\,2^{-e-k}$.
+\end{proof}
+
+\begin{proposition}[The class number form of $m_K$]\label{nc:prop:23}
+Given \textup{(CNF)}, with $A=4^{1-r}E\sqrt{N\fd}\,h_K/h_F$:
+\begin{equation}\label{nc:eq:cnf1}
+  m_K^2=\frac{1}{\pi\,w_K}\Bigl(\frac8\pi\Bigr)^e\pi^{-s}\ \frac A\iota\ \Psi_F\,
+  \mathrm{Reg}^1 .
+\end{equation}
+Given also \textup{(Ch)}:
+\begin{equation}\label{nc:eq:23}
+  m_K^2\ \ge\ \frac{2}{\pi\,w_K}\Bigl(\frac8\pi\Bigr)^e2^{-l}(2\pi)^{-s}
+  \prod_{\fp\in\Ram}t'(\fp)\ \cdot\ \Psi_F\,\mathrm{Reg}^1 ,
+\end{equation}
+and $t'(\fp)\ge\frac34\sqrt3>1.299$ for every $\fp\in\Ram$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{nc:eq:mK} and $L(1,\chi)=\rho_K/\rho_F$,
+\[
+  m_K^2=\frac{4^{1-r}E}{\pi}\cdot\frac{\rho_K}{\rho_F^2}\cdot
+  \Bigl(\frac2\pi\Bigr)^{2e}4^{-l}(2\pi)^{-2s}\,|d_F|\,N\fd .
+\]
+$K$ has $2l$ real and $e+2s$ complex places and $\sqrt{|d_K|}=|d_F|\sqrt{N\fd}$; $F$ has
+$e+l$ real and $s$ complex places and two roots of unity. So by (CNF)
+\[
+  \rho_K\,|d_F|\,N\fd=\frac{2^{2l}(2\pi)^{e+2s}h_KR_K\sqrt{N\fd}}{w_K},\qquad
+  \frac1{\rho_F^2}=\frac{\Psi_F}{\rho_F\sqrt{|d_F|}}
+  =\frac{2\,\Psi_F}{2^{e+l}(2\pi)^s\,h_FR_F}.
+\]
+Multiplying, and collecting the powers
+\[
+ \bigl(\tfrac2\pi\bigr)^{2e}(2\pi)^e2^{-e}=\bigl(\tfrac4\pi\bigr)^e,\qquad
+ 4^{-l}2^{2l}2^{-l}=2^{-l},\qquad(2\pi)^{-2s}(2\pi)^{2s}(2\pi)^{-s}=(2\pi)^{-s},
+\]
+we get
+\[
+  m_K^2=\frac{2}{\pi\,w_K}\Bigl(\frac4\pi\Bigr)^e2^{-l}(2\pi)^{-s}\cdot
+  4^{1-r}E\sqrt{N\fd}\,\frac{h_K}{h_F}\cdot\Psi_F\cdot\frac{R_K}{R_F}.
+\]
+Insert $R_K/R_F=2^{e+l+s-1}\mathrm{Reg}^1/\iota$ (Lemma~\ref{nc:lem:reg}(b)); this gives
+\eqref{nc:eq:cnf1}. For \eqref{nc:eq:23}: every prime of $\Ram$ divides $\fd$ and no other
+prime does (Dedekind's discriminant theorem, a classical fact that is also quoted
+without a check at a source), so $N\fd=\prod_{\fp\in\Ram}N\fd_\fp$; the
+inert factors of $E$ are at least $1$; and $h_K/h_F\ge\iota\,2^{r-1-l-s}$
+(Lemma~\ref{nc:lem:chev}). Hence
+\[
+  \frac A\iota\ \ge\ 4^{1-r}\,2^{\,r-1-l-s}\prod_{\fp\in\Ram}
+  \frac{\sqrt{N\fd_\fp}}{1-N\fp^{-1}}=2^{1-l-s}\prod_{\fp\in\Ram}t'(\fp),
+\]
+and $\frac1{\pi w_K}(\frac8\pi)^e\pi^{-s}\,2^{1-l-s}=\frac2{\pi w_K}(\frac8\pi)^e2^{-l}(2\pi)^{-s}$.
+Finally, for $\fp\in\Ram$ let $q=N\fp$, a prime power; $N\fd_\fp\ge q$, so
+$t'(\fp)\ge f(q):=q^{3/2}/(2(q-1))$. The function $f$ increases for $q\ge3$
+(the sign of $f'$ is that of $q-3$), $f(2)=\sqrt2$ and $f(3)=\frac34\sqrt3=1.29903\ldots$
+\end{proof}
+
+The index $\iota$ has cancelled in \eqref{nc:eq:23}. The budget per
+place of $F$ in \eqref{nc:eq:23} is $\frac8\pi$ at Euclidean, $\frac12$ at Lorentzian and
+$\frac1{2\pi}$ at complex places, against $\Psi_F\,\mathrm{Reg}^1$.
+
+\begin{lemma}[Residue bound]\label{nc:lem:residue}
+Given \textup{($\Xi$)}: for every number field $k_0$ with $r_1$ real and $r_2$ complex
+places,
+\[
+  \rho_{k_0}\ \le\ \frac{2\sqrt{|d_{k_0}|}\ \zeta_{k_0}(2)}{\pi^{r_1}(2\pi)^{r_2}},
+  \qquad\text{hence}\qquad
+  \frac{\sqrt{|d_{k_0}|}}{\rho_{k_0}}\ \ge\ \frac12\Bigl(\frac6\pi\Bigr)^{r_1}
+  \Bigl(\frac{72}{\pi^3}\Bigr)^{r_2}.
+\]
+In particular $\Psi_F\ge\frac12(6/\pi)^{e+l}(72/\pi^3)^{s}$.
+\end{lemma}
+
+\begin{proof}
+Since $\pi^{-1/2}\Gamma(\frac12)=1$ and $\lim_{\sigma\to1}(\sigma-1)\zeta_{k_0}(\sigma)=
+\rho_{k_0}$, and since $\Gamma(1)=\Gamma(2)=1$,
+\[
+  \xi_{k_0}(1)=\sqrt{|d_{k_0}|}\,(2\pi)^{-r_2}\rho_{k_0},\qquad
+  \xi_{k_0}(2)=2\,|d_{k_0}|\,\pi^{-r_1}(2\pi)^{-2r_2}\zeta_{k_0}(2).
+\]
+The first inequality is $\xi_{k_0}(1)\le\xi_{k_0}(2)$. For the second,
+$\zeta_{k_0}(2)\le\zeta(2)^{r_1+2r_2}$: in the Euler product the primes $\fp$ above a
+rational prime $p$ have $N\fp=p^{f_\fp}$ with $\sum_\fp f_\fp\le r_1+2r_2$, and
+$(1-p^{-2f})^{-1}\le(1-p^{-2})^{-f}$. With $\zeta(2)=\pi^2/6$,
+\[
+  \frac{\sqrt{|d_{k_0}|}}{\rho_{k_0}}\ \ge\ \frac{\pi^{r_1}(2\pi)^{r_2}}2
+  \Bigl(\frac6{\pi^2}\Bigr)^{r_1+2r_2}
+  =\frac12\Bigl(\frac6\pi\Bigr)^{r_1}\Bigl(\frac{72}{\pi^3}\Bigr)^{r_2}.\qedhere
+\]
+\end{proof}
+
+No bound for the discriminant and no bound for an $L$-value enters. In the fields that
+were tested the lemma loses a factor of at least $2.49$, and much more in large degree
+(Section~\ref{nf:sec:numerics}); this loss and the loss in Theorem~\ref{nc:thm:packing} are
+the reasons why Theorem~\ref{nc:thm:kappa} is far from the truth.
+
+\subsubsection{Packing units of relative norm one}\label{nc:sub:packing}
+
+We work in the group $K^1_\R=\{w\in\KR:\bN(w)=1\}$ of Lemma~\ref{nc:lem:U1}(b). A point
+$w\in K^1_\R$ is determined by its coordinates $w_\rho:=w_{\sigma_\rho}$, one for each
+place $\rho$ of $F$: $w_\rho\in S^1$ at a Euclidean place, $w_\rho\in\R^\times$ at a
+Lorentzian place, $w_\rho\in\C^\times$ at a complex place, and
+$w_{\sigma'_\rho}=w_\rho^{-1}$ at the places that are not Euclidean. We write
+\[
+  w_\rho=e^{i\theta_\rho}\ (\text{Euclidean}),\qquad w_\rho=\pm e^{a_\rho}\
+  (\text{Lorentzian}),\qquad w_\rho=e^{a_\rho+i\varphi_\rho}\ (\text{complex}),
+\]
+so that $\pos(w)=(a_\rho)_\rho$, and we use the Haar measure
+$\mathsf h=\prod_\rho\mathsf h_\rho$ on $K^1_\R$ with factors $d\theta/2\pi$ on $S^1$,
+$da$ on each of the two components of $\R^\times$, and $da\,d\varphi$ on $\C^\times$.
+The group $U^1$ is embedded in $K^1_\R$ by $u\mapsto(\sigma_\rho(u))_\rho$; this is the
+restriction of $K\subset\KR$, because $\sigma'_\rho(u)=\sigma_\rho(u)^{-1}$ for $u\in U^1$.
+
+\begin{lemma}[Volume]\label{nc:lem:vol}
+Let $V\subseteq K^1_\R$ be a measurable set such that the sets $uV$, $u\in U^1$, are
+pairwise disjoint. Then
+\[
+   \mathsf h(V)\ \le\ \frac{2^l(2\pi)^s\covol(\Lambda)}{w_K}.
+\]
+\end{lemma}
+
+\begin{proof}
+The homomorphism $\pos\colon K^1_\R\to\R^k$ is onto, and the image of $\mathsf h$ under
+$\pos$ is $2^l(2\pi)^s$ times Lebesgue measure (the circles at the Euclidean places have
+mass $1$; at a Lorentzian place there are two components; at a complex place
+$\int_0^{2\pi}d\varphi=2\pi$). By Lemma~\ref{nc:lem:U1}(a), $\pos(U^1)=\Lambda$ and the kernel
+of $\pos$ on $U^1$ is $\mu_K$. Let $P$ be a fundamental parallelepiped of $\Lambda$ and
+$\tilde P=\pos^{-1}(P)$, so $\mathsf h(\tilde P)=2^l(2\pi)^s\covol(\Lambda)$. For
+$u\in U^1$, $u^{-1}\tilde P=\pos^{-1}(P-\pos(u))$, and the sets $P+\lambda$,
+$\lambda\in\Lambda$, tile $\R^k$; so
+\[
+  \sum_{u\in U^1}\mathsf h(uV\cap\tilde P)=\sum_{u\in U^1}\mathsf h\bigl(V\cap
+  \pos^{-1}(P-\pos(u))\bigr)=w_K\sum_{\lambda\in\Lambda}\mathsf h\bigl(V\cap
+  \pos^{-1}(P+\lambda)\bigr)=w_K\,\mathsf h(V).
+\]
+The left side is at most $\mathsf h(\tilde P)$, because the sets $uV$ are disjoint.
+\end{proof}
+
+\begin{lemma}[Avoidance]\label{nc:lem:avoid}
+For $w\in K^1_\R$ let
+\[
+  \Phi(w)=\prod_{\rho\ \mathrm{Euclidean}}|w_\rho-1|\
+  \prod_{\rho\ \mathrm{Lorentzian}}\frac{|w_\rho-1|}{|w_\rho|^{1/2}}\
+  \prod_{\rho\ \mathrm{complex}}\frac{|w_\rho-1|^2}{|w_\rho|}.
+\]
+In the coordinates above the three kinds of factors are $2|\sin(\theta_\rho/2)|$;
+$2\sinh(|a_\rho|/2)$ if $w_\rho>0$ and $2\cosh(a_\rho/2)$ if $w_\rho<0$; and
+$2\cosh a_\rho-2\cos\varphi_\rho$. For every $u\in U^1$ with $u\ne1$,
+\[
+   \Phi(u)^2=\bigl|N_{F/\Q}\bigl((u-1)(u^{-1}-1)\bigr)\bigr|\in\Z_{\ge1},
+   \qquad\text{so}\qquad\Phi(u)\ge1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x=(u-1)(u^{-1}-1)=2-(u+\tau u)$, using $u^{-1}=\tau u$. It is an algebraic integer
+fixed by $\tau$, so $x\in\cO_F$; and $x\ne0$ because $u\ne1$. Hence $|N_{F/\Q}(x)|$ is a
+positive integer, and $|N_{F/\Q}(x)|=\prod_\rho|\rho(x)|^{n_\rho}$. For each $\rho$, with
+$\mu=\sigma_\rho(u)$: $\rho(x)=\sigma_\rho(x)=(\mu-1)(\mu^{-1}-1)$, so
+$|\rho(x)|=|\mu-1|^2/|\mu|$. At a Euclidean place $|\mu|=1$. A complex place has
+$n_\rho=2$. So $|N_{F/\Q}(x)|=\Phi(u)^2$. The formulas in coordinates:
+$|e^{i\theta}-1|=2|\sin(\theta/2)|$;
+$|\pm e^{a}-1|\,e^{-a/2}=|e^{a/2}\mp e^{-a/2}|$; and
+$|e^{a+i\varphi}-1|^2e^{-a}=e^{a}+e^{-a}-2\cos\varphi$.
+\end{proof}
+
+Equality $\Phi(u)=1$ occurs: $u=\zeta_6$ has $|\sigma(u)-1|=1$ for every embedding. The
+lemma says that a unit $u\in U^1$ whose absolute value is close to $1$ at a complex
+place must have an argument far from $0$ there, or be far from $1$ at another place.
+Lower bounds for the height of $u$ alone cannot see this, and the arguments also absorb
+the roots of unity; this is why $w_K$ appears on the right side of the next theorem.
+
+\begin{theorem}[Packing bound]\label{nc:thm:packing}
+Let $\alpha\in(0,\frac\pi2]$, $c>0$ and $b\in(0,\frac\pi2)$ be such that
+\[
+   (2\sin\alpha)^e\,\bigl(2\sinh\tfrac c2\bigr)^l\,(2\sinh b)^{2s}\ \le\ 1 .
+\]
+Then
+\[
+   \covol(\Lambda)\ \ge\ w_K\Bigl(\frac\alpha\pi\Bigr)^e\Bigl(\frac c2\Bigr)^l
+   \Bigl(\frac{b^2}2\Bigr)^s .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $0<\alpha'<\alpha$, $0<c'<c$, $0<b'<b$, and let $V\subset K^1_\R$ be the set of $w$
+with
+\begin{align*}
+  &w_\rho=e^{i\theta},\ |\theta|\le\alpha'&&\text{at the Euclidean places;}\\
+  &w_\rho=e^{a},\ |a|\le\tfrac{c'}2&&\text{at the Lorentzian places;}\\
+  &w_\rho=e^{a+i\varphi},\ a^2+\varphi^2\le b'^2&&\text{at the complex places.}
+\end{align*}
+Since $\alpha'<\pi$ and $b'<\pi$, the parametrisations are injective, and
+\[
+   \mathsf h(V)=\Bigl(\frac{\alpha'}\pi\Bigr)^e c'^{\,l}\,(\pi b'^2)^s .
+\]
+Let $v,v'\in V$ and $\gamma=v\,v'^{-1}$. At a Euclidean place $\gamma_\rho=e^{i\theta}$
+with $|\theta|\le2\alpha'\le\pi$, so $|\gamma_\rho-1|=2\sin(|\theta|/2)\le2\sin\alpha'$.
+At a Lorentzian place $\gamma_\rho=e^{a}>0$ with $|a|\le c'$, and the factor of
+$\Phi(\gamma)$ is $2\sinh(|a|/2)\le2\sinh(c'/2)$. At a complex place
+$\gamma_\rho=e^{a+i\varphi}$ with $a^2+\varphi^2\le4b'^2$, and
+\begin{align*}
+  2\cosh a-2\cos\varphi&=2\sum_{n\ge1}\frac{a^{2n}-(-1)^n\varphi^{2n}}{(2n)!}\le
+  2\sum_{n\ge1}\frac{(a^2+\varphi^2)^n}{(2n)!}\\
+  &=2\cosh\sqrt{a^2+\varphi^2}-2\ \le\ 2\cosh2b'-2=(2\sinh b')^2 .
+\end{align*}
+Since $e\ge1$ and $\sin\alpha'<\sin\alpha$,
+\[
+  \Phi(\gamma)\le(2\sin\alpha')^e\bigl(2\sinh\tfrac{c'}2\bigr)^l(2\sinh b')^{2s}
+  <(2\sin\alpha)^e\bigl(2\sinh\tfrac c2\bigr)^l(2\sinh b)^{2s}\le1 .
+\]
+By Lemma~\ref{nc:lem:avoid} no element $\gamma\ne1$ of $U^1$ is of the form $v\,v'^{-1}$
+with $v,v'\in V$; that is, the sets $uV$, $u\in U^1$, are pairwise disjoint. By
+Lemma~\ref{nc:lem:vol},
+\[
+  \Bigl(\frac{\alpha'}\pi\Bigr)^e c'^{\,l}\,(\pi b'^2)^s\le
+  \frac{2^l(2\pi)^s\covol(\Lambda)}{w_K}.
+\]
+Let $\alpha'\to\alpha$, $c'\to c$, $b'\to b$.
+\end{proof}
+
+\begin{remark}\label{nc:rem:packing}
+(1) For a CM field ($l=s=0$, $\covol(\Lambda)=1$) the theorem with $\alpha=\pi/6$ says
+$w_K\le6^e$, with equality for $\Q(\sqrt{-3})$. (2) The proof uses only (Kr), through
+Lemma~\ref{nc:lem:U1}, and the fact that the norm of a nonzero algebraic integer has
+absolute value at least $1$. It does not use a lower bound for a Mahler measure. A
+bound for the shortest vector of $\Lambda$ would not suffice: at a complex place nothing
+forces $|\sigma_\rho u|\ne1$. (3) The set $V$ is a product; no attempt was made to
+optimise its shape.
+\end{remark}
+
+\subsubsection{Fields without Lorentzian places}\label{nc:sub:l0}
+
+\begin{lemma}\label{nc:lem:oddram}
+Given \textup{(N)}: if $e$ is odd, then $\Ram\ne\emptyset$, and so
+$\prod_{\fp\in\Ram}t'(\fp)>1.299$.
+\end{lemma}
+
+\begin{proof}
+If $\Ram=\emptyset$ then $e$ is even by Lemma~\ref{nc:lem:hasse}(c). The bound for $t'$ is
+in Proposition~\ref{nc:prop:23}.
+\end{proof}
+
+\begin{theorem}[$l=0$]\label{nc:thm:l0}
+Let $l=0$ and $s\ge1$, and put $b=\operatorname{arsinh}\bigl(2^{-1-e/(2s)}\bigr)$. Given
+\textup{(CNF)}, \textup{(Ch)}, \textup{($\Xi$)}, \textup{(Kr)} and \textup{(N)}:
+\begin{gather*}
+  \kappa_K^2=36^s\,m_K^2\ \ge\ \prod_{\fp\in\Ram}t'(\fp)\cdot B_0(e,s),\\
+  B_0(e,s):=\frac1\pi\Bigl(\frac{24}{\pi^2}\Bigr)^e\Bigl(\frac{1296\,b^2}{\pi^4}\Bigr)^s
+  \ \ge\ \frac1\pi\,(1.2158)^e\,(3.0808)^s ,
+\end{gather*}
+and $\prod_{\fp\in\Ram}t'(\fp)\cdot B_0(e,s)\ge1.533$ for all $e\ge1$, $s\ge1$. Moreover
+$B_0(e,s)\ge3.67$ when $s\ge2$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{nc:eq:23} with $l=0$, Lemma~\ref{nc:lem:residue} for $F$ ($r_1=e$, $r_2=s$) and
+$\mathrm{Reg}^1=2^s\covol(\Lambda)$,
+\[
+  m_K^2\ \ge\ \frac{2}{\pi w_K}\Bigl(\frac8\pi\Bigr)^e(2\pi)^{-s}\prod t'(\fp)\cdot
+  \frac12\Bigl(\frac6\pi\Bigr)^e\Bigl(\frac{72}{\pi^3}\Bigr)^s\cdot2^s\covol(\Lambda)
+  =\frac{\prod t'(\fp)}{\pi\,w_K}\Bigl(\frac{48}{\pi^2}\Bigr)^e
+  \Bigl(\frac{72}{\pi^4}\Bigr)^s\covol(\Lambda).
+\]
+Apply Theorem~\ref{nc:thm:packing} with $\alpha=\frac\pi2$ and the given $b$. Its
+hypothesis holds: $2\sinh b=2^{-e/(2s)}$, so
+$(2\sin\alpha)^e(2\sinh b)^{2s}=2^e2^{-e}=1$, and
+$b\le\operatorname{arsinh}\frac12<0.49<\frac\pi2$. It gives
+$\covol(\Lambda)\ge w_K\,2^{-e}(b^2/2)^s$; the factor $w_K$ cancels, and
+\[
+  m_K^2\ \ge\ \frac{\prod t'(\fp)}{\pi}\Bigl(\frac{24}{\pi^2}\Bigr)^e
+  \Bigl(\frac{36\,b^2}{\pi^4}\Bigr)^s .
+\]
+Multiplying by $36^s$ gives the first inequality.
+
+\emph{The closed form.} The function $\operatorname{arsinh}$ is concave on $[0,\infty)$
+and vanishes at $0$, so $\operatorname{arsinh}y\ge2\operatorname{arsinh}(\frac12)\,y$ for
+$0\le y\le\frac12$; and $2\operatorname{arsinh}\frac12=2\log\frac{1+\sqrt5}2=0.962423\ldots$,
+whose square is $0.926259\ldots$ So $b^2\ge0.92625\cdot2^{-2-e/s}$ and
+\[
+  B_0(e,s)\ \ge\ \frac1\pi\Bigl(\frac{24}{\pi^2}\Bigr)^e2^{-e}
+  \Bigl(\frac{1296\cdot0.92625}{4\pi^4}\Bigr)^s\ \ge\ \frac1\pi(1.2158)^e(3.0808)^s,
+\]
+since $12/\pi^2=1.215854\ldots$ and $1296\cdot0.92625/(4\pi^4)=3.08087\ldots$
+
+\emph{The minimum.} The closed form increases with $e$ and with $s$. If $e\ge3$ or
+$s\ge2$ it is at least
+$\frac1\pi\min(1.2158^3\cdot3.0808,\ 1.2158\cdot3.0808^2)=\min(1.7623\ldots,3.673\ldots)$,
+so $B_0(e,s)\ge1.762$; and if $s\ge2$ it is at least
+$\frac1\pi1.2158\cdot3.0808^2\ge3.67$. Two pairs remain. For $(e,s)=(2,1)$:
+$b=\operatorname{arsinh}\frac14=\log\frac{1+\sqrt{17}}4=0.247466\ldots$ and
+$B_0(2,1)=\frac1\pi\cdot\frac{576}{\pi^4}\cdot\frac{1296\,b^2}{\pi^4}=1.53359\ldots$ For
+$(e,s)=(1,1)$: $b=\operatorname{arsinh}(2^{-3/2})=\frac12\log2$ and
+$B_0(1,1)=7776(\log2)^2/\pi^7=1.23696\ldots$; here $e$ is odd, so
+$\prod t'(\fp)>1.299$ by Lemma~\ref{nc:lem:oddram}, and the product is at least
+$1.299\cdot1.2369>1.606$. As $\prod t'(\fp)\ge1$ in all cases, the product
+$\prod t'(\fp)\cdot B_0(e,s)$ is at least $\min(1.762,\,1.533,\,1.606)=1.533$.
+\end{proof}
+
+The exponents show how the bound arises: a Euclidean place costs the factor $2$ in the
+constraint of Theorem~\ref{nc:thm:packing} and returns $48/\pi^2$ in \eqref{nc:eq:23} and
+Lemma~\ref{nc:lem:residue}, net $24/\pi^2\cdot\frac12>1.2158$; a complex place returns
+$36\cdot\frac{72}{\pi^4}\cdot\frac{b^2}2$ with $b$ close to $2^{-1-e/(2s)}$. The factor
+$36^s$ comes from the sharp constant: for $m_K$ itself the argument gives only
+$m_K^2\ge\frac1\pi(1.2158)^e(0.0855)^s$, which is not enough.
+
+\subsubsection{Fields with a Lorentzian place}\label{nc:sub:l1}
+
+Let $l\ge1$. Then $K$ has a real embedding, so $\mu_K=\{\pm1\}$ and $w_K=2$. Let
+\[
+  U^1_+=\{u\in U^1:\ \sigma_\rho(u)>0\ \text{at every Lorentzian place }\rho\},\qquad
+  \Lambda_+=\pos(U^1_+)\subseteq\Lambda .
+\]
+
+\begin{lemma}\label{nc:lem:plus}
+Let $l\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $[\Lambda:\Lambda_+]\le2^{\,l-1}$.
+\item For $u\in U^1_+$, $u\ne1$, with $a_\rho=\log|\sigma_\rho u|$:
+\[
+  \prod_{\rho\ \mathrm{Lorentzian}}2\sinh\frac{|a_\rho|}2\
+  \prod_{\rho\ \mathrm{complex}}\Bigl(2\cosh\frac{a_\rho}2\Bigr)^2\ \ge\ 2^{-e}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The map $U^1\to\{\pm1\}^l$, $u\mapsto(\sgn\sigma_\rho(u))_\rho$, has kernel $U^1_+$, so
+$[U^1:U^1_+]\le2^l$. The kernel of $\pos$ on $U^1$ is $\{\pm1\}$, and $-1\notin U^1_+$
+because $l\ge1$. So $\Lambda/\Lambda_+\cong U^1/(\{\pm1\}\cdot U^1_+)$ has order
+$[U^1:U^1_+]/2\le2^{l-1}$. (b) By Lemma~\ref{nc:lem:avoid}, $\Phi(u)\ge1$. The Euclidean
+factors of $\Phi(u)$ are at most $2$; the Lorentzian factors are $2\sinh(|a_\rho|/2)$,
+because $\sigma_\rho(u)>0$; and a complex factor is
+$2\cosh a_\rho-2\cos\varphi_\rho\le2\cosh a_\rho+2=(2\cosh\frac{a_\rho}2)^2$.
+\end{proof}
+
+\begin{theorem}[$l\ge1$]\label{nc:thm:l1}
+Let $l\ge1$. Given \textup{(CNF)}, \textup{(Ch)}, \textup{($\Xi$)}, \textup{(Kr)} and
+\textup{(Mk)}: for every $c>0$,
+\begin{equation}\label{nc:eq:B2}
+  m_K^2\ \ge\ \frac1{\pi}\Bigl(\frac{48}{\pi^2}\Bigr)^e\Bigl(\frac3\pi\Bigr)^l
+  \Bigl(\frac{72\,c}{\pi^4}\Bigr)^s\ \frac{1}{l!}
+  \Bigl(l\operatorname{arsinh}\Bigl(\tfrac12\bigl(2^{-e}(2\cosh\tfrac c2)^{-2s}\bigr)^{1/l}
+  \Bigr)\Bigr)^{l},
+\end{equation}
+and consequently
+\begin{gather*}
+  m_K^2\ \ge\ 0.1344\cdot(2.4317)^e\cdot(0.15925)^s,\\
+  \kappa_K^2=4^l36^sm_K^2\ \ge\ 0.1344\cdot(2.4317)^e\cdot4^{\,l}\cdot(5.733)^s\ \ge\ 1.307 .
+\end{gather*}
+\end{theorem}
+
+\begin{proof}
+\emph{A bound for $\covol(\Lambda_+)$.} Let $c>0$, $S>0$, and
+\[
+  \fB=\Bigl\{(a_\rho)\in\R^{k}:\ \sum_{\rho\ \mathrm{Lorentzian}}|a_\rho|\le S,\quad
+  |a_\rho|\le c\ \ (\rho\ \text{complex})\Bigr\},
+\]
+a compact convex set, symmetric about $0$, of volume $\frac{(2S)^l}{l!}(2c)^s$. On $\fB$,
+\[
+  \prod_{\rho\ \mathrm{Lorentzian}}2\sinh\frac{|a_\rho|}2\ \le\
+  \Bigl(2\sinh\frac S{2l}\Bigr)^l ,\qquad
+  \Bigl(2\cosh\frac{a_\rho}2\Bigr)^2\le\Bigl(2\cosh\frac c2\Bigr)^2\ \
+  (\rho\ \text{complex}):
+\]
+the first because $\log\sinh$ is concave and increasing on $(0,\infty)$ (its second
+derivative is $-1/\sinh^2$), so that
+$\sum_\rho\log\sinh\frac{|a_\rho|}2\le l\log\sinh\frac{\sum_\rho|a_\rho|}{2l}$ when all
+$a_\rho\ne0$, and the product vanishes otherwise. Suppose that
+\begin{equation}\label{nc:eq:Scond}
+  \Bigl(2\sinh\frac S{2l}\Bigr)^l\Bigl(2\cosh\frac c2\Bigr)^{2s}<2^{-e}.
+\end{equation}
+A nonzero point of $\Lambda_+$ is $\pos(u)$ with $u\in U^1_+$, $u\ne1$; by
+Lemma~\ref{nc:lem:plus}(b) it does not lie in $\fB$. So $\fB$ contains no nonzero point of
+$\Lambda_+$, and by (Mk) $\vol\fB<2^{k}\covol(\Lambda_+)$, that is
+$\covol(\Lambda_+)>S^lc^s/l!$. The supremum of the $S$ that satisfy \eqref{nc:eq:Scond} is
+\[
+  S_0=2l\operatorname{arsinh}X,\qquad
+  X=\tfrac12\bigl(2^{-e}(2\cosh\tfrac c2)^{-2s}\bigr)^{1/l}\ \le\ \tfrac12 .
+\]
+Hence $\covol(\Lambda_+)\ge S_0^{\,l}c^s/l!$, and by Lemma~\ref{nc:lem:plus}(a)
+\[
+  \mathrm{Reg}^1=2^s\covol(\Lambda)\ \ge\ 2^s\,2^{1-l}\,\frac{S_0^{\,l}c^s}{l!}
+  =\frac{2\,(2c)^s}{l!}\bigl(l\operatorname{arsinh}X\bigr)^l .
+\]
+
+\emph{Insertion.} By \eqref{nc:eq:23} with $w_K=2$ and $\prod t'(\fp)\ge1$, and
+Lemma~\ref{nc:lem:residue} for $F$ ($r_1=e+l$, $r_2=s$),
+\[
+  m_K^2\ \ge\ \frac1\pi\Bigl(\frac8\pi\Bigr)^e2^{-l}(2\pi)^{-s}\cdot\frac12
+  \Bigl(\frac6\pi\Bigr)^{e+l}\Bigl(\frac{72}{\pi^3}\Bigr)^s\cdot\mathrm{Reg}^1
+  =\frac1{2\pi}\Bigl(\frac{48}{\pi^2}\Bigr)^e\Bigl(\frac3\pi\Bigr)^l
+  \Bigl(\frac{36}{\pi^4}\Bigr)^s\mathrm{Reg}^1 ,
+\]
+and with the bound for $\mathrm{Reg}^1$ this is \eqref{nc:eq:B2}.
+
+\emph{The closed form.} As in the proof of Theorem~\ref{nc:thm:l0},
+$\operatorname{arsinh}X\ge0.9624\,X$ because $X\le\frac12$. So
+$(l\operatorname{arsinh}X)^l\ge(0.4812\,l)^l\,2^{-e}(2\cosh\frac c2)^{-2s}$, and
+\eqref{nc:eq:B2} gives
+\[
+  m_K^2\ \ge\ \frac1\pi\Bigl(\frac{24}{\pi^2}\Bigr)^e\cdot\frac{(0.4595\,l)^l}{l!}\cdot
+  \Bigl(\frac{72\,c}{\pi^4(2\cosh\frac c2)^2}\Bigr)^s ,
+\]
+where $\frac3\pi\cdot0.4812=0.45951\ldots\ge0.4595$. The sequence
+$v_l=(0.4595\,l)^l/l!$ has $v_{l+1}/v_l=0.4595\,(1+1/l)^l$, which is $0.919$ for $l=1$
+and at least $0.4595\cdot\frac94>1$ for $l\ge2$; so its minimum is
+$v_2=2\cdot0.4595^2=0.42228\ldots$, and $v_l/\pi\ge0.1344$. Further
+$24/\pi^2=2.43170\ldots$ Choose $c=\frac32$: then $2\cosh\frac34=2.58936\ldots$ and
+$72c/(\pi^4(2\cosh\frac c2)^2)=0.16536\ldots\ge0.15925$. This gives the bound for $m_K^2$.
+(Any constant up
+to $0.1653$ is proved; we keep $0.15925$.) Finally $36\cdot0.15925=5.733>1$, $l\ge1$ and $e\ge1$, so
+$\kappa_K^2\ge0.1344\cdot2.4317\cdot4=1.30727\ldots$
+\end{proof}
+
+\begin{remark}\label{nc:rem:l1}
+(1) For $s=0$ the bound of Theorem~\ref{nc:thm:l1} is $\kappa_K^2\ge0.1344\cdot2.4317^e\cdot4^l$.
+For $m_K$ itself it gives $m_K\ge0.973$ only when $e\ge2.068\,s+2.20$. (2) Theorem~\ref{nc:thm:packing} can be used for $l\ge1$
+as well, in place of Minkowski's theorem. With the choices that were tried it gives
+$\kappa_K^2\ge1.09$ except in the signatures $(1,1,0)$ and $(2,1,0)$, where it gives
+less than $\csq^2$ (a computed table, not a proof). This is why the two cases
+are treated by different arguments.
+\end{remark}
+
+\subsubsection{Proof of Theorem~\ref{nc:thm:kappa}}
+
+\begin{proof}[Proof of Theorem~\ref{nc:thm:kappa}]
+A field that is not CM has $k=l+s\ge1$. If $l\ge1$, Theorem~\ref{nc:thm:l1} gives (a). If
+$l=0$ then $s\ge1$, and Theorem~\ref{nc:thm:l0} gives (b). In both cases
+$\kappa_K^2\ge1.307$, and $1.143^2=1.306449<1.307$.
+\end{proof}
+
+\begin{remark}[What the theorem rests on]\label{nc:rem:rests}
+Theorem~\ref{nc:thm:kappa} uses the classical theorems (CNF), (Ch) and ($\Xi$), through
+Proposition~\ref{nc:prop:23} and Lemma~\ref{nc:lem:residue}; (Kr) and the integrality of a
+norm, in Theorem~\ref{nc:thm:packing}; (Mk) for $l\ge1$; and (N), through
+Lemma~\ref{nc:lem:hasse}(c), only to raise the constant for $l=0$ from $1.2369$ to
+$1.533$. Without Lemma~\ref{nc:lem:oddram} the theorem would read $\kappa_K^2\ge1.2369$,
+which is still above $\csq^2<0.94673$. It uses no bound for the number of roots of unity, no
+table of Mahler measures, no theorem of Dobrowolski type, no list of number fields and
+no computation beyond the evaluation of the explicit constants above. The factor
+$2^l6^s$ that separates $\kappa_K$ from $m_K$ matters: without it the bounds of this
+section do not reach $\csq^2$ in many signatures, for example when $l=0$ and $e$ is small
+compared with $s$, or when $s=0$ and $e\le2$.
+\end{remark}

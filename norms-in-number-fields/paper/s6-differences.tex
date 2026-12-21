@@ -1,0 +1,285 @@
+\section{Norms of difference sets of boxes}\label{nf:sec:differences}
+
+For a finite set $S\subseteq K$ let
+\[
+   \cN^\Delta(S)=\#\bigl\{N(z-z'):\ z,z'\in S,\ z\ne z'\bigr\}
+   =\#N\bigl((S-S)\setminus\{0\}\bigr),
+\]
+the number of distinct relative norms of the nonzero differences of $S$. In this section
+we determine $\cN^\Delta$ for boxes of CM fields, and we bound it for boxes and for
+diamond-shaped subsets of boxes in general. This is where the constant $\kappa_K$
+appears. Since $z-z'\in K\subset\C$ has $|z-z'|^2=\rho_1(N(z-z'))$ and $\rho_1$ is
+injective on $F$, $\cN^\Delta(S)$ is also the number of distinct distances between the
+points of $S$ in the plane; this is the application in \cite{amit-ar}.
+
+\subsection{The recipe}\label{nf:sub:recipe}
+
+The two halves of the paper combine as follows. Let $S=\fa\cap W$ for a large window
+$W\subseteq\KR$; then $|S|\approx\vol(W)/\covol(\fa)$, and the norms of the differences
+of $S$ are the elements of $\cN_\fa$ whose image in $\FR$ lies in $\bN(W-W)$. By
+Theorem~\ref{nc:thm:EQ} a proportion $\beta_K/\sqrt{\log x}$ of the points of
+$\fn_0$ in a region of $\FR$ are such norms, so one expects
+\[
+   \cN^\Delta(S)\ \approx\ \frac{\beta_K}{\sqrt{\log x}}\cdot
+   \frac{\vol(\bN(W-W))}{\covol(\fn_0)} .
+\]
+By Theorem~\ref{nc:thm:NKinf} (with $M=1$) the ratio
+$\vol(\bN(W-W))/\vol(W)$ is at least $c_\infty$, with equality for the diamond windows of
+Remark~\ref{nf:rem:NKinfequality}. With \eqref{nf:eq:kappacinf} the expected value is at
+least
+\[
+   c_\infty\,\beta_K\,\frac{\covol(\fa)}{\covol(\fn_0)}\cdot\frac{|S|}{\sqrt{\log|S|}}
+   =\kappa_K\,\frac{|S|}{\sqrt{\log|S|}} .
+\]
+The theorems of this section make the upper half of this heuristic precise for windows
+that are boxes and diamonds, and the whole of it for CM fields. That the lower bound
+holds for every subset of positive density of a box, with the residue classes taken into
+account by Theorem~\ref{cm:thm:NK}, is the main theorem of \cite{amit-ar}
+(Theorem~\ref{nf:thm:dense} below).
+
+\subsection{CM fields}
+
+Let $K$ be a CM field of degree $2g$; the places of $F$ are all Euclidean, and boxes are
+\emph{polydiscs} $\{z\in\fa:|\sigma_jz|\le R_j\}$, $R\in\R^g_{>0}$, in the notation of
+Corollary~\ref{qr:thm:A}. Let $\Sq\colon\C^g\to\R^g_{\ge0}$, $\Sq(w)=(|w_j|^2)_j$; for a
+window $\cW\subseteq\C^g=\KR$, $\bN(\cW-\cW)=\Sq(\cW-\cW)$.
+
+\begin{proposition}[Brunn--Minkowski for the norm map]\label{qr:prop:BM}
+For every bounded measurable $\cW\subset\C^g$ for which $\cW-\cW$ and
+$\Sq(\cW-\cW)$ are measurable,
+\[
+   \vol_g\big(\Sq(\cW-\cW)\big)\ \ge\ \Big(\frac4\pi\Big)^g\vol_{2g}(\cW),
+\]
+with equality when $\cW$ is convex, centrally symmetric and invariant under
+$(w_j)\mapsto(e^{i\theta_j}w_j)$.
+\end{proposition}
+
+\begin{proof}
+Let $U=\Sq(\cW-\cW)$ and $\widetilde U=\Sq^{-1}(U)\supseteq\cW-\cW$. In polar coordinates
+in each factor, $\vol_{2g}(\widetilde U)=\pi^g\vol_g(U)$, because the map $w\mapsto|w|^2$
+pushes Lebesgue measure on $\C$ to $\pi$ times Lebesgue measure on $[0,\infty)$. By the
+Brunn--Minkowski inequality $\vol(\cW-\cW)\ge2^{2g}\vol(\cW)$. Hence
+$\pi^g\vol(U)\ge4^g\vol(\cW)$. If $\cW$ is convex, symmetric and torus invariant, then
+$\cW-\cW=2\cW=\Sq^{-1}(4\Sq(\cW))$, and both inequalities are equalities.
+\end{proof}
+
+\begin{theorem}[Norms of differences in boxes, CM fields]\label{qr:thm:B}
+Let $K$ be a CM field, $\fa$ a fractional ideal, and
+\[
+  c_K=\kappa_K=\Big(\frac2\pi\Big)^g\sqrt{d_F\,N\fd}\;\beta_K
+  =2^{1-r}\Big(\frac2\pi\Big)^g\sqrt{d_F\,N\fd}\,\sqrt{\frac{L(1,\chi)\,E}{\pi\rho_F}} .
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=1pt]
+\item \textup{(Polydiscs.)} Let $M=M(\fa,R)$ and $n=|M|$. As $\prod_jR_j\to\infty$,
+uniformly in $R$,
+\[
+  n=(1+o(1))\,\frac{(2\pi)^g\prod_jR_j^2}{\sqrt{|d_K|}\,N\fa},\qquad
+  \cN^\Delta(M)=(c_K+o(1))\,\frac{n}{\sqrt{\log n}} .
+\]
+\item \textup{(Reinhardt windows.)} Let $\cW\subset\C^g$ be a compact convex set with nonempty
+interior, invariant under $(w_j)\mapsto(e^{i\theta_j}w_j)$ for all real $\theta_j$, and
+$M_t=\{z\in\fa:(\sigma_jz)_j\in t\cW\}$. Then
+$\cN^\Delta(M_t)=(c_K+o(1))\,|M_t|/\sqrt{\log|M_t|}$ as $t\to\infty$.
+\item In both cases $\cN^\Delta(M)\le\#N\big((\fa\cap2\cW)\setminus\{0\}\big)$, where
+$\cW$ is the window of $M$, and the ratio tends to $1$.
+\end{enumerate}
+In particular $c_K$ does not depend on $\fa$, on the shape of the polydisc, or on the
+Reinhardt window.
+\end{theorem}
+
+For $g=1$ this is, in the language of distances, the theorem of Moree and Osburn
+\cite{moree-osburn} for the maximal orders, and for $\Z[i]$ and $\Z[\omega]$ the
+classical count of sums of two squares and of Loeschian numbers in a disc (Landau,
+Bernays), which gives the constants $\csq$ and $\ctri$ of Theorem~\ref{qr:thm:gap};
+for general $g$ it is \cite[Theorem~4.2]{amit-ar}.
+
+\begin{lemma}[Sandwich]\label{qr:lem:42}
+Let $\cW\subset\C^g$ be compact, convex and symmetric, $M=\fa\cap\cW$ in the
+coordinates $(\sigma_jz)_j$, and $0<\tau<1$ such that every translate of $\tau\cW$
+contains a point of $\fa$. Then
+$\fa\cap2(1-\tau)\cW\subseteq M-M\subseteq\fa\cap2\cW$.
+\end{lemma}
+
+\begin{proof}
+Right: $\cW-\cW=2\cW$. Left: for $z\in\fa\cap2(1-\tau)\cW$ the set $-\frac z2+\tau\cW$
+lies in $\cW\cap(\cW-z)$, by convexity:
+$-\frac z2+\tau w=(1-\tau)\frac{-z}{2(1-\tau)}+\tau w$, and likewise for
+$\frac z2+\tau w$. A point $u$ of $\fa$ in it gives $u,u+z\in M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{qr:thm:B}\textup{(a)}]
+Let $W_\varrho$ denote the polydisc with radii $\varrho\in\R^g_{>0}$. Since
+$|\sigma_jz|\le\varrho_j$ if and only if $\sigma_j(N(z))\le\varrho_j^2$,
+\begin{equation}\label{qr:eq:41}
+   \#N\big((\fa\cap W_\varrho)\setminus\{0\}\big)=A_\fa\big((\varrho_j^2)_j\big).
+\end{equation}
+\emph{Balancing.} For $\varepsilon\in U$, $z\mapsto\varepsilon z$ maps $\fa$ onto $\fa$
+and $W_R$ onto $W_{R'}$ with $R'_j=|\sigma_j\varepsilon|R_j$, and it maps the norms of
+the differences of $M(\fa,R)$ bijectively onto those of $M(\fa,R')$ (multiplication by
+$\varepsilon^2$); so $n$ and $\cN^\Delta(M(\fa,R))$ are unchanged, and by Dirichlet's theorem
+we may assume $c_1\varrho\le R_j\le c_2\varrho$ for all $j$, where
+$\varrho=(\prod R_j)^{1/g}$ and $c_1,c_2$ depend on $F$ only. \emph{Count of $n$.} $\fa$
+is a lattice in $\C^g=\R^{2g}$ of covolume $2^{-g}\sqrt{|d_K|}\,N\fa$, and $W_R$ has volume
+$\pi^g\prod R_j^2$; for balanced $R$ the number of lattice points is
+$(\text{volume}/\text{covolume})\cdot(1+O(1/\varrho))$. Hence the formula for $n$, and
+$\log n=\log\prod R_j^2+O(1)$. \emph{Upper bound.} By Lemma~\ref{qr:lem:42} and
+\eqref{qr:eq:41}, $\cN^\Delta(M(\fa,R))\le A_\fa((4R_j^2)_j)$. \emph{Lower
+bound.} Let $\varrho_0$ be such that every closed polydisc with all radii at least
+$\varrho_0$ contains a point of $\fa$, and $\tau=\varrho_0/(c_1\varrho)\to0$. Then
+$\cN^\Delta(M(\fa,R))\ge A_\fa((4(1-\tau)^2R_j^2)_j)$. By Corollary~\ref{qr:thm:A} with
+$x=4^g\prod R_j^2$, respectively $(1-\tau)^{2g}x$, both bounds are
+$(\beta_K+o(1))\,x/(\sqrt{d_F}\,N\fa\sqrt{\log x})$. Dividing by $n/\sqrt{\log n}$,
+\[
+  \frac{\cN^\Delta(M(\fa,R))\sqrt{\log n}}{n}\to\beta_K\,\frac{4^g}{\sqrt{d_F}}\cdot
+  \frac{\sqrt{|d_K|}}{(2\pi)^g}=\Big(\frac2\pi\Big)^g\sqrt{d_F\,N\fd}\;\beta_K=c_K .
+  \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{qr:thm:B}\textup{(b)}, \textup{(c)}]
+$\cW$ is convex and invariant under the torus, hence symmetric and \emph{complete}: if
+$w\in\cW$ and $|w'_j|\le|w_j|$ for all $j$ then $w'\in\cW$ (changing the sign of the
+$j$-th coordinate of $w$ stays in $\cW$, and a convex combination of the two points
+multiplies that coordinate by any number in $[-1,1]$; do this for each $j$, then rotate).
+Let $\Omega=\Sq(\cW)\subset\R^g_{\ge0}$. It is compact and
+down-closed, $w\in\cW$ if and only if $\Sq(w)\in\Omega$, its boundary has measure zero,
+and $\vol_{2g}(\cW)=\pi^g\vol_g(\Omega)$ by polar coordinates in each factor. So
+$\#N((\fa\cap\lambda\cW)\setminus\{0\})=\#\{\delta\in\cN_\fa:\delta\in\lambda^2\Omega\}$.
+A down-closed Jordan-measurable $\Omega$ is approximated
+from inside and from outside by finite unions of boxes $B(X^{(i)})$; the indicator of a
+finite union of such boxes is, by inclusion and exclusion, a signed sum of indicators of
+such boxes, because intersections of boxes $B(\cdot)$ are boxes $B(\cdot)$; and for fixed
+$X$, Corollary~\ref{qr:thm:A} gives
+$A_\fa(\lambda^2X)=(\beta_K+o(1))\lambda^{2g}\vol(B(X))/(\sqrt{d_F}\,N\fa
+\sqrt{2g\log\lambda})$. Hence
+\[
+  \#N\big((\fa\cap\lambda\cW)\setminus\{0\}\big)=(\beta_K+o(1))\,
+  \frac{\lambda^{2g}\,\vol(\Omega)}{\sqrt{d_F}\,N\fa\,\sqrt{2g\log\lambda}}
+  \qquad(\lambda\to\infty).
+\]
+By Lemma~\ref{qr:lem:42} with $\tau=\tau(t)\to0$, $\tau t\to\infty$
+($\cW$ contains a ball, so every translate of $\tau t\cW$ meets $\fa$ once $\tau t$ is
+large), $\cN^\Delta(M_t)$ lies between the counts for $\lambda=2(1-\tau)t$ and $\lambda=2t$, and
+$|M_t|\sim t^{2g}\pi^g\vol(\Omega)\,2^g/(\sqrt{|d_K|}\,N\fa)$. The quotient is the same as
+in (a). Statement (c) was shown along the way.
+\end{proof}
+
+\begin{remark}[Finite sizes]\label{qr:rem:boxcount}
+(1) $\cN^\Delta(M)$ is not equal to $\#N((\fa\cap2\cW)\setminus\{0\})$ in general. For
+$\Q(\zeta_{12})$: $2744$ against $2846$ at $n=5257$ ($3.6\%$), and $10283$ against
+$10498$ at $n=21037$ ($2.0\%$). Heuristically, a difference is missing from $M-M$ only if
+a product of lenses contains no lattice point, which predicts a relative deficit of
+order $n^{-2/3}(\log n)^{g-1}$. Theorem~\ref{nc:thm:EQ} has no error term, so no rate is
+proved. (2) When the group $\cG$ of Lemma~\ref{nc:lem:integral} is not trivial
+(roughly: when the class group of $K$ is not killed by $1-\tau$), the quantity
+$\cN^\Delta\sqrt{\log n}/n$ is $15$ to $30\%$ below $c_K$ at every size that can be
+computed, and different ideal classes differ by tens of percent. For example, for
+$\Q(\sqrt{-23})$, of class number $3$, direct enumeration gives $1.948$, $1.952$,
+$1.969$, $1.984$ at $n=10^3,\dots,10^6$ against the limit $c_K=2.569$. The reason is
+that the exceptional set of Lemma~\ref{nc:lem:integral} has relative size only a
+negative power of $\log x$.
+\end{remark}
+
+\subsection{All fields: boxes and diamonds}
+
+For a field that is not CM the box is not the extremal window: at a Lorentzian place the
+norms of the differences of a box $\{|x|,|y|\le R\}$ fill $[-4R^2,4R^2]$, while the
+diamond $\{|x|+|y|\le R\}$, of half the area, gives $[-R^2,R^2]$ (Theorem~\ref{nc:lem:twoset}).
+Let
+\[
+  S^\diamond(\fa,R)=\Bigl\{z\in M(\fa,R):\
+  \frac{|\sigma_\rho z|}{R_{\sigma_\rho}}+\frac{|\sigma'_\rho z|}{R_{\sigma'_\rho}}\le1\
+  \text{at every place $\rho$ of $F$ that is not Euclidean}\Bigr\}.
+\]
+
+\begin{theorem}[Boxes and diamonds]\label{nf:thm:diamond}
+Let $K$ be as in Section~\ref{nc:sub:setting}, of any signature, and $\fa$ a fractional
+ideal. As $x(R)\to\infty$, uniformly in $R$:
+$|M(\fa,R)|\sim\vol\sB(R)/\covol(\fa)$, $|S^\diamond(\fa,R)|\sim2^{-l}6^{-s}\,|M(\fa,R)|$,
+and
+\[
+  \cN^\Delta(S^\diamond)\le\bigl(\kappa_K+o(1)\bigr)\frac{|S^\diamond|}{\sqrt{\log|S^\diamond|}},
+  \qquad
+  \cN^\Delta(M(\fa,R))\le\bigl(4^l16^s\,m_K+o(1)\bigr)\frac{|M(\fa,R)|}{\sqrt{\log|M(\fa,R)|}} .
+\]
+For a CM field both are equalities \textup{(}Theorem~\ref{qr:thm:B}\textup{)}.
+\end{theorem}
+
+\begin{proof}
+All four quantities are unchanged when $R$ is replaced by $\epsilon R$,
+$\epsilon\in\cO_K^\times$: multiplication by $\epsilon$ maps $M(\fa,R)$ onto
+$M(\fa,\epsilon R)$ and $S^\diamond(\fa,R)$ onto $S^\diamond(\fa,\epsilon R)$, and the
+norms of the differences of a set $S$ onto those of $\epsilon S$, by multiplication by
+$N(\epsilon)$. So it suffices to consider balanced $R$ with $x=x(R)\to\infty$.
+
+\emph{Cardinalities.} $S^\diamond(\fa,R)$ is the set of points of $\fa$ in the convex body
+$R\cdot\mathsf D$, where $\mathsf D\subset\KR$ is the product of unit discs at the
+Euclidean places, diamonds $\{|x|+|y|\le1\}\subset\R^2$ at the Lorentzian places and
+sets $\{|z_1|+|z_2|\le1\}\subset\C^2$ at the complex places; so
+$\vol\mathsf D=\pi^e2^l(\pi^2/6)^s=2^{-l}6^{-s}\vol\sB_1$ (the volume of
+$\{|z_1|+|z_2|\le1\}$ is $\int_0^1 2\pi r(1-r)^2\pi\,dr=\pi^2/6$). For balanced $R$ the
+bodies $R\cdot\mathsf D$ and $\sB(R)$ contain a ball and lie in a ball of radii
+comparable to $\varrho=x^{1/2g}$, and the set of points within distance $t'$ of their
+boundary has volume $O(\varrho^{2g-1}t')$; so the number of points of the lattice $\fa$
+in them is $(1+O(1/\varrho))$ times volume over covolume. This gives the first two
+statements, and $\log|S^\diamond|\sim\log|M(\fa,R)|\sim\log x$.
+
+\emph{Upper bounds.} Let $d=z-z'$ with $z,z'\in S^\diamond$. At a place $\rho$ that is not
+Euclidean, $|\sigma_\rho d|/R_{\sigma_\rho}+|\sigma'_\rho d|/R_{\sigma'_\rho}\le2$, so by
+the inequality of arithmetic and geometric means
+$|\rho(N(d))|=|\sigma_\rho d|\,|\sigma'_\rho d|\le X_\rho$; at a Euclidean place
+$\rho(N(d))\le4X_\rho$. So the type $t_R(N(d))$ lies in
+\[
+  \cD^\diamond=(0,4]^e\times\bigl([-1,0)\cup(0,1]\bigr)^l\times\{v\in\C:0<|v|\le1\}^s,
+\]
+a disjoint union of $2^l$ cells of total measure $4^e2^l\pi^s$. By
+Theorem~\ref{nc:thm:EQ} with $M=1$,
+\[
+  \cN^\Delta(S^\diamond)\le\#\{\nu\in\cN_\fa:t_R(\nu)\in\cD^\diamond\}=
+  \bigl(4^e2^l\pi^s+o(1)\bigr)\frac{\beta_K}{\covol(\fn_0)}\,\sa(x).
+\]
+With \eqref{nc:eq:covolratio}:
+\[
+  \frac{\cN^\Delta(S^\diamond)\sqrt{\log|S^\diamond|}}{|S^\diamond|}\le(1+o(1))\,
+  \frac{4^e2^l\pi^s}{\pi^e2^l(\pi^2/6)^s}\,\beta_K\,2^{-e-s}\sqrt{|d_F|N\fd}
+  =(1+o(1))\,\beta_K\Bigl(\frac2\pi\Bigr)^e\Bigl(\frac3\pi\Bigr)^s\sqrt{|d_F|N\fd},
+\]
+which is $(1+o(1))\,\kappa_K$ by \eqref{nc:eq:mK}. In the same way the differences of
+$M(\fa,R)$ have type in $\fT_4$, which up to a null set is a union of $2^l$ cells of
+total measure $\vol\fT_4=4^g2^l\pi^s$, and
+\[
+  \cN^\Delta(M(\fa,R))\le\bigl(4^g2^l\pi^s+o(1)\bigr)\frac{\beta_K}{\covol(\fn_0)}\,\sa(x),\qquad
+  \frac{4^g2^l\pi^s}{\pi^{e+2s}4^l}\,\beta_K\,2^{-e-s}\sqrt{|d_F|N\fd}=4^l16^s\,m_K .
+  \qedhere
+\]
+\end{proof}
+
+The ratio of the two constants is $4^l16^sm_K/\kappa_K=2^l(8/3)^s$: for a field that is
+not CM the diamonds, subsets of density $2^{-l}6^{-s}$ of the boxes, have
+proportionally fewer norms of differences than the boxes themselves. The bounds of
+Theorem~\ref{nf:thm:diamond} are equalities, and $\kappa_K$ is the least constant for
+dense subsets:
+
+\begin{theorem}[{\cite[Theorems~1.1, 29.1 and Proposition~29.2]{amit-ar}}]\label{nf:thm:dense}
+Let $K$ be as in Section~\ref{nc:sub:setting}, $\fa$ a fractional ideal, $\delta>0$ and
+$\tau_0\in(0,1)$. There is $n_1$ such that for all radii $R$ and all
+$S\subseteq M(\fa,R)$ with $|S|\ge\max(n_1,\delta\,|M(\fa,R)|)$,
+\[
+   \cN^\Delta(S)\ \ge\ (1-\tau_0)\,\kappa_K\,\frac{|S|}{\sqrt{\log|S|}} .
+\]
+Consequently both inequalities of Theorem~\ref{nf:thm:diamond} are asymptotic
+equalities.
+\end{theorem}
+
+We do not use Theorem~\ref{nf:thm:dense} in this paper. Its proof combines
+Theorems~\ref{cm:thm:NK}, \ref{nc:thm:NKinf} and~\ref{nc:thm:EQ} with an equidistribution
+theorem for the lattice points on the fibres $\{d\in\fa:N(d)=\nu\}$ against additive
+characters and a compactness argument; the lower bound for the full box needs the limit
+theorem of \cite[Proposition~38.1]{amit-ar}. So the number
+\[
+  \kappa_K=\inf_{\delta>0}\ \liminf_{x(R)\to\infty}\ \min\Bigl\{\frac{\cN^\Delta(S)\sqrt{\log|S|}}{|S|}:
+  \ S\subseteq M(\fa,R),\ |S|\ge\delta|M(\fa,R)|\Bigr\}
+\]
+is the sharp constant for the number of norms of the differences of dense subsets of
+boxes, independent of $\fa$; for CM fields the box itself is extremal, and for other
+fields the diamond is.
