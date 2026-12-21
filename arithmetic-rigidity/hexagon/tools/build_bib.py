@@ -93,7 +93,7 @@ algebraic number field and the distribution of values of binary integral quadrat
 forms}, Mathematika 22 (1975), 108--111. Not consulted."""),
 ('odoni3', r"""R.~W.~K.~Odoni, \emph{Representations of algebraic integers by
 binary quadratic forms and norm forms from full modules of extension fields}, J. Number
-Theory 10 (1978), 324--333. Not consulted."""),
+Theory 10 (1978), 324--333."""),
 ('prachar', r"""K.~Prachar, \emph{\"Uber Zahlen der Form $a^2+b^2$ in einer
 arithmetischen Progression}, Math. Nachr. 10 (1953), 51--54."""),
 ('price', r"""L.~Price (GPT-6.3 Astra), \emph{A proof of the planar Erd\H{o}s distinct
