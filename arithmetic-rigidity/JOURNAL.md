@@ -585,3 +585,22 @@ I^{Ram} has to be extended before it is used; 964 "since sgn_E != 1" uses e >= 1
 character without saying so, and does not need reducedness; the proof of `nc:lem:dirichlet`
 can use D_1^2 = zeta_K e^h directly. Residual doubt recorded by the audit of the (L)
 statements: `EQ.LocalSymbols` relies on `IsRamPrime` at dyadic primes (to be re-read).
+
+## Phase 36 (20 Dec, 06:50 UTC; integrated 21 Dec, 02:30 UTC): Lean round fourteen (cut short)
+
+Seven workers were started; the Fable usage limit stopped five of them after a few minutes
+(two finished). The campaign deadline (20 Dec 22:45 UTC) passed while the limit was in force;
+no further workers were started. Full build passes (144,490 lines).
+- Finished: `Asm4*` (`Asm4.ncMainAt_of_remaining` from 3 (L) and 10 (P) fields; status text in
+  `lean/PARTS-III-IV-STATUS.md`); `KDG*` (`KDG.kapDense : LocalH90 K a -> PFX.KapDense K a`:
+  Hilbert 90 at infinity by one formula, and cocompactness of O_K in place of weak
+  approximation, since tau(y/m)/(y/m) = tau y/y for a natural number m).
+- Partial files that compile and are kept: `EQXChar` (`EQX.tildeExists`, `EQX.chiSgn` from
+  `LemHasseC`, `EQX.sgnNe`: proved), `EQXTails` (`EQX.tailsZ` from `LemDirichlet`: proved),
+  `EQNCount`, `EQNFwd` (`EQN.normIffEta_mp`: one direction of `EQL.NormIffEta`), `EQCLocal`
+  (local part of `nc:lem:char`), `EQTGroup` (the torus T_F as a compact group, characters),
+  `KDLRing` (ring model of O_K tensor Z_p). Unfinished files that did not compile
+  (`EQXDich`, `EQTPair`, `KDLStruct`) are not in the repository.
+- (P) statements still open for `NcMainAt K`: `EQO.LemChar`, the converse direction of
+  `EQL.NormIffEta`, `EQW.WeakDich`, `EQW.WeakTrunc`, `EQW.TwistTrunc`, `KDG.LocalH90`.
+  The four proved this round are not yet removed from `PartIVPaperSteps4` (a fifth assembly).
