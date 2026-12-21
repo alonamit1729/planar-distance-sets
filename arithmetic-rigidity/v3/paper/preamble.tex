@@ -14,9 +14,9 @@
 \newenvironment{longtable}[1]{\begin{center}\begin{tabular}{#1}}{\end{tabular}\end{center}}
 \def\endhead{}
 \usepackage{xcolor}
-% Theorem numbers of the two companion papers are read from their .aux files
-% (build.sh compiles them first). For a Hexagon upload they must first be replaced by
-% fixed numbers (not yet scripted).
+% Theorem numbers of the companion papers are read from .aux files: Paper 1 from the frozen
+% labels of its posted version (companions/), Paper 2 from its current build (build.sh).
+% Freeze Paper 2 the same way once it is posted. A Hexagon upload must include companions/.
 \usepackage{xr-hyper}
 % Links (same block in all three papers of the split, and the colour of the g(7), g(8) papers):
 % citations, internal references and URLs in one visible blue.
@@ -27,7 +27,7 @@
 % \gfile{path from repo root}{text}, \gdir{path}{text}: GitHub links in typewriter type.
 \newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
-\externaldocument[P1:]{../../../norms-in-number-fields/paper/norms-in-number-fields}
+\externaldocument[P1:]{companions/norms-in-number-fields-v1}
 \externaldocument[P2:]{../../../lattice-circles/paper/lattice-circles}
 % \Pone[Lemma]{label} gives [N, Lemma 3.2]; the default type is Theorem.
 \newcommand{\Pone}[2][Theorem]{\cite[#1~\ref*{P1:#2}]{norms}}

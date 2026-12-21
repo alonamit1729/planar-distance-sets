@@ -5,15 +5,18 @@ On 21 December 2026 the paper *Arithmetic rigidity of planar sets with few disti
 
 | Paper | Folder | Contents |
 |---|---|---|
-| 1. Norms in number fields | `norms-in-number-fields/` | counts of relative norms, norm Kneser inequality, the constants and the gap |
+| 1. Norms in number fields ([Hexagon 2612.05376](https://hexagonmath.org/2612.05376)) | `norms-in-number-fields/` | counts of relative norms, norm Kneser inequality, the constants and the gap |
 | 2. Lattice points on almost all circles against additive characters | `lattice-circles/` | the minor arc estimate (Theorem E) |
 | 3. This folder | `arithmetic-rigidity/v3/` | dense subsets of boxes (one proof for all fields), rigidity theorems C, D, Corollary E |
 
 ## Build
 
 `paper/build.sh` regenerates `paper/bib-auto.tex` (from `../hexagon/*-bib.tex` and `paper/extra-bib.tex`,
-keeping the cited keys), compiles Papers 1 and 2 (their `.aux` files give the theorem numbers cited here,
-through `xr-hyper`), then compiles `paper/arithmetic-rigidity.tex`. Edit the section files `paper/s*.tex`.
+keeping the cited keys), compiles Paper 2 (its `.aux` file gives the theorem numbers cited here, through
+`xr-hyper`), then compiles `paper/arithmetic-rigidity.tex`. Paper 1 is posted (Hexagon 2612.05376v1), so its
+numbers are frozen: `paper/companions/norms-in-number-fields-v1.aux` holds the labels of the posted version,
+built from `norms-in-number-fields/hexagon/norms-in-number-fields-hexagon.zip`. Do the same for Paper 2 once
+it is posted. Edit the section files `paper/s*.tex`.
 
 ## Map from version 2
 
