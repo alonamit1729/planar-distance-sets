@@ -17,7 +17,7 @@ PRIMARY SUBJECT
 math.NT — Number Theory
 
 TAGS
-lattice points on circles, sums of two squares, additive characters, exponential sums, almost all circles, major and minor arcs, sieve methods, fundamental lemma, Gaussian integers, Eisenstein integers, CM fields, relative norms, Hecke characters, equidistribution, AI-generated proof
+lattice points, circles, exponential sums
 
 CROSS-LIST SUBJECTS (optional; up to 8)
 math.CO — Combinatorics   (only if you want the distinct-distances readership; otherwise leave empty)
