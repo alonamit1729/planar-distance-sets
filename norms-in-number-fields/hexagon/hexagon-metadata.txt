@@ -1,0 +1,70 @@
+HEXAGON SUBMISSION DATA
+Paper: Norms in number fields
+NEW PAPER (not a new version of an existing one)
+Upload: norms-in-number-fields-hexagon.zip (norms-in-number-fields.tex + anc/constants.py; pdfLaTeX, 3 passes, 46 pages, no undefined references)
+
+=== 01 THE WORK ===
+
+TITLE
+Norms in number fields
+
+ABSTRACT (paste as one line)
+Let $K/F$ be a quadratic extension of number fields. We prove a norm analogue of Kneser's theorem at the finite places: for compact open sets $X,Y$ in a product of local rings of $K$, the image measure of the norms of $X-Y$ is at least $\sqrt{|X|\,|Y|}$, with equality for $X=Y$ exactly on translates of products of an ideal and a "saturated" subgroup, which need not be an ideal. At the infinite places the analogous inequalities have the sharp constants $4/\pi$, $1$ and $6/\pi$. For $K\subset\mathbb{C}$ stable under complex conjugation and $F=K\cap\mathbb{R}$, we count the relative norms of the integers of $K$ in boxes of $F$: for a CM field their number is asymptotic to $\beta_K\,x/\sqrt{\log x}$ with an explicit constant $\beta_K$, uniformly in the shape of the box and equidistributed in residue classes, and a version by type holds for every $K$. As a consequence, a box of $n$ integers of a CM field $K$ has $(\kappa_K+o(1))\,n/\sqrt{\log n}$ distinct relative norms of differences, with an explicit $\kappa_K$, and for every $K$ suitable boxes have at most that many. Finally we show that $\kappa_K=0.70449\ldots$ for $\mathbb{Q}(\sqrt{-3})$, $\kappa_K=0.97303\ldots$ for $\mathbb{Q}(i)$, and $\kappa_K>1.06$ for every other field: by the class number formula and Chevalley's formula for CM fields, and by a packing bound for units of relative norm one otherwise. The proofs were produced by AI models (Claude Fable 5.2 and Claude Opus 5.5) and have not been checked by a human; see the section AI Provenance.
+
+AUTHOR COMMENTS
+46 pages. The results on norms of quadratic extensions from Hexagon 2612.04304 (Arithmetic rigidity of planar sets with few distinct distances), stated in their natural generality and proved in full; that paper will cite this one for them. Some statements are more general here: the norm Kneser inequality and its cases of equality hold over any nonarchimedean local field, and the count of norms in boxes is proved for all signatures at once. A companion paper on lattice points on almost all circles against additive characters is forthcoming. The two-set form of the norm Kneser inequality and the classification of its cases of equality are due to a note of ChatGPT-Astra (OpenAI), credited in the text. The proofs were produced by Claude Fable 5.2 and Claude Opus 5.5 (Anthropic) and have been checked only by AI models and in part by a Lean formalization; see the section "AI Provenance". Code, data and Lean files: https://github.com/alonamit1729/planar-distance-sets/tree/main/norms-in-number-fields
+
+PRIMARY SUBJECT
+math.NT — Number Theory
+
+TAGS
+norm Kneser inequality, relative norms, quadratic extensions, CM fields, norms in boxes, Landau-Ramanujan constant, Bernays constant, local norm maps, Brunn-Minkowski inequality, units of relative norm one, Chevalley ambiguous class formula, distinct distances, AI-generated proof
+
+CROSS-LIST SUBJECTS
+math.CO — Combinatorics
+math.MG — Metric Geometry
+
+MSC2020 CLASSIFICATIONS (code 1 is primary)
+1. 11R45  Density theorems
+2. 11P70  Inverse problems of additive number theory, including sumsets
+3. 11R27  Units and factorization
+4. 11R29  Class numbers, class groups, discriminants
+5. 11R42  Zeta functions and L-functions of number fields
+6. 11N25  Distribution of integers with specified multiplicative constraints
+7. 11S15  Ramification and extension theory
+8. 52A40  Inequalities and extremum problems involving convexity in convex geometry
+
+ARXIV IDENTIFIER
+(leave empty)
+
+=== 02 CONTRIBUTORS ===
+
+Contributor 1: Alon Amit (submitting contributor); Affiliation: (leave empty)
+
+Text of the contribution: Primarily AI-generated
+
+Human understanding: None of this contribution has been checked and understood by any human.
+
+PROVENANCE STATEMENT
+The statements, proofs and computations were produced by Claude Fable 5.2 (Anthropic) in the work for Hexagon 2612.04304 (18-21 December 2026). The generalisations made here and the text of this paper were written by Claude Opus 5.5 (Anthropic) on 21 December 2026. Alon Amit proposed the problem from which the results arose, proposed separating these results into their own paper, supplied a note and a referee report by ChatGPT (OpenAI) and the pages of the printed sources against which the cited classical theorems were checked, and takes responsibility for posting; he did not write or verify the proofs. The two-set form of the norm Kneser inequality and the classification of its cases of equality are from the note "Products of local norm maps" by ChatGPT-Astra (OpenAI); the certified constants, a shorter proof of the CM gap and the geometric-mean form at the infinite places were proposed in the ChatGPT referee report. The proofs taken from 2612.04304 were read by independent sessions of the same model and tested numerically (PARI/GP, Python; over 11,000 number fields for the lower bound on kappa); the generalisations made here have been read once, by the session that wrote them. A Lean 4/Mathlib formalization checks, as deductions from classical statements entered as hypotheses, the norm Kneser inequality at finite level for every quadratic extension, the two-set inequalities at the infinite places, the norm Kneser inequality with all places, the count of norms by type and the lower bound 1.066 for the gap; the paper lists what is not formalized. No human has verified the proofs.
+
+=== 03 TOOLS USED ===
+Anthropic: Claude Fable 5.2
+Anthropic: Claude Opus 5.5
+OpenAI: ChatGPT (note "Products of local norm maps"; referee report)
+Lean 4 with Mathlib (proof assistant)
+PARI/GP (computer algebra)
+Python (numerical checks; certified constants in integer arithmetic)
+
+=== 04 FORMALIZATION ===
+https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/lean
+(status of each result: PARTS-III-IV-STATUS.md in that folder)
+
+=== 05 FILES AND LICENSE ===
+Source ZIP: norms-in-number-fields-hexagon.zip
+AI provenance files: none
+License: CC BY 4.0 — Creative Commons Attribution 4.0
+
+RELATED PAPERS
+Hexagon 2612.04304 (Arithmetic rigidity of planar sets with few distinct distances), which uses these results.
+Forthcoming: Lattice points on almost all circles against additive characters (cited in Section 6 as forthcoming; update the reference once it is posted).

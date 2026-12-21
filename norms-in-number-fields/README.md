@@ -30,3 +30,9 @@ cd paper && latexmk -pdf norms-in-number-fields.tex
 ```
 
 The main file inputs `preamble.tex`, the section files `s1-intro.tex` to `s10-provenance.tex` and `bib.tex`.
+
+## Hexagon package
+
+`hexagon/norms-in-number-fields-hexagon.zip` holds the flattened source `hexagon/norms-in-number-fields.tex` (generated
+from `paper/`; edit `paper/` and flatten again) and `anc/constants.py`. It compiles with pdflatex in three passes
+(46 pages). `hexagon/hexagon-metadata.txt` has the fields of the Hexagon submission form, in order.
