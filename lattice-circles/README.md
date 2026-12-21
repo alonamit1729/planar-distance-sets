@@ -28,4 +28,4 @@ Numbers quoted in Section 9 of the paper are printed in the log files next to th
 
 Package for the first Hexagon version: [`hexagon/lattice-circles-hexagon.zip`](hexagon/lattice-circles-hexagon.zip) (the
 flattened `.tex`) and [`hexagon/hexagon-metadata.txt`](hexagon/hexagon-metadata.txt) (form fields). The paper's code links
-point to the tag `lattice-circles-v1`.
+point to `main`.
