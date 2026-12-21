@@ -7,7 +7,15 @@
 \usepackage{enumitem}
 \usepackage{booktabs,array}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+% Links (same block in all three papers of the split, and the colour of the g(7), g(8) papers):
+% citations, internal references and URLs in one visible blue.
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
+\newcommand{\reporef}{main}
+% \gfile{path from repo root}{text}, \gdir{path}{text}: GitHub links in typewriter type.
+\newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
+\newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
 
 \numberwithin{equation}{section}
 \theoremstyle{plain}
@@ -2145,7 +2153,7 @@ smooth weight along the orbits of $U^1$ (Remark~\ref{nc:rem:Eremarks}).
 
 \section{Numerical checks}\label{sec:num}
 
-All computations are in the folder \texttt{arithmetic-rigidity/code/} of the
+All computations are in the folder \gdir{arithmetic-rigidity/code/}{arithmetic-rigidity/code/} of the
 repository \url{https://github.com/alonamit1729/planar-distance-sets}, with the log files
 named below; every number quoted here is printed in one of them. They test the
 mechanisms of the proof; they cannot test the asymptotic statement, for the reason
@@ -2153,8 +2161,8 @@ given at the end of this section.
 
 \paragraph{Theorem~\ref{thm:introE}.} Let
 $E_1(\theta)=\cN(X)^{-1}\sum_{n\le X}|S_n(\theta)|/r(n)$. Table~\ref{tab:E} is from
-\texttt{D/p6/fibre\_sums.py} (logs \texttt{fibre\_sums\_1e5.log}, \texttt{\_1e6.log},
-\texttt{\_1e7.log}); $\theta$ is written as a point $(\re\theta,\im\theta)$. The last
+\gfile{arithmetic-rigidity/code/D/p6/fibre_sums.py}{D/p6/fibre\_sums.py} (logs \gfile{arithmetic-rigidity/code/D/p6/fibre_sums_1e5.log}{fibre\_sums\_1e5.log}, \gfile{arithmetic-rigidity/code/D/p6/fibre_sums_1e6.log}{\_1e6.log},
+\gfile{arithmetic-rigidity/code/D/p6/fibre_sums_1e7.log}{\_1e7.log}); $\theta$ is written as a point $(\re\theta,\im\theta)$. The last
 columns give the mean of $|S_n(\theta)|^2/r(n)$ over the $n\le10^7$ with $r(n)=r$: the
 value $1$ corresponds to random phases, the value $r$ to no cancellation.
 
@@ -2184,17 +2192,17 @@ The mean of $r(n)^{-1/2}$ over the norms up to $10^5,10^6,10^7$ is $0.301$, $0.2
 $0.282$, and $E_1$ at a generic frequency is about $0.8$ times this. So the $\eps$ of
 Theorem~\ref{thm:introE} is about $0.23$ at $X=10^7$, and by the heuristic above it falls
 below $0.1$ only when $\log X$ is of the order of $10^4$. An independent computation
-(\texttt{R/p7/}) reproduced the logs for $X=10^5$ exactly and added tests at $X=10^6$: for
+(\gdir{arithmetic-rigidity/code/R/p7/}{R/p7/}) reproduced the logs for $X=10^5$ exactly and added tests at $X=10^6$: for
 $|\theta|=K/\sqrt X$ the transition to the generic level takes place between $K=1$ and
 $K=16$, and Gaussian rationals of height $5,9,25,49$ are visibly major while those of
 height $61$ and $101$ are not.
 
-The window mechanism was tested in \texttt{D/p6/window\_check.py}
-(\texttt{window\_check.log}): for $Y=3\cdot10^5$ and the window parts $m=65,1105,32045$
+The window mechanism was tested in \gfile{arithmetic-rigidity/code/D/p6/window_check.py}{D/p6/window\_check.py}
+(\gfile{arithmetic-rigidity/code/D/p6/window_check.log}{window\_check.log}): for $Y=3\cdot10^5$ and the window parts $m=65,1105,32045$
 ($r(m)=16,32,64$), the weighted mean $A$ of $|G_m(\theta\conj y)|^2$ over $y$ prime to $m$
 with the weight $1/r(N(y))$ satisfies $A\,r(m)=1.00$ to $1.03$ at six minor frequencies,
 and equals $4.16$, $8.31$, $16.6$ at $\theta=\frac13$; the window identity was checked on
-$400$ random cases (\texttt{R/p7/audit\_tests.py}).
+$400$ random cases (\gfile{arithmetic-rigidity/code/R/p7/audit_tests.py}{R/p7/audit\_tests.py}).
 
 \paragraph{Lemma~\ref{ds:lem:R}.} Table~\ref{tab:R} compares the sifted exponential sums
 with the main term of \eqref{ds:eq:smallq}.
@@ -2216,18 +2224,18 @@ $(\frac12/\sqrt Y,0)$ & $|J_1(\pi)|/(\pi/2)=0.181$ & $0.1812$ & $0.1809$\\
 \end{tabular}
 \caption{Lemma~\ref{ds:lem:R}: the ratio
 $|\sum\rho_{\cQ}(y)e(\ip\phi y)|/\sum\rho_{\cQ}(y)$ for $\cQ$ the set of all split primes
-below $z$ (\texttt{D/p6/rough\_sums.py}, \texttt{rough\_sums.log}).}\label{tab:R}
+below $z$ (\gfile{arithmetic-rigidity/code/D/p6/rough_sums.py}{D/p6/rough\_sums.py}, \gfile{arithmetic-rigidity/code/D/p6/rough_sums.log}{rough\_sums.log}).}\label{tab:R}
 \end{table}
 
-\paragraph{Further checks} (\texttt{R/phase9/checks.py},
-\texttt{R/phase9/eisenstein\_checks.py}, logs of the same names).
+\paragraph{Further checks} (\gfile{arithmetic-rigidity/code/R/phase9/checks.py}{R/phase9/checks.py},
+\gfile{arithmetic-rigidity/code/R/phase9/eisenstein_checks.py}{R/phase9/eisenstein\_checks.py}, logs of the same names).
 \begin{itemize}[leftmargin=2em]
 \item $\sup_{x>0}\sqrt x\,|J_1(x)|=0.8250$, attained near $x=2.17$; this is the bound used
 in the proof of Lemma~\ref{ds:lem:R}.
 \item For $\theta=1/(1-2i)$ the ratio $S_n(\theta)/r(n)$ equals $\frac38$ for $5\,\|\,n$ and
 $\frac7{12}$ for $5^2\,\|\,n$ (means over the $n\le2\cdot10^5$ with $r(n)\ge64$:
 $0.375000$ and $0.583333$), in agreement with Remark~\ref{ds:rem:Enecessary}.
-\item For $\Z[\omega]$ (\texttt{D/p7/cm\_fibres.py}, log \texttt{cm\_fibres\_3\_1e6.log},
+\item For $\Z[\omega]$ (\gfile{arithmetic-rigidity/code/D/p7/cm_fibres.py}{D/p7/cm\_fibres.py}, log \gfile{arithmetic-rigidity/code/D/p7/cm_fibres_3_1e6.log}{cm\_fibres\_3\_1e6.log},
 $X=10^6$): at a generic frequency the mean of $|S_n|^2/r(n)$ is $0.98$ and $0.96$ at
 $r=24$ and $48$. Further, $r(n)=6\prod_{p\ \mathrm{split}}(v_p(n)+1)$ for all $23878$
 norms up to $1.2\cdot10^5$; the identity $S_n(\theta)=\frac16\sum_{y\in\Phi_{n_2}}S_{n_1}(\theta\conj y)$
@@ -2251,7 +2259,7 @@ checks of Section~\ref{sec:num} were written and run by Claude sessions; some we
 repeated by an independent session.
 
 The deduction of Theorem~\ref{thm:introgeneral} was formalised in Lean~4 with Mathlib
-(folder \texttt{arithmetic-rigidity/lean/} of the repository above, theorem
+(folder \gdir{arithmetic-rigidity/lean/}{arithmetic-rigidity/lean/} of the repository above, theorem
 \texttt{PartIV.Asm4.theoremE}), from classical results stated as hypotheses (Hecke's
 theorems on $L$-functions of Gr\"ossencharacters and their consequences); the
 statements of these hypotheses were checked against the literature. The formal
