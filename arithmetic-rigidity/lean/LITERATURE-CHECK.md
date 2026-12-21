@@ -25,7 +25,7 @@ Result: **no mismatch found.** Caveats are listed at the end.
 | `NonCM.XiMonotone` | s(s-1) Lambda_F(s) is increasing for real s >= 1 (Hadamard product, zeros have real part < 1) | M (argument re-derived) |
 | `NonCM.DedekindZetaTwoLe` | Euler product comparison | M (elementary) |
 | `DedekindRamified` | d_K = d_F^2 N(disc), ramified primes divide the relative discriminant | M |
-| `EQ.Delange` | Delange 1954, Thm III; Tenenbaum, Thm II.7.28 | M |
+| `EQ.Delange` (and the unused `PartII.Classical.DelangeTauberianHalf`) | Delange 1954, Thm III; Tenenbaum, Thm II.7.28 | **S**: Tenenbaum Thm II.7.28 (i) with a = 1, q = 0, omega = varpi - 1 > -1 (so not a negative integer): A(x) ~ g_0(1)/Gamma(varpi) x (ln x)^{varpi-1}. The Lean hypotheses are stronger (g, h analytic on all of Re s >= 1 and the identity on all of Re s > 1, where Tenenbaum needs F holomorphic on the line away from s = 1 and the shape only near s = 1), so the Lean statement is a special case. Lean writes Re g(1); g(1) is real under the hypotheses |
 | `EQ.IsGrossen`, `EQ.HeckeL`, `EQ.HeckeZeta` | Neukirch, ANT, VII (6.1) (definition), VII (8.5); nonvanishing on Re s = 1 | M; the imprimitive Euler factors do not vanish on Re s = 1 |
 | `EQ.HasseNormTheorem`, `EQ.LocalSymbols`, `EQ.SymbolProductFormula` | Hasse norm theorem (cyclic case); local norm index e at units; product formula for the quadratic Hilbert symbol | M; ramified clause "[U_F : N U_K] = 2" holds at dyadic primes too |
 | `EQ.WeakApproximation` | weak approximation theorem | M |
