@@ -14,9 +14,8 @@
 \newenvironment{longtable}[1]{\begin{center}\begin{tabular}{#1}}{\end{tabular}\end{center}}
 \def\endhead{}
 \usepackage{xcolor}
-% Theorem numbers of the companion papers are read from .aux files: Paper 1 from the frozen
-% labels of its posted version (companions/), Paper 2 from its current build (build.sh).
-% Freeze Paper 2 the same way once it is posted. A Hexagon upload must include companions/.
+% Theorem numbers of the companion papers are frozen: they are read from the labels of their
+% posted versions (companions/*.aux). tools/flatten.py replaces them by numbers for Hexagon.
 \usepackage{xr-hyper}
 % Links (same block in all three papers of the split, and the colour of the g(7), g(8) papers):
 % citations, internal references and URLs in one visible blue.
@@ -28,7 +27,7 @@
 \newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
 \externaldocument[P1:]{companions/norms-in-number-fields-v1}
-\externaldocument[P2:]{../../../lattice-circles/paper/lattice-circles}
+\externaldocument[P2:]{companions/lattice-circles-v1}
 % \Pone[Lemma]{label} gives [N, Lemma 3.2]; the default type is Theorem.
 \newcommand{\Pone}[2][Theorem]{\cite[#1~\ref*{P1:#2}]{norms}}
 \newcommand{\Ptwo}[2][Theorem]{\cite[#1~\ref*{P2:#2}]{circles}}

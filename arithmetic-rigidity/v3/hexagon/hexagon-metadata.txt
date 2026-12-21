@@ -1,0 +1,70 @@
+HEXAGON SUBMISSION DATA
+Paper: Arithmetic rigidity of planar sets with few distinct distances
+VERSION 3 of Hexagon 2612.04304 (upload as a new version of that paper)
+Upload: arithmetic-rigidity-v3-hexagon.zip (arithmetic-rigidity.tex + anc/constants.py; pdfLaTeX, 3 passes, 51 pages, no undefined references)
+
+=== 01 THE WORK ===
+
+TITLE
+Arithmetic rigidity of planar sets with few distinct distances
+
+ABSTRACT (paste as one line)
+Conditionally on a recent unrefereed manuscript of Goel, which builds on one of Price (or on one explicit hypothesis read from Price's manuscript alone), we prove the conjecture of Erd\H{o}s and Fishburn for all sufficiently large $k$: every planar set with exactly $k$ distinct distances and the largest possible number of points is similar to a subset of the triangular lattice. In detail: a planar $n$-point set $P$ has at least $c\,n/\sqrt{\log n}$ distinct distances according to a recent manuscript of Price, and by a paper of Goel that builds on it every set with $D(P)\le C\,n/\sqrt{\log n}$ lies, up to $\varepsilon n$ points, in a bounded box of algebraic integers of a number field $K$ from a finite list. We determine the sharp constants attached to these fields. Unconditionally: for every number field $K\subset\mathbb{C}$ that is stable under complex conjugation and not real, every subset $S$ of positive density of a box of $K$ has $D(S)\ge(1-o(1))\,\kappa_K\,|S|/\sqrt{\log|S|}$, with an explicit constant $\kappa_K$ that is attained. Together with the gap theorem of a companion paper, $\kappa_K=c_\triangle=0.70449\ldots$ for $\mathbb{Q}(\sqrt{-3})$, $\kappa_K=c_\square=0.97303\ldots$ for $\mathbb{Q}(i)$, and $\kappa_K\ge1.066$ for every other field, this gives, conditionally on Goel's structure theorem: every sufficiently large planar set with $D(P)\le c\,n/\sqrt{\log n}$, $c<c_\square$, is similar to a subset of the triangular lattice, and no constant larger than $c_\square$ has this property; the minimum number of distinct distances of $n$ points is $(c_\triangle+o(1))\,n/\sqrt{\log n}$; and the statement on extremal sets above holds for all large $k$. Conditionally on one explicit hypothesis read from the proofs in Price's manuscript alone we obtain the same rigidity for $c<0.9\,c_\square=0.87573\ldots$\,, and the same statement on extremal sets. The thresholds are ineffective. The conditional results rest on unrefereed manuscripts. The proofs were produced by an AI model, Claude Fable 5.2, and have been checked only by AI models; see the section AI Provenance.
+
+AUTHOR COMMENTS (what changed in this version; 1000 characters)
+51 pages (v2: 182). Version 3 is a restructuring. The results on norms of quadratic extensions are now in the separate paper Norms in number fields (Hexagon 2612.05376), and the estimate for lattice points on almost all circles is in Lattice points on almost all circles against additive characters (Hexagon 2612.05389). This paper cites both and keeps the dense-subset theorem (Theorem A), now with one proof for all number fields, and the rigidity results (Theorems C, D and Corollary E). The separate proofs for Z[i], Z[omega] and CM fields (Parts II and III of v2) are dropped, since the general proof covers them. No theorem, constant or hypothesis has changed. Conditional on Price (Hexagon 2612.03581v1) and Goel (Hexagon 2612.04101v1), both unrefereed. The solution was produced by Claude Fable 5.2 (Anthropic); the restructuring by Claude Opus 5.5; see the section "AI Provenance". Code, data and Lean files: https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity
+
+PRIMARY SUBJECT
+math.CO — Combinatorics
+
+TAGS (Hexagon limit about 64 characters; this is 55)
+Erdos-Fishburn conjecture, distinct distances, rigidity
+
+CROSS-LIST SUBJECTS
+math.NT — Number Theory
+math.MG — Metric Geometry
+
+MSC2020 CLASSIFICATIONS (code 1 is primary)
+1. 52C10  Erdos problems and related topics of discrete geometry
+2. 11N25  Distribution of integers with specified multiplicative constraints
+3. 11R42  Zeta functions and L-functions of number fields
+4. 11R27  Units and factorization
+5. 11H06  Lattices and convex bodies (number-theoretic aspects)
+6. 11B30  Arithmetic combinatorics; higher degree uniformity
+7. 11E25  Sums of squares and representations by other particular quadratic forms
+
+ARXIV IDENTIFIER
+(leave empty)
+
+=== 02 CONTRIBUTORS ===
+
+Contributor 1: Alon Amit (submitting contributor); Affiliation: (leave empty)
+
+Text of the contribution: Primarily AI-generated
+
+Human understanding: None of this contribution has been checked and understood by any human.
+
+PROVENANCE STATEMENT
+The statements, proofs and computations were produced by Claude Fable 5.2 (Anthropic) on 18-19 December 2026; the Lean formalization followed on 19-21 December. The division into three papers and the text of this version were made by Claude Opus 5.5 (Anthropic) on 21 December 2026; no statement was changed. Alon Amit proposed the problem and the plan, supplied the manuscripts of Price and Goel, a referee report by ChatGPT (OpenAI) and the printed sources against which the cited classical theorems were checked, proposed the split, and takes responsibility for posting; he did not write or verify the proofs. The proofs were read by independent sessions of the same model and tested numerically. A Lean 4/Mathlib formalization checks the lower bound of Theorem A and the gap of Theorem B as deductions from classical theorems alone (each compared with a printed source), and the deductions of Theorems C, D and Corollary E(i) from the hypotheses taken from Price and Goel. The conditional results rest on the unrefereed manuscripts Hexagon 2612.03581 (Price) and 2612.04101 (Goel), which were not verified. No human has verified the proofs.
+
+=== 03 TOOLS USED ===
+Anthropic: Claude Fable 5.2
+Anthropic: Claude Opus 5.5
+OpenAI: ChatGPT (referee report)
+Lean 4 with Mathlib (proof assistant)
+PARI/GP (computer algebra)
+Python (numerical checks; certified constants in integer arithmetic)
+
+=== 04 FORMALIZATION ===
+https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/lean
+(what is checked and what is assumed: README.md and LITERATURE-CHECK.md in that folder)
+
+=== 05 FILES AND LICENSE ===
+Source ZIP: arithmetic-rigidity-v3-hexagon.zip
+AI provenance files: none
+License: CC BY 4.0 — Creative Commons Attribution 4.0
+
+RELATED PAPERS
+Hexagon 2612.05376 (Norms in number fields), cited for the count of norms, the norm Kneser inequality and the gap.
+Hexagon 2612.05389 (Lattice points on almost all circles against additive characters), cited for Theorem E.
+Hexagon 2612.03581 (Price) and 2612.04101 (Goel), the manuscripts the conditional results rest on.
