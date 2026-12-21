@@ -1,19 +1,21 @@
-# Parts III and IV: status after round thirteen (20 December 2026)
+# Parts III and IV: status at the start of round fourteen (20 December 2026)
 
 This file states the results of the paper (Theorems A, B, C, D, Corollary E, Theorem
 `qr:thm:spectrum`, Corollary `qr:cor:sharpconstant`(a)) as deductions from one structure of
-hypotheses, `Asm3.Remaining3`, which lists every statement that is used and not proved in Lean.
+hypotheses, `Asm4.Remaining4`, which lists every statement that is used and not proved in Lean.
 Each is a `def … : Prop` (or a `structure` of such) in the file named below. Nothing else is
 assumed: `#print axioms` of every theorem of this file gives `propext`, `Classical.choice`,
 `Quot.sound` (checked at the end of the file, together with every theorem named in Section C).
-It replaces the inventory of `Asm2Summary.lean` (round twelve); A1 to A4 and B are unchanged,
-A5 to A7 and C are new.
+It replaces the inventory of `Asm3Summary.lean`: A1 to A4 and B are unchanged; A5 to A7 and C
+take in the packages of round thirteen (`Hecke*`, `EQE*`, `EQLat*`, `EQW*`, `PFU*`, `PFX*`,
+`PFO*`). The packages of round fourteen (`EQC*`, `EQN*`, `EQX*`, `EQT*`, `KDL*`, `KDG*`), which
+work on the ten (P) statements of A6, are not used and not described here.
 
 (L) = a statement of the literature. (P) = a step of our paper that is not yet formalized.
 "∀ 𝔞" means: for every nonzero fractional ideal `𝔞` of `K`. Labels: `qr:` Part I, `ds:` Part II,
 `cm:` Part III, `nc:` Part IV of the paper (`hexagon/part1.tex` … `part4.tex`).
 
-## A. Hypotheses of `Asm3.inputs_of_remaining` (Theorems A and B: `DenseSubsetBound κ`,
+## A. Hypotheses of `Asm4.inputs_of_remaining` (Theorems A and B: `DenseSubsetBound κ`,
 ##    `DenseSubsetBoundGeneral κ`, `Gap κ` for `κ = PartIII.kappaMin`)
 
 ### A1. (L) Part II, both rings: `CommonLiterature` (`Summary.lean`), 4 statements
@@ -57,89 +59,105 @@ A5 to A7 and C are new.
 | `dedekind` | `PartIII.DedekindRamified` | Dedekind's discriminant theorem (ramified primes divide `𝔡`) | `PartIII/GapCM.lean` |
 
 ### A5. (L) Part IV, for each field `K` other than `ℚ(i)`, `ℚ(ω)`:
-###     `PartIV.Asm3.PartIVLiterature3 K` (`PartIV/Asm3Main.lean`), 5 fields
+###     `PartIV.Asm4.PartIVLiterature4 K` (`PartIV/Asm4Main.lean`), 3 fields
 
 | field | statement | paper | defined in | meaning |
 |---|---|---|---|---|
 | `eq` | `PartIV.EQ.EQLiterature K` (11 statements, next table) | Section `nc:sub:cited`: (D), (H), (N), (WA), (P), (SW) | `PartIV/EQFinal.lean` | the cited theorems of Section `nc:sec:EQ` |
-| `mertensK` | `PartIV.Mert.MertensK K` | (M) of Section `nc:sub:cited` (Landau 1903; Rosen 1999) | `PartIV/MertSplit.lean` | `∑_{𝔓 prime of K, N𝔓 ≤ y} 1/N𝔓 = log log y + O_K(1)` for `y ≥ 3` |
-| `windowsExist` | `PartIV.Sieve.WindowsExist K` | `nc:eq:Ppr`, first formula (a consequence of (H) for the class group characters of `K`) | `PartIV/SieveWindow.lean` | for every `P₁ ≥ 5` and `ϰ₀` there is a window (finite set of split primes `𝔭` with `𝔓` principal, norms in `[P₁, P₂]`) with this `P₁` and mass `ϰ ≥ ϰ₀` |
-| `thickChar` | `PartIV.PFC.ThickChar K` | `nc:eq:Ppsi`, first statement, for `ψ = χ` (a consequence of `nc:eq:PIT`, i.e. of (H), for the class group character `𝔠 ↦ χ(τ𝔠/𝔠)` of `K`) | `PartIV/PFCMain.lean` | for `M ≥ 1` and every character `χ ≠ 1` of `𝒢^{(M)}`: `∑_{𝔭 ∈ 𝒫_χ, N𝔭 ≤ y} 1/N𝔭 ≥ (1/7) log log y - C_χ`, `𝒫_χ` = split `𝔭 ∤ M` with `Re χ([τ𝔓/𝔓]) ≤ 1/2` |
-| `heckeThick` | ∀ 𝔞, `PartIV.PFW.HeckeThick K 𝔞` | `nc:eq:Ppsi`, first statement, for `ψ = χ ξ̃` (a consequence of (H) for Grössencharacters of `K` with arbitrary infinity type) | `PartIV/PFWGroup.lean` | for a character `ψ` of the ideals of `K` that is `ξ ∘ κ` on the principal ideals `(s)`, `s ∈ K^{1,(M)}` (`ξ` a continuous character of `Γ⁺`), and is not trivial on `𝒥^{(M)}`: the set `𝒫_ψ` of split `𝔭 ∤ M` with `Re ψ(τ𝔓/𝔓) ≤ 1/2` satisfies the same bound |
+| `heckeMertens` | `PartIV.Hecke.HeckeMertensWeak K.K` | (M) and (H) of Section `nc:sub:cited` for `K`; (ii) is `nc:eq:PIT` after partial summation | `PartIV/HeckeStatement.lean` | (i) `∑_{𝔓 prime of K, N𝔓 ≤ y} 1/N𝔓 = log log y + O_K(1)` for `y ≥ 3` (Landau 1903; Rosen 1999); (ii) for an ideal `𝔪 ≠ 0` of `𝒪_K`, a Grössencharacter `υ` modulo `𝔪` (`EQ.IsGrossen`: `υ((α)) = ω_f(α) ω_∞(α)` for `α` prime to `𝔪`) that is not `𝔠 ↦ N𝔠^{it}` on the ideals prime to `𝔪`, and every `ε > 0`: `|∑_{N𝔓 ≤ y, 𝔓 ∤ 𝔪} υ(𝔓)/N𝔓| ≤ ε log log y + C_ε` for `y ≥ 3` (Hecke) |
+| `compactAbelian` | `PartIV.PFU.CompactAbelianSeparates` | Step 4 of the proof of `nc:prop:F` (what (SW) needs for `Γ_nc`; Pontryagin duality) | `PartIV/PFUDual.lean` | for a compact Hausdorff abelian topological group `A` and `a ≠ 1` in `A` there is a continuous homomorphism `χ : A → S¹` with `χ(a) ≠ 1` (Peter–Weyl, or Gelfand–Raikov). The statement does not mention `K` |
 
-`windowsExist`, `thickChar`, `heckeThick` are not theorems of the literature word for word: they
-are the forms in which the paper uses Hecke's theorem (H), and the (short, classical) derivations
-from (H) (partial summation; the characters in question are Grössencharacters) are not
-formalized. `mertensK` replaces `Sieve.SplitMertens K` (`nc:eq:Ppr`, second formula), which is now
-proved from it (`Mert.splitMertens_of`).
+`heckeMertens` replaces the four fields `mertensK`, `windowsExist`, `thickChar`, `heckeThick` of
+`Asm3.PartIVLiterature3 K`: each is proved from it (`Hecke.mertensK`, `Hecke.windowsExist`,
+`Hecke.thickChar`, `Hecke.heckeThick`; together `Hecke.consequences_of_weak`), by showing that
+the character in question is a Grössencharacter and not a power of the norm. Part (ii) asks for
+`o(log log y)` only, which is what the prime ideal theorem `nc:eq:PIT` in the form `o(y/log y)`
+gives by partial summation: `Hecke.heckeMertensWeak_of_PIT` proves `HeckeMertensWeak k` from
+(i) and `EQ.HeckePIT k`. (The bound `O(1)`, `Hecke.HeckeMertens`, is true and needs a remainder
+term; no proof here uses it.) `compactAbelian` is new: `PFW.Approx K 𝔞` (`nc:eq:approx`), which
+was (P), is proved from it (`PFU.approx'`).
 
 The fields of `EQ.EQLiterature K` (all defined in `PartIV/EQClassical.lean`):
 
 | field | statement | paper | used directly by a Lean proof |
 |---|---|---|---|
-| `delange` | `EQ.Delange` | (D), Delange's Tauberian theorem | yes (`EQI.integralB_of_primeSum`) |
-| `heckeF`, `heckeK` | `EQ.HeckeL K.F`, `EQ.HeckeL K.K` | (H), `L(s, υ)` entire, no zero on `Re s = 1` | no |
-| `zetaF`, `zetaK` | `EQ.HeckeZeta K.F`, `EQ.HeckeZeta K.K` | (H), `ζ_k`: simple pole at 1, no zero on `Re s = 1` | no |
+| `delange` | `EQ.Delange` | (D), Delange's Tauberian theorem | yes (`EQI.integralB_of_primeSum`, `EQE.lemDirichlet`) |
+| `heckeF` | `EQ.HeckeL K.F` | (H), `L(s, υ)` entire, no zero on `Re s = 1`, for `F` | yes (`EQE.lemDirichlet`, part (b)) |
+| `zetaF` | `EQ.HeckeZeta K.F` | (H), `ζ_F`: simple pole at 1, no zero on `Re s = 1` | yes (`EQE.lemDirichlet`, part (c)) |
+| `heckeK` | `EQ.HeckeL K.K` | (H) for `K` | yes (`EQE.primeSum`) |
+| `zetaK` | `EQ.HeckeZeta K.K` | (H), `ζ_K` | yes (`EQE.d1Form`, `EQE.primeSum`, `EQE.lemDirichlet`) |
 | `hasse` | `EQ.HasseNormTheorem K` | (N), Hasse's norm theorem for `K/F` | yes (`EQO.hasseA`) |
 | `symbols` | `EQ.LocalSymbols K` | (N), the local symbols at the finite places | yes (`EQO.hasseA/B/C`, `locConst`, `etaRamSurj`) |
 | `product` | `EQ.SymbolProductFormula K` | (N), product formula | yes (`EQO.hasseA/B/C`) |
-| `weakApprox` | `EQ.WeakApproximation K` | (WA) | no |
+| `weakApprox` | `EQ.WeakApproximation K` | (WA) | yes (`EQW.omegaDet`, in `EQW.lemWeak_of`) |
 | `charExt` | `EQ.CharacterExtension` | (P), extension of characters (Pontryagin) | no |
 | `charDense` | `EQ.CharactersDense` | (SW), characters are dense in `C(G)`, `G` compact abelian | no |
 
-"no" means: the field occurs only as part of the premise `EQ.EQLiterature K` of (P) fields of A6.
+Found by `grep` for `.delange`, …, `.charDense` in `lean/ArithmeticRigidity` (the packages of
+round fourteen excluded). Since `Asm3Summary.lean`, `heckeF`, `zetaF`, `heckeK`, `zetaK`,
+`weakApprox` moved from "no" to "yes". "no" means: the field occurs only as part of the premise
+`EQ.EQLiterature K` of (P) fields of A6 (`charExt` is what the paper uses for `lemChar` and
+`tildeExists`, `charDense` for `weakTrunc` and `twistTrunc`; `EQW.riemann_of_characters`, the
+abstract form of the passage from characters to Riemann integrable functions, is proved from
+`EQ.CharactersDense`, and is not yet applied).
 
 ### A6. (P) Part IV, for each field `K` other than `ℚ(i)`, `ℚ(ω)`:
-###     `PartIV.Asm3.PartIVPaperSteps3 K` (`PartIV/Asm3Main.lean`), 13 fields
+###     `PartIV.Asm4.PartIVPaperSteps4 K` (`PartIV/Asm4Main.lean`), 10 fields
 
-"Lit" abbreviates the premise `EQ.EQLiterature K`.
+"Lit" abbreviates the premise `EQ.EQLiterature K`. `EQO.LemHasseB K`, `EQO.LemHasseC K 𝔞`,
+`EQO.LemDirichlet K` are theorems given Lit (`EQO.hasseB`, `EQO.hasseC`,
+`EQE.lemDirichlet_of_literature`); as premises they add nothing to Lit.
 
 | field | statement | paper | defined in | meaning |
 |---|---|---|---|---|
 | `lemChar` | Lit → `EQO.LemChar K` | Lemma `nc:lem:char` | `PartIV/EQOLemmas.lean` | (i) a local character `α` on a finite set `V'` of primes of `F` is `α(ν) = α_∞(ν) ξ((ν))`, `ξ` a character of `I_F`; (ii) if `υ((ν)) = α(ν) ω_∞(ν)` for `ν` prime to `V'`, then `υ` restricted to `I^{V'}` is a Grössencharacter, and if it is `N^{it}` then it is trivial, `ω_∞ = 1`, `α` unramified |
-| `lemDirichlet` | Lit → `EQO.LemDirichlet K` | Lemma `nc:lem:dirichlet` | `PartIV/EQOLemmas.lean` | (a) `#{𝔪 ∈ S_a : N𝔪 ≤ y} = (d_a b_K + o(1)) y/√(log y)`; (b) `∑_{𝔪 ∈ S_a, N𝔪 ≤ y} υ(𝔪) = o(y/√(log y))` if neither `υ` nor `υχ` is `N^{it}`; (c) `#{𝔪 : N𝔪 ≤ y} = (ρ_F + o(1)) y` and `∑_{N𝔪 ≤ y} υ(𝔪) = o(y)` |
-| `lemWeak` | ∀ 𝔞, Lit → `EQO.LemHasseB K` → `EQO.LemHasseC K 𝔞` → `EQO.LemChar K` → `EQO.LemDirichlet K` → `EQO.LemWeak K 𝔞` | Lemma `nc:lem:weak`, for the test functions `ω(ϑ) 1_{[0, ζ₀]}(ζ)`, `ω` a character of `𝕋_F` | `PartIV/EQOLemmas.lean` | equidistribution of `θ(𝔪)`, `𝔪 ∈ S_a` in the ideal class of `𝔫₀⁻¹`: (i) main term `(d_a b_K/h)(1[ω = 1] + 1[r = 0, ω = sgn_E]) y/√(log y)`; (ii) twisted sums are `o(y/√(log y))`; (iii) the same over all ideals, main term `(ρ_F/h) 1[ω = 1] y` |
-| `step2` | ∀ 𝔞, Lit → `EQO.LemChar K` → `EQO.LemDirichlet K` → `EQO.LemWeak K 𝔞` → `EQO.TwistNegligible K 𝔞` | Step 2 of the proof of Proposition `nc:prop:onecell` | `PartIV/EQOStep4.lean` | a pair `(φ, J)` with neither `φ η_J` nor `φ η_{Ram ∖ J}` unramified contributes `o(λ^g/√(log λ))` to the count in a cell |
-| `step3` | ∀ 𝔞, Lit → `EQO.LemDirichlet K` → `EQO.LemWeak K 𝔞` → `EQO.Step3Limits K 𝔞` | Step 3 of the proof of Proposition `nc:prop:onecell`, up to "Comparing" | `PartIV/EQOStep3.lean` | for a cell `𝒟` there are `c > 0`, `I_𝒟` with `#{ν ∈ 𝔫₀ ∩ λ𝒟 : 𝔪_ν ∈ S_a} = (d_a b_K (1 + 1[r = 0]) I_𝒟/h + o(1)) y/√(log y)` and `#(𝔫₀ ∩ λ𝒟) = (ρ_F I_𝒟/h + o(1)) y`, `y = c λ^g` |
-| `latticeCount` | ∀ 𝔞, `EQO.LatticeCount K 𝔞` | Step 3 of the proof of Proposition `nc:prop:onecell`, "Comparing" | `PartIV/EQOStep3.lean` | `#(𝔫₀ ∩ λ𝒟) = (Leb(𝒟) + o(1)) λ^g/covol(𝔫₀)` for a cell `𝒟`, `covol(𝔫₀) = 2^{-s} √|d_F| N𝔞` |
-| `cellMeasure` | ∀ 𝔞, Lit → `EQO.CellMeasureEq K 𝔞` | Lemma `nc:lem:cellmeasure` | `PartIV/EQOStep4.lean` | `𝗇_M(C(a, c)) = d_a 2^{|Ram ∩ V|}/|G'|` if `η_v = 1` on the cell for all `v ∈ Ram ∩ V`, and `0` otherwise |
-| `d1Form` | Lit → `EQI.D1Form K` | proof of Lemma `nc:lem:dirichlet`(a) (used in the proof of Lemma `nc:lem:integral`(b)) | `PartIV/EQIChain.lean` | `𝒟₁(s) = ∑_{𝔪 ∈ S} N𝔪^{-s} = (s-1)^{-1/2} g₁(s)`, `g₁` holomorphic near `Re s ≥ 1`, `g₁(1) ≠ 0` |
-| `primeSum` | Lit → ∀ `γ ≠ 1` in `𝒢`, `EQI.PrimeSum K γ` | proof of Lemma `nc:lem:integral`(b) (the density of `𝒬_γ`) | `PartIV/EQISum.lean` | `∑_{𝔭 ∈ 𝒬_γ} N𝔭^{-s} = κ_γ log(1/(s-1)) + H(s)`, `H` holomorphic near `Re s ≥ 1` |
-| `xiAvgStep` | ∀ 𝔞, `PFW.XiAvgStep K 𝔞` (= `PFW.HeckeThick K 𝔞 → PFW.XiAvg K 𝔞`) | `nc:eq:xiavg` (Step 5 of the proof of `nc:prop:F`, with Steps 2, 3, 4 behind it) | `PartIV/PFWGroup.lean` | for finitely many characters `ξ` of `Γ_nc` and `η > 0`: for typical `ν` and `ξ ≠ 1`, `|∑_{d U¹ ∈ Φ^π_ν/U¹} ξ(κ(d/d₀))| ≤ η |Φ^π_ν/U¹|` |
-| `unfold` | ∀ 𝔞, `PFW.Unfold K 𝔞` | `nc:eq:unfold` (Step 1 of the proof of `nc:prop:F`) | `PartIV/PFWGroup.lean` | for `h₀` continuous with compact support on `Γ⁺` and `h(γ) = ∑_{u ∈ U¹} h₀(γ κ(u))`: `∫_{Γ_nc} h = ∫_{Γ⁺} h₀ dγ⁺` |
-| `approx` | ∀ 𝔞, `PFW.Approx K 𝔞` | `nc:eq:approx` (Step 4 of the proof of `nc:prop:F`) | `PartIV/PFWGroup.lean` | uniform approximation of the functions `h_𝗑` on `Γ_nc` by combinations of finitely many characters, with bounded coefficients, the coefficient of `1` within `ε/4` of `∫ h_𝗑` |
-| `orbitsOccur` | ∀ 𝔞, `PFW.OrbitsOccur K 𝔞` | Step 5 of the proof of `nc:prop:F` ("In particular every pattern occurs", from `nc:eq:patterns`), with the count of local orbits used in Step 6 (Lemma `cm:lem:local`(e)) | `PartIV/PFWAverage.lean` | for typical `ν ∈ 𝒩_𝔞`, every family of orbits of `𝒪¹_{K,p}` in `N⁻¹(ν) ∩ 𝔞_p`, `p ∣ M`, is the family of orbits of some `d ∈ Φ_ν` |
+| `normIffEta` | ∀ 𝔞, Lit → `EQL.NormIffEta K 𝔞` | Lemma `nc:lem:localnorms`, the description of the sets `N(𝔞_v) ∖ {0}` (used in the proof of Lemma `nc:lem:cellmeasure`) | `PartIV/EQLatMeasure.lean` | for a rational prime `p` and `0 ≠ ν₀ ∈ 𝔫₀`: `ν₀ ∈ N(𝔞_p)` (the image of the norm on `𝔞 ⊗ ℤ_p`) if and only if, for every prime `v ∣ p` of `F`, `ν₀` is a local norm at `v` (`η_v(ν₀) = 1`) when `v` is ramified and `v(ν₀) - v(𝔫₀)` is even when `v` is inert |
+| `tildeExists` | Lit → `EQW.TildeExists K` | proof of Lemma `nc:lem:weak` ("extend it to `I_F` by (P)") | `PartIV/EQWWeak.lean` | for a character `ω` of `𝕋_F` (a continuous character of `F_ℝ^×`, trivial on `ℝ_{>0}` and on the units) there is a character `υ` of `I_F` with `υ((a)) = ω(a)` for `0 ≠ a ∈ 𝒪_F` |
+| `weakDich` | ∀ 𝔞, Lit → `EQO.LemHasseB K` → `EQO.LemHasseC K 𝔞` → `EQO.LemChar K` → `EQO.LemDirichlet K` → `EQW.WeakDich K` | the case distinction in the proof of Lemma `nc:lem:weak`(i) | `PartIV/EQWWeak.lean` | for `V`, `a`, a character `υ` of `I_F` and a character `ω` of `𝕋_F` with `υ((a)) = ω(a)`: `υ = 1`, or `r = 0` and `υ = χ`, or `∑_{𝔪 ∈ S_a, N𝔪 ≤ y} υ(𝔪) = o(y/√(log y))` |
+| `chiSgn` | ∀ 𝔞, Lit → `EQO.LemHasseC K 𝔞` → `EQW.ChiSgn K` | Lemma `nc:lem:hasse`(c), first statement, in the form used in the proof of Lemma `nc:lem:weak` | `PartIV/EQWWeak.lean` | if `r = 0` (no ramified prime): `χ` (`EQO.chiF`) is a character of `I_F`, `sgn_E` (`EQO.sgnEinf`) is a continuous character of `F_ℝ^×`, and `χ((a)) = sgn_E(a)` for `0 ≠ a ∈ 𝒪_F` |
+| `sgnNe` | `EQW.SgnNe K` | proof of Lemma `nc:lem:weak`(i): "The two cases are different, since `sgn_E ≠ 1`" | `PartIV/EQWWeak.lean` | if `r = 0`: there is `x ∈ F_ℝ^×` with `sgn_E(x) ≠ 1` (that is, `e ≥ 1`) |
+| `weakTrunc` | ∀ 𝔞, Lit → `EQO.LemDirichlet K` → `EQO.LemWeak K 𝔞` → `EQW.WeakTrunc K 𝔞` | Step 3 of the proof of Proposition `nc:prop:onecell`: Lemma `nc:lem:weak`(i), (iii) for `f = G_1 1[ζ ≥ ζ₀]`, with `nc:eq:group` and Lemma `nc:lem:G0`(b) | `PartIV/EQWSteps.lean` | for a cell `𝒟` there is `c > 0` such that for every `ζ > 0` there is `I(ζ)` with `#{ν ∈ 𝔫₀ ∩ λ𝒟 : |N(ν/λ)| ≥ ζ, 𝔪_ν ∈ S_a} = (d_a b_K (1 + 1[r = 0]) I(ζ)/h + o(1)) y/√(log y)` and `#{ν ∈ 𝔫₀ ∩ λ𝒟 : |N(ν/λ)| ≥ ζ} = (ρ_F I(ζ)/h + o(1)) y`, `y = c λ^g` |
+| `twistTrunc` | ∀ 𝔞, Lit → `EQO.LemChar K` → `EQO.LemDirichlet K` → `EQO.LemWeak K 𝔞` → `EQW.TwistTrunc K 𝔞` | Step 2 of the proof of Proposition `nc:prop:onecell`: Lemma `nc:lem:weak`(ii) for `f = G_{α_∞} 1[ζ ≥ ζ₀]`, with Lemma `nc:lem:char`(i) and `nc:eq:group` | `PartIV/EQWSteps.lean` | for a pair `(φ, J)` with neither `φ η_J` nor `φ η_{Ram ∖ J}` unramified and every `ζ > 0`: the part `|N(ν/λ)| ≥ ζ` of the twisted sum over a cell is `o(λ^g/√(log λ^g))` |
+| `tailsZ` | ∀ 𝔞, Lit → `EQO.LemDirichlet K` → `EQW.TailsZ K 𝔞` | Lemma `nc:lem:G0`(a), (c) (the tails `ζ < ζ₀`), with `nc:eq:group` | `PartIV/EQWSteps.lean` | for a cell `𝒟` there is `δ(ζ) → 0` (`ζ → 0+`) with `#{ν ∈ 𝔫₀ ∩ λ𝒟 : |N(ν/λ)| < ζ, 𝔪_ν ∈ S_a} ≤ δ(ζ) λ^g/√(log λ^g)` and `#{ν ∈ 𝔫₀ ∩ λ𝒟 : |N(ν/λ)| < ζ} ≤ δ(ζ) λ^g` for large `λ` |
+| `kapDense` | ∀ 𝔞, `PFX.KapDense K 𝔞` | Step 1, first claim, of the proof of `nc:prop:F` | `PartIV/PFXKappa.lean` | for every `M ≥ 1`: `κ(K^{1,(M)})` is dense in `Γ⁺ = K¹_ℝ × ∏_{p ∣ M} 𝒪¹_{K,p}` |
 
-The first seven are the fields of `EQO.Chain K 𝔞` (`PartIV/EQOChain.lean`). `EQO.LemHasseB K`,
-`EQO.LemHasseC K 𝔞` (Lemma `nc:lem:hasse`(b), (c)) are proved from (N); they are premises of
-`lemWeak` only because the paper's proof uses them. `latticeCount`, `unfold`, `approx`,
-`orbitsOccur` have no premise.
+How they enter (`PartIV/Asm4Main.lean`): `lemChar` is a field of `EQO.Chain K 𝔞`; `normIffEta`
+gives Lemma `nc:lem:cellmeasure` (`EQL.cellMeasureEq_of_normIffEta`); `tildeExists`, `weakDich`,
+`chiSgn`, `sgnNe` give Lemma `nc:lem:weak` on characters (`EQW.lemWeak_of`); `weakTrunc`,
+`tailsZ` give Step 3 (`EQW.step3Limits_of`); `twistTrunc`, `tailsZ` give Step 2
+(`EQW.twistNegligible_of`); `kapDense` gives `nc:eq:xiavg` (`PFX.xiAvgStep_of_kapDense`).
+`weakDich`, `chiSgn` do not depend on `𝔞`; they are quantified over `𝔞` because the premise
+`EQO.LemHasseC K 𝔞` is. `EQW.WeakTrunc K 𝔞`, `EQW.TailsZ K 𝔞` have `𝔞 ≠ 0` as their own first
+hypothesis. `sgnNe`, `kapDense` have no premise.
+
+Gone from the list of `Asm3.PartIVPaperSteps3 K`: `lemDirichlet`, `d1Form`, `primeSum` (proved
+from Lit), `latticeCount`, `unfold` (proved), `approx` (proved from (L) `compactAbelian`),
+`orbitsOccur` (proved from `heckeMertens`), `cellMeasure`, `lemWeak`, `step2`, `step3`,
+`xiAvgStep` (reduced to the entries above).
 
 ### A7. Literature inside the (P) entries of A6
 
-What the proof in the paper of each (P) entry cites (from the headers of the files named in A6,
-whose authors read the paper's proofs; a proof in Lean may need fewer or other inputs):
+What the proof in the paper of each (P) entry cites, and what is already in Lean (from the
+headers of the files named in A6 and the reports of round thirteen; a proof in Lean may need
+fewer or other inputs):
 
-| entry | literature and earlier results that its proof in the paper uses |
+| entry | literature and earlier results that its proof uses |
 |---|---|
-| `lemChar` | (P) extension of characters (Pontryagin); (WA) weak approximation |
-| `lemDirichlet` | (H) for Grössencharacters of `F` and for `ζ_F`, `ζ_K` (`𝒟₁² = ζ_F L(·, χ) ℋ₁`); (D) Delange |
-| `lemWeak` | Lemmas `nc:lem:hasse`(b), (c) (hence (N)), `nc:lem:char`(ii), `nc:lem:dirichlet`; (P) according to the doc comment of `EQO.LemWeak`; the paper's passage to general test functions by (SW) is not in this field (in Lean it is inside `step2`, `step3`) |
-| `step2` | (SW) (from characters to bounded functions with null set of discontinuities); Lemmas `nc:lem:char`, `nc:lem:dirichlet`(b), `nc:lem:weak`(ii), `nc:lem:G0`, `nc:eq:group` |
-| `step3` | (SW); Lemmas `nc:lem:dirichlet`(a), (c), `nc:lem:weak`(i), (iii), `nc:lem:G0`, `nc:eq:group` |
-| `latticeCount` | none (a bounded set with null boundary; in Mathlib for integer dilations, with `covolume_fractionalIdeal`) |
-| `cellMeasure` | (N) (identification of "`ν₀ ∈ N(𝔞_p)`" with `η_v(ν₀) = 1`, `v(𝔪_{ν₀})` even); Lemma `nc:lem:localnorms` (local densities `1`, `q/(q+1)`, `1/2`, in Lean: `NCC*`, `Loc*`) |
-| `d1Form` | (H): `ζ_K` (or `ζ_F` and `L(·, χ)`) has a simple pole at `1` and no zero on `Re s = 1`; Euler products |
-| `primeSum` | (H) for the characters of the class group of `K` (`EQ.HeckeL K.K`, `EQ.HeckeZeta K.K`); Euler products |
-| `xiAvgStep` | (H) only through its premise `nc:eq:Ppsi` (`heckeThick` of A5); (P) (the extension `ξ̃` of `ξ ∘ κ` from `𝒫^{1,(M)}` to `𝒥^{(M)}`, Step 5); (WA) for `K` and Hilbert 90 (the image of `κ` is dense in `Γ⁺`, Step 1); `nc:eq:orth` |
-| `unfold` | none (Haar measure on `Γ⁺`, a fundamental domain `𝖣 × Γ_f` of the discrete cocompact subgroup `κ(U¹)`; Lemma `nc:lem:U1`(b)) |
-| `approx` | (SW) for the compact abelian group `Γ_nc` (the characters separate points: Pontryagin duality), applied to the compact family `{h_𝗑}` in `C(Γ_nc)` |
-| `orbitsOccur` | (H) through `nc:eq:patterns` (in Lean: `thickChar` of A5 and `PFC.patternsOccur_of_thickChar`, which is proved); Lemma `cm:lem:local`(e) |
+| `lemChar` | (P) extension of characters (Pontryagin), twice; (WA) weak approximation |
+| `normIffEta` | (N)/(LC) in the form `EQ.LocalSymbols K` (the local norms at a ramified `v` contain `1 + 𝔭_v^f`; multiplicativity); approximation of local solutions (`EQS.exists_approx`, (WA) for `K`); the range of the `p`-adic norm map is closed (inside `EQL.normDensityGe`) |
+| `tildeExists` | (P) `EQ.CharacterExtension` on the discrete group `I_F` (or: the class group is finite and the circle is divisible) |
+| `weakDich` | Lemmas `nc:lem:char`(ii) (for `υ` and for `υχ`), `nc:lem:hasse`(b), (c) (hence (N)), `nc:lem:dirichlet`(b); "every ideal class contains ideals prime to `V`" |
+| `chiSgn` | (N) through Lemma `nc:lem:hasse`(c) (`EQO.hasseC1` gives `χ((a)) = sgn_E(a)` for `EQO.sgnE`; missing are the multiplicativity of `EQO.chiF` and the bridge from `sgnE` to `sgnEinf`) |
+| `sgnNe` | none (`K ⊄ ℝ`, so `F` has a Euclidean place) |
+| `weakTrunc` | (SW) (from characters to bounded functions with null set of discontinuities; abstract form `EQW.riemann_of_characters`, proved from `EQ.CharactersDense`); Lemmas `nc:lem:weak`(i), (iii), `nc:lem:G0`(b), `nc:eq:group`. The convergence of `I(ζ)` as `ζ → 0` is not part of it (`EQW.trunc_limit`) |
+| `twistTrunc` | (SW) (`EQW.riemann_twist_of_characters`); Lemmas `nc:lem:char`(i), (ii), `nc:lem:dirichlet`(b), `nc:lem:weak`(ii), `nc:lem:G0`(b), `nc:eq:group` |
+| `tailsZ` | none beyond Lemma `nc:lem:dirichlet`(a), (c) (geometry of numbers; `EQS.tails` is the case `ζ₀ = 1`) |
+| `kapDense` | (WA) for `K`; Hilbert 90 at the places above `M` and at infinity (`u ↦ τu/u` is onto `K¹_ℝ × ∏ K¹_v`) |
 
-A known gap between the cited theorems as formalized and what `d1Form`, `primeSum` need
-(`PartIV/EQIFinal.lean`, ISSUES 1(d)): `EQ.HeckeZeta`, `EQ.HeckeL` assert no zero on `Re s = 1`
-only; the absence of zeros for `Re s > 1` (absolutely convergent Euler product) has to be proved
-or added.
+The gap recorded in `Asm3Summary.lean` (`EQ.HeckeZeta`, `EQ.HeckeL` assert no zero on
+`Re s = 1` only) is closed: the absence of zeros for `Re s > 1` is proved from the Euler product
+(`EQE.hecke_ne_zero`, `EQE.hecke_euler`), and the holomorphic logarithm near `Re s ≥ 1` is
+`EQE.log_extend`.
 
 ## B. Further hypotheses of the final theorems (Part I)
 
@@ -154,15 +172,16 @@ Landau's theorem for `ℤ[i]`, which Theorem D and Corollary E also use, is the 
 
 ## Count
 
-(L): 4 + 6 + 6 + 4 statements in A1 to A4, and 11 + 4 = 15 for each field `K` in A5; Bernays'
-theorem in B. (P): 13 for each field `K` in A6 (each is one statement of the paper; nine of them
-are implications from (L) statements or from earlier entries). Hypotheses G and P (B) are
-neither.
+(L): 4 + 6 + 6 + 4 statements in A1 to A4, and 11 + 2 = 13 for each field `K` in A5 (one of the
+two, `compactAbelian`, does not depend on `K`); Bernays' theorem in B. (P): 10 for each field
+`K` in A6 (`sgnNe` and `kapDense` without premise, the other eight are implications from (L)
+statements and from earlier lemmas of the same chain). Hypotheses G and P (B) are neither.
 
 ## C. Parts III and IV: what is proved
 
 All names are relative to `ArithmeticRigidity`. Every theorem named here was checked with
-`#print axioms` (end of this file): `propext`, `Classical.choice`, `Quot.sound` only.
+`#print axioms` (end of this file): `propext`, `Classical.choice`, `Quot.sound` only. Rows marked
+"(13)" are new since `Asm3Summary.lean` (packages of round thirteen).
 
 ### C1. Proved outright (no hypothesis (L) or (P)); `K : CField` arbitrary
 
@@ -202,6 +221,13 @@ Part IV, Sections 2 to 10 (the lower bound of Theorem `nc:thm:main`):
 | `PartIV.EQI.eulerFactor`, `PartIV.EQI.SNorm_eq_SPaper`, `PartIV.EQI.rankin` | proof of Lemma `nc:lem:integral`(b): the Euler product of the generating series, the set `S`, Rankin's trick |
 | `PartIV.EQO.ramCount` | `|Ram| = r` |
 | `PartIV.PFC.exists_K1_counts` | second claim of Step 1 of the proof of `nc:prop:F` (without weak approximation) |
+| (13) `PartIV.EQL.latticeCount`, `PartIV.EQL.idealLattice_count`, `PartIV.EQL.covolume_n0` (`𝔞 ≠ 0`), `PartIV.EQL.absNorm_n0`, `PartIV.EQL.tendsto_real_of_nat` | Step 3 of the proof of `nc:prop:onecell`, "Comparing": `#(𝔫₀ ∩ λ𝒟) = (Leb(𝒟) + o(1)) λ^g/covol(𝔫₀)`; lattice points of an ideal lattice in real dilates of a bounded set with null frontier; `covol(𝔫₀)`; `N_{F/ℚ}(𝔫₀) = N_{K/ℚ}(𝔞)` |
+| (13) `PartIV.EQL.localNorms` (`𝔞 ≠ 0`), `PartIV.EQL.normDensityGe`, `PartIV.EQL.qIdealCard`, `PartIV.EQL.card_units_quotient`, `PartIV.EQL.not_split_of_ram` | Lemma `nc:lem:localnorms`, the measures (`PartIV.LocalNorms K 𝔞` of `SettingStatements.lean`); `|G'|` (before Lemma `nc:lem:cellmeasure`); `#(𝒪_F/I)^× = N(I) ∏_{v ⊇ I} (1 - 1/Nv)` |
+| (13) `PartIV.EQE.ideal_euler_exp`, `PartIV.EQE.hecke_euler`, `PartIV.EQE.hecke_ne_zero`, `PartIV.EQE.log_extend`, `PartIV.EQE.count_ideals`, `PartIV.EQE.absNorm_Pov`, `PartIV.EQE.inert_iff` | Euler products over ideals (for the proofs of Lemmas `nc:lem:dirichlet`, `nc:lem:integral`(b)); `L(s, υ) ≠ 0` for `Re s > 1`; holomorphic logarithm near `Re s ≥ 1`; `#{𝔪 : N𝔪 ≤ y} = (ρ_F + o(1)) y` (Lemma `nc:lem:dirichlet`(c), first half); norms of the primes of `K` above a non-split prime |
+| (13) `PartIV.EQW.thetaChar_eq`, `PartIV.EQW.idealSum_theta`, `PartIV.EQW.trunc_limit` | `nc:eq:thetachar`, `nc:eq:mxi` (proof of Lemma `nc:lem:weak`); the limit `ζ₀ → 0` in Step 3 of `nc:prop:onecell` |
+| (13) `PartIV.PFU.unfold`, `PartIV.PFU.GU_comm`, `PartIV.PFU.intC_char`, `PartIV.PFU.density` | `nc:eq:unfold` (Step 1 of the proof of `nc:prop:F`); `Γ⁺` is commutative; `∫_{Γ_nc} ξ = 0` for `ξ ≠ 1`; Stone–Weierstrass on a coset space (Step 4) |
+| (13) `PartIV.PFX.kap_mul`, `PartIV.PFX.exists_extension`, `PartIV.PFX.psiExt_principal` | `κ` is multiplicative on `K^{1,(M)}`; extension of characters of subgroups of the ideal group; `ξ̃((s)) = ξ(κ(s))` (Step 5 of the proof of `nc:prop:F`) |
+| (13) `PartIV.PFO.exists_approx`, `PartIV.PFO.orbitsOccur_of_patternsOccur` | Lemma `cm:lem:local`(e) as used in Step 6; "every family of local orbits occurs" from "every pattern occurs" |
 
 Part IV, Section `nc:sec:kappa` (the constant `κ_K` for fields that are not CM), and the gap:
 
@@ -224,13 +250,25 @@ Part IV, Section `nc:sec:kappa` (the constant `κ_K` for fields that are not CM)
 |---|---|---|
 | `PartIII.gapOther` | A4 | Theorem `qr:thm:gap` (b), (c) with the constant `1.066`: `κ_K ≥ 1.066` for `K ≠ ℚ(ω), ℚ(i)` (CM fields: `PartIII.cmGap_of_four`, the first sentence of Theorem `qr:thm:C`, by the class number form, the genus bound from (Ch) and the residue bound from (Ξ), see `PartIII/GapCM*.lean`; fields that are not CM: Theorem `nc:thm:kappa` in the weak form `κ_K² ≥ 1.186`, `PartIII.NonCM.nonCMGapWeak_of` with `Reg.packingRegulator`, `Reg.minkowskiRegulator`) |
 | `PartIII.NonCM.residueBound`, `PartIII.NonCM.kappa_sq_ge` | A4 (`xi`, `zetaTwo`) | Lemma `nc:lem:residue`, Proposition `nc:prop:23` |
-| `PartIV.Mert.splitMertens_of`, `PartIV.Asm3.splitMertens` | `mertensK` | `nc:eq:Ppr`, second formula |
-| `PartIV.LemX.lemmaX` | `mertensK` | Lemma `nc:lem:X` |
-| `PartIV.LemX.countingBound` (with `Asm3.lemmaR`) | `mertensK` | Lemma `nc:lem:count` (`nc:eq:C4`) |
-| **`PartIV.Asm3.theoremE`** | `mertensK`, `windowsExist` | **Theorem `nc:thm:E`** |
-| `PartIV.PF.propFExceptional` (with `LemG.fibreMajorant`, `Asm3.lemmaR`) | `mertensK` | Step 7 of the proof of `nc:prop:F` |
-| `PartIV.PFC.patternCount_of_thickChar`, `PartIV.PFC.patternsOccur_of_thickChar` | `thickChar` | `nc:eq:patterns` (Steps 2, 3, 5 of the proof of `nc:prop:F`); "every pattern occurs" |
+| (13) `PartIV.Hecke.mertensK`, `PartIV.Hecke.splitMertens` | `heckeMertens` (i) | (M); `nc:eq:Ppr`, second formula |
+| (13) `PartIV.Hecke.windowsExist` | `heckeMertens` | `nc:eq:Ppr`, first formula (windows of large mass exist) |
+| (13) `PartIV.Hecke.charMertens`, `PartIV.Hecke.thickChar` | `heckeMertens` | `nc:eq:PIT` for the characters of `𝒢^{(M)}`; `nc:eq:Ppsi` for `ψ = χ` |
+| (13) `PartIV.Hecke.heckeThick` | `heckeMertens` | `nc:eq:Ppsi` for `ψ = χ ξ̃` (Grössencharacters of `K` with arbitrary infinity type) |
+| (13) `PartIV.Hecke.consequences_of_weak`, `PartIV.Hecke.heckeMertensWeak_of_PIT`, `PartIV.Hecke.HeckeMertens.weak` | `heckeMertens`; Mertens (i) and `EQ.HeckePIT` | the six statements above together; the weak form from `nc:eq:PIT` |
+| `PartIV.LemX.lemmaX` | `heckeMertens` (through `Hecke.mertensK`) | Lemma `nc:lem:X` |
+| `PartIV.LemX.countingBound` (with `Asm3.lemmaR`) | `heckeMertens` | Lemma `nc:lem:count` (`nc:eq:C4`) |
+| **`PartIV.Asm4.theoremE`** | `heckeMertens` | **Theorem `nc:thm:E`** |
+| `PartIV.PF.propFExceptional` (with `LemG.fibreMajorant`, `Asm3.lemmaR`) | `heckeMertens` | Step 7 of the proof of `nc:prop:F` |
+| `PartIV.PFC.patternCount_of_thickChar`, `PartIV.PFC.patternsOccur_of_thickChar` | `heckeMertens` (through `Hecke.thickChar`) | `nc:eq:patterns` (Steps 2, 3, 5 of the proof of `nc:prop:F`); "every pattern occurs" |
+| (13) `PartIV.PFO.orbitsOccur_of_thickChar`, `PartIV.PFO.patternAverage_of_thickChar`, `PartIV.Asm4.patternAverage` | `heckeMertens` | "every family of local orbits occurs"; Step 6, second half, of the proof of `nc:prop:F` |
+| (13) `PartIV.PFU.ncSeparates`, `PartIV.PFU.approx'` (`PartIV.PFU.approx`) | `compactAbelian` | the characters of `Γ_nc` separate points; `nc:eq:approx` (Step 4 of the proof of `nc:prop:F`) |
 | `PartIV.EQO.hasseA`, `hasseB`, `hasseC`, `PartIV.EQO.etaRamSurj`, `PartIV.EQO.locConst` | `eq.hasse`, `eq.symbols`, `eq.product` | Lemma `nc:lem:hasse` (a), (b), (c); `η_Ram` not trivial on units; `η_v` locally constant |
+| (13) `PartIV.EQE.d1Form`, `PartIV.EQE.d1Value` | `eq.zetaK` | `𝒟₁(s) = (s-1)^{-1/2} g₁(s)`, `g₁(1) = √(ρ_K E)` (proof of Lemma `nc:lem:dirichlet`(a)) |
+| (13) `PartIV.EQE.primeSum` | `eq.heckeK`, `eq.zetaK` | the density of `𝒬_γ`, logarithmic form (proof of Lemma `nc:lem:integral`(b)) |
+| (13) **`PartIV.EQE.integralB`**, `PartIV.Asm4.integralB`, `PartIV.EQE.step2` | `eq.delange`, `eq.heckeK`, `eq.zetaK` | **Lemma `nc:lem:integral`(b)**; Step 2 of the proof of Theorem `nc:thm:EQ` |
+| (13) **`PartIV.EQE.lemDirichlet`**, `PartIV.EQE.lemDirichlet_of_literature`, `PartIV.Asm4.lemDirichlet` (`PartIV.EQE.dirichletA`, `dirichletB`, `PartIV.EQE.hecke_small`) | `eq.delange`, `eq.heckeF`, `eq.zetaF`, `eq.zetaK` | **Lemma `nc:lem:dirichlet`** (a), (b), (c) |
+| (13) `PartIV.EQW.omegaDet` | `eq.weakApprox` | a continuous character of `F_ℝ^×` is determined by its values on `𝒪_F ∖ {0}` (proof of Lemma `nc:lem:weak`) |
+| (13) `PartIV.EQW.riemann_of_characters`, `PartIV.EQW.riemann_twist_of_characters` | `EQ.CharactersDense` (the statement of `eq.charDense`) | the passage from characters to functions of Riemann type in Lemma `nc:lem:weak` (abstract form; not yet applied) |
 
 ### C3. Proved reductions (implications between statements; all hypotheses explicit)
 
@@ -241,27 +279,59 @@ Part IV, Section `nc:sec:kappa` (the constant `κ_K` for fields that are not CM)
 | `PartIV.EQ.lemmaTStep` | `TheoremEQ K 𝔞 c → LemmaT K 𝔞 c` | Lemma `nc:lem:T` |
 | `PartIV.EQS.theoremEQ_of'` | `OneCell K 𝔞 → IntegralB K → TheoremEQ K 𝔞 c` | Theorem `nc:thm:EQ` (Steps 1, 2, 3 of its proof; `nc:eq:group`, Lemma `nc:lem:G0`(a), (c), Lemma `nc:lem:integral`(a) are proved inside) |
 | `PartIV.EQO.oneCell_of_chain` (`oneCell_of_steps`, `countSa_of_limits`, `untwistedCountU_of_countSa`) | `EQLiterature K → Chain K 𝔞 → OneCell K 𝔞` | Proposition `nc:prop:onecell`: Steps 1 and 4 of its proof, and the end of Step 3 |
-| `PartIV.EQI.integralB_of_primeSum` (`qProdForm_of_primeSum`) | `Delange → D1Form K → (∀ γ ≠ 1, PrimeSum K γ) → IntegralB K` | Lemma `nc:lem:integral`(b) |
+| `PartIV.EQI.integralB_of_primeSum` (`qProdForm_of_primeSum`) | `Delange → D1Form K → (∀ γ ≠ 1, PrimeSum K γ) → IntegralB K` | Lemma `nc:lem:integral`(b) (both premises are now proved from (L): C2) |
 | `PartIV.PFW.withinPattern_of` | `HeckeThick → XiAvgStep → Unfold → Approx → PF.WithinPattern K 𝔞` | Step 6, first half, of the proof of `nc:prop:F` |
 | `PartIV.PFW.patternAverage_of` (`pat_eq_iff_orbitP`) | `OrbitsOccur K 𝔞 → PF.PatternAverage K 𝔞` | Step 6, second half |
 | `PartIV.PF.propFTypical_of_steps`, `PartIV.FibF.propositionF_of` | `WithinPattern → PatternCount → PatternAverage → PropFTypical`; `PropFTypical → PropFExceptional → PropositionF` | the combination at the end of Step 6; Proposition `nc:prop:F` from its two halves |
 | `PartIV.Lim.propLimit` | `TheoremE → PropositionF → LemmaT → … → PropLimit K 𝔞 c` | Proposition `nc:prop:limit` |
 | `PartIV.Arch.ncMainAt_of_sections''` | the section-level results give `NcMainAt K` | proof of Theorem `nc:thm:main` (lower bound) |
-| **`PartIV.Asm3.propositionF`**, **`PartIV.Asm3.theoremEQ`**, **`PartIV.Asm3.ncMainAt_of_remaining`** | from A5 and A6 | **Proposition `nc:prop:F`, Theorem `nc:thm:EQ`, Theorem `nc:thm:main` (lower bound)** |
+| (13) `PartIV.EQL.cellMeasureEq_of_normIffEta` | `NormIffEta K 𝔞 → EQO.CellMeasureEq K 𝔞` | Lemma `nc:lem:cellmeasure` |
+| (13) `PartIV.EQW.allDich` | `LemChar K → LemDirichlet K → AllDich K` | the case distinction in Lemma `nc:lem:weak`(iii) |
+| (13) `PartIV.EQW.lemWeak_of` (`weak_i`, `weak_ii`, `weak_iii`) | `TildeExists → WeakDich → AllDich → OmegaDet → ChiSgn → SgnNe → LemHasseC K 𝔞 → LemDirichlet K → EQO.LemWeak K 𝔞` | Lemma `nc:lem:weak` on the characters of `𝕋_F` |
+| (13) `PartIV.EQW.step3Limits_of`, `PartIV.EQW.twistNegligible_of` | `WeakTrunc → TailsZ → EQO.Step3Limits K 𝔞`; `TwistTrunc → TailsZ → EQO.TwistNegligible K 𝔞` | Steps 3 and 2 of the proof of `nc:prop:onecell` (the truncation at `ζ₀` and the limit `ζ₀ → 0`) |
+| (13) `PartIV.EQW.chain_weak_step2_step3_of`, `PartIV.EQW.chain_of`, `PartIV.Asm4.chain` | the seven (P) statements of `EQW*` give the fields `weak`, `step2`, `step3` of `EQO.Chain K 𝔞` | |
+| (13) `PartIV.PFX.kapSep_of_kapDense`, `PartIV.PFX.xiAvgStep_of_kapSep`, `PartIV.PFX.xiAvgStep_of_kapDense` (`PartIV.PFX.xiAvg_of`) | `KapDense K 𝔞 → PFW.XiAvgStep K 𝔞` | `nc:eq:xiavg` (Steps 2 to 5 of the proof of `nc:prop:F`) |
+| **`PartIV.Asm4.lemWeak`**, **`PartIV.Asm4.propositionF`**, **`PartIV.Asm4.theoremEQ`**, **`PartIV.Asm4.ncMainAt_of_remaining`** (`PartIV.Asm4.literature3`, `PartIV.Asm4.paperSteps3`) | from A5 and A6 | **Lemma `nc:lem:weak`, Proposition `nc:prop:F`, Theorem `nc:thm:EQ`, Theorem `nc:thm:main` (lower bound)** |
 
-### C4. Where the three open results stand
+### C4. Where the open results stand
 
-* Theorem `nc:thm:EQ`: open are Lemmas `nc:lem:char`, `nc:lem:dirichlet`, `nc:lem:weak`,
-  `nc:lem:cellmeasure`, Steps 2 and 3 of `nc:prop:onecell` (with Lemma `nc:lem:G0`, the analytic
-  half of `nc:eq:group` and (SW) inside), the lattice point count, and the two analytic inputs
-  of `nc:lem:integral`(b).
-* Proposition `nc:prop:F`: open are `nc:eq:unfold`, `nc:eq:approx`, `nc:eq:xiavg` (given
-  `nc:eq:Ppsi`) and "every family of local orbits occurs"; Step 7 and `nc:eq:patterns` are done
-  given (L).
-* Everything else on the chain to `nc:thm:main` (Lemma R, Theorem E given (L), norm Kneser,
-  Proposition N, the limit theorem, the two-set inequalities) has no (P) hypothesis left.
+* Theorem `nc:thm:E`: no (P) hypothesis; (L) `heckeMertens`.
+* Proposition `nc:prop:F`: one (P) statement, `kapDense` (the first claim of Step 1); (L)
+  `heckeMertens`, `compactAbelian`. Steps 1 (`nc:eq:unfold`), 4 (`nc:eq:approx`), 5
+  (`nc:eq:xiavg` given `kapDense`), 6 and 7 are done.
+* Theorem `nc:thm:EQ`: nine (P) statements. Done given (L): Lemmas `nc:lem:hasse`,
+  `nc:lem:dirichlet`, `nc:lem:integral`, the lattice point count, Steps 1 and 4 of
+  `nc:prop:onecell`, Lemma `nc:lem:localnorms` (measures). Open: Lemma `nc:lem:char`
+  (`lemChar`); in Lemma `nc:lem:cellmeasure` the description of the local norms (`normIffEta`);
+  in Lemma `nc:lem:weak` on characters the four statements `tildeExists`, `weakDich`, `chiSgn`,
+  `sgnNe`; in Steps 2 and 3 of `nc:prop:onecell` the passage from characters to the functions
+  `G 1[ζ ≥ ζ₀]` (`weakTrunc`, `twistTrunc`; the torus `𝕋_F` does not exist as a type yet) and
+  the tails (`tailsZ`).
+* Everything else on the chain to `nc:thm:main` (Lemma R, norm Kneser, Proposition N, the limit
+  theorem, the two-set inequalities) has no hypothesis at all.
 
-### C5. Not formalized, and not needed for the theorems of this file
+### C5. Remarks on the paper and on the Lean statements recorded in round thirteen
+
+(Details in the ISSUES blocks of the files named.) No error was found in the paper.
+
+* `PartIV/PFXKappa.lean`: `PFW.XiAvgStep K 𝔞` (`HeckeThick → XiAvg`) cannot be proved as it was
+  stated: `nc:eq:xiavg` needs that no character `ξ ≠ 1` of `Γ_nc` is trivial on
+  `κ(K^{1,(M)})`, which is the density claim of Step 1; the paper uses it there (line 2697), the
+  Lean list of hypotheses was one short. Hence the field `kapDense`.
+* `PartIV/HeckeMain.lean`: `nc:eq:PIT` in the form `o(y/log y)` gives
+  `∑ υ(𝔓)/N𝔓 = o(log log y)`, not `O(1)`; all proofs use the weak form. The conductor of the
+  Grössencharacter behind `nc:eq:Ppsi` is a power of `M` that depends on `ξ`.
+* `PartIV/EQWSteps.lean`, `EQWWeak.lean`: (D) is not used in Lemma `nc:lem:weak` except through
+  Lemma `nc:lem:dirichlet`; Lemma `nc:lem:char`(ii) is applied to `υχ` although `χ` is a
+  character of `I^{Ram}` only (extend it by `1`); "since `sgn_E ≠ 1`" uses `e ≥ 1` without
+  saying so; the convergence of `∫ G_1 1[ζ ≥ ζ₀] d𝗆` as `ζ₀ → 0` follows from the tail bound.
+* `PartIV/EQEFinal.lean`: the Lean proof of Lemma `nc:lem:dirichlet`(a) uses
+  `𝒟₁² = ζ_K e^h` and never `ζ_K = ζ_F L(·, χ)`; the hypotheses `V ⊆ Σ₁`, `V ⊆ Σ₂`,
+  `Ram ⊆ Σ₂` of `EQO.LemDirichlet`(b) are not used; `EQI.PrimeSum K γ` holds for `γ = 1` too.
+* `PartIV/PFUMain.lean`: Step 4 of the proof of `nc:prop:F` reuses the letter `𝖣`, and uses
+  `∫_{Γ_nc} ξ = 0` for `ξ ≠ 1` silently; reducedness is not needed there.
+
+### C6. Not formalized, and not needed for the theorems of this file
 
 (`lean/PARTS-III-IV-PLAN.md`, Section 1.) Sharpness in Theorem A and `qr:thm:MSall`; Proposition
 `nc:prop:D`; Theorem `cm:thm:main` and Corollary `cm:cor:MSstar` as theorems (Part III is used
@@ -270,6 +340,8 @@ only through the lemmas that Part IV transfers); the values `κ_{ℚ(i)} = c_□
 refined constants of Theorem B (`1.307` etc.) and Lemma `nc:lem:oddram`; Theorem `qr:thm:C` by
 the paper's route (Louboutin, nine PARI/GP values); the explicit constant in `nc:eq:sigmabox`
 and in Lemma `nc:lem:orbit`. Stated and not used by the theorems of this file:
-`PartIV.LocalNorms` (Lemma `nc:lem:localnorms` for the Haar measure; not proved, the finite-level
-count `NCC.normClassCount` is used instead), `PartIV.HasseIntegral` (`SettingStatements.lean`),
-`PartIII.NonCM.OddRam` (Lemma `nc:lem:oddram`; not proved).
+`PartIV.LocalNorms` (Lemma `nc:lem:localnorms` for the Haar measure; now proved for `𝔞 ≠ 0`,
+`EQL.localNorms`; the chain to `nc:thm:main` uses the finite-level count
+`NCC.normClassCount`), `PartIV.HasseIntegral` (`SettingStatements.lean`),
+`PartIII.NonCM.OddRam` (Lemma `nc:lem:oddram`; not proved), `Hecke.HeckeMertens` (the `O(1)`
+form), `EQ.HeckePIT`.

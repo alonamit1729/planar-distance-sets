@@ -231,3 +231,14 @@ Remaining for `NcMainAt K` after this round: (L) `EQ.EQLiterature K`,
 `EQL.NormIffEta`, `EQW.TildeExists`, `WeakDich`, `ChiSgn`, `SgnNe`, `WeakTrunc`, `TwistTrunc`,
 `TailsZ`, `PFX.KapDense`. A fourth assembly that states this in one theorem is not written yet.
 Project total 141,120 lines.
+
+## Round fourteen (cut short by the usage limit; integrated 21 December, 02:30 UTC)
+
+New in `PartIV/`: `Asm4*` (fourth assembly: `Asm4.ncMainAt_of_remaining`; the status text
+`PARTS-III-IV-STATUS.md` is its header), `KDG*` (density of kappa from `KDG.LocalH90`), and
+partial packages `EQX*`, `EQN*`, `EQC*`, `EQT*`, `KDL*` (see JOURNAL, Phase 36).
+Remaining for `NcMainAt K`: (L) `EQ.EQLiterature K`, `Hecke.HeckeMertensWeak K.K`,
+`PFU.CompactAbelianSeparates`; (P) `EQO.LemChar`, `EQL.NormIffEta` (converse direction),
+`EQW.WeakDich`, `EQW.WeakTrunc`, `EQW.TwistTrunc`, `KDG.LocalH90`. `PartIVPaperSteps4` still
+lists `tildeExists`, `chiSgn`, `sgnNe`, `tailsZ`, which are now theorems (`EQX.*`), and
+`kapDense`, which follows from `KDG.LocalH90`. Project total 144,490 lines.
