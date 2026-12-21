@@ -23,7 +23,7 @@ unchanged, A5 and A6 are new.
 |---|---|---|---|
 | `halberstamRichert` | `PartII.HRProof.HalberstamRichertInequality` | proof of `ds:lem:HR` (Hall–Tenenbaum, Thm 01) | `PartII/ReductionProofs.lean` |
 | `fundamentalLemma` | `PartII.LemmaRProof.FundamentalLemma` | `ds:sec:proofR` (Iwaniec–Kowalski, Lemma 6.3) | `PartII/LemmaRProof.lean` |
-| `mertensProduct` | `PartII.LemmaRProof.MertensProduct` | `ds:sec:proofR` (Mertens' product, I–K (6.36)) | `PartII/LemmaRProof.lean` |
+| `mertensProduct` | `PartII.LemmaRProof.MertensProduct` | `ds:sec:proofR` (Mertens' third theorem with remainder) | `PartII/LemmaRProof.lean` |
 | `bessel` | `PartII.LemmaRProof.BesselDecay` | `ds:sec:proofR` (`|J₁(x)| ≤ x^{-1/2}`) | `PartII/LemmaRProof.lean` |
 
 ### A2. (L) Part II, `ℤ[i]`: `GaussLiterature` (`Summary.lean`), 6 statements
