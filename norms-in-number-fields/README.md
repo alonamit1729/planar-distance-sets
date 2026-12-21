@@ -7,7 +7,7 @@ planar sets with few distinct distances*) and collects the results there that ar
 
 ## Results and where they are proved
 
-Numbers are those of the compiled PDF. "amit-ar" is Hexagon 2612.04304; its sources, programs and Lean files are in
+Numbers are those of the compiled PDF. "amit-ar" is the first version, Hexagon 2612.04304v1 (the rewritten paper will cite this one instead of containing these results); its sources, programs and Lean files are in
 [`../arithmetic-rigidity`](../arithmetic-rigidity).
 
 | result | paper | proof, checks |
