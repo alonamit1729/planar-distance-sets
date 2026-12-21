@@ -253,3 +253,16 @@ the other corollaries are in `Asm4Summary.lean` (apply them to `Asm5.remaining4 
 Remaining hypotheses are literature only: Part II and gap lists, and for each other field
 `EQ.EQLiterature K`, `Hecke.HeckeMertensWeak K.K`, `PFU.CompactAbelianSeparates`; plus
 Hypotheses P/G and Bernays' theorem. Project total 151,843 lines.
+
+## Prachar's formula for `ℤ[ω]` proved (21 December 2026)
+
+`PartII/Eis/PracharSqrt.lean`, `PracharEuler.lean`, `PracharSeries.lean`, `PracharAnalytic.lean`,
+`PracharDelange.lean`, `PracharFinal.lean` (1,335 lines) prove
+`PartII.Eis.pracharTheorem_of_delange : Classical.DelangeTauberianHalf → Eis.Classical.PracharTheorem`:
+the density of the Loeschian numbers in every reduced residue class, for all moduli, from Delange's
+Tauberian theorem and Mathlib's Dirichlet `L`-functions (continuation, pole of the trivial character,
+non-vanishing on `Re s ≥ 1`). `PartIV/Asm6Prachar.lean` gives `EisLiterature6`, the list of classical
+statements for `ℤ[ω]` with Delange's theorem in place of Prachar's formula, and
+`EisLiterature6.toEisLiterature`. The `ℤ[i]` statement `Classical.PracharTheorem` is still a
+hypothesis (checked against Iwaniec 1976); the same proof should carry over. Full build passes
+(152,908 lines); axioms `propext`, `Classical.choice`, `Quot.sound`.
