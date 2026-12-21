@@ -14,7 +14,7 @@ Result: **no mismatch found.** Caveats are listed at the end.
 | `PartII.Eis.Classical.LandauTheorem` | same as Bernays for D = -3 | **S** (as above) |
 | `GoelHypothesis` | Goel, Hexagon 2612.04101v1, Thm 6.1 with the finite list of Thm 4.10 | **S**: text in `sources/`; Lean lets the field depend on epsilon (weaker than Goel) |
 | `PriceHypothesis` | Price, Hexagon 2612.03581v1, Assertions A, B, C | **not literal**: (P1) is Assertion A; (P2), (P3) are B, C with constants read from the proofs (stated in `Price.lean` and in Remark `qr:rem:readings`) |
-| `HRProof.HalberstamRichertInequality` | Hall–Tenenbaum, *Divisors*, Thm 01 | M |
+| `HRProof.HalberstamRichertInequality` | Hall–Tenenbaum, *Divisors*, Thm 01, (0.5)-(0.7) | **S**: page 2 of the book (sent by Alon, 21 Dec): f non-negative multiplicative, (0.5) for y >= 0, (0.6), conclusion (0.7) for x > 1; the Lean statement is the same (the double sum (0.6) is stated for all finite partial sums) |
 | `LemmaRProof.FundamentalLemma` | Iwaniec–Kowalski, Lemma 6.3 (Lean asks the sign condition only for n dividing P(D): weaker) | M |
 | `LemmaRProof.MertensProduct` | Iwaniec–Kowalski (6.36) | M |
 | `LemmaRProof.BesselDecay` | disc transform sqrt(Y) J_1(2 pi b sqrt Y)/b and x^{1/2} J_1(x) bounded by 1 | M; numerical: sup x^{1/2} abs(J_1(x)) = 0.8250 on (0, 2000] |
