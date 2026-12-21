@@ -1,0 +1,397 @@
+\section{Introduction}\label{qr:sec:intro}
+
+\subsection{The problem}\label{qr:sub:problem}
+
+Identify the Euclidean plane with $\C$. For a finite set $P\subset\C$ with $n=|P|\ge2$
+points let
+\[
+   D(P)=\#\{|x-y|:\ x,y\in P,\ x\ne y\}
+\]
+be the number of distinct distances that it determines. Erd\H{o}s \cite{erdos46}
+observed in 1946 that a square piece of the integer lattice has
+$D\le C\,n/\sqrt{\log n}$, because its squared distances are sums of two squares, and
+asked whether every planar set has $D(P)\ge c\,n/\sqrt{\log n}$. Guth and Katz
+\cite{guth-katz} proved $D(P)\ge c\,n/\log n$.
+
+The inverse problem asks which sets have few distances. In its sharpest form it is due
+to Erd\H{o}s and Fishburn \cite{erdos-fishburn}. For $k\ge1$ let
+\[
+   g_=(k)=\max\{|P|:\ P\subset\C\ \text{finite},\ D(P)=k\},\qquad
+   g_\le(k)=\max\{|P|:\ P\subset\C\ \text{finite},\ D(P)\le k\},
+\]
+so that $g_\le(k)=\max_{j\le k}g_=(j)$. The function of Erd\H{o}s and Fishburn is
+$g_=$, with exactly $k$ distances; $g_\le$ is the more convenient function, and where a
+bare $g(k)$ occurs below it means $g_\le(k)$. Let $\omega=e^{2\pi i/3}$ and call $\Z[\omega]$ the
+\emph{triangular lattice}. A \emph{similarity} is a map $z\mapsto az+b$ or
+$z\mapsto a\bar z+b$ with $a\ne0$; the first kind is \emph{direct}. Erd\H{o}s and
+Fishburn conjectured that for every $k\ge3$ some set with exactly $k$ distances and
+$g_=(k)$ points is similar to a subset of the triangular lattice, and that for every
+$k\ge7$ every such set is \cite[Conjecture~1]{erdos-fishburn}. Since $\Z[\omega]$ is
+stable under complex conjugation, a set is similar to a subset of the triangular lattice
+if and only if it is directly similar to one, so it does not matter here whether
+reflections are allowed. See also \cite{balaji}, \cite{bao-yu}. The values
+$g_=(1),\dots,g_=(7)=3,5,7,9,12,13,16$ are known (\cite{shinohara}, \cite{wei} for
+$k=5,6$, \cite{amit-g7} for $k=7$), and for $k=2,3,4,6$ regular polygons are among the
+extremal sets, so the restriction to large $k$ is necessary. For $k=7$ both extremal sets
+are pieces of the triangular lattice \cite{amit-g7}, so the conjecture holds for $k=7$.
+
+Define two constants
+\begin{equation}\label{qr:eq:twoconstants}
+  \ctri=\frac{2\sqrt3}{\pi}\,C_3=0.70449\ldots,\qquad
+  \csq=\frac4\pi\,b=0.97303\ldots,
+\end{equation}
+where $C_3=0.638909\ldots$ is the constant in Bernays's theorem \cite{bernays} that the number
+of integers up to $x$ of the form $u^2+uv+v^2$ is $(C_3+o(1))\,x/\sqrt{\log x}$, and
+$b=2^{-1/2}\prod_{p\equiv3\,(4)}(1-p^{-2})^{-1/2}=0.764223\ldots$ is the
+Landau--Ramanujan constant. They are the constants of the triangular and the square
+lattice: if $P$ is the set of the $n$ points of the triangular lattice in a disc, then
+$P$ determines $D(P)\sim\ctri\,n/\sqrt{\log n}$ distinct distances as $n\to\infty$, and the
+same holds for $\Z[i]$ with $\csq$. Rigorous enclosures are
+\begin{equation}\label{qr:eq:enclosures}
+  0.70449843<\ctri<0.70449847,\qquad 0.97303977<\csq<0.97303983,
+\end{equation}
+so that $0.9\,\csq=0.87573\ldots$ and $\ctri/\csq=0.72401\ldots$\,; they are certified
+in integer arithmetic by the script \texttt{anc/constants.py}, which is the certificate
+proposed in the referee report \cite{chatgpt-report} (Section~\ref{qr:sec:provenance}).
+Thresholds below are stated in terms of $\ctri$ and $\csq$; decimals are given for
+information only, rounded in the direction that keeps the statement true. Both
+asymptotics, and the conjecture that
+$\ctri\,n/\sqrt{\log n}$ is the asymptotic minimum of $D$ over all planar $n$-point
+sets, are in Balaji et al.\ \cite[Section~4.3 and Conjecture~4.1]{balaji}; the constants
+are $4/\pi$ times the ``Erd\H{o}s numbers'' of the two lattices computed by Moree and
+Osburn \cite{moree-osburn}, who also proved that the hexagonal lattice has the smallest
+such number among planar lattices. Erd\H{o}s and Fishburn \cite{erdos-fishburn} write
+that their evidence ``suggests that'' the triangular lattice determines asymptotically
+fewer distances than the square lattice, that is, $\ctri<\csq$, and observe from a table
+of hexagonal and square arrays that for about equal $n$ the triangular lattice determines
+about $26\%$ fewer distances; for the best dense subsets of the two lattices the
+asymptotic proportion is $1-\ctri/\csq=27.6\%$ (Theorem~\ref{qr:thm:introB}).
+
+\subsection{Two recent manuscripts}\label{qr:sub:manuscripts}
+
+On 18 December 2026 two manuscripts were posted that change the problem. Neither is
+refereed, and nothing in the present paper verifies them.
+
+\emph{Price} \cite{Price} claims a proof of Erd\H{o}s's conjecture:
+$D(P)\ge c\,n/\sqrt{\log n}$ for an unspecified constant $c>0$. The proof is by
+contradiction and runs through arithmetic. Assuming $D(P)\sqrt{\log n}/n\to0$, it first
+places $P$ in a number field of slowly growing degree, then places a positive proportion
+of $P$ in a \emph{box}, a bounded region of an ideal lattice of a number field
+(Definition~\ref{qr:def:box}), and then improves the box step by step until a sieve
+bound contradicts the assumption.
+
+\emph{Goel} \cite{Goel} runs the same machine with the density of distances held
+constant. His Theorem~6.1 (quoted in full as Hypothesis~\ref{qr:hyp:G}) says: for every
+$C\ge1$ there is a finite set $\mathcal K_C$ of non-real number fields, stable under
+complex conjugation, such that for every $\varepsilon>0$ and every sufficiently large
+$P$ with $D(P)\le C\,n/\sqrt{\log 2n}$, after a similarity all but $\varepsilon n$ points
+of $P$ are algebraic integers of one field $K\in\mathcal K_C$, with all conjugates
+bounded by $M_\varepsilon n^{1/[K:\Q]}$. He also proves that every point of $P$ lies in
+$K$, that $P$ has a line with at least $c\sqrt n$ points and is covered by $O(\sqrt n)$
+lines, and a converse: every such box of algebraic integers has $O(n/\sqrt{\log n})$
+distances, so that for instance a bounded window of $\Z[\zeta_5]$ is near-optimal
+although it is far from every lattice \cite[Theorems~4.10, 5.2, 7.1 and
+Example~7.5]{Goel}. His results are stated up to constants; no field is singled out,
+and his Example~7.5 shows that at the level of orders of magnitude none can be.
+
+These structure theorems are due to Price and to Goel. Our Theorem~\ref{qr:thm:B2}
+below, a weaker structure statement that we extracted from Price's manuscript
+independently, overlaps with Goel's Theorem~6.1 and is superseded by it; we keep it
+because it rests on Price's manuscript alone, and we make no claim of priority for it.
+
+The main consequence of this paper therefore does not depend on Goel's manuscript.
+If Hypothesis~\ref{qr:hyp:P} holds, that is, if three assertions of Price hold with the
+constants that we read from his proofs, then the conjecture of Erd\H{o}s and Fishburn
+holds for all sufficiently large $k$ even if Goel's Theorem~6.1 is not confirmed, with
+weaker constants: rigidity holds for $c<0.9\,\csq$ instead of $c<\csq$
+(Theorem~\ref{qr:thm:introC}), and Corollary~\ref{qr:cor:introE} holds for proportions
+$\vartheta>\ctri/(0.9\,\csq)=0.80446\ldots$ instead of $\vartheta>\ctri/\csq=0.72401\ldots$\,.
+
+\subsection{Results}\label{qr:sub:results}
+
+The contribution of this paper is the constants. Each field $K$ has a sharp constant
+$\kappa_K$, the numbers $\kappa_K$ have a gap above their two smallest values, and
+this turns the structure theorems into rigidity statements.
+
+Throughout, $K\subset\C$ denotes a number field that is stable under complex conjugation
+and not contained in $\R$, and $F=K\cap\R$, so that $[K:F]=2$. The places of $F$ are of
+three kinds: $e\ge1$ real places that become complex in $K$ (the \emph{Euclidean}
+places; the inclusion $F\subset\R$ is one of them), $l$ real places that stay real in $K$
+(the \emph{Lorentzian} places) and $s$ complex places; $(e,l,s)$ is the \emph{signature}
+of $K$, and $K$ is a CM field exactly when $l=s=0$. For a fractional ideal $\fa$ of $K$
+and positive radii $R=(R_\sigma)_\sigma$, one for each embedding $\sigma:K\to\C$ and
+equal at complex conjugate embeddings, the \emph{model set}, or \emph{box}, is
+\[
+   M(\fa,R)=\{z\in\fa:\ |\sigma z|\le R_\sigma\ \text{for all embeddings}\ \sigma\}
+   \subset K\subset\C .
+\]
+Let $d_F$ be the discriminant of $F$, $\fd$ the relative discriminant of $K/F$, $\Ram$
+the set of finite primes of $F$ that ramify in $K$ and $r=|\Ram|$, $\chi$ the quadratic
+Hecke character of $K/F$, $\rho_F$ the residue of $\zeta_F$ at $s=1$, and
+\begin{equation}\label{qr:eq:kappaintro}
+\begin{gathered}
+  E=\prod_{\fp\in\Ram}\Bigl(1-\frac1{N\fp}\Bigr)^{-1}\prod_{\fp\ \mathrm{inert}}
+  \Bigl(1-\frac1{N\fp^{2}}\Bigr)^{-1},\\
+  \kappa_K\ =\ 2^{1-r}\Bigl(\frac2\pi\Bigr)^{e}\Bigl(\frac3\pi\Bigr)^{s}
+  \sqrt{|d_F|\,N\fd}\;\sqrt{\frac{L(1,\chi)\,E}{\pi\,\rho_F}}\ .
+\end{gathered}
+\end{equation}
+The Lorentzian places do not appear explicitly; they enter through $d_F$, $\rho_F$ and
+$L(1,\chi)$. For a CM field we also write $c_K$ for $\kappa_K$.
+
+\begin{theorem}[Theorem A: dense subsets of boxes]\label{qr:thm:introA}
+Let $K\subset\C$ be a number field that is stable under complex conjugation and not
+real, $\fa$ a fractional ideal of $K$, $\delta>0$ and $\tau>0$. There is
+$n_1=n_1(K,[\fa],\delta,\tau)$, depending on $\fa$ only through its ideal class, such
+that for all radii $R$ and all sets
+\[
+   S\subseteq M(\fa,R)\qquad\text{with}\qquad
+   |S|\ \ge\ \max\Bigl(n_1,\ \delta\,\frac{\prod_\sigma R_\sigma}{N\fa}\Bigr)
+\]
+one has
+\[
+   D(S)\ \ge\ (1-\tau)\,\kappa_K\,\frac{|S|}{\sqrt{\log|S|}} .
+\]
+The constant $\kappa_K$ cannot be replaced by a larger one: for a CM field the full
+model sets satisfy $D(M(\fa,R))=(\kappa_K+o(1))\,n/\sqrt{\log n}$ with $n=|M(\fa,R)|$,
+and for every other field the diamond subsets $S^\diamond(\fa,R)\subseteq M(\fa,R)$ of
+Proposition~\ref{nc:prop:D}, which have density $2^{-l}6^{-s}$ in $M(\fa,R)$, satisfy
+$D(S^\diamond)=(\kappa_K+o(1))\,|S^\diamond|/\sqrt{\log|S^\diamond|}$. The number $n_1$
+is not effective.
+\end{theorem}
+
+The quantity $\prod_\sigma R_\sigma/N\fa$ is, up to a factor depending only on $K$, the
+volume of the window divided by the covolume of $\fa$, and for radii of comparable size
+it is comparable to $|M(\fa,R)|$; so the hypothesis says that $S$ is large and has
+density at least about $\delta$ in the box. No condition is put on the shape of $R$.
+Theorem~\ref{qr:thm:introA} is unconditional. Its lower bound is
+Theorem~\ref{nc:thm:main}, proved in Section~\ref{nc:sec:dense} for every signature,
+the CM case $l=s=0$ included; the form in which the rigidity theorems use it is
+Theorem~\ref{qr:thm:MSall}. The proof combines two companion papers. From \cite{norms}
+it takes the count of relative norms by type and local class and the norm Kneser
+inequality at all places; from \cite{circles} it takes the minor arc estimate for
+exponential sums over the fibres of the norm map (Theorem~E of that paper, a
+statement about lattice points on almost all circles). It adds an equidistribution
+theorem for the fibres (Proposition~\ref{nc:prop:F}), which uses Hecke's
+Gr\"ossencharacters, and a compactness argument that makes the threshold ineffective.
+The sharpness statement is the count of distances of model sets of CM fields
+\cite{norms} and, for the other fields, Proposition~\ref{nc:prop:D}.
+
+\begin{theorem}[Theorem B: the gap]\label{qr:thm:introB}
+With $\ctri$ and $\csq$ as in \eqref{qr:eq:twoconstants},
+\[
+   \kappa_{\Q(\sqrt{-3})}=\ctri=0.70449\ldots,\qquad
+   \kappa_{\Q(i)}=\csq=0.97303\ldots,
+\]
+and $\kappa_K\ge1.066$ for every other number field $K\subset\C$ that is stable under
+complex conjugation and not real. More precisely $c_K\ge1.066$ for every CM field other
+than these two, and $\kappa_K^2\ge1.307$ for every field that is not CM.
+\end{theorem}
+
+Theorem~\ref{qr:thm:introB} is unconditional as well and is proved in \cite{norms}
+(Theorem~\ref{qr:thm:gap} below). For CM fields it rests on the class number formula,
+Chevalley's formula for ambiguous classes and bounds of Louboutin, and for imaginary
+quadratic fields it is due to Moree and Osburn \cite{moree-osburn}; for the other fields
+it rests on sharp two-set inequalities for the maps $(x,y)\mapsto xy$ on $\R^2$ and
+$(z_1,z_2)\mapsto z_1z_2$ on $\C^2$ and on a packing bound for the lattice of relative
+units.
+
+For a finite noncollinear set $P\subset\C$ let $K(P)$ be the field generated by the
+ratios $(p-q)/(r-s)$ of differences of points of $P$ and their complex conjugates
+(Definition~\ref{qr:def:fields}). It is invariant under similarities, and
+\[
+   K(P)=\Q(\sqrt{-3})\iff P\ \text{is similar to a subset of}\ \Z[\omega]
+\]
+(Proposition~\ref{qr:prop:quadratic}). So the conjectures of Erd\H{o}s and Fishburn are
+statements about the field of an extremal set. The next two theorems are conditional.
+
+\begin{theorem}[Theorem C: rigidity on Price's assertions]\label{qr:thm:introC}
+Assume Hypothesis~\ref{qr:hyp:P}, which states three assertions of \cite{Price} with
+the constants that we read from its proofs \textup{(}every $c_1<1$, every
+$c_0<0.9$, every $\theta<1$\textup{)}. Let $c<0.9\,\csq$. Then there is $n_0=n_0(c)$
+such that every planar set $P$ with $n\ge n_0$ points and
+\[
+   D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}
+\]
+has $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ is similar to a subset of the triangular
+lattice $\Z[\omega]$. Moreover, for every $c'<0.9$ there are constants
+$T_*$ and $C$, depending only on $c$ and $c'$, such that for $n\ge n_0(c,c')$ there are
+a similarity $\varphi$ with $\varphi(P)\subset\Q(\omega)$, an integer
+$1\le M\le\exp(1.04\,e^{T_*})$ and a subset $S\subseteq P$ with $|S|\ge c'n$ for which
+$\varphi(S)$ lies in a disc of the lattice $\frac1M\Z[\omega]$ that contains at most
+$C\,n$ lattice points; and every $x\in P\setminus S$ has
+$\varphi(x)\in\frac1m\Z[\omega]$ for an integer $1\le m\le C\,n^2$. The thresholds are
+not effective.
+\end{theorem}
+
+Here $0.9\,\csq=0.87573\ldots$ by \eqref{qr:eq:enclosures}, so the theorem applies in
+particular to every $c\le0.8757$. The number $0.9$ is the proportion of points that the
+first box of \cite{Price} contains, by our reading of its proof
+(Remark~\ref{qr:rem:readings}), and $\csq$ is the second smallest of the constants
+$\kappa_K$. Theorem~\ref{qr:thm:introC} is Theorem~\ref{qr:thm:headline}.
+
+\begin{theorem}[Theorem D: rigidity on Goel's structure theorem]\label{qr:thm:introD}
+Assume Hypothesis~\ref{qr:hyp:G}, that is, Theorem~6.1 of Goel \cite{Goel}. Let
+$c<\csq=0.97303\ldots$\,, the constant of the square lattice defined in
+\eqref{qr:eq:twoconstants}. Then there is $n_0=n_0(c)$ such that every planar set $P$
+with $n\ge n_0$ points and
+\[
+   D(P)\ \le\ c\,\frac{n}{\sqrt{\log 2n}}
+\]
+has $K(P)=\Q(\sqrt{-3})$; equivalently, $P$ is similar to a subset of the triangular
+lattice $\Z[\omega]$. Moreover, for every $\varepsilon\in(0,\frac12]$ there are
+$C=C(c,\varepsilon)$ and $n_0(c,\varepsilon)$ such that for $n\ge n_0(c,\varepsilon)$
+there is a similarity $\varphi$ with $\varphi(P)\subset\Q(\omega)$ that maps all but at
+most $\varepsilon n$ points of $P$ into a disc of $\Z[\omega]$ containing at most $C\,n$
+lattice points. The constant $\csq$ cannot be replaced by a larger one: the sets
+$\{z\in\Z[i]:|z|\le\varrho\}$ have $D\sim\csq\,n/\sqrt{\log n}$ and $K(P)=\Q(i)$, so
+the conclusion fails for every $c>\csq$. The leading asymptotic alone does not decide
+the case $c=\csq$.
+
+More generally, on the same hypothesis, for every $c>0$ there is $n_0(c)$ such that
+every planar set $P$ with $n\ge n_0(c)$ points and $D(P)\le c\,n/\sqrt{\log 2n}$ has a
+number field $K(P)$ with
+\[
+   \kappa_{K(P)}\ \le\ c .
+\]
+In particular $K(P)$ is $\Q(\sqrt{-3})$ or $\Q(i)$ if $c<1.066$, and there is no such
+set if $c<\ctri$: for every $\varepsilon>0$ and all $n\ge n_0(\varepsilon)$,
+\[
+   (\ctri-\varepsilon)\,\frac{n}{\sqrt{\log n}}\ \le\
+   \min_{|P|=n}D(P)\ \le\ (\ctri+\varepsilon)\,\frac{n}{\sqrt{\log n}},
+   \qquad\text{and}\qquad
+   g_\le(k)=\Bigl(\frac1{\ctri}+o(1)\Bigr)\,k\sqrt{\log k},
+\]
+and $g_=(k)$ has the same asymptotic. The thresholds are not effective.
+\end{theorem}
+
+Theorem~\ref{qr:thm:introD} is proved in Section~\ref{qr:sub:goelmain}
+(Theorems~\ref{qr:thm:goelmain} and~\ref{qr:thm:spectrum},
+Corollary~\ref{qr:cor:sharpconstant}). Its last display is the conjecture of Balaji et
+al.\ \cite[Conjecture~4.1]{balaji} on the asymptotic minimum of the number of distinct
+distances, and it is conditional on Goel's theorem, which in turn rests on the methods of
+Price's manuscript. In contrast with Theorem~\ref{qr:thm:introC} it needs no reading of
+constants from \cite{Price}.
+
+\begin{corollary}[Corollary E: the conjectures of Erd\H{o}s and Fishburn for large $k$]
+\label{qr:cor:introE}
+Assume Hypothesis~\ref{qr:hyp:G} and let $\vartheta>\ctri/\csq=0.72401\ldots$\,, for
+example $\vartheta=0.7241$. There is $k_0=k_0(\vartheta)$ such that for every $k\ge k_0$
+every planar set with at most $k$ distinct distances and at least $\vartheta\,g_=(k)$
+points is similar to a subset of the triangular lattice $\Z[\omega]$. In particular, for
+every $k\ge k_0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item every planar set with exactly $k$ distinct distances and the largest possible
+number $g_=(k)$ of points is similar to a subset of the triangular lattice;
+\item every planar set with at most $k$ distinct distances and $g_\le(k)$ points is
+similar to a subset of the triangular lattice;
+\item $g_\le(k)$ and $g_=(k)$ are attained by subsets of the triangular lattice.
+\end{enumerate}
+The proportion $\ctri/\csq$ cannot be replaced by a smaller one. If
+Hypothesis~\ref{qr:hyp:P} is assumed in place of Hypothesis~\ref{qr:hyp:G}, the same
+statements hold for every $\vartheta>\ctri/(0.9\,\csq)=0.80446\ldots$\,, in particular
+for every $\vartheta\ge0.805$. The threshold $k_0$ is not effective.
+\end{corollary}
+
+Statement (i) is the strong conjecture of Erd\H{o}s and Fishburn for all sufficiently
+large $k$ \textup{(}the second part of \cite[Conjecture~1]{erdos-fishburn}\textup{)}, and it implies the first part of that
+conjecture for these $k$. Corollary~\ref{qr:cor:introE} is proved in
+Section~\ref{qr:sub:EF} (Corollaries~\ref{qr:cor:extremizers} and~\ref{qr:cor:exactk}).
+It does not determine $g_=(k)$ or $g_\le(k)$ beyond the asymptotic of
+Theorem~\ref{qr:thm:introD}, it does not show that $g_=(k)=g_\le(k)$, and it does not
+say which subsets of the lattice are extremal (Section~\ref{qr:sub:gap}).
+
+\subsection{What depends on what}\label{qr:sub:depends}
+
+We separate three layers.
+\begin{enumerate}[leftmargin=2.2em,itemsep=3pt]
+\item \emph{Unconditional.} Theorems~\ref{qr:thm:introA} and~\ref{qr:thm:introB}, and
+everything in Sections~\ref{qr:sec:fields}, \ref{qr:sec:constants}
+and~\ref{nc:sec:dense}. These results use the two companion papers \cite{norms} and
+\cite{circles}, which are unconditional, and classical theorems (Hecke, Delange,
+Hasse, the analytic class number formula, Chevalley's formula, Louboutin's bounds, the
+Brunn--Minkowski inequality). The rigidity theorems use two things from this layer:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \emph{the lower bound} of Theorem~\ref{qr:thm:introA} for every field. It is
+Theorem~\ref{nc:thm:main}, whose proof cites from \cite{norms} the count of norms by
+type and the norm Kneser inequality, and from \cite{circles} the minor arc estimate;
+\item \emph{the gap.} For the exclusion of all fields other than $\Q(\sqrt{-3})$ one
+needs $\kappa_K\ge\csq$ for them. This is Theorem~\ref{qr:thm:gap}, quoted from
+\cite{norms}; for CM fields the weaker bound $c_K>1$, which suffices, has a short proof
+there that needs no numerical tables.
+\end{itemize}
+They use sharpness only for $\Q(i)$ and $\Q(\sqrt{-3})$, where it is the classical count
+of sums of two squares and of Loeschian numbers in a disc.
+\item \emph{Conditional on Goel's Theorem~6.1} \cite{Goel}: Theorem~\ref{qr:thm:introD}
+and Corollary~\ref{qr:cor:introE}. We use the statement of his theorem exactly as he
+states it and nothing else from his paper. His proof applies and extends the arguments
+of Price's manuscript; both are unrefereed, and we have not verified either.
+\item \emph{Conditional on Hypothesis~\ref{qr:hyp:P}}, three assertions read from
+Price's manuscript \cite{Price}: Theorem~\ref{qr:thm:introC} and the last sentence of
+Corollary~\ref{qr:cor:introE}. The first assertion is stated in \cite{Price}. The
+second and the third, with the constants we need, are not statements of \cite{Price},
+and the Assertions A, B and C that are stated there do not imply them; they are what we
+believe its proofs give (Remark~\ref{qr:rem:readings}). The hypothesis is one
+self-contained statement in Section~\ref{qr:sub:hyp}.
+\end{enumerate}
+The implications from the hypotheses of layers 2 and 3 to the conclusions are proved
+here in full. Layer 3 is logically weaker than layer 2 and is kept because it does not
+depend on \cite{Goel}.
+
+\emph{Credit.} The lower bound $D(P)\ge c\,n/\sqrt{\log n}$ and the passage from few
+distances to number fields and boxes are due to Price \cite{Price}. The structure
+theorem with a fixed constant, in the form that makes Theorem~\ref{qr:thm:introD}
+possible, is due to Goel \cite{Goel}. The constants $\ctri$ and $\csq$ and the
+conjecture that $\ctri$ is optimal are in \cite{balaji} and \cite{moree-osburn}. A
+referee report on earlier drafts by ChatGPT \cite{chatgpt-report} led to the corrections
+listed in Section~\ref{qr:sec:provenance}. The solution presented in this paper was
+produced by an AI model; Section~\ref{qr:sec:provenance} says who did what. What we
+claim is Theorem~\ref{qr:thm:introA}, which with \cite{norms} gives
+Theorem~\ref{qr:thm:introB} its use here, and the deductions of
+Theorems~\ref{qr:thm:introC} and~\ref{qr:thm:introD} and
+Corollary~\ref{qr:cor:introE} from the stated hypotheses, subject to the remarks on
+earlier work in Section~\ref{qr:sec:lit}.
+
+\subsection{Why the constants decide}\label{qr:sub:why}
+
+The saving of $\sqrt{\log n}$ over the number of difference vectors is a coincidence of
+norms. In a box of a field $K$ the squared distance of two points $z,z'$ is, at the
+identity embedding, the relative norm $N_{K/F}(z-z')$, and the relative norms are a
+subset of the lattice $N_{K/F}\fa\subset F$ of relative density about
+$\beta_K/\sqrt{\log}$, by a theorem of Landau's type \Pone[Corollary]{qr:thm:A}. So every
+box has $D\le C_K\,n/\sqrt{\log n}$, for every field, as Goel's converse theorem also
+shows; no argument that works at the level of orders of magnitude can distinguish the
+triangular lattice from a window of $\Z[\zeta_5]$ or of a field that is not CM. What
+distinguishes them is the constant: by Theorem~\ref{qr:thm:introA} a positive proportion
+of $P$ inside a box of $K$ forces $D(P)\ge(\kappa_K-o(1))\cdot(\text{proportion})\cdot
+n/\sqrt{\log n}$, and by Theorem~\ref{qr:thm:introB} the constants are well separated:
+\[
+   \ctri=0.70449\ldots\ <\ \csq=0.97303\ldots\ <\ 1.066\ \le\ \kappa_K
+   \quad\text{for all other }K.
+\]
+The lower bound must hold for arbitrary subsets of positive density, since a set with
+few distances is known to fill only a positive proportion of its box, and for these the
+count of norms is not enough: a subset can avoid residue classes, or be concentrated on
+a Bohr set. That subsets never do better than the extremal sets is the content of
+Theorem~\ref{qr:thm:introA}; its proof (Section~\ref{nc:sec:dense}) combines a local
+inequality of Kneser type for the norm map on difference sets \cite{norms} with minor
+arc estimates for exponential sums over norm fibres \cite{circles}.
+
+\subsection{Organisation and conventions}\label{qr:sub:org}
+
+Section~\ref{qr:sec:fields} defines the fields of a configuration and proves that a
+subset with more than $2D(P)$ points determines the field. Section~\ref{qr:sec:box}
+treats boxes and model sets, states the hypotheses taken from \cite{Price} and
+\cite{Goel}, and proves the structure theorem that follows from Price's assertions.
+Section~\ref{qr:sec:constants} recalls the constants $\kappa_K$ and what we use from
+\cite{norms}, and puts the dense-subset theorem in the form used later.
+Section~\ref{nc:sec:dense} proves the dense-subset theorem. Section~\ref{qr:sec:main}
+proves Theorems~\ref{qr:thm:introC} and~\ref{qr:thm:introD} and
+Corollary~\ref{qr:cor:introE}. Section~\ref{qr:sec:lit} discusses earlier work and open
+problems, and Section~\ref{qr:sec:provenance} says how the paper was produced and
+checked.
+
+Logarithms are natural. For a set $P$ of $n$ points we write $L=\log(2n)$ and
+$W=\log L$. Norms of ideals written $N\fa$ without a subscript are absolute norms.
+Complex conjugation is written $c$ or $z\mapsto\conj z$. A threshold is called
+\emph{not effective} if the proof gives no way to compute it.

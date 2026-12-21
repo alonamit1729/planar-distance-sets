@@ -1,0 +1,282 @@
+\section{Dense subsets of model sets}\label{nc:sec:dense}
+
+This section proves the lower bound of Theorem~\ref{qr:thm:introA}. In the notation of
+Section~\ref{qr:sec:constants} it reads as follows.
+
+\begin{theorem}[Dense subsets, with the sharp constant]\label{nc:thm:main}
+Let $K\subset\C$ be a number field, stable under complex conjugation and not real, of
+signature $(e,l,s)$, let $\fa$ be a fractional ideal of $K$, $\delta>0$ and
+$\tau_0\in(0,1)$. There is $n_1=n_1(K,[\fa],\delta,\tau_0)$, depending on $\fa$ only
+through its ideal class, such that for all radii $R$ and all sets
+\[
+   S\subseteq M(\fa,R)\qquad\text{with}\qquad
+   |S|\ \ge\ \max\Bigl(n_1,\ \delta\,\frac{\vol\sB(R)}{\covol(\fa)}\Bigr)
+\]
+one has
+\[
+   D(S)\ \ge\ (1-\tau_0)\,\kappa_K\,\frac{|S|}{\sqrt{\log|S|}} .
+\]
+The number $n_1$ is not effective.
+\end{theorem}
+
+Here $\sB(R)\subset\KR$ is the window of $M(\fa,R)$ and $\covol(\fa)$ the covolume of
+$\fa$ in $\KR$ (Section~\ref{nc:sub:dset}); the quotient is asymptotic to $|M(\fa,R)|$ when
+all $R_\sigma$ are large. No condition is put on the shape of $R$.
+
+\subsection{The idea, for the Gaussian integers}\label{nc:sub:idea}
+
+We explain the proof for $\cO=\Z[i]$, where $\kappa_{\Q(i)}=\csq$; the general case has the
+same structure. Let $S\subset\Z[i]$ lie in the disc of radius $R$, with $|S|\ge\delta\pi
+R^2$, and put $X=4R^2$. Let $\Phi_n=\{d\in\Z[i]:N(d)=n\}$ and $r(n)=|\Phi_n|$. A positive
+integer $n$ is a squared distance of $S$ if and only if
+\[
+T_n:=\#\{(z,z')\in S^2:\ N(z-z')=n\}=\sum_{d\in\Phi_n}(1_S*1_{-S})(d)
+=\int_{\C/\Z[i]}|\widehat{1_S}(\theta)|^2\,S_n(\theta)\,d\theta
+\]
+is positive, where $S_n(\theta)=\sum_{d\in\Phi_n}e(\re(\theta\conj d))$. Let $\cN(X)$ be the
+number of sums of two squares up to $X$. We must show that $T_n>0$ for at least
+$(|S|/\pi R^2-o(1))\,\cN(X)$ values of $n\le X$; by Landau's theorem this is the claim.
+
+\emph{Smoothing.} Let $\mu$ be the uniform probability measure on the points of $M\Z[i]$
+in a square of side $\eta R$, and $F=1_S*\mu$. Then $0\le F\le1$ and
+$T_n=\sum_{d\in\Phi_n}(F*\tilde F)(d)+\int|\widehat{1_S}|^2(1-|\hat\mu|^2)S_n$. The factor
+$1-|\hat\mu|^2$ lies in $[0,1]$, and it is small on the major arcs (frequencies close to
+Gaussian rationals of small height) once $M$ is divisible by the small heights and $\eta$
+is small.
+
+\emph{Minor arcs.} Since $\int|\widehat{1_S}|^2=|S|$, a bound for $\sum_{n\le
+X}|S_n(\theta)|/r(n)$ that is uniform in $\theta$ off the major arcs bounds the contribution
+of the minor arcs. That bound is Theorem~E of \cite{circles}: for every frequency away
+from the rationals of small height, the lattice points on almost every circle of squared
+radius at most $X$ are equidistributed against the additive character of that frequency.
+Uniformity in $\theta$ is essential, because $|\widehat{1_S}|^2$ may be concentrated at a
+single minor frequency.
+
+\emph{Major arcs.} The main term $\sum_{d\in\Phi_n}(F*\tilde F)(d)$ involves only the
+position $d/R$ and the class of $d$ modulo $M$. By Proposition~\ref{nc:prop:F}, for almost
+all $n$ it is $r(n)$ times the integral of $F*\tilde F$ over the fibre of the norm map
+through the \emph{type} $(n/R^2,\ n\bmod M^\infty)$ of $n$.
+
+\emph{The norm Kneser inequality.} The set of types at which this fibre integral is
+positive is the image of the difference set of $\{F>0\}$ under the norm map. The norm
+Kneser inequality of \cite{norms} bounds its measure from below by $\frac4\pi$ times the
+measure of $\{F>0\}$. The types of the integers $n\le X$ that are norms are
+equidistributed \cite{norms}, and this gives the count.
+
+\emph{The limit object.} The argument as described is circular: positivity of the fibre
+integral must be quantified by a constant $c_0$, the smoothing parameters $(M,\eta)$ must
+be chosen in terms of the accuracy $\eps$ of the minor arc bound, which must be smaller
+than $c_0$, and $c_0$ depends on $(M,\eta)$. The example $S=\fa\cap\{|z|\le R\}$ with an
+ideal $\fa$ shows that the dependence is real. We break the circle by a compactness
+argument: along a sequence of counterexamples the measures
+$R^{-2}\sum_{z\in S}\delta_{(z/R,z)}$ converge on $\C\times\prod_p\cO_p$ to $F\,dm$ with a
+measurable $F$ with values in $[0,1]$. The constant $c_0$ is read off from $F$ before
+$\eps$ is chosen, and it survives smoothing at every sufficiently fine level because the
+smoothed functions converge to $F$ in $L^2$. The order of the choices is
+\[
+F\ \to\ c_0\ \to\ \eps\ \to\ (Q,\sK)\ \to\ k\ \to\ i ,
+\]
+where $k$ is the smoothing level and $i$ the index in the sequence. The price is that
+the threshold $n_1$ is ineffective.
+
+In a general field three things change. The units of relative norm $1$ form a group
+$U^1$ of rank $l+s$, so the fibres $\Phi_\nu$ are infinite; they are counted modulo
+$U^1$, and the fibre sums are truncated to a box. Types with a small coordinate at a
+place that is not Euclidean are discarded, which costs a set of small measure. And the
+equidistribution of the fibres takes place on a compact group built from the norm one
+torus divided by $U^1$, against an infinite Haar measure on a product of circles and
+hyperbolas.
+
+\subsection{The setting}\label{nc:sub:dset}
+
+We use the notation of \cite[Section~\ref*{P2:nc:sec:not}]{circles}, which is also that of
+\cite{norms}, and recall what is needed. $K$, $F=K\cap\R$ and the signature $(e,l,s)$ are
+as in Section~\ref{qr:sub:results}; $g=[F:\Q]=e+l+2s$ and $k=l+s$. For each place $\rho$ of
+$F$ that is not Euclidean we fix the two embeddings $\sigma_\rho,\sigma'_\rho$ of $K$ above
+it; $\tau$ is complex conjugation, the nontrivial automorphism of $K/F$.
+
+\paragraph{Boxes.} $\KR=K\otimes_\Q\R$ and $\FR=F\otimes_\Q\R=\R^{e+l}\times\C^s$, with
+Lebesgue measure. For radii $R=(R_\sigma)_\sigma$, equal at complex conjugate embeddings,
+$\sB(R)=\{w\in\KR:|w_\sigma|\le R_\sigma\ \forall\sigma\}$ and $M(\fa,R)=\fa\cap\sB(R)$.
+Let $X_\rho(R)=R_{\sigma_\rho}^2$ at Euclidean places and $R_{\sigma_\rho}R_{\sigma'_\rho}$
+at the others, $x(R)=\prod_\rho X_\rho^{n_\rho}$, and $\sB_c=\sB((c,\dots,c))$.
+Radii are \emph{balanced} if $c_K^{-1}\varrho\le R_\sigma\le c_K\varrho$ for all $\sigma$,
+$\varrho=x(R)^{1/2g}$; by Dirichlet's unit theorem every $R$ is $\epsilon R'$ with
+$\epsilon\in\cO_K^\times$ and $R'$ balanced, where $\epsilon R=(|\sigma\epsilon|R_\sigma)$
+\cite[Section~\ref*{P2:nc:sub:units}]{circles}. Multiplication by $\epsilon$ is a
+similarity of the plane, so it preserves $D$, and it maps $M(\fa,R)$ onto
+$M(\fa,\epsilon R)$.
+
+\paragraph{Norms and types.} $\bN\colon\KR\to\FR$ is the norm at infinity:
+$\bN(w)_\rho=|w_{\sigma_\rho}|^2$ at Euclidean places and $w_{\sigma_\rho}w_{\sigma'_\rho}$
+at the others. Let $\fT_c=\bN(\sB_{\sqrt c})$, and for $\eta_0>0$ let $\fT_c^{\eta_0}$ be
+the set of $t\in\fT_c$ with $|t_\rho|\ge\eta_0$ at every place that is not Euclidean. Let
+$\FR^\circ$ be the set of $t\in\FR$ with $t_\rho>0$ at Euclidean places and $t_\rho\ne0$
+at the others. Let $\fn_0=N_{K/F}\fa$; for $\nu\in\fn_0\setminus\{0\}$ let
+$\fm_\nu=\nu\fn_0^{-1}$. Put
+\[
+  \cN_\fa=\{N(y):\ y\in\fa,\ y\ne0\},\qquad\Phi_\nu=\{d\in\fa:\ N(d)=\nu\},
+  \qquad r_*(\nu)=|\Phi_\nu/U^1|,
+\]
+where $U^1=\{u\in\cO_K^\times:u\,\tau u=1\}$. The type of $\nu\in F^\times$ at scale $R$ is
+$t_R(\nu)=(\rho(\nu)/X_\rho)_\rho\in\FR$, so that $t_R(N(d))=\bN(d/R)$ with
+$d/R=(d_\sigma/R_\sigma)_\sigma$. We write $\sa(x)=x/\sqrt{\log x}$. Since
+$|z-z'|^2=\rho_1(N(z-z'))$ for the identity place $\rho_1$, which is injective on $F$,
+\begin{equation}\label{nc:eq:DS}
+   D(S)=\#\{\nu\in\cN_\fa:\ \nu=N(z-z')\ \text{for some}\ z,z'\in S\}\qquad(S\subset\fa\ \text{finite}).
+\end{equation}
+Also
+\begin{equation}\label{nc:eq:covolratio}
+   \frac{\covol(\fa)}{\covol(\fn_0)}=2^{-e-s}\sqrt{|d_F|\,N\fd}.
+\end{equation}
+
+\paragraph{Units and positions.} $U^1$ has rank $k$, and is a discrete cocompact subgroup
+of $K^1_\R=\{w\in\KR:\bN(w)=1\}$ \Ptwo[Lemma]{nc:lem:U1}. Its image $\Lambda$ under
+$\pos(u)=(\log|\sigma_\rho u|)_{\rho\ \text{not Euclidean}}$ is a lattice in $\R^k$, and
+$\pos$ is $w_K$-to-one on $U^1$. An element $w\in\KR$ with $\bN(w)\in\FR^\circ$ is
+\emph{reduced} if its position $p(w)=(\log|w_{\sigma_\rho}|-\frac12\log|\bN(w)_\rho|)_\rho$
+has sup-norm at most a fixed constant $C_\Lambda$; every orbit $wU^1$ contains a reduced
+element, and for reduced $w$
+\begin{equation}\label{nc:eq:reducedsize}
+  e^{-C_\Lambda}\sqrt{|\bN(w)_\rho|}\ \le\ |w_{\sigma_\rho}|,\,|w_{\sigma'_\rho}|\ \le\
+  e^{C_\Lambda}\sqrt{|\bN(w)_\rho|}\qquad(\rho\ \text{not Euclidean}).
+\end{equation}
+By the orbit count \Ptwo[Lemma]{nc:lem:orbit}, for $c\ge1$, radii $R$ and $\nu\in\cN_\fa$
+with $t_R(\nu)\in\fT_{c^2}^{\eta_0}$,
+\begin{equation}\label{nc:eq:Lc}
+  \#\bigl(\Phi_\nu\cap\sB(cR)\bigr)\le L_c(\eta_0)\,r_*(\nu),\qquad
+  L_c(\eta_0)=w_K\,C'_\Lambda\bigl(1+\log(c^2/\eta_0)\bigr)^k .
+\end{equation}
+
+\paragraph{Fibres as sets of ideals.} Let $K^1=\{s\in K:s\,\tau s=1\}$, $\cJ$ the group of
+fractional ideals $\fJ$ of $K$ with $N_{K/F}\fJ=(1)$, $\cP^1=\{(s):s\in K^1\}$ and
+$\cG=\cJ/\cP^1$, a finite group. For a split prime $\fp$ of $F$ we write
+$\fp\cO_K=\fP\,\tP$. We use from \Ptwo[Lemma]{nc:lem:fibre}: $K^1=\{\tau u/u:u\in
+K^\times\}$; $\cJ$ is free abelian on the ideals $\tP/\fP$; $U^1$ acts freely on $\Phi_\nu$,
+and if $d_0\in\Phi_\nu$ and $(a_\fp,b_\fp)$ are the exponents of $\fP,\tP$ in $(d_0)\fa^{-1}$,
+then $dU^1\mapsto(d/d_0)$ is a bijection from $\Phi_\nu/U^1$ onto the set of
+$\fJ=\prod_\fp(\tP/\fP)^{k_\fp}\in\cP^1$ with $-b_\fp\le k_\fp\le a_\fp$.
+
+\paragraph{Pairing and major arcs.} For $\theta,z\in\KR$ let $\ip\theta z=\Tr_{\KR/\R}(\theta
+z)$ and $e(t)=e^{2\pi it}$; $\fa^*$ is the dual lattice of $\fa$ and $\T_\fa=\KR/\fa^*$, with
+its Haar probability measure. For $t\in K$ let $\ff_\fa(t)=\{x\in\cO_K:xt\in\fa^*\}$; the
+positive integer $n=N\ff_\fa(t)$ satisfies $nt\in\fa^*$. The major arcs
+$\fM_\fa(Q,\sK;R)$ are the $\theta\in\KR$ with $|\theta_\sigma-\sigma(t)|\le\sK/R_\sigma$ for
+all $\sigma$, for some $t\in K$ with $N\ff_\fa(t)\le Q$
+\cite[(\ref*{P2:nc:eq:major})]{circles}.
+
+\paragraph{Lattice points.} We use the count \Ptwo[Lemma]{cm:lem:lattice}: a fractional
+ideal $\fb$ has a fundamental parallelepiped of diameter at most $C(N\fb)^{1/2g}$, and for
+balanced $R$ and $x_0\in\KR$ the number of points of $x_0+\fb$ in a convex body
+$R\cdot\mathsf D$, where $\mathsf D$ lies between two balls of fixed radii, is
+$\vol(R\cdot\mathsf D)/\covol(\fb)+O(\varrho^{2g-1}(N\fb)^{1/2g}/\covol(\fb))$. (The lemma
+is stated for boxes; its proof uses only that the points within $t$ of the boundary of
+the body fill a volume $O(\varrho^{2g-1}t)$, which holds for such convex bodies.)
+
+\paragraph{Classical theorems.} Besides those used in \cite{norms} and \cite{circles},
+this section uses: Hecke's theorem on $L$-functions of Gr\"ossencharacters of $K$ with
+arbitrary infinity type, and the prime ideal theorem for them, (H) of
+\cite[Section~\ref*{P2:nc:sub:cited}]{circles}; Hilbert's Theorem~90 for quadratic field
+extensions (H90); weak approximation for $K$ (WA); the fact that a continuous character of a
+closed subgroup of a locally compact abelian group extends to the group (P); and the
+Stone--Weierstrass theorem on compact abelian groups (SW): finite linear combinations of
+continuous characters are dense in the continuous functions. For (H) see Neukirch
+\cite[Ch.~VII, \S6, \S8]{neukirch} and Lang \cite[Ch.~XIV, XV]{lang-ant}.
+
+\subsection{Local fibres}\label{nc:sub:localfibres}
+
+For a finite prime $v$ of $F$ let $F_v$, $\cO_v$, $q_v$ be the completion, its ring of
+integers and the order of its residue field, $K_v=K\otimes_FF_v$, $\cO_{K,v}=\cO_K\otimes\cO_v$,
+$\fa_v=\fa\otimes\cO_v=\alpha_v\cO_{K,v}$, $\fn_{0,v}=\fn_0\otimes\cO_v=N(\alpha_v)\cO_v$, and
+$\cO^1_{K,v}=\{s\in\cO_{K,v}^\times:N(s)=1\}$. Let $\sn_v$ be the Haar measure of
+$\fn_{0,v}$ restricted to $N(\fa_v)$ and normalised to mass $1$, as in
+\cite[Definition~\ref*{P1:cm:def:local}]{norms}. For an integer $M\ge1$ let
+$\ha_M=\prod_{v\mid M}\fa_v$, $\hnM=\prod_{v\mid M}\fn_{0,v}$ and $\sn_M=\prod_{v\mid M}\sn_v$.
+
+\begin{lemma}\label{cm:lem:local}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $N(\fa_v)\setminus\{0\}$ is open in $\fn_{0,v}$, and $\sn_v(\{0\})=0$.
+\item For $\delta\in N(\fa_v)\setminus\{0\}$ the fibre $N^{-1}(\delta)\cap\fa_v$ is a
+single orbit of $\cO^1_{K,v}$ if $v$ is inert or ramified. If $v$ is split it is the
+union of $e+1$ orbits, $e=v(\delta\fn_{0,v}^{-1})$, namely the sets of
+$\alpha_v(x_1,x_2)$ with $x_1x_2=\delta/N(\alpha_v)$ and
+$(v(x_1),v(x_2))=(e-i,i)$, $0\le i\le e$; $\cO^1_{K,v}=\{(s,s^{-1})\}$ acts simply
+transitively on each.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Dividing by $\alpha_v$ identifies $(\fa_v,N,\sn_v)$ with a local factor
+$(\cO_{K,v},N,\sn^{\cO}_v)$ in the sense of \cite[Section~\ref*{P1:nf:sec:local}]{norms}, the norm
+being multiplied by $N(\alpha_v)$. Both statements are \Pone[Lemma]{cm:lem:local}(d), (e).
+\end{proof}
+
+\subsection{The identity and the reduction}\label{nc:sub:identity}
+
+For a finitely supported function $f$ on $\fa$ let
+$\widehat f(\theta)=\sum_{z\in\fa}f(z)\,e(-\ip\theta z)$, a function on $\T_\fa$. Parseval's
+identity reads $\int_{\T_\fa}|\widehat f|^2=\sum_z|f(z)|^2$, and for real $f$, with
+$\tilde f(z)=f(-z)$, $(f*\tilde f)(d)=\int_{\T_\fa}|\widehat f(\theta)|^2e(\ip\theta
+d)\,d\theta$ for $d\in\fa$. For radii $R$ and $\nu\in\cN_\fa$ the \emph{truncated fibre
+sum} is
+\[
+   S^R_\nu(\theta)=\sum_{d\in\Phi_\nu\cap\sB(3R)}e(\ip\theta d)\qquad(\theta\in\KR)
+\]
+\cite[Section~\ref*{P2:nc:sub:identity}]{circles}. By \Ptwo[Lemma]{nc:lem:identity}, if
+$t_R(\nu)\in\fT_9^{\eta_0}$ then $|S^R_\nu(\theta)|\le L_3(\eta_0)\,r_*(\nu)$ for all
+$\theta$.
+
+\begin{lemma}[The identity]\label{nc:lem:ident}
+Let $R$ be radii, $S\subseteq M(\fa,R)$ and $\nu\in\cN_\fa$. Then
+\[
+T_\nu:=\#\{(z,z')\in S^2:\ N(z-z')=\nu\}=\int_{\T_\fa}
+|\widehat{1_S}(\theta)|^2\,S^R_\nu(\theta)\,d\theta,
+\]
+and $D(S)=\#\{\nu\in\cN_\fa:T_\nu>0\}$. If $T_\nu>0$ then $t_R(\nu)\in\fT_4$.
+\end{lemma}
+
+\begin{proof}
+Let $f=1_S*1_{-S}$, so $f(d)=\#\{(z,z')\in S^2:z-z'=d\}$ and
+$T_\nu=\sum_{d\in\Phi_\nu}f(d)$. Since $S\subseteq\sB(R)$, $f$ vanishes outside $\sB(2R)$,
+so the sum may be restricted to $\Phi_\nu\cap\sB(3R)$; insert
+$f(d)=\int|\widehat{1_S}|^2e(\ip\theta d)\,d\theta$. The statement on $D(S)$ is
+\eqref{nc:eq:DS}. If $d=z-z'\in\sB(2R)$ then $t_R(N(d))=\bN(d/R)\in\bN(\sB_2)=\fT_4$.
+\end{proof}
+
+\begin{lemma}[Reduction]\label{nc:lem:red}
+Let $R$ be radii, $x=x(R)$, $S\subseteq M(\fa,R)$, and let $\mu$ be a probability measure
+on $\fa$ with finite support contained in $\sB(R/2)$; put $F_\mu=1_S*\mu$. Let
+$\eta_0,\eps>0$ and $Q,\sK\ge1$ be such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $1-|\hat\mu(\theta)|^2\le\eps$ for all $\theta\in\fM_\fa(Q,\sK;R)$;
+\item $\displaystyle\sum_{\nu\in\cN_\fa,\ t_R(\nu)\in\fT_9^{\eta_0}}\frac{|S^R_\nu(\theta)|}{r_*(\nu)}
+\le\eps\,\sa(x)$ for all $\theta\in\KR\setminus\fM_\fa(Q,\sK;R)$.
+\end{enumerate}
+Then $0\le F_\mu\le1$, and for every $\nu\in\cN_\fa$ with $t_R(\nu)\in\fT_9^{\eta_0}$
+\[
+  T_\nu\ \ge\ \sum_{d\in\Phi_\nu}(F_\mu*\tilde F_\mu)(d)-\eps\,|S|\,L_3(\eta_0)\,r_*(\nu)-e_\nu,
+\]
+where $e_\nu\ge0$ and
+$\sum_{\nu\in\cN_\fa,\ t_R(\nu)\in\fT_9^{\eta_0}}e_\nu/r_*(\nu)\le\eps\,|S|\,\sa(x)$.
+\end{lemma}
+
+\begin{proof}
+The function $F_\mu*\tilde F_\mu=(1_S*1_{-S})*(\mu*\tilde\mu)$ is supported in
+$S-S+\supp\mu-\supp\mu\subseteq\sB(3R)$; this is where the support of $\mu$ is used.
+Its Fourier transform is $|\widehat{1_S}|^2|\hat\mu|^2$. Hence
+$\sum_{d\in\Phi_\nu}(F_\mu*\tilde F_\mu)(d)=\int_{\T_\fa}|\widehat{1_S}|^2|\hat\mu|^2S^R_\nu$,
+and by Lemma~\ref{nc:lem:ident}
+\[
+  T_\nu-\sum_{d\in\Phi_\nu}(F_\mu*\tilde F_\mu)(d)=\int_{\T_\fa}|\widehat{1_S}(\theta)|^2
+  \bigl(1-|\hat\mu(\theta)|^2\bigr)S^R_\nu(\theta)\,d\theta .
+\]
+The set $\fM_\fa(Q,\sK;R)$ is invariant under $\fa^*$; let $\fM$ be its image in $\T_\fa$.
+On $\fM$ the integrand is at most $\eps|\widehat{1_S}|^2L_3(\eta_0)r_*(\nu)$ in absolute
+value by (i) and the bound for $S^R_\nu$, and $\int|\widehat{1_S}|^2=|S|$. Put
+$e_\nu=\int_{\T_\fa\setminus\fM}|\widehat{1_S}|^2|S^R_\nu|$ (note $0\le1-|\hat\mu|^2\le1$);
+by (ii) and Parseval, $\sum_\nu e_\nu/r_*(\nu)\le\eps\,\sa(x)\,|S|$.
+\end{proof}
+
+Hypothesis (ii) is Theorem~E \Ptwo{nc:thm:E}: for every $\eps>0$ and $\eta_0\in(0,1)$
+there are $Q,\sK$ and $x_0$, depending on $K,\fa,\eps,\eta_0$ only, such that (ii) holds for
+all radii $R$ with $x(R)\ge x_0$.
