@@ -1,13 +1,14 @@
 # Arithmetic rigidity, version 3 (Paper 3 of the split)
 
 On 21 December 2026 the paper *Arithmetic rigidity of planar sets with few distinct distances*
-(Hexagon 2612.04304, sources in `../hexagon/`, left unchanged) was divided into three papers:
+([Hexagon 2612.04304](https://hexagonmath.org/2612.04304), versions 1 and 2, sources in `../hexagon/`, left unchanged) was divided into three papers,
+all three now on Hexagon:
 
 | Paper | Folder | Contents |
 |---|---|---|
 | 1. Norms in number fields ([Hexagon 2612.05376](https://hexagonmath.org/2612.05376)) | `norms-in-number-fields/` | counts of relative norms, norm Kneser inequality, the constants and the gap |
 | 2. Lattice points on almost all circles against additive characters ([Hexagon 2612.05389](https://hexagonmath.org/2612.05389)) | `lattice-circles/` | the minor arc estimate (Theorem E) |
-| 3. This folder | `arithmetic-rigidity/v3/` | dense subsets of boxes (one proof for all fields), rigidity theorems C, D, Corollary E |
+| 3. Arithmetic rigidity of planar sets with few distinct distances ([Hexagon 2612.04304](https://hexagonmath.org/2612.04304), version 3): this folder | `arithmetic-rigidity/v3/` | dense subsets of boxes (one proof for all fields), rigidity theorems C, D, Corollary E |
 
 ## Build
 
@@ -22,7 +23,8 @@ When a companion paper gets a new version that changes its numbering, replace it
 
 `tools/flatten.py` writes `hexagon/arithmetic-rigidity.tex`: one file, the cross-paper references replaced by
 numbers. `hexagon/arithmetic-rigidity-v3-hexagon.zip` (that file + `anc/constants.py`) and
-`hexagon/hexagon-metadata.txt` are the package for version 3 of 2612.04304 (51 pages).
+`hexagon/hexagon-metadata.txt` are the package for version 3 of 2612.04304 (51 pages), uploaded as of commit da80d6f and posted on
+21 December 2026.
 
 ## Map from version 2
 
