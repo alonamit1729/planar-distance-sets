@@ -109,9 +109,9 @@ for that counting step, and Statement~\ref{st:MSCM} is not claimed at all.
 =======
 the field $K(P)$ of Section~\ref{sec:EF}. For the extension to CM fields in
 Part~\XREF{part:III} one needs the number of integers of the real subfield in a box that
-are relative norms. By its title, the paper of Odoni \cite{odoni-relative} on norm forms
-from full modules of extension fields is the first place to look for this count. We could
-not consult it. Accordingly no novelty is claimed for that counting step.
+are relative norms. The closest earlier result is Theorem~S of Odoni \cite{odoni-relative},
+which counts principal ideals ordered by norm, not elements in a box, and does not evaluate
+the constant; Part~\XREF{part:I} compares the two (Section~\XREF{qr:sec:lit}).
 >>>>>>>
 
 ### Related work: the note of ChatGPT-Astra, neutral wording
@@ -139,7 +139,7 @@ arguments adapt sections of a parallel draft of its
 opened; what we say about them rests on reference lists, reviews, quotations in other
 =======
 \emph{Texts that were not consulted.} The original papers
-\cite{katai-kornyei}, \cite{erdos-hall}, \cite{odoni-module}, \cite{odoni-relative},
+\cite{katai-kornyei}, \cite{erdos-hall}, \cite{odoni-module},
 \cite{kemnitz}, and the books \cite{hall-tenenbaum} and \cite{iwaniec-kowalski}, were not
 consulted; what we say about them rests on reference lists, reviews, quotations in other
 >>>>>>>

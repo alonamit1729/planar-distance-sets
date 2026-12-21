@@ -62,6 +62,7 @@ qr:cor:CMcase <- thm 11.3 (part3.tex line~1851)
 qr:def:MSstar <- hand edit in part4.tex; thm 10.1 (part3.tex line~1835); thm 10.1 (part3.tex line~54); thm 10.1 (part4.tex line~139); thm 10.1 (part4.tex line~3644)
 qr:eq:mK <- eq 12.1 (part4.tex line~57)
 qr:rem:mainremarks <- thm 11.2 (part3.tex line~1850)
+qr:sec:lit <- hand edit in part2.tex
 qr:sec:main <- sec 11 (part3.tex line~1845); sec 11 (part3.tex line~1847)
 qr:sec:modelsets <- sec 7 (part3.tex line~1817); sec 7 (part3.tex line~73); sec 7 (part3.tex line~77); sec 7 (part4.tex line~564)
 qr:sub:cited <- sec 7.3 (part3.tex line~277)
