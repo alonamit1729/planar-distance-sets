@@ -1033,7 +1033,7 @@ which avoids the Gaussian primes `ϖ_p` (the main term `π Y g(d)` is the same).
 
 /-- Mertens' product formula in the form of the dimension condition for the primes (dimension
 `1`): `∏_{w ≤ p < z} (1 - 1/p)⁻¹ ≤ (log z/log w)(1 + K/log w)` for `2 ≤ w < z`
-(Iwaniec–Kowalski (6.36); from Mertens' third theorem
+(the shape of Iwaniec–Kowalski (6.35), (6.47) with `κ = 1` for `g(p) = 1/p`; it follows from Mertens' third theorem
 `∏_{p < x} (1 - 1/p)⁻¹ = e^γ log x (1 + O(1/log x))`). -/
 def MertensProduct : Prop :=
   ∃ K : ℝ, 0 ≤ K ∧ ∀ w z : ℝ, 2 ≤ w → w < z →
