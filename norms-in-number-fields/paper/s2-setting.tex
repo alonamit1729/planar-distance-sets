@@ -188,8 +188,7 @@ $\sn_M$ is the distribution of the relative norms in residue classes
 \subsection{Cited theorems}\label{nc:sub:cited}
 
 The proofs use the following classical theorems and nothing else beyond textbook
-algebraic number theory. For each we say where it was compared with a printed source;
-the comparison was made by the method described in Section~\ref{nf:sec:provenance}.
+algebraic number theory.
 
 \begin{description}[leftmargin=1.5em,itemsep=3pt]
 \item[(H) Hecke.] Let $k_0$ be a number field ($F$ or $K$). A
@@ -205,16 +204,13 @@ the sum over the integral ideals $\fc$ prime to $\fm$, extends to an entire func
 without zeros on $\re s=1$; $\zeta_{k_0}$ is meromorphic with a single simple pole at
 $1$, residue $\rho_{k_0}$, and no zero on $\re s=1$. Sources: Hecke \cite{hecke};
 Neukirch \cite[Ch.~VII, (6.1), (5.11), (8.5)]{neukirch}; Lang \cite[Ch.~XIV, Thms~12
-and~14; Ch.~XV, \S4, Thms~2 and~3]{lang-ant}. Checked at these sources; the passage
-between idelic Hecke characters (Lang) and Gr\"ossencharacters modulo $\fm$
-(Neukirch) and the omission of the finitely many Euler factors at primes dividing
-$\fm$ are standard and were not read at a source.
+and~14; Ch.~XV, \S4, Thms~2 and~3]{lang-ant}.
 \item[(D) Delange.] Let $a_n\ge0$ and suppose that $f(s)=\sum_na_nn^{-s}$ converges
 for $\re s>1$ and equals $(s-1)^{-\varpi}g(s)+h(s)$ there, with $\varpi>0$ real and
 $g,h$ holomorphic on an open set containing $\{\re s\ge1\}$. Then
 $\sum_{n\le y}a_n=(g(1)/\Gamma(\varpi)+o(1))\,y(\log y)^{\varpi-1}$. Source: Delange
-\cite[Th\'eor\`eme~III]{delange}; checked in the form of Tenenbaum
-\cite[Ch.~II.7, Thm~7.28]{tenenbaum}, which needs less. For $\varpi=1$ this is the
+\cite[Th\'eor\`eme~III]{delange}; Tenenbaum
+\cite[Ch.~II.7, Thm~7.28]{tenenbaum}. For $\varpi=1$ this is the
 Wiener--Ikehara theorem.
 \item[(N) Hasse's norm theorem and local symbols.] For a place $v$ of $F$ let
 $\eta_v\colon F_v^\times\to\{\pm1\}$ be the norm residue symbol of $K/F$:
@@ -226,13 +222,13 @@ $\prod_v\eta_v(a)=1$ for $a\in F^\times$; and $a\in N(K^\times)$ if and only if
 $\eta_v(a)=1$ for all $v$. Sources: Neukirch \cite[Ch.~VI, (4.5)]{neukirch} (Hasse's
 theorem); Lang \cite[Ch.~IX, \S3, Lemma~4; Ch.~VII, \S4; Ch.~X, \S3; Ch.~XI, \S4,
 Thm~3]{lang-ant}, from which the statements on local symbols and the product formula
-follow for quadratic extensions. Checked.
+follow for quadratic extensions.
 \item[(LC) Local class field theory, quadratic case.] For a quadratic field extension
 $L/F_v$ of nonarchimedean local fields, $N(L^\times)$ has index $2$ in $F_v^\times$; if
 $L/F_v$ is unramified, $N$ maps the units of $L$ onto $\cO_v^\times$; if it is
 ramified, $N(\cO_L^\times)$ has index $2$ in $\cO_v^\times$, and the norm of a
 uniformiser of $L$ is a uniformiser of $F_v$. Source: Lang \cite[Ch.~IX, \S3, Lemma~4
-and Ch.~VII, \S4]{lang-ant}; checked. This holds for wildly ramified extensions too.
+and Ch.~VII, \S4]{lang-ant}. This holds for wildly ramified extensions too.
 \item[(WA) Weak approximation.] $k_0^\times$ is dense in $\prod_{v\in\Sigma}k_{0,v}^\times$
 for every finite set $\Sigma$ of places of $k_0$, archimedean places included.
 \item[(P) Pontryagin.] A continuous character of a closed subgroup of a locally compact
@@ -267,8 +263,8 @@ the group of ideal classes of $K$ that are fixed by $\tau$. Then
 \]
 where $t$ is the number of places of $F$, finite or infinite, that ramify in $K$, a real
 place of $F$ being ramified when the places of $K$ above it are complex; so $t=r+e$.
-Source: Chevalley \cite{chevalley}; checked in the form of Lang \cite[Ch.~13, \S4,
-Lemma~4.1]{lang-cyc} (for $K/F$ cyclic, $|\mathrm{Cl}_K^G|=h_F\,e(K/F)/([K:F]\,
+Sources: Chevalley \cite{chevalley}; Lang \cite[Ch.~13, \S4,
+Lemma~4.1]{lang-cyc} (in the form: for $K/F$ cyclic, $|\mathrm{Cl}_K^G|=h_F\,e(K/F)/([K:F]\,
 [\cO_F^\times:N K^\times\cap\cO_F^\times])$, with $e(K/F)$ the product of the
 ramification indices over all places of $F$). Only $h_K\ge|\mathrm{Cl}_K^\tau|$ and this
 formula are used.
@@ -286,14 +282,13 @@ function, which is entire of order $1$ after this multiplication and satisfies
 $\xi_{k_0}(\sigma)=\xi_{k_0}(1-\sigma)$; its zeros $\varrho$ are those of $\zeta_{k_0}$
 with $0<\re\varrho<1$; the Hadamard product and the functional equation give
 $\xi_{k_0}'/\xi_{k_0}(\sigma)=\sum_\varrho\re(\sigma-\varrho)^{-1}$ for real $\sigma$,
-and every term is positive for $\sigma\ge1$. Source: Stark \cite[Lemma~3]{stark}; not
-compared with the source.
+and every term is positive for $\sigma\ge1$. Source: Stark \cite[Lemma~3]{stark}.
 \item[(L1), (L2) Louboutin.] (L1) For every number field $F$ of degree $m>1$:
 $\rho_F\le\big(\mathrm e\log d_F/(2(m-1))\big)^{m-1}$ \cite[Theorem~1]{louboutin00},
 \cite{louboutin01}. (L2) For a primitive even Dirichlet character $\chi$ of conductor
 $f>1$: $|L(1,\chi)|\le\frac12(\log f+c_0)$ with $c_0=2+\gamma-\log(4\pi)=0.0462$
 \cite{louboutin93,louboutin04}; Ramar\'e \cite{ramare} has the sharper $\frac12\log f$.
-Not compared with the sources. They are used only for the constant $1.066$ in
+They are used only for the constant $1.066$ in
 Theorem~\ref{qr:thm:C}; the weaker gap $c_K>1$ of Remark~\ref{qr:rem:shortgap} does not
 use them.
 \end{description}
