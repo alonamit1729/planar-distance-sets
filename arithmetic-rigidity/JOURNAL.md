@@ -604,3 +604,33 @@ no further workers were started. Full build passes (144,490 lines).
 - (P) statements still open for `NcMainAt K`: `EQO.LemChar`, the converse direction of
   `EQL.NormIffEta`, `EQW.WeakDich`, `EQW.WeakTrunc`, `EQW.TwistTrunc`, `KDG.LocalH90`.
   The four proved this round are not yet removed from `PartIVPaperSteps4` (a fifth assembly).
+
+## Phase 37 (21 Dec, 02:30 to 03:25 UTC): Lean round fifteen: no step of the paper left open in Part IV
+
+Alon chose "One more round on the 6 steps" (card, 21 Dec 02:31 UTC). Six workers, all finished.
+Full build passes (151,843 lines); axioms `propext`, `Classical.choice`, `Quot.sound`.
+- `EQC.lemChar` (Lemma `nc:lem:char`; uses only (P) extension of characters, in part (i); weak
+  approximation is not needed in part (ii)).
+- `EQN.normIffEta`, `EQN.cellMeasureEq_of_literature` (Lemma `nc:lem:cellmeasure`; from
+  `LocalSymbols` only; the converse by a direct construction and closedness of the norm range).
+- `EQX.weakDich`, `EQX.lemWeak` (Lemma `nc:lem:weak` on characters from literature and `LemChar`).
+- `EQT.weakTrunc` (Step 3 on truncated cells; with c = 1; no product model of T_F x zeta needed).
+- `EQV.twistTrunc`, `EQV.phiLocal` (Step 2 on truncated cells; a character mod q as a local
+  character, by CRT and uniformizers).
+- `KDL.localH90`, hence `KDL.kapDense`, `KDL.xiAvgStep` (Hilbert 90 in O_K tensor Z_p with
+  precision, without decomposing into fields: u_lambda = (1+b) + lambda theta (1-b)).
+- `Asm5Main.lean` (written by the main session): `Asm5.paperSteps4`,
+  `PartIV.Asm5.ncMainAt_of_literature : Asm4.PartIVLiterature4 K -> PartIII.NcMainAt K`,
+  `Asm5.Remaining5` (literature only), `inputs_of_literature` (Theorems A and B),
+  `theoremC_of_literature`, `theoremD_of_literature`.
+So the whole paper, modulo Price/Goel (Hypotheses P, G), Bernays' theorem and the classical
+literature statements (A1 to A5 of `lean/PARTS-III-IV-STATUS.md`), is machine-checked.
+Not done: checking the literature statements against the sources (they were written from
+memory; an internal audit found none false or vacuous); statements listed as "not formalized"
+in the status file (sharpness in Theorem A, refined constants of Theorem B, etc.); cleanup of
+superseded files with `sorry` in `PartII/` and `Inputs.lean` (not used by the final theorems).
+Paper findings (for v3; no statement wrong): the last paragraph of the proof of `nc:lem:weak`
+should cite `nc:lem:hasse`(c) (sgn_E is U-invariant when r = 0); Step 2 of `nc:prop:onecell`
+uses "phi is a local character on V" and phi(g(nu)) = phi_V(nu)/phi_V(nu_0) without proof
+(CRT and uniformizers; nu/nu_0 a unit at V); "closed subgroup" in `nc:lem:char`(i) is unproved
+(follows from discreteness of O_F); chi^2 = 1 is used silently in `nc:lem:weak`.
