@@ -10,7 +10,16 @@ has checked any of it.** Each document says, statement by statement, whether it 
 proved here and independently audited, a proof draft, conditional on Price's unrefereed manuscript, computed, or
 conjectural. External theorems were mostly confirmed from secondary sources only.
 
-## The paper (19 December 2026)
+## On Hexagon
+
+The paper is [Hexagon 2612.04304](https://hexagonmath.org/2612.04304), *Arithmetic rigidity of planar sets with few distinct distances*.
+Versions 1 and 2 (181 and 182 pages) were built from [`hexagon/`](hexagon), described below.
+Version 3 (51 pages, posted 21 December 2026) is a restructuring built from [`v3/`](v3): its results on norms and on
+lattice points on circles moved to two companion papers, *Norms in number fields*, [Hexagon 2612.05376](https://hexagonmath.org/2612.05376)
+([`../norms-in-number-fields/`](../norms-in-number-fields)), and *Lattice points on almost all circles against additive
+characters*, [Hexagon 2612.05389](https://hexagonmath.org/2612.05389) ([`../lattice-circles/`](../lattice-circles)). See [`v3/README.md`](v3/README.md).
+
+## The paper, versions 1 and 2 (19 December 2026)
 
 **`hexagon/arithmetic-rigidity.tex` / `.pdf`** (181 pages) is the single paper prepared for
 Hexagon, "Arithmetic rigidity of planar sets with few distinct distances". It supersedes the

@@ -1,12 +1,12 @@
 # Lattice points on almost all circles against additive characters
 
 Paper: [`paper/lattice-circles.tex`](paper/lattice-circles.tex), [PDF](paper/lattice-circles.pdf). Author Alon Amit;
-draft of 21 December 2026, not refereed (see its AI Provenance section).
+not refereed (see its AI Provenance section). Posted as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389) (version 1, 21 December 2026).
 
 Its results first appeared in the first version of *Arithmetic rigidity of planar sets with few distinct distances*
-([Hexagon 2612.04304v1](https://hexagonmath.org/2612.04304v1), sources in [`../arithmetic-rigidity/hexagon/`](../arithmetic-rigidity/hexagon)),
+(version 1 of [Hexagon 2612.04304](https://hexagonmath.org/2612.04304), sources in [`../arithmetic-rigidity/hexagon/`](../arithmetic-rigidity/hexagon)),
 as Theorem E of Part II and its versions in Parts III and IV. Here they are self-contained and stated without
-reference to distances; the rewritten 2612.04304 ([`../arithmetic-rigidity/v3/`](../arithmetic-rigidity/v3)) cites this paper. It does not depend on the companion paper on norms in number fields.
+reference to distances; the rewritten paper, version 3 of 2612.04304 ([`../arithmetic-rigidity/v3/`](../arithmetic-rigidity/v3)), cites this paper. It does not depend on the companion paper on norms in number fields.
 
 ## Results and where they are checked
 
@@ -26,6 +26,6 @@ Numbers quoted in Section 9 of the paper are printed in the log files next to th
 
 ## Hexagon
 
-Package for the first Hexagon version: [`hexagon/lattice-circles-hexagon.zip`](hexagon/lattice-circles-hexagon.zip) (the
+Package for the first Hexagon version (posted 21 December 2026 as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389), built from this ZIP as of commit 47e4ee9, before the source-check edits of the later commits): [`hexagon/lattice-circles-hexagon.zip`](hexagon/lattice-circles-hexagon.zip) (the
 flattened `.tex`) and [`hexagon/hexagon-metadata.txt`](hexagon/hexagon-metadata.txt) (form fields). The paper's code links
 point to `main`.

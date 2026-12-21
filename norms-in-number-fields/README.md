@@ -1,13 +1,13 @@
 # Norms in number fields
 
-Paper: *Norms in number fields*, by Alon Amit ([PDF](paper/norms-in-number-fields.pdf), draft of 21 December 2026,
-not refereed). It is split off from [Hexagon 2612.04304](https://hexagonmath.org/2612.04304) (*Arithmetic rigidity of
+Paper: *Norms in number fields*, by Alon Amit ([PDF](paper/norms-in-number-fields.pdf), not refereed), posted as
+[Hexagon 2612.05376](https://hexagonmath.org/2612.05376) (version 1, 21 December 2026). It is split off from [Hexagon 2612.04304](https://hexagonmath.org/2612.04304) (*Arithmetic rigidity of
 planar sets with few distinct distances*) and collects the results there that are about norms of a quadratic extension
 `K/F`, stated in their natural generality. The AI Provenance section of the paper says who produced what.
 
 ## Results and where they are proved
 
-Numbers are those of the compiled PDF. "amit-ar" is the first version, Hexagon 2612.04304v1 (the rewritten paper will cite this one instead of containing these results); its sources, programs and Lean files are in
+Numbers are those of the compiled PDF. "amit-ar" is version 1 of [Hexagon 2612.04304](https://hexagonmath.org/2612.04304) (version 3, the rewritten paper, cites this one instead of containing these results); its sources, programs and Lean files are in
 [`../arithmetic-rigidity`](../arithmetic-rigidity).
 
 | result | paper | proof, checks |
@@ -35,4 +35,6 @@ The main file inputs `preamble.tex`, the section files `s1-intro.tex` to `s10-pr
 
 `hexagon/norms-in-number-fields-hexagon.zip` holds the flattened source `hexagon/norms-in-number-fields.tex` (generated
 from `paper/`; edit `paper/` and flatten again) and `anc/constants.py`. It compiles with pdflatex in three passes
-(46 pages). `hexagon/hexagon-metadata.txt` has the fields of the Hexagon submission form, in order.
+(46 pages). `hexagon/hexagon-metadata.txt` has the fields of the Hexagon submission form, in order. This package was posted as
+version 1 of [Hexagon 2612.05376](https://hexagonmath.org/2612.05376) on 21 December 2026. Its comments still call the lattice-circles paper
+"forthcoming"; a version 2 can cite it as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389).
