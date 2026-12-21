@@ -63,13 +63,13 @@ The report also proposed a retuning of the first box in \cite{Price}
 here. The report did not verify the proof in \cite{Price}.
 
 \emph{Formalization in Lean.} The model formalized the paper and its two companions in
-Lean~4 with Mathlib; the files are in the folder \texttt{lean} of the repository named
-below, whose \texttt{README} lists exactly what is checked and what is assumed. In
+Lean~4 with Mathlib; the files are in the folder \gdir{arithmetic-rigidity/lean/}{lean} of the repository named
+below, whose \gfile{arithmetic-rigidity/lean/README.md}{README} lists exactly what is checked and what is assumed. In
 summary: \textup{(a)} the lower bound of Theorem~\ref{qr:thm:introA} and the gap of
 Theorem~\ref{qr:thm:introB} are machine-checked as deductions from classical theorems
 alone, with no step of the paper left as a hypothesis; the classical theorems enter as
 hypotheses, and each was compared with a printed source (the file
-\texttt{lean/LITERATURE-CHECK.md}). \textup{(b)} The deductions of the rigidity
+\gfile{arithmetic-rigidity/lean/LITERATURE-CHECK.md}{lean/LITERATURE-CHECK.md}). \textup{(b)} The deductions of the rigidity
 statements of Theorems C and D and of the main statement and \textup{(i)} of
 Corollary~E from Hypotheses~\ref{qr:hyp:P} and~\ref{qr:hyp:G} are machine-checked.
 The sharpness statements, the asymptotics for the minimum number of distances, and the
@@ -79,7 +79,7 @@ proofs, which were corrected and none of which changed a statement. The Lean fil
 follow the numbering of the earlier, undivided version of the paper.
 
 \emph{Computations.} The constants $\ctri$ and $\csq$ can be certified with the
-ancillary file \texttt{anc/constants.py} and from the programs and data at
+ancillary file \gfile{arithmetic-rigidity/v3/anc/constants.py}{anc/constants.py} and from the programs and data at
 \begin{center}
 \url{https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity}
 \end{center}

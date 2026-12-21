@@ -7,7 +7,15 @@
 \usepackage{enumitem}
 \usepackage{booktabs,array}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+% Links (same block in all three papers of the split, and the colour of the g(7), g(8) papers):
+% citations, internal references and URLs in one visible blue.
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
+\newcommand{\reporef}{main}
+% \gfile{path from repo root}{text}, \gdir{path}{text}: GitHub links in typewriter type.
+\newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
+\newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
 
 % Theorem environments: one counter, numbered by section.
 \numberwithin{equation}{section}

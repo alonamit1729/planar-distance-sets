@@ -1,11 +1,11 @@
 \section{Numerical checks}\label{nf:sec:numerics}
 
 None of the following is part of a proof. The scripts and their logs are in the folder
-\texttt{arithmetic-rigidity/code/} of the repository \cite{repo}; the folder
-\texttt{norms-in-number-fields/} there maps each of them to the result it tests.
+\gdir{arithmetic-rigidity/code/}{arithmetic-rigidity/code/} of the repository \cite{repo}; the folder
+\gdir{norms-in-number-fields/}{norms-in-number-fields/} there maps each of them to the result it tests.
 
 \paragraph{Norms by type with a complex place and local conditions.} A script in
-\texttt{code/N/phase13/} (\texttt{eq\_check.gp}, log \texttt{eq\_check.log}; about six
+\gdir{arithmetic-rigidity/code/N/phase13/}{code/N/phase13/} (\gfile{arithmetic-rigidity/code/N/phase13/eq_check.gp}{eq\_check.gp}, log \gfile{arithmetic-rigidity/code/N/phase13/eq_check.log}{eq\_check.log}; about six
 minutes) tests Theorem~\ref{nc:thm:EQ} in a case with a complex place: $F=\Q(\theta)$,
 $\theta^3=2$, and $K=F(\sqrt{-3})$, of signature $(e,l,s)=(1,0,1)$, with $h_F=h_K=1$,
 one ramified prime $\fp_3$ ($r=1$), $\fa=\cO_K$, $\beta_K=0.63891$. It counts the
@@ -34,7 +34,7 @@ accurate to three digits.
 
 \paragraph{The two-set inequalities.} We searched for counterexamples to
 Theorem~\ref{nc:lem:twoset}(b), (c) (scripts and logs in
-\texttt{code/R/phase16/}). In $\R^2$: an optimiser over pairs of
+\gdir{arithmetic-rigidity/code/R/phase16/}{code/R/phase16/}). In $\R^2$: an optimiser over pairs of
 convex polygons with $3$ to $8$ vertices and exact image measure found no ratio of the
 image measure to $\min(|W|,|W'|)$ below $1.0058$; unions of grid cells, by annealing,
 none below $1.333$; staircase approximations of the diamond with $2$ to $32$ steps give
@@ -52,7 +52,7 @@ $|x-x'|\,(a(x)+a(x'))\le1$): the ratios are $1.033$, $1.017$, $1.008$, with the 
 as optimiser, in agreement with Theorem~\ref{nc:lem:twoset}(b).
 
 \paragraph{Boxes and diamonds.} In the quartic field of discriminant $-507$
-($e=l=1$, $m_K=1.378$; \texttt{code/R/phase14b/}, \texttt{norm\_cover.py}) let $U$ be the
+($e=l=1$, $m_K=1.378$; \gdir{arithmetic-rigidity/code/R/phase14b/}{code/R/phase14b/}, \gfile{arithmetic-rigidity/code/R/phase14b/norm_cover.py}{norm\_cover.py}) let $U$ be the
 number of norms whose type lies in the admissible region, which is the upper bound used
 in the proof of Theorem~\ref{nf:thm:diamond}, and let ``limit'' be
 $4m_K\,n/\sqrt{\log n}$ for the box and $2m_K\,n/\sqrt{\log n}=\kappa_K\,n/\sqrt{\log n}$
@@ -82,7 +82,7 @@ lower bound for boxes given by Theorem~\ref{nf:thm:dense} is $2m_K$.
 
 \paragraph{The lower bound for $\kappa_K$.} We computed, in PARI/GP
 \cite{pari}, for $1347$ fields $K=F(\sqrt d)$ with $l=0$ or $l=1$, of degree up to $24$
-and with $w_K$ up to $30$ (scripts and logs in \texttt{code/R/phase17/}):
+and with $w_K$ up to $30$ (scripts and logs in \gdir{arithmetic-rigidity/code/R/phase17/}{code/R/phase17/}):
 the group $U^1$, the lattice $\Lambda$, the function $\Phi$ on about $30\,000$ units,
 $m_K^2$ from the definition \eqref{nc:eq:mK}, and $\prod t'(\fp)$. In all of them:
 $\Phi^2$ is an integer to $10^{-36}$ and $\min\Phi\ge1$, with equality exactly when
@@ -96,7 +96,7 @@ and above they rest on GRH.
 
 \paragraph{Chevalley's formula and the lower bound, a second search.} We computed, in
 PARI/GP, for $11\,624$ fields $K=F(\sqrt d)$ that are not CM (scripts and logs in
-\texttt{code/R/phase19/}: \texttt{chev.gp}, \texttt{scan.gp}, \texttt{aggregate.log};
+\gdir{arithmetic-rigidity/code/R/phase19/}{code/R/phase19/}: \gfile{arithmetic-rigidity/code/R/phase19/chev.gp}{chev.gp}, \gfile{arithmetic-rigidity/code/R/phase19/scan.gp}{scan.gp}, \gfile{arithmetic-rigidity/code/R/phase19/aggregate.log}{aggregate.log};
 $F$ real quadratic with $D\le110$, $28$ cubic, $19$ quartic and $8$ quintic fields $F$,
 with $h_F\in\{1,2,3,4,6\}$; $17$ signatures with $e\le4$, $l\le4$, $s\le2$; $r$ from
 $0$ to $6$; class groups certified for $[F:\Q]\le3$, under GRH otherwise):
