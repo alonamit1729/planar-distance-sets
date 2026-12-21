@@ -242,3 +242,14 @@ Remaining for `NcMainAt K`: (L) `EQ.EQLiterature K`, `Hecke.HeckeMertensWeak K.K
 `EQW.WeakDich`, `EQW.WeakTrunc`, `EQW.TwistTrunc`, `KDG.LocalH90`. `PartIVPaperSteps4` still
 lists `tildeExists`, `chiSgn`, `sgnNe`, `tailsZ`, which are now theorems (`EQX.*`), and
 `kapDense`, which follows from `KDG.LocalH90`. Project total 144,490 lines.
+
+## Round fifteen (21 December, 03:25 UTC): Part IV has no open step of the paper
+
+New in `PartIV/`: `EQCTriv`, `EQCInf`, `EQCMain`, `EQNIntegral`, `EQNMain`, `EQXDich`, `EQT*`,
+`EQV*`, `KDLStruct`, `KDLUnit`, `KDLMain`, `Asm5Main`. Final statements:
+`PartIV.Asm5.ncMainAt_of_literature`, `Asm5.inputs_of_literature` (Theorems A and B from
+`Asm5.Remaining5`, literature only), `Asm5.theoremC_of_literature`, `Asm5.theoremD_of_literature`;
+the other corollaries are in `Asm4Summary.lean` (apply them to `Asm5.remaining4 h`).
+Remaining hypotheses are literature only: Part II and gap lists, and for each other field
+`EQ.EQLiterature K`, `Hecke.HeckeMertensWeak K.K`, `PFU.CompactAbelianSeparates`; plus
+Hypotheses P/G and Bernays' theorem. Project total 151,843 lines.

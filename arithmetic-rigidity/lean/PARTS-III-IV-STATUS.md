@@ -1,3 +1,8 @@
+> **Update, 21 December 2026 (round fifteen).** All ten (P) entries of Section A6 below are now proved
+> (`PartIV/Asm5Main.lean`, `Asm5.paperSteps4`). Theorem `nc:thm:main` (lower bound) follows from the
+> literature of A5 alone: `PartIV.Asm5.ncMainAt_of_literature`. The complete list of hypotheses of
+> Theorems A and B is `Asm5.Remaining5` (A1 to A5). The text below is the state before that round.
+
 # Parts III and IV: status at the start of round fourteen (20 December 2026)
 
 This file states the results of the paper (Theorems A, B, C, D, Corollary E, Theorem
