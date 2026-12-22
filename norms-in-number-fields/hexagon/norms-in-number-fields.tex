@@ -169,10 +169,15 @@ their own sake.
 Kneser's theorem \cite{kneser} bounds the size of a sumset $A+B$ in an abelian group
 from below by $|A|+|B|$, up to a correction by the stabilizer. The analogue that we need
 replaces the sumset by the set of norms $N(X-Y)$ and the counting measure on the target
-by a natural measure on norms. At a finite place $v$ of $F$, let $G$ be a finite
-product of local rings $\cO_{K,v}$, with the product norm map $N\colon G\to\prod\cO_v$,
-let $|\cdot|$ be normalised Haar measure on $G$, and let $\nu$ be the image under $N$ of
-normalised Haar measure on $G$, restricted to $N(G)$ (Section~\ref{nf:sec:local}).
+by a natural measure on norms. Let $v_1,\dots,v_m$ be finite primes of $F$, for
+instance the primes dividing an integer $M$, and let
+$G=\cO_{K,v_1}\times\dots\times\cO_{K,v_m}$, where $\cO_{K,v}=\cO_K\otimes_{\cO_F}\cO_v$ is
+the completion of $\cO_K$ at $v$ (a product of two copies of $\cO_v$ if $v$ splits in
+$K$). Let $N\colon G\to\prod_i\cO_{v_i}$ be the norm, coordinate by coordinate, let
+$|\cdot|$ be the Haar probability measure on $G$, and let $\nu$ be the product of the
+Haar probability measures of the sets $N(\cO_{K,v_i})\subseteq\cO_{v_i}$
+(Section~\ref{nf:sec:local}, where $G$ may be any finite product of such factors, over
+any nonarchimedean local fields).
 
 \begin{introthm}[Norm Kneser inequality; Theorems~\ref{cm:thm:NK} and \ref{ds:thm:astraB}]
 For all nonempty compact open $X,Y\subseteq G$,
