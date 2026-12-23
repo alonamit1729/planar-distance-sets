@@ -36,5 +36,7 @@ The main file inputs `preamble.tex`, the section files `s1-intro.tex` to `s10-pr
 `hexagon/norms-in-number-fields-hexagon.zip` holds the flattened source `hexagon/norms-in-number-fields.tex` (generated
 from `paper/`; edit `paper/` and flatten again) and `anc/constants.py`. It compiles with pdflatex in three passes
 (46 pages). `hexagon/hexagon-metadata.txt` has the fields of the Hexagon submission form, in order. This package was posted as
-version 1 of [Hexagon 2612.05376](https://hexagonmath.org/2612.05376) on 21 December 2026. Its comments still call the lattice-circles paper
-"forthcoming"; a version 2 can cite it as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389).
+version 1 of [Hexagon 2612.05376](https://hexagonmath.org/2612.05376) on 21 December 2026 (from commit 58383e7).
+`hexagon/norms-in-number-fields-v2-hexagon.zip` is version 2 (23 December 2026): it cites the lattice-circles paper as
+[Hexagon 2612.05389](https://hexagonmath.org/2612.05389) instead of "forthcoming", and corrects the description of
+`G` in the introduction; the metadata file starts with its author comments.
