@@ -1,5 +1,20 @@
 HEXAGON SUBMISSION DATA
 Paper: Norms in number fields
+VERSION 2 of Hexagon 2612.05376 (submit as a new version of that record, not as a new paper)
+Upload: norms-in-number-fields-v2-hexagon.zip (norms-in-number-fields.tex + anc/constants.py; pdfLaTeX, 3 passes, 46 pages, no undefined references)
+
+All fields are as for version 1, except AUTHOR COMMENTS and RELATED PAPERS below.
+Title, abstract, subjects, tags, MSC codes, contributors, provenance, tools, formalization and license are unchanged.
+
+AUTHOR COMMENTS FOR VERSION 2
+Version 2. (1) The companion paper "Lattice points on almost all circles against additive characters", cited as forthcoming in version 1, is now cited as Hexagon 2612.05389. (2) Introduction: the description of the group G in Theorem A is corrected. G is a product of completions O_{K,v_1} x ... x O_{K,v_m} at finitely many primes (for instance those dividing an integer M), and nu is the product of the normalised Haar measures of the local norm images; version 1 described G misleadingly as a product of copies of one local ring and nu as an image measure. The statements and proofs in Sections 2-10 are unchanged. 46 pages. Code, data and Lean files: https://github.com/alonamit1729/planar-distance-sets/tree/main/norms-in-number-fields
+
+RELATED PAPERS
+Hexagon 2612.04304 (Arithmetic rigidity of planar sets with few distinct distances), which uses these results.
+Hexagon 2612.05389 (Lattice points on almost all circles against additive characters), cited in Section 6.
+
+=================== VERSION 1 (as submitted 21 December 2026) ===================
+
 NEW PAPER (not a new version of an existing one)
 Upload: norms-in-number-fields-hexagon.zip (norms-in-number-fields.tex + anc/constants.py; pdfLaTeX, 3 passes, 46 pages, no undefined references)
 
