@@ -1,0 +1,9 @@
+distances 7 (0, 0, 1, 2, 2, 1, 3, 1, 0, 2, 1, 2, 3, 2, 1, 2, 0, 4, 1, 0, 2, 4, 0, 0, 5, 1, 6, 6)
+r7 {'generic': 0, 'igeneric': 0, 'ys': 28, 'irr': 0, 'flexible': 0} 187
+r7 values 187 realisations 922 shapes 3 hits 0 cpu 106
+417 {'generic': 3, 'igeneric': 0, 'ys': 23, 'irr': 0, 'flexible': 0} 455
+417 values 455 realisations 2092 shapes 0 hits 0 cpu 194
+715 {'generic': 1, 'igeneric': 0, 'ys': 23, 'irr': 0, 'flexible': 0} 431
+715 values 431 realisations 2564 shapes 6 hits 0 cpu 568
+--- hexagon_slide.py
+{'generic': 2, 'igeneric': 0, 'ys': 41, 'irr': 0, 'flexible': 0} values 80 realisations 182 shapes 44 hits 0
