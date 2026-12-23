@@ -1,6 +1,6 @@
 # Thirteen points, seven distances: how long would the classification take?
 
-A measurement, not a proof. It asks whether the method of [`../../fourteen`](../../fourteen) settles the cell (13,7) of the
+**Superseded:** the classification has since been carried out, see [`..`](..). This is the measurement made before it, not a proof. It asks whether the method of [`../../fourteen`](../../fourteen) settles the cell (13,7) of the
 fixed-distances table (now: at least 330 rigid sets), and at what cost. CPU times are for one core, with gmpy2 installed.
 
 ## The reduction (checked)
