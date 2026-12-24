@@ -1,3 +1,9 @@
+=== VERSION 2 of Hexagon 2612.05389 (upload as a new version, not a new paper) ===
+Upload the same lattice-circles-hexagon.zip (it now contains the corrected text). Keep all other fields; re-paste the PROVENANCE STATEMENT below.
+
+AUTHOR COMMENTS FOR VERSION 2
+34 pages. Version 2: the earlier results on the angles of lattice points were checked against the original papers. The introduction now states the theorem of Katai and Kornyei (discrepancy at most $r(n)^{1-\gamma}$ for every $\gamma<\log\pi/\log 2-1$, for almost all sums of two squares), notes that the theorem of Erdos and Hall is stated for integers all of whose prime factors are $\equiv 1 \pmod 4$, and mentions their bounds on gaps between angles. Issue number added to the reference to Bassily, De Koninck and Katai. Provenance statement updated. No theorem or proof changed.
+
 HEXAGON SUBMISSION DATA (new paper)
 Paper: Lattice points on almost all circles against additive characters
 Upload: lattice-circles-hexagon.zip (one file, lattice-circles.tex; pdfLaTeX, 3 passes, 34 pages; no anc/ folder)
