@@ -8,7 +8,8 @@ all even i, so the even points are equally far from the centroid of the odd ones
 
 The angle is parametrised over Q(sqrt 5): w = A v0 + B v1 on the unit circle, by the lines through w = v0 (s is the slope).  Only w = -v2,
 which gives the regular decagon with five distances, corresponds to s = infinity.
-python3 pentagons.py   writes pentagons.pkl          python3 pentagons.py check   numerical check of the result"""
+python3 pentagons.py   writes pentagons.pkl          python3 pentagons.py check   numerical check of the result
+python3 pentagons.py cases   exact check of the table in two-pentagons.tex, which has a proof by hand of the same result (due to Dot, a ChatGPT agent)"""
 import sys, os; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'thirteen'))
 from nf import *
 
@@ -40,7 +41,26 @@ def check():
     print('numerical search, (angle, distance of the added point from the centre):', sorted(found))
 
 
+def cases():
+    """The 21 choices of five of the seven cosines E_1 < ... < E_7 (two-pentagons.tex, Step 3): solve g3 = l g1, g2 = l g4 for x = cos t,
+    y = sin 72 sin t over Q(sqrt 5), and check that only 1, 3, 4, 6, 7 is possible for 0 < t < 36 degrees."""
+    F5 = fd.NumberField([Fraction(-5), Fraction(0), Fraction(1)]); one, zero = F5.one, 0 * F5.one; root = max(range(2), key=lambda k: F5.sign(F5.t, k))
+    pos = lambda a: F5.sign(a, root) > 0; l = (one + F5.t) / 2; c, d = (l - one) / 2, -l / 2; left = []
+    E = [(d, -one / l, zero), (zero, zero, d), (d, one / l, zero), (c, -one, zero), (zero, zero, c), (c, one, zero), (one, zero, zero)]      # x, y, 1
+    for I in combinations(range(7), 5):
+        g = [[E[I[k + 1]][j] - E[I[k]][j] for j in range(3)] for k in range(4)]; name = ''.join(str(i + 1) for i in I)
+        a, b, e = (g[2][j] - l * g[0][j] for j in range(3)); f, h, m = (g[1][j] - l * g[3][j] for j in range(3)); det = a * h - b * f
+        if det != 0:
+            x = (b * m - h * e) / det; assert not (pos(x - l / 2) and pos(one - x)); print(name, 'x =', [str(v) for v in x.c])
+        elif all(v == 0 for v in (a, b, e, f, h, m)): left.append(name); print(name, 'identity')
+        else:
+            if b == 0: a, b, e = f, h, m
+            k = a / b; assert e == -a and pos((3 * l + one) / 2 - k); print(name, 'y = k (1 - x), k =', [str(v) for v in k.c])
+    assert left == ['13467']; print('cases:', 21, 'possible:', left, '(coefficients of 1, sqrt 5)')
+
+
 if __name__ == '__main__' and sys.argv[1:] == ['check']: check()
+elif __name__ == '__main__' and sys.argv[1:] == ['cases']: cases()
 elif __name__ == '__main__':
     import pickle
     TT = 'y^2-5'; NF_.T = TT; m = pari(f'Mod(1,{TT})'); q = lambda a: NF_(pari(a) * m); s, c = q('x'), q('(y-1)/4')    # c = cos 72

@@ -54,10 +54,10 @@ given, and all seven ranks present in every seven points. Each rank pattern is s
 | 10 | 22 | 185 | 9, and 2 with a curve | |
 | 9 | 1 | 239 | 0 | |
 
-**The curve** (`pentagons.py`). The two patterns with a curve of solutions are the same family of ten-point sets: two regular pentagons on one circle,
-turned against each other by any angle. (The proof that these are all realisations is elementary and is in the program's header.) One point can be
-added without a new distance only at isolated angles: at 12° the centre, and at 24° a point of the circle (a subset of the regular 15-gon). This is
-computed over Q(√5) with the angle symbolic. So the family does not carry over to eleven points.
+**The curve** ([`two-pentagons.pdf`](two-pentagons.pdf)). The two patterns with a curve of solutions are the same family of ten-point sets: two regular pentagons on one
+circle, turned against each other by any angle. One point can be added without a new distance only at isolated angles: at 12° the centre, and at 24° a point of
+the circle (a subset of the regular 15-gon). So the family does not carry over to eleven points. The note proves all this by hand; the proof that no other point can be
+added is due to Dot, a ChatGPT agent. `pentagons.py` finds the same independently, by a search over Q(√5) with the angle symbolic.
 
 Together these cases give 41 sets, of which 11 are not found by the main case.
 
@@ -90,6 +90,7 @@ On no curve do four candidates fit together for every value of the parameter ("f
   and 239 patterns.
 * `python3 convex.py test`: the formula accepts 2643 subsets of 9 to 11 vertices of the regular 11- to 15-gon, as it must.
 * `python3 pentagons.py check`: a numerical search over the angle of the two pentagons finds the same two sets.
+* `python3 pentagons.py cases`: the table of 21 cases in `two-pentagons.pdf`, in exact arithmetic.
 
 `collate.log`, `convex.log`, `pentagons.log`, `hits11.log`, `sym.log` and `number_field_families.log` have the output; `convex.jsonl` has the rank patterns.
 
