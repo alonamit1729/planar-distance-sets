@@ -1,7 +1,7 @@
 # Lattice points on almost all circles against additive characters
 
 Paper: [`paper/lattice-circles.tex`](paper/lattice-circles.tex), [PDF](paper/lattice-circles.pdf). Author Alon Amit;
-not refereed (see its AI Provenance section). Posted as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389) (version 1, 21 December 2026).
+not refereed (see its AI Provenance section). Posted as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389) (version 1, 21 December 2026). Version 2 (source checks of the earlier angular results, PRs 50-51) submitted 24 December 2026 from the current [`hexagon/`](hexagon) ZIP.
 
 Its results first appeared in the first version of *Arithmetic rigidity of planar sets with few distinct distances*
 (version 1 of [Hexagon 2612.04304](https://hexagonmath.org/2612.04304), sources in [`../arithmetic-rigidity/hexagon/`](../arithmetic-rigidity/hexagon)),
