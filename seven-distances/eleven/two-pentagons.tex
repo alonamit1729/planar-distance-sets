@@ -1,0 +1,161 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\dg}{^\circ}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets/blob/main/seven-distances/eleven}
+
+\title{Adding a point to two regular pentagons on a circle}
+\author{Alon Amit}
+\author{Claude (Anthropic)}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Two regular pentagons on one circle, turned against each other by an angle $t$, have seven distances for general $t$. We show that a point can
+be added without a new distance only at isolated angles: the centre at $12\dg$, and a missing vertex of the regular $15$-gon at $24\dg$. This is
+one step of the \href{\repo/README.md}{classification of the eleven-point sets with seven distances}. The proof of
+Theorem~\ref{thm:main} is due to Dot, a ChatGPT agent (December 2026).
+\end{abstract}
+
+\maketitle
+
+\section{Where the family comes from}
+
+The search over convex polygons (\href{\repo/convex.py}{\texttt{convex.py}}, ten points on diameters) leaves two patterns of ten points
+$p_0,\dots,p_9$, in convex order, whose solutions form a curve. In both patterns (indices modulo $10$)
+\begin{itemize}
+\item all $|p_ip_{i+2}|$ are equal, and all $|p_ip_{i+4}|$ are equal;
+\item for odd $j$, $|p_ip_{i+j}|$ depends only on $j$ and on the parity of $i$.
+\end{itemize}
+
+\begin{lemma}\label{lem:family}
+Such points are the vertices of two distinct regular pentagons inscribed in one circle.
+\end{lemma}
+
+\begin{proof}
+The five even points are in convex position with equal sides and equal diagonals, so they form a regular pentagon, and the odd points form a
+congruent one. Let $c$ be the centroid of the odd points. For even $i$ the sum of $|p_i-q|^2$ over the odd points $q$ equals
+$5|p_i-c|^2$ plus a constant. By the second property this sum is the same for all even $i$. So $c$ is the centre of the even pentagon, and it is
+the centre of the odd one too.
+\end{proof}
+
+\section{The theorem}
+
+Scale the circle to radius $1$ and let
+\[
+P_t=\{e^{i\,72\dg k},\ e^{i(t+72\dg k)}: k=0,\dots,4\},\qquad 0\dg<t<72\dg .
+\]
+A reflection exchanges $t$ and $72\dg-t$, so we may take $t\le36\dg$. For $t=36\dg$ the set $P_t$ is the regular decagon, with only five
+distances. It does not have the patterns above, and a set that contains it falls under the main case of the classification. So let $0\dg<t<36\dg$.
+
+\begin{theorem}\label{thm:main}
+Let $0\dg<t<36\dg$ and $q\notin P_t$. Then $P_t\cup\{q\}$ has at most seven distances if and only if
+\begin{itemize}
+\item $t=12\dg$ and $q=0$, or
+\item $t=24\dg$ and $q=e^{i(48\dg+72\dg k)}$ for some $k$. Then $P_t\cup\{q\}$ is a subset of the regular $15$-gon.
+\end{itemize}
+\end{theorem}
+
+\subsection*{Step 1: reduction to an axis}
+The squared distances in $P_t$ are $2-2E$, where $E$ is one of the seven cosines
+\[
+\cos72\dg,\quad \cos144\dg,\quad \cos(t+72\dg k)\ \ (k=0,\dots,4).
+\]
+These are different for $0\dg<t<36\dg$. So every distance from $q$ to $P_t$ must be one of these seven.
+
+If $q=0$, the new distance is $1$, the chord of $60\dg$. Hence $t\equiv\pm60\dg\pmod{72\dg}$, which gives $t=12\dg$; and there $q=0$ does work.
+
+Let $q\ne0$ have polar angle $\varphi$. It is equally far from the vertices at angles $\theta\ne\theta'$ exactly when
+$2\varphi\equiv\theta+\theta'\pmod{360\dg}$. For two vertices of the first pentagon, two of the second, or one of each, this forces
+$2\varphi\equiv0$, $2t$ or $t\pmod{72\dg}$ respectively, and these exclude one another. If none of them holds, $q$ has ten different distances to $P_t$. If the first
+or the second holds, it has three to one pentagon and five others to the other, eight in all. So $2\varphi\equiv t\pmod{72\dg}$. After a
+rotation by a multiple of $72\dg$ we have
+\[
+q=r\,e^{i\alpha},\qquad \alpha=t/2,\quad r\ne0\ \text{real, possibly negative}.
+\]
+
+\subsection*{Step 2: the golden ratio}
+For $0\dg<s<36\dg$ let $F(s)$ be the five numbers $\cos(s+72\dg k)$ in increasing order. They are the cosines of
+\[
+144\dg+s,\quad 144\dg-s,\quad 72\dg+s,\quad 72\dg-s,\quad s .
+\]
+The formula for a difference of cosines gives the four successive gaps
+\[
+2\sin36\dg\sin s,\quad 2\sin72\dg\sin(36\dg-s),\quad 2\sin72\dg\sin s,\quad 2\sin36\dg\sin(36\dg-s).
+\]
+With $\lambda=2\cos36\dg=(1+\sqrt5)/2$, the gaps $g_1,\dots,g_4$ therefore satisfy
+\begin{equation}\label{eq:gaps}
+g_3=\lambda g_1,\qquad g_2=\lambda g_4 .
+\end{equation}
+Both equations survive scaling and reversing the order of the gaps.
+
+The squared distances from $q$ to $P_t$ are $1+r^2-2rf$ with $f\in F(\alpha)$. Such a number equals $2-2E$ exactly when
+\begin{equation}\label{eq:affine}
+E=\tfrac12(1-r^2)+rf .
+\end{equation}
+So five of the seven cosines are the image of $F(\alpha)$ under an affine map, and their gaps satisfy \eqref{eq:gaps}.
+
+\subsection*{Step 3: which five cosines}
+Put $x=\cos t$, $y=\sin72\dg\sin t$, $c=\cos72\dg=(\lambda-1)/2$ and $d=\cos144\dg=-\lambda/2$. In increasing order the seven cosines are
+\[
+E_1=dx-\tfrac y\lambda,\quad E_2=d,\quad E_3=dx+\tfrac y\lambda,\quad E_4=cx-y,\quad E_5=c,\quad E_6=cx+y,\quad E_7=x .
+\]
+For each choice of five of them, \eqref{eq:gaps} is a pair of linear equations in $x$ and $y$. Table~\ref{tab:cases} lists what they imply.
+
+\begin{table}[ht]
+\begin{tabular}{ll}
+\toprule
+chosen indices & consequence of \eqref{eq:gaps}\\
+\midrule
+$12345,\ 12346,\ 14567$ & $x=d$\\
+$12347$ & $x=1/6$\\
+$12356,\ 13456$ & $x=c$\\
+$12357$ & $x=\sqrt5-\tfrac32$\\
+$12456,\ 12457,\ 12567,\ 23456,\ 23457,\ 23567$ & $x=1$\\
+$24567,\ 34567$ & $x=1+\sqrt5/4$\\
+$12367$ & $x=1+\sqrt5/2$\\
+$12467,\ 13567,\ 13457,\ 23467$ & $y=k(1-x)$ with $k=-\tfrac{\lambda+1}2,\ -c,\ c,\ \tfrac{\lambda+1}2$\\
+$13467$ & none: both equations hold identically\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The $21$ choices of five cosines.}\label{tab:cases}
+\end{table}
+
+\noindent Since $0\dg<t<36\dg$, we have $\cos36\dg=\lambda/2<x<1$. As $\sqrt5-\frac32<\frac45<\lambda/2$, every row that gives a value of $x$ is impossible. Moreover
+\[
+\frac y{1-x}=\sin72\dg\cot\frac t2>\sin72\dg\cot18\dg=\frac{1-c^2}c=\frac{3\lambda+1}2>\frac{\lambda+1}2 ,
+\]
+which excludes the four rows with $y=k(1-x)$. What is left is $13467$, that is $F(t)$, the five cosines that belong to distances between the two pentagons.
+
+\subsection*{Step 4: the angle}
+So \eqref{eq:affine} maps $F(\alpha)$ onto $F(t)$. The first gap of $F(s)$ divided by the last is
+\[
+H(s)=\frac{\sin s}{\sin(36\dg-s)},
+\]
+which is strictly increasing on $(0\dg,36\dg)$ and satisfies $H(36\dg-s)=1/H(s)$.
+
+If $r>0$, the order is kept, so $H(t)=H(\alpha)$ and $t=\alpha=t/2$, which is impossible. If $r<0$, the order is reversed, so
+$H(t)=1/H(\alpha)=H(36\dg-\alpha)$. Hence $t=36\dg-t/2$, that is $t=24\dg$ and $\alpha=12\dg$.
+
+For these angles $F(t)=-F(\alpha)$, because $180\dg-(12\dg+72\dg k)=24\dg+72\dg(2-k)$. The affine map is determined by its values, so its slope is $r=-1$
+(and its constant term $\frac12(1-r^2)$ is indeed $0$). Thus $q=-e^{i\,12\dg}=e^{i\,192\dg}$, and undoing the rotation gives the points
+$e^{i(48\dg+72\dg k)}$. Conversely, for $t=24\dg$ the set $P_t$ and these five points together are the vertices of the regular $15$-gon, which has seven
+distances. \qed
+
+\section{Checks}
+
+\href{\repo/pentagons.py}{\texttt{pentagons.py}} proves the same statement in a different way, by a search with the angle symbolic over $\mathbf Q(\sqrt5)$, and it checks the
+result numerically (\texttt{python3 pentagons.py check}). The command \texttt{python3 pentagons.py cases} recomputes Table~\ref{tab:cases} in exact arithmetic.
+
+\end{document}
