@@ -1,0 +1,16 @@
+distances 7 (0, 1, 1, 0, 2, 3, 4, 5, 6, 0, 1, 1, 6, 2, 3, 4, 5, 0, 1, 5, 6, 2, 3, 4, 0, 4, 5, 6, 2, 3, 3, 4, 5, 6, 2, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0)
+{'generic': 0, 'igeneric': 0, 'ys': 6, 'irr': 0, 'flexible': 0} special values 154
+x^2 + (-1/2*y - 1/2)*x + (1/2*y - 3/2) real 4 shapes 1 undecided 0
+x^2 + (-3/2*y - 11/2)*x + 1 real 4 shapes 1 undecided 0
+x^2 + (-y + 2)*x + (1/2*y - 3/2) real 4 shapes 1 undecided 0
+x^2 + (1/2*y - 1/2)*x + (-1/2*y - 3/2) real 4 shapes 1 undecided 0
+x^2 + (1/2*y - 1/2)*x + (-1/6*y + 1/6) real 4 shapes 1 undecided 0
+x^2 + (2*y - 3)*x + (-3/2*y + 7/2) real 4 shapes 1 undecided 0
+x^2 + (3/2*y - 1/2)*x + 1 real 4 shapes 1 undecided 0
+x^2 + (5/2*y + 9/2)*x + (3/2*y + 7/2) real 4 shapes 1 undecided 0
+x^2 + (y + 2)*x + (-1/2*y - 3/2) real 4 shapes 1 undecided 0
+x^2 - 3*x + (-3/2*y - 3/2) real 4 shapes 1 undecided 0
+['1', ((Fraction(1, 1), Fraction(-24, 1), Fraction(26, 1), Fraction(-9, 1), Fraction(1, 1)), 3), ((Fraction(1, 1), Fraction(-35, 1), Fraction(110, 1), Fraction(-100, 1), Fraction(25, 1)), 3), ((Fraction(1, 1), Fraction(-44, 1), Fraction(126, 1), Fraction(-89, 1), Fraction(1, 1)), 3), ((Fraction(1, 1), Fraction(-79, 1), Fraction(201, 1), Fraction(-79, 1), Fraction(1, 1)), 3), ((Fraction(1, 1), Fraction(-85, 1), Fraction(185, 1), Fraction(-125, 1), Fraction(25, 1)), 3), ((Fraction(1, 1), Fraction(-89, 1), Fraction(126, 1), Fraction(-44, 1), Fraction(1, 1)), 3)] (0, 1, 2, 2, 3, 4, 5, 5, 6, 1, 2, 3, 1, 2, 5, 6, 4, 5, 1, 0, 4, 5, 2, 3, 6, 5, 1, 5, 6, 1, 2, 5, 4, 1, 0, 6, 5, 2, 3, 1, 5, 4, 1, 2, 1, 0, 3, 2, 1, 2, 1, 1, 0, 1, 1)
+['1', ((Fraction(1, 1), Fraction(-9, 1), Fraction(26, 1), Fraction(-24, 1), Fraction(1, 1)), 3), ((Fraction(1, 1), Fraction(-15, 1), Fraction(65, 1), Fraction(-75, 1), Fraction(25, 1)), 3), ((Fraction(1, 1), Fraction(-19, 1), Fraction(81, 1), Fraction(-19, 1), Fraction(1, 1)), 3), ((Fraction(1, 1), Fraction(-24, 1), Fraction(126, 1), Fraction(-189, 1), Fraction(81, 1)), 3), ((Fraction(1, 1), Fraction(-25, 1), Fraction(90, 1), Fraction(-100, 1), Fraction(25, 1)), 3), ((Fraction(1, 1), Fraction(-24, 1), Fraction(26, 1), Fraction(-9, 1), Fraction(1, 1)), 3)] (0, 0, 1, 1, 3, 3, 4, 4, 6, 6, 1, 0, 2, 2, 4, 3, 5, 5, 6, 2, 0, 4, 2, 5, 3, 6, 5, 3, 1, 5, 2, 6, 4, 5, 5, 1, 6, 2, 5, 4, 6, 0, 5, 2, 3, 5, 0, 3, 2, 4, 1, 2, 2, 1, 0)
+realisations 460 shapes 2 undecided 0
+numerical search, (angle, distance of the added point from the centre): [(12.0, 0.0), (24.0, 1.0), (48.0, 1.0), (60.0, 0.0)]
