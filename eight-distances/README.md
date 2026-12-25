@@ -27,7 +27,7 @@ in `extend.py`, and to `count_check.py`. No result changed.
 
 # Fifteen, sixteen and seventeen points
 
-[`ranks/`](ranks): exactly 27 sets with 17 points, 137 with 16 points and 572 with 15 points have eight distances (note
+[`ranks/`](ranks): exactly 27 sets with 17 points, 137 with 16 points and 572 with 15 points have eight distances, and at least 1906 with 14 points (note
 [`ranks/smaller-sets.pdf`](ranks/smaller-sets.pdf)).
 
 # The first proof that g(8) = 19
