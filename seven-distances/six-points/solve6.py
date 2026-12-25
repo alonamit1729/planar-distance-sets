@@ -76,7 +76,10 @@ def run_msolve(polys, timeout):
     a = os.path.join(TMP, f's6_{os.getpid()}.in'); b = os.path.join(TMP, f's6_{os.getpid()}.out')
     open(a, 'w').write(','.join(VV) + '\n0\n' + ',\n'.join(polys) + '\n')
     if os.path.exists(b): os.remove(b)
-    subprocess.run([MSOLVE, '-f', a, '-o', b, '-p', '160'], capture_output=True, timeout=timeout)
+    r = subprocess.run([MSOLVE, '-f', a, '-o', b, '-p', '160', '-t', os.environ.get('MSOLVE_THREADS', '1')],
+                       capture_output=True, timeout=timeout)
+    if r.returncode != 0 or not os.path.exists(b):
+        raise RuntimeError(f'msolve failed (exit {r.returncode}; -9 is usually out of memory)')
     return open(b).read()
 
 def psd(col, v):
@@ -120,8 +123,14 @@ if __name__ == '__main__':
     fo = open(OUT, 'a')
     for k, l in enumerate(open(FN)):
         if k % ns != sh: continue
-        s, m = l.split()[:2]
+        w = l.split()
+        if not w: continue
+        s, m = w[0], (w[1] if len(w) > 1 else -1)   # the pattern list may give just the pattern
         if s in done: continue
         col = tuple(map(int, s)); t = time.time()
-        st, n, conf = solve(col, TMO)
+        try:
+            st, n, conf = solve(col, TMO)
+        except Exception as e:
+            st, n, conf = 'error ' + repr(e)[:200], 0, []
+            print(s, st, file=sys.stderr, flush=True)
         fo.write(json.dumps([s, int(m), round(time.time() - t, 3), st, n, conf]) + '\n'); fo.flush()
