@@ -1,0 +1,10 @@
+11-point sets: 2162 {7: 2094, 6: 64, 5: 4} 17s
+candidates per set: at most 20  slowest set 6.0 s
+largest set containing each: [(11, 6), (12, 21), (13, 31), (14, 23), (15, 31), (16, 110), (18, 201), (19, 1739)]
+completions to 19 points: 1838 similarity classes: 1
+   8 (1.0, 3.0, 4.0, 7.0, 9.0, 12.0, 13.0, 16.0) found 1838 times (in H2)
+99s
+
+real	1m39.733s
+user	5m23.339s
+sys	0m1.622s

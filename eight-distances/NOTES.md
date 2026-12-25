@@ -1,5 +1,7 @@
 # g(8) = 19: independent check of Dot's argument (Claude, 18–19 Nov 2026)
 
+(In this log "the paper" is the first version, now `paper/first-proof.tex`.)
+
 Claim (Dot): a planar set of 20 points has at least 9 distances, so g(8) = 19 (the hexagon of side
 2 in the triangular lattice attains 19).
 
@@ -97,7 +99,7 @@ paper and `../seven-distances/fourteen`).
 
 ## 20 Nov 2026: the paper, separate checks, replay, referee
 
-- `paper/eight-distances.tex`, `.pdf`: "Planar eight-distance sets have at most nineteen points" (Alon Amit
+- `paper/first-proof.tex`, `.pdf` (then named `eight-distances`): "Planar eight-distance sets have at most nineteen points" (Alon Amit
   and Claude), the write-up of the argument above, including a human-readable account of the 13-cycle
   certificate.
 - `independent/`: programs written separately from the ones in this folder (see its README): the 81 lattice
