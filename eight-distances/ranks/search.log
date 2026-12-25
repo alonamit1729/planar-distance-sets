@@ -1,0 +1,12 @@
+m = 15: graphs by cover number {5: 3590, 6: 3387, 7: 782, 8: 1} tasks 156
+m = 15: nodes 8788, certificates 1689, rejected 0, leaves by cover number {7: 7}, 0.00 core hours
+m = 14: graphs by cover number {5: 1858, 6: 1107, 7: 106} tasks 62
+m = 14: nodes 36407, certificates 18446, rejected 0, leaves by cover number {6: 9, 7: 16}, 0.00 core hours
+m = 13: graphs by cover number {5: 850, 6: 269, 7: 1} tasks 23
+m = 13: nodes 404490, certificates 215907, rejected 0, leaves by cover number {5: 7, 6: 40}, 0.03 core hours
+m = 12: graphs by cover number {5: 330, 6: 45} tasks 75
+m = 12: nodes 2433240, certificates 1408334, rejected 0, leaves by cover number {5: 42, 6: 57}, 0.20 core hours
+m = 11: graphs by cover number {5: 98, 6: 1} tasks 1584
+m = 11: graphs by cover number {5: 98, 6: 1} tasks 1148
+m = 11: nodes 10486809, certificates 15258482, rejected 1, leaves by cover number {5: 93}, 1.45 core hours
+m = 10: graphs by cover number {5: 22} tasks 1408
