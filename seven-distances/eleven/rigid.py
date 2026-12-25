@@ -9,10 +9,10 @@ NEED = 4
 
 
 def one(a):
-    i, pr = a; t = time.process_time(); sh = set(); H = []; c = 0
+    i, pr = a; t = time.process_time(); sh = set(); H = []; c = 0; AUDIT_STATS.clear()
     for s in r13.sols(r13.L7[i], pr):
         a, h, n = extend(s, NEED); sh |= a; H += h; c += n
-    return dict(i=i, d=max(r13.L7[i]) + 1, cores=c, shapes=[repr(x) for x in sh], hits=H, t=time.process_time() - t)
+    return dict(i=i, d=max(r13.L7[i]) + 1, cores=c, shapes=[repr(x) for x in sh], hits=H, audit=dict(AUDIT_STATS), t=time.process_time() - t)
 
 
 if __name__ == '__main__':

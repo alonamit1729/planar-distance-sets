@@ -4,7 +4,10 @@ Everything is first done modulo a 62-bit prime p at which the number field has a
 homomorphism, so distances that agree exactly agree mod p: a candidate (or a choice of six) with too many distinct
 distances mod p has too many distinct distances.  What survives is recomputed and checked exactly."""
 import os, sys, math
+from collections import Counter
+AUDIT_STATS = Counter()
 from itertools import combinations, product
+from certified_extensions import certified_choices, rational_shape, diagnostic_hit
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(HERE)
 sys.path[:0] = [R, R + '/fifteen', R + '/fourteen']
@@ -25,13 +28,19 @@ def primes_with_root(field):
     p = 2**62
     while True:
         p = int(pari.nextprime(p + 1))
+        if not pari.isprime(p): continue
         if field is None:
             yield p, None; continue
         den = math.lcm(*[c.denominator for c in field.f])
+        if den % p == 0: continue
         g = pari.Pol([int(c * den) for c in reversed(field.f)])
         r = pari.polrootsmod(g, p)
-        if len(r):
-            yield p, int(pari.lift(r[0]))
+        for a in r:
+            a = int(pari.lift(a))
+            # A simple root gives a p-adic embedding; avoid bad order primes.
+            if sum(i * int(c * den) * pow(a, i - 1, p) for i, c in enumerate(field.f) if i) % p:
+                yield p, a
+                break
 
 
 def reducer(p, root):
@@ -164,12 +173,25 @@ def candidates(K, b, field):
             vp = [red(v) for v in vals]; op = {int(v) for v in vp}
             if len(op) < len(vals) or Kp.A * Kp.B == Kp.C * Kp.C: raise BadPrime
             pts = {(int(x), int(y)) for x, y in Kp.points}
-            ok, bad, irr = {}, set(pts), {}
+            if 0 in op or len(pts) != len(K.points): raise BadPrime
+            # Every linear construction uses equal distances or equality of
+            # differences of old distances (including zero at a core point).
+            # On this finite set, injectivity certifies all base-residue skips.
+            # If it fails, check each such candidate exactly instead.
+            differences = {a-z for a in [0]+vals for z in [0]+vals}
+            injective = len({int(red(v)) for v in differences}) == len(differences)
+            AUDIT_STATS["prime_checks"] += 1
+            if not injective: AUDIT_STATS["difference_collisions"] += 1
+            ok, bad, irr = {}, set(), {}
             for d in constructions(Kp, b, len(vals), exact_zero(K)):
                 y = make(Kp, vp, d)
                 if len(y) == 2:
                     if d[0] == 'o' and Kp.d2(y, Kp.points[d[1][0]]) != vp[d[2][0]]: continue
                     k = (int(y[0]), int(y[1]))
+                    if k in pts:
+                        AUDIT_STATS["base_residue_matches"] += 1
+                        if injective or make(K, vals, d) in K.points: continue
+                        AUDIT_STATS["distinct_base_residue_matches"] += 1
                     if k in bad: continue
                     if k not in ok:
                         if count_new(Kp, op, b, y) is None: bad.add(k); continue
@@ -186,6 +208,7 @@ def candidates(K, b, field):
                     if good: irr[k] = [d]
             break
         except (BadPrime, ZeroDivisionError):
+            AUDIT_STATS["bad_primes"] += 1
             continue
     good, out, seen = {}, set(), set(K.points)
     def consider(y):
@@ -238,48 +261,12 @@ def completions(K, b, good, red, need):
 
 
 def interval_hits(K, b, field, root, good, irr, need):
-    """Choices of `need` candidates, at least one irrational, not excluded numerically.  Coordinates come from certified
-    50-digit intervals; two distances count as different only if they differ by more than 1e-9."""
-    iv = fo.iv
-    E = (lambda a: fo.enclose(a, field, root)) if field else fo.to_iv
-    m = lambda x: mpmath.mpf(x.mid) if hasattr(x, 'mid') else mpmath.mpf(x)
-    mpmath.mp.dps = 40
-    A, B, C = m(E(K.A)), m(E(K.B)), m(E(K.C))
-    d2 = lambda p, q: float(A * (p[0] - q[0])**2 + 2 * C * (p[0] - q[0]) * (p[1] - q[1]) + B * (p[1] - q[1])**2)
-    P = [(m(E(x)), m(E(y))) for x, y in K.points]; old = [float(m(E(v))) for v in K.distances()]
-    pts = [((m(E(y[0])), m(E(y[1]))), False) for y in good]
-    for f, nv, c in irr:
-        if (field.sign(c, root) if field else (c > 0) - (c < 0)) < 0: continue
-        s = mpmath.sqrt(m(E(c)))
-        for g in (1, -1): pts.append(((m(E(f[0])) + g * s * m(E(nv[0])), m(E(f[1])) + g * s * m(E(nv[1]))), True))
-    if not any(t for _, t in pts): return []
-    def add(v, ds):
-        for d in ds:
-            if not any(abs(d - x) < 1e-9 * max(1, x) for x in v):
-                v = v + [d]
-                if len(v) > len(old) + b: return None
-        return v
-    base = [(p, t, add(old, [d2(p, q) for q in P])) for p, t in pts]
-    base = [x for x in base if x[2] is not None]; n = len(base); tab = {}; hits = []
-    if not any(x[1] for x in base): return []
-    def pd(i, j):
-        if (i, j) not in tab: tab[i, j] = d2(base[i][0], base[j][0])
-        return tab[i, j]
-    def go(ch, cand, v, t):
-        if len(ch) == need:
-            if t: hits.append([(float(x), float(y)) for x, y in P + [base[i][0] for i in ch]] + [(float(A), float(B), float(C))])
-            return
-        for a, j in enumerate(cand):
-            if len(cand) - a < need - len(ch): return
-            w = add(v, base[j][2][len(old):])
-            if w is None: continue
-            ds = [pd(i, j) for i in ch]
-            if min(ds, default=1) < 1e-9: continue
-            w = add(w, ds)
-            if w is not None: go(ch + [j], cand[a + 1:], w, t or base[j][1])
-    go([], list(range(n)), old, False)
-    return hits
-
+    """Certified completions. Rational-core results are exact; nonrational survivors
+    are unresolved and must not be ignored. Floats are only diagnostic output."""
+    choices = certified_choices(K, b, field, root, good, irr, need)
+    if field is not None and choices:
+        raise ArithmeticError("unresolved certified interval completions")
+    return [diagnostic_hit(K, ch) for ch in choices]
 
 def extend(sol, need=6):
     """(shapes, hits, number of realisations) for a LengthSolution."""
@@ -287,6 +274,20 @@ def extend(sol, need=6):
     if not roots: return set(), [], 0
     K = fd.place(sol.pattern, sol.lengths); b = TOTAL - len(K.distances()); F = sol.field
     good, irr, red = candidates(K, b, F)
-    shapes = {ff.shape_key(X, r, F) for X in completions(K, b, good, red, need) for r in roots}
-    hits = [h for r in roots for h in interval_hits(K, b, F, r, list(good), irr, need)] if irr else []
+    try:
+        xs = completions(K, b, good, red, need)
+    except BadPrime:
+        # An in-field square root can have a nonunit power-basis denominator.
+        xs = [K.with_points(ch) for ch in combinations(good, need)
+              if len(K.with_points(ch).distances()) <= TOTAL]
+    shapes = {ff.shape_key(X, r, F) for X in xs for r in roots}
+    hits = []
+    for r in roots:
+        if not irr: continue
+        choices = certified_choices(K, b, F, r, good, irr, need)
+        if F is not None and choices:
+            raise ArithmeticError("unresolved certified interval completions; cannot claim completeness")
+        for ch in choices:
+            shapes.add(rational_shape(K, ch, fd, ff))
+            hits.append(diagnostic_hit(K, ch))
     return shapes, hits, len(roots)

@@ -15,7 +15,8 @@ minimal polynomial with the index of the root; the matrix of distance ranks; and
 distances also turn up: the regular 13-gon, the regular 12-gon with its centre, and a lattice piece.
 
 This is a computer-assisted proof. It rests on the certified list of patterns `../certificates/L7.json`, on Singular (primary decomposition),
-PARI and FLINT, and on the programs here. It has not been checked by anyone else.
+PARI and FLINT, and on the programs here. Dot, a ChatGPT agent, audited parts of it (below);
+nobody else has checked it.
 
 ## The reduction
 
@@ -53,8 +54,24 @@ Two more occur here:
 
 **Exact and fast** (`core.py`). The search runs modulo a 62-bit prime at which the number field of K has a root. Reduction is a ring homomorphism,
 so equal distances stay equal, and a candidate or a choice of six with too many distances mod p has too many. What survives is recomputed exactly.
-Candidates f +- h nv with h outside the field are compared exactly as pairs; choices containing one are excluded only when 50-digit
-arithmetic separates more than seven distances by over 1e-9 (relative). One set survives that, the regular 12-gon with its centre, which has six distances.
+Candidates f +- h nv with h outside the field are compared exactly as pairs.
+
+**Choices with a candidate outside the field of K** (`certified_extensions.py`). If K is rational, all coordinates are rational combinations of square
+roots of squarefree integers, which are linearly independent over Q, so points and distances are compared exactly. Otherwise the distances are
+enclosed in intervals with outward rounding; a choice is excluded only if no seven numbers meet all the intervals, and a choice that is
+still undecided at 1024 bits stops the program with an error. None is. The only choices that survive are rational K with candidates over
+Q(√3): subsets of the regular 12-gon with its centre, which has six distances.
+
+**Points that reduce to a point of K.** A constructed point y may agree mod p with a point u of K without being equal to it. *Lemma.* Let D0 be the
+set of the squared distances of K together with 0. If reduction mod p is injective on the differences D0 - D0 and y is constructed from linear equations
+that stay independent mod p, then y = u mod p implies y = u. *Proof.* The equations say that y has equal distances to two points of K, or that
+its squared distances to two points of K differ by a given r - s with r, s in D0. The squared distances of u to the points of K lie in D0. So u satisfies
+the equations mod p, hence exactly, by injectivity; and their solution is unique. For a construction from three prescribed distances the same
+holds with each distance. The program checks injectivity for every K, and compares exactly if it fails.
+
+The exact arithmetic, the interval search and the lemma are due to Dot, a ChatGPT agent, who audited the program for eleven points. Before, choices outside
+the field were compared as 50-digit decimals with a tolerance of 1e-9, and points agreeing mod p with a point of K were skipped without proof. All runs for
+11, 12 and 13 points were repeated with the new program, and gave the same sets.
 
 ## The families
 
