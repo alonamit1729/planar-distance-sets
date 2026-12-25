@@ -5,11 +5,12 @@ from itertools import combinations
 import extend as E
 F = E.Fraction
 found = E.fd.sets_with_distances([1, 3, 4, 7, 9, 12, 13, 16], 18)
-direct = {E.shape(c): c for c in found.values()}
-listed = {(tuple(r), tuple(p)) for r, p, _ in json.load(open(os.path.join(E.HERE, 'extend-11-18.json')))['shapes']}
-print('direct search:', len(direct), ' extend.py:', len(listed), ' the same:', set(direct) == listed)
+direct = {E.exact_shape(c): c for c in found.values()}
+data = json.load(open(os.path.join(E.HERE, 'extend-11-18.json')))
+listed = {(tuple(r), tuple(p)) for r, (_, p, _) in zip(data['exact_ratios'], data['shapes'])}
+print('direct search:', len(direct), ' extend.py:', len(listed), ' the same:', {(tuple(map(E.ratio_text, r)), p) for r, p in direct} == listed)
 H2 = E.fd.Configuration([(F(a), F(b)) for a in range(-2, 3) for b in range(-2, 3) if abs(a + b) <= 2], F(1), F(1), F(1, 2))
-sub = {E.shape(E.sub(H2, [i for i in range(19) if i != j])): H2.points[j] for j in range(19)}
+sub = {E.exact_shape(E.sub(H2, [i for i in range(19) if i != j])): H2.points[j] for j in range(19)}
 for s, c in direct.items():
     if s in sub:
         print('H2 minus', tuple(map(int, sub[s])))

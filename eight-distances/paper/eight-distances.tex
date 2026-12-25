@@ -94,11 +94,9 @@ lattice.}\label{fig:H2}
 Part (2) follows from part (1) by a short argument.
 
 \begin{proof}[Proof of (2) from (1)]
-Suppose $X$ has twenty points and at most eight distances. By (1) we may assume $X=H_2\cup\{y\}$ with $y\notin H_2$, and
-$X'=(H_2\setminus\{0\})\cup\{y\}$ is similar to $H_2$. All eight distances of $H_2$ occur in $H_2\setminus\{0\}$, so they are the
-distances of $X$ and of $X'$, and $X'$ is congruent to $H_2$. In $H_2$ exactly three pairs are at the largest distance $4$, the
-opposite corners, and their common midpoint belongs to the set. The three pairs of opposite corners of $H_2$ are in $X'$, so they are its three
-pairs at distance $4$, and their midpoint $0$ belongs to $X'$. So $y=0\in H_2$, a contradiction.
+Suppose $X$ has twenty points and at most eight distances. By (1) each of its twenty subsets of nineteen points is similar to $H_2$. So each has eight
+distances, which are those of $X$, and in particular the same largest distance. In $H_2$ exactly three pairs are at the largest distance, the opposite corners. Let $e$ be the number of pairs of
+$X$ at the largest distance. Each of them lies in eighteen of the twenty subsets, so $18e=20\cdot3$, which is impossible.
 \end{proof}
 
 \subsection*{Outline of the proof of (1)}
@@ -141,21 +139,14 @@ $(h+1)$-gon with one vertex removed when $h\ge8$ is even.
 \end{theorem}
 
 \begin{lemma}\label{lem:hull}
-Let $X$ be a finite set with at most eight distances whose convex hull has $h\ge16$ vertices. Then $|X|\le17$.
+Let $X$ be a finite set with at most eight distances whose convex hull has $h\ge16$ vertices. Then $X$ is the vertex set of a regular $16$-gon, of a regular $17$-gon, or of a regular
+$17$-gon with one vertex removed. In particular $|X|\le17$.
 \end{lemma}
 
 \begin{proof}
-By Theorem~\ref{thm:altman}, $h\le17$, the vertices
-determine exactly eight distances, the distances of $X$, and they form a regular $17$-gon, a regular
-$16$-gon, or a regular $17$-gon with one vertex $v_0$ removed. Scale so that the circumradius is $1$ and the
-centre is $0$. Let $q$ be a point of $X$ that is not a vertex. It lies in the closed polygon, so $r=|q|<1$. It is not the
-centre, since a chord $2\sin(\pi j/n)$ equals the radius only if $n=6j$, and $n\in\{16,17\}$. So every circle
-about $q$ meets the circumcircle in at most two points, and each distance from $q$ to the vertices occurs
-at most twice. If $h=17$, $q$ sees at least nine distances. If $h=16$, the sixteen distances from $q$ take each
-of the eight distances of $X$ exactly twice, so $\sum_v|q-v|^2=2S$, where $S=\sum_{j=1}^8 4\sin^2(\pi j/n)$ is
-$18$ for $n=16$ and $17$ for $n=17$. For the regular $16$-gon, $\sum_v|q-v|^2=16(1+r^2)$, which gives
-$r^2=5/4$. For the regular $17$-gon minus $v_0$, $\sum_v|q-v|^2=16(1+r^2)+2\,q\cdot v_0$, which gives
-$8r^2+q\cdot v_0=9$, while $8r^2+q\cdot v_0\le 8r^2+r<9$. So $X$ consists of its $h\le17$ vertices.
+By Theorem~\ref{thm:altman}, $h\le17$, the vertices determine exactly eight distances, which are the distances of $X$, and they form one of the three polygons. Suppose that $q\in X$ is not a vertex.
+By Lemma~\ref{lem:diam}(1), $q$ is not an endpoint, so it has at most seven distances to the vertices. If $q$ is not the centre of the circumcircle, each of them occurs at most twice, and there are at most
+fourteen vertices. If $q$ is the centre, the circumradius is a distance between two vertices of a regular $n$-gon with $n\in\{16,17\}$. But the chord $2\sin(\pi j/n)$ of the unit circle equals $1$ only if $n=6j$.
 \end{proof}
 
 \section{Twelve points with at most seven distances}\label{sec:twelve}
@@ -167,9 +158,10 @@ Up to similarity there are exactly \href{https://affinemess.com/fixed-distances.
 distances, $14$ with six, one with five, and none with fewer.
 \end{theorem}
 
-The sets with at most six distances are \cite[Theorem~28]{AC}. Of the $957$ sets, $917$ are pieces of the triangular lattice, one is a
-piece of the square lattice, $32$ are subsets of $R_{14}$, $R_{15}$ or $R_{13}$ with its centre, and $7$ have irrational ratios of squared distances in
-$\Q(\sqrt3)$, $\Q(\sqrt6)$ or $\Q(\sqrt{33})$. The full list is in \gfile{seven-distances/twelve/result.json}{twelve/result.json}. The proof has three steps.
+The $15$ sets with at most six distances are \cite[Theorem~28]{AC}. Of the $957$ sets, $917$ are pieces of the triangular lattice and one is a
+piece of the square lattice. There are $7$ subsets of $R_{14}$, $19$ subsets of $R_{15}$, and $6$ subsets of $R_{13}$ with its centre. The other seven have ratios of squared distances in $\Q(\sqrt3)$ (four sets),
+$\Q(\sqrt6)$ (two) and $\Q(\sqrt{33})$ (one). The $957$ sets are listed in \gfile{seven-distances/twelve/result.json}{twelve/result.json}. The ratios are exact there, except for two subsets of $R_{14}$ and $R_{15}$, which are
+the exceptional sets of Proposition~\ref{prop:seven}. The proof has three steps: reduce to seven points, solve for these, and add five points.
 
 \subsection{Seven points with six distances}
 \begin{proposition}[computer-assisted]\label{prop:seven}
@@ -196,16 +188,48 @@ these sides, in either order;
 ranks.
 \end{itemize}
 The program \gfile{seven-distances/twelve/convex.py}{twelve/convex.py} writes these conditions as a propositional formula and lists its solutions with a SAT
-solver. For $n=11$ there are none. For $n=12$ there are two up to rotation and reflection. Their Gram equations, solved with Singular, have one realisation each with
-the given order of distances, and these are the two exceptional sets. A second SAT solver confirms that no other solutions exist.
+solver. For $n=11$ there are none, and for $n=12$ there are two up to rotation and reflection. A second SAT solver confirms that there are no others. In the two solutions the ranks of the
+sides are, in cyclic order,
+\[
+  1,1,1,1,1,2,\ 1,1,1,1,1,2\qquad\text{and}\qquad 1,1,1,2,\ 1,1,1,2,\ 1,1,1,2 ,
+\]
+and the rank of every pair is the smaller of the two sums of the ranks of the sides along the boundary arcs between its points. The program checks this too.
+
+It remains to show that such a set $Y$ is one of the two exceptional sets. Let $a,b,c,d$ be four consecutive points separated by three sides of rank $1$. Then $|ab|=|cd|$ and $|ac|=|bd|$, so the
+reflection that exchanges $a$ and $d$ exchanges $b$ and $c$. Hence $a,b,c,d$ lie on a circle, and the arcs $ab$, $bc$, $cd$ of this circle have the same angle $\theta$. Two consecutive sides have ranks $1,1$ or $1,2$ or $2,1$. By the
+rule for the ranks, their three end points have the same distances as $a,b,c$ or $a,b,d$ or $a,c,d$, respectively. So if two consecutive points of $Y$ are on the circle, separated by the arc $\theta$ or $2\theta$ according to
+the rank of their side, the next point is on the circle too, and its arc is again $\theta$ or $2\theta$ according to the rank. So $Y$ lies on the circle. The arcs add up to $2\pi$, which gives $14\theta=2\pi$ in the first case
+and $15\theta=2\pi$ in the second. The missing vertices of the regular polygon are two opposite ones, and the vertices of an equilateral triangle, respectively.
 \end{proof}
 
 \subsection{The seven-point sets}
 By \cite[Proposition~4]{AC}, whose proof consists of certificates, the distance pattern of seven points with at most six distances is one of the
-$4667$ patterns of the list $L_7$. For each pattern the squared distances satisfy the vanishing of all $3\times3$ minors of the Gram
-matrix. We computed the minimal primes of these ideals with Singular, after saturating by the conditions that the distances are different and nonzero.
-For $4607$ patterns there are finitely many solutions, which give $8038$ planar sets. The other $60$ patterns have curves of solutions, $61$ in
-all. All the curves are rational. We parametrised each of them and checked the parametrisation against its ideal.
+$4667$ patterns of the list $L_7$. A pattern says which pairs have the same distance. Scale so that the first pair has distance $1$. The other squared distances then satisfy polynomial equations over $\Q$: all $3\times3$ minors of the Gram
+matrix vanish. We computed the minimal primes of these ideals with Singular, after saturating by the conditions that the distances are different and nonzero.
+
+For $4607$ patterns there are finitely many solutions. We keep the real ones with positive squared distances and a positive definite Gram matrix of two independent difference vectors, construct the points, and compare all
+their distances with the solution. This gives $8038$ planar sets, in $2+42+508+7161=7713$ similarity classes with $3$, $4$, $5$ and $6$ distances. We call them the \emph{rigid} sets.
+
+The other $60$ patterns have curves of solutions, given by $61$ prime ideals over $\Q$. For $59$ of them we found a parametrisation $\varphi=(x_i(s))$ by rational functions over $\Q$. The other two, in the patterns numbered $417$ and $715$, split into
+conjugate curves over $F=\Q(\sqrt5)$ and $F=\Q(2\cos\frac{2\pi}7)$, and we parametrised one of the conjugates by rational functions over $F$. Substitution in the equations shows that $\varphi(s)$ is on the curve. The next lemma says that nothing is missed.
+
+\begin{lemma}[computer-assisted]\label{lem:curves}
+Every real point of the $61$ curves is $\varphi(s)$ for a real number $s$ or for $s=\infty$, where in the last two cases $F$ is embedded in $\R$ in all possible ways.
+\end{lemma}
+\begin{proof}
+Let $C$ be one of the curves, or one of the conjugate components in the last two cases. It contains the image of a rational curve and its ideal is prime, so it is absolutely irreducible.
+
+\emph{The map $\varphi$ has degree one.} For three lines and $52$ conics over $\Q$ the parameter is a coordinate, or the slope of a line through a fixed rational point of the conic. For the two curves over $F$ it is a linear function of the
+coordinates, too. For the other four curves, of degree $4$ and $5$, the numerators of the functions $x_i(s)-x_i(t)$ have greatest common divisor $s-t$, up to a constant.
+
+\emph{The affine curve $C$ is smooth.} For each of the $61$ prime ideals, the ideal and the maximal minors of its Jacobian matrix generate the unit ideal. We checked this with Gröbner bases.
+
+So $\varphi$ identifies the projective line with the normalisation of the projective closure of $C$, and $C$, being smooth, is an open subset of it. Hence every complex point of $C$ is $\varphi(s)$ for exactly one $s\in\mathbb C\cup\{\infty\}$. If the point is
+real, it is also $\varphi(\bar s)$, because the coefficients of $\varphi$ are real. So $s=\bar s$.
+\end{proof}
+
+The point $\varphi(\infty)$ is an affine point with different nonzero distances for $13$ of the curves, all over $\Q$. These $13$ points are treated like rigid sets. The checks in the proof are in
+\gfile{seven-distances/thirteen/curves\_check.py}{curves\_check.py}.
 
 \subsection{Adding five points}\label{sec:five}
 Let $K$ be one of the seven-point sets. It has at least three distances because $g(2)=5$, so $b=7-|\Delta(K)|\in\{1,2,3,4\}$. The five points that complete $K$ create at most $b$ new
@@ -219,19 +243,41 @@ single bisector with a line perpendicular to the line of $S$, or $y$ is on a kno
 of \cite[Section~9]{AC}.
 \item If $|S|=1$, then $b\ge3$ and at least $6-b\ge2$ bisectors contain $y$. Either two of them meet in $y$, or they all coincide, and $y$ is on their
 common line and on a known circle about the point of $S$.
-\item If $S=\emptyset$, then $b=4$ and $K$ has three distances, so $K$ is $R_7$ or $R_6$ with its centre \cite{EF}. If no two bisectors meet in $y$, then $y$ is on the common bisector of three
-pairs of $K$, and $K\cup\{y\}$ already has seven distances. These sets form one-parameter families, to which four more points are added
-without any new distance.
+\item If $S=\emptyset$, then $b=4$ and $K$ has three distances, so $K$ is $R_7$ or $R_6$ with its centre \cite{EF}. Either two bisectors meet in $y$, or $y$ is on the common bisector of three
+pairs of $K$.
 \end{enumerate}
-So for each rigid $K$ there are finitely many candidates $y$, and all choices of five are tested by a depth-first search.
+In the last case, when no two bisectors meet in $y$, the point $y$ can slide on a line, and $K\cup\{y\}$ already has seven distances. In all other cases $y$ is one of finitely many \emph{candidates}, which are constructed from $K$ by solving linear equations and at most one quadratic
+equation. So there are two tasks.
 
-The search runs modulo a $62$-bit prime at which the number field of $K$ has a root. Reduction is a ring homomorphism, so a choice with too many distances
-modulo the prime has too many distances. What survives is recomputed exactly. Coordinates that lie in a quadratic extension of the field are treated exactly if $K$ is rational, and
+\subsubsection*{Rigid sets} Let $K$ be a rigid set, one of the $13$ points at infinity, or a member of a family at one of the special parameters found below. We list the candidates, and test all choices of five by a depth-first search.
+
+The search runs modulo a suitable prime $p>2^{62}$, at which the number field of $K$ has a simple root and the denominators and determinants that occur are invertible. Reduction is a ring homomorphism, so a choice with too many distances
+modulo $p$ has too many distances. Also the differences of the old squared distances, including $0$, stay different modulo $p$, so that a constructed point which agrees with a point of $K$ modulo $p$ is that point (see the
+\gfile{seven-distances/thirteen/README.md}{README}). What survives is recomputed exactly. Candidates with coordinates in a quadratic extension of the number field are treated exactly if $K$ is rational, and
 otherwise by certified interval arithmetic, in which a choice is discarded only if the intervals force too many distances. No choice was left undecided.
 
-For the families the same construction is carried out with the parameter $s$ as an indeterminate. It yields finitely many polynomials in $s$ such that $K(s_0)$ can lie in
-a twelve-point set only if $s_0$ is a root of one of them. In particular no five candidates fit together for all $s$. Then $K(s_0)$ is extended as above at each root.
+\subsubsection*{Families} There are two kinds. Either $K(s)$ is one of the $61$ families of seven points, and five points are to be added. Or $K(s)$ consists of $R_7$, or $R_6$ with its centre, and a point that slides on a common bisector of three pairs.
+Then $K(s)$ has eight points and seven distances, and four points are to be added without any new distance. In both cases we repeat the construction over the function field $\Q(s)$, or $F(s)$, and collect a finite set of polynomials whose real roots are the \emph{special}
+parameters. The conditions are the following.
 
+First, the construction of the candidates can change at $s_0$: a determinant of one of the linear systems vanishes, three points of $K(s_0)$ become collinear, the radicand of a square root vanishes, or an overdetermined system that has no solution over the function field
+is solvable at $s_0$. We add the numerators of all these functions. For all other $s_0$ the candidates of $K(s_0)$ are the specialisations of the candidates of $K(s)$.
+
+Second, consider a candidate, or a choice of several candidates, that creates more than $b$ new distances over the function field. Let $N$ be the set of the new squared distances and $O$ the set of the old ones. If only $b$ or fewer remain new at $s_0$, then for every $U\subseteq N$ with
+$b+1$ elements two elements of $U$ coincide at $s_0$, or one of them coincides with an element of $O$. So $s_0$ is a zero of
+\[
+  \prod_{\{u,v\}\subseteq U}(u-v)\,\prod_{u\in U}\prod_{d\in O}(u-d)\qquad\text{for every }U\subseteq N,\ |U|=b+1 ,
+\]
+and hence a root of the greatest common divisor of the numerators. If a square root occurs in the coordinates, we use norms. We add the irreducible factors of these greatest common divisors for every single candidate, and for every choice at the first stage of the depth-first search at which it
+creates more than $b$ new distances.
+
+No choice of five candidates (four for the sliding points) stays within the budget over the function field. So $K(s_0)$ can lie in a twelve-point set only if $s_0$ is special. The $59$ curves over $\Q$ give $17443$ irreducible polynomials with a real root, and the curves over $F$ give $455$ and
+$431$. For the sliding points there are $187$ polynomials for $R_7$ and $80$ for $R_6$ with its centre. For each real root $s_0$ the set $K(s_0)$ is extended like a rigid set.
+
+As a shortcut, the greatest common divisors are first computed modulo a prime, and if the result is constant the condition is dropped. This is correct if no polynomial involved loses its degree modulo the prime, because then a nonconstant common factor stays nonconstant. We checked this for all the
+reductions, about $850000$ (\gfile{seven-distances/thirteen/curves\_check.py}{curves\_check.py}).
+
+\medskip
 The result is the list of Theorem~\ref{thm:twelve}, without the two exceptional sets of Proposition~\ref{prop:seven}. The programs are in
 \gdir{seven-distances/twelve}{seven-distances/twelve} and \gdir{seven-distances/thirteen}{seven-distances/thirteen}, and take about $40$ minutes on four cores once the patterns are solved (about an hour). The
 README files there give the details of the arithmetic and further checks.
@@ -246,12 +292,20 @@ $X$ is similar to $H_2$.
 \begin{proof}
 By Theorem~\ref{thm:twelve} there are $972$ sets $Y$ to consider. Let $q\in\{5,6,7\}$ be the number of distances of $Y$ and $b=8-q$. The points of $X\setminus Y$ together create at most
 $b$ new distances. Let $y\in X\setminus Y$. If three of its distances to $Y$ are equal, $y$ is the circumcentre of three points of $Y$. Otherwise at least $12-2b\ge6$ of its
-twelve distances belong to $\Delta(Y)$. No $12-2b$ points of $Y$ are collinear; the program checks this. So three
-non-collinear points of $Y$ are at distances in $\Delta(Y)$ from $y$, and these determine $y$ by two linear equations. For each $Y$ the program
+twelve distances belong to $\Delta(Y)$.
+
+No $12-2b=2q-4$ points of $Y$ are collinear. For $q\ge6$ these would be at least $q+2$ points on a line, which have at least $q+1$ distances. For $q=5$ they would be six points on a line with five distances. The distances from the first of them are then all the distances of
+$Y$, and their differences are distances too, so they are $t,2t,\dots,5t$ for some $t$. Let $z\in Y$ be a point off the line. Its distances to two neighbours on the line differ by less than $t$ and are multiples of $t$, so they are equal. So $z$ has the same distance from
+all six points, which is impossible.
+
+So three non-collinear points of $Y$ are at distances in $\Delta(Y)$ from $y$, and these determine $y$ by two linear equations. For each $Y$ the program
 \gfile{eight-distances/extensions/extend.py}{extend.py} computes all points obtained in this way, in exact arithmetic in the number field of $Y$, and
 keeps those with at most $b$ new distances. There are at most $19$ for each $Y$. Then it lists all sets of seven of them that create at most $b$ new
-distances altogether. There are $866$, from $836$ sets $Y$. In each case $Y$ and the seven points have the ratios of distances of $H_2$ and, up to
-relabelling, its matrix of distances. The whole computation takes $40$ seconds on four cores.
+distances altogether. There are $866$, from $836$ sets $Y$. In each case the squared distances of $Y$ and the seven points are proportional to those of $H_2$ and, up to
+relabelling, the matrix of distances is that of $H_2$. The computation takes $40$ seconds on four cores.
+
+Approximate numbers are used only to guess how the ratios of distances of $Y$ are expressed in one real number field. The program then verifies that each expression is a root of the right minimal polynomial and lies in the isolating interval of the right root. It also
+verifies that the $972$ sets are real, with positive definite Gram matrices, and pairwise not similar.
 \end{proof}
 
 The sizes of the largest sets with at most eight distances that contain $Y$ are as follows.
@@ -267,8 +321,7 @@ number of sets $Y$ & $5$ & $5$ & $8$ & $10$ & $26$ & $82$ & $836$\\
 
 \section{Fifteen points with a cyclic diameter graph}\label{sec:c15}
 
-For thirteen points and seven distances the following lemma is \cite[Lemma~11]{AC}. The proof there carries over, except for two words with a
-five-fold symmetry, which need the new Step~8.
+For thirteen points and seven distances the corresponding lemma is \cite[Lemma~11]{AC}. The end of the following proof, from Step~4 on, is new and shorter. It is due to Astra (see Section~\ref{sec:uses}).
 
 \begin{lemma}\label{lem:c15}
 Let $Y$ be a set of fifteen points in the plane with at most eight distances whose diameter graph is a cycle through all fifteen points. Then
@@ -289,88 +342,47 @@ the side of $\ell$ that contains $p_{y+k}$, and $p_y$ is one of them, as $9\le15
 
 Call $\{p_y,p_{y+k}\}$ with $1\le k\le7$ a chord of \emph{step} $k$. The seven distances from $p_y$ to $p_{y+1},\dots,p_{y+7}$ increase, and the last is $1$. If $Y$ has
 seven distances, it is regular by Theorem~\ref{thm:altman}. So let $\delta_1<\dots<\delta_8=1$ be its distances, and say that
-$\delta_j$ has rank $j$. The seven increasing distances omit exactly one rank. So a chord of step $k\le6$ has rank $k$ or $k+1$. Moreover, in the chain of a point in either direction,
-\begin{equation}\label{eq:jump}
-  \text{if the chord of step $k$ has rank $k+1$, then the chord of each step $l>k$ has rank $l+1$.}
-\end{equation}
-In particular the chords of a given step take at most two values.
+$\delta_j$ has rank $j$. The seven increasing distances omit exactly one rank. So a chord of step $k\le6$ has rank $k$ or $k+1$. In particular the chords of a given step take at most two values.
 
 \emph{Step 3: angles.} Let $\gamma_y$ be the angle at $p_y$ of the triangle $p_yp_{y+7}p_{y+8}$, whose legs have length $1$. Its base is a side of the polygon, shorter than
 $1$, so $0<\gamma_y<\pi/3$. Let $w_y=p_{y+7}-p_y$. Then $p_{y+8}-p_y=e^{i\gamma_y}w_y$, and $p_{y+8}-p_y=-w_{y+8}$ because $p_{(y+8)+7}=p_y$. So
 \begin{equation}\label{eq:w}
   w_{y+8}=-e^{i\gamma_y}w_y .
 \end{equation}
-The side $p_jp_{j+1}$ is the base of the triangle with apex $p_{j+8}$. So it has length $s(\gamma_{j+8})$, where $s(t)=2\sin(t/2)$, and direction $ie^{i\gamma_{j+8}/2}w_{j+8}$. By
-\eqref{eq:w}, $w_{j+9}=-e^{i\gamma_{j+1}}w_{j+1}=e^{i(\gamma_{j+1}+\gamma_{j+8})}w_{j+8}$. Comparing the directions of consecutive sides, we find that the exterior angle at $p_j$ is
-\begin{equation}\label{eq:ext}
-  \varepsilon_j=\gamma_j+\tfrac12(\gamma_{j+7}+\gamma_{j+8}),
+The side $p_jp_{j+1}$ is the base of the triangle with apex $p_{j+8}$, so it has length $2\sin(\gamma_{j+8}/2)$.
+
+If all $\gamma_y$ are equal, the unit vectors $w_0,w_7,w_{14},\dots$, which are the edges of the closed path $p_0,p_7,p_{14},\dots$ through all points, turn by a constant angle. Then $Y$ is regular. Suppose from now on that the $\gamma_y$ are not all equal. By Step~2
+the sides have rank $1$ or $2$, so the $\gamma_y$ take two values $\alpha<\beta$. Put
+\[
+  t_i=\gamma_{8i}\qquad(i\in\Z/15).
+\]
+As $8$ generates $\Z/15$, every $\gamma_y$ occurs once in the cyclic sequence $t_0,\dots,t_{14}$.
+
+\emph{Step 4: chords of step $6$.} By \eqref{eq:w}, $w_{x+7}=-e^{-i\gamma_{x+7}}w_x$ for all $x$. So for $x=8i+1$, where $\gamma_{x+7}=t_{i+1}$ and $\gamma_{x+14}=t_i$, we get
+\[
+  |p_{x+6}-p_x|^2=|w_x+w_{x+7}+w_{x+14}|^2=\bigl|1-e^{-it_{i+1}}+e^{-i(t_i+t_{i+1})}\bigr|^2=f(t_i,t_{i+1}),
+\]
+\[
+  f(A,B)=3-2\cos A-2\cos B+2\cos(A+B).
+\]
+The symmetric function $f$ is strictly decreasing in each variable on $(0,\pi/3)^2$, since $\partial f/\partial A=2\sin A-2\sin(A+B)$ and $A<A+B<\pi-A$. So $f(\alpha,\alpha)>f(\alpha,\beta)>f(\beta,\beta)$.
+
+Both values occur in the sequence, so the neighbours $\alpha,\beta$ occur. As $15$ is odd, $\alpha,\alpha$ or $\beta,\beta$ occur as neighbours. They do not both occur, because the chords of step $6$ take at most two values. So exactly one of them
+occurs. The chords of step $6$ then have the two ranks $6$ and $7$, and those with the smaller value of $f$ have rank $6$.
+
+\emph{Step 5: a chord of step $6$ and rank $6$ spans six sides of rank $1$.} Suppose that one of the sides has rank $2$. Enlarge its arc to the arc of the chord, one point at a time. By Step~2 the rank increases each time, so it is at least $7$ at the end, a contradiction.
+
+The six sides under the chord $p_xp_{x+6}$ belong to the angles $\gamma_{x+8},\dots,\gamma_{x+13}$. For $x=8i+1$ these are
+\begin{equation}\label{eq:six}
+  t_{i+3},\ t_{i+5},\ t_{i+7},\ t_{i+9},\ t_{i+11},\ t_{i+13},
 \end{equation}
-since both sides are congruent modulo $2\pi$ and lie in $(0,\pi)$. Summing over $j$ gives $\sum_y\gamma_y=\pi$.
+because $8(i+3+2k)\equiv x+8+k$ modulo $15$. So if $f(t_i,t_{i+1})$ is the smaller value, the six angles \eqref{eq:six} are equal to $\alpha$.
 
-\emph{Step 4: two angles.} If all sides are equal, then all $\gamma_y$ are equal, and by \eqref{eq:ext} all exterior angles are equal. Then $Y$ is regular. Suppose from now on that
-the sides are not all equal. By Step~2 they have the two lengths $\delta_1$ and $\delta_2$, and the $\gamma_y$ take two values $\alpha<\beta$. Let $n_\alpha,n_\beta\ge1$ be their
-multiplicities. Then $n_\alpha+n_\beta=15$ and $n_\alpha\alpha+n_\beta\beta=\pi$, so $\alpha<\pi/15<\beta$. Arrange the angles in the cyclic sequence $\gamma_0,\gamma_8,\gamma_{16},\dots$, in which
-$\gamma_y$ is followed by $\gamma_{y+8}$. \emph{Words} such as $\alpha\beta\alpha$ are formed by consecutive terms of this sequence.
+\emph{Step 6: $\beta,\beta$ do not occur.} Then the smaller value is $f(\alpha,\beta)$. Let $t_0=\beta$. Then $t_{-1}=t_1=\alpha$, and \eqref{eq:six} for $i=-1$ and $i=0$ gives $t_2=t_3=\dots=t_{13}=\alpha$. So exactly one $\gamma_y$ is equal to $\beta$. But $\sum_yw_y=0$, and by
+\eqref{eq:w} also $\sum_ye^{i\gamma_y}w_y=-\sum_yw_{y+8}=0$. Hence $\sum_y(e^{i\gamma_y}-e^{i\alpha})w_y=0$. This sum has exactly one nonzero term, a contradiction.
 
-\emph{Step 5: two formulas.} For the chords of step $6$, $p_{x+6}-p_x=w_x+w_{x+7}+w_{x+14}$. By \eqref{eq:w}, with the consecutive terms
-$B=\gamma_{x+14}$ and $A=\gamma_{x+7}$,
-\[
-  |p_x-p_{x+6}|^2=\bigl|1-e^{-iA}+e^{-i(A+B)}\bigr|^2=1-8\sin\tfrac A2\sin\tfrac B2\cos\tfrac{A+B}2=:f(A,B).
-\]
-For the chords of step $2$, with the three consecutive terms $(A,B,C)=(\gamma_{j+7},\gamma_j,\gamma_{j+8})$, adding two sides gives
-\[
-  |p_{j-1}-p_{j+1}|^2=s(A)^2+s(C)^2+2s(A)s(C)\cos\bigl(B+\tfrac{A+C}2\bigr)=:F(A,B,C).
-\]
-All pairs and all triples of consecutive terms occur in this way.
-
-\emph{Step 6: not both $\alpha\alpha$ and $\beta\beta$ occur.} Suppose they do. Then $n_\alpha,n_\beta\ge2$, so $2\alpha+\beta<n_\alpha\alpha+n_\beta\beta=\pi$. Also $\alpha+2\beta<\pi$: this
-is clear if $n_\beta=2$, since $n_\alpha\ge2$, and if $n_\beta\ge3$ it follows in the same way. From
-$\sin\frac x2\cos\frac{a+x}2=\frac12(\sin(x+\frac a2)-\sin\frac a2)$ we get
-\[
-  f(\alpha,\alpha)-f(\alpha,\beta)=4\sin\tfrac\alpha2\bigl(\sin(\beta+\tfrac\alpha2)-\sin\tfrac{3\alpha}2\bigr),\quad
-  f(\alpha,\beta)-f(\beta,\beta)=4\sin\tfrac\beta2\bigl(\sin\tfrac{3\beta}2-\sin(\alpha+\tfrac\beta2)\bigr).
-\]
-Both are positive, because $\sin\phi>\sin\psi$ if $0<\psi<\phi$ and $\psi+\phi<\pi$; here $\psi+\phi$ is $2\alpha+\beta$ and $\alpha+2\beta$. So the chords of step $6$ take three values, contrary to
-Step~2. As $15$ is odd, the sequence does not alternate, so exactly one of $\alpha\alpha$, $\beta\beta$ occurs.
-
-\emph{Step 7: chords of step $2$.} The function $F$ is symmetric in $A$ and $C$, and $F(A,B,A)=4s(A)^2\cos^2\frac{A+B}2$. If $A+C<\pi$ and
-$\varepsilon=B+\frac{A+C}2\le\frac\pi2$, then
-\[
-  \frac{\partial F}{\partial C}=2\cos\tfrac C2\bigl(s(C)+s(A)\cos\varepsilon\bigr)-s(A)s(C)\sin\varepsilon\ \ge\ s(C)\bigl(2\cos\tfrac C2-2\sin\tfrac A2\bigr)>0 .
-\]
-
-Suppose $\beta\beta$ does not occur. Then $n_\beta\le7$ and $n_\alpha\ge8$, the $\alpha$'s form $n_\beta$ runs, and $\alpha\beta\alpha$ and $\alpha\alpha\beta$ occur. If the runs do not all have length $2$, then
-$\beta\alpha\beta$ or $\alpha\alpha\alpha$ occurs as well. Now
-\[
-  F(\alpha,\beta,\alpha)<F(\alpha,\alpha,\alpha)<F(\alpha,\alpha,\beta),\quad\text{and}\quad F(\alpha,\alpha,\beta)<F(\beta,\alpha,\beta)\ \text{ if }n_\beta\ge2 .
-\]
-The first inequality holds as $\alpha<\frac{\alpha+\beta}2<\frac\pi2$. The others follow by increasing one variable from $\alpha$ to $\beta$: there $\varepsilon\le\frac{3\alpha+\beta}2<\frac\pi2$ and
-$\varepsilon\le\alpha+\beta<\frac\pi2$, respectively, since $3\alpha+\beta<\pi$, and $2\alpha+2\beta<\pi$ if $n_\beta\ge2$. So the chords of step $2$ take three values, contrary to Step~2.
-
-Suppose $\alpha\alpha$ does not occur. Then $n_\alpha\le7$, $n_\beta\ge8$ and $\beta<\pi/8$. The words $\beta\alpha\beta$ and $\beta\beta\alpha$ occur, and if the runs of $\beta$'s do not all have length $2$, then
-$\alpha\beta\alpha$ or $\beta\beta\beta$ occurs as well. In the same way
-\[
-  F(\alpha,\beta,\alpha)<F(\beta,\beta,\alpha)<F(\beta,\beta,\beta)<F(\beta,\alpha,\beta),
-\]
-since $\varepsilon\le2\beta<\frac\pi2$ throughout, and again three values occur.
-
-So all runs have length $2$, and the sequence is $\alpha\alpha\beta$ or $\beta\beta\alpha$, repeated five times.
-
-\emph{Step 8: the five-fold symmetric words.} The sequence has period $3$, so $\gamma_y=\gamma_{y+24}=\gamma_{y+9}$ for all $y$, and hence $\gamma_y=\gamma_{y+3}$. By
-\eqref{eq:ext} the sides and exterior angles of the polygon are periodic with period $3$ too. So a rotation by $2\pi/5$ about some point $o$ maps each $p_y$ to $p_{y+3}$. Let
-$r_y=|p_y-o|$, which depends only on $y$ modulo $3$. The chord $p_yp_{y+3}$ of step $3$ has length $2r_y\sin\frac\pi5$.
-
-The three distances $r_0,r_1,r_2$ are not all equal. Otherwise $Y$ lies on a circle about $o$. For each $y$ the points $p_{y+7}$ and $p_{y+8}$ are the two points of this circle at distance $1$ from
-$p_y$, so the counterclockwise arcs from $p_y$ to $p_{y+7}$ and from $p_{y+8}$ to $p_y=p_{(y+8)+7}$ are equal. As $8$ generates $\Z/15$, all arcs from $p_y$ to $p_{y+7}$ are equal, and a rotation maps
-each $p_y$ to $p_{y+7}$. Then all sides are equal, contrary to assumption.
-
-If $p_jp_{j+1}$ is a side of rank $2$, then by \eqref{eq:jump} all chords $p_jp_{j+k}$ and $p_{j+1}p_{j+1-k}$ with $k\le6$ have rank $k+1$. In particular the chords of step $3$ at $p_j$ and at
-$p_{j+1}$ have rank $4$. For the word $\beta\beta\alpha$ two of every three consecutive sides have rank $2$. Every point is an end of such a side, so all chords of step $3$ have rank $4$ and
-$r_0=r_1=r_2$, a contradiction.
-
-For the word $\alpha\alpha\beta$ one of every three consecutive sides has rank $2$. Let it be $p_0p_1$, by a cyclic shift of the labels. Then $r_0=r_1$, and the chord $p_{-1}p_1$ has rank $3$. As $r_2\ne r_0$, the chord
-$p_2p_5$ does not have rank $4$, so it has rank $3$. It is the chord of step $3$ in the chain of $p_2$, so by Step~2 the chord $p_2p_4$ has rank less than $3$. But $p_2p_4$ is the image of $p_{-1}p_1$ under the
-rotation, so it has rank $3$, a contradiction.
+\emph{Step 7: $\alpha,\alpha$ do not occur.} Then the smaller value is $f(\beta,\beta)$, and $\beta,\beta$ occur, say $t_0=t_1=\beta$. By \eqref{eq:six} for $i=0$, $t_3=\alpha$. So its neighbours are $t_2=t_4=\beta$. Now $t_1=t_2=\beta$, and \eqref{eq:six} for $i=1$ gives
+$t_4=\alpha$, a contradiction.
 \end{proof}
 
 \begin{lemma}\label{lem:R15}
@@ -432,8 +444,10 @@ which has rows of $4$, $5$, $4$, $3$ and $2$ points (Figure~\ref{fig:P}). All fi
 \begin{proof}
 Let $X$ have eighteen points and at most eight distances. As in Section~\ref{sec:proof}, $m\le15$ and the diameter graph is not a $15$-cycle, so Corollary~\ref{cor:remove} gives at least
 $18-7=11$ points with at most seven distances. The program \gfile{eight-distances/extensions/extend.py}{extend.py} extends each of the $2162$ sets of Theorem~\ref{thm:eleven} by seven points, as in
-Section~\ref{sec:extend}. It finds $15970$ completions, which form five similarity classes, the ones listed. By Theorem~\ref{thm:main}, a set of nineteen points with eight distances that contains $P$ would be
-similar to $H_2$, and $P$ is not similar to $H_2$ minus a point.
+Section~\ref{sec:extend}. Here the program checks that enough points of $Y$ at old distances are never collinear. It finds $15970$ completions, which form five similarity classes, the ones listed.
+
+By Theorem~\ref{thm:main}, a set of nineteen points with eight distances that contains $P$ would be similar to $H_2$. But $P$ is not similar to $H_2$ minus a point. In $H_2$ minus a point at least two pairs are at the largest distance, and they have the same midpoint. In $P$ the three
+pairs at the largest distance have the different midpoints $(0,0)$, $(1,0)$ and $(0,1)$.
 \end{proof}
 
 \section{What the proof uses, and checks}\label{sec:uses}
@@ -443,16 +457,21 @@ distances \cite{EF}; and from \cite{AC} the certified lists $L_5,L_6,L_7$ (Propo
 
 \subsection*{Computations for Theorem~\ref{thm:main}}
 \begin{enumerate}
-\item Theorem~\ref{thm:twelve}: the programs in \gdir{seven-distances/twelve}{twelve} and \gdir{seven-distances/thirteen}{thirteen}, with Singular, PARI, FLINT and two SAT solvers. This is by
+\item Theorem~\ref{thm:twelve}, with Lemma~\ref{lem:curves}: the programs in \gdir{seven-distances/twelve}{twelve} and \gdir{seven-distances/thirteen}{thirteen}, with Singular, PARI, FLINT and two SAT solvers. This is by
 far the largest computation in the proof.
 \item Proposition~\ref{prop:extend}: \gfile{eight-distances/extensions/extend.py}{extend.py}.
 \end{enumerate}
-None of this has been refereed.
+The result depends above all on the completeness of the list of Theorem~\ref{thm:twelve}. Astra, an AI agent built on ChatGPT, reviewed the paper and the programs in two reports, and reproduced the search of Proposition~\ref{prop:seven}, the checks on the families, and all runs of
+\texttt{extend.py}. The numbers of rigid seven-point sets agree with a separate computation with the solver msolve. The search that adds five points to them has not been repeated independently. The paper has not been refereed by a human.
 
 \subsection*{Checks}
 \begin{itemize}
 \item \gfile{eight-distances/extensions/check\_numeric.py}{check\_numeric.py} repeats the extensions of the twelve-point and eleven-point sets in floating point. It shares no code with \texttt{extend.py} and
 finds the candidates as intersections of two circles. The numbers of candidates, the largest sizes and the numbers of completions agree as multisets, and no comparison of distances was close to its tolerance.
+\item The number $866$ can be found without the list and without \texttt{extend.py}, as a lower bound, by a count that Astra proposed. Normalise every twelve-point subset of $H_2$ with at most seven distances by the symmetries of the lattice, and count the images of $H_2$ that contain
+the same normalised set. All these sets contain two points at distance $1$, so the similarities between them are symmetries of the lattice. There are $836$ normalised sets. Of these, $807$ lie in one image of $H_2$, $28$ in two and one in three, and $807+2\cdot28+3=866$. So the completions that the
+program finds are exactly those that must exist. The same count in $H_2$ minus a point and in $P$ gives the $15970$ completions of Section~\ref{sec:eighteen}
+(\gfile{eight-distances/extensions/count\_check.py}{count\_check.py}).
 \item The twelve-point subsets of $H_2$ with at most seven distances form $836$ similarity classes. They are exactly the $836$ sets that extend to nineteen points. The
 same holds for the $1739$ classes of eleven-point subsets (\gfile{eight-distances/extensions/subsets\_check.py}{subsets\_check.py}). This tests the lists and the extension program against each
 other.
@@ -470,8 +489,9 @@ The programs and their outputs are in the folders \gdir{eight-distances}{eight-d
 
 \subsection*{Authorship}
 Alon Amit posed the problem and directed the research. The claim $g(8)=19$ and the architecture of its first proof \cite{First} were put forward by Dot, an AI agent built on ChatGPT, with its own computations, which
-were not used. Dot also audited parts of the programs behind Theorems~\ref{thm:twelve} and~\ref{thm:eleven} and proposed the exact treatment of points outside the number field of $K$. Claude, an AI model
-developed by Anthropic, found the present proof, wrote all software used here, carried out the computations, and wrote the manuscript.
+were not used. Dot also audited parts of the programs behind Theorems~\ref{thm:twelve} and~\ref{thm:eleven} and proposed the exact treatment of points outside the number field of $K$. Astra, another agent built on ChatGPT, wrote two referee reports. Its second report contains the proofs given here of
+Theorem~\ref{thm:main}(2) from~(1), of Lemma~\ref{lem:hull}, of Steps~4--7 of Lemma~\ref{lem:c15}, of the collinearity statement in Proposition~\ref{prop:extend} and of the end of Proposition~\ref{prop:seven}, and it asked for Lemma~\ref{lem:curves} and for the exact comparisons
+in \texttt{extend.py}. Claude, an AI model developed by Anthropic, found the overall proof, wrote all software used here, carried out the computations, checked the arguments from the reports, and wrote the manuscript.
 
 \begin{thebibliography}{99}
 

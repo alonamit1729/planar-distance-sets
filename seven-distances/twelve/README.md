@@ -51,7 +51,8 @@ conditions, all of which hold for points in strictly convex position:
 * (C) any five or six points with at most six distances have a pattern in L5 or L6;
 * (D) every point is on a diameter (m = 12), or the diameters are exactly p_y p_(y+5) (the 11-cycle; Step 1 of the proof of Lemma 11, with 11 for 13).
 
-For the 11-cycle the formula has no solution. For m = 12 it has two solutions up to rotation and reflection. Solved with Singular, each has exactly one
+For the 11-cycle the formula has no solution. For m = 12 it has two solutions up to rotation and reflection. In both, the rank of a pair is the smaller sum of
+the side ranks along its two arcs (`arc_rule`), and this puts the points on a circle by a short geometric argument (*The largest planar eight-distance set*, Proposition 7). Solved with Singular, each has exactly one
 realisation with its order of lengths: the regular 14-gon minus two opposite vertices, and the regular 15-gon minus the vertices of an equilateral
 triangle. In these two sets every seven points do determine seven distances, so the main case cannot find them; they are added by hand.
 

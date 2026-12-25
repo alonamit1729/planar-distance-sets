@@ -1,0 +1,17 @@
+curves 61 smooth 61
+degree one, curves of degree 4 and 5 over Q: [True, True, True, True]  patterns 417, 715: [True, True]
+11 points: 59 curves over Q, special values 17448 + 13 at infinity, flexible 0, reductions 865794, none loses its degree
+12 points: 59 curves over Q, special values 17443 + 13 at infinity, flexible 0, reductions 848973, none loses its degree
+13 points: 59 curves over Q, special values 17437 + 13 at infinity, flexible 0, reductions 835728, none loses its degree
+eleven hexagon reductions 1008 none loses its degree
+twelve hexagon reductions 1008 none loses its degree
+thirteen hexagon reductions 1008 none loses its degree
+eleven 417 reductions 220 none loses its degree
+eleven 715 reductions 265 none loses its degree
+eleven r7 reductions 371 none loses its degree
+twelve 417 reductions 220 none loses its degree
+twelve 715 reductions 265 none loses its degree
+twelve r7 reductions 371 none loses its degree
+thirteen 417 reductions 220 none loses its degree
+thirteen 715 reductions 265 none loses its degree
+thirteen r7 reductions 371 none loses its degree

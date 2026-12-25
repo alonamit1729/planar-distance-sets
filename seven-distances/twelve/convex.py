@@ -138,6 +138,13 @@ def run(n):
     return left
 
 
+def arc_rule(n, c):
+    """The rank of every pair is the smaller of the two sums of side ranks along the boundary arcs between its points.  With side ranks 1 and 2
+    this puts the points on a circle (paper on eight distances, proof of Proposition 7), without the computation in realise()."""
+    M = dict(zip(combinations(range(n), 2), c)); s = [M[tuple(sorted((i, (i + 1) % n)))] for i in range(n)]
+    return set(s) == {1, 2} and all(r == min(sum(s[a:b]), sum(s) - sum(s[a:b])) for (a, b), r in M.items())
+
+
 def realise(n, c):
     """All planar realisations of a rank pattern: 3x3 Gram minors saturated by the nondegeneracy factors, minimal primes
     (Singular), then every tuple of real roots with the right order of lengths."""
@@ -185,6 +192,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 1: test(); sys.exit()
     assert run(11) == []
     for c in run(12):
+        assert arc_rule(12, c)
         print('sides', [c[k] for k in [list(combinations(range(12), 2)).index(tuple(sorted((i, (i + 1) % 12)))) for i in range(12)]], 'realisations:')
         for f, V in realise(12, c): print('  ', f, [round(x, 6) for x in V])
     for N in (14, 15): print('regular', N, [round((math.sin(math.pi * j / N) / math.sin(math.pi / N))**2, 6) for j in range(1, 8)])

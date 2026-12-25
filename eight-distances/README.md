@@ -11,12 +11,19 @@ triangular lattice. There are exactly five such sets with 18 points.
 | Paper | Here |
 |---|---|
 | Theorem 6 (the 972 twelve-point sets) | `../seven-distances/twelve`, `../seven-distances/thirteen`, `../seven-distances/six` |
-| Proposition 8 (extending them to 19 points) | `extensions/extend.py 12 19` → `extend-12-19.json`, `.log` |
-| Theorem 12 (18 points) | `extensions/extend.py 11 18` → `extend-11-18.json`, `.log`; `extensions/eighteen.py` |
+| Proposition 7 (the two exceptional sets) | `../seven-distances/twelve/convex.py` |
+| Lemma 8 (the 61 curves), and the modular shortcuts of Section 3.3 | `../seven-distances/thirteen/curves_check.py` → `curves_check.log` |
+| Proposition 9 (extending them to 19 points) | `extensions/extend.py 12 19` → `extend-12-19.json`, `.log` |
+| Theorem 13 (18 points) | `extensions/extend.py 11 18` → `extend-11-18.json`, `.log`; `extensions/eighteen.py` |
 | Section 8, second route | `extensions/extend.py 11 19` → `extend-11-19.json`, `.log` |
-| Section 8, checks | `extensions/check_numeric.py n N` (needs a checkout of `affinemess-website` next to this repository), `extensions/subsets_check.py n` |
+| Section 8, checks | `extensions/check_numeric.py n N` (needs a checkout of `affinemess-website` next to this repository), `extensions/subsets_check.py n`, `extensions/count_check.py` |
 
-`extend.py` needs `python-flint`, SymPy and `cypari2`; the three runs take 40 seconds, 100 seconds and 150 seconds on three or four cores.
+`extend.py` needs `python-flint`, SymPy and `cypari2`; the three runs take 40 seconds, 100 seconds and 160 seconds on three or four cores.
+All comparisons are exact: floating point only proposes which conjugate of an algebraic number is meant, and the proposal is certified. The ratios in
+`shapes` in the output files are rounded for reading; `exact_ratios` has the exact ones.
+
+ChatGPT Astra refereed the paper twice (December 2026). The second report led to shorter proofs of Lemmas 5 and 10, to Lemma 8, to the exact comparisons
+in `extend.py`, and to `count_check.py`. No result changed.
 
 # Fifteen, sixteen and seventeen points
 
