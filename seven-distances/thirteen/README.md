@@ -78,7 +78,9 @@ the field were compared as 50-digit decimals with a tolerance of 1e-9, and point
 All 60 patterns have curves of genus 0, 61 curves in all. 52 are conics with a rational point, three are lines, four are rational curves of
 degree 4 or 5, and two split into conics over Q(sqrt 5) (pattern 417) and over the cubic field of the regular heptagon (715). `params.py` and
 `number_field_families.py` parametrise them and check the parametrisation against the prime ideal. The curves are smooth, so a
-parametrisation misses at most the point at s = infinity, which is added when it is finite.
+parametrisation misses at most the point at s = infinity, which is added when it is finite. `curves_check.py` checks that they are smooth and that the
+parametrisations have degree one. It also checks that no polynomial loses its degree in the modular gcds of `sym.py` and `nf.py`, for 11, 12 and 13 points
+(`curves_check.log`), so that a constant gcd modulo the prime does exclude a common root.
 
 `sym.py` repeats the construction with s symbolic. It collects polynomials such that K(s0) can lie in a 13-point set only if s0 is a root of one of them
 (or K(s0) degenerates). Candidates valid for every s are combined depth first, and every combination that is incompatible for general s contributes its own

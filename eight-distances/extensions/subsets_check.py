@@ -22,10 +22,10 @@ for S in combinations(range(19), n):
     if m.bit_count() > 7 or S in seen:
         continue
     seen.update(tuple(sorted(g[i] for i in S)) for g in group)
-    mine.add(E.shape(E.fd.Configuration([(F(H2[i][0]), F(H2[i][1])) for i in S], F(1), F(1), F(1, 2))))
+    mine.add(E.exact_shape(E.fd.Configuration([(F(H2[i][0]), F(H2[i][1])) for i in S], F(1), F(1), F(1, 2))))
 res = json.load(open(os.path.join(E.HERE, f'extend-{n}-19.json')))['sets']
 C = E.cores(n)
 assert [r['set'] for r in res] == [name for name, _ in C]            # same order; names of lattice sets repeat, so go by position
 assert all(r['distances'] == len(c.distances()) for r, (_, c) in zip(res, C))
-theirs = {E.shape(c) for r, (_, c) in zip(res, C) if r['largest'] == 19}
+theirs = {E.exact_shape(c) for r, (_, c) in zip(res, C) if r['largest'] == 19}
 print(f'subsets of H2, {n} points, at most 7 distances, up to similarity:', len(mine), ' sets extending to 19:', len(theirs), ' the same:', mine == theirs)
