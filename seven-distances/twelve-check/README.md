@@ -17,7 +17,7 @@ very end, for the comparison.
 | no seven points with six distances | `convex.py`, `lift.py` | constraint problem, decided by OR-Tools CP-SAT; the solutions solved with msolve | SAT solvers and an argument by hand | 2 more sets |
 
 `./run.sh WORKDIR` runs everything in about 45 minutes on four cores. The logs are in `logs/`, and the final list is `final.txt`: a number
-without meaning, the ranks of the 66 distances in the order 01, 02, 12, 03, 13, 23, ..., and the squared distances divided by the smallest.
+without meaning, the ranks of the 66 distances in the order 01, 02, 12, 03, 13, 23, ..., and the squared distances divided by the smallest. The numbering of the points can differ from run to run, because the threads finish in a different order.
 
 ## Why the search is complete
 

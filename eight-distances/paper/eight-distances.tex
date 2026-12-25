@@ -470,10 +470,14 @@ far the largest computation in the proof.
 \item Proposition~\ref{prop:extend}: \gfile{eight-distances/extensions/extend.py}{extend.py}.
 \end{enumerate}
 The result depends above all on the completeness of the list of Theorem~\ref{thm:twelve}. Astra, an AI agent built on ChatGPT, reviewed the paper and the programs in two reports, and reproduced the search of Proposition~\ref{prop:seven}, the checks on the families, and all runs of
-\texttt{extend.py}. The numbers of rigid $7$-point sets agree with a separate computation with the solver msolve. The search that adds $5$ points to them has not been repeated independently. The paper has not been refereed by a human.
+\texttt{extend.py}. The numbers of rigid $7$-point sets agree with a separate computation with the solver msolve. The whole search for Theorem~\ref{thm:twelve} was
+repeated with separately written programs and other methods, and gives the same $972$ sets (see below). The paper has not been refereed by a human.
 
 \subsection*{Checks}
 \begin{itemize}
+\item The programs in \gdir{seven-distances/twelve-check}{twelve-check} find the sets of Theorem~\ref{thm:twelve} again. They generate the patterns of $7$ points with at most $6$ distances themselves, solve them with msolve and Macaulay2,
+find the added points as intersections of circles and bisectors in floating point, and treat the families by exhaustive search over $38$ finite fields, without parametrisations. The outcome is the same $4667$ patterns, $8038$ rigid sets and
+$972$ sets of $12$ points. The reduction to $7$ points (Proposition~\ref{prop:seven}) and the conditions for its two remaining cases are the same as here, and the search over finite fields is strong evidence but not a proof.
 \item \gfile{eight-distances/extensions/check\_numeric.py}{check\_numeric.py} repeats the extensions of the $12$-point and $11$-point sets in floating point. It shares no code with \texttt{extend.py} and
 finds the candidates as intersections of two circles. The numbers of candidates, the largest sizes and the numbers of completions agree as multisets, and no comparison of distances was close to its tolerance.
 \item The number $866$ can be found without the list and without \texttt{extend.py}, as a lower bound, by a count that Astra proposed. Normalise every $12$-point subset of $H_2$ with at most $7$ distances by the symmetries of the lattice, and count the images of $H_2$ that contain
