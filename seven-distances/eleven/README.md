@@ -26,7 +26,8 @@ them, from a search inside known point sets; the nine over Q(√6) and Q(√33) 
 
 This is a computer-assisted proof. It rests on the certified lists of patterns `../certificates/L5.json` to `L7.json`, on the solutions of the
 seven-point patterns in `../thirteen` (Singular), on PARI and FLINT, on SAT solvers (CaDiCaL, repeated with Glucose), and on the programs here, in
-`../twelve` and in `../thirteen`. It has not been checked by anyone else.
+`../twelve` and in `../thirteen`. Dot, a ChatGPT agent, audited parts of the shared program (`../thirteen/README.md`);
+nobody else has checked it.
 
 ## The reduction
 
@@ -84,8 +85,13 @@ On no curve do four candidates fit together for every value of the parameter ("f
 * The run also finds the sets with fewer distances: 64 with six and four with five, the exact counts of the table's cells (11,6) and (11,5).
 * A direct search by distances alone gives the same sets for each of the eight lists of integer squared distances above.
 * The regular 15-, 14- and 13-gon rows agree with the number of ways to choose 4, 3 and 3 vertices up to symmetry (56, 16, 14).
-* `hits11.py`: the only choices with candidates outside the field of K that the numerical test does not exclude are recomputed exactly over Q(√3). They
-  are the regular 12-gon with its centre, minus two points, and have six distances.
+* `hits11.py`: recomputes all choices with candidates outside the field of K, for all 4607 patterns, exactly or with certified intervals
+  (`../thirteen/certified_extensions.py`). The only ones that survive are over Q(√3): the regular 12-gon with its
+  centre, minus two points, which has six distances.
+* `python3 -m unittest test_certified_extensions`: tests of the exact arithmetic, the intervals, and the two cases that the first version of the program
+  treated without proof.
+* Dot, a ChatGPT agent, audited the steps with candidates outside the field of K and the reduction mod p, and proposed the exact arithmetic now used
+  (`../thirteen/README.md`).
 * The cases m = 11 and m = 9 were also run without fixing the diameter graph (m = 11) or without the simplification of the clauses (m = 9), with the same 4
   and 239 patterns.
 * `python3 convex.py test`: the formula accepts 2643 subsets of 9 to 11 vertices of the regular 11- to 15-gon, as it must.

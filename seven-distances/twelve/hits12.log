@@ -1,2 +1,2 @@
-pattern 0 candidates in Q(sqrt 3) 96 other irrational 31 | hits 384 different 6 exact over Q(sqrt 3) 6
-hits 384 distances: {6: 6} shapes 1 [6]
+pattern 0 exact choices {6: 6} shapes 1
+patterns 4607 exact choices {6: 6} shapes 1

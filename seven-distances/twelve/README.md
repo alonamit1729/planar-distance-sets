@@ -25,7 +25,8 @@ closed forms for all three.
 
 This is a computer-assisted proof. It rests on the certified lists of patterns `../certificates/L5.json` to `L7.json`, on the solutions of the
 seven-point patterns in `../thirteen` (Singular), on PARI and FLINT, on SAT solvers (CaDiCaL, repeated with Glucose), and on the programs here and
-in `../thirteen`. It has not been checked by anyone else.
+in `../thirteen`. Dot, a ChatGPT agent, audited parts of the shared program (`../thirteen/README.md`);
+nobody else has checked it.
 
 ## The reduction
 
@@ -76,8 +77,8 @@ On no curve do five candidates fit together for every value of the parameter ("f
 * Every 12-point subset of the 330 thirteen-point sets of `../thirteen` is found (941 sets, some with fewer than seven distances).
 * A direct search by distances alone gives the same sets for each of the six lists of integer squared distances above.
 * The run also finds the sets with fewer distances: 14 with six and one with five, as in the table's cells (12,6) and (12,5).
-* `hits12.py`: the only choices with candidates outside the field of K that the numerical test does not exclude are recomputed exactly over Q(√3). They are
-  the regular 12-gon with its centre, minus a vertex, which has six distances.
+* `hits12.py`: recomputes all choices with candidates outside the field of K, for all 4607 patterns, exactly or with certified intervals
+  (`../thirteen/certified_extensions.py`). The only ones that survive are over Q(√3): the regular 12-gon with its centre, minus a vertex, which has six distances.
 * `python3 convex.py test`: the conditions (A), (B), (C) hold for the regular 11- and 12-gon, all 12-point subsets of the regular 13-, 14- and 15-gon, and
   3000 random convex pieces of the triangular and square lattices.
 * The three new sets were rebuilt from closed forms, and their seven squared distances compared exactly with SymPy (`add12.py`, named above).
