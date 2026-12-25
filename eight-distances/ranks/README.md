@@ -28,8 +28,10 @@ All sets that contain 11 points with at most seven distances are in it (`extend.
 diameters, and those points have one of the patterns in `ranks-9` to `ranks-15`. The diameter graphs that four points cover are new: `search.py P cover4 m`. For
 m = 11 to 14 points on diameters they leave 16 patterns, and for m = 7 there are 3297 (113 up to symmetry and renumbering). Not done: m = 8, 9, 10 with a cover of four points, solving these patterns, and
 adding points to the patterns of `ranks-9` and `ranks-10` for 14 points. For m = 7
-the Gram ideals are hard: of the 72 patterns with eight ranks 4 were tried, and Singular decomposed none of them within four minutes. A better way may be
-the 7-point sets with at most six distances (`../../seven-distances/thirteen`), extended by seven points.
+all 113 patterns are solved in seconds each if all Gram minors are used and the Groebner basis comes before the saturation (`survey.py`, `survey-7.jsonl`): 30 have finitely
+many realisations, 82 have curves, one has none. None of the 68 curve components whose genus was computed (of 109) is rational, so the parametrisations used for 13 and 15 points
+do not apply. Adding points along such curves needs a new program. Another way may be the 7-point sets with at most six distances
+(`../../seven-distances/thirteen`), extended by seven points.
 
 ## Files
 
