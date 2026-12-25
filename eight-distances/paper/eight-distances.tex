@@ -117,11 +117,19 @@ For a finite set $X$ with largest distance $D$, the \emph{diameter graph} $G$ jo
 \leavevmode
 \begin{enumerate}
 \item Every endpoint is a vertex of $\conv X$; so $X_D$ is in strictly convex position.
-\item Any two edges of $G$ meet, at a common endpoint or at a point interior to both (Hopf and Pannwitz \cite{HP}).
+\item Any two edges of $G$ meet, at a common endpoint or at a point interior to both.
 \item $G$ has at most one cycle. If $G$ restricted to $X_D$ is not a single cycle through all $m$ points, $X_D$ contains
-$\lceil m/2\rceil$ points no two of which are at distance $D$. If it is a single cycle, $m$ is odd (\cite{W}).
+$\lceil m/2\rceil$ points no two of which are at distance $D$. If it is a single cycle, $m$ is odd.
 \end{enumerate}
 \end{lemma}
+\begin{proof}
+(1) If $|p-q|=D$, then $X$ lies in the closed disc of radius $D$ about $q$, and $p$ is on its boundary. So $p$ is not a convex combination of other points of $X$.
+
+(2) Let $pq$ and $rs$ be edges with four different endpoints. By (1) these are the vertices of a convex quadrilateral. If $pq$ and $rs$ do not cross, they are opposite sides of it. The sum of the
+diagonals is larger than the sum $2D$ of these sides, so one of the diagonals is longer than $D$, a contradiction.
+
+(3) is proved in \cite[Lemmas 3--5 and 9]{W}.
+\end{proof}
 
 \begin{corollary}\label{cor:remove}
 Let $|X|=N$. If $G$ restricted to $X_D$ is not a single cycle, $X$ contains at least $N-\lfloor m/2\rfloor$ points without the distance $D$.
@@ -452,7 +460,7 @@ pairs at the largest distance have the different midpoints $(0,0)$, $(1,0)$ and 
 
 \section{What the proof uses, and checks}\label{sec:uses}
 
-\subsection*{Published results} Theorem~\ref{thm:altman}; Lemmas 3--5 and 9 of \cite{W}, for Lemma~\ref{lem:diam}(3); the Hopf--Pannwitz lemma; the small values $g(2)=5$ and the $7$-point sets with $3$
+\subsection*{Published results} Theorem~\ref{thm:altman}; Lemmas 3--5 and 9 of \cite{W}, for Lemma~\ref{lem:diam}(3); the small values $g(2)=5$ and the $7$-point sets with $3$
 distances \cite{EF}; and from \cite{AC} the certified lists $L_5,L_6,L_7$ (Proposition~4) and the sets with at most $6$ distances (Theorem~28).
 
 \subsection*{Computations for Theorem~\ref{thm:main}}
@@ -512,9 +520,6 @@ Math.} \textbf{160} (1996), 115--125.
 
 \bibitem{F} P. Fishburn, Convex polygons with few intervertex distances, \emph{Comput. Geom.} \textbf{5}
 (1995), 65--93.
-
-\bibitem{HP} H. Hopf and E. Pannwitz, Aufgabe Nr.~167, \emph{Jahresber. Deutsch. Math.-Verein.}
-\textbf{43} (1934), 114.
 
 \bibitem{W} X. Wei, A proof of Erdős--Fishburn's conjecture for $g(6)=13$, \emph{Electron. J. Combin.}
 \textbf{19}(4) (2012), \#P38.
