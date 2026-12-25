@@ -39,6 +39,7 @@ elementary proof of the thirteen-cycle lemma.
 | `fourteen/` | the classification of fourteen-point sets with seven distances (84 sets, all rigid; Theorem 22 of the paper, not in the notebook): `fourteen.py`, the solutions of the 1565 eight-point patterns (`solutions8.json`), the 81 lattice sets (`result.json`), `extensions.py` (which of the 84 extend to 15 or 16 points: 77 / 5 / 2, the paragraph after the proof of Theorem 22) and the proof in `fourteen/README.md` |
 | `eleven/` | the classification of eleven-point sets with exactly seven distances (2094 sets, all rigid; not in the paper): proof in `eleven/README.md`, the sets in `eleven/result.json` |
 | `twelve/` | the classification of twelve-point sets with exactly seven distances (957 sets, all rigid; not in the paper): proof in `twelve/README.md`, the sets in `twelve/result.json` |
+| `twelve-check/` | an independent check of the twelve-point list with separate programs and other methods: the same 957 + 15 sets; `twelve-check/README.md` says what the two computations share |
 | `thirteen/` | the classification of thirteen-point sets with exactly seven distances (330 sets, all rigid; not in the paper): proof in `thirteen/README.md`, the sets in `thirteen/result.json`; `thirteen/feasibility/` has the timing study made before it |
 | `flint-check/` | the FLINT cross-check of the solutions of the 228 patterns (paper, section 4) |
 | `paper/` | the paper, `seven-distances.tex` and `.pdf` |

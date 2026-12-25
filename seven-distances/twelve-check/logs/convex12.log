@@ -1,0 +1,8 @@
+11322 order clauses
+solution: sides [1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1] 6 images
+  rank = smaller sum of side ranks along the boundary: True
+round 20: 599 forbidden patterns, 598905 clauses, 64 s
+solution: sides [1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1] 4 images
+  rank = smaller sum of side ranks along the boundary: True
+N=12: CaDiCaL finds 2 solutions up to symmetry; 23 rounds, 707 forbidden patterns, 698701 clauses, 83 s
+CP-SAT on the final formula (found solutions excluded): INFEASIBLE 10 s

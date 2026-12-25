@@ -1,0 +1,19 @@
+n=5: 922 patterns here, 922 published, same up to renumbering: True
+n=6: 20229 patterns here, 20229 published, same up to renumbering: True
+n=7: 4667 patterns here, 4667 published, same up to renumbering: True
+15 sets
+== final
+inputs 972, planar sets 972 ( 5 distances: 1 6 distances: 14 7 distances: 957 ), candidates 4159 (max 9), hits 972
+12-point sets with 5 distances: 1
+12-point sets with 6 distances: 14
+12-point sets with 7 distances: 957
+== published
+inputs 972, planar sets 972 ( 5 distances: 1 6 distances: 14 7 distances: 957 ), candidates 4159 (max 9), hits 972
+12-point sets with 5 distances: 1
+12-point sets with 6 distances: 14
+12-point sets with 7 distances: 957
+== union
+inputs 1944, planar sets 1944 ( 5 distances: 2 6 distances: 28 7 distances: 1914 ), candidates 8318 (max 9), hits 1944
+12-point sets with 5 distances: 1
+12-point sets with 6 distances: 14
+12-point sets with 7 distances: 957
