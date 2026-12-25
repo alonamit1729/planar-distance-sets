@@ -1,0 +1,3 @@
+11-point sets: 2162  largest set containing each: [(11, 6), (12, 21), (13, 31), (14, 23), (15, 31), (16, 110), (18, 201), (19, 1739)]
+completions to 16 points: 137326  with the eight ratios of H2: 125174  doubtful comparisons: 0
+agrees with extend.py on (candidates, largest, completions), as multisets: True

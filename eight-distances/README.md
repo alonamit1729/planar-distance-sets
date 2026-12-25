@@ -18,6 +18,11 @@ triangular lattice. There are exactly five such sets with 18 points.
 
 `extend.py` needs `python-flint`, SymPy and `cypari2`; the three runs take 40 seconds, 100 seconds and 150 seconds on three or four cores.
 
+# Fifteen, sixteen and seventeen points
+
+[`ranks/`](ranks): exactly 27 sets with 17 points and 137 with 16 points have eight distances (note
+[`ranks/smaller-sets.pdf`](ranks/smaller-sets.pdf)), and at least 572 with 15 points.
+
 # The first proof that g(8) = 19
 
 The rest of this folder belongs to the first version, *Planar eight-distance sets have at most nineteen points* (4 December 2026),

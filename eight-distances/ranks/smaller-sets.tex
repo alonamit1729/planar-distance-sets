@@ -1,0 +1,151 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\usepackage{xurl}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
+\newcommand{\gfile}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
+\newcommand{\gdir}[2]{\href{\repo/tree/main/#1}{\texttt{#2}}}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Planar eight-distance sets with sixteen and seventeen points}
+\author{Alon Amit}
+\author{Claude (Anthropic)}
+\date{25 December 2026}
+\begin{document}
+\begin{abstract}
+We determine all sets of sixteen and seventeen points in the plane with exactly eight distinct distances. Up to similarity there are $137$ and $27$ of them. All
+but three and one, respectively, are pieces of the triangular lattice. The proof is computer-assisted. It rests on the list of eleven-point sets with at most
+seven distances, which has not been refereed.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Write $R_n$ for the vertex set of a regular $n$-gon. By \cite{G8} a planar set with at most eight distances has at most $19$ points; there is one such set with $19$ points and there are
+five with $18$.
+
+\begin{theorem}[computer-assisted]\label{thm:17}
+Up to similarity there are exactly $27$ sets of seventeen points in the plane with eight distances, and none with fewer: $R_{17}$ and $26$ pieces of the triangular lattice with
+squared distances $1,3,4,7,9,12,13,16$.
+\end{theorem}
+
+\begin{theorem}[computer-assisted]\label{thm:16}
+Up to similarity there are exactly $137$ sets of sixteen points in the plane with eight distances:
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$127$ & pieces of the triangular lattice, squared distances $1,3,4,7,9,12,13,16$\\
+$6$ & pieces of the triangular lattice, squared distances $1,3,4,7,9,12,13,19$\\
+$1$ & piece of the triangular lattice, squared distances $1,3,4,7,9,12,13,21$\\
+$3$ & $R_{16}$, \ $R_{17}$ without a vertex, \ $R_{15}$ with its centre\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two more sixteen-point sets have seven distances \cite{G7}, and none has fewer.
+\end{theorem}
+
+The sets are listed in \gfile{eight-distances/ranks/sets-16.json}{sets-16.json} and \gfile{eight-distances/ranks/sets-17.json}{sets-17.json}.
+
+\section{The reduction}
+Let $X$ have $N\in\{16,17\}$ points and at most eight distances, let $D$ be the largest one, and let $X_D$ be the set of the $m$ points that are at distance $D$ from another point of $X$.
+The \emph{cover number} of a distance is the least number of points that meet all pairs at that distance.
+
+\begin{proposition}[computer-assisted]\label{prop:main}
+If some eleven points of $X$ have at most seven distances, $X$ is similar to one of the $26$ lattice pieces of Theorem~\ref{thm:17} if $N=17$. If $N=16$, it is one of the $134$ lattice pieces of
+Theorem~\ref{thm:16}, or $R_{15}$ with its centre, or one of the two sets with seven distances.
+\end{proposition}
+\begin{proof}
+There are $2162$ eleven-point sets with at most seven distances \cite{E11}. The program \gfile{eight-distances/extensions/extend.py}{extend.py} extends each of them to $N$ points in exact arithmetic,
+as in \cite[Sections 5 and 7]{G8}. It finds $60326$ completions for $N=17$ and $137326$ for $N=16$, in $26$ and $137$ similarity classes.
+\end{proof}
+
+From now on suppose that every eleven points of $X$ have eight distances. Removing the points that meet all pairs at one distance leaves a set without that distance. So:
+\begin{equation}\label{eq:cover}
+\text{every one of the eight distances has cover number at least } N-10 .
+\end{equation}
+
+\begin{lemma}\label{lem:hull}
+If $\conv X$ has at least sixteen vertices, $X$ is $R_{17}$, or $N=16$ and $X$ is $R_{16}$ or $R_{17}$ without a vertex.
+\end{lemma}
+\begin{proof}
+By the proof of \cite[Lemma~5]{G8}, $X$ consists of the vertices of its convex hull, and these form $R_{17}$, $R_{16}$ or $R_{17}$ without a vertex.
+\end{proof}
+
+So let $\conv X$ have at most fifteen vertices. The points of $X_D$ are vertices of $\conv X$ and any two pairs at distance $D$ meet \cite[Lemma~2]{G8}, so $m\le15$, and the diameter graph is one of finitely
+many graphs on the vertices of a convex $m$-gon. Those with cover number at least $6$, up to rotation and reflection, are listed by \gfile{eight-distances/thrackles.py}{thrackles.py}:
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$m$ & $11$ & $12$ & $13$ & $14$ & $15$\\
+\midrule
+cover number $6$ & $1$ & $45$ & $269$ & $1107$ & $3387$\\
+cover number at least $7$ & $0$ & $0$ & $1$ & $106$ & $783$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are none for $m\le10$, because a diameter graph with $m\le 10$ points has a cover of at most five. For $N=17$ only the second row is needed.
+
+Since $m\ge11$, the points of $X_D$ determine all eight distances. At most $N-m$ points of $X$ are outside $X_D$, so by \eqref{eq:cover} the pairs of $X_D$ at any given distance have cover number at least $m-10$.
+
+\section{The rank search}
+Number the points of $X_D$ in convex position $p_0,\dots,p_{m-1}$, and let the \emph{rank} of a pair be $r$ if its distance is the $r$-th smallest, $d_r$. The program
+\gfile{eight-distances/ranks/ranks.cpp}{ranks.cpp} finds all assignments of ranks that satisfy the following necessary conditions.
+\begin{itemize}
+\item[(B)] For $a,b\in X_D$, the perpendicular bisector of $ab$ meets each of the two boundary arcs from $a$ to $b$ once. So the sign of $|xa|-|xb|$ along the arc is $-\dots-$, then at most one $0$, then $+\dots+$.
+\item[(S)] Two points $c,d$ on the same side of a line $jk$ do not have $|jc|=|jd|$ and $|kc|=|kd|$.
+\item[(T)] The rank $8$ occurs exactly at the edges of the diameter graph, and the pairs of every rank have cover number at least $m-10$.
+\item[(G)] For four points the Gram determinant of three difference vectors vanishes. With $d_r^2=x_1+\dots+x_r$ this is a cubic equation in the gaps $x_1,\dots,x_8>0$. Factors whose
+coefficients all have the same sign are removed. No rational linear combination of the resulting cubics is nonzero with all coefficients $\ge0$.
+\end{itemize}
+The conditions (B), (S) and (G) are those of the first proof of $g(8)=19$ \cite{First}. There only the rows of an echelon form were tested for (G). Here all linear combinations are tested. A simplex
+tableau in floating point proposes a combination. The program then solves for its multipliers over $\mathbb Q$ and computes all its coefficients exactly, and it closes a branch only if the exact
+combination has the required signs. So rounding errors can make the search longer, but cannot make it wrong.
+
+\begin{proposition}[computer-assisted]\label{prop:ranks}
+Let $m\in\{11,\dots,15\}$ and let the diameter graph have cover number at least $6$. The rank patterns that satisfy \textup{(B), (S), (T), (G)} are, up to rotation and reflection, $0$, $30$, $34$, $18$ and $7$ patterns
+for $m=11,12,13,14,15$. Each of them is the pattern of an $m$-point subset of $R_{16}$ or $R_{17}$ with eight distances.
+\end{proposition}
+
+\begin{lemma}\label{lem:leaves}
+If $X_D$ has one of the patterns of Proposition~\ref{prop:ranks}, $X$ is contained in $R_{16}$ or $R_{17}$.
+\end{lemma}
+\begin{proof}
+Suppose that $j,c,d,k$ are in convex order, $|jc|=|kd|$ and $|kc|=|jd|$. Then $j,c,d,k$ form an isosceles trapezoid. They lie on one circle, and the arcs from $j$ to $c$ and from $d$ to $k$ are equal. In each pattern
+the circles obtained in this way have three points in common successively, so that $X_D$ lies on one circle, and the equations between arcs determine all arcs up to a factor, which is given by
+their sum $2\pi$. So $X_D$ is the subset of $R_{16}$ or $R_{17}$ with the same pattern. It has eight distances, so each point of $X\setminus X_D$ has only distances of $X_D$ to the points of $X_D$. The
+program computes all points with this property exactly, as in Proposition~\ref{prop:main}. They are the missing vertices of the polygon. All this is checked by
+\gfile{eight-distances/ranks/leaves.py}{leaves.py}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:17} and~\ref{thm:16}]
+If some eleven points of $X$ have at most seven distances, Proposition~\ref{prop:main} applies. Otherwise $X$ is a subset of $R_{16}$ or $R_{17}$ by Lemmas~\ref{lem:hull} and~\ref{lem:leaves} and
+Proposition~\ref{prop:ranks}. The subsets with $17$ and $16$ points are the ones listed. Conversely, all these sets have eight distances.
+\end{proof}
+
+\section{Checks}
+\begin{itemize}
+\item The separately written floating-point program \gfile{eight-distances/extensions/check\_numeric.py}{check\_numeric.py} agrees with \texttt{extend.py} for $N=16$ and $17$ on the numbers of candidates, the largest sizes and the
+numbers of completions.
+\item \texttt{extend.py} names a similarity class by the matrix of distance ranks and by ratios rounded to six decimals. The program \gfile{eight-distances/ranks/exact\_classes.py}{exact\_classes.py} checks in exact arithmetic that the ratios
+of every completion are the integers listed, or those of a regular polygon with its centre.
+\item A search by distances alone finds exactly the lattice pieces of Theorems~\ref{thm:17} and~\ref{thm:16} among the sets with their squared distances (\gfile{eight-distances/ranks/direct.py}{direct.py}).
+\item The patterns found for $m=11,\dots,15$, for all diameter graphs with cover number at least $5$, are exactly the patterns of the subsets of $R_{16}$ and $R_{17}$ that satisfy (T) (\gfile{eight-distances/ranks/control.py}{control.py}). So the search did not lose any of these known solutions.
+\item For $N=17$ the case of a diameter graph with cover number at least $7$ also follows from the first proof \cite{First}, whose programs are independent of \texttt{ranks.cpp}, for $m=13$ and $m=15$. For $m=14$ that proof leaves
+the case in which $X_D$ lies on a circle.
+\end{itemize}
+None of this has been refereed. The eleven-point list is by far the largest computation on which the result depends.
+
+\begin{thebibliography}{9}
+\bibitem{G7} A. Amit and Claude (Anthropic), The largest planar seven-distance sets, \url{https://hexagonmath.org/2610.00534}.
+\bibitem{G8} A. Amit and Claude (Anthropic), The largest planar eight-distance set, \gfile{eight-distances/paper/eight-distances.pdf}{eight-distances.pdf}.
+\bibitem{First} A. Amit and Claude (Anthropic), Planar eight-distance sets have at most nineteen points, \gfile{eight-distances/paper/first-proof.pdf}{first-proof.pdf}.
+\bibitem{E11} A. Amit and Claude (Anthropic), Eleven points, seven distances, \gdir{seven-distances/eleven}{seven-distances/eleven}.
+\end{thebibliography}
+\end{document}
