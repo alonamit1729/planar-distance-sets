@@ -10,3 +10,6 @@ m = 11: graphs by cover number {5: 98, 6: 1} tasks 1584
 m = 11: graphs by cover number {5: 98, 6: 1} tasks 1148
 m = 11: nodes 10486809, certificates 15258482, rejected 1, leaves by cover number {5: 93}, 1.45 core hours
 m = 10: graphs by cover number {5: 22} tasks 1408
+m = 10: nodes 21274370, certificates 54130627, rejected 3, leaves by cover number {5: 747}, 3.41 core hours
+m = 9: graphs by cover number {5: 1} tasks 64
+m = 9: nodes 1260698, certificates 9651520, rejected 0, leaves by cover number {5: 260}, 0.24 core hours

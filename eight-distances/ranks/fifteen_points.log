@@ -1,0 +1,81 @@
+m = 10: patterns 77 {'other': 6, 'piece of a polygon': 69, 'family circle': 1, 'family mirror': 1, 'family diagonal': 1}
+  piece (11, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)) ranks 5 realisations 5 fifteen-point sets 0 undecided 0 0.3 s
+  piece (15, (0, 1, 2, 3, 4, 7, 8, 9, 11, 12)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 0.9 s
+  other  ranks 6 realisations 4 fifteen-point sets 0 undecided 0 1.4 s
+  piece (15, (0, 1, 2, 3, 5, 7, 8, 9, 11, 12)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 0.9 s
+  piece (13, (0, 1, 2, 3, 5, 6, 7, 8, 10, 11)) ranks 6 realisations 6 fifteen-point sets 0 undecided 0 0.4 s
+  piece (15, (0, 1, 2, 4, 5, 7, 8, 10, 12, 13)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 0.9 s
+  piece (10, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)) ranks 5 realisations 2 fifteen-point sets 0 undecided 0 0.1 s
+  piece (15, (0, 1, 3, 4, 6, 7, 9, 10, 12, 13)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 1.0 s
+  piece (14, (0, 1, 2, 3, 4, 7, 8, 9, 10, 11)) ranks 7 realisations 3 fifteen-point sets 1 undecided 0 0.2 s
+  piece (12, (0, 1, 2, 3, 4, 6, 7, 8, 9, 10)) ranks 6 realisations 2 fifteen-point sets 0 undecided 0 0.1 s
+  piece (16, (0, 1, 2, 3, 4, 8, 9, 10, 11, 12)) ranks 8 realisations 4 fifteen-point sets 1 undecided 0 0.7 s
+  piece (13, (0, 1, 2, 3, 4, 6, 7, 8, 9, 10)) ranks 6 realisations 6 fifteen-point sets 0 undecided 0 0.4 s
+  piece (13, (0, 1, 2, 3, 4, 6, 7, 8, 10, 11)) ranks 6 realisations 6 fifteen-point sets 0 undecided 0 0.4 s
+  piece (17, (0, 1, 2, 3, 5, 8, 9, 10, 12, 13)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.5 s
+  piece (14, (0, 1, 2, 3, 5, 7, 8, 9, 10, 12)) ranks 7 realisations 3 fifteen-point sets 1 undecided 0 0.2 s
+  piece (14, (0, 1, 2, 4, 5, 7, 8, 9, 11, 12)) ranks 7 realisations 3 fifteen-point sets 1 undecided 0 0.2 s
+  piece (13, (0, 1, 2, 3, 4, 6, 7, 8, 9, 11)) ranks 6 realisations 6 fifteen-point sets 0 undecided 0 0.3 s
+  piece (17, (0, 1, 2, 3, 5, 8, 9, 11, 12, 13)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.6 s
+  piece (17, (0, 1, 2, 4, 5, 8, 10, 11, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.4 s
+  piece (15, (0, 1, 2, 3, 5, 7, 9, 10, 11, 12)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 1.0 s
+  piece (15, (0, 1, 2, 3, 5, 7, 8, 9, 11, 13)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 0.9 s
+  piece (13, (0, 1, 2, 3, 5, 6, 7, 9, 10, 11)) ranks 6 realisations 6 fifteen-point sets 0 undecided 0 0.4 s
+  piece (15, (0, 1, 2, 4, 5, 7, 8, 9, 11, 13)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 1.0 s
+  piece (15, (0, 1, 2, 4, 5, 7, 8, 10, 11, 12)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 1.0 s
+  piece (15, (0, 1, 2, 4, 5, 7, 9, 10, 11, 13)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 0.7 s
+  piece (15, (0, 1, 2, 4, 5, 7, 8, 10, 11, 13)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 1.0 s
+  piece (16, (0, 1, 2, 3, 5, 8, 9, 10, 11, 13)) ranks 8 realisations 4 fifteen-point sets 1 undecided 0 0.6 s
+  piece (16, (0, 1, 2, 4, 5, 8, 9, 10, 12, 13)) ranks 8 realisations 4 fifteen-point sets 1 undecided 0 0.7 s
+  piece (15, (0, 1, 2, 3, 5, 7, 8, 10, 11, 13)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 1.0 s
+  piece (15, (0, 1, 2, 3, 4, 7, 8, 9, 10, 11)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 0.9 s
+  piece (15, (0, 1, 2, 3, 5, 7, 8, 9, 10, 12)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 1.0 s
+  piece (15, (0, 1, 2, 3, 4, 7, 8, 9, 10, 12)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 0.9 s
+  piece (17, (0, 1, 2, 4, 6, 8, 9, 11, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.8 s
+  piece (17, (0, 1, 2, 4, 5, 8, 9, 11, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.7 s
+  piece (16, (0, 1, 3, 4, 6, 8, 9, 11, 12, 14)) ranks 8 realisations 4 fifteen-point sets 1 undecided 0 0.7 s
+  piece (17, (0, 1, 2, 3, 4, 8, 9, 10, 12, 13)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.6 s
+  piece (16, (0, 1, 2, 4, 6, 8, 9, 10, 12, 14)) ranks 8 realisations 4 fifteen-point sets 1 undecided 0 0.7 s
+  piece (17, (0, 1, 2, 5, 6, 8, 9, 11, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.6 s
+  piece (17, (0, 1, 3, 4, 6, 8, 9, 11, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.2 s
+  piece (17, (0, 1, 3, 5, 6, 8, 10, 11, 13, 15)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.7 s
+  other  ranks 8 realisations 6 fifteen-point sets 0 undecided 0 2.3 s
+  piece (17, (0, 1, 2, 3, 5, 8, 9, 10, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 8.8 s
+  piece (17, (0, 1, 2, 3, 6, 8, 9, 10, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 11.2 s
+  piece (17, (0, 1, 2, 4, 6, 8, 9, 10, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.6 s
+  piece (15, (0, 1, 2, 3, 5, 7, 8, 10, 11, 12)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 1.0 s
+  piece (17, (0, 1, 2, 4, 5, 8, 9, 10, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 11.6 s
+  piece (17, (0, 1, 2, 4, 5, 8, 9, 11, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.3 s
+  piece (17, (0, 1, 2, 3, 4, 8, 9, 10, 11, 13)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.4 s
+  piece (17, (0, 1, 3, 4, 6, 8, 9, 11, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.0 s
+  piece (17, (0, 1, 2, 4, 6, 8, 10, 11, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.4 s
+  piece (17, (0, 1, 2, 4, 6, 8, 9, 11, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 11.3 s
+  piece (17, (0, 1, 3, 4, 6, 8, 9, 11, 13, 15)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.8 s
+  piece (17, (0, 1, 2, 4, 6, 8, 9, 11, 13, 15)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.2 s
+  piece (17, (0, 1, 3, 4, 6, 8, 9, 12, 13, 15)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.5 s
+  piece (17, (0, 1, 3, 4, 6, 8, 10, 11, 13, 15)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 8.8 s
+  piece (17, (0, 1, 3, 4, 6, 8, 10, 11, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.4 s
+  other  ranks 8 realisations 6 fifteen-point sets 0 undecided 0 2.1 s
+  piece (15, (0, 1, 2, 4, 5, 7, 8, 9, 11, 12)) ranks 7 realisations 4 fifteen-point sets 2 undecided 0 0.9 s
+  piece (17, (0, 1, 2, 3, 6, 8, 9, 11, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 8.0 s
+  piece (17, (0, 1, 2, 3, 5, 8, 9, 11, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.7 s
+  piece (17, (0, 1, 2, 3, 5, 8, 9, 10, 11, 13)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.1 s
+  piece (17, (0, 1, 2, 3, 5, 8, 9, 10, 11, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.4 s
+  piece (17, (0, 1, 2, 4, 5, 8, 10, 11, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.1 s
+  other  ranks 8 realisations 6 fifteen-point sets 0 undecided 0 2.3 s
+  piece (17, (0, 1, 2, 4, 6, 8, 9, 11, 12, 15)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.9 s
+  piece (17, (0, 1, 2, 4, 5, 8, 9, 11, 12, 13)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.3 s
+  other  ranks 8 realisations 4 fifteen-point sets 0 undecided 0 1.4 s
+  piece (17, (0, 1, 2, 4, 5, 8, 9, 10, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.6 s
+  piece (17, (0, 1, 2, 4, 6, 8, 10, 11, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.0 s
+  piece (17, (0, 1, 2, 3, 5, 8, 10, 11, 12, 13)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 10.0 s
+  piece (17, (0, 1, 2, 3, 5, 8, 10, 11, 12, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.7 s
+  piece (17, (0, 1, 2, 4, 6, 8, 9, 10, 13, 14)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 11.7 s
+  piece (17, (0, 1, 2, 3, 4, 8, 9, 10, 11, 12)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.9 s
+  piece (17, (0, 1, 2, 4, 5, 8, 9, 10, 12, 13)) ranks 8 realisations 8 fifteen-point sets 8 undecided 0 9.6 s
+  other  ranks 8 realisations 8 fifteen-point sets 8 undecided 0 40.0 s
+fifteen-point sets: 12 {'regular 14-gon with its centre': 1, 'regular 15-gon with its centre minus 1': 1, 'regular 17-gon minus 2': 8, 'regular 16-gon minus 1': 1, 'regular 15-gon': 1}
+
+real	2m25.304s
+user	7m55.295s
+sys	0m2.815s

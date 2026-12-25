@@ -1,0 +1,16 @@
+m = 9: patterns 9 pieces of polygons [(9, (0, 1, 2, 3, 4, 5, 6, 7, 8))]
+regular 9-gon: (candidates, with at most four new distances, largest number that can be added): (91, 91, 3)
+ranks 6, primes of dimension [0, 0]
+    isolated realisations 4, fifteen-point sets 0, undecided 0, 2 s
+ranks 6, primes of dimension [0]
+    isolated realisations 2, fifteen-point sets 0, undecided 0, 2 s
+ranks 8, primes of dimension [0, 0]
+    isolated realisations 2, fifteen-point sets 0, undecided 0, 4 s
+ranks 7, primes of dimension [1]
+    curve: {'generic': 0, 'igeneric': 0, 'ys': 37, 'irr': 0, 'flexible': 0}, special values 285, infinity None, realisations 894
+    isolated realisations 0, fifteen-point sets 0, undecided 0, 112 s
+ranks 7, primes of dimension [1]
+    curve: {'generic': 0, 'igeneric': 0, 'ys': 37, 'irr': 0, 'flexible': 0}, special values 172, infinity None, realisations 522
+    isolated realisations 0, fifteen-point sets 0, undecided 0, 44 s
+ranks 8, primes of dimension [0]
+    isolated realisations 8, fifteen-point sets 0, undecided 0, 5 s
