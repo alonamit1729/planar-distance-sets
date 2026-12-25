@@ -1,17 +1,32 @@
-# (19, 8) proof: planar eight-distance sets have at most nineteen points
+# Eight distances: the largest planar set has nineteen points and is unique
 
-Software and data for the paper *Planar eight-distance sets have at most nineteen points* by Alon Amit and
-Claude (Anthropic): every set of twenty points in the plane determines at least nine distinct distances, and
-the hexagon H₂ of nineteen triangular-lattice points has eight, so g(8) = 19.
+Software and data for the paper *The largest planar eight-distance set* by Alon Amit and Claude (Anthropic): a planar set with at most
+eight distinct distances has at most 19 points, and the only one with 19, up to similarity, is the hexagon H₂ of side 2 in the
+triangular lattice. There are exactly five such sets with 18 points.
 
 - Paper: [`paper/eight-distances.pdf`](paper/eight-distances.pdf) (source `paper/eight-distances.tex`).
-- It builds on the seven-distance paper and its code in [`../seven-distances`](../seven-distances): the 84
-  fourteen-point seven-distance sets come from `../seven-distances/fourteen`, and `partA.py` imports
-  `fewdist.py` and `fourteen.py` from there, so keep the two folders side by side.
+- It extends the complete lists of 12-point and 11-point sets with at most seven distances in
+  [`../seven-distances/twelve`](../seven-distances/twelve) and [`../seven-distances/eleven`](../seven-distances/eleven). Keep the two folders side by side.
+
+| Paper | Here |
+|---|---|
+| Theorem 6 (the 972 twelve-point sets) | `../seven-distances/twelve`, `../seven-distances/thirteen`, `../seven-distances/six` |
+| Proposition 8 (extending them to 19 points) | `extensions/extend.py 12 19` → `extend-12-19.json`, `.log` |
+| Theorem 12 (18 points) | `extensions/extend.py 11 18` → `extend-11-18.json`, `.log`; `extensions/eighteen.py` |
+| Section 8, second route | `extensions/extend.py 11 19` → `extend-11-19.json`, `.log` |
+| Section 8, checks | `extensions/check_numeric.py n N` (needs a checkout of `affinemess-website` next to this repository), `extensions/subsets_check.py n` |
+
+`extend.py` needs `python-flint`, SymPy and `cypari2`; the three runs take 40 seconds, 100 seconds and 150 seconds on three or four cores.
+
+# The first proof that g(8) = 19
+
+The rest of this folder belongs to the first version, *Planar eight-distance sets have at most nineteen points* (4 December 2026),
+[`paper/first-proof.pdf`](paper/first-proof.pdf). It proves the bound in another way, without the lists of 11 and 12 points, and remains as an
+independent check. It uses the 84 fourteen-point seven-distance sets of `../seven-distances/fourteen`.
 
 ## Layout
 
-| Paper | Here |
+| First proof | Here |
 |---|---|
 | Proposition 9 (extending the 84 fourteen-point sets) | `partA.py` → `partA.json` |
 | Proposition 11 (diameter graphs) | `thrackles.py` → `graphs13.json`, `graphs14.json`, `graphs15.json` |

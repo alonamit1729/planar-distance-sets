@@ -4,11 +4,11 @@
 \usepackage{booktabs}
 \usepackage{tikz}
 \definecolor{linkblue}{RGB}{0,90,220}
-\usepackage[colorlinks,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
 \usepackage{xurl}
 
 % Links into the repository of code and data. \reporef is the git ref they point to: main while
-% drafting; set it to the tag of a posted version (g7-v1, g8-v1, ...) when that version is posted.
+% drafting; set it to the tag of a posted version when that version is posted.
 \newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
 \newcommand{\reporef}{main}
 \newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
@@ -21,65 +21,47 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
-\newcommand{\C}{\mathbb{C}}
 \newcommand{\conv}{\operatorname{conv}}
-\newcommand{\Nm}{\operatorname{N}}
 
-\title{Planar eight-distance sets have at most nineteen points}
-
+\title{The largest planar eight-distance set}
 \author{Alon Amit}
 \author{Claude (Anthropic)}
-
-\date{4 December 2026}
+\date{25 December 2026}
 
 \begin{document}
 
 \begin{abstract}
-Let $g(k)$ be the largest number of points in the plane that determine at most $k$ distinct distances.
-We prove $g(8)=19$: every set of twenty points in the plane determines at least nine distinct distances,
-and the nineteen points of the triangular lattice within hexagonal distance $2$ of a point determine
-eight. The proof is computer-assisted. Along the way we classify the fourteen-point sets with at most
-seven distances (there are $84$), and we prove that thirteen points whose diameter graph is a $13$-cycle
-and which determine at most eight distances form a regular $13$-gon; the latter is certified by interval
-arithmetic together with an exact analysis of the degenerate corners of its parameter domain. The
-computations were re-run in a fresh environment, and most of them were also carried out by separately
-written programs.
+We prove that a set of points in the plane with at most eight distinct distances has at most nineteen points, and
+that the only such set with nineteen points, up to similarity, is the hexagon of side $2$ in the triangular lattice. The
+proof is computer-assisted. Points that meet all pairs at the largest distance can be removed so that at least twelve points with
+at most seven distances remain. We determine all $972$ sets of that kind and extend each of them in exact arithmetic. One
+diameter graph, the $15$-cycle, needs a separate argument, which is elementary. The same method gives the
+five eighteen-point sets with eight distances.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-For a finite set $X\subset\R^2$ let $\Delta(X)$ be the set of distances $|x-y|$ between distinct points of
+For a finite set $X\subset\R^2$ let $\Delta(X)$ be the set of distances between distinct points of
 $X$, and let $g(k)=\max\{|X| : |\Delta(X)|\le k\}$. Erdős and Fishburn \cite{EF} determined
-$g(1),\dots,g(5)=3,5,7,9,12$, and Wei \cite{W} proved $g(6)=13$. In \cite{AC} we proved $g(7)=16$ (first
-shown in \cite{AA}) and that there are
+$g(1),\dots,g(5)=3,5,7,9,12$, and Wei \cite{W} proved $g(6)=13$. In \cite{AC} we proved $g(7)=16$ and that there are
 \href{https://affinemess.com/fixed-distances.html\#n16d7}{exactly two sixteen-point sets} with seven
 distances, both pieces of the triangular lattice. Erdős and Fishburn conjectured that for $k\ge7$ the
-maximum $k$-distance sets are similar to subsets of the triangular lattice. Bao and Yu \cite{BY}
-determined, for $7\le k\le34$, the largest $k$-distance subsets of the triangular lattice that use the $k$
-smallest lattice distances. An interactive table of the known planar sets with $n$ points and exactly $d$
-distances, for small $n$ and $d$, is online \cite{FD}.
+maximum $k$-distance sets are similar to subsets of the triangular lattice.
 
-We view points in the plane as complex numbers. Put $\omega=e^{i\pi/3}$ and write $(a,b)$ for the lattice point
-$a+b\omega$, whose squared length is $a^2+ab+b^2$. Let
+Put $\omega=e^{i\pi/3}$ and write $(a,b)$ for the lattice point $a+b\omega$, whose squared length is $a^2+ab+b^2$. Let
 \[
   H_2=\{(a,b)\in\Z^2 : \max(|a|,|b|,|a+b|)\le2\},
 \]
-the hexagon of side $2$ in the triangular lattice. It has $19$ points; its difference set is the hexagon of
-side $4$, so its squared distances are the squared lengths of the nonzero vectors in that hexagon,
-\[
-  1,\ 3,\ 4,\ 7,\ 9,\ 12,\ 13,\ 16,
-\]
-eight values (Figure~\ref{fig:H2}). So $g(8)\ge19$.
+the hexagon of side $2$ in the triangular lattice (Figure~\ref{fig:H2}). It has $19$ points, and its squared distances are the
+eight numbers $1,3,4,7,9,12,13,16$.
 
 \begin{figure}[ht]
 \centering
@@ -88,7 +70,6 @@ eight values (Figure~\ref{fig:H2}). So $g(8)\ge19$.
     \pgfmathsetmacro{\x}{\a+0.5*\b}\pgfmathsetmacro{\y}{0.8660254*\b}
     \pgfmathparse{abs(\x)<3.3 && abs(\y)<2.7 ? 1 : 0}
     \ifnum\pgfmathresult=1 \fill[gray!45] (\x,\y) circle (1pt);\fi}
-  % segments at the shortest distance: the unit steps (1,0), (0,1), (-1,1) inside H_2
   \foreach \a in {-2,...,2} \foreach \b in {-2,...,2} {
     \foreach \da/\db in {1/0,0/1,-1/1} {
       \pgfmathtruncatemacro{\c}{\a+\da}\pgfmathtruncatemacro{\d}{\b+\db}
@@ -99,59 +80,60 @@ eight values (Figure~\ref{fig:H2}). So $g(8)\ge19$.
     \pgfmathparse{abs(\a+\b)<=2 ? 1 : 0}
     \ifnum\pgfmathresult=1 \fill (\a+0.5*\b, 0.8660254*\b) circle (3.2pt);\fi}
 \end{tikzpicture}
-\caption{The nineteen-point set $H_2$, with squared distances $1$, $3$, $4$, $7$, $9$, $12$, $13$, $16$. Segments join the
-pairs at the shortest distance. Grey dots are other points of the triangular lattice.}\label{fig:H2}
+\caption{The set $H_2$. Segments join the pairs at the shortest distance. Grey dots are other points of the triangular
+lattice.}\label{fig:H2}
 \end{figure}
 
 \begin{theorem}\label{thm:main}
-Every set of twenty points in the plane determines at least nine distinct distances. Hence $g(8)=19$.
+\begin{enumerate}
+\item Every set of nineteen points in the plane with at most eight distances is similar to $H_2$.
+\item Every set of twenty points in the plane has at least nine distances. Hence $g(8)=19$.
+\end{enumerate}
 \end{theorem}
 
-We expect, but do not prove, that every nineteen-point set with at most eight distances is similar to
-$H_2$; an exhaustive search over subsets of the triangular lattice with squared diameter at most $25$
-finds no other, and Remark~\ref{rem:19} proves it when the diameter graph has a
-cover by five points.
+Part (2) follows from part (1) by a short argument.
 
-\subsection*{Outline}
-Let $X$ be a set of twenty points with at most eight distances and diameter $D$, and let $G_D$ be its
-diameter graph. If some set $C$ of at most six points meets every diameter, then $X\setminus C$ has
-fourteen points and at most seven distances. In Section~\ref{sec:14} we list all such fourteen-point sets
-(Theorem~\ref{thm:14}), and in Section~\ref{sec:partA} we show that none of them extends to twenty points
-with one more distance. Otherwise the diameter graph needs at least seven points to cover it. Its
-vertices are in convex position and its edges pairwise meet, so it is one of finitely many graphs on
-$m\le15$ points (Section~\ref{sec:graphs}). For $m=14,15$, an exhaustive search over the order relations
-among the distances of the endpoints, combined with exact polynomial identities expressing that the points
-lie in a plane, rules out every graph except configurations with all endpoints on one circle, which are
-handled directly (Sections~\ref{sec:ranks} and~\ref{sec:circle}). If the graph contains a $13$-cycle (in
-particular if $m=13$), the thirteen-cycle lemma for eight distances (Section~\ref{sec:c13}) makes its vertices
-a regular $13$-gon, which extends only to fourteen points.
+\begin{proof}[Proof of (2) from (1)]
+Suppose $X$ has twenty points and at most eight distances. By (1) we may assume $X=H_2\cup\{y\}$ with $y\notin H_2$, and
+$X'=(H_2\setminus\{0\})\cup\{y\}$ is similar to $H_2$. All eight distances of $H_2$ occur in $H_2\setminus\{0\}$, so they are the
+distances of $X$ and of $X'$, and $X'$ is congruent to $H_2$. In $H_2$ exactly three pairs are at the largest distance $4$, the
+opposite corners, and their common midpoint belongs to the set. The three pairs of opposite corners of $H_2$ are in $X'$, so they are its three
+pairs at distance $4$, and their midpoint $0$ belongs to $X'$. So $y=0\in H_2$, a contradiction.
+\end{proof}
 
-The overall strategy is that of Erdős and Fishburn and of Wei, and the decomposition into a short vertex
-cover and the endpoint analysis was first proposed, with its own computations, by Dot, an agent built on
-ChatGPT (see the Authorship paragraph). All the computations reported here were written and run
-independently of Dot's.
+\subsection*{Outline of the proof of (1)}
+Let $X$ have nineteen points and eight distances, and let $G$ be the graph of the pairs at the largest distance. Its edges pairwise
+meet, and it has at most one cycle. So a set of at most seven points meets all its edges, unless $G$ is a $15$-cycle
+(Section~\ref{sec:prelim}). In the first case the other twelve points have at most seven distances. We determine all such sets
+(Section~\ref{sec:twelve}) and extend each of them by seven points; only $H_2$ arises (Section~\ref{sec:extend}). In the second
+case fifteen points of $X$ form a regular $15$-gon (Section~\ref{sec:c15}), and such a set $X$ has at most sixteen points.
+Section~\ref{sec:proof} puts the pieces together, Section~\ref{sec:eighteen} treats eighteen points, and Section~\ref{sec:uses} lists what
+the proof relies on.
 
 \section{Preliminaries}\label{sec:prelim}
 
-\subsection{Diameter graphs}
-For a finite set $X$ with diameter $D$, the diameter graph $G_D$ joins two points at distance $D$; $X_D$ is the
-set of its non-isolated vertices and $m=|X_D|$.
+For a finite set $X$ with largest distance $D$, the \emph{diameter graph} $G$ joins two points at distance $D$. The
+\emph{endpoints} are its non-isolated vertices. We write $X_D$ for the set of endpoints and $m=|X_D|$.
 
 \begin{lemma}[{\cite[Lemma~8]{AC}}]\label{lem:diam}
 \leavevmode
 \begin{enumerate}
-\item Every point of $X_D$ is a vertex of $\conv X$; so $X_D$ is in strictly convex position.
-\item Any two edges of $G_D$ meet, at a common endpoint or at a point interior to both (Hopf and
-  Pannwitz \cite{HP}).
-\item $G_D$ has at most one cycle (\cite[Lemma~8(3)]{AC}, from \cite{W}).
+\item Every endpoint is a vertex of $\conv X$; so $X_D$ is in strictly convex position.
+\item Any two edges of $G$ meet, at a common endpoint or at a point interior to both (Hopf and Pannwitz \cite{HP}).
+\item $G$ has at most one cycle. If $G$ restricted to $X_D$ is not a single cycle through all $m$ points, $X_D$ contains
+$\lceil m/2\rceil$ points no two of which are at distance $D$. If it is a single cycle, $m$ is odd (\cite{W}).
 \end{enumerate}
 \end{lemma}
 
-So, numbering $X_D$ in cyclic order around its convex hull, the edges of $G_D$ are chords of a convex
-$m$-gon that pairwise share an endpoint or cross. If $C\subseteq X$ meets every edge of $G_D$ (a \emph{cover}),
-then $X\setminus C$ contains no pair at distance $D$.
+\begin{corollary}\label{cor:remove}
+Let $|X|=N$. If $G$ restricted to $X_D$ is not a single cycle, $X$ contains at least $N-\lfloor m/2\rfloor$ points without the distance $D$.
+If it is a single cycle, $X$ contains at least $N-\frac{m+1}2$ such points.
+\end{corollary}
+\begin{proof}
+Take the points of $X$ that are not endpoints, together with the points of Lemma~\ref{lem:diam}(3), or with
+every other point of the cycle, which gives $\frac{m-1}2$ points.
+\end{proof}
 
-\subsection{Convex polygons}
 \begin{theorem}[Altman \cite{A}; Fishburn \cite{F}]\label{thm:altman}
 The vertices of a convex polygon with $h$ vertices determine at least $\lfloor h/2\rfloor$ distances. If they
 determine exactly $\lfloor h/2\rfloor$, the polygon is regular when $h$ is odd, and is regular or a regular
@@ -159,566 +141,351 @@ $(h+1)$-gon with one vertex removed when $h\ge8$ is even.
 \end{theorem}
 
 \begin{lemma}\label{lem:hull}
-Let $X$ be a finite set with at most eight distances whose convex hull has $h\ge16$ vertices. Then
-$|X|\le17$.
+Let $X$ be a finite set with at most eight distances whose convex hull has $h\ge16$ vertices. Then $|X|\le17$.
 \end{lemma}
 
 \begin{proof}
-This is the argument of \cite[Lemma~10]{AC}. By Theorem~\ref{thm:altman}, $h\le17$, the vertices
+By Theorem~\ref{thm:altman}, $h\le17$, the vertices
 determine exactly eight distances, the distances of $X$, and they form a regular $17$-gon, a regular
 $16$-gon, or a regular $17$-gon with one vertex $v_0$ removed. Scale so that the circumradius is $1$ and the
-centre is $0$. A point $q$ of $X$ that is not a vertex lies in the closed polygon (possibly on an edge), so $r=|q|<1$. It is not the
+centre is $0$. Let $q$ be a point of $X$ that is not a vertex. It lies in the closed polygon, so $r=|q|<1$. It is not the
 centre, since a chord $2\sin(\pi j/n)$ equals the radius only if $n=6j$, and $n\in\{16,17\}$. So every circle
 about $q$ meets the circumcircle in at most two points, and each distance from $q$ to the vertices occurs
 at most twice. If $h=17$, $q$ sees at least nine distances. If $h=16$, the sixteen distances from $q$ take each
 of the eight distances of $X$ exactly twice, so $\sum_v|q-v|^2=2S$, where $S=\sum_{j=1}^8 4\sin^2(\pi j/n)$ is
 $18$ for $n=16$ and $17$ for $n=17$. For the regular $16$-gon, $\sum_v|q-v|^2=16(1+r^2)$, which gives
 $r^2=5/4$. For the regular $17$-gon minus $v_0$, $\sum_v|q-v|^2=16(1+r^2)+2\,q\cdot v_0$, which gives
-$8r^2+q\cdot v_0=9$, while $8r^2+q\cdot v_0\le 8r^2+r<9$. So $X$ consists of the $h\le17$ vertices.
+$8r^2+q\cdot v_0=9$, while $8r^2+q\cdot v_0\le 8r^2+r<9$. So $X$ consists of its $h\le17$ vertices.
 \end{proof}
 
-\subsection{Candidate points}
-\begin{lemma}\label{lem:cand}
-Let $Y$ be a finite set of $n$ points, $\Pi$ its set of squared distances, and $y\notin Y$ a point whose
-squared distances to $Y$ include at most $b$ values outside $\Pi$, where $n-1>2b$. Then either $y$ lies on
-two circles $|y-u|^2=\rho$, $|y-v|^2=\sigma$ with $u\ne v$ in $Y$ and $\rho,\sigma\in\Pi$, or $y$ is the
-circumcentre of three non-collinear points of $Y$.
-\end{lemma}
+\section{Twelve points with at most seven distances}\label{sec:twelve}
 
-\begin{proof}
-If some value occurs three times, $y$ is the circumcentre of three points of $Y$ on a circle, which are not
-collinear. Otherwise at most $2b<n-1$ of the distances are new, so at least two are old.
-\end{proof}
+Write $R_m$ for the vertex set of a regular $m$-gon.
 
-\subsection{An arithmetic lemma}
-The following observation, which appears in the survey \cite{Comp} of the shared research project, gives
-an independent check of part of Section~\ref{sec:partA}.
-
-\begin{lemma}\label{lem:prop}
-Let $K=\Q(\omega)$, and let $S\subset K$ be a non-collinear set of $n$ points whose squared distances are
-rational, with $q$ distinct distances and at most $\mu$ points on any line. If $X\supseteq S$ determines at
-most $k$ distances and $n>\mu+2(k-q)$, then $X\subset K$.
-\end{lemma}
-
-\begin{proof}
-Let $p\in X\setminus K$. If $p$ had rational squared distances to three non-collinear points
-$u,v,w\in S$, subtracting $|p-u|^2$ from $|p-v|^2$ and from $|p-w|^2$ would give two independent linear
-equations for the real and imaginary parts of $p$ with coefficients in $\Q$ and $\Q\sqrt3$; writing
-$p=x+iy$, they determine $x\in\Q$ and $y\in\Q\sqrt3$, so $p\in K$. Hence the points of $S$ at rational
-squared distance from $p$ lie on a line, and there are at most $\mu$ of them. No circle about $p$ passes
-through three points of $S$, since their circumcentre lies in $K$. So the at least $n-\mu$ irrational
-squared distances from $p$ to $S$ take at least $(n-\mu)/2>k-q$ values, none of them a distance of $S$: too
-many.
-\end{proof}
-
-\section{Fourteen points with seven distances}\label{sec:14}
-
-This is \cite[Theorem~22]{AC}, proved in Section~9 there; we recall the statement and the outline of the
-proof.
-
-\begin{theorem}\label{thm:14}
-Up to similarity there are exactly \href{https://affinemess.com/fixed-distances.html\#n14d7}{$84$
-fourteen-point planar sets} with at most seven distances: the regular
-$14$-gon $R_{14}$; the regular $15$-gon minus a vertex, $R_{15}-v$; the regular $13$-gon with its centre,
-$R_{13}+c$; and $81$ subsets of the triangular lattice, which are all the fourteen-point lattice sets with
-squared distances in $\{1,3,4,7,9,12,13\}$. All $84$ have exactly seven distances.
+\begin{theorem}[computer-assisted]\label{thm:twelve}
+Up to similarity there are exactly \href{https://affinemess.com/fixed-distances.html\#n12d7}{$957$ sets} of twelve points in the plane with seven
+distances, $14$ with six, one with five, and none with fewer.
 \end{theorem}
 
-\begin{proof}[Outline of the proof {\cite[Section~9]{AC}} (computer-assisted)]
-Let $X$ have fourteen points and at most seven distances, $h$ hull vertices. If $h\ge14$, then by
-\cite[Lemma~10]{AC} $X$ is $R_{14}$ or $R_{15}-v$. Otherwise $m\le13$. If $G_D$ restricted to $X_D$ is not a
-single cycle, it has an independent set of size $\lceil m/2\rceil$ (\cite[Lemma~8(3)]{AC}, from
-\cite{W}), and this set together with $X\setminus X_D$ is a set of at least eight points with at most six
-distances. If it is a single cycle of odd length $m\le11$, every other vertex gives such a set of
-$14-(m+1)/2\ge8$ points. If it is a $13$-cycle, its vertices form a regular $13$-gon by the thirteen-cycle
-lemma \cite[Lemma~11]{AC}, which has six distances. So $X$ contains eight points with at most six
-distances \cite[Lemma~23]{AC}.
+The sets with at most six distances are \cite[Theorem~28]{AC}. Of the $957$ sets, $917$ are pieces of the triangular lattice, one is a
+piece of the square lattice, $32$ are subsets of $R_{14}$, $R_{15}$ or $R_{13}$ with its centre, and $7$ have irrational ratios of squared distances in
+$\Q(\sqrt3)$, $\Q(\sqrt6)$ or $\Q(\sqrt{33})$. The full list is in \gfile{seven-distances/twelve/result.json}{twelve/result.json}. The proof has three steps.
 
-The distance pattern (edge colouring of $K_8$ by distance) of such an eight-point set is one of the $1565$
-patterns of the list $L_8$, which is certified complete in \cite[Propositions~4 and~5]{AC}. Solving them
-exactly, $1551$ patterns have finitely many solutions, giving $2171$ real point sets, and $14$ have a
-one-parameter family of solutions whose Gröbner basis consists of linear equations and one conic, which is
-parametrised rationally \cite[Proposition~24]{AC}. Every eight-point set $K$ is then extended by six points with at most $7-|\Delta(K)|$ new
-distances: candidate points come from circumcentres, from old distances to anchor triples, and, when the
-points at old distances are collinear, from perpendicular bisectors; the irrational points of the last kind
-are compared exactly as elements $a+hb$ of a quadratic extension, and a few by certified interval
-arithmetic that never discards an unresolved case. For the families everything is done over $\Q(s)$, and
-the finitely many special parameter values are treated exactly in their number fields. The extensions give
-$82$ sets: the $81$ lattice sets and $R_{13}+c$ \cite[Propositions~25 and~26]{AC}. Details are in
-\cite[Section~9]{AC}.
+\subsection{Seven points with six distances}
+\begin{proposition}[computer-assisted]\label{prop:seven}
+Let $Y$ be a set of twelve points with at most seven distances. Then $Y$ contains seven points, not all on a line, with at most six
+distances, or $Y$ is $R_{14}$ minus two opposite vertices, or $Y$ is $R_{15}$ minus the vertices of an equilateral triangle.
+\end{proposition}
+
+\begin{proof}
+Let $m$ be the number of endpoints of diameters of $Y$. By Corollary~\ref{cor:remove}, $Y$ contains a set $A$ without its largest distance, so with at most
+six distances, and $|A|\ge12-\lfloor m/2\rfloor\ge7$ if $m\le11$ and the diameter graph is not a single cycle, and $|A|\ge12-\frac{m+1}2\ge7$ if it is a single
+cycle with $m\le9$. If $|A|\ge8$, then $A$ is not collinear, since $n$ collinear points have at least $n-1$ distances. If $|A|=7$,
+then $m\ge9$ and $A$ contains at least four endpoints, which are in strictly convex position. So $A$ contains the seven points.
+
+There remain $m=12$, and $m=11$ with a diameter graph that is an $11$-cycle. The endpoints are $n=12$ or $n=11$ points
+$p_0,\dots,p_{n-1}$ in strictly convex position. Suppose that any seven of them have seven distances. Give each pair the rank
+$1,\dots,7$ of its distance. Then:
+\begin{itemize}
+\item[(A)] if $x,w_1,w_2,y$ are in convex order and $|xw_2|\le|yw_2|$, then $|xw_1|<|yw_1|$, since the perpendicular bisector of $xy$ crosses the arc
+from $x$ to $y$ once;
+\item[(B)] in a convex quadrilateral the sum of the diagonals exceeds the sum of two opposite sides, so the diagonals are not both at most
+these sides, in either order;
+\item[(C)] any five or six points with at most six distances have a distance pattern in the lists $L_5$, $L_6$ of \cite[Proposition~4]{AC};
+\item[(D)] every point is on a diameter ($n=12$), or the diameters are exactly the pairs $p_yp_{y+5}$ ($n=11$), and any seven points see all seven
+ranks.
+\end{itemize}
+The program \gfile{seven-distances/twelve/convex.py}{twelve/convex.py} writes these conditions as a propositional formula and lists its solutions with a SAT
+solver. For $n=11$ there are none. For $n=12$ there are two up to rotation and reflection. Their Gram equations, solved with Singular, have one realisation each with
+the given order of distances, and these are the two exceptional sets. A second SAT solver confirms that no other solutions exist.
 \end{proof}
 
-\begin{remark}
-Independently of the extension search, an enumeration of the fourteen-point subsets of the triangular
-lattice with all squared distances in $\{1,3,4,7,9,12,13\}$, by a clique search through the lattice points of
-squared length at most $13$, gives exactly $81$ sets up to translation, rotation and reflection, the same
-$81$ as \cite[Proposition~26]{AC} (program \gfile{eight-distances/independent/lattice14.py}{lattice14.py}, five seconds).
-\end{remark}
+\subsection{The seven-point sets}
+By \cite[Proposition~4]{AC}, whose proof consists of certificates, the distance pattern of seven points with at most six distances is one of the
+$4667$ patterns of the list $L_7$. For each pattern the squared distances satisfy the vanishing of all $3\times3$ minors of the Gram
+matrix. We computed the minimal primes of these ideals with Singular, after saturating by the conditions that the distances are different and nonzero.
+For $4607$ patterns there are finitely many solutions, which give $8038$ planar sets. The other $60$ patterns have curves of solutions, $61$ in
+all. All the curves are rational. We parametrised each of them and checked the parametrisation against its ideal.
 
-\section{Extending a fourteen-point set}\label{sec:partA}
+\subsection{Adding five points}\label{sec:five}
+Let $K$ be one of the seven-point sets. It has at least three distances because $g(2)=5$, so $b=7-|\Delta(K)|\in\{1,2,3,4\}$. The five points that complete $K$ create at most $b$ new
+distances altogether. Let $y$ be one of them and let $S$ be the set of points of $K$ whose distance from $y$ belongs to $\Delta(K)$. If three points of $K$ are at the
+same distance from $y$, then $y$ is their circumcentre. Otherwise each distance from $y$ occurs at most twice, so $7-|S|\le2b$, at least $7-|S|-b$ new
+distances occur exactly twice, and for each of these $y$ lies on the perpendicular bisector of a pair of points of $K$.
+\begin{enumerate}
+\item If $S$ contains three non-collinear points, the distances to them determine $y$ by linear equations.
+\item If $S$ is collinear with at least two points, then either two of the bisectors meet in $y$, or $y$ is the intersection of the
+single bisector with a line perpendicular to the line of $S$, or $y$ is on a known perpendicular to that line at a known distance. This is the case analysis
+of \cite[Section~9]{AC}.
+\item If $|S|=1$, then $b\ge3$ and at least $6-b\ge2$ bisectors contain $y$. Either two of them meet in $y$, or they all coincide, and $y$ is on their
+common line and on a known circle about the point of $S$.
+\item If $S=\emptyset$, then $b=4$ and $K$ has three distances, so $K$ is $R_7$ or $R_6$ with its centre \cite{EF}. If no two bisectors meet in $y$, then $y$ is on the common bisector of three
+pairs of $K$, and $K\cup\{y\}$ already has seven distances. These sets form one-parameter families, to which four more points are added
+without any new distance.
+\end{enumerate}
+So for each rigid $K$ there are finitely many candidates $y$, and all choices of five are tested by a depth-first search.
 
-\begin{proposition}[computer-assisted]\label{prop:partA}
-Let $Y$ be one of the $84$ sets of Theorem~\ref{thm:14}, and let $X\supseteq Y$ determine at most eight
-distances. Then $|X|\le19$. More precisely, the largest such $X$ has the following size:
+The search runs modulo a $62$-bit prime at which the number field of $K$ has a root. Reduction is a ring homomorphism, so a choice with too many distances
+modulo the prime has too many distances. What survives is recomputed exactly. Coordinates that lie in a quadratic extension of the field are treated exactly if $K$ is rational, and
+otherwise by certified interval arithmetic, in which a choice is discarded only if the intervals force too many distances. No choice was left undecided.
+
+For the families the same construction is carried out with the parameter $s$ as an indeterminate. It yields finitely many polynomials in $s$ such that $K(s_0)$ can lie in
+a twelve-point set only if $s_0$ is a root of one of them. In particular no five candidates fit together for all $s$. Then $K(s_0)$ is extended as above at each root.
+
+The result is the list of Theorem~\ref{thm:twelve}, without the two exceptional sets of Proposition~\ref{prop:seven}. The programs are in
+\gdir{seven-distances/twelve}{seven-distances/twelve} and \gdir{seven-distances/thirteen}{seven-distances/thirteen}, and take about $40$ minutes on four cores once the patterns are solved (about an hour). The
+README files there give the details of the arithmetic and further checks.
+
+\section{Extending the twelve-point sets}\label{sec:extend}
+
+\begin{proposition}[computer-assisted]\label{prop:extend}
+Let $Y$ be a set of twelve points with at most seven distances, and let $X\supseteq Y$ be a set of nineteen points with at most eight distances. Then
+$X$ is similar to $H_2$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:twelve} there are $972$ sets $Y$ to consider. Let $q\in\{5,6,7\}$ be the number of distances of $Y$ and $b=8-q$. The points of $X\setminus Y$ together create at most
+$b$ new distances. Let $y\in X\setminus Y$. If three of its distances to $Y$ are equal, $y$ is the circumcentre of three points of $Y$. Otherwise at least $12-2b\ge6$ of its
+twelve distances belong to $\Delta(Y)$. No $12-2b$ points of $Y$ are collinear; the program checks this. So three
+non-collinear points of $Y$ are at distances in $\Delta(Y)$ from $y$, and these determine $y$ by two linear equations. For each $Y$ the program
+\gfile{eight-distances/extensions/extend.py}{extend.py} computes all points obtained in this way, in exact arithmetic in the number field of $Y$, and
+keeps those with at most $b$ new distances. There are at most $19$ for each $Y$. Then it lists all sets of seven of them that create at most $b$ new
+distances altogether. There are $866$, from $836$ sets $Y$. In each case $Y$ and the seven points have the ratios of distances of $H_2$ and, up to
+relabelling, its matrix of distances. The whole computation takes $40$ seconds on four cores.
+\end{proof}
+
+The sizes of the largest sets with at most eight distances that contain $Y$ are as follows.
 \begin{center}
-\begin{tabular}{@{}lc@{}}
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
-$Y$ & largest $|X|$\\
+largest $|X|$ & $12$ & $13$ & $14$ & $15$ & $16$ & $18$ & $19$\\
 \midrule
-$77$ of the lattice sets & $19$\\
-the other $4$ lattice sets & $18$\\
-$R_{15}-v$ & $16$ \ ($R_{15}$ and its centre)\\
-$R_{14}$ & $15$ \ ($R_{14}$ and its centre)\\
-$R_{13}+c$ & $14$\\
+number of sets $Y$ & $5$ & $5$ & $8$ & $10$ & $26$ & $82$ & $836$\\
 \bottomrule
 \end{tabular}
 \end{center}
-\end{proposition}
 
-\begin{proof}
-$Y$ has seven distances, so a point of $X\setminus Y$ has at most one new squared distance to $Y$, and all
-of $X\setminus Y$ together introduce at most one new value $\nu$. By Lemma~\ref{lem:cand} with $n=14$, $b=1$,
-every such point is an intersection of two circles about points of $Y$ with old squared radii, or a
-circumcentre of three points of $Y$. For each $Y$ the program \gfile{eight-distances/partA.py}{partA.py} computes these candidates in
-exact arithmetic (in the number field of $Y$), keeps those with at most one new value, and for each possible
-new value $\nu$ (or none) finds the largest set of candidates whose mutual squared distances are old or $\nu$,
-by an exhaustive clique search. The table lists the results.
-\end{proof}
+\section{Fifteen points with a cyclic diameter graph}\label{sec:c15}
 
-\subsection*{An independent check}
-For the $81$ lattice sets the result was recomputed by a different method (\gfile{eight-distances/independent/lattice14.py}{lattice14.py}). Each of
-them has at most four points on a line, so Lemma~\ref{lem:prop} with $n=14$, $q=7$, $k=8$ applies:
-$X\subset\Q(\omega)$. A point $p$ of $X\setminus Y$ either is a circumcentre of three points of $Y$, or has old,
-hence integer, squared distances to at least $12$ points of $Y$. In the second case, for any two such
-points $a,a'$,
-\[
-  2\langle p,a-a'\rangle=|a|^2-|a'|^2-|p-a|^2+|p-a'|^2\in\Z,
-\]
-so $p$ lies in the dual, for the form $2\langle\cdot,\cdot\rangle$, of the lattice spanned by the differences of
-these points. For every twelve of the fourteen points this lattice is all of $\Z[\omega]$, whose dual is
-contained in $\tfrac13\Z[\omega]$; so the second kind of candidate is found by testing every point of
-$\tfrac13\Z[\omega]$ within squared distance $13$ of $Y$. The candidate counts and the largest extensions agree
-with \gfile{eight-distances/partA.py}{partA.py} set by set. For $R_{14}$, $R_{15}-v$ and $R_{13}+c$ a candidate $q$ other than the centre
-sees each value at most twice on the vertices, so at least five pairs of vertices are equidistant from it,
-which puts $q$ on an axis of the regular polygon; a scan of the axes in $60$-digit arithmetic
-(\gfile{eight-distances/independent/polygons14.py}{polygons14.py}) finds the same candidates (the centre; the centre and the missing vertex; none).
+For thirteen points and seven distances the following lemma is \cite[Lemma~11]{AC}. The proof there carries over, except for two words with a
+five-fold symmetry, which need the new Step~8.
 
-\section{The diameter graph}\label{sec:graphs}
-
-From now on $X$ is a set of twenty points with at most eight distances. Since $g(7)=16$ \cite{AC}, it has
-exactly eight, $d_1<\dots<d_8=D$.
-
-\begin{lemma}\label{lem:nocover}
-If $G_D$ has a cover with at most six points, then $|X|\le19$.
+\begin{lemma}\label{lem:c15}
+Let $Y$ be a set of fifteen points in the plane with at most eight distances whose diameter graph is a cycle through all fifteen points. Then
+$Y$ is the vertex set of a regular $15$-gon.
 \end{lemma}
 
 \begin{proof}
-Removing the cover leaves at least fourteen points without the distance $D$, hence with at most seven
-distances. Any fourteen of them form one of the $84$ sets of Theorem~\ref{thm:14}, and $X$ contains it, so
-$|X|\le19$ by Proposition~\ref{prop:partA}.
-\end{proof}
+Scale so that the diameter is $1$. By Lemma~\ref{lem:diam}(1), $Y$ is in strictly convex position. Label its points $p_0,\dots,p_{14}$ counterclockwise, with indices
+modulo $15$.
 
-So assume every cover of $G_D$ has at least seven points. By Lemma~\ref{lem:hull}, $\conv X$ has at most
-fifteen vertices, so $m\le15$.
+\emph{Step 1: the diameters.} Let $\{p_x,p_y\}$ be a diameter. Without $p_x$ and $p_y$ the cycle is a path through the other thirteen points, and each of its edges
+crosses the segment $p_xp_y$ by Lemma~\ref{lem:diam}(2). So the path alternates between the two sides of the line $p_xp_y$, which contain seven and six of its points.
+Hence $y-x\equiv\pm7$, and $p_y$ is joined exactly to $p_{y+7}$ and $p_{y+8}$.
 
-\begin{proposition}[computer-assisted]\label{prop:graphs}
-Up to rotation and reflection, the sets of chords of a convex $m$-gon that pairwise meet, cover all $m$
-vertices, and admit no cover by six vertices are: none for $m\le12$; for $m=13$ only the $13$-cycle
-$\{i,i+6\}$; $106$ for $m=14$; $783$ for $m=15$.
-\end{proposition}
+\emph{Step 2: chains.} For every $y$ and $1\le k\le6$ we have $|p_y-p_{y+k}|<|p_y-p_{y+k+1}|$. Indeed, $p_{y+k+8}$ is at distance $1$ from $p_{y+k}$ and from
+$p_{y+k+1}$, so it lies on the perpendicular bisector $\ell$ of this side of the polygon. The vertices $p_{y+k+9},\dots,p_{y+k+15}=p_{y+k}$ lie strictly on
+the side of $\ell$ that contains $p_{y+k}$, and $p_y$ is one of them, as $9\le15-k\le14$. By symmetry the same holds for the distances $|p_y-p_{y-k}|$.
 
-The graphs were enumerated by two independent programs, \gfile{eight-distances/thrackles.py}{thrackles.py} and \gfile{eight-distances/independent/graphs.py}{graphs.py}, which
-also agree on the total numbers of pairwise meeting covering chord sets, counted without identifying
-rotations and reflections ($232$, $569$, $1384$, $3353$, $8108$, $19589$, $47308$, $114229$, $275792$ for
-$m=7,\dots,15$). Every such graph has at most one cycle, as it must by Lemma~\ref{lem:diam}(3). Among the $106$ graphs
-with $m=14$, one contains a $13$-cycle; among the $783$ with $m=15$, seven contain a $13$-cycle and one is
-the $15$-cycle $\{i,i+7\}$. The graphs containing a $13$-cycle are disposed of by Corollary~\ref{cor:c13}.
-
-\section{The rank search for fourteen and fifteen endpoints}\label{sec:ranks}
-
-Let $m\in\{14,15\}$ and number the endpoints $p_0,\dots,p_{m-1}$ in cyclic order. Each pair $\{p_i,p_j\}$
-gets its \emph{rank} $r_{ij}\in\{1,\dots,8\}$, with $|p_i-p_j|=d_{r_{ij}}$; so $r_{ij}=8$ exactly on the edges of
-$G_D$. Write the squared distances as $d_r^2=x_1+\dots+x_r$ with gaps $x_1,\dots,x_8>0$. The following
-conditions are necessary.
-
-\begin{enumerate}
-\item[(B)] \emph{Bisectors.} For a pair $\{a,b\}$, the perpendicular bisector of $p_ap_b$ passes through the
-  midpoint of $p_ap_b$, an interior point of the polygon or of one of its sides, and separates $p_a$ from
-  $p_b$. So it meets each of the two boundary arcs from $p_a$ to $p_b$ exactly once (possibly at a vertex,
-  but not along a side, whose line does not separate $p_a$ from $p_b$). Along each arc, from $p_a$ to $p_b$, the sign
-  of $|p_x-p_a|-|p_x-p_b|$, that is of $r_{xa}-r_{xb}$, is therefore $-,\dots,-$, then at most one $0$, then
-  $+,\dots,+$.
-\item[(S)] \emph{Same side.} Let $p_c,p_d$ be distinct points strictly inside one arc between $p_j$ and $p_k$;
-  they lie on the same side of the line $p_jp_k$. If $r_{jc}=r_{jd}$ and $r_{kc}=r_{kd}$, both are the
-  intersection of the same two circles on the same side, so $p_c=p_d$: impossible. If $r_{jc}=r_{kd}$ and
-  $r_{kc}=r_{jd}$, the triangles $p_jp_kp_c$ and $p_kp_jp_d$ are congruent; as $p_c,p_d$ are on the same side,
-  $p_d$ is the mirror image of $p_c$ in the perpendicular bisector of $p_jp_k$, so $p_j,p_k,p_d,p_c$ form an
-  isosceles trapezoid and are concyclic. Such quadruples are recorded (and concyclic quadruples sharing
-  three points are merged into one circle).
-\item[(G)] \emph{Planarity.} For four endpoints whose six ranks are known, the Gram determinant of the
-  three difference vectors from one of them vanishes. In the gaps it is a cubic polynomial with integer
-  coefficients. Factors whose nonzero coefficients all have one sign are positive or negative for positive
-  gaps and are removed; if nothing remains, the ranks are impossible. The remaining products vanish, and so
-  does every rational linear combination of them; a combination whose nonzero coefficients all have one
-  sign is a contradiction. The program looks for such combinations among the rows of the reduced echelon
-  form of the matrix of coefficients, also after multiplying every equation by every gap (degree four).
-\end{enumerate}
-
-The search (\gfile{eight-distances/endpoints.py}{endpoints.py}) starts with $r=8$ on the edges of $G_D$ and $r\in\{1,\dots,7\}$
-elsewhere, propagates rule (B) to a fixed point, applies (S) and (G), and branches on a pair with the fewest
-possible ranks. All arithmetic is exact (FLINT integer polynomials and rational matrices). A leaf at which
-every rank is fixed and none of the rules applies, but rule (S) has placed eight or more endpoints on one
-circle, is recorded as a \emph{circle leaf}; circles are only examined at leaves (the program's mode
-\texttt{CIRCLES=leaf}).
-
-\begin{proposition}[computer-assisted]\label{prop:ranks}
-For every graph of Proposition~\ref{prop:graphs} with $m\in\{14,15\}$ that does not contain a $13$-cycle,
-every branch of the search ends in a contradiction, except circle leaves, at which all $m$ endpoints lie on
-one circle.
-\end{proposition}
-
-The numbers are as follows.
-\begin{itemize}
-\item $m=14$, the $105$ graphs without a $13$-cycle: $789{,}355$ nodes; $394{,}645$ closed by (G) and $90$
-  by the degree-four form of (G); $30$ circle leaves, on $9$ graphs, each with all $14$ endpoints on one circle.
-\item $m=15$, the $775$ graphs that neither contain a $13$-cycle nor are the $15$-cycle: $540$ are closed by
-  (G) at the root. The other $235$ need $953$ nodes ($441$ closed by (G), $146$ by its degree-four form); $7$ circle
-  leaves, each with all $15$ endpoints on one circle.
-\item The $15$-cycle: $8467$ nodes; every leaf that is not closed is a circle leaf with all $15$ endpoints on
-  one circle ($7$ of them).
-\item As a cross-check, the eight graphs containing a $13$-cycle are closed by (G) as well ($40{,}096$ nodes for
-  the one with $m=14$).
-\end{itemize}
-The separately written program \gfile{eight-distances/independent/ranksearch.py}{ranksearch.py}, which implements the same rules with its own
-propagation (it also propagates (S) when three of the four ranks are known), confirms this for all $783$
-graphs with $m=15$ and all $106$ with $m=14$: no leaf survives, and circle leaves occur, always with all $m$
-endpoints on one circle, on exactly the same graphs and with the same number of circle leaves on each
-($396{,}898$ nodes and $30$ circle leaves on $9$ graphs for $m=14$; $7{,}953$ nodes and $14$ circle leaves on $8$
-graphs, the $15$-cycle among them, for $m=15$; about one CPU hour in all).
-
-As sanity checks, the rules were verified not to exclude the regular $13$-, $14$- and $15$-gons, and the
-planarity polynomials vanish on all $3876$ quadruples of $H_2$.
-
-\section{Endpoints on one circle}\label{sec:circle}
-
-\begin{lemma}\label{lem:circ15}
-If $m=15$ and all endpoints lie on one circle, then $|X|\le16$.
-\end{lemma}
-
-\begin{proof}
-A point $q\in X\setminus X_D$ is at distance less than $D$ from every endpoint, so it sees at most the seven
-distances $d_1,\dots,d_7$ on the fifteen endpoints. If $q$ is not the centre of the circle, each of them
-occurs at most twice, so $q$ sees at least eight. So $X\setminus X_D$ is at most the centre.
-\end{proof}
-
-\begin{lemma}\label{lem:circ14}
-If $m=14$ and all endpoints lie on one circle, then $|X|\le19$.
-\end{lemma}
-
-\begin{proof}
-Let $o$ be the centre and $g$ the centroid of $X_D$. There are six points in $X\setminus X_D$, so at least five
-of them, $q_1,\dots,q_5$, differ from $o$. As in Lemma~\ref{lem:circ15}, each $q_i$ sees each of
-$d_1,\dots,d_7$ exactly twice on $X_D$. The two endpoints at a given distance from $q_i$ are the intersections
-of a circle about $q_i$ with the circumcircle, so they are mirror images in the line $oq_i$, and no endpoint
-lies on that line (it would be the only endpoint at its distance). Hence the reflection in $oq_i$ maps $X_D$
-to itself. Moreover $\sum_{v\in X_D}|q_i-v|^2=2\sum_{j\le7}d_j^2$, and this sum equals
-$14|q_i-g|^2+\sum_v|v-g|^2$, so all $q_i$ are at the same distance from $g$.
-
-If all lines $oq_i$ coincide, the five points lie on one line at one distance from $g$, which allows at most
-two. Otherwise $X_D$ has two different reflection axes through $o$, hence a nontrivial rotation about $o$,
-so $g=o$, every $q_i$ is at the same distance $\rho$ from $o$, and the symmetry group of $X_D$ is dihedral
-with $k$ rotations, where $k$ divides $14$ because rotations act freely on the circle. If $k=2$ there are two
-axes, carrying at most four points at distance $\rho$ from $o$. If $k=7$, the group is dihedral of order $14$; its orbits on the circle have $14$ points, except two
-orbits of $7$ points lying on the seven axes, and since its seven reflections are conjugate, a $7$-point orbit
-meets every axis. No endpoint lies on the axis $oq_1$, so $X_D$ is a single $14$-point orbit
-$\{e^{i(2\pi j/7\pm\theta)}\}$. In the latter case the angular gaps alternate between $tu$ and $(1-t)u$, with
-$u=2\pi/7$ and $0<t<\frac12$, and the arcs between endpoints include $tu,(1-t)u,u,(1+t)u,(2-t)u,2u,(2+t)u,
-(3-t)u,3u,(3+t)u$, ten different arcs in $(0,\pi)$, hence ten different chords: more than eight distances. If
-$k=14$, $X_D$ is a regular $14$-gon, and by Proposition~\ref{prop:partA} $|X|\le15$.
-\end{proof}
-
-\section{Thirteen endpoints}\label{sec:c13}
-
-\begin{lemma}\label{lem:c13}
-Let $Y$ be a set of thirteen points in the plane that determines at most eight distances and whose diameter
-graph is a cycle through all thirteen points. Then $Y$ is the vertex set of a regular $13$-gon.
-\end{lemma}
-
-For seven distances this is \cite[Lemma~11]{AC}, which has an elementary proof. The proof below is
-computer-assisted.
-
-\subsection{The model}
-Steps 1--3 of the proof of \cite[Lemma~11]{AC} use only that the diameter graph is a $13$-cycle. Scale so that
-$D=1$ and number the points $p_0,\dots,p_{12}$ counterclockwise. Then:
-\begin{enumerate}
-\item the diameters are exactly the pairs $\{p_y,p_{y+6}\}$;
-\item for every $y$, the chords $|p_y-p_{y+k}|$, $k=1,\dots,6$, increase strictly with $k$, and the same holds
-  with $-k$ (\cite[Lemma~11, Step~2]{AC});
-\item if $\gamma_y$ is the angle at $p_y$ between its two diameters, then $0<\gamma_y<\pi/3$, $\sum_y\gamma_y=\pi$,
-  and the side opposite $p_y$ has length $2\sin(\gamma_y/2)$.
-\end{enumerate}
-Walk along the diameters in the order $y_t=7t\bmod 13$, $t=0,\dots,12$. The steps
-$v_t=p_{y_{t+1}}-p_{y_t}$ are unit vectors, and $v_{t+1}=-e^{i\gamma_{y_{t+1}}}v_t$. So, rotating,
-$v_t=(-1)^te^{i\Gamma_t}$ with $\Gamma_t=\gamma_{y_1}+\dots+\gamma_{y_t}$, and the walk closes:
-\begin{equation}\label{eq:closure}
-  Z:=\sum_{t=0}^{12}(-1)^te^{i\Gamma_t}=0.
+Call $\{p_y,p_{y+k}\}$ with $1\le k\le7$ a chord of \emph{step} $k$. The seven distances from $p_y$ to $p_{y+1},\dots,p_{y+7}$ increase, and the last is $1$. If $Y$ has
+seven distances, it is regular by Theorem~\ref{thm:altman}. So let $\delta_1<\dots<\delta_8=1$ be its distances, and say that
+$\delta_j$ has rank $j$. The seven increasing distances omit exactly one rank. So a chord of step $k\le6$ has rank $k$ or $k+1$. Moreover, in the chain of a point in either direction,
+\begin{equation}\label{eq:jump}
+  \text{if the chord of step $k$ has rank $k+1$, then the chord of each step $l>k$ has rank $l+1$.}
 \end{equation}
-Conversely the angles determine all thirteen points, as partial sums of the $v_t$, and all $78$ squared
-distances, $13$ of which are diameters equal to $1$.
+In particular the chords of a given step take at most two values.
 
-With at most eight distances, $d_1<\dots<d_8=1$, the six increasing chords from $p_y$ in (2) are six of the
-eight distances, the last being $d_8$; so a chord $\{p_y,p_{y+k}\}$, $k\le5$, has rank $k$, $k+1$ or $k+2$. In
-particular the sides take at most three values, and since $2\sin(\gamma/2)$ is injective, the $\gamma_y$ take at
-most three values, the \emph{letters}. The sequence $\gamma_{y_0},\gamma_{y_1},\dots,\gamma_{y_{12}}$ is a cyclic word of
-length $13$; rotating or reflecting the word gives a congruent configuration (the same polygon, numbered differently),
-and renaming the letters only renames the parameters below. Up to these operations there are $1+189+10{,}395=10{,}585$ words with one, two and three letters. The one-letter
-word is the regular $13$-gon.
+\emph{Step 3: angles.} Let $\gamma_y$ be the angle at $p_y$ of the triangle $p_yp_{y+7}p_{y+8}$, whose legs have length $1$. Its base is a side of the polygon, shorter than
+$1$, so $0<\gamma_y<\pi/3$. Let $w_y=p_{y+7}-p_y$. Then $p_{y+8}-p_y=e^{i\gamma_y}w_y$, and $p_{y+8}-p_y=-w_{y+8}$ because $p_{(y+8)+7}=p_y$. So
+\begin{equation}\label{eq:w}
+  w_{y+8}=-e^{i\gamma_y}w_y .
+\end{equation}
+The side $p_jp_{j+1}$ is the base of the triangle with apex $p_{j+8}$. So it has length $s(\gamma_{j+8})$, where $s(t)=2\sin(t/2)$, and direction $ie^{i\gamma_{j+8}/2}w_{j+8}$. By
+\eqref{eq:w}, $w_{j+9}=-e^{i\gamma_{j+1}}w_{j+1}=e^{i(\gamma_{j+1}+\gamma_{j+8})}w_{j+8}$. Comparing the directions of consecutive sides, we find that the exterior angle at $p_j$ is
+\begin{equation}\label{eq:ext}
+  \varepsilon_j=\gamma_j+\tfrac12(\gamma_{j+7}+\gamma_{j+8}),
+\end{equation}
+since both sides are congruent modulo $2\pi$ and lie in $(0,\pi)$. Summing over $j$ gives $\sum_y\gamma_y=\pi$.
 
-For a word with $\kappa\in\{2,3\}$ letters, the first $\kappa-1$ letters are $\pi/13+x_l$, with free parameters
-$x_l\in(-\pi/13,\,\pi/3-\pi/13)$, and the last letter is determined by $\sum_y\gamma_y=\pi$. The search starts
-from a box that contains the closure of this domain (its floating-point ends are moved outward by
-$10^{-12}$). The regular
-$13$-gon is $x=0$. The lemma follows from:
+\emph{Step 4: two angles.} If all sides are equal, then all $\gamma_y$ are equal, and by \eqref{eq:ext} all exterior angles are equal. Then $Y$ is regular. Suppose from now on that
+the sides are not all equal. By Step~2 they have the two lengths $\delta_1$ and $\delta_2$, and the $\gamma_y$ take two values $\alpha<\beta$. Let $n_\alpha,n_\beta\ge1$ be their
+multiplicities. Then $n_\alpha+n_\beta=15$ and $n_\alpha\alpha+n_\beta\beta=\pi$, so $\alpha<\pi/15<\beta$. Arrange the angles in the cyclic sequence $\gamma_0,\gamma_8,\gamma_{16},\dots$, in which
+$\gamma_y$ is followed by $\gamma_{y+8}$. \emph{Words} such as $\alpha\beta\alpha$ are formed by consecutive terms of this sequence.
 
-\begin{proposition}[computer-certified]\label{prop:words}
-For each of the $10{,}584$ words with two or three letters, every point $x\ne0$ of the parameter domain
-violates one of: all letters in $(0,\pi/3)$; the closure \eqref{eq:closure}; the chain inequalities (2);
-at most eight distinct values among the $78$ squared distances.
-\end{proposition}
+\emph{Step 5: two formulas.} For the chords of step $6$, $p_{x+6}-p_x=w_x+w_{x+7}+w_{x+14}$. By \eqref{eq:w}, with the consecutive terms
+$B=\gamma_{x+14}$ and $A=\gamma_{x+7}$,
+\[
+  |p_x-p_{x+6}|^2=\bigl|1-e^{-iA}+e^{-i(A+B)}\bigr|^2=1-8\sin\tfrac A2\sin\tfrac B2\cos\tfrac{A+B}2=:f(A,B).
+\]
+For the chords of step $2$, with the three consecutive terms $(A,B,C)=(\gamma_{j+7},\gamma_j,\gamma_{j+8})$, adding two sides gives
+\[
+  |p_{j-1}-p_{j+1}|^2=s(A)^2+s(C)^2+2s(A)s(C)\cos\bigl(B+\tfrac{A+C}2\bigr)=:F(A,B,C).
+\]
+All pairs and all triples of consecutive terms occur in this way.
 
-\subsection{The certificate}
-The program \gfile{eight-distances/c13/certify2.py}{c13/certify2.py} treats each word by branch and bound over boxes of parameters, using
-ball arithmetic (Arb, through \texttt{python-flint} \cite{flint}) with $80$ to $100$ bits. Every function is
-enclosed by its centred mean-value form $f(m)+\nabla f(B)\cdot(x-m)$ over the box $B$, with $m$ the centre
-and $\nabla f(B)$ an enclosure of the gradient. A box is discarded when one of the following holds on the
-whole box:
-\begin{itemize}
-\item \emph{closure:} $0$ is not in the enclosure of $\operatorname{Re}Z$ or of $\operatorname{Im}Z$;
-\item \emph{letters:} some letter is certainly $\le0$ or $\ge\pi/3$;
-\item \emph{chain:} some difference $|p_y-p_{y+k}|^2-|p_y-p_{y+k+1}|^2$, $k\le5$, is certainly positive (only
-  the chains in the positive direction are used, which is enough);
-\item \emph{count:} the $78$ intervals enclosing the squared distances need at least nine points to stab them
-  all (computed greedily, which is exact for intervals), so there are at least nine distinct distances. The
-  $13$ diameters are entered as exactly $1$; this is true wherever the closure holds, and only such points
-  matter.
-\end{itemize}
-Plain subdivision cannot terminate near points where a valid configuration is approached, namely the
-regular $13$-gon and the boundary of the domain, where a letter tends to $0$ or $\pi/3$ and the $13$-gon
-degenerates (vertices merge, or a side becomes a diameter) towards a regular Reuleaux $3$-, $5$-, $7$-, $9$- or
-$11$-gon. These neighbourhoods are excluded by \emph{cone arguments}. Let $x^*$ be a special point and
-$B=x^*+[-\varepsilon,\varepsilon]^{\kappa-1}$. Every $x\in B\setminus\{x^*\}$ is $x^*+ru$ with
-$r=|x-x^*|_\infty\in(0,\varepsilon]$ and $u$ on the boundary of the unit cube, and a real function $\varphi$ with
-$\varphi(x^*)=0$ satisfies $\varphi(x)/r\in\nabla\varphi(B)\cdot u$ by the mean value theorem (for the complex
-closure $Z$ this is applied to its real and imaginary parts). A cone of directions $u$ (an interval of
-the boundary of the unit square, subdivided as needed) is discarded if, for all $u$ in it,
-\begin{itemize}
-\item a letter that is $0$ (or $\pi/3$) at $x^*$ certainly decreases (increases) along $u$; or
-\item $0\notin\operatorname{Re}(\nabla Z(B)\cdot u)$ or $0\notin\operatorname{Im}(\nabla Z(B)\cdot u)$; or
-\item the pairs of squared distances that are certified distinct force at least nine values. Two squared
-  distances with different values at $x^*$ are distinct on $B$ when their enclosures over $B$ are disjoint;
-  two with the same value at $x^*$ are distinct along the cone when $0\notin\nabla(d_p-d_q)(B)\cdot u$; the
-  number of values is bounded below by a clique in the graph of certified-distinct pairs.
-\end{itemize}
-Where a first-order quantity vanishes at $x^*$ (exactly, as checked in the cyclotomic ring), second-order
-expansions are used in the same way, with the second derivatives enclosed over $B$; some of these tests use
-the sign of a quantity only on the feasible directions (where the letters stay in $(0,\pi/3)$), which is all
-that is needed.
-\begin{itemize}
-\item \emph{The regular $13$-gon} ($x^*=0$) is treated with $\varepsilon=10^{-3}$ or $10^{-4}$.
-\item \emph{Rational corners.} When a small box survives, the program guesses a nearby point $x^*$ at which all
-  letters are rational multiples of $\pi$ (denominator at most $60$); usually some letter is $0$ or $\pi/3$,
-  but interior points of this kind are treated the same way. There
-  everything lies in a cyclotomic ring $\Z[\zeta_M]$: the program checks the angle sum, that $Z(x^*)=0$
-  exactly, and which of the $78$ squared distances are exactly equal (equality of their reductions modulo the
-  cyclotomic polynomial); gradients at $x^*$ are exact as well. For merged vertices, where a squared distance
-  $|z|^2$ vanishes to second order, the complex difference $z$ is used instead; when $z$ vanishes identically
-  on a face through $x^*$, it is written as $z=s\,\Psi$ with $s$ the offset from that face, and $|\Psi|^2$ is
-  compared instead. If $x^*$ is not itself
-  excluded (a boundary point is not a valid configuration), the cone argument clears $B$ for the largest
-  $\varepsilon\in\{10^{-3},\dots,10^{-6}\}$ that works, and all boxes inside $B$ are dropped.
-\item \emph{Irrational corners on a face.} On a face where one letter is $0$ or $\pi/3$, all quantities are
-  exact trigonometric polynomials in the remaining free letter, with coefficients in $\Z[\zeta_M]$. Identical
-  coefficient lists certify equal distances along the face; classes whose enclosures overlap near the corner
-  are merged into blocks, and only pairs inside a block are compared through gradients. The closure satisfies an exact symmetry
-  $Z=\zeta_M^je^{i\gamma y}\overline Z$, so $e^{-i\theta}Z$ is real for an explicit $\theta$, and a certified sign
-  change pins down an exact zero $y^*$ inside a tiny interval; the cone argument is then run around the
-  (unknown but enclosed) point.
-\item \emph{Null faces.} On some faces the closure vanishes identically (an exact identity). Near such a
-  face, with $s$ the offset of the letter from the face, $Z=s\,G$ with $G$ an explicit integral of a
-  derivative of $Z$, and valid configurations ($s\ne0$) satisfy $G=0$; boxes and corners are treated with $G$ in
-  place of $Z$.
-\item \emph{Tangent wedges.} At two corners a solution curve of the closure leaves the corner tangentially to
-  a face, $s\sim\rho^2$, and the first-order cone argument cannot clear the directions along that face. There
-  the neighbourhood is split: outside thin wedges $\{|\sigma|\le\delta\rho\}$ around the face directions
-  (with $\rho$ the coordinate along the face, $\sigma$ the transverse one, $\delta=10^{-3}$) the cone argument
-  applies; inside each wedge the program uses $\kappa=\sigma/\rho^2$, expands the closure to second order
-  along the face ($Z/\rho^2\in\frac12Z_{ff}+\kappa Z_\sigma$, using that $Z$ and its derivative along the face
-  vanish exactly at the corner) and the differences of squared distances to first or second order (for merged vertices, with the
-  expansions of $z$ appropriate to the order at which it vanishes), and
-  clears every interval of $\kappa$ (and large $|\kappa|$ through $1/\kappa$) by the closure or by nine
-  certified-distinct values.
-\end{itemize}
-A box that survives to width $10^{-7}$, or a word that exceeds its budget of boxes, is reported as a
-failure. There were none. The table refers to the final run, with the widened initial box; an earlier run
-with the initial box exactly at the floating-point ends of the domain gave the same verdicts.
+\emph{Step 6: not both $\alpha\alpha$ and $\beta\beta$ occur.} Suppose they do. Then $n_\alpha,n_\beta\ge2$, so $2\alpha+\beta<n_\alpha\alpha+n_\beta\beta=\pi$. Also $\alpha+2\beta<\pi$: this
+is clear if $n_\beta=2$, since $n_\alpha\ge2$, and if $n_\beta\ge3$ it follows in the same way. From
+$\sin\frac x2\cos\frac{a+x}2=\frac12(\sin(x+\frac a2)-\sin\frac a2)$ we get
+\[
+  f(\alpha,\alpha)-f(\alpha,\beta)=4\sin\tfrac\alpha2\bigl(\sin(\beta+\tfrac\alpha2)-\sin\tfrac{3\alpha}2\bigr),\quad
+  f(\alpha,\beta)-f(\beta,\beta)=4\sin\tfrac\beta2\bigl(\sin\tfrac{3\beta}2-\sin(\alpha+\tfrac\beta2)\bigr).
+\]
+Both are positive, because $\sin\phi>\sin\psi$ if $0<\psi<\phi$ and $\psi+\phi<\pi$; here $\psi+\phi$ is $2\alpha+\beta$ and $\alpha+2\beta$. So the chords of step $6$ take three values, contrary to
+Step~2. As $15$ is odd, the sequence does not alternate, so exactly one of $\alpha\alpha$, $\beta\beta$ occurs.
 
-\begin{center}
-\begin{tabular}{@{}lr@{}}
-\toprule
-words certified (two or three letters) & $10{,}584$\\
-boxes discarded by closure & $1{,}728{,}791$\\
-boxes discarded by the distance count & $238{,}233$\\
-boxes discarded by the letter range & $115{,}054$\\
-boxes discarded by the chain inequalities & $6{,}018$\\
-boxes discarded near null faces & $4{,}068$\\
-boxes inside verified corner neighbourhoods & $27{,}315$\\
-verified corners: rational / irrational on a face / on a null face & $5{,}325$ / $199$ / $4$\\
-\quad of which needing tangent wedges & $2$\\
-CPU time & about $45$ minutes\\
-\bottomrule
-\end{tabular}
-\end{center}
+\emph{Step 7: chords of step $2$.} The function $F$ is symmetric in $A$ and $C$, and $F(A,B,A)=4s(A)^2\cos^2\frac{A+B}2$. If $A+C<\pi$ and
+$\varepsilon=B+\frac{A+C}2\le\frac\pi2$, then
+\[
+  \frac{\partial F}{\partial C}=2\cos\tfrac C2\bigl(s(C)+s(A)\cos\varepsilon\bigr)-s(A)s(C)\sin\varepsilon\ \ge\ s(C)\bigl(2\cos\tfrac C2-2\sin\tfrac A2\bigr)>0 .
+\]
 
-\subsection{Soundness checks}
-The certificate trusts the model above (checked against a constructed $13$-gon by \gfile{eight-distances/c13/model_check.py}{model\_check.py}),
-ball arithmetic in \texttt{python-flint}~0.9.0, and the exactness of the cyclotomic reductions. In addition:
-\begin{itemize}
-\item \gfile{eight-distances/c13/harness.py}{harness.py}: genuine solutions of the closure found by Newton's method near rational corners
-  never lie in cones excluded by the letter or closure rules;
-\item \gfile{eight-distances/c13/edgeharness.py}{edgeharness.py}: about $3.4$ million claims that two squared distances differ along a cone keep
-  their sign at sampled valid points (computed with $50$ digits);
-\item \gfile{eight-distances/c13/nfharness.py}{nfharness.py} and \gfile{eight-distances/c13/tharness.py}{tharness.py}: the same for null faces ($152$ genuine solutions of
-  $G=0$) and inside tangent wedges ($389$ solutions, about $1.9$ million distinctness claims).
-\end{itemize}
-Each harness detects a deliberately planted error, and one of them found a genuine error during
-development (a missing factor $i$ in a second-order closure term), which was corrected before the final
-run. Numerically, every non-regular closed star found by a broad search has at least $14$ distinct
-distances, far from the threshold of nine.
+Suppose $\beta\beta$ does not occur. Then $n_\beta\le7$ and $n_\alpha\ge8$, the $\alpha$'s form $n_\beta$ runs, and $\alpha\beta\alpha$ and $\alpha\alpha\beta$ occur. If the runs do not all have length $2$, then
+$\beta\alpha\beta$ or $\alpha\alpha\alpha$ occurs as well. Now
+\[
+  F(\alpha,\beta,\alpha)<F(\alpha,\alpha,\alpha)<F(\alpha,\alpha,\beta),\quad\text{and}\quad F(\alpha,\alpha,\beta)<F(\beta,\alpha,\beta)\ \text{ if }n_\beta\ge2 .
+\]
+The first inequality holds as $\alpha<\frac{\alpha+\beta}2<\frac\pi2$. The others follow by increasing one variable from $\alpha$ to $\beta$: there $\varepsilon\le\frac{3\alpha+\beta}2<\frac\pi2$ and
+$\varepsilon\le\alpha+\beta<\frac\pi2$, respectively, since $3\alpha+\beta<\pi$, and $2\alpha+2\beta<\pi$ if $n_\beta\ge2$. So the chords of step $2$ take three values, contrary to Step~2.
 
-\begin{remark}
-An elementary proof in the spirit of \cite[Lemma~11]{AC} would be welcome. With eight distances each class
-of chords of a given step may take three values, and the case analysis of \cite{AC} does not extend directly.
-\end{remark}
+Suppose $\alpha\alpha$ does not occur. Then $n_\alpha\le7$, $n_\beta\ge8$ and $\beta<\pi/8$. The words $\beta\alpha\beta$ and $\beta\beta\alpha$ occur, and if the runs of $\beta$'s do not all have length $2$, then
+$\alpha\beta\alpha$ or $\beta\beta\beta$ occurs as well. In the same way
+\[
+  F(\alpha,\beta,\alpha)<F(\beta,\beta,\alpha)<F(\beta,\beta,\beta)<F(\beta,\alpha,\beta),
+\]
+since $\varepsilon\le2\beta<\frac\pi2$ throughout, and again three values occur.
 
-\begin{corollary}\label{cor:c13}
-If $G_D$ contains a $13$-cycle, then $|X|\le14$.
-\end{corollary}
+So all runs have length $2$, and the sequence is $\alpha\alpha\beta$ or $\beta\beta\alpha$, repeated five times.
 
+\emph{Step 8: the five-fold symmetric words.} The sequence has period $3$, so $\gamma_y=\gamma_{y+24}=\gamma_{y+9}$ for all $y$, and hence $\gamma_y=\gamma_{y+3}$. By
+\eqref{eq:ext} the sides and exterior angles of the polygon are periodic with period $3$ too. So a rotation by $2\pi/5$ about some point $o$ maps each $p_y$ to $p_{y+3}$. Let
+$r_y=|p_y-o|$, which depends only on $y$ modulo $3$. The chord $p_yp_{y+3}$ of step $3$ has length $2r_y\sin\frac\pi5$.
+
+The three distances $r_0,r_1,r_2$ are not all equal. Otherwise $Y$ lies on a circle about $o$. For each $y$ the points $p_{y+7}$ and $p_{y+8}$ are the two points of this circle at distance $1$ from
+$p_y$, so the counterclockwise arcs from $p_y$ to $p_{y+7}$ and from $p_{y+8}$ to $p_y=p_{(y+8)+7}$ are equal. As $8$ generates $\Z/15$, all arcs from $p_y$ to $p_{y+7}$ are equal, and a rotation maps
+each $p_y$ to $p_{y+7}$. Then all sides are equal, contrary to assumption.
+
+If $p_jp_{j+1}$ is a side of rank $2$, then by \eqref{eq:jump} all chords $p_jp_{j+k}$ and $p_{j+1}p_{j+1-k}$ with $k\le6$ have rank $k+1$. In particular the chords of step $3$ at $p_j$ and at
+$p_{j+1}$ have rank $4$. For the word $\beta\beta\alpha$ two of every three consecutive sides have rank $2$. Every point is an end of such a side, so all chords of step $3$ have rank $4$ and
+$r_0=r_1=r_2$, a contradiction.
+
+For the word $\alpha\alpha\beta$ one of every three consecutive sides has rank $2$. Let it be $p_0p_1$, by a cyclic shift of the labels. Then $r_0=r_1$, and the chord $p_{-1}p_1$ has rank $3$. As $r_2\ne r_0$, the chord
+$p_2p_5$ does not have rank $4$, so it has rank $3$. It is the chord of step $3$ in the chain of $p_2$, so by Step~2 the chord $p_2p_4$ has rank less than $3$. But $p_2p_4$ is the image of $p_{-1}p_1$ under the
+rotation, so it has rank $3$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:R15}
+Let $X$ be a set with at most eight distances whose diameter graph contains a $15$-cycle and whose convex hull has at most fifteen vertices. Then
+$|X|\le16$.
+\end{lemma}
 \begin{proof}
-Let $Y$ be the set of the thirteen vertices of the cycle. It contains pairs at distance $D$, so its diameter
-is $D$ and its diameter graph is the restriction of $G_D$ to $Y$. That restriction contains the cycle and no
-other edge, since another edge would close a second cycle (Lemma~\ref{lem:diam}(3)). By Lemma~\ref{lem:c13},
-$Y$ is a regular $13$-gon, which has six distances. The largest sets with at most
-eight distances containing a regular $13$-gon have fourteen points (the polygon and its centre); this is
-computed by the program \gfile{eight-distances/circles_check.py}{circles\_check.py}, in the same way as Proposition~\ref{prop:partA} with a
-budget of two new values, and confirmed by the axis scan of \gfile{eight-distances/independent/polygons14.py}{polygons14.py}.
+By Lemma~\ref{lem:diam}, $X_D$ consists of the fifteen points of the cycle, and the diameter graph has no other edges. By Lemma~\ref{lem:c15}, $X_D$ is a regular $15$-gon. Let $q\in X\setminus X_D$. Its
+distances to the vertices are smaller than $D$, so they take at most seven values. If $q$ is not the centre, each value occurs at most twice, so there are at
+least eight. So $X\setminus X_D$ contains at most the centre.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
-Let $X$ have twenty points and at most eight distances. If $G_D$ has a cover with at most six points,
-Lemma~\ref{lem:nocover} gives a contradiction. Otherwise $m\le15$ by Lemma~\ref{lem:hull}, and $G_D$ is one of
-the graphs of Proposition~\ref{prop:graphs}. If it contains a $13$-cycle, which is the case when $m=13$,
-Corollary~\ref{cor:c13} gives a contradiction. Otherwise $m\in\{14,15\}$, Proposition~\ref{prop:ranks} puts all
-endpoints on one circle, and Lemmas~\ref{lem:circ15} and~\ref{lem:circ14} give a contradiction. So no such $X$ exists, and with $H_2$,
-$g(8)=19$. \qed
 
-\begin{remark}\label{rem:19}
-The same argument applied to nineteen points goes part of the way to a classification. If the diameter
-graph of a nineteen-point set $X$ with at most eight distances has a cover by five points, then $X$ contains
-one of the $84$ sets $Y$ of Theorem~\ref{thm:14}; by Proposition~\ref{prop:partA}, $Y$ is one of the $77$
-lattice sets that reach nineteen points, and listing all compatible sets of five candidates (the method of
-the independent check in Section~\ref{sec:partA}) gives $78$ completions, every one of them congruent to
-$H_2$ (program \gfile{eight-distances/independent/all19.py}{all19.py}). So $X$ is similar to $H_2$. If no five points cover the diameter graph, many
-more graphs are possible (for instance the $11$-cycle, for which we have no analogue of
-Lemma~\ref{lem:c13}), and we have not carried out that analysis.
-\end{remark}
+Let $X$ be a set of nineteen points with at most eight distances. By Lemma~\ref{lem:hull}, $\conv X$ has at most fifteen vertices, so $m\le15$ by Lemma~\ref{lem:diam}(1). If
+the diameter graph restricted to $X_D$ is not a single cycle, Corollary~\ref{cor:remove} gives at least $19-7=12$ points of $X$ with at most seven distances. If it is a single cycle and
+$m\le13$, it gives at least $19-\frac{m+1}2\ge12$ such points. In both cases $X$ is similar to $H_2$ by Proposition~\ref{prop:extend}. If it is a cycle with $m=15$, then $|X|\le16$ by
+Lemma~\ref{lem:R15}, a contradiction. This proves (1), and (2) was deduced from (1) in the introduction.\qed
 
-\section{What the proof uses}\label{sec:uses}
+\section{Eighteen points}\label{sec:eighteen}
 
-\subsection*{Published results}
-Theorem~\ref{thm:altman} (Altman; Fishburn), in Lemma~\ref{lem:hull} and, through \cite[Lemma~10]{AC}, in
-Theorem~\ref{thm:14}; the Hopf--Pannwitz lemma; Lemmas 3--5 and 9 of \cite{W}, which give
-Lemma~\ref{lem:diam}(3) and the independent sets used in Theorem~\ref{thm:14}; and the results of \cite{AC}:
-$g(7)=16$ (Theorem~1 there), the classification of the fourteen-point sets (Theorem~22 there, which rests on
-the completeness of the pattern list $L_8$, Propositions~4 and~5, and on Lemmas~8, 10 and~11 there), and the
-arguments of Lemmas~10 and~11 there, adapted in Lemma~\ref{lem:hull} and Section~\ref{sec:c13}.
+The same steps apply to eighteen points if we start from sets of eleven points. This section uses one more classification, which Theorem~\ref{thm:main} does not need.
 
-\subsection*{Computations}
+\begin{theorem}[{computer-assisted; \cite{E11} and \cite[Theorem~28]{AC}}]\label{thm:eleven}
+Up to similarity there are exactly \href{https://affinemess.com/fixed-distances.html\#n11d7}{$2094$ sets} of eleven points in the plane with seven distances, $64$ with six, four
+with five, and none with fewer.
+\end{theorem}
+
+\begin{theorem}[computer-assisted]\label{thm:eighteen}
+Up to similarity there are exactly five sets of eighteen points in the plane with at most eight distances: the four sets obtained from $H_2$ by removing one point, namely the centre, a corner, the
+midpoint of a side, or a point next to the centre; and the set $P$ of the lattice points $(a,b)$ with
+\[
+  -1\le a+b\le3,\qquad |a|\le2,\qquad |b|\le2 ,
+\]
+which has rows of $4$, $5$, $4$, $3$ and $2$ points (Figure~\ref{fig:P}). All five have the squared distances of $H_2$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.6]
+  % coordinates: rows a+b = const are horizontal; point (a,b) at x = (a-b)/2, y = 0.866(a+b)
+  \foreach \a in {-4,...,4} \foreach \b in {-4,...,4} {
+    \pgfmathsetmacro{\x}{0.5*\a-0.5*\b}\pgfmathsetmacro{\y}{0.8660254*(\a+\b)}
+    \pgfmathparse{abs(\x)<3.3 && \y<3.6 && \y>-1.9 ? 1 : 0}
+    \ifnum\pgfmathresult=1 \fill[gray!45] (\x,\y) circle (1pt);\fi}
+  \foreach \a in {-2,...,2} \foreach \b in {-2,...,2} {
+    \foreach \da/\db in {1/0,0/1,-1/1} {
+      \pgfmathtruncatemacro{\c}{\a+\da}\pgfmathtruncatemacro{\d}{\b+\db}
+      \pgfmathparse{(\a+\b<=3 && \a+\b>=-1 && abs(\c)<=2 && abs(\d)<=2 && \c+\d<=3 && \c+\d>=-1) ? 1 : 0}
+      \ifnum\pgfmathresult=1
+        \draw[line width=0.9pt,black!70] (0.5*\a-0.5*\b, 0.8660254*\a+0.8660254*\b) -- (0.5*\c-0.5*\d, 0.8660254*\c+0.8660254*\d);\fi}}
+  \foreach \a in {-2,...,2} \foreach \b in {-2,...,2} {
+    \pgfmathparse{(\a+\b<=3 && \a+\b>=-1) ? 1 : 0}
+    \ifnum\pgfmathresult=1 \fill (0.5*\a-0.5*\b, 0.8660254*\a+0.8660254*\b) circle (3.2pt);\fi}
+\end{tikzpicture}
+\caption{The eighteen-point set $P$, which is not contained in a set of nineteen points with eight distances.}\label{fig:P}
+\end{figure}
+
+\begin{proof}
+Let $X$ have eighteen points and at most eight distances. As in Section~\ref{sec:proof}, $m\le15$ and the diameter graph is not a $15$-cycle, so Corollary~\ref{cor:remove} gives at least
+$18-7=11$ points with at most seven distances. The program \gfile{eight-distances/extensions/extend.py}{extend.py} extends each of the $2162$ sets of Theorem~\ref{thm:eleven} by seven points, as in
+Section~\ref{sec:extend}. It finds $15970$ completions, which form five similarity classes, the ones listed. By Theorem~\ref{thm:main}, a set of nineteen points with eight distances that contains $P$ would be
+similar to $H_2$, and $P$ is not similar to $H_2$ minus a point.
+\end{proof}
+
+\section{What the proof uses, and checks}\label{sec:uses}
+
+\subsection*{Published results} Theorem~\ref{thm:altman}; Lemmas 3--5 and 9 of \cite{W}, for Lemma~\ref{lem:diam}(3); the Hopf--Pannwitz lemma; the small values $g(2)=5$ and the seven-point sets with three
+distances \cite{EF}; and from \cite{AC} the certified lists $L_5,L_6,L_7$ (Proposition~4) and the sets with at most six distances (Theorem~28).
+
+\subsection*{Computations for Theorem~\ref{thm:main}}
 \begin{enumerate}
-\item Theorem~\ref{thm:14}: \gfile{seven-distances/fourteen/fourteen.py}{fourteen/fourteen.py} of \cite{ACcode} ($68$ minutes on two cores).
-\item Proposition~\ref{prop:partA}: \gfile{eight-distances/partA.py}{partA.py}, exact; and \gfile{eight-distances/circles_check.py}{circles\_check.py} for
-  Corollary~\ref{cor:c13}.
-\item Proposition~\ref{prop:graphs}: \gfile{eight-distances/thrackles.py}{thrackles.py} (seconds).
-\item Proposition~\ref{prop:ranks}: the rank search \gfile{eight-distances/endpoints.py}{endpoints.py}, in exact arithmetic
-  (about $1.5$ hours on two cores), in the mode \texttt{CIRCLES=leaf}, through the driver
-  \gfile{eight-distances/run_subset.py}{run\_subset.py}; the program \gfile{eight-distances/cycles_run.py}{cycles\_run.py} handles the $15$-cycle and the cross-check of
-  the graphs with a $13$-cycle. The outputs are \gfile{eight-distances/sub14_leaf.jsonl}{sub14\_leaf.jsonl}
-  and \gfile{eight-distances/sub15_leaf.jsonl}{sub15\_leaf.jsonl}; the $540$ graphs closed at the root are listed in
-  \gfile{eight-distances/result15_0_775.jsonl}{result15\_0\_775.jsonl}.
-\item Proposition~\ref{prop:words}: \gfile{eight-distances/c13/certify2.py}{c13/certify2.py}, ball arithmetic with exact corner analysis
-  (under an hour of CPU time).
+\item Theorem~\ref{thm:twelve}: the programs in \gdir{seven-distances/twelve}{twelve} and \gdir{seven-distances/thirteen}{thirteen}, with Singular, PARI, FLINT and two SAT solvers. This is by
+far the largest computation in the proof.
+\item Proposition~\ref{prop:extend}: \gfile{eight-distances/extensions/extend.py}{extend.py}.
 \end{enumerate}
+None of this has been refereed.
 
-\subsection*{Separate checks}
-Written separately from the programs above (by Claude, from the descriptions in this paper, without reusing
-their code): the enumeration of the $81$ lattice sets and their extensions by the method of
-Lemma~\ref{lem:prop} (\gfile{eight-distances/independent/lattice14.py}{lattice14.py}, \gfile{eight-distances/independent/all19.py}{all19.py}); the scan of the axes for the regular polygons
-(\gfile{eight-distances/independent/polygons14.py}{polygons14.py}); the graph enumeration (\gfile{eight-distances/independent/graphs.py}{graphs.py}); and the rank search
-(\gfile{eight-distances/independent/ranksearch.py}{ranksearch.py}). All agree with the original computations. The thirteen-cycle certificate and
-\gfile{seven-distances/fourteen/fourteen.py}{fourteen.py} have not been reimplemented; the corner analysis of the certificate (\gfile{eight-distances/c13/corners.py}{corners.py},
-\gfile{eight-distances/c13/face.py}{face.py}, \gfile{eight-distances/c13/tangent.py}{tangent.py}) has been tested by the harnesses of Section~\ref{sec:c13} but not audited
-line by line by a second reader (a referee agent audited it and found no error).
-
-On 20 November 2026 the original programs were re-run in a fresh environment (Python~3.13, \texttt{python-flint}~0.9.0,
-SymPy~1.14) with identical results: \gfile{eight-distances/partA.py}{partA.py}, \gfile{eight-distances/circles_check.py}{circles\_check.py}, the searches for $m=15$,
-\gfile{eight-distances/cycles_run.py}{cycles\_run.py}, the thirteen-cycle certificate (identical statistics for every word), and
-\gfile{seven-distances/fourteen/fourteen.py}{fourteen.py} with all $1565$ eight-point systems solved afresh (the solutions, the $84$ sets and the
-log agree with the earlier run; $93$ minutes on two cores). The search \gfile{eight-distances/endpoints.py}{endpoints.py} for $m=14$ was
-not re-run; \gfile{eight-distances/independent/ranksearch.py}{ranksearch.py} covers it.
+\subsection*{Checks}
+\begin{itemize}
+\item \gfile{eight-distances/extensions/check\_numeric.py}{check\_numeric.py} repeats the extensions of the twelve-point and eleven-point sets in floating point. It shares no code with \texttt{extend.py} and
+finds the candidates as intersections of two circles. The numbers of candidates, the largest sizes and the numbers of completions agree as multisets, and no comparison of distances was close to its tolerance.
+\item The twelve-point subsets of $H_2$ with at most seven distances form $836$ similarity classes. They are exactly the $836$ sets that extend to nineteen points. The
+same holds for the $1739$ classes of eleven-point subsets (\gfile{eight-distances/extensions/subsets\_check.py}{subsets\_check.py}). This tests the lists and the extension program against each
+other.
+\item A second route to Theorem~\ref{thm:main}: by Corollary~\ref{cor:remove}, every nineteen-point set with $m\le15$ contains at least eleven points with at most seven distances, also when
+the diameter graph is a $15$-cycle. Extending the $2162$ sets of Theorem~\ref{thm:eleven} by eight points gives $1838$ completions, all similar to $H_2$. This route does not use Lemma~\ref{lem:c15}. It is not
+independent of the first one, because the lists of eleven and twelve points were found by the same programs.
+\item An independent proof that $g(8)\le19$ is written up in \cite{First}. It uses only the fourteen-point sets of \cite{AC}, an exhaustive search over the order relations of the distances among fourteen and fifteen endpoints,
+and an interval-arithmetic certificate for thirteen points. It does not use Theorem~\ref{thm:twelve}. Its search for the $15$-cycle also confirms that all fifteen points lie on a circle.
+\item A search by distances alone finds the same five eighteen-point sets among all sets with squared distances in $\{1,3,4,7,9,12,13,16\}$
+(\gfile{eight-distances/extensions/eighteen.py}{eighteen.py}).
+\end{itemize}
 
 \subsection*{Software and data}
-The programs and their outputs are in the folder \gdir{eight-distances}{eight-distances} of the
-repository \cite{g8code}. The thirteen-cycle certificate is in its subfolder \gdir{eight-distances/c13}{c13},
-and the independent checks are in \gdir{eight-distances/independent}{independent}. The program
-\gfile{seven-distances/fourteen/fourteen.py}{fourteen.py} belongs to the software \cite{ACcode} of \cite{AC},
-in the folder \gdir{seven-distances/fourteen}{seven-distances/fourteen}. The programs use Python~3,
-\texttt{python-flint}~0.9.0 \cite{flint}, SymPy \cite{sympy}, NumPy, SciPy and mpmath.
+The programs and their outputs are in the folders \gdir{eight-distances}{eight-distances} and \gdir{seven-distances}{seven-distances} of the repository \cite{code}.
 
 \subsection*{Authorship}
-Alon Amit posed the problem and directed the research. The claim $g(8)=19$ and the architecture of its proof
-(the short cover reduced to fourteen points, and the analysis of the endpoint graphs) were first put forward
-by Dot, an AI agent built on ChatGPT, with its own computations, which were not used here. Claude, an AI model
-developed by Anthropic, reproduced every step independently, gave the computer-certified proof of the
-eight-distance thirteen-cycle lemma, proved Lemmas~\ref{lem:circ15} and~\ref{lem:circ14}, wrote all software used here, carried out the computations,
-and wrote the manuscript. Lemma~\ref{lem:prop} is taken from \cite{Comp}.
+Alon Amit posed the problem and directed the research. The claim $g(8)=19$ and the architecture of its first proof \cite{First} were put forward by Dot, an AI agent built on ChatGPT, with its own computations, which
+were not used. Dot also audited parts of the programs behind Theorems~\ref{thm:twelve} and~\ref{thm:eleven} and proposed the exact treatment of points outside the number field of $K$. Claude, an AI model
+developed by Anthropic, found the present proof, wrote all software used here, carried out the computations, and wrote the manuscript.
 
 \begin{thebibliography}{99}
 
 \bibitem{A} E. Altman, On a problem of P. Erdős, \emph{Amer. Math. Monthly} \textbf{70} (1963), 148--157.
 
-\bibitem{FD} A. Amit, Planar sets with a fixed number of distances, interactive table, affine$\cdot$mess,\newline
-\url{https://affinemess.com/fixed-distances.html}.
-
 \bibitem{AC} A. Amit and Claude (Anthropic), The largest planar seven-distance sets, Hexagon
 \texttt{2610.00534v3} (2026),\newline \url{https://hexagonmath.org/2610.00534v3}.
 
-\bibitem{ACcode} A. Amit and Claude, Software and data for \emph{The largest planar seven-distance sets},
-GitHub repository \texttt{alonamit1729/planar-distance-sets}, folder \texttt{seven-distances}, tag
-\texttt{g7-v3},\newline \url{https://github.com/alonamit1729/planar-distance-sets/tree/g7-v3/seven-distances}.
+\bibitem{First} A. Amit and Claude (Anthropic), Planar eight-distance sets have at most nineteen points, first version of this paper (4 December 2026),
+\gfile{eight-distances/paper/first-proof.pdf}{first-proof.pdf}.
 
-\bibitem{g8code} A. Amit and Claude, Software and data for \emph{Planar eight-distance sets have at most
-nineteen points}, GitHub repository \texttt{alonamit1729/planar-distance-sets}, folder
-\texttt{eight-distances},\newline
-\gurl{tree/\reporef/eight-distances}.
+\bibitem{E11} A. Amit and Claude (Anthropic), Eleven points, seven distances: programs, list and proof (2026), \gdir{seven-distances/eleven}{seven-distances/eleven}.
 
-\bibitem{AA} A. Amit and GPT-6 Astra, The maximum cardinality of a planar seven-distance set, Hexagon
-\texttt{2610.00534v1} (2026); superseded by version 3, which is \cite{AC}.
-
-\bibitem{BY} L.-R. Bao and W.-H. Yu, Constructions of large $m$-distance sets on triangular lattice,
-arXiv:2509.00880 (2025).
-
-\bibitem{Comp} Erdős--Fishburn research compendium, version 1.0, unpublished survey of the shared research
-repository, 19 November 2026.
+\bibitem{code} A. Amit and Claude, Planar distance sets: software and data, GitHub repository,\newline \gurl{tree/\reporef}.
 
 \bibitem{EF} P. Erdős and P. Fishburn, Maximum planar sets that determine $k$ distances, \emph{Discrete
 Math.} \textbf{160} (1996), 115--125.
@@ -726,18 +493,11 @@ Math.} \textbf{160} (1996), 115--125.
 \bibitem{F} P. Fishburn, Convex polygons with few intervertex distances, \emph{Comput. Geom.} \textbf{5}
 (1995), 65--93.
 
-\bibitem{flint} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org};
-\texttt{python-flint}, \url{https://github.com/flintlib/python-flint}.
-
 \bibitem{HP} H. Hopf and E. Pannwitz, Aufgabe Nr.~167, \emph{Jahresber. Deutsch. Math.-Verein.}
 \textbf{43} (1934), 114.
-
-\bibitem{sympy} A. Meurer et al., SymPy: symbolic computing in Python, \emph{PeerJ Comput. Sci.} \textbf{3}
-(2017), e103.
 
 \bibitem{W} X. Wei, A proof of Erdős--Fishburn's conjecture for $g(6)=13$, \emph{Electron. J. Combin.}
 \textbf{19}(4) (2012), \#P38.
 
 \end{thebibliography}
-
 \end{document}
