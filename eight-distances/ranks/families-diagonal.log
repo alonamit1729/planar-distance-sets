@@ -1,0 +1,5 @@
+diagonal distances 8 ranks (0, 1, 1, 0, 1, 2, 3, 4, 5, 0, 1, 1, 5, 1, 2, 3, 4, 0, 1, 4, 5, 1, 2, 3, 0, 3, 4, 5, 1, 2, 2, 3, 4, 5, 1, 6, 7, 7, 6, 6, 7, 7, 6, 7, 6)
+   points 101 irrational 0 1 s
+   generic 0 irrational generic 0 factors 210 2 s
+diagonal {'generic': 0, 'igeneric': 0, 'ys': 101, 'irr': 0, 'flexible': 0} special values 210 degrees [(1, 21), (2, 99), (3, 10), (4, 80)]
+diagonal realisations 682 fifteen-point sets 0 undecided 0 44 s

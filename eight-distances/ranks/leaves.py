@@ -2,7 +2,7 @@
 
 For every pattern of ranks-m.jsonl, up to rotation and reflection:
   * If points c, d on one side of jk have |jc| = |kd| and |kc| = |jd|, then j, k, c, d form an isosceles trapezoid with the legs jc and kd:
-    they are on one circle, and the arcs jc and kd are equal.  The program checks that these circles merge into one and that
+    they are on one circle, and the arcs jc and kd are equal.  On this circle |ab| = |ac| means that the arcs ab and ac are equal.  The program checks that these circles merge into one and that
     the linear equations for the arcs have only one solution up to a factor.  So the pattern has at most one realisation.
   * It finds a subset Y of the regular 16-gon or 17-gon with this pattern.  So Y is the realisation.
   * Y has eight distances, so every further point has only old distances to Y.  All such points are computed exactly
@@ -61,6 +61,11 @@ def one_circle(m, v):
         grew = False
         for c in circles:
             if len(c & S) >= 3 and not c <= S: S |= c; grew = True
+    for a in range(m):                                                                      # on the circle: |ab| = |ac|, b before c, then
+        for b in range(1, m):                                                               # the arcs from a to b and from c to a are equal
+            for c in range(b + 1, m):
+                if g(a, (a + b) % m) == g(a, (a + c) % m):
+                    rows.append([(x - a) % m < b for x in range(m)]); rows[-1] = [int(u) - int((x - a) % m >= c) for x, u in enumerate(rows[-1])]
     return len(S) == m and flint.fmpz_mat(rows).rank() == m - 1
 
 

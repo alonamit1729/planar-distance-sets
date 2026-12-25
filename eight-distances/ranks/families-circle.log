@@ -1,0 +1,11 @@
+circle distances 7 ranks (0, 1, 1, 0, 2, 3, 4, 5, 6, 0, 1, 1, 6, 2, 3, 4, 5, 0, 1, 5, 6, 2, 3, 4, 0, 4, 5, 6, 2, 3, 3, 4, 5, 6, 2, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0)
+   points 11 irrational 0 4 s
+   generic 1 irrational generic 0 factors 384 4 s
+circle {'generic': 1, 'igeneric': 0, 'ys': 11, 'irr': 0, 'flexible': 0} special values 384 degrees [(1, 41), (2, 110), (3, 54), (4, 103), (5, 24), (6, 52)]
+   x^2 + (-3/2*y - 11/2)*x + 1 shapes 2 undecided 0
+   x^2 + (-y + 2)*x + (1/2*y - 3/2) shapes 2 undecided 0
+   x^2 + (2*y - 3)*x + (-3/2*y + 7/2) shapes 2 undecided 0
+   x^2 + (5/2*y + 9/2)*x + (3/2*y + 7/2) shapes 2 undecided 0
+   x^2 + (1/2*y - 1/2)*x + (-1/2*y - 3/2) shapes 2 undecided 0
+circle realisations 1436 fifteen-point sets 2 undecided 0 336 s
+   ['regular 15-gon', 'regular 15-gon with its centre minus 1']
