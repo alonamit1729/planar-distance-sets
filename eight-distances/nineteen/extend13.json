@@ -1,0 +1,2333 @@
+[
+{
+"set": "rational 0",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 1",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 2",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 3",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 4",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 5",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 6",
+"distances": 7,
+"candidates": 10,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 7",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 8",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 9",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 10",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 11",
+"distances": 7,
+"candidates": 9,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 12",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 13",
+"distances": 7,
+"candidates": 9,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 14",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 15",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 16",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 17",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 18",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 19",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 20",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 21",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 22",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 23",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 24",
+"distances": 7,
+"candidates": 12,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 25",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 26",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 27",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 28",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 29",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 30",
+"distances": 7,
+"candidates": 9,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 31",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 32",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 33",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 34",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 35",
+"distances": 7,
+"candidates": 13,
+"largest": 19,
+"nineteen": 2
+},
+{
+"set": "rational 36",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 37",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 38",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 39",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 40",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 41",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 42",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 43",
+"distances": 7,
+"candidates": 13,
+"largest": 19,
+"nineteen": 2
+},
+{
+"set": "rational 44",
+"distances": 7,
+"candidates": 9,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 45",
+"distances": 7,
+"candidates": 12,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 46",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 47",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 48",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 49",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 50",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 51",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 52",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 53",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 54",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 55",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 56",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 57",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 58",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 59",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 60",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 61",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 62",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 63",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 64",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 65",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 66",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 67",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 68",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 69",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 70",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 71",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 72",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 73",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 74",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 75",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 76",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 77",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 78",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 79",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 80",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 81",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 82",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 83",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 84",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 85",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 86",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 87",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 88",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 89",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 90",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 91",
+"distances": 7,
+"candidates": 8,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 92",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 93",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 94",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 95",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 96",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 97",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 98",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 99",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 100",
+"distances": 7,
+"candidates": 14,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 101",
+"distances": 7,
+"candidates": 10,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 102",
+"distances": 7,
+"candidates": 10,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 103",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 104",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 105",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 106",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 107",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 108",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 109",
+"distances": 7,
+"candidates": 13,
+"largest": 19,
+"nineteen": 2
+},
+{
+"set": "rational 110",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 111",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 112",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 113",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 114",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 115",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 116",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 117",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 118",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 119",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 120",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 121",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 122",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 123",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 124",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 125",
+"distances": 7,
+"candidates": 8,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 126",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 127",
+"distances": 7,
+"candidates": 13,
+"largest": 19,
+"nineteen": 2
+},
+{
+"set": "rational 128",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 129",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 130",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 131",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 132",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 133",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 134",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 135",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 136",
+"distances": 7,
+"candidates": 8,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 137",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 138",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 139",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 140",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 141",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 142",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 143",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 144",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 145",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 146",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 147",
+"distances": 7,
+"candidates": 13,
+"largest": 19,
+"nineteen": 2
+},
+{
+"set": "rational 148",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 149",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 150",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 151",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 152",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 153",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 154",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 155",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 156",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 157",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 158",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 159",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 160",
+"distances": 7,
+"candidates": 10,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 161",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 162",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 163",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 164",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 165",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 166",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 167",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 168",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 169",
+"distances": 7,
+"candidates": 8,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 170",
+"distances": 7,
+"candidates": 9,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 171",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 172",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 173",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 174",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 175",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 176",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 177",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 178",
+"distances": 7,
+"candidates": 9,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 179",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 180",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 181",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 182",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 183",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 184",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 185",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 186",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 187",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 188",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 189",
+"distances": 7,
+"candidates": 9,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 190",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 191",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 192",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 193",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 194",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 195",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 196",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 197",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 198",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 199",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 200",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 201",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 202",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 203",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 204",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 205",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 206",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 207",
+"distances": 7,
+"candidates": 10,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 208",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 209",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 210",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 211",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 212",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 213",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 214",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 215",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 216",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 217",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 218",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 219",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 220",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 221",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 222",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 223",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 224",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 225",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 226",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 227",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 228",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 229",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 230",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 231",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 232",
+"distances": 7,
+"candidates": 8,
+"largest": 18,
+"nineteen": 0
+},
+{
+"set": "rational 233",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 234",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 235",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 236",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 237",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 238",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 239",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 240",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 241",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 242",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 243",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 244",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 245",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 246",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 247",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 248",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 249",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 250",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 251",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 252",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 253",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 254",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 255",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 256",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 257",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 258",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 259",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 260",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 261",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 262",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 263",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 264",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 265",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 266",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 267",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 268",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 269",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 270",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 271",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 272",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 273",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 274",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 275",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 276",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 277",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 278",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 279",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 280",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 281",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 282",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 283",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 284",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 285",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 286",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 287",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 288",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 289",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 290",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 291",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 292",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 293",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 294",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 295",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 296",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 297",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 298",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 299",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 300",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 301",
+"distances": 7,
+"candidates": 11,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 302",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 303",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 304",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 305",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 306",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 307",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 308",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 309",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 310",
+"distances": 7,
+"candidates": 7,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 311",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 312",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 313",
+"distances": 7,
+"candidates": 10,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 314",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 315",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 316",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 317",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 318",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 319",
+"distances": 7,
+"candidates": 8,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "rational 320",
+"distances": 7,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+},
+{
+"set": "R15 minus vertices 0,1",
+"distances": 7,
+"candidates": 3,
+"largest": 16,
+"nineteen": 0
+},
+{
+"set": "R15 minus vertices 0,2",
+"distances": 7,
+"candidates": 3,
+"largest": 16,
+"nineteen": 0
+},
+{
+"set": "R15 minus vertices 0,3",
+"distances": 7,
+"candidates": 3,
+"largest": 16,
+"nineteen": 0
+},
+{
+"set": "R15 minus vertices 0,4",
+"distances": 7,
+"candidates": 3,
+"largest": 16,
+"nineteen": 0
+},
+{
+"set": "R15 minus vertices 0,5",
+"distances": 7,
+"candidates": 3,
+"largest": 16,
+"nineteen": 0
+},
+{
+"set": "R15 minus vertices 0,6",
+"distances": 7,
+"candidates": 3,
+"largest": 16,
+"nineteen": 0
+},
+{
+"set": "R15 minus vertices 0,7",
+"distances": 7,
+"candidates": 3,
+"largest": 16,
+"nineteen": 0
+},
+{
+"set": "R14 minus a vertex",
+"distances": 7,
+"candidates": 2,
+"largest": 15,
+"nineteen": 0
+},
+{
+"set": "R13 with centre minus a vertex",
+"distances": 7,
+"candidates": 1,
+"largest": 14,
+"nineteen": 0
+},
+{
+"set": "R13",
+"distances": 6,
+"candidates": 1,
+"largest": 14,
+"nineteen": 0
+},
+{
+"set": "R12 with centre",
+"distances": 6,
+"candidates": 0,
+"largest": 13,
+"nineteen": 0
+},
+{
+"set": "lattice, six distances",
+"distances": 6,
+"candidates": 6,
+"largest": 19,
+"nineteen": 1
+}
+]

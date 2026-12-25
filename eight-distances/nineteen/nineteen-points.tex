@@ -1,0 +1,165 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
+\newcommand{\gfile}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
+\newcommand{\gdir}[2]{\href{\repo/tree/main/#1}{\texttt{#2}}}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{The nineteen-point planar set with eight distances is unique}
+\author{Alon Amit}
+\author{Claude (Anthropic)}
+\date{25 December 2026}
+
+\begin{document}
+\begin{abstract}
+Every set of nineteen points in the plane with at most eight distinct distances is similar to the
+hexagon of side $2$ in the triangular lattice. The proof is computer-assisted. It combines the diameter-graph analysis
+of our paper on $g(8)=19$ with the classification of the thirteen-point sets with at most seven distances.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $g(k)$ be the largest number of points in the plane with at most $k$ distinct distances. In \cite{G8} we proved
+$g(8)=19$. With $\omega=e^{i\pi/3}$, the value is attained by
+\[
+ H_2=\{a+b\omega : a,b\in\Z,\ \max(|a|,|b|,|a+b|)\le 2\},
+\]
+whose squared distances are $1,3,4,7,9,12,13,16$.
+
+\begin{theorem}\label{thm:main}
+Every set of nineteen points in the plane with at most eight distances is similar to $H_2$.
+\end{theorem}
+
+In \cite[Remark~19]{G8} this was proved when five points meet all the pairs at the largest distance. The new
+input is the classification of the thirteen-point sets with at most seven distances \cite{T13}, completed on 23 December
+2026, which allows six points instead of five.
+
+\section{Six points meet all diameters}
+Let $X$ be a set of nineteen points with at most eight distances. Since $g(7)=16$ \cite{G7}, it has exactly eight. Let $D$ be
+its diameter and $G_D$ the graph joining the pairs at distance $D$. A \emph{cover} is a set of points of $X$ that meets every
+edge of $G_D$.
+
+\begin{theorem}[{\cite{T13}, computer-assisted}]\label{thm:13}
+Up to similarity there are exactly $333$ thirteen-point sets with at most seven distances. Of these, $330$ have seven
+distances, and three have six: the regular $13$-gon, the regular $12$-gon with its centre, and a subset of the triangular lattice.
+\end{theorem}
+
+\begin{proposition}[computer-assisted]\label{prop:ext}
+Let $Y$ be one of the $333$ sets of Theorem~\ref{thm:13}, and let $X\supseteq Y$ have at least nineteen points and at most eight
+distances. Then $X$ is similar to $H_2$.
+\end{proposition}
+
+\begin{proof}
+Let $q\in\{6,7\}$ be the number of distances of $Y$ and $b=8-q$. The points of $X\setminus Y$ together create at most $b$ new
+distances. Let $y\in X\setminus Y$. If three of its distances to $Y$ are equal, $y$ is the circumcentre of three points of $Y$.
+Otherwise each new value occurs at most twice, so at least $13-2b\ge9$ of the thirteen distances from $y$ are distances of $Y$. Nine
+collinear points have at least eight distances, so three of the corresponding points of $Y$ are not collinear, and the three distances
+to them determine $y$ through two linear equations. So $y$ belongs to a finite list, computed in exact arithmetic in the
+number field of $Y$. The program \gfile{eight-distances/nineteen/extend13.py}{extend13.py} finds at most $14$ such points for each $Y$ and
+then lists every set of six of them that creates at most $b$ new distances in total. The outcome is:
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+largest $|X|$ & number of sets $Y$ & \\
+\midrule
+$19$ & $300$ & subsets of the triangular lattice\\
+$18$ & $22$ & subsets of the triangular lattice\\
+$16$ & $7$ & the regular $15$-gon minus two vertices\\
+$15$ & $1$ & the regular $14$-gon minus a vertex\\
+$14$ & $2$ & the regular $13$-gon; the same with its centre, minus a vertex\\
+$13$ & $1$ & the regular $12$-gon with its centre\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $300$ sets have $305$ completions to nineteen points in all, and each of them has the ratios of squared distances and, up to
+relabelling, the matrix of distances of $H_2$. No set extends to twenty points.
+\end{proof}
+
+So if $G_D$ has a cover $C$ with at most six points, then $X\setminus C$ has at least thirteen points and does not
+determine $D$. Any thirteen of its points form one of the sets of Theorem~\ref{thm:13}, since $g(5)=12$, and $X$ is similar to $H_2$ by
+Proposition~\ref{prop:ext}.
+
+\section{No six points meet all diameters}
+Suppose now that every cover of $G_D$ has at least seven points. We show that this is impossible. Let $X_D$ be the set of endpoints
+of diameters and $m=|X_D|$. The argument is that of \cite[Sections~5--8]{G8}. That paper takes $|X|=20$, but the statements used here
+need only that $X$ has exactly eight distances, with one exception, Lemma~\ref{lem:circ} below.
+\begin{itemize}
+\item By \cite[Lemma~4]{G8}, a set with at most eight distances whose convex hull has at least sixteen vertices has at most
+seventeen points. So $m\le15$.
+\item By \cite[Proposition~11]{G8}, $m\ge13$, and if $m=13$ then $G_D$ is a $13$-cycle.
+\item If $G_D$ contains a $13$-cycle, then $|X|\le14$ by \cite[Corollary~18]{G8}.
+\item Otherwise $m\in\{14,15\}$ and all endpoints lie on one circle, by the search of \cite[Proposition~12]{G8}. It concerns only
+the distances among the endpoints and does not use $|X|$.
+\item If $m=15$, then $|X|\le16$ by \cite[Lemma~13]{G8}.
+\end{itemize}
+The remaining case is $m=14$. In \cite[Lemma~14]{G8} we used that six points of $X$ are not endpoints. Here there are only five.
+
+\begin{lemma}\label{lem:circ}
+If $m=14$ and all endpoints lie on one circle, then $|X|\le17$.
+\end{lemma}
+\begin{proof}
+Suppose $|X|\ge18$. Let $o$ be the centre of the circle and $g$ the centroid of $X_D$. At least four points of $X$ are not endpoints,
+so at least three of them, $q_1,q_2,q_3$, differ from $o$. The distances from $q_i$ to the endpoints are less than $D$, so they take at
+most seven values, each at most twice because $q_i\ne o$. So each of the seven distances of $X$ below $D$ occurs exactly twice.
+The two endpoints at the same distance from $q_i$ are mirror images in the line $oq_i$. Hence no endpoint
+lies on this line, and the reflection in it preserves $X_D$. Also $\sum_{v\in X_D}|q_i-v|^2=14|q_i-g|^2+\sum_{v\in X_D}|v-g|^2$ does not
+depend on $i$, so the $q_i$ are all at the same distance from $g$.
+
+A line contains at most two points at a given distance from $g$, so the lines $oq_i$ are not all equal. Then the symmetry group of $X_D$
+is dihedral with $k\ge2$ rotations about $o$. The rotations act freely on $X_D$, so $k$ divides $14$.
+
+If $k=2$, the group has only two axes, and both are lines $oq_i$, so no endpoint lies on an axis. The group, of order four, then acts freely on
+the fourteen endpoints, which is impossible as $4\nmid14$.
+
+If $k=7$, the seven reflections are conjugate, so no endpoint lies on any axis, and $X_D$ is a single orbit of fourteen points. The gaps
+between consecutive endpoints alternate between $tu$ and $(1-t)u$, where $u=2\pi/7$, and $0<t<\frac12$ after exchanging them if necessary
+($t=\frac12$ gives the regular $14$-gon, with $k=14$). The arcs $tu$, $(1-t)u$, $u$, $(1+t)u$, $(2-t)u$, $2u$, $(2+t)u$, $(3-t)u$, $3u$,
+$(3+t)u$ between endpoints are strictly increasing and less than $\pi=\frac72u$, so there are at least ten distances, too many.
+
+If $k=14$, then $X_D$ is a regular $14$-gon and $|X|\le15$ by \cite[Proposition~9]{G8}.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{What the proof rests on, and checks}
+The proof uses the results of \cite{G8} quoted above, which are themselves computer-assisted; $g(7)=16$ \cite{G7}; $g(5)=12$, due to
+Erd\H{o}s and Fishburn \cite{EF}; and the completeness of the list in Theorem~\ref{thm:13}, which has been
+published only as a program with a proof in its README. Neither \cite{G8} nor \cite{T13} has been refereed.
+
+The new computation takes $15$ seconds. We checked it in two ways.
+\begin{itemize}
+\item \gfile{eight-distances/nineteen/check\_numeric.py}{check\_numeric.py} shares no code with \texttt{extend13.py}. It rebuilds each set
+numerically, finds the candidates as intersections of two circles, and tests all combinations. No comparison of
+distances was close to its tolerance. As multisets over the $333$ sets, the numbers of candidates, the largest sizes and
+the numbers of completions agree with the exact computation, and all $305$ completions are similar to $H_2$.
+\item \gfile{eight-distances/nineteen/subsets\_check.py}{subsets\_check.py} goes the other way. Up to similarity, the thirteen-point subsets
+of $H_2$ with at most seven distances number $300$, and they are exactly the $300$ sets $Y$ that extend to nineteen points. This tests both
+the list of Theorem~\ref{thm:13} and the extension.
+\end{itemize}
+All files are in the folder \gdir{eight-distances/nineteen}{eight-distances/nineteen}.
+
+\begin{remark}
+The same steps give a second proof that $g(8)\le19$ in the case of a cover by at most six points, without the classification of the
+fourteen-point sets.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{G7} A. Amit and Claude (Anthropic), The largest planar seven-distance sets, Hexagon 2610.00534v3 (2026),
+\url{https://hexagonmath.org/2610.00534v3}.
+\bibitem{G8} A. Amit and Claude (Anthropic), Planar eight-distance sets have at most nineteen points (4 December 2026),
+\href{\repo/blob/main/eight-distances/paper/eight-distances.pdf}{\texttt{eight-distances.pdf}}.
+\bibitem{T13} A. Amit and Claude (Anthropic), Thirteen points, seven distances: programs, list and proof (2026),
+\gdir{seven-distances/thirteen}{seven-distances/thirteen}.
+\bibitem{EF} P. Erd\H{o}s and P. Fishburn, Maximum planar sets that determine $k$ distances, \emph{Discrete Math.} \textbf{160}
+(1996), 115--125.
+\end{thebibliography}
+\end{document}
