@@ -13,10 +13,14 @@ import solve6
 from solve6 import minors, HALF, parse_real, psd, S, E6
 mp.mp.dps=40
 SN=[str(s) for s in S]; TMP=os.environ.get('TMPDIR','/tmp'); PID=os.getpid()
-def ms(V,P,args,timeout=300):
+MSTIME=int(os.environ.get('CURVES_TIMEOUT','300'))   # seconds for each msolve call
+def ms(V,P,args,timeout=None):
+    timeout=timeout or MSTIME
     a,b=f'{TMP}/p2_{PID}.in',f'{TMP}/p2_{PID}.out'; open(a,'w').write(','.join(V)+'\n0\n'+',\n'.join(P)+'\n')
     if os.path.exists(b): os.remove(b)
-    subprocess.run(['msolve','-f',a,'-o',b]+args,capture_output=True,timeout=timeout); return open(b).read()
+    r=subprocess.run(['msolve','-f',a,'-o',b,'-t',os.environ.get('MSOLVE_THREADS','1')]+args,capture_output=True,timeout=timeout)
+    if r.returncode!=0 or not os.path.exists(b): raise RuntimeError(f'msolve failed (exit {r.returncode}; -9 is usually out of memory)')
+    return open(b).read()
 def gb(o):
     body=o[o.index('['):].strip().rstrip(':').strip()[1:-1]; return [g.strip().replace(' ','') for g in body.split(',') if g.strip()]
 def ex(e): return str(sp.expand(e)).replace('**','^').replace(' ','')

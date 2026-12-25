@@ -11,7 +11,12 @@ A real solution is a configuration when C is positive semidefinite (eigenvalues 
 
 usage: python3 solve6.py SHARD NSHARDS PATTERNFILE OUT.jsonl [TIMEOUT]
        one JSON line per pattern: [pattern, fewest distances on five points, seconds, status, #real solutions,
-       configurations as sorted squared distances / the largest (14 digits)]; status zerodim | empty | posdim | timeout.
+       configurations: the squared distances of classes 0..6 / the largest (14 digits), one per similarity class]; status
+       zerodim | empty | posdim | timeout.
+       (The first full run, on AWS, wrote each configuration as its sorted values and so merged two non-similar
+       configurations of one pattern with the same distance values; recount.py restores them.)
+       An identically zero 3x3 minor is skipped (the first full run passed it to msolve as 'nan', which made msolve
+       report no solutions; the 2,681 patterns affected were rerun).
        Restartable: patterns already in OUT are skipped."""
 import sys, os, json, time, itertools, subprocess, re
 from fractions import Fraction
@@ -41,9 +46,11 @@ def minors(col):
     for r in itertools.combinations(range(5), 3):
         for c in itertools.combinations(range(5), 3):
             m = sp.expand(C.extract(list(r), list(c)).det())
+            if m == 0:
+                continue   # identically zero minor (dividing by its content would give nan, which msolve reads as 'no solutions')
             m = sp.expand(m / sp.gcd_terms(sp.Poly(m, *S).content()))   # primitive, integer coefficients
-            if m != 0:
-                out.add(ps(m))
+            out.add(ps(m))
+    assert all('nan' not in p and 'zoo' not in p for p in out)
     return sorted(out)
 
 def parse_real(out):
@@ -87,13 +94,23 @@ def solve(col, timeout=600):
     except subprocess.TimeoutExpired:
         return 'timeout', 0, []
     if isinstance(r, str): return r, 0, []
-    conf = []
+    conf = []; seen = set()
     for q in r:
         v = [mp.mpf(Fraction(a + b).numerator) / (2 * Fraction(a + b).denominator) for a, b in q[3:]]
         if psd(col, v):
-            vals = sorted([mp.mpf(1)] + v); key = [mp.nstr(x / vals[-1], 14) for x in vals]
-            if key not in conf: conf.append(key)
+            vals = [mp.mpf(1)] + v; top = max(vals)
+            key = [mp.nstr(x / top, 14) for x in vals]          # values of classes 0..6, scaled to max 1
+            k = canon(col, vals)
+            if k not in seen: seen.add(k); conf.append(key)
     return 'zerodim', len(r), conf
+
+VPERM = [[E6.index(tuple(sorted((p[i], p[j])))) for i, j in E6] for p in itertools.permutations(range(6))]
+
+def canon(col, vals):
+    """similarity class of the configuration: least relabelling of its edges by value rank, plus the scaled values"""
+    order = sorted(range(7), key=lambda c: vals[c]); rank = {c: i for i, c in enumerate(order)}
+    e = [rank[c] for c in col]; top = max(vals)
+    return min(tuple(e[k] for k in p) for p in VPERM), tuple(mp.nstr(vals[c] / top, 12) for c in order)
 
 if __name__ == '__main__':
     sh, ns, FN, OUT = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], sys.argv[4]
