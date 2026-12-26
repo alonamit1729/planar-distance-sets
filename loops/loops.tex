@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets/blob/main/loops}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\re}{Re}\DeclareMathOperator{\im}{Im}
+\title{One-parameter families of planar distance sets\\ close up into loops}
+\author{Alon Amit and Claude}\date{26 December 2026}
+\begin{document}\maketitle
+
+\noindent The \emph{pattern} of $n$ labelled points in the plane says which pairs are at equal distance. Many patterns in the
+\href{https://affinemess.com/#applets/fixed-distances}{Fixed Distances table} are flexible: the points can move, with equal distances
+staying equal. When the family of a pattern has one parameter (up to similarity) and points are allowed to pass through each other, the
+motion was seen, numerically, to come back to its start. We show that it always does, and why points merge
+along the way so often. The first fact is a standard property of real algebraic curves, once the space of shapes is set up properly; the second
+has a short topological proof in many cases.
+
+\section{Every one-parameter family closes up}
+
+Write the points as complex numbers $z_1,\dots,z_n$, not all equal, with $\sum z_i=0$ and $\sum|z_i|^2=1$. This fixes the position and the size, and
+allows some of the points to coincide. What remains is rotation, and the matrix
+\[M=(z_i\bar z_j)_{i,j}\]
+determines the points exactly up to rotation. The matrices $M$ are the Hermitian matrices with $M^2=M$, trace $1$ and zero row sums. They form a compact real
+algebraic set $\Sigma_n$, a copy of $\C P^{n-2}$: Kendall's shape space \cite{Kendall}. Squared distances are linear in $M$:
+\[|z_i-z_j|^2=M_{ii}+M_{jj}-2\re M_{ij}.\]
+So for any system $E$ of homogeneous linear equations between squared distances, the solutions form a
+compact real algebraic set $X_E\subset\Sigma_n$. A pattern is the case where $E$ says that certain distances are equal. A mirror image has
+the matrix $\overline M$, and counts as a different shape unless the points are collinear.
+
+\begin{theorem}\label{loop} Suppose that $X_E$ is one-dimensional near one of its points $M_0$, and let $\gamma$ be a nonconstant
+real-analytic arc in $X_E$ through $M_0$. Then there is a real-analytic map $\Gamma:\R/\mathbb Z\to X_E$, injective outside a finite set, such that $\gamma$ runs along
+$\Gamma$, and so does every analytic continuation of $\gamma$.\end{theorem}
+
+\noindent In words: follow the motion, going straight on through singular states and mergers, and it returns to the shape where it started, not only to its mirror image.
+
+\begin{proof} Near $M_0$ the set $X_E$ is semialgebraic of dimension 1, so its Zariski closure there has dimension 1 \cite[Section 2.8]{BCR}. Hence the Zariski
+closure $C$ of $\gamma$ is a curve. It lies in $X_E$, so $C$ is compact. It is irreducible: if $C=C_1\cup C_2$, then one of the two closed analytic subsets
+$\gamma^{-1}(C_i)$ of an interval has an accumulation point, and is the whole interval.
+
+Let $\nu:N\to\widehat C$ be the normalization of the projective closure of the complexification of $C$. Here $N$ is a compact Riemann surface, and complex conjugation lifts to an
+antiholomorphic involution of $N$. Its fixed points $N(\R)$ form a compact one-dimensional manifold, that is, finitely many circles. The map $\nu$ sends $N(\R)$ to real points of $\widehat C$. None of
+these is at infinity: only finitely many points of $N$ lie over infinity, so a circle through one of them would give points of $C$ tending to infinity, and $C$ is compact.
+So $\nu$ maps each circle analytically into $C$. It is injective outside a finite set, because $\nu$ is an isomorphism outside a finite set.
+
+The arc $\gamma$ extends to a holomorphic map from a neighbourhood of its interval in $\C$, and this map lifts to $N$, since the domain is
+normal. The lift is unique, hence compatible with conjugation, so it sends the interval into $N(\R)$, and into one circle. Take $\Gamma$ to be $\nu$ on that circle. The same argument
+applies to every analytic continuation of $\gamma$.\end{proof}
+
+\begin{corollary}\label{leave} Let $F$ be the family of all sets of $n$ different points with exactly a given pattern (distances the pattern does not equate are different), and suppose it is one-dimensional near one of its sets.
+Then the loop through this set lies in $F$ except at finitely many states, where two points merge or two different distances become equal.\end{corollary}
+\begin{proof} On the loop, $|z_i-z_j|^2$ and the differences of two squared distances are analytic. Those that are not zero at the starting set have finitely many zeros.\end{proof}
+
+\noindent Some remarks on what the theorem does and does not need.
+
+\emph{Size.} Fixing $\sum|z_i|^2$ is what makes the space compact. If one fixes a chosen distance instead, and that distance shrinks to $0$ relative to the others, the same loop
+looks like a motion that runs off to infinity (Table~\ref{six}, last row).
+
+\emph{Rotation.} The shape returns, but in the plane the set comes back turned by some angle.
+
+\emph{Other components.} Pieces of $X_E$ of higher dimension do no harm, even where the loop runs into them: the curve $C$ is determined by the starting arc alone.
+For the same reason the theorem covers families with more parameters after enough extra linear equations, such as fixed ratios of squared distances, are added to $E$.
+
+\emph{Singular states.} Where several branches meet, the loop is the analytic continuation. Where $C$ has a cusp, that continuation reverses its direction, but onto another branch, not back along the same one.
+
+\section{Why points merge so often}\label{merge}
+
+Compactness does not explain mergers. For two unrelated points a merger is two conditions, $z_i-z_j=0$ in the plane, and on a curve one does not expect to meet it. But if the
+pattern makes two points equidistant from a third, only the angle between them is left, and a merger is one condition. The next theorem says when it
+cannot be avoided. Let $\Gamma$ be a loop as in Theorem~\ref{loop} on which the $n$ points are different except at finitely many states. By a \emph{centre} we mean a fixed combination $p=\sum c_mz_m$ with real $c_m$ and $\sum c_m=1$:
+one of the points, for instance, or the centroid of some of them. A point $z_i$ and a centre $p$ determine $|z_i-p|^2$, which is again linear in $M$. Suppose $|z_i-p|=|z_j-p|$ on the whole loop, not identically $0$. Put
+\[u=(z_i-p)\overline{(z_j-p)},\qquad \rho=|z_i-p|^2=|z_j-p|^2,\qquad w=u/\rho .\]
+Both $u$ and $\rho$ are analytic on the loop, and $|u|=\rho$, so they vanish to the same order wherever they vanish. Hence $w$ extends to a continuous map from the loop to the unit circle. Since
+$|z_i-z_j|^2=2\rho-2\re u$, \emph{the points $z_i$ and $z_j$ merge wherever $w=1$.}
+
+\begin{theorem}\label{forced} In each of these cases there is a merger on $\Gamma$.
+\begin{enumerate}\itemsep2pt
+\item[(a)] Two points $z_i,z_j$ are equidistant from a centre and $w$ has nonzero degree: the direction from $p$ to $z_i$ makes a nonzero number of net turns relative to the direction to $z_j$. Then $z_i$ and $z_j$ merge.
+\item[(b)] $\Gamma$ is its own mirror image, and three points are equidistant from a centre. Then two of the three merge.
+\item[(c)] $\Gamma$ is its own mirror image, and the pattern contains a kite: $|z_a-z_i|=|z_a-z_j|$ and $|z_b-z_i|=|z_b-z_j|$. Then $z_i,z_j$ merge, or $z_a,z_b$ do.
+\end{enumerate}\end{theorem}
+\begin{proof} (a) A map to the circle of nonzero degree takes the value 1.
+
+In (b) and (c), $M\mapsto\overline M$ maps $C$ to itself, so it lifts to an involution $\sigma$ of the parameter circle with $\Gamma(\sigma t)=\overline{\Gamma(t)}$. It is not the identity: otherwise
+all sets on the loop would be collinear, but on a line at most two different points are equidistant from a centre, and in a kite of four different points $z_i,z_j$ or $z_a,z_b$ would coincide. Choose $t_0$ with $\sigma t_0\ne t_0$, and an arc $A$ from $t_0$ to $\sigma t_0$.
+
+(b) Let the points be $z_1,z_2,z_3$, and let $w_{ij}$ be the function above for $z_i,z_j$. Then $w_{12}w_{23}=w_{13}$, and $w_{ij}(\sigma t)=\overline{w_{ij}(t)}$. Write $w_{ij}=e^{i\theta_{ij}}$ on $A$ with $\theta_{ij}$ continuous and
+$\theta_{12}+\theta_{23}=\theta_{13}$. Then $\theta_{ij}(t_0)+\theta_{ij}(\sigma t_0)=2\pi k_{ij}$ with integers $k_{12}+k_{23}=k_{13}$. The average of the two end values is $\pi k_{ij}$, so $\theta_{ij}$ takes the
+value $\pi k_{ij}$ on $A$. The three $k_{ij}$ are not all odd. Where $k_{ij}$ is even, $w_{ij}=1$ at that state.
+
+(c) The function $\im\big((z_i-z_a)\overline{(z_b-z_a)}\big)$ is analytic on the loop and changes sign under $\sigma$, so it vanishes at some state. There $z_i,z_a,z_b$ are collinear. If $z_a\ne z_b$, then $z_i$ is the only point of the plane
+with its distances to $z_a$ and $z_b$, so $z_j=z_i$.\end{proof}
+
+\begin{remark} The simplest example is the isosceles triangle, with apex angle $\theta$. The angle runs once around the circle, so $w=e^{i\theta}$ has degree 1, and the two base points merge at $\theta=0$. The involution of a loop that is its own mirror image either has no fixed point or has exactly two, and these
+are the collinear sets on the loop. At a collinear set some points must coincide if $n\ge d+2$, because the leftmost of $n$ different points on a line has $n-1$ different distances. \end{remark}
+
+\section{The families of the table}
+
+We followed the 1917 one-parameter families of the table numerically
+(\href{\repo/loops.py}{\texttt{loops.py}}, output \href{\repo/trace.log}{\texttt{trace.log}}). By Theorem~\ref{loop} all of them close; the computation shows what happens on the way, and it is not a proof.
+On 1911 of them the tracer returns to the start with two different step sizes, and the two lengths agree to $10^{-4}$. The other 6 are treated below.
+
+\begin{table}[ht]\centering
+\begin{tabular}{@{}lr@{}}\toprule
+loops traced & 1911\\
+\quad with a merger & 1856\\
+\quad without a merger & 55\\
+loops for which Theorem~\ref{forced} forces a merger & 1632\\
+\quad by (a) & 1449\\
+\quad by (b) or (c) & 430\\\midrule
+loops that are their own mirror image & 607\\
+\quad with two collinear sets / with none & 296 / 311\\\midrule
+merged states, on all loops & 6609\\
+\quad where a merging pair is equidistant from another point & 5492\\
+\quad where a merging pair is equidistant from a centroid & 6205\\\bottomrule
+\end{tabular}
+\caption{Centres are the centroids of sets of points, single points included; the midpoint of the pair itself is not counted.}\label{num}\end{table}
+
+\noindent So on most loops with a merger, 1632 of 1856 (88\%), Theorem~\ref{forced} explains it, and at most mergers the pattern makes a merging pair equidistant from a centre, so that one condition suffices. For the other 224 loops we have no
+proof that a merger had to occur. Mergers are not automatic: of the 55 loops without one, 19 are their own mirror image, for example $(4,3)$ card 8, so being its own mirror image is not enough by
+itself: (b) and (c) need the three equidistant points or the kite.
+
+\paragraph{Six cards need care.} On these the tracer behind the table had either gone there and back or not started. Theorem~\ref{loop} applies to them too, and we could see the loop on each (\href{\repo/special.py}{\texttt{special.py}},
+output \href{\repo/special.log}{\texttt{special.log}}). Four have exact parametrizations. The equalities of the pattern and no others hold identically along these curves (checked with computer algebra), and
+the drawn set lies on them (checked to $10^{-7}$). The points $A,B,\dots$ are in the order of the card.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lp{118mm}@{}}\toprule card & closed curve\\\midrule
+$(5,5)$ 393 & $A,B=(\mp1,0)$, $C=(2\cos2\theta-1,\,2\sin2\theta)$, $D=(0,\cot\frac\theta2)$, $E=(0,\cot\frac\theta2-4\sin\theta)$. $C,E$ merge at $\theta=\pm30^\circ,\pm150^\circ$; $B,C$ and $D,E$ at $180^\circ$; $A,B,C$ and $D,E$ at $0^\circ$.\\[3pt]
+$(6,6)$ 44470 & $A,B=(\mp1,0)$, $C,D=(\mp(2\cos2\theta-1),\,2\sin2\theta)$, $E=(0,4\sin\theta-\tan\frac\theta2)$, $F=(0,-\tan\frac\theta2)$. $C,D,E$ merge at $\pm30^\circ,\pm150^\circ$; $A,C$ and $B,D$ and $E,F$ at $0^\circ$; $A,B,C,D$ and $E,F$ at $180^\circ$.\\[3pt]
+$(6,7)$ 9 & $A=0$, $B=1$, $F=e^{i\pi/3}$, $E=e^{i\theta}$, $D=E\,(\frac12+is)$, and $C$ is $D$ turned by $-120^\circ$ about the centre of the triangle $ABF$. The pattern leaves a quadratic equation for $s$, which has the two solutions
+$s=\frac1{2\sqrt3}$ and $s=-\frac1{\sqrt3}\big(2\sin(\theta-30^\circ)+\frac12\big)$: two closed curves. Both have mergers.\\[3pt]
+$(6,7)$ 2305 & $A,B,C,D=(0,0),(1,0),(-1,0),(2,0)$, $E,F=(\pm\frac32,h)$, with $h$ real or $\infty$. At $h=\infty$ (in fixed size) $A,B,C,D$ merge and $E,F$ merge.\\
+\bottomrule\end{tabular}
+\caption{Exact loops ($\theta$ runs around the circle).}\label{six}\end{table}
+
+\noindent They show what can mislead a tracer. The first two loops touch, at the state where the points gather in two places ($\theta=0^\circ$ and $180^\circ$ respectively), a curve of sets in which $B,C$ and $D,E$, or $A,C$ and $B,D$ and $E,F$, are merged throughout:
+an isosceles triangle with varying height. The two curves have the same tangent there, and a tracer can leave along the wrong one. On $(6,7)$ card 9 the
+drawn set itself is a crossing point of the two curves, at $\theta=240^\circ$. On $(6,7)$ card 2305 the equations have a solution space that is too large by one at first order (rank computed at several $h$).
+
+On $(6,7)$ cards 231 and 265 the arc through the drawn set runs, in both directions, into the same state: an equilateral triangle with all 6 points at its corners (in groups of 4, 1, 1 and 3, 2, 1). There the loop
+has a cusp. At distance $r$ from the triangle $T$, both ends are $T+r\,u+r^{3/2}c+\cdots$ with the same $u$ and opposite $c$, so one is the continuation of the other and the loop is closed. This expansion is fitted numerically.
+
+\begin{thebibliography}{9}
+\bibitem{BCR} J. Bochnak, M. Coste, M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998. \href{https://doi.org/10.1007/978-3-662-03718-8}{doi:10.1007/978-3-662-03718-8}
+\bibitem{Kendall} D. G. Kendall, Shape manifolds, Procrustean metrics, and complex projective spaces, \emph{Bull. London Math. Soc.} 16 (1984), 81--121. \href{https://doi.org/10.1112/blms/16.2.81}{doi:10.1112/blms/16.2.81}
+\end{thebibliography}
+\end{document}
