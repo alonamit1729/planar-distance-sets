@@ -1,0 +1,124 @@
+(3, 3) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(3, 2) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(4, 6) arc family dim 3 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(4, 5) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(4, 4) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(4, 5) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(4, 3) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(4, 4) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(5, 8) arc family dim 3 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 8) arc family dim 3 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 6) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(5, 8) arc family dim 3 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 6) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 6) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 5) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(5, 6) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(5, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 6) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 6) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(5, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 4) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(5, 5) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(5, 6) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(5, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 4), (np.True_, 4)] <- tangent space bigger
+(5, 5) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(5, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(5, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(6, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 3), (np.True_, 3)] <- tangent space bigger
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 6) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 7) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 2 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 5) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 6) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(6, 6) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 6) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(6, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 2), (np.True_, 2)] <- tangent space bigger
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 6) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(7, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(8, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(8, 7) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(8, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(8, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(8, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(8, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 
+(9, 8) arc family dim 1 exact pattern, tangent dim: [(np.True_, 1), (np.True_, 1)] 

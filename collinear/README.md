@@ -1,0 +1,29 @@
+# Collinear sets in the Fixed Distances table
+
+Question: does the table of n-point sets with d distances (<https://affinemess.com/#applets/fixed-distances>) miss any
+sets whose points all lie on a line? Checked on 26 December 2026, for every cell with d ≤ 7.
+
+**A collinear set is never rigid in the plane.** Put its points on a circle of radius R, at arc lengths equal to their
+positions on the line. Two points at distance D get the chord 2R sin(D/2R), which depends only on D and increases with
+D while the whole arc is shorter than half the circle. So equal distances stay equal and different ones stay different,
+and as R → ∞ the arc tends to the line. Every collinear set is therefore a limit of non-collinear sets with the same
+pattern. It belongs to a family, and what can be missing from the table is only that family.
+
+**Where they occur.** The distances from the leftmost point are all different, so n collinear points have at least
+n − 1 distances: only cells with n ≤ d + 1 can contain collinear sets.
+
+**Result.** Up to reversal there are 56 collinear patterns with at least three points and d ≤ 7,
+38 in solid cells and 18 in the dashed cells (6,7), (7,7), (8,7). In every solid cell the family of each one is listed, and so it is
+in (7,7) and (8,7). In the dashed cell (6,7) three patterns on the line, {0, s, 2s, c, c+s, c+2s} with c < s, s < c < 2s or c > 2s, are one
+pattern in the plane, and its two-parameter family (two congruent isosceles triangles on one circle, one a rotation of
+the other) is not in the published list. The counts of that cell are lower bounds, so nothing stated there is false.
+
+| file | what it does |
+|---|---|
+| `lines.py 8` | all patterns of collinear sets with at most 8 distances, one point at a time, in exact rational arithmetic (positivity by z3); writes `lines8.pkl` |
+| `brute.py` | independent check: the patterns that fix the set on the line, against all integer sets up to 30 or 40 |
+| `arcs.py` | bends every pattern onto a circle, checks the pattern in floating point, and gives the rank bound for the dimension |
+| `match.py` | looks each pattern up in the table's families (needs `affinemess-website` next to this repository) |
+
+Run in this order (`pip install z3-solver numpy sympy`); all four take under a minute. The logs are the output.
+Card numbers in `match.log` are those of the table's entry pages.

@@ -1,0 +1,6 @@
+4 max coord 4 {3: (1, True), 4: (1, True)}
+5 max coord 8 {4: (1, True), 5: (3, True), 6: (3, True), 7: (4, True)}
+6 max coord 10 {5: (1, True), 6: (4, True), 7: (10, True), 8: (22, True)}
+7 max coord 10 {6: (1, True), 7: (4, True), 8: (17, True)}
+8 max coord 9 {7: (1, True), 8: (5, True)}
+9 max coord 8 {8: (1, True)}
