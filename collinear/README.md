@@ -25,5 +25,8 @@ the other) is not in the published list. The counts of that cell are lower bound
 | `arcs.py` | bends every pattern onto a circle, checks the pattern in floating point, and gives the rank bound for the dimension |
 | `match.py` | looks each pattern up in the table's families (needs `affinemess-website` next to this repository) |
 
-Run in this order (`pip install z3-solver numpy sympy`); all four take under a minute. The logs are the output.
+| `branches.pdf` (`.tex`) | proof that on eight cards of the table the drawn set cannot be flexed to its collinear set without two points merging |
+| `branches.py` | the exact computations behind it (Singular, msolve; input `branches.json`, output `branches-check.log`) |
+
+Run the first four in this order (`pip install z3-solver numpy sympy`); they take under a minute. The logs are the output.
 Card numbers in `match.log` are those of the table's entry pages.

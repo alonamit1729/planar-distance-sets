@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\definecolor{link}{RGB}{0,90,220}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets/blob/main/collinear}
+\newcommand{\R}{\mathbb R}
+\title{Collinear sets that a flex cannot reach}
+\author{Alon Amit and Claude}\date{26 December 2026}
+\begin{document}\maketitle
+
+\noindent The \emph{pattern} of a set of $n$ labelled points in the plane says which pairs are at equal distance. A \emph{flex} is a
+continuous motion of the points that keeps these equalities and never lets two points merge. Two different distances may become
+equal for a moment; so what we prove impossible is impossible under the stricter rule too. Sets are considered up to similarity. In the
+\href{https://affinemess.com/#applets/fixed-distances}{Fixed Distances table}, a family card shows one set with a given pattern.
+
+\begin{proposition}\label{arc} Every collinear set is reached by a flex from a set that is not collinear.\end{proposition}
+\begin{proof} Put the points on a circle of radius $R$, at arc lengths equal to their positions on the line. Two points at distance $D$
+get the distance $2R\sin(D/2R)$, which depends only on $D$, and is increasing in $D$ while the whole arc is shorter than a half circle. So the pattern is
+kept, and the set tends to the line as $R\to\infty$.\end{proof}
+
+\noindent So a collinear set is never isolated. But the solutions of a pattern may have several branches, and the line may be
+out of reach from some of them.
+
+\begin{theorem}\label{main} For each of the eight cards in Table~\ref{t} there is no flex from the set drawn on the card to a
+collinear set with the same pattern.\end{theorem}
+
+\begin{table}[h]\centering
+\begin{tabular}{@{}llllrr@{}}\toprule
+$(n,d)$ & card & collinear set & relation on the branch & $u$, drawing & $u$, line\\\midrule
+$(4,3)$ & 5 & 0, 1, 2, 3 & $(AD^2-AC^2)^2=AB^2\cdot CD^2$ & $-3.50$ & $0.33$\\
+$(5,4)$ & 483 & 0, 1, 2, 3, 4 & $(BE^2-BD^2)^2=BC^2\cdot DE^2$ & $-1.79$ & $2.00$\\
+$(5,5)$ & 269 & 0, 1, 2, 3, 5 & $(AE^2-AD^2)^2=AC^2\cdot DE^2$ & $-4.48$ & $0.20$\\
+$(5,5)$ & 395 & 0, 1, 2, 4, 5 & $(AE^2-AD^2)^2=AC^2\cdot DE^2$ & $-32.45$ & $0.32$\\
+$(6,5)$ & 3099 & 0, 1, 2, 3, 4, 5 & $(AC^2-AD^2)^2=AB^2\cdot CD^2$ & $-1.93$ & $0.20$\\
+$(7,7)$ & 5 & 0, 1, 2, 3, 4, 5, 7 & $(AD^2-AB^2)^2=AE^2\cdot BD^2$ & $-9.16$ & $0.16$\\
+$(8,7)$ & 5 & 0, 1, 2, 3, 4, 5, 6, 7 & $(AD^2-AB^2)^2=AE^2\cdot BD^2$ & $-1.95$ & $2.00$\\
+$(6,7)$ & 28 & 0, 3, 4, 5, 6, 9 & Section~\ref{six} & & \\
+\bottomrule\end{tabular}
+\caption{Here $u$ is the difference of squared distances on the left of the relation (with labels as on the card), measured in units of the squared distance that is smallest on the drawing.}\label{t}
+\end{table}
+
+\section{The seven one-parameter families}
+\paragraph{The idea.} In an isosceles trapezoid with parallel sides $a,b$, legs $c$ and diagonals $e$, Ptolemy's theorem gives $e^2-c^2=ab$. In
+the family, the two parallel sides can point the same way or opposite ways; in the second case the legs and the diagonals change roles. In both cases
+\begin{equation}\label{pt} (e^2-c^2)^2=a^2b^2 .\end{equation}
+So $u=e^2-c^2$ is a continuous function that vanishes only if $a=0$ or $b=0$, that is, only if two points merge. If $u$ is negative at the
+drawing and positive at the line, no flex joins them, as long as \eqref{pt} holds along the way.
+
+\paragraph{The proof.} Let $s_0,s_1,\dots$ be the squared distances of the pattern, with $s_0=1$. The sets with the pattern correspond to real points of
+the variety $V$ where the $3\times3$ minors of the Gram matrix of the points vanish and no $s_i$ is $0$. For each card
+\href{\repo/branches.py}{\texttt{branches.py}} decomposes $V$ into irreducible components over $\mathbb Q$ with
+\href{https://www.singular.uni-kl.de/}{Singular} and checks the following (\href{\repo/branches-check.log}{output}).
+\begin{enumerate}
+\item The drawing lies on exactly one component $K$.
+\item The relation in Table~\ref{t} holds on $K$: its two sides differ by an element of the ideal of $K$.
+\item The real points that $K$ shares with the other components, isolated with \href{https://msolve.lip6.fr/}{msolve}, are only the line itself.
+\item The difference $u$ has opposite signs at the drawing and at the line.
+\end{enumerate}
+For each of the seven patterns the collinear set is unique up to similarity, and all labellings that fit the pattern give the same values $s_i$ (\href{\repo/match.log}{list}).
+Suppose a flex leads from the drawing to it, and stop the flex when the $s_i$ first take these values. By 1 and 3 the flex stays in $K$ until then. By 4 the
+continuous function $u$ is zero somewhere on the way, and by 2 one of the distances on the right is zero there. So two points merge, a
+contradiction. \qed
+
+\section{Card 28 of $(6,7)$}\label{six}
+The collinear set is $0,3,4,5,6,9$. With the labels of the card the equal distances are
+\[AB=AF=BE,\quad AC=BD=CD,\quad AD=BC,\quad AE=BF,\quad CE=DF,\quad CF=DE .\]
+They are unchanged when we swap $A\leftrightarrow B$, $C\leftrightarrow D$, $E\leftrightarrow F$. So for a set with these equalities that is not
+collinear, an isometry of the plane makes this swap. It is an involution and not the identity, so it is either the reflection in the
+perpendicular bisector of $AB$ or the half-turn about the midpoint of $AB$. It cannot be both, since the isometry is determined by its action on three points not on a line. Each
+of the two kinds is closed. Hence a flex through sets that are not collinear cannot change from one kind to the other.
+
+\begin{lemma} No flex leads from a set of the mirror kind with $AD^2<AC^2$ to a collinear set. The set on card 28 is one of these.\end{lemma}
+\begin{proof} Let $A=(1,0)$, $B=(-1,0)$, $C=(c,h)$, $D=(-c,h)$, $E=(e,k)$, $F=(-e,k)$. The equalities that do not follow from the mirror symmetry are $AC=CD$ and $AF=AB$:
+\[ h^2=4c^2-(1-c)^2=(3c-1)(c+1),\qquad (e+1)^2+k^2=4 .\]
+The first gives $c\ge\frac13$ or $c\le-1$. So $c$ keeps its sign along the flex, up to and including the first collinear set. Now $AD^2-AC^2=4c$,
+so $c\le-1$ at the start and at the end. At a collinear set $h=0$, so $c=-1$ and $C=B$: two points have merged, a contradiction. On the card $c\approx-2.284$.\end{proof}
+
+\begin{remark} The pattern of card 28 also has the half-turn kind, and there every set can be flexed to the line. With $A=1$, $B=-1$ in the complex plane,
+$D=-C$ and $F=-E$, the conditions are $C=-\frac13+\frac23e^{i\gamma}$ and $E=-1+2e^{i\varepsilon}$. Points merge only for $\gamma=\pi$ ($C=B$) or $\varepsilon=0$ ($E=A$):
+$E=\pm C$ is possible only where $E=A$ and $C=B$, because $|C+1|\le\frac43<2$ and $|1-C|\le 2$ with equality only for $C=-1$. So the half-turn sets form an open square
+$-\pi<\gamma<\pi$, $0<\varepsilon<2\pi$, which is connected, and its centre $\gamma=0$, $\varepsilon=\pi$ is the line.\end{remark}
+
+\end{document}
