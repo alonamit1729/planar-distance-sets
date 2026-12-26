@@ -7,6 +7,7 @@ inputs (in DIR, default '.'):
   six-points-curves.jsonl.gz      curves6.py on the positive-dimensional patterns (sorted values)
   curves-zero-minors.jsonl.gz     curves6.py on the positive-dimensional patterns among the 2,681
   hard.jsonl.gz                   curves7.py on the patterns where solve6.py or curves6.py ran out of time or memory
+  rigid7.jsonl.gz                 rigid7.py: the rigid points of the other positive-dimensional patterns, values in class order
 output: result.json (counts) and rigid6_7.txt.gz: one rigid set per line, up to similarity: its pattern (as in
   solve6.py), the seven squared distances divided by the largest (increasing), and, where needed to tell sets apart
   ('-' otherwise), the edge labelling by value rank (15 digits 0..6, least under relabelling the points)."""
@@ -48,6 +49,12 @@ curves = {}
 for f in ('six-points-curves.jsonl.gz', 'curves-zero-minors.jsonl.gz'):
     for r in rd(f): curves[''.join(map(str, r['col']))] = (r, 'sorted')
 for r in rd('hard.jsonl.gz'): curves[''.join(map(str, r['col']))] = (r, 'classes')
+# the rigid points of the other positive-dimensional patterns with their values in class order (rigid7.py): rebuilding
+# them from sorted values also accepted assignments that lie on a family (ChatGPT's audit, December 2026)
+for r in rd('rigid7.jsonl.gz'):
+    k = ''.join(map(str, r['col'])); assert r['status'] == 'ok' and curves[k][1] == 'sorted'
+    curves[k] = (dict(curves[k][0], rigid=r['rigid']), 'classes')
+assert not any(kind == 'sorted' and r.get('rigid') for r, kind in curves.values())
 fam = collections.Counter(); famdim = collections.Counter(); open_ = []
 for k, (r, kind) in curves.items():
     status[k] = 'posdim:' + r['status'][:20]
@@ -55,7 +62,7 @@ for k, (r, kind) in curves.items():
     for cf in r.get('rigid', []):
         S = from_sorted(k, sorted(cf, key=float)) if kind == 'sorted' else from_classes(k, cf)
         S = {(k, tuple(v), ''.join(map(str, c))) for c, v in S}
-        rigid |= S; src['posdim'] += len(S)
+        src['posdim'] += len(S - rigid); rigid |= S
     dims = sorted({c['dim'] for c in r['comps'] if c.get('real_psd')})
     if dims: fam['patterns with a family'] += 1; famdim[max(dims)] += 1
     if r.get('rigid'): fam['patterns with curves and rigid sets'] += 1
