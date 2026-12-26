@@ -13,10 +13,11 @@ pattern. It belongs to a family, and what can be missing from the table is only 
 n − 1 distances: only cells with n ≤ d + 1 can contain collinear sets.
 
 **Result.** Up to reversal there are 56 collinear patterns with at least three points and d ≤ 7,
-38 in solid cells and 18 in the dashed cells (6,7), (7,7), (8,7). In every solid cell the family of each one is listed, and so it is
-in (7,7) and (8,7). In the dashed cell (6,7) three patterns on the line, {0, s, 2s, c, c+s, c+2s} with c < s, s < c < 2s or c > 2s, are one
-pattern in the plane, and its two-parameter family (two congruent isosceles triangles on one circle, one a rotation of
-the other) is not in the published list. The counts of that cell are lower bounds, so nothing stated there is false.
+51 in solid cells and 5 in the dashed cells (7,7), (8,7). In every cell the family of each one is listed. In (6,7) three patterns on the
+line, {0, s, 2s, c, c+s, c+2s} with c < s, s < c < 2s or c > 2s, are one pattern in the plane: its two-parameter family (two congruent
+isosceles triangles on one circle, one a rotation of the other) was missing from the table while the cell held lower bounds, and is
+card 2309 since the cell was classified ([`seven-distances/six-points/`](../seven-distances/six-points)). Every (6,7) family through a
+collinear set now has a card on the page (`match.log`).
 
 | file | what it does |
 |---|---|
