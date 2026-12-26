@@ -12,11 +12,13 @@ for s in itertools.permutations(range(6)):
     VP.append([EI[tuple(sorted((s[i],s[j])))] for i,j in E6])
 VP=np.array(VP)   # 720 x 15: edge k of relabelled = edge VP[k]
 IN,sh,ns,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-fo=open(out,'w')
+import os
+done=set(json.loads(l)[0] for l in open(out)) if os.path.exists(out) else set()
+fo=open(out,'a')
 for n,l in enumerate(gzip.open(IN,'rt')):
     if n%ns!=sh: continue
     r=json.loads(l)
-    if not r[5]: continue
+    if not r[5] or r[0] in done: continue
     P=np.array([int(c) for c in r[0]])
     keys=set(); res=[]
     for cf in r[5]:

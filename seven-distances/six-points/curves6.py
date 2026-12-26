@@ -24,7 +24,8 @@ def ms(V,P,args,timeout=None):
 def gb(o):
     body=o[o.index('['):].strip().rstrip(':').strip()[1:-1]; return [g.strip().replace(' ','') for g in body.split(',') if g.strip()]
 def ex(e): return str(sp.expand(e)).replace('**','^').replace(' ','')
-def sing(script,timeout=120):
+def sing(script,timeout=None):
+    timeout=timeout or max(120,MSTIME)
     o=subprocess.run(['Singular','-q'],input=script,capture_output=True,text=True,timeout=timeout).stdout
     return [l.strip() for l in o.splitlines() if l.strip() and not l.startswith('//')]
 def dimdeg(G):
@@ -34,7 +35,8 @@ def saturate(G,h,Ydef=(),extra=()):
     """(G + extra) : h^oo via z*h - 1, eliminating z and the projection variables y (Ydef: their defining equations)"""
     Yv=[str(y) for y,_ in Ydef]
     o=ms(['z']+Yv+SN,G+[ex(y-e) for y,e in Ydef]+[ex(x) for x in extra]+[ex(sp.Symbol('z')*h-1)],['-e',str(1+len(Yv)),'-g','2']); return gb(o)
-def realpts(G,timeout=120):
+def realpts(G,timeout=None):
+    timeout=timeout or max(120,MSTIME)
     r=parse_real(ms(SN,G,['-p','200'],timeout))
     if isinstance(r,str): return r
     out=[]
