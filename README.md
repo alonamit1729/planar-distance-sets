@@ -13,6 +13,7 @@ that determine at most d distinct distances. Erdős and Fishburn (1996) determin
 | [`lattice-circles/`](lattice-circles) | *Lattice points on almost all circles against additive characters* ([PDF](lattice-circles/paper/lattice-circles.pdf)), [Hexagon 2612.05389](https://hexagonmath.org/2612.05389) (version 1, 21 December 2026), split off from Hexagon 2612.04304 | For almost all circles the lattice points cancel against any additive character off the major arcs; the same for relative norms in any number field stable under complex conjugation |
 | [`collinear/`](collinear) | (check of the Fixed Distances table) | No collinear set is rigid in the plane: each bends into a circular arc with the same pattern. All 56 collinear patterns with at most seven distances compared with the table |
 | [`loops/`](loops) | *One-parameter families of planar distance sets close up into loops* ([PDF](loops/loops.pdf)) | Every one-parameter family with a given pattern of equal distances, continued through states where points merge, is a closed loop; conditions under which a merger cannot be avoided |
+| [`five-points/`](five-points) | (check of the Fixed Distances table) Independent check of the cell (5, 7) | the 76 seven-distance types of five points are all realizable, each a 3-parameter family, with no rigid or lower-dimensional configurations |
 
 Each folder has its own README: what each file proves, how to run it, and how long that takes. The papers
 cite these folders, and `eight-distances/` uses the seven-distance code (`fewdist.py`, `fourteen/`), so keep
