@@ -1,7 +1,7 @@
-n = 11: unsatisfiable; 15 models, 0 patterns left, sub-patterns forbidden {5: 15, 6: 355}, 2004399 clauses, 37 s
-n = 11: second solver: unsatisfiable 43 s
-n = 12: unsatisfiable; 14 models, 2 patterns left, sub-patterns forbidden {5: 27, 6: 237}, 2746585 clauses, 44 s
-n = 12: second solver: unsatisfiable 63 s
+n = 11: unsatisfiable; 15 models, 0 patterns left, sub-patterns forbidden {5: 15, 6: 355}, 2004399 clauses, 20 s
+n = 11: second solver: unsatisfiable 24 s
+n = 12: unsatisfiable; 14 models, 2 patterns left, sub-patterns forbidden {5: 27, 6: 237}, 2746585 clauses, 37 s
+n = 12: second solver: unsatisfiable 55 s
 sides [1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1] realisations:
    t**3 - 17*t**2 + 10*t - 1 [1.0, 3.801938, 7.850855, 12.344814, 16.393732, 19.195669, 20.195669]
 sides [2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1] realisations:

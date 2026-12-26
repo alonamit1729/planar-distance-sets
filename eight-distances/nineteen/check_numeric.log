@@ -1,0 +1,6 @@
+sets: 333  candidates per set: 0 to 14
+largest set containing each: [(13, 1), (14, 2), (15, 1), (16, 7), (18, 22), (19, 300)]
+nineteen-point completions: 305  similar to H2: 305
+doubtful comparisons: 0
+candidate counts, sizes and completions agree with extend13.json as multisets: True
+real	0m5.566s

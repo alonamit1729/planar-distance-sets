@@ -1,0 +1,5 @@
+inputs 1945, planar sets 1945 ( 5 distances: 2 6 distances: 39 7 distances: 1904 ), candidates 8297 (max 9), hits 1945
+largest difference treated as 0: 4.63e-30, smallest treated as nonzero: 0.000105; radicands: 7.57e-29, 3.57e-06
+12-point sets with 5 distances: 1
+12-point sets with 6 distances: 14
+12-point sets with 7 distances: 957

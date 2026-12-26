@@ -1,7 +1,7 @@
 # Independent checks for g(8) = 19 (Claude, 20 November 2026)
 
 Programs written separately from the original check in `..` (endpoints.py, partA.py, thrackles.py), from
-the descriptions in the paper `../paper/eight-distances.tex`, not from that code. They use Python 3,
+the descriptions in the paper `../paper/first-proof.tex`, not from that code. They use Python 3,
 python-flint 0.9.0 and mpmath.
 
 | program | what it checks | result |

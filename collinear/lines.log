@@ -1,0 +1,7 @@
+3 points: (d, dim on the line): count up to reversal {(2, 0): 1, (3, 1): 1}
+4 points: (d, dim on the line): count up to reversal {(3, 0): 1, (4, 0): 1, (4, 1): 1, (5, 1): 2, (6, 2): 1}
+5 points: (d, dim on the line): count up to reversal {(4, 0): 1, (5, 0): 3, (6, 0): 3, (6, 1): 4, (7, 0): 4, (7, 1): 9, (8, 1): 11, (8, 2): 3}
+6 points: (d, dim on the line): count up to reversal {(5, 0): 1, (6, 0): 4, (7, 0): 10, (7, 1): 3, (8, 0): 22, (8, 1): 9}
+7 points: (d, dim on the line): count up to reversal {(6, 0): 1, (7, 0): 4, (8, 0): 17}
+8 points: (d, dim on the line): count up to reversal {(7, 0): 1, (8, 0): 5}
+9 points: (d, dim on the line): count up to reversal {(8, 0): 1}

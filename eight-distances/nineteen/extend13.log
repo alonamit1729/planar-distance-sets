@@ -1,0 +1,21 @@
+13-point sets: 333 Counter({7: 330, 6: 3}) 2s
+candidates per set: 0 to 14
+largest set containing each: [(13, 1), (14, 2), (15, 1), (16, 7), (18, 22), (19, 300)]
+   R15 minus vertices 0,1 -> 16
+   R15 minus vertices 0,2 -> 16
+   R15 minus vertices 0,3 -> 16
+   R15 minus vertices 0,4 -> 16
+   R15 minus vertices 0,5 -> 16
+   R15 minus vertices 0,6 -> 16
+   R15 minus vertices 0,7 -> 16
+   R14 minus a vertex -> 15
+   R13 with centre minus a vertex -> 14
+   R13 -> 14
+   R12 with centre -> 13
+   lattice, six distances -> 19
+nineteen-point completions: 305 in 1 similarity class(es)
+every one similar to H2: True 14s
+
+real	0m16.594s
+user	0m46.344s
+sys	0m0.327s

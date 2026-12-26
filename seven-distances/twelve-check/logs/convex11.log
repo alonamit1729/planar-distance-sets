@@ -1,0 +1,4 @@
+8349 order clauses
+round 20: 962 forbidden patterns, 486343 clauses, 140 s
+N=11: CaDiCaL finds 0 solutions up to symmetry; 34 rounds, 1817 forbidden patterns, 881353 clauses, 254 s
+CP-SAT on the final formula (found solutions excluded): INFEASIBLE 3 s
