@@ -3,7 +3,7 @@ Bridge to D. Goel's Lean development: Theorem 6.1 of his manuscript (our `GoelHy
 derived from smaller inputs, using his machine-checked theorems.
 
 Goel's code (Apache-2.0) is the lake dependency `planar_distinct_distances`, pinned in
-`lakefile.toml` to the December 23 Theorem 5.6 commit
+`lakefile.toml` to his commit for Lean 4.37.1, which includes Theorem 5.6
 (https://github.com/david44hello/paper_few-distinct-distances-rich-lines, folder `lean/`).
 From it we use
 

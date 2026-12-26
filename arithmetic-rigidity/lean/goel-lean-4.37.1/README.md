@@ -1,5 +1,10 @@
 # Dave Goel's Lean development at Lean 4.37.1
 
+> **Adopted.** Dave Goel put this patch into his repository on 25 December 2026, commit
+> [`2c968b4`](https://github.com/david44hello/paper_few-distinct-distances-rich-lines/commit/2c968b4cda0b42ab68978cc5e1605f540eda6145).
+> Use [his repository](https://github.com/david44hello/paper_few-distinct-distances-rich-lines) directly;
+> there is no need to apply the patch. This page stays as a record.
+
 A patch that moves the Lean code of D. Goel, "Planar Sets with Few Distinct Distances Have Number-Field
 Structure, Rich Lines and Sharp Line Covers", from Lean and Mathlib 4.35.0 to 4.37.1. The code is his:
 [paper_few-distinct-distances-rich-lines](https://github.com/david44hello/paper_few-distinct-distances-rich-lines),

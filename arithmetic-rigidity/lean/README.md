@@ -1,29 +1,17 @@
 # Lean formalization (started 19 December 2026)
 
-Lean 4.37.1 with Mathlib v4.37.1. Build with Python 3.9+ and Lake.
-
-```sh
-python3 prepare_goel.py
-lake exe cache get
-lake build
-```
+Lean 4.37.1 with Mathlib v4.37.1. Build: `lake exe cache get && lake build`.
 
 Dependency: D. Goel's Lean development for "Planar Sets with Few Distinct Distances Have
 Number-Field Structure, Rich Lines and Sharp Line Covers" (Hexagon 2612.04101), the folder `lean/` of
 https://github.com/david44hello/paper_few-distinct-distances-rich-lines at commit
-`d4bb694989d8a100461645af646d59c487d7f703` (December 23, Theorem 5.6),
-licensed Apache-2.0 (Copyright Dave Goel 2026). The root project keeps Lean and Mathlib
-4.37.1. It overrides Goel's 4.35-era Tau Ceti dependency with Tau Ceti v4.37.0
-(`8da081f38942c3b2b4930ac863f772106d6ef9d8`). Use the checked-in manifest, which
-retains all Mathlib 4.37.1 transitives. Avoid an unrestricted `lake update`.
-The preparation script verifies the pinned source, then adapts API names, argument
-order, case labels and a rewrite in three files (eight lines) in an ignored local package. No
-upstream theorem statement changes. Run the script again after deleting `.lake`. For offline
-preparation, pass the pinned GitHub tarball as its argument.
+`2c968b4cda0b42ab68978cc5e1605f540eda6145`, licensed Apache-2.0 (Copyright Dave Goel 2026). It is a
+lake dependency (`planar_distinct_distances` in `lakefile.toml`), fetched by lake and not copied here.
+It uses the same Lean 4.37.1 and Mathlib v4.37.1 as this project, and Tau Ceti v4.37.0. Use the
+checked-in `lake-manifest.json` and avoid an unrestricted `lake update`.
 For the Theorem 5.6 path alone, run `lake build ArithmeticRigidity.ErdosFishburn`.
-The same port as a patch to Goel's repository, building on its own at Lean 4.37.1, is in
-[`goel-lean-4.37.1/`](goel-lean-4.37.1). The connection to his Theorem 5.6 and the port were
-written by ChatGPT and rebuilt and checked by Claude (26 December 2026).
+The connection to his Theorem 5.6 was written by ChatGPT and checked by Claude. The move of his code to
+Lean 4.37.1 started as a patch from here, [`goel-lean-4.37.1/`](goel-lean-4.37.1), which he adopted.
 
 What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only):
 
