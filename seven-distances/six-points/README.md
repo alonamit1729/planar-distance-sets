@@ -7,7 +7,8 @@ only for this cell.
 **Result** (`result.json`):
 
 * **1,653,788 rigid sets** (isolated up to similarity), listed in `rigid6_7.txt.gz` (see "Files" below).
-* **9,093 patterns carrying continuous families**: 8,933 with curves only, 160 with 2-parameter families.
+* **9,093 patterns carrying continuous families**: 8,933 with curves only, 160 with 2-parameter families. `families6_7.txt.gz`
+  gives one real configuration of the largest family of each.
 * 67 further patterns have positive-dimensional complex solutions but no real configuration at all.
 * No collinear set is rigid. Any collinear set bends into a circular arc with the same pattern (put the points on a large
   circle at the same arc lengths), so it always lies on a family.
@@ -63,7 +64,12 @@ distinct and non-zero.
 
 * The extension (5) and the direct solve (1–4) agree set for set on everything over the (5,≤4) bases: 141,088 rigid
   sets, and every family pattern.
-* All 98,615 rigid sets and all 5,488 family patterns of the table's earlier lower-bound list are found.
+* All 98,615 rigid sets and all 5,488 family patterns of the table's earlier lower-bound list are found. The dimensions
+  agree except for eight patterns. On five the list had a curve where there is also a 2-parameter family. On three
+  (120113241460035, 111140431342065, 002332014541165 in the list's point order) it had a 2-parameter family measured
+  numerically, but there are only curves: in coordinates with two points fixed and every class value distinct and
+  non-zero (saturated in Singular), each has dimension 1. The Jacobian drops rank along these curves, which misled
+  the numerical measurement.
 * Two bugs in the first direct run were found by these comparisons and fixed before the counts above:
   * An identically zero minor was divided by its content (0/0) and passed to msolve as `nan`, which made msolve report
     no solutions. This hit 2,681 patterns, all of which were rerun.
@@ -87,6 +93,7 @@ distinct and non-zero.
 | `data/acnode.jsonl`, `data/surfaces.jsonl.gz` | the hidden-point checks (3 surfaces with `NPROJ=3`, see `surfaces.py`) |
 | `data/degenerate.jsonl`, `data/realcheck.jsonl` | the components with no sampled real point |
 | `result.json` | counts |
+| `families6_7.txt.gz`, `families.py` | one real configuration for each of the 9,093 patterns with a family (format at the top of the file) |
 | release `g7-six-points-v1` | `six-points-solutions.jsonl.gz` (AWS run, 86 MB) and `rigid6_7.txt.gz` (the list, 78 MB), with `SHA256SUMS` |
 
 `rigid6_7.txt.gz` has one rigid set per line, with three fields:
