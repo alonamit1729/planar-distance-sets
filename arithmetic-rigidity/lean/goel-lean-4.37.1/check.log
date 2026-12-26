@@ -1,0 +1,54 @@
+# bash scripts/check.sh in Goel's lean/ folder with lean-4.37.1.patch applied, 26 December 2026
+# Mathlib from its binary cache; Tau Ceti and Goel's files compiled. Linter and deprecation warnings left out.
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lean/PlanarDistinctDistances/Defs/Assertions.lean: OK
+lean/PlanarDistinctDistances/Defs/Basic.lean: OK
+lean/PlanarDistinctDistances/Defs/Box.lean: OK
+lean/PlanarDistinctDistances/Defs/Lattice.lean: OK
+lean/PlanarDistinctDistances/Defs/PriceBox.lean: OK
+lean/PlanarDistinctDistances/Defs/Structure.lean: OK
+lean/PlanarDistinctDistances/Paper/Statements.lean: OK
+lean/PlanarDistinctDistances/Paper/Theorem56Statements.lean: OK
+✔ [7572/7622] Built PlanarDistinctDistances.Defs.Basic (1.5s)
+✔ [7574/7622] Built PlanarDistinctDistances.Defs.Lattice (1.3s)
+✔ [7576/7622] Built PlanarDistinctDistances.Proofs.Counting (2.4s)
+✔ [7577/7622] Built PlanarDistinctDistances.Proofs.Zeta5 (1.0s)
+⚠ [7578/7622] Built PlanarDistinctDistances.Proofs.Units (2.4s)
+⚠ [7579/7622] Built PlanarDistinctDistances.Proofs.Curves (2.3s)
+✔ [7580/7622] Built PlanarDistinctDistances.Proofs.AlmostAll (2.4s)
+✔ [7581/7622] Built PlanarDistinctDistances.Proofs.Hermite (2.0s)
+✔ [7582/7626] Built PlanarDistinctDistances.Defs.Box (1.5s)
+✔ [7594/7656] Built PlanarDistinctDistances.Proofs.Lines (3.9s)
+✔ [7607/7656] Built PlanarDistinctDistances.Defs.Structure (1.0s)
+✔ [7616/7662] Built PlanarDistinctDistances.Proofs.Box (2.6s)
+✔ [7617/7662] Built PlanarDistinctDistances.Proofs.Elementary (1.3s)
+✔ [7619/7662] Built PlanarDistinctDistances.Defs.PriceBox (1.4s)
+✔ [7623/7662] Built PlanarDistinctDistances.Proofs.Pieces (1.4s)
+✔ [7631/7664] Built PlanarDistinctDistances.Proofs.TheoremA (2.9s)
+✔ [7632/7664] Built PlanarDistinctDistances.Proofs.FieldMembership (2.1s)
+✔ [7639/7664] Built PlanarDistinctDistances.Defs.Assertions (968ms)
+✔ [7642/7666] Built PlanarDistinctDistances.Proofs.Normalize (2.0s)
+✔ [7644/7668] Built PlanarDistinctDistances.Proofs.BoxLines (2.6s)
+✔ [7658/7680] Built PlanarDistinctDistances.Proofs.TheoremAFull (2.4s)
+✔ [7670/7690] Built PlanarDistinctDistances.Proofs.BoundedBox (2.8s)
+✔ [7688/7706] Built PlanarDistinctDistances.Paper.Statements (2.6s)
+⚠ [7932/7960] Built PlanarDistinctDistances.Proofs.Thm52Bound (36s)
+⚠ [10745/10793] Built PlanarDistinctDistances.Proofs.Thm56Overlap (2.2s)
+⚠ [10747/10793] Built PlanarDistinctDistances.Proofs.Thm56BlockSieve (4.3s)
+⚠ [10773/10793] Built PlanarDistinctDistances.Proofs.MertensNumberField (22s)
+⚠ [10775/10793] Built PlanarDistinctDistances.Proofs.Thm56Setup (2.8s)
+⚠ [10777/10793] Built PlanarDistinctDistances.Proofs.Thm56Step3Markov (6.7s)
+⚠ [10779/10793] Built PlanarDistinctDistances.Proofs.Thm56SieveLattice (26s)
+⚠ [10781/10793] Built PlanarDistinctDistances.Proofs.Thm56Step1 (28s)
+⚠ [10783/10793] Built PlanarDistinctDistances.Proofs.Thm56Step4 (32s)
+⚠ [10785/10793] Built PlanarDistinctDistances.Proofs.Thm56Main (22s)
+✔ [10787/10793] Built PlanarDistinctDistances.Proofs.Thm56Corollaries (2.8s)
+✔ [10789/10793] Built PlanarDistinctDistances.Paper.Theorem56Statements (1.2s)
+✔ [10791/10793] Built PlanarDistinctDistances (975ms)
+PASS Source scan and claim-map format.
+Build completed successfully (10793 jobs).
+Build completed successfully (10792 jobs).
+Audited 34 distinct declarations across 34 mapped rows (19 unmapped).
+PASS Published AUDIT.md matches the permitted axiom reports.
+PASS Build, source scan and mapped declaration audit.
+EXIT 0

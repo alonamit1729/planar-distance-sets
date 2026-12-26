@@ -168,7 +168,7 @@ The gap recorded in `Asm3Summary.lean` (`EQ.HeckeZeta`, `EQ.HeckeL` assert no ze
 
 | hypothesis | used in | paper | defined in |
 |---|---|---|---|
-| `GoelHypothesis` | Theorem D, Corollary E | Hypothesis `qr:hyp:G` (Goel, Theorem 6.1) | `Inputs.lean` |
+| `GoelHypothesis` | Theorem D, Corollary E | Hypothesis `qr:hyp:G` (Goel, Theorem 6.1); since 26 December proved from his Propositions 3.9 and 4.5 (`goel_structure_of_inputA`) | `Inputs.lean` |
 | `PriceHypothesis` | Theorem C, Corollary E on Hypothesis P | Hypothesis `qr:hyp:P` (Price's manuscript) | `Price.lean` |
 | (L) `PartI.BernaysTheorem` | upper bounds, exact-`k` construction | Bernays 1912, constant `(π/(2√3)) c_△` | `PartI/Lattice.lean` |
 

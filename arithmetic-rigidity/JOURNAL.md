@@ -634,3 +634,18 @@ should cite `nc:lem:hasse`(c) (sgn_E is U-invariant when r = 0); Step 2 of `nc:p
 uses "phi is a local character on V" and phi(g(nu)) = phi_V(nu)/phi_V(nu_0) without proof
 (CRT and uniformizers; nu/nu_0 a unit at V); "closed subgroup" in `nc:lem:char`(i) is unproved
 (follows from discreteness of O_F); chi^2 = 1 is used silently in `nc:lem:weak`.
+
+## Phase 38 (26 Dec, 02:45 to 03:15 UTC): Goel's Theorem 5.6 connected
+
+- Dave Goel formalized his Theorem 5.6 on 23 December (commit d4bb694 of his repository). Our
+  placeholder `goel_input_56` is now proved from his `thm_5_6_tail`: his definitions agree with
+  ours by definition. The connection and the port of his code to Lean 4.37.1 (eight lines) were
+  written by ChatGPT (package of 26 December) and checked here.
+- Build: Goel's code alone at Lean 4.37.1 passes his `scripts/check.sh`
+  (`lean/goel-lean-4.37.1/check.log`); our whole project builds (`lake build`, all 357 modules).
+  `lean/GoelAudit.lean` checks the axioms; output `GoelAudit.log`.
+- Theorem D and Corollary E (Erdős-Fishburn for large `k`) now rest on Goel's Propositions 3.9
+  and 4.5 (Price's Assertions B and C with fixed constants) and the classical literature list
+  (`Asm5.Remaining5`; Bernays for Corollary E): `audit_theoremD`, `audit_corollaryE`.
+- A fresh build needs `python3 prepare_goel.py` first. If Goel takes over the port, replace the
+  script and the path dependency by a git dependency on his commit.

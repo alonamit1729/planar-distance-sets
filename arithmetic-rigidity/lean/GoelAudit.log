@@ -1,0 +1,87 @@
+PASS PlanarDistinctDistances.mertens_split_primes_quad [propext, Classical.choice, Quot.sound]
+PASS PlanarDistinctDistances.thm_5_6_tail [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.goel_input_52 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.goel_input_56 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.goel_inputs_b [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.goelHypothesis_of_inputs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.goel_structure_of_inputA [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.theoremD_of_inputs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.corollaryE_of_inputs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.audit_theoremD [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.audit_corollaryE [propext, Classical.choice, Quot.sound]
+def ArithmeticRigidity.GoelInput56 : Prop :=
+∀ (C : ℝ),
+  1 ≤ C →
+    ∀ (K : IntermediateField ℚ ℂ) [inst : FiniteDimensional ℚ ↥K],
+      PlanarDistinctDistances.ConjStable K →
+        ∀ ω ∈ K,
+          IsIntegral ℤ ω →
+            ω.im ≠ 0 →
+              ∀ (c₁ M : ℝ),
+                0 < c₁ →
+                  ∃ X₀ n₁,
+                    ∀ (P : Finset ℂ),
+                      n₁ ≤ P.card →
+                        PlanarDistinctDistances.DistBound C P →
+                          c₁ * ↑P.card ≤ ↑(coreSet K ω M P).ncard →
+                            (∀ z ∈ P, z ∈ K) →
+                              ∀ (X : ℝ),
+                                X₀ ≤ X →
+                                  ↑(Finset.image (crd₁ ω)
+                                            ({z ∈ P | X ≤ weight K ω P.card z ∧ weight K ω P.card z < 2 * X})).card ≤
+                                      √↑P.card / X ^ 2 ∧
+                                    ↑(Finset.image (crd₂ ω)
+                                            ({z ∈ P | X ≤ weight K ω P.card z ∧ weight K ω P.card z < 2 * X})).card ≤
+                                      √↑P.card / X ^ 2
+PlanarDistinctDistances.thm_5_6_tail : ∀ (C : ℝ),
+  1 ≤ C →
+    ∀ (K : IntermediateField ℚ ℂ) [inst : FiniteDimensional ℚ ↥K],
+      PlanarDistinctDistances.ConjStable K →
+        ∀ ω ∈ K,
+          IsIntegral ℤ ω →
+            ω.im ≠ 0 →
+              ∀ (c₁ M : ℝ),
+                0 < c₁ →
+                  ∃ X₀ n₁,
+                    2 ≤ X₀ ∧
+                      2 ≤ n₁ ∧
+                        ∀ (P : Finset ℂ),
+                          n₁ ≤ P.card →
+                            PlanarDistinctDistances.DistBound C P →
+                              c₁ * ↑P.card ≤ ↑(PlanarDistinctDistances.coreIntSet K ω M P).ncard →
+                                ∀ (X : ℝ),
+                                  X₀ ≤ X →
+                                    ↑(Finset.image (PlanarDistinctDistances.coord₁ ω)
+                                              ({z ∈ P |
+                                                X ≤
+                                                    ↑(PlanarDistinctDistances.denomQ K ω z) *
+                                                      PlanarDistinctDistances.heightH K ω P.card z ∧
+                                                  ↑(PlanarDistinctDistances.denomQ K ω z) *
+                                                      PlanarDistinctDistances.heightH K ω P.card z <
+                                                    2 * X})).card ≤
+                                        √↑P.card / X ^ 2 ∧
+                                      ↑(Finset.image (PlanarDistinctDistances.coord₂ ω)
+                                              ({z ∈ P |
+                                                X ≤
+                                                    ↑(PlanarDistinctDistances.denomQ K ω z) *
+                                                      PlanarDistinctDistances.heightH K ω P.card z ∧
+                                                  ↑(PlanarDistinctDistances.denomQ K ω z) *
+                                                      PlanarDistinctDistances.heightH K ω P.card z <
+                                                    2 * X})).card ≤
+                                        √↑P.card / X ^ 2
+audit_theoremD : Asm5.Remaining5 → GoelInputA → RigidityBelow cSq
+audit_corollaryE : Asm5.Remaining5 →
+  GoelInputA → PartI.BernaysTheorem → ∀ (ϑ : ℝ), cTri / cSq < ϑ → PartI.CorollaryEMain ϑ
+'ArithmeticRigidity.goel_structure_theorem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+goel_inputs_a has sorry of type
+  GoelInputA
+paper_dense_subsets_and_gap has sorry of type
+  ∃ κ, DenseSubsetBound κ ∧ Gap κ
+goel_inputs_a has sorry of type
+  GoelInputA
+paper_dense_subsets_and_gap has sorry of type
+  ∃ κ, DenseSubsetBound κ ∧ Gap κ
+goel_inputs_a has sorry of type
+  GoelInputA
+paper_exact_k_construction has sorry of type
+  ExactKConstruction

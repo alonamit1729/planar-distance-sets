@@ -13,9 +13,14 @@ rev = "v4.37.1"
 name = "ArithmeticRigidity"
 allowNonModules = true
 
-# D. Goel's Lean development (Apache-2.0), pinned to the commit of his release v3.
+# Override the transitive 4.35 dependency with Tau Ceti v4.37.0.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+
+# Dave Goel, Theorem 5.6 (Apache-2.0). Run python3 prepare_goel.py first.
+# The path pins the upstream SHA and the digest prefix of its Mathlib 4.37 port.
 [[require]]
 name = "planar_distinct_distances"
-git = "https://github.com/david44hello/paper_few-distinct-distances-rich-lines"
-rev = "d90cd7f69bb08e5e0aa1e94402fd6f1787da1a5f"
-subDir = "lean"
+path = ".lake/goel-d4bb694989d8a100461645af646d59c487d7f703-c2c7ca967d09"

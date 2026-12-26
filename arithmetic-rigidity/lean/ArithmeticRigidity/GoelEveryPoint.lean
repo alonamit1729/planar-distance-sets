@@ -21,7 +21,7 @@ theorem, step and equation number only.
   `eqPairs_le` (Step 5).  Membership in `K` is Goel's formalized `thm_5_2_field`; the counting
   on a line uses his `lem_5_3`.
 
-So of `GoelInputB` only `GoelInput56` remains open.
+* `goel_input_56 : GoelInput56`, by conversion from Goel’s `thm_5_6_tail`.
 
 ## Modelling choices
 
@@ -246,7 +246,7 @@ def GoelInput52 : Prop :=
 Theorem 5.2: under the hypotheses of `GoelInput52` and `P ⊆ K`, for every `X ≥ X₀` the points
 of `P` with `X ≤ W(z) < 2X` have at most `√n / X²` distinct first coordinates and at most
 `√n / X²` distinct second coordinates. See "Modelling choices" 1-6 and ISSUES (3) at the top
-of the file. Not proved here. -/
+of the file. Proved below by `goel_input_56`. -/
 def GoelInput56 : Prop :=
   ∀ C : ℝ, 1 ≤ C → ∀ (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K], ConjStable K →
     ∀ ω : ℂ, ω ∈ K → IsIntegral ℤ ω → ω.im ≠ 0 → ∀ c₁ M : ℝ, 0 < c₁ →
@@ -953,8 +953,8 @@ theorem vecC_ne_zero {ω : ℂ} (hω : ω.im ≠ 0) {v : 𝓞 (realField K) × �
     have := h
     rw [vecC, hb, zero_mul, add_zero] at this
     exact this
-  have e1 : v.1 = 0 := by exact_mod_cast ha
-  have e2 : v.2 = 0 := by exact_mod_cast hb
+  have e1 : v.1 = 0 := Subtype.ext (Subtype.ext ha)
+  have e2 : v.2 = 0 := Subtype.ext (Subtype.ext hb)
   exact Prod.ext e1 e2
 
 theorem exists_real_of_mem_lineOf {v u : ℂ} (hv : v ≠ 0) (h : u ∈ lineOf v) :
@@ -2696,16 +2696,59 @@ theorem goel_input_52 : GoelInput52 := by
 
 end
 
-/-- GOEL: the tail bounds of Theorem 5.6 (coordinate projections) of Goel's paper.
-Not formalized: the proof needs Mertens-type estimates for prime ideals that Mathlib lacks. -/
+/-! ## Dictionary for Goel's Theorem 5.6
+
+The definitions agree by kernel reduction, including the fallback branch of the
+coordinate pair. No membership or nonvanishing premise is needed for these identities. -/
+namespace Goel56
+
+variable (K : IntermediateField ℚ ℂ) (ω z : ℂ)
+
+theorem realField_eq : realField K = PlanarDistinctDistances.realSubfield K := rfl
+
+theorem crd₁_eq : crd₁ ω = PlanarDistinctDistances.coord₁ ω := rfl
+
+theorem crd₂_eq : crd₂ ω = PlanarDistinctDistances.coord₂ ω := rfl
+
+theorem coords_eq : coords K ω z = PlanarDistinctDistances.phiCoords K ω z := rfl
+
+theorem intCoords_iff : IntCoords K ω z ↔ PlanarDistinctDistances.HasIntCoords K ω z :=
+  Iff.rfl
+
+theorem denomIdeal_eq : denomIdeal K ω z = PlanarDistinctDistances.denomIdealOf K ω z := rfl
+
+theorem coreSet_eq (M : ℝ) (P : Finset ℂ) :
+    coreSet K ω M P = PlanarDistinctDistances.coreIntSet K ω M P := rfl
+
+variable [FiniteDimensional ℚ K]
+
+theorem denom_eq : denom K ω z = PlanarDistinctDistances.denomQ K ω z := rfl
+
+theorem height_eq (n : ℕ) : height K ω n z = PlanarDistinctDistances.heightH K ω n z := rfl
+
+theorem weight_eq (n : ℕ) :
+    weight K ω n z = (PlanarDistinctDistances.denomQ K ω z : ℝ) *
+      PlanarDistinctDistances.heightH K ω n z := rfl
+
+end Goel56
+
+/-- Goel's single-field (5.13) gives both projections. Its threshold lower bounds
+are extra conclusions, and it does not require the local field-membership premise. -/
 theorem goel_input_56 : GoelInput56 := by
-  sorry -- GOEL: Theorem 5.6
+  intro C hC K _ hconj ω hωK hωi hω c₁ M hc₁
+  obtain ⟨X₀, n₁, _, _, tail⟩ :=
+    PlanarDistinctDistances.thm_5_6_tail C hC K hconj ω hωK hωi hω c₁ M hc₁
+  exact ⟨X₀, n₁, fun P hn hD hcore _ => tail P hn hD hcore⟩
 
 /-- The projection data that Remark 6.2 consumes, from `goel_input_56`. -/
 theorem goel_inputs_b : GoelInputB := goelInputB_of_56 goel_input_56
 
+/-- Theorem 6.1 with Propositions 3.9 and 4.5 explicit as the only remaining input. -/
+theorem goel_structure_of_inputA (ha : GoelInputA) : GoelHypothesis :=
+  goelHypothesis_of_inputs ha goel_inputs_b
+
 /-- Goel's Theorem 6.1, from `goel_inputs_a` (PRICE/GOEL) and `goel_input_56` (GOEL). -/
 theorem goel_structure_theorem : GoelHypothesis :=
-  goelHypothesis_of_inputs goel_inputs_a goel_inputs_b
+  goel_structure_of_inputA goel_inputs_a
 
 end ArithmeticRigidity

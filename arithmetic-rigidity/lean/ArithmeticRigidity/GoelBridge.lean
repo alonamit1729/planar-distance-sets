@@ -3,7 +3,7 @@ Bridge to D. Goel's Lean development: Theorem 6.1 of his manuscript (our `GoelHy
 derived from smaller inputs, using his machine-checked theorems.
 
 Goel's code (Apache-2.0) is the lake dependency `planar_distinct_distances`, pinned in
-`lakefile.toml` to the commit of his release v3
+`lakefile.toml` to the December 23 Theorem 5.6 commit
 (https://github.com/david44hello/paper_few-distinct-distances-rich-lines, folder `lean/`).
 From it we use
 
@@ -11,7 +11,7 @@ From it we use
 * `thm_5_2_field_of_thmA1` : the first assertion of his Theorem 5.2 (every point lies in `K`);
 * `rem_6_2`                : his Remark 6.2 (Theorem 6.1 from the tail bounds of Theorem 5.6).
 
-What is not formalized anywhere, and is stated here as two `Prop`s:
+Two inputs are isolated here. GoelEveryPoint proves the second one.
 
 * `GoelInputA` : his Propositions 3.9 and 4.5 (Price's Assertions B and C, fixed constants);
 * `GoelInputB` : what `rem_6_2` consumes of his Theorems 5.2 (denominators and heights) and 5.6
@@ -93,7 +93,7 @@ def ProjectionData (K : IntermediateField ℚ ℂ) (B X₀ : ℝ) (P : Finset �
       (((P.filter (fun z => X ≤ W z ∧ W z < 2 * X)).image t).card : ℝ) ≤
         Real.sqrt P.card / X ^ 2
 
-/-- GOEL: Theorems 5.2 and 5.6, not formalized. The setting is that of his Section 5: a
+/-- GOEL: Theorems 5.2 and 5.6, supplied in GoelEveryPoint. The setting is that of his Section 5: a
 distance constant `C ≥ 1`, a nonreal conjugation-stable number field `K ⊂ ℂ`, and core
 constants `c₁ > 0`, `M`. Then there are a positive integer `f₀` (the index of his Section 5.1;
 the set is replaced by `f₀ P`), constants `B`, `X₀` and `n₁` such that every `P ⊂ K` with

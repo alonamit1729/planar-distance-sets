@@ -1,16 +1,29 @@
 # Lean formalization (started 19 December 2026)
 
-Lean 4.37.1 with Mathlib v4.37.1. Build: `lake exe cache get && lake build`.
+Lean 4.37.1 with Mathlib v4.37.1. Build with Python 3.9+ and Lake.
+
+```sh
+python3 prepare_goel.py
+lake exe cache get
+lake build
+```
 
 Dependency: D. Goel's Lean development for "Planar Sets with Few Distinct Distances Have
 Number-Field Structure, Rich Lines and Sharp Line Covers" (Hexagon 2612.04101), the folder `lean/` of
 https://github.com/david44hello/paper_few-distinct-distances-rich-lines at commit
-`d90cd7f69bb08e5e0aa1e94402fd6f1787da1a5f` (his release v3), licensed Apache-2.0 (Copyright Dave Goel
-2026). It is a lake dependency (`planar_distinct_distances` in `lakefile.toml`), fetched by lake and
-not copied here; it was written for Lean 4.35.0 and builds unchanged with our Lean 4.37.1 and
-Mathlib v4.37.1 (deprecation warnings only). Do not run `lake update`: Goel's own manifest pins the
-packages of Mathlib v4.35.0, and an update takes them over. `lake-manifest.json` is the manifest
-of Mathlib v4.37.1 with the entry for his package added by hand.
+`d4bb694989d8a100461645af646d59c487d7f703` (December 23, Theorem 5.6),
+licensed Apache-2.0 (Copyright Dave Goel 2026). The root project keeps Lean and Mathlib
+4.37.1. It overrides Goel's 4.35-era Tau Ceti dependency with Tau Ceti v4.37.0
+(`8da081f38942c3b2b4930ac863f772106d6ef9d8`). Use the checked-in manifest, which
+retains all Mathlib 4.37.1 transitives. Avoid an unrestricted `lake update`.
+The preparation script verifies the pinned source, then adapts API names, argument
+order, case labels and a rewrite in three files (eight lines) in an ignored local package. No
+upstream theorem statement changes. Run the script again after deleting `.lake`. For offline
+preparation, pass the pinned GitHub tarball as its argument.
+For the Theorem 5.6 path alone, run `lake build ArithmeticRigidity.ErdosFishburn`.
+The same port as a patch to Goel's repository, building on its own at Lean 4.37.1, is in
+[`goel-lean-4.37.1/`](goel-lean-4.37.1). The connection to his Theorem 5.6 and the port were
+written by ChatGPT and rebuilt and checked by Claude (26 December 2026).
 
 What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only):
 
@@ -38,18 +51,33 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
 - `GoelEveryPoint.lean`, `goel_input_52`: Goel's Theorem 5.2 (every point of `P` lies in `K`, with
   denominator times height at most `J √(log 2n)`), proved in full; and the reduction of the projection
   data to the tail bounds of his Theorem 5.6.
+- `GoelEveryPoint.lean`, `goel_input_56`: the two single-field dyadic bounds follow by
+  definitional equality from `PlanarDistinctDistances.thm_5_6_tail`. The local
+  field-membership premise is redundant. The proof of Theorem 5.6, with the Mertens estimates for
+  prime ideals it needs, is Dave Goel's. This proves `goel_inputs_b`, and
+  `goel_structure_of_inputA` gives Theorem 6.1 assuming only `GoelInputA`.
 
-What is assumed, as theorems whose proof is `sorry`, with a tag:
+What is still assumed for the final theorems. Theorem D (`Asm5.theoremD_of_literature`) and
+Corollary E, the Erdős-Fishburn statement for large `k`, now follow from
+
+1. `GoelInputA`: Goel's Propositions 3.9 and 4.5, i.e. Price's Assertions B and C with fixed constants;
+2. the classical literature list `Asm5.Remaining5` (see `LITERATURE-CHECK.md`), and for
+   Corollary E also `PartI.BernaysTheorem`.
+
+`GoelAudit.lean` states both deductions (`audit_theoremD`, `audit_corollaryE`) and checks their
+axioms; its output is `GoelAudit.log`. The table below lists the older closed statements with
+`sorry`; for its two PAPER rows the later rounds (below) give proofs from the literature list.
+
+Theorems whose proof is `sorry` in the files of Part I, with a tag:
 
 | statement | file | tag |
 |---|---|---|
 | `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants |
-| `goel_input_56` | GoelEveryPoint.lean | GOEL: the tail bounds of Theorem 5.6 (coordinate projections), not formalized (needs Mertens-type prime ideal estimates) |
 | `price_P1`, `price_P2_P3` | Price.lean | PRICE: Assertions A, B, C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P` |
-| `paper_dense_subsets_and_gap`, `paper_dense_subsets_general` | Inputs.lean, Price.lean | PAPER: Theorems A and B (Parts II to IV), not formalized |
-| `paper_exact_k_construction` | Inputs.lean | PAPER: Lemma `qr:lem:exactk`, not formalized |
+| `paper_dense_subsets_and_gap`, `paper_dense_subsets_general` | Inputs.lean, Price.lean | PAPER: Theorems A and B (Parts II to IV); superseded by `Asm5.inputs_of_literature` |
+| `paper_exact_k_construction` | Inputs.lean | PAPER: Lemma `qr:lem:exactk`; superseded by `PartI.exactKConstruction_of_bernays` |
 
-`goel_structure_theorem` (GoelEveryPoint.lean) is proved from `goel_inputs_a` and `goel_input_56`.
+`goel_structure_theorem` (GoelEveryPoint.lean) uses the remaining placeholder `goel_inputs_a`.
 
 `theoremD`, `erdos_fishburn_strong_large_k` and `theoremC` are the final statements; they depend
 on the `sorry`s above and on nothing else. The numerical facts `0 < c_△ < c_□ < 1.066` are proved in
