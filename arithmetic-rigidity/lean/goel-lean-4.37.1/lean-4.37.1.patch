@@ -1,0 +1,212 @@
+diff --git a/lean/PlanarDistinctDistances/Proofs/Thm56Main.lean b/lean/PlanarDistinctDistances/Proofs/Thm56Main.lean
+index 42aa7fe..431f1a6 100644
+--- a/lean/PlanarDistinctDistances/Proofs/Thm56Main.lean
++++ b/lean/PlanarDistinctDistances/Proofs/Thm56Main.lean
+@@ -477,7 +477,7 @@ private lemma absNorm_map_le_sq (K : IntermediateField ℚ ℂ) [FiniteDimension
+           ∃ (k : ℕ) (M : Ideal (𝓞 F)), J = p.asIdeal ^ k * M ∧ ¬ (M ≤ p.asIdeal) := by
+         intro N
+         induction N using Nat.strong_induction_on with
+-        | h N ih =>
++        | ind N ih =>
+           intro J hN hJne
+           by_cases hle : J ≤ p.asIdeal
+           · rcases Ideal.dvd_iff_le.mpr hle with ⟨J', hJ'⟩
+@@ -598,7 +598,7 @@ private lemma absNorm_map_le_sq (K : IntermediateField ℚ ℂ) [FiniteDimension
+     obtain ⟨b, hbsum, i₀, hbi₀⟩ := hdep3 y
+     have h0 : B.repr (∑ i : Fin 3, b i • y i) ⟨i₀.1, by omega⟩ = 0 := by
+       rw [hbsum, map_zero, Finsupp.zero_apply]
+-    rw [map_sum, Finsupp.finset_sum_apply] at h0
++    rw [map_sum, Finsupp.finsetSum_apply] at h0
+     have hterm : ∀ i : Fin 3, B.repr (b i • y i) ⟨i₀.1, by omega⟩ =
+         if i = i₀ then b i else 0 := by
+       intro i
+@@ -609,7 +609,7 @@ private lemma absNorm_map_le_sq (K : IntermediateField ℚ ℂ) [FiniteDimension
+       · subst hi; simp
+       · have hne : (⟨i.1, by omega⟩ : Fin (Module.finrank (𝓞 F ⧸ p.asIdeal) (𝓞 K ⧸ I_map))) ≠
+             ⟨i₀.1, by omega⟩ := fun h => hi (Fin.ext (by simpa using congrArg Fin.val h))
+-        rw [if_neg hne, if_neg hi, mul_zero]
++        rw [if_neg hne.symm, if_neg hi, mul_zero]
+     rw [Finset.sum_congr rfl fun i _ => hterm i] at h0
+     simp at h0
+     exact hbi₀ h0
+@@ -3733,13 +3733,13 @@ private lemma exists_nat_div_isIntegral (α : ℂ) (hα0 : α ≠ 0) (hα : IsIn
+       Polynomial.aeval α p = 0 → ∃ f : ℕ, 1 ≤ f ∧ IsIntegral ℤ ((f : ℂ) / α) := by
+     intro n
+     induction n using Nat.strong_induction_on with
+-    | h n ih =>
++    | ind n ih =>
+       intro p hdeg hpM hpeval
+       let q : Polynomial ℤ :=
+         ∑ i ∈ Finset.range p.natDegree, Polynomial.monomial i (p.coeff (i + 1))
+       have hqcoeff : ∀ k, q.coeff k = if k < p.natDegree then p.coeff (k + 1) else 0 := by
+         intro k
+-        simp [q, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
++        simp only [q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq, Finset.mem_range]
+       have hXp : Polynomial.X * q + Polynomial.C (p.coeff 0) = p := by
+         ext k
+         cases k with
+diff --git a/lean/PlanarDistinctDistances/Proofs/Thm56Setup.lean b/lean/PlanarDistinctDistances/Proofs/Thm56Setup.lean
+index 6f77dd5..6900545 100644
+--- a/lean/PlanarDistinctDistances/Proofs/Thm56Setup.lean
++++ b/lean/PlanarDistinctDistances/Proofs/Thm56Setup.lean
+@@ -82,7 +82,7 @@ lemma conjInt_invol (K : IntermediateField ℚ ℂ) (hconj : ConjStable K) (x :
+ def conjPrime (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K] (hconj : ConjStable K)
+     (P : HeightOneSpectrum (𝓞 K)) : HeightOneSpectrum (𝓞 K) where
+   asIdeal := P.asIdeal.comap (conjInt K hconj).toRingHom
+-  isPrime := Ideal.comap_isPrime (conjInt K hconj).toRingHom P.asIdeal
++  isPrime := Ideal.comap_isPrime P.asIdeal (conjInt K hconj).toRingHom
+   ne_bot := by
+     intro h
+     apply P.ne_bot
+diff --git a/lean/PlanarDistinctDistances/Proofs/Thm56Step4.lean b/lean/PlanarDistinctDistances/Proofs/Thm56Step4.lean
+index cbe9bf0..520279f 100644
+--- a/lean/PlanarDistinctDistances/Proofs/Thm56Step4.lean
++++ b/lean/PlanarDistinctDistances/Proofs/Thm56Step4.lean
+@@ -529,7 +529,7 @@ private lemma coe_algebraMap_norm {L : Type*} [Field L] [NumberField L] (a : 
+     rw [map_zsmul, ← Int.cast_smul_eq_zsmul ℚ]
+     simp [bQ]
+   rw [hbj, ← map_mul, hrepr, map_sum]
+-  simp only [Finsupp.finset_sum_apply, map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
++  simp only [Finsupp.finsetSum_apply, map_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
+     Module.Basis.repr_self, Finsupp.single_apply, mul_ite, mul_one, mul_zero,
+     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+ 
+@@ -1265,7 +1265,7 @@ private lemma mem_primesLE_iff {L : Type*} [Field L] [NumberField L]
+ private def primeBelow (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K]
+     (P : HeightOneSpectrum (𝓞 K)) : HeightOneSpectrum (𝓞 (realSubfield K)) where
+   asIdeal := P.asIdeal.comap (algebraMap (𝓞 (realSubfield K)) (𝓞 K))
+-  isPrime := Ideal.comap_isPrime (algebraMap (𝓞 (realSubfield K)) (𝓞 K)) P.asIdeal
++  isPrime := Ideal.comap_isPrime P.asIdeal (algebraMap (𝓞 (realSubfield K)) (𝓞 K))
+   ne_bot := by
+     intro hbot
+     have hq_ne : Ideal.absNorm P.asIdeal ≠ 0 := mt Ideal.absNorm_eq_zero_iff.mp P.ne_bot
+diff --git a/lean/lake-manifest.json b/lean/lake-manifest.json
+index 1daede3..cae6da8 100644
+--- a/lean/lake-manifest.json
++++ b/lean/lake-manifest.json
+@@ -5,27 +5,27 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+-   "rev": "040e460d13a512f97280ca701265d75f71114490",
++   "rev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+    "name": "TauCeti",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "040e460d13a512f97280ca701265d75f71114490",
++   "inputRev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+    "inherited": false,
+    "configFile": "lakefile.toml"},
+   {"url": "https://github.com/leanprover-community/mathlib4.git",
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+-   "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
++   "rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "name": "mathlib",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.35.0",
++   "inputRev": "v4.37.1",
+    "inherited": false,
+    "configFile": "lakefile.lean"},
+   {"url": "https://github.com/leanprover-community/plausible",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
++   "rev": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "name": "plausible",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -35,7 +35,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
++   "rev": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "name": "LeanSearchClient",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -45,7 +45,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
++   "rev": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "name": "importGraph",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -55,7 +55,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
++   "rev": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+    "name": "proofwidgets",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -65,7 +65,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "4a174c490d8707121c4a9290800489f105d85e07",
++   "rev": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "name": "aesop",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "master",
+@@ -75,7 +75,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
++   "rev": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "name": "Qq",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "master",
+@@ -85,7 +85,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
++   "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "name": "batteries",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -95,10 +95,10 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover",
+-   "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
++   "rev": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "name": "Cli",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.35.0",
++   "inputRev": "v4.37.0",
+    "inherited": true,
+    "configFile": "lakefile.toml"}],
+  "name": "planar_distinct_distances",
+diff --git a/lean/lakefile.toml b/lean/lakefile.toml
+index 48a232d..3f7c5ad 100644
+--- a/lean/lakefile.toml
++++ b/lean/lakefile.toml
+@@ -11,12 +11,12 @@ relaxedAutoImplicit = false
+ [[require]]
+ name = "mathlib"
+ git = "https://github.com/leanprover-community/mathlib4.git"
+-rev = "v4.35.0"
++rev = "v4.37.1"
+ 
+ [[require]]
+ name = "TauCeti"
+ git = "https://github.com/TauCetiProject/TauCeti.git"
+-rev = "040e460d13a512f97280ca701265d75f71114490"
++rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+ 
+ [[lean_lib]]
+ name = "PlanarDistinctDistances"
+diff --git a/lean/lean-toolchain b/lean/lean-toolchain
+index a6aff06..67dcc13 100644
+--- a/lean/lean-toolchain
++++ b/lean/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.35.0
++leanprover/lean4:v4.37.1
