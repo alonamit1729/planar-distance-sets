@@ -23,7 +23,7 @@
 \begin{abstract}
 We determine all sets of $14$, $15$, $16$ and $17$ points in the plane with exactly $8$ distinct distances. Up to similarity there are $1906$, $572$, $137$ and $27$ of them. All
 but $41$, $11$, $3$ and $1$, respectively, are pieces of the triangular lattice. The proof is computer-assisted. It rests on the list of $11$-point sets with at most
-$7$ distances, which has not been refereed.
+$7$ distances, which has not been refereed. We also show, by exact computation, that all these sets are infinitesimally rigid.
 \end{abstract}
 \maketitle
 
@@ -277,6 +277,31 @@ $R_{16}$, which are on diameters.
 \end{proof}
 
 This proves Theorem~\ref{thm:14}. Conversely, all the sets listed there have $8$ distances.
+
+\section{Rigidity}\label{sec:rigid}
+For a set $p_1,\dots,p_N$ take the equations $|p_i-p_j|^2=|p_k-p_l|^2$ for all pairs with equal distances. The set is \emph{infinitesimally rigid} if the
+linearised equations have only the $4$-dimensional space of solutions that comes from the similarities, that is, if their Jacobian has rank $2N-4$.
+
+\begin{proposition}[computer-assisted]\label{prop:rigid}
+The $1906$, $572$, $137$ and $27$ sets in the lists for Theorems~\ref{thm:14}, \ref{thm:15}, \ref{thm:16} and~\ref{thm:17} are infinitesimally rigid, and no two of them are similar. In particular, every set of $N$ points
+with at most $8$ distances that is close enough to one of them is similar to it.
+\end{proposition}
+\begin{proof}
+The proof is by exact computation (\gfile{eight-distances/ranks/rigid.py}{rigid.py}). It uses only the lists, not their completeness.
+
+\emph{The rank.} It is at most $2N-4$. We show that it is $2N-4$ modulo a prime $p$; then some minor of this size is not zero. For a piece of the triangular or square lattice, in lattice coordinates, the Jacobian has integer
+entries, and $p=2^{31}-1$. Let the set consist of vertices of $R_M$, possibly with the centre, and let $\zeta=e^{2\pi i/M}$. In the coordinates $u=x+iy$, $v=x-iy$ the vertices are $(\zeta^k,\zeta^{-k})$, the centre is
+$(0,0)$, and the squared length of $(u,v)$ is $uv$. So the Jacobian has entries in $\mathbb Z[\zeta]$, and its rank over $\mathbb C$ is the same as in the coordinates $x,y$. Let $p\equiv1$ modulo $M$ be a prime and let $z\in\mathbb F_p$
+have order $M$. Then $z$ is a zero of the cyclotomic polynomial $\Phi_M$, so $\zeta\mapsto z$ defines a ring homomorphism $\mathbb Z[\zeta]\to\mathbb F_p$, and a minor whose image is not zero is not zero. Which distances are equal is
+decided before the reduction: the chord over $k\le M/2$ steps is $2\sin(\pi k/M)$, and the radius is the value of this increasing function at $k=M/6$.
+
+\emph{Sets nearby.} In a set of $N$ points close to the given one, distances that were different are still different. If it has at most $8$ distances, distances that were equal are therefore still equal, so it satisfies the
+same equations. After a similarity its first two points are those of the given set. The Jacobian for the other $2N-4$ coordinates has rank $2N-4$, so by the inverse function theorem the two sets are equal.
+
+\emph{No two are similar.} For each point count how often each of the $8$ distances, in increasing order, occurs at it. A similarity permutes these $N$ vectors. The sorted lists of vectors are different for all sets with the same $N$.
+\end{proof}
+
+The approach of this proof, with minors modulo a prime, roots of unity in $\mathbb F_p$ and the vectors at the points, was proposed by ChatGPT (OpenAI), which carried it out for $N=14$. The program used here was written separately.
 
 \section{Checks}
 \begin{itemize}
