@@ -26,7 +26,7 @@ collinear set now has a card on the page (`match.log`).
 | `arcs.py` | bends every pattern onto a circle, checks the pattern in floating point, and gives the rank bound for the dimension |
 | `match.py` | looks each pattern up in the table's families (needs `affinemess-website` next to this repository) |
 
-| `branches.pdf` (`.tex`) | proof that on eight cards of the table the drawn set cannot be flexed to its collinear set without two points merging |
+| `branches.pdf` (`.tex`) | proof that on eight cards of the table the drawn set cannot be flexed to its collinear set without two points merging, and how each can be moved there through states where points merge |
 | `branches.py` | the exact computations behind it (Singular, msolve; input `branches.json`, output `branches-check.log`) |
 
 Run the first four in this order (`pip install z3-solver numpy sympy`); they take under a minute. The logs are the output.
