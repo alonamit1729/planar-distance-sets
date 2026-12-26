@@ -40,6 +40,7 @@ elementary proof of the thirteen-cycle lemma.
 | `eleven/` | the classification of eleven-point sets with exactly seven distances (2094 sets, all rigid; not in the paper): proof in `eleven/README.md`, the sets in `eleven/result.json` |
 | `twelve/` | the classification of twelve-point sets with exactly seven distances (957 sets, all rigid; not in the paper): proof in `twelve/README.md`, the sets in `twelve/result.json` |
 | `twelve-check/` | an independent check of the twelve-point list with separate programs and other methods: the same 957 + 15 sets; `twelve-check/README.md` says what the two computations share |
+| `six-points/` | the classification of six-point sets with exactly seven distances (1,653,788 rigid sets and 9,093 family patterns; not in the paper): method and checks in `six-points/README.md`, counts in `six-points/result.json`, the list on the release `g7-six-points-v1` |
 | `thirteen/` | the classification of thirteen-point sets with exactly seven distances (330 sets, all rigid; not in the paper): proof in `thirteen/README.md`, the sets in `thirteen/result.json`; `thirteen/feasibility/` has the timing study made before it |
 | `flint-check/` | the FLINT cross-check of the solutions of the 228 patterns (paper, section 4) |
 | `paper/` | the paper, `seven-distances.tex` and `.pdf` |

@@ -1,0 +1,30 @@
+{
+ "patterns": 579529,
+ "status": {
+  "empty": 155404,
+  "zerodim": 414965,
+  "posdim:ok": 9160
+ },
+ "rigid sets": 1653788,
+ "rigid by source": {
+  "zerodim": 1651096,
+  "posdim": 2692
+ },
+ "families": {
+  "patterns with a family": 9093,
+  "patterns with curves and rigid sets": 1599,
+  "components with real singular points": 21,
+  "components with a positive-dimensional singular locus": 183
+ },
+ "patterns by family dimension": {
+  "1": 8933,
+  "2": 160
+ },
+ "unresolved patterns": [],
+ "positive-dimensional patterns without any real configuration": 67,
+ "notes": [
+  "families: patterns with a real configuration on a positive-dimensional component (1 = curves only, 2 = also a 2-parameter family)",
+  "the 67: their non-degenerate components were swept exactly (realcheck.py); every other component with no sampled real point is degenerate",
+  "hidden rigid sets: none on curves (acnode.py, 348 singular points) or surfaces (surfaces.py, 160 patterns); collinear sets are never rigid"
+ ]
+}
