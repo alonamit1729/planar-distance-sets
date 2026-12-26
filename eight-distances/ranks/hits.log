@@ -1,0 +1,13 @@
+listed 1906 without 11 points with at most 7 distances Counter({'regular 17-gon minus 3': 24, 'regular 16-gon minus 2': 8})
+curves-10-cover5.jsonl.gz patterns 77 by dimension {0: 74, 1: 3} realisations tried 469
+curves-10.jsonl.gz patterns 73 by dimension {0: 73} realisations tried 73
+curves-11.jsonl.gz patterns 12 by dimension {0: 12} realisations tried 12
+curves-12.jsonl.gz patterns 1 by dimension {0: 1} realisations tried 1
+curves-7.jsonl.gz patterns 113 by dimension {'regular 7-gon': 1, 0: 29, 1: 82, -1: 1} realisations tried 5114
+curves-8.jsonl.gz patterns 1325 by dimension {'regular 8-gon': 1, 'regular 9-gon minus a vertex': 1, 0: 338, 1: 68, -1: 916, 'two squares': 1} realisations tried 7631
+curves-9-cover5.jsonl.gz patterns 9 by dimension {'regular 9-gon': 1, 0: 4, 1: 4} realisations tried 997
+curves-9.jsonl.gz patterns 2401 by dimension {0: 150, 1: 16, -1: 2235} realisations tried 597
+squares.jsonl.gz patterns 1 by dimension {'two squares': 1} realisations tried 1240
+hits as pieces of regular polygons (M, centre) {(13, 1): 32, (14, 0): 7, (14, 1): 36, (15, 0): 502, (15, 1): 1240, (16, 0): 467, (17, 0): 3553}
+hits (name, must be hit) {'fewer distances': 541, ('regular 14-gon with its centre minus 1', False): 36, ('regular 15-gon with its centre minus 2', False): 1240, ('regular 16-gon minus 2', True): 467, ('regular 17-gon minus 3', True): 3553} new 0
+of the sets that must be hit 32 are; missing Counter()

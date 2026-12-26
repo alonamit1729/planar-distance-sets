@@ -28,7 +28,7 @@ try:
     out=dict(p=c,dim=d0,deg=int(dd[1]),comps=[])
     if d0==1:
         Y=['y0','y1']
-        E=ms(X+Y,I+[y+'-('+'+'.join(f'{rng.randint(1,30)}*{x}' for x in X)+')' for y in Y],['-e',str(len(X)),'-g','2'],100)
+        E=ms(X+Y,I+[y+''.join(f'-{rng.randint(1,30)}*{x}' for x in X) for y in Y],['-e',str(len(X)),'-g','2'],100)
         f=0
         for g in E: f=sp.gcd(f,sp.sympify(g.replace('^','**')))
         for g,e in sp.factor_list(f)[1]:

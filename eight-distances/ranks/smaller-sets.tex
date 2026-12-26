@@ -15,14 +15,14 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\conv}{\operatorname{conv}}
-\title{Planar eight-distance sets with 15, 16 and 17 points}
+\title{Planar eight-distance sets with 14 to 17 points}
 \author{Alon Amit}
 \author{Claude (Anthropic)}
-\date{25 December 2026}
+\date{26 December 2026}
 \begin{document}
 \begin{abstract}
-We determine all sets of $15$, $16$ and $17$ points in the plane with exactly $8$ distinct distances. Up to similarity there are $572$, $137$ and $27$ of them. All
-but $11$, $3$ and $1$, respectively, are pieces of the triangular lattice. The proof is computer-assisted. It rests on the list of $11$-point sets with at most
+We determine all sets of $14$, $15$, $16$ and $17$ points in the plane with exactly $8$ distinct distances. Up to similarity there are $1906$, $572$, $137$ and $27$ of them. All
+but $41$, $11$, $3$ and $1$, respectively, are pieces of the triangular lattice. The proof is computer-assisted. It rests on the list of $11$-point sets with at most
 $7$ distances, which has not been refereed.
 \end{abstract}
 \maketitle
@@ -66,7 +66,25 @@ $11$ & $R_{14}$ with its centre, \ $R_{15}$ with its centre and without a vertex
 \end{center}
 \end{theorem}
 
-The sets are listed in \gfile{eight-distances/ranks/sets-15.json}{sets-15.json}, \gfile{eight-distances/ranks/sets-16.json}{sets-16.json} and \gfile{eight-distances/ranks/sets-17.json}{sets-17.json}.
+\begin{theorem}[computer-assisted]\label{thm:14}
+Up to similarity there are exactly $1906$ sets of $14$ points in the plane with $8$ distances:
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$1425$ & pieces of the triangular lattice, squared distances $1,3,4,7,9,12,13,16$\\
+$363$ & pieces of the triangular lattice, squared distances $1,3,4,7,9,12,13,19$\\
+$76$ & pieces of the triangular lattice, squared distances $1,3,4,7,9,12,13,21$\\
+$1$ & piece of the triangular lattice, squared distances $1,3,4,7,9,12,13,25$\\
+$1$ & piece of the square lattice, squared distances $1,2,4,5,8,9,10,13$\\
+$8$ & $R_{14}$ with its centre and without a vertex, \\
+& $R_{15}$ with its centre and without $2$ vertices ($7$ ways)\\
+$32$ & $R_{16}$ without $2$ vertices ($8$ ways), \ $R_{17}$ without $3$ vertices ($24$ ways)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The sets are listed in \gfile{eight-distances/ranks/sets-14.json}{sets-14.json}, \gfile{eight-distances/ranks/sets-15.json}{sets-15.json}, \gfile{eight-distances/ranks/sets-16.json}{sets-16.json} and \gfile{eight-distances/ranks/sets-17.json}{sets-17.json}.
 
 \section{The reduction}
 Let $X$ have $N\in\{15,16,17\}$ points and at most $8$ distances, let $D$ be the largest one, and let $X_D$ be the set of the $m$ points that are at distance $D$ from another point of $X$.
@@ -188,13 +206,87 @@ If some $11$ points of $X$ have at most $7$ distances, Proposition~\ref{prop:mai
 If $m\le10$, use Proposition~\ref{prop:910}. Sets with $7$ distances, such as $R_{15}$, are not counted. Conversely, all the sets listed have $8$ distances.
 \end{proof}
 
+\section{Sets of 14 points}\label{sec:14}
+Let $X$ have $14$ points and exactly $8$ distances. If some $11$ points of $X$ have at most $7$ distances, \texttt{extend.py} finds $X$, as in Proposition~\ref{prop:main}: these are the $1874$ sets in the first six rows of Theorem~\ref{thm:14}.
+Suppose from now on that every $11$ points have $8$ distances. Then every distance has cover number at least $4$, so $7\le m\le14$. Besides the graphs of Section~2 there are now the diameter graphs
+with cover number exactly $4$: $1$, $10$, $35$, $93$, $199$, $369$, $619$ and $965$ for $m=7,\dots,14$. The condition on the cover number of the other ranks among the points of $X_D$ is again at least $m-10$, so the searches of Sections~3 and~\ref{sec:15} can be
+used unchanged for cover number at least $5$. For cover number $4$ the program leaves the following numbers of patterns, up to rotation, reflection and renumbering of the ranks:
+\begin{center}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$m$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ & $13$ & $14$\\
+\midrule
+patterns & $113$ & $1325$ & $2401$ & $73$ & $12$ & $1$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the cover number is at least $5$ and $m\ge11$, $X$ is contained in $R_{16}$ or $R_{17}$ by Lemma~\ref{lem:leaves}. All other cases are covered by the following proposition.
+
+\begin{proposition}[computer-assisted]\label{prop:14}
+Let $X_D$ have one of the patterns of the table, or one of the $77$ and $9$ patterns of Proposition~\ref{prop:910}. Then $X$ is one of the sets in the last two rows of Theorem~\ref{thm:14}.
+\end{proposition}
+\begin{proof}
+Let $K=X_D$, let $k$ be the number of its distances and $b=8-k$. Every $q\in X\setminus K$ has only distances smaller than $D$ to $K$, and at most $b$ of them are not distances of $K$.
+The proof has three parts, all in \gfile{eight-distances/ranks/curves.py}{curves.py}.
+
+\emph{The realisations.} The ideal of $3\times3$ minors of the Gram matrix, saturated by the conditions that the distances are different and not zero, is computed with \texttt{msolve}. Its dimension is at most $1$ for every pattern; for most patterns with $m=8$ and $9$ it has no zeros. If it is $0$, the
+real solutions are isolated by \texttt{msolve}. If it is $1$, then $b\le1$, with one exception below. Unlike in Section~\ref{sec:15}, most of the curves are not rational, and we do not parametrise them.
+
+\emph{The curves.} Let $b=0$ and fix three points $T$ of $K$, which are not collinear. The distances from $q$ to $T$ are among the $7$ smaller distances of $K$. For each of the $7^3$ choices the vanishing of the Cayley--Menger
+determinant of $T\cup\{q\}$ is one more equation for the distances of $K$. Either it holds on a whole component of the curve, or it leaves finitely many $K$, which are computed. Outside this finite list, only the choices of the first
+kind give points $q$. Each gives at most one, and there are always fewer than $14-m$ of them. So all $K$ that occur are in the finite list.
+
+Let $b=1$. If $q$ has old distances to at least four points of $K$, then also to one of the triples of a fixed list that meets every set of four points in a whole triple, and there are equations as before. Otherwise at least $m-3\ge4$ points of $K$ have the
+same new distance to $q$. They lie on a circle, which gives the equation $\det(|ab|^2)_{a,b}=0$ for some four points of $K$. Again we get a finite list of $K$. Outside the list, the candidates $q$ exist for every
+$K$ of the component, so there are at most as many as for any single realisation. In each case we computed one and found fewer than $14-m$ candidates. (On some components three points of $K$
+are on a line for every solution; they do not matter, since $K$ is strictly convex.)
+
+\emph{Adding points.} For each $K$ in the lists, all candidates $q$ and all choices of $14-m$ of them are computed numerically. If no new value occurs three times, at least $m-2b$ distances of $q$ are old. So among any $2b+2\le m$ points of $K$ there are
+two with old distances to $q$, and $q$ is an intersection of two circles. If a value occurs three times, $q$ is the centre of a circle through three points of $K$. Two distances count as different only if they differ by more than $10^{-6}$ (the largest one is $1$), so
+the number of distances can only be underestimated, and no set is lost.
+
+\emph{The sets found.} Every set of $14$ points found in this way is, within the tolerance, a piece of a regular polygon with at most $17$ vertices, possibly with its centre
+(\gfile{eight-distances/ranks/hits.py}{hits.py}). Then $K$ is exactly the piece with its pattern, and every other point is determined by two old distances or as a centre of a circle, so $X$ is equal to the set found, not only close to it. Those with $8$ distances are
+the sets in the last two rows of Theorem~\ref{thm:14}.
+
+\emph{Special patterns.} The argument needs $2b+2\le m$. This fails only for the patterns of $R_7$, $R_8$, $R_9$ and $R_9$ without a vertex. For $R_9$ at most $3$ points can be added by the proof of Lemma~\ref{lem:R9}, but $5$ are needed. The other three are treated in Lemma~\ref{lem:R78}.
+There is one pattern with a curve and $b=2$. It has $m=8$ and does not change when the numbering is shifted by $2$, so $K$ consists of two squares, and they are inscribed in the same circle. This family is rational, and as in Section~\ref{sec:15} there are finitely many
+members to which $6$ points can be added; all sets found are pieces of $R_{16}$ (\gfile{eight-distances/ranks/squares.py}{squares.py}).
+\end{proof}
+
+\begin{lemma}\label{lem:R78}
+$X_D$ is not $R_7$, $R_8$, or $R_9$ without a vertex.
+\end{lemma}
+\begin{proof}
+All perpendicular bisectors of two vertices pass through the centre, so a point $q$ of $X\setminus X_D$ that is on no axis of the polygon has $m$ different distances to $X_D$.
+
+Let $m=7$. There are $7$ more points and at most $5$ new distances. If some $q$ is on no axis, its $7$ distances are the two old ones that are smaller than $D$ and all five new ones, so it is one of finitely many
+points and no other new distance occurs. Otherwise at least $6$ points are on axes and different from the centre. Let $R_7$ have radius $1$. At signed distance $t$ from the centre, such a point has the squared distances
+$V(t)=\{1+t^2-2tc_i\}$, $c_i=\cos(2\pi i/7)$, $i=0,1,2,3$. If one of them is old, there are finitely many $t$. If all are new for all these points and two of the points have $t\ne t'$, then $V(t)$ and $V(t')$ have three common values. The three
+equations $t^2-2tc_i=t'^2-2t'c_j$ determine $t'/t\neq\pm1$ and then $t$. If all have the same $t$, they are at least $6$ of the vertices of a regular heptagon with radius $|t|$, whose three distances are $|t|$ times those of $R_7$. At most one of the three is not in
+$V(t)$ and not old, and this gives finitely many $t$.
+
+Let $m=8$. There are $6$ more points and at most $4$ new distances. A point on no axis would have at most $3+4$ distances to $R_8$, not $8$. A point on an axis through vertices, other than the centre, has $5$ distances to $R_8$, so one is old. A point on one of the
+other axes has $4$ distances, with $c_i=\cos((2i+1)\pi/8)$. As before there are finitely many $t$, or all points have the same $|t|$, all their distances are in $V(t)$ or old, and again there are finitely many $t$.
+
+Let $X_D$ be $R_9$ without a vertex. There are $6$ more points and at most $4$ new distances, so again every point is on an axis. A point on an axis through a vertex of $X_D$, other than the centre, has $5$ distances to $X_D$, so one is old. A point on
+the axis through the missing vertex has $4$ distances, with $c_i=\cos(2\pi i/9)$, $i=1,\dots,4$. If they are all new for two such points, $V(t)=V(t')$, and there are finitely many $t$ as before.
+
+For each position of the first point, the others are found as in the proof of Proposition~\ref{prop:14} (\gfile{eight-distances/ranks/seven.py}{seven.py}, \gfile{eight-distances/ranks/eight.py}{eight.py}). For $R_7$ at most two and for $R_9$ without a vertex at most three can be added. For $R_8$ the only sets found consist of $R_8$ and six more points of
+$R_{16}$, which are on diameters.
+\end{proof}
+
+This proves Theorem~\ref{thm:14}. Conversely, all the sets listed there have $8$ distances.
+
 \section{Checks}
 \begin{itemize}
-\item The separately written floating-point program \gfile{eight-distances/extensions/check\_numeric.py}{check\_numeric.py} agrees with \texttt{extend.py} for $N=15$, $16$ and $17$ on the numbers of candidates, the largest sizes and the
+\item The separately written floating-point program \gfile{eight-distances/extensions/check\_numeric.py}{check\_numeric.py} agrees with \texttt{extend.py} for $N=14$, $15$, $16$ and $17$ on the numbers of candidates, the largest sizes and the
 numbers of completions.
 \item A search by distances alone finds exactly the lattice pieces of Theorems~\ref{thm:17}, \ref{thm:16} and~\ref{thm:15} among the sets with their squared distances (\gfile{eight-distances/ranks/direct.py}{direct.py}).
 \item The patterns found for $m=11,\dots,15$, for all diameter graphs with cover number at least $5$, are exactly the patterns of the subsets of $R_{16}$ and $R_{17}$ that satisfy (T) (\gfile{eight-distances/ranks/control.py}{control.py}). So the search did not lose any of these known solutions.
 \item For $N=15$ the $10$-point case finds the $11$ sets of Theorem~\ref{thm:15} that come from regular polygons again, by exact comparison, among them the two with a centre that Proposition~\ref{prop:main} also gives. The $9$-point case has no such control.
+\item For $N=14$, the only listed sets in which every $11$ points have $8$ distances are the $32$ pieces of $R_{16}$ and $R_{17}$. The search of Section~\ref{sec:14}, which does not use the list, finds all of them.
+\item The computations for $N=14$ rely on \texttt{msolve}, whose Gr\"obner bases over $\mathbb Q$ are reconstructed from computations modulo primes and are not certified.
 \item For $N=17$ the case of a diameter graph with cover number at least $7$ also follows from the first proof \cite{First}, whose programs are independent of \texttt{ranks.cpp}, for $m=13$ and $m=15$. For $m=14$ that proof leaves
 the case in which $X_D$ lies on a circle.
 \end{itemize}
