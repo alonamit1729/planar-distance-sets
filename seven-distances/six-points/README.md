@@ -6,7 +6,9 @@ only for this cell.
 
 **Result** (`result.json`):
 
-* **1,653,788 rigid sets** (isolated up to similarity), listed in `rigid6_7.txt.gz` (see "Files" below).
+* **1,653,764 rigid sets** (isolated up to similarity), listed in `rigid6_7.txt.gz` (see "Files" below). The file on the
+  release `g7-six-points-v1` lists 1,653,788: it also holds the 24 sets in `data/removed-from-v1.txt`, which lie on
+  families (step 7). A corrected file will replace it.
 * **9,093 patterns carrying continuous families**: 8,933 with curves only, 160 with 2-parameter families. `families6_7.txt.gz`
   gives one real configuration of the largest family of each.
 * 67 further patterns have positive-dimensional complex solutions but no real configuration at all.
@@ -59,11 +61,23 @@ distinct and non-zero.
    values. That merges two non-similar sets of one pattern when they have the same distances in a different arrangement.
    `recount.py` finds every valid assignment of the values to the classes. This adds 1,238 sets in 1,021 patterns, and
    rerunning those 1,021 patterns with the fixed solver gives the same numbers.
+7. **Rigid sets of the positive-dimensional patterns** (`rigid7.py`). `curves6.py` also wrote the rigid points of these
+   patterns as sorted values, and `collate.py` rebuilt each set by trying every assignment of the values to the classes
+   that fits in the plane. In 16 patterns a second assignment also fits but lies on a family, so 24 sets that move were
+   listed as rigid (found by ChatGPT's audit, below). `rigid7.py` recomputes the isolated part of these 1,532 patterns
+   (the positive-dimensional components saturated away, the rest solved by msolve) and keeps each value on its class
+   (`data/rigid7.jsonl.gz`, 5 minutes on 4 cores). Its sorted values are the same as before in every pattern; only the
+   24 sets drop out. The families are unchanged: each of the 16 patterns already had one.
 
 ## Checks
 
-* The extension (5) and the direct solve (1–4) agree set for set on everything over the (5,≤4) bases: 141,088 rigid
-  sets, and every family pattern.
+* The extension (5) and the direct solve (1–7) agree set for set on everything over the (5,≤4) bases: 141,088 rigid
+  sets, and every family pattern. (Before step 7 the list held three more sets over these bases, of the 24 above; the
+  earlier comparison had used a recount of those patterns, not the list itself.)
+* ChatGPT (OpenAI), asked by Alon to audit the list, found that a set listed as rigid in pattern 000121234505605 moves,
+  while another set with the same seven distances is rigid. That led to step 7. A floating-point check of all 2,692
+  sets that the list then had in the positive-dimensional patterns agrees: 24 move, and the 46 others whose Jacobian
+  drops rank showed no motion; `rigid7.py` proves the latter isolated. The audit is still running.
 * All 98,615 rigid sets and all 5,488 family patterns of the table's earlier lower-bound list are found. The dimensions
   agree except for eight patterns. On five the list had a curve where there is also a 2-parameter family. On three
   (120113241460035, 111140431342065, 002332014541165 in the list's point order) it had a 2-parameter family measured
@@ -85,6 +99,8 @@ distinct and non-zero.
 | `curves6.py`, `curves7.py`, `retry_*.sh` | positive-dimensional patterns |
 | `recount.py`, `collate.py` | similarity classes; the final counts and the list |
 | `acnode.py`, `surfaces.py` | hidden isolated points on curves and surfaces |
+| `rigid7.py`, `data/rigid7.jsonl.gz` | the rigid sets of the positive-dimensional patterns, values in class order |
+| `data/removed-from-v1.txt` | the 24 sets that the release's `rigid6_7.txt.gz` lists but that lie on families |
 | `degenerate.py`, `realcheck.py` | components with no sampled real point |
 | `extension/` | the exact extension of the (5,≤4) lists, with its own README |
 | `data/rerun-zero-minors.jsonl.gz` | `solve6.py` (fixed) on the 2,681 patterns with a zero minor |
@@ -104,4 +120,4 @@ distinct and non-zero.
 
 To rebuild the counts: put the release files and `data/` in one folder and run `python3 collate.py <folder>`.
 
-Not checked by anyone else yet.
+Audited in part by ChatGPT (OpenAI), see Checks; otherwise not checked by anyone else yet.

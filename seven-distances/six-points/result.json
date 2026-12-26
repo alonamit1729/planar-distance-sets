@@ -5,10 +5,10 @@
   "zerodim": 414965,
   "posdim:ok": 9160
  },
- "rigid sets": 1653788,
+ "rigid sets": 1653764,
  "rigid by source": {
   "zerodim": 1651096,
-  "posdim": 2692
+  "posdim": 2668
  },
  "families": {
   "patterns with a family": 9093,
@@ -25,6 +25,7 @@
  "notes": [
   "families: patterns with a real configuration on a positive-dimensional component (1 = curves only, 2 = also a 2-parameter family)",
   "the 67: their non-degenerate components were swept exactly (realcheck.py); every other component with no sampled real point is degenerate",
-  "hidden rigid sets: none on curves (acnode.py, 348 singular points) or surfaces (surfaces.py, 160 patterns); collinear sets are never rigid"
+  "hidden rigid sets: none on curves (acnode.py, 348 singular points) or surfaces (surfaces.py, 160 patterns); collinear sets are never rigid",
+  "rigid sets of the positive-dimensional patterns: values kept on their classes (rigid7.py); 24 sets listed in release g7-six-points-v1 lie on families (data/removed-from-v1.txt)"
  ]
 }
