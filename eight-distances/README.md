@@ -25,9 +25,9 @@ All comparisons are exact: floating point only proposes which conjugate of an al
 ChatGPT Astra refereed the paper twice (December 2026). The second report led to shorter proofs of Lemmas 5 and 10, to Lemma 8, to the exact comparisons
 in `extend.py`, and to `count_check.py`. No result changed.
 
-# Fifteen, sixteen and seventeen points
+# Fourteen to seventeen points
 
-[`ranks/`](ranks): exactly 27 sets with 17 points, 137 with 16 points and 572 with 15 points have eight distances, and at least 1906 with 14 points (note
+[`ranks/`](ranks): exactly 27 sets with 17 points, 137 with 16 points, 572 with 15 points and 1906 with 14 points have eight distances (note
 [`ranks/smaller-sets.pdf`](ranks/smaller-sets.pdf)).
 
 # The first proof that g(8) = 19

@@ -14,7 +14,7 @@ from collections import Counter
 from multiprocessing.pool import ThreadPool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import thrackles
-PARTS = {9: 64, 10: 64, 11: 16}; PARTS4 = {9: 16, 10: 16, 11: 4}
+PARTS = {9: 64, 10: 64, 11: 16}; PARTS4 = {8: 64, 9: 16, 10: 16, 11: 4}
 
 
 def run(task):

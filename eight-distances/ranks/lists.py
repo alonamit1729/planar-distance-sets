@@ -1,4 +1,4 @@
-"""All N-point sets with exactly eight distances, N = 15, 16 or 17 (for N = 14: all that are known), up to similarity: the sets of ../extensions/extend-11-N.json and the N-point pieces
+"""All N-point sets with exactly eight distances, N = 14 to 17, up to similarity: the sets of ../extensions/extend-11-N.json and the N-point pieces
 of the regular 16-gon and 17-gon.  Writes sets-N.json: [ratios of squared distances (6 decimals), matrix of ranks, name].   python3 lists.py N"""
 import json, os, sys
 from collections import Counter
