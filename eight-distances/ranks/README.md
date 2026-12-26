@@ -30,6 +30,7 @@ All planar sets with exactly eight distances, up to similarity: **27** with 17 p
 | `seven.py`, `eight.py`, `squares.py` | 14 points: the special patterns (regular 7-gon and 8-gon, 9-gon minus a vertex, two squares on a circle) |
 | `hits.py` | 14 points: the sets found are listed ones, and the listed ones that must be found are found (`hits.log`) |
 | `survey.py` | a first look at the 7-point patterns; not part of the proof |
+| `rigid.py` | every listed set is infinitesimally rigid, and no two are similar: exact, for 14 to 17 points (`rigid.log`; approach proposed by ChatGPT, see Proposition 13 in the note) |
 | `control.py` | the polygon pieces that the search must find are exactly the ones it finds |
 | `lists.py` | puts the lists together: `sets-15.json`, `sets-16.json`, `sets-17.json`, `sets-14.json` |
 | `exact_classes.py` | the similarity classes of the extension step, checked with exact ratios |
@@ -53,3 +54,7 @@ For 14 points (about 3 hours on four cores for the search and 2 for the rest):
     for m in 9 10; do python3 curves.py $m ranks-$m.jsonl.gz curves-$m-cover5.jsonl 4; done
     python3 seven.py && python3 eight.py && python3 squares.py 4      # special.log
     python3 hits.py curves-*.jsonl squares.jsonl
+
+Rigidity of all listed sets (5 seconds, standard library only):
+
+    python3 rigid.py
