@@ -649,3 +649,10 @@ uses "phi is a local character on V" and phi(g(nu)) = phi_V(nu)/phi_V(nu_0) with
   (`Asm5.Remaining5`; Bernays for Corollary E): `audit_theoremD`, `audit_corollaryE`.
 - A fresh build needs `python3 prepare_goel.py` first. If Goel takes over the port, replace the
   script and the path dependency by a git dependency on his commit.
+
+## Phase 39 (26 Dec, from 05:30 UTC): Goel's own Lean 4.37.1 version
+
+- Dave Goel adopted the port (his commit 2c968b4): the same eight proof lines and version files, plus his
+  documentation. Our project now depends on that commit by git; `prepare_goel.py` is removed.
+- Rerun: his `scripts/check.sh` at that commit, our full `lake build` (357 modules) and
+  `GoelAudit.lean`; all pass, and `GoelAudit.log` is unchanged.
