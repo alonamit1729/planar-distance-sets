@@ -1,6 +1,6 @@
 # The graph of shortest distances
 
-Working note (27 December 2026, sixth version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
+Working note (27 December 2026, seventh version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
 
 For a planar set X with d distances, G(X) joins the pairs at the **smallest** distance (a penny graph). The note
 records what G looks like for every set with coordinates in the [Fixed Distances table](https://affinemess.com/fixed-distances.html)
