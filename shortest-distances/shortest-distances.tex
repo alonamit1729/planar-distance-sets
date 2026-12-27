@@ -1274,37 +1274,101 @@ Table~\ref{tab:best} look.
 What a stray point costs can be said exactly, and it is a statement about the growth of $g_\le$.
 
 \begin{proposition}[The price of a point off the lattice]\label{prop:price}
+For every $\delta>0$ there is $c_\delta>0$ with the following property.
 Let $P$ be a planar set with at most $d$ distances and $n=g_\le(d)$ points, of which at least $\frac{99}{100}n$ are
-lattice points of a disc of $\Z[\omega]$ that contains at most $2n$ lattice points, and suppose that $P$ lies in
-$\mathbb Q(\omega)$ (on the theorems of \cite{Goel} this is the situation of every such $P$ for large $d$, after a
-similarity, by Theorem~\ref{thm:planar}). Let $Y_0$ be the set of points of $P$ that are not in $\Z[\omega]$. If
-$Y_0\ne\emptyset$, then at least $k\ge c\,n^{2/3}$ distances of $P$ occur only at pairs that contain a point of $Y_0$,
-with an absolute constant $c>0$, and
+lattice points of a disc of $\Z[\omega]$ that contains at most $2n$ lattice points (on the theorems of \cite{Goel}
+this is the situation of every such $P$ for large $d$, after a similarity, by Theorem~\ref{thm:planar}). Let $Y_0$
+be the set of points of $P$ that are not in $\Z[\omega]$. If
+$Y_0\ne\emptyset$, then at least $k\ge c_\delta\,n^{1-\delta}$ distances of $P$ occur only at pairs that contain a
+point of $Y_0$, and
 \[
     g_\le(d)-g_\le(d-k)\ \le\ |Y_0| .
 \]
 \end{proposition}
 
 \begin{proof}
-The inequality is Proposition~\ref{prop:private}. For the number $k$, fix $y\in Y_0$ and let $\mathfrak d\ne(1)$ be
+The inequality is Proposition~\ref{prop:private}. For the number $k$, fix $y\in Y_0$; we show that $N(y-z)=|y-z|^2$
+is not an integer for at least $\frac35n$ of the points $z\in P\cap\Z[\omega]$ of the disc. If $N(y-z)\in\Z$ for
+three points $z$ that are not collinear, then the numbers $2\,\mathrm{Re}\,\bar y(z-z')=N(y-z')-N(y-z)+N(z)-N(z')$ are
+integers for two independent differences, so $y\in K=\mathbb Q(\omega)$; hence for $y\notin K$ the points with an integral
+norm lie on one line, and there are $O(\sqrt n)$ of them. Let $y\in K$, and let $\mathfrak d\ne(1)$ be
 its denominator ideal. For $z\in\Z[\omega]$ the number $N(y-z)$ is an integer only if $\mathfrak d$ is a product of
 split primes, prime to its conjugate, and $z$ lies in one residue class modulo $\bar{\mathfrak d}$: at a prime
 $\mathfrak p\mid\mathfrak d$ the valuation of $y-z$ is the negative number $v_{\mathfrak p}(y)$ for every $z$, and
 the norm is integral at the rational prime below only if this is compensated at a different prime
 $\bar{\mathfrak p}$, where $y$ must then be integral and $z\equiv y$ to the order $-v_{\mathfrak p}(y)$. A residue
 class modulo $\bar{\mathfrak d}$ is a coset of a lattice similar to $\Z[\omega]$ with ratio
-$\sqrt{N(\mathfrak d)}\ge\sqrt7$, so it contains at most $\frac27n+O(\sqrt n)$ points of the disc. Hence at least
-$\frac35n$ points $z\in P\cap\Z[\omega]$ have $N(y-z)\notin\Z$, for large $n$, and these squared distances do not
-occur between two points of $\Z[\omega]$. A circle about $y$ meets the disc in an arc of length $O(\sqrt n)$, which
-contains $O(n^{1/3})$ lattice points by Jarn\'ik's theorem on lattice points on strictly convex curves
-\cite{Jarnik}. So these points $z$ give at least $c\,n^{2/3}$ different distances.
+$\sqrt{N(\mathfrak d)}\ge\sqrt7$, so it contains at most $\frac27n+O(\sqrt n)$ points of the disc. In both cases at
+least $\frac35n$ points $z\in P\cap\Z[\omega]$ of the disc have $N(y-z)\notin\Z$, for large $n$, and these squared
+distances do not occur between two points of $\Z[\omega]$.
+
+It remains to bound the number of lattice points of the disc on one circle about $y$. Translate so that the disc
+lies in $|z|\le R$, $R\le C\sqrt n$. If a circle contains three lattice points $z_1,z_2,z_3$ of the disc, its centre is
+\[
+   y=\frac{N(z_1)(z_2-z_3)+N(z_2)(z_3-z_1)+N(z_3)(z_1-z_2)}{\bar z_1(z_2-z_3)+\bar z_2(z_3-z_1)+\bar z_3(z_1-z_2)} .
+\]
+The denominator is an element of $\Z[\omega]$ with real part $0$, so it is $t\sqrt{-3}$ with an integer $t\ne0$,
+$|t|\le4R^2$. So $y=a/M$ with $a\in\Z[\omega]$, $M=3|t|$, and every lattice point $z$ of the circle gives an element
+$Mz-a$ of $\Z[\omega]$ of one norm $m_0=N(Mz_1-a)$. The radius of the circle is the circumradius of a lattice
+triangle with sides at most $2R$ and area at least $\frac{\sqrt3}4$, so it is at most $5R^3$, and $m_0\le CR^{10}$.
+The number of elements of $\Z[\omega]$ of norm $m_0$ is at most $6$ times the number of divisors of $m_0$, which is at
+most $C_\delta R^{2\delta}$. So every circle contains at most $\max(2,C_\delta R^{2\delta})$ lattice points of the
+disc, and the points $z$ above give at least $c_\delta\,n^{1-\delta}$ different distances.
 \end{proof}
 
 So a set with $g_\le(d)$ points can have points off its lattice only if $g_\le$ grows by no more than their number
-over the last $c\,d^{2/3}$ values of $d$. On average $g_\le$ grows by about $1.42\sqrt{\log d}$ per step; if it grew
-by at least $1$ per step over every such stretch, an extremal set would have either no point off its lattice or
-at least $c\,n^{2/3}$ of them. We do not know any such regularity of $g_\le$, which is not even known to be
-strictly increasing.
+over the last $d^{1-\delta}$ values of $d$. On average $g_\le$ grows by about $1.42\sqrt{\log d}$ per step, so over
+such a stretch it should grow by more than $d^{1-\delta}$; if this could be shown, an extremal set would have either
+no point off its lattice or at least $d^{1-\delta}$ of them. We do not know such regularity of $g_\le$ in general,
+but there is an elementary lower bound for its growth, in terms of the set itself.
+
+\begin{lemma}[Adding a neighbour]\label{lem:neighbour}
+Let $S$ be a finite planar set and $u\ne0$ a vector, and let $r_u(S)=|S\setminus(S+u)|$ be the number of points
+$x\in S$ with $x-u\notin S$ (the number of maximal runs of $S$ in the direction $u$). There is a point
+$q\notin S$ with $q-u\in S$, and for every such $q$
+\[
+   D(S\cup\{q\})\ \le\ D(S)+r_u(S),\qquad r_u(S\cup\{q\})\le r_u(S).
+\]
+Hence $S$ can be enlarged by any number $j$ of points at the cost of at most $j\,r_u(S)$ new distances, and
+$g_\le\bigl(D(S)+j\,r_u(S)\bigr)\ge|S|+j$.
+\end{lemma}
+
+\begin{proof}
+The last point $x_0$ of a run has $q=x_0+u\notin S$. If $x\in S$ and $x-u\in S$, then $|q-x|=|x_0-(x-u)|$ is a
+distance of $S$ (the two points differ, because $x\ne q$). So only the $r_u(S)$ points $x$ with $x-u\notin S$ can
+give new distances. A point $x$ of $S\cup\{q\}$ with $x-u\notin S\cup\{q\}$ is not $q$, and is counted in $r_u(S)$.
+\end{proof}
+
+For a set of $n$ lattice points of a convex region and a shortest vector $u$ of the lattice, $r_u$ is the number
+of lattice lines parallel to $u$ that meet the set: about $1.2\sqrt n$ for a disc, $2k+1$ for the hexagon $H_k$
+with $n=3k^2+3k+1$ points. Each hole and each isolated extra point raises $r_u$ by at most $1$.
+
+\begin{proposition}[Extremal sets have no expensive small parts]\label{prop:cheap}
+Let $P$ have at most $d$ distances and $g_\le(d)$ points, let $Y\subseteq P$, and let $k(Y)$ be the number of
+distances of $P$ that occur only at pairs that contain a point of $Y$. Then for every vector $u\ne0$
+\[
+     k(Y)\ <\ (|Y|+1)\,r_u(P\setminus Y) .
+\]
+In particular, in the situation of Proposition~\ref{prop:price} with $Y_0\ne\emptyset$, and for each of the three
+directions $u$ of the shortest vectors of $\Z[\omega]$,
+\[
+   (|Y_0|+1)\cdot r_u\bigl(P\cap\Z[\omega]\bigr)\ >\ c_\delta\,n^{1-\delta} .
+\]
+\end{proposition}
+
+\begin{proof}
+$P\setminus Y$ has at most $d-k(Y)$ distances. If $k(Y)\ge(|Y|+1)\,r_u(P\setminus Y)$, Lemma~\ref{lem:neighbour}
+with $j=|Y|+1$ gives a set with $g_\le(d)+1$ points and at most $d$ distances.
+\end{proof}
+
+So \emph{an extremal set whose lattice part is cut by $O(\sqrt n)$ lattice lines in $O(\sqrt n)$ runs, as for
+every convex lattice set with $O(\sqrt n)$ holes, has no point off the lattice at all, or at least
+$n^{1/2-\delta}$ of them}; and an extremal set with a bounded number of points off the lattice has a lattice part
+with at least $n^{1-\delta}$ runs in each of the three directions, which means at least $n^{1-\delta}$ holes or
+lattice points outside the disc, where a disc has $1.2\sqrt n$ runs. This uses nothing about the shape of the
+lattice part beyond the count of runs; it applies to hexagons as well as discs. It does not exclude stray points,
+because Theorem~\ref{thm:planar} allows $\varepsilon n$ holes and so does not bound the number of runs below
+$n^{1-\delta}$.
 
 \subsection{The best lattice sets with up to 48 distances}\label{sec:best}
 
@@ -1474,7 +1538,7 @@ for most sets.
 one patch cover it? Both hold for $d=7,8$, and the second implies the conjecture of Erd\H{o}s and Fishburn for that
 $d$. \emph{Partial answer for large $d$, on Goel's theorems} (Corollary~\ref{cor:core}): if the set has no stray
 point, then one patch covers its core, which holds all but $O(\kappa n)$ of its points, and $G$ is connected there.
-Whether stray points can occur is open (Proposition~\ref{prop:price}).
+Whether stray points can occur in sets with exactly $g(d)$ points is open; if they do, there are at least $n^{1/2-\delta}$ of them or the lattice part has at least $n^{1-\delta}$ holes (Propositions~\ref{prop:price} and~\ref{prop:cheap}).
 \item \emph{Question.} Is there $c>0$ such that every set with $d$ distances and $n\ge g(d)-c$ points has
 $e(G)\ge h(n)-O(1)$? Observation~\ref{obs:edges} suggests that few distances and many shortest edges go together near
 the top. \emph{Answer: not for large $d$.} Few distances and many shortest edges go together to first order
@@ -1536,7 +1600,6 @@ line covers, \href{https://hexagonmath.org/2612.04101}{Hexagon 2612.04101} (2026
 \bibitem{Gardner} R.~J.~Gardner, The Brunn--Minkowski inequality, \emph{Bull. Amer. Math. Soc.} 39 (2002), 355--405.
 \bibitem{HM} R.~Henstock and A.~M.~Macbeath, On the measure of sum-sets. I. The theorems of Brunn, Minkowski, and
 Lusternik, \emph{Proc. London Math. Soc.} (3) 3 (1953), 182--194.
-\bibitem{Jarnik} V.~Jarn\'ik, \"Uber die Gitterpunkte auf konvexen Kurven, \emph{Math. Z.} 24 (1926), 500--518.
 \bibitem{Kneser} M.~Kneser, Absch\"atzung der asymptotischen Dichte von Summenmengen, \emph{Math. Z.} 58 (1953),
 459--484.
 \bibitem{Shiu} P.~Shiu, A Brun--Titchmarsh theorem for multiplicative functions, \emph{J. reine angew. Math.} 313
