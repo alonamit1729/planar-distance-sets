@@ -26,7 +26,7 @@
 
 \title{The graph of shortest distances of planar sets with few distances}
 \author{Alon Amit and Claude (Anthropic)}
-\date{27 December 2026, fifth version \quad (working note, not refereed)}
+\date{27 December 2026, sixth version \quad (working note, not refereed)}
 
 \begin{document}
 \maketitle
@@ -54,7 +54,9 @@ most $6$ triangles and $6$ edges. An exact search gives the best lattice sets fo
 patches that attain or nearly attain Harborth's bound. From the hexagon of side $11$ on, discs are better, and sets
 with nearly the fewest distances then never attain Harborth's bound. On the theorems of Goel's paper on planar sets
 with few distances, the stability statement extends to all planar sets with $n\ge(1-\eta)g(d)$ points; an earlier
-version claimed this with a circular argument, and the proof given here goes through the finite adeles.
+version claimed this with a circular argument, and the proof given here goes through the finite adeles. An exchange
+argument then shows that a set with exactly $g(d)$ points has at most as many holes, away from its boundary, as it
+has stray points.
 \end{abstract}
 
 \section{Definitions and what is known}
@@ -883,7 +885,7 @@ Assume Goel's structure theorem in the form of \cite[Hypothesis~3.12]{AR3} and C
 $\varepsilon>0$ there are $\eta>0$ and $n_0$ such that every planar set $P$ with $n\ge n_0$ points and
 $D(P)\le(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$ is mapped by a similarity onto a set that differs from the lattice
 points of a disc of $\Z[\omega]$ in at most $\varepsilon n$ points. This applies to every set with at most $d$
-distances and at least $(1-\eta)\,g_\le(d)$ points, for $d\ge d_0(\eta)$; for these sets the conclusions of
+distances and at least $(1-\frac\eta3)\,g_\le(d)$ points, for $d\ge d_0(\eta)$; for these sets the conclusions of
 Corollary~\ref{cor:top} hold.
 \end{proposition}
 
@@ -896,7 +898,7 @@ $D(S)\le D(P)\le(1+\eta)c_\triangle n/\sqrt{\log n}\le\frac{1+\eta}{1-\varepsilo
 \le(1+\eta_u)\,c_\triangle n_1/\sqrt{\log n_1}$. By uniform stability $S$ differs from
 $\Delta\cap(a+\beta\Z[\omega])$ in at most $\frac\varepsilon2n$ points, for large $n$; compose $\varphi$ with
 $z\mapsto(z-a)/\beta$. The second statement follows from \cite[Proposition~6.11(b)]{AR3}: such sets have
-$D(P)\le(c_\triangle/(1-\eta)+o(1))\,n/\sqrt{\log 2n}$.
+$D(P)\le(c_\triangle/(1-\frac\eta3)+o(1))\,n/\sqrt{\log 2n}\le(1+\eta)c_\triangle n/\sqrt{\log n}$ for large $d$.
 \end{proof}
 
 We expect Conjecture~\ref{conj:uniform} to hold, because spreading a set out wastes distances: two parts of a set
@@ -981,7 +983,7 @@ similarity onto a set that differs from the lattice points of a disc of $\Z[\ome
 points. Consequently, on these theorems:
 \begin{enumerate}
 \item Conjecture~\ref{conj:uniform} holds.
-\item For $d\ge d_0(\varepsilon)$, every planar set with at most $d$ distances and at least $(1-\eta)\,g_\le(d)$
+\item For $d\ge d_0(\varepsilon)$, every planar set with at most $d$ distances and at least $(1-\frac\eta3)\,g_\le(d)$
 points has this form, the conclusions of Corollary~\ref{cor:top} hold for it, and at most $\varepsilon n$ of its
 points lie off the lattice or outside the disc. In particular the sets of Theorem~\ref{thm:stray} cannot have more
 than $o(n)$ stray points.
@@ -1050,8 +1052,8 @@ $\gamma\Z[\omega]\cap\Z[\omega]$, of some index $j$ in $\gamma\Z[\omega]$. The p
 $\Z[\omega]$ are a proportion $\frac1j+o(1)$ of all, and at least $1-2\varepsilon$; so $j=1$, that is,
 $\gamma\in\Z[\omega]$ and $x\in\Z[\omega]$, and this is the conclusion of Theorem~\ref{thm:stab} with $\eta$
 independent of $C$. For (2) use
-\cite[Proposition~6.11(b)]{AR3} as in the proof of Proposition~\ref{prop:planar}, and Corollary~\ref{cor:top} for
-the set $S$ of the lattice points involved.
+\cite[Proposition~6.11(b)]{AR3} as in the proof of Proposition~\ref{prop:planar}, and
+Proposition~\ref{prop:holes} for the image of $P$, which is filled with at most $\varepsilon n$ strays and holes.
 \end{proof}
 
 \begin{remark}[The square lattice: girth $4$ with many squares]
@@ -1162,6 +1164,80 @@ $2$ points, so it forces $g(d)\le g_\le(d-1)+2$; this excludes $d=5,7,8$ (where 
 $d$ with $g(d)\ge g_\le(d-1)+3$. For $d=3,4,6$ the extremal sets are classified and the least number of
 occurrences of a distance is $3$, $4$ and $3$. In the lattice sets of Table~\ref{tab:best} the least number is $3$
 or more except for $d=36$ and $d=43$, where $n$ is the same as for $d-1$ and the set found uses its largest distance twice.
+
+\subsubsection*{Holes are paid for by strays}
+
+For sets with exactly $g(d)$ points there is an exchange argument, which is elementary once the set is known to be
+close to a lattice disc.
+
+\begin{lemma}[Free points]\label{lem:free}
+Let $\Lambda$ be a triangular lattice with least distance $1$, $\Delta$ a closed disc of radius $\varrho$ about $c$,
+and $0<\kappa<1$ with $\kappa\varrho\ge4$. Let $S\subseteq\Lambda\cap\Delta$ miss fewer than
+$\frac12\ell$ points of $\Lambda\cap\Delta$, where $\ell$ is the least number of lattice points in a disc of radius
+$\frac12\kappa\varrho$; for instance fewer than $\frac1{40}\kappa^2\,|\Lambda\cap\Delta|$ points, if
+$\varrho\ge20$. Then every $v\in\Lambda$ with $0<|v|\le(2-\kappa)\varrho$ is a difference of two points of $S$,
+and $D(S\cup H)=D(S)$ for every set $H$ of lattice points in the disc $(1-\kappa)\Delta$ of radius
+$(1-\kappa)\varrho$ about $c$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in\Lambda$, $|v|\le(2-\kappa)\varrho$. The disc of radius $\frac12\kappa\varrho$ about $c-\frac v2$ lies in
+$\Delta\cap(\Delta-v)$, so there are at least $\ell$ lattice points $z$ with $z,z+v\in\Delta$. A lattice point
+missing from $S$ spoils at most $2$ of these pairs, so some pair lies in $S$. A point $h\in H$ and a point
+$x\in S\cup H$ have $|h-x|\le(1-\kappa)\varrho+\varrho$, so their distance already occurs in $S$. For the
+numbers: a disc of radius $r\ge2$ contains at least $\frac{2\pi}{\sqrt3}(r-1)^2\ge0.9\,r^2$ lattice points (the
+hexagonal cells of the lattice points in it cover the concentric disc of radius $r-1$), so
+$\ell\ge0.22\,\kappa^2\varrho^2$; and $|\Lambda\cap\Delta|\le\frac{2\pi}{\sqrt3}(\varrho+1)^2\le4\varrho^2$ for
+$\varrho\ge20$.
+\end{proof}
+
+\begin{proposition}[Holes are paid for]\label{prop:paid}
+Let $P$ be a planar set with at most $d$ distances, and suppose that $S=P\cap\Lambda\cap\Delta$ satisfies the
+hypothesis of Lemma~\ref{lem:free} for some $\Lambda$, $\Delta$, $\kappa$. Then
+\[
+   \#\{\text{points of }\Lambda\cap(1-\kappa)\Delta\text{ not in }P\}\ \le\ |P\setminus S|\ +\ g_\le(d)-|P| .
+\]
+In particular a set with at most $d$ distances and $g_\le(d)$ points that lies in $\Lambda\cap\Delta$, and misses
+fewer than $\frac1{40}\kappa^2|\Lambda\cap\Delta|$ of its points (with $\varrho\ge20$, $\kappa\varrho\ge4$), contains
+every lattice point of $(1-\kappa)\Delta$.
+\end{proposition}
+
+\begin{proof}
+Let $H$ be the set on the left. By the lemma $S\cup H$ has $D(S)\le d$ distances, so
+$|S|+|H|\le g_\le(d)$, and $|S|=|P|-|P\setminus S|$.
+\end{proof}
+
+With Theorem~\ref{thm:planar} this says something about the sets that Erd\H{o}s and Fishburn ask about.
+
+\begin{corollary}\label{cor:core}
+Assume Theorems~4.10, 5.2 and~5.6 of \cite{Goel}. For every $\kappa\in(0,1)$ there are $\eta>0$ and $d_0$ such that
+for $d\ge d_0$ and every planar set $P$ with at most $d$ distances and $n=g_\le(d)-m$ points,
+$0\le m\le\eta\,g_\le(d)$, there are a similarity $\varphi$
+and a disc $\Delta$ of radius $\varrho$ such that $\varphi(P)$ misses at most $m+s$ of the points of $\Z[\omega]$ in
+$(1-\kappa)\Delta$, where $s$ is the number of points of $\varphi(P)$ that are not in $\Z[\omega]\cap\Delta$, and
+$s\le\kappa n$. If $s=0$, then the least distance of $\varphi(P)$ is $1$, and all but at most $7m$ of the lattice
+points of the disc of radius $(1-\kappa)\varrho-1$ are centres of regular hexagons of $P$: against the full disc,
+$G$ loses at most $6m$ edges and $6m$ triangles there.
+\end{corollary}
+
+\begin{proof}
+Let $\varepsilon=\kappa^2/200$ and let $\eta$ be a third of the number of Theorem~\ref{thm:planar} for this
+$\varepsilon$. The theorem gives $\varphi$ and $\Delta$ with
+$|\varphi(P)\,\triangle\,(\Z[\omega]\cap\Delta)|\le\varepsilon n$. So $s\le\varepsilon n$, and
+$S=\varphi(P)\cap\Z[\omega]\cap\Delta$ misses at most $\varepsilon n\le2\varepsilon|\Z[\omega]\cap\Delta|
+<\frac1{40}\kappa^2|\Z[\omega]\cap\Delta|$ points of $\Z[\omega]\cap\Delta$; and $\varrho\to\infty$ with $d$. Proposition~\ref{prop:paid} gives the bound $m+s$. If $s=0$, then $\varphi(P)\subset\Z[\omega]$ contains two neighbours, so its least distance is $1$; and each of the
+at most $m$ missing points spoils the hexagons about itself and about its $6$ neighbours.
+\end{proof}
+
+So, on Goel's theorems and for large $d$: \emph{a set with $g(d)$ points that has no stray point is completely filled
+in the disc $(1-\kappa)\Delta$}; there its graph $G$ is the triangular lattice, and every vertex has degree
+$6$. And a set with $g(d)-m$ points and no stray point has at most $m$ holes there, which is
+Observation~\ref{obs:six}, the law of six, for the core of the set and for every $m$ up to a small proportion of $g(d)$.
+The data for $d\le8$ show the same count for whole sets, boundary included, and only for small $m$; the corollary
+explains where the number $6$ comes from but not why the boundary conforms. Stray points are not excluded: for a
+set with $g(d)$ points the holes of the core are at most as many as the stray points, but we cannot show that
+there are no stray points. That would be the statement that the largest sets are filled, which is how the sets of
+Table~\ref{tab:best} look.
 
 \subsection{The best lattice sets with up to 48 distances}\label{sec:best}
 
@@ -1331,8 +1407,8 @@ subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Coroll
 proof given now goes through the finite adeles. The proofs of Theorems~\ref{thm:stab} and~\ref{thm:planar} are new and long, and
 they should be checked independently before they are relied on. Open: Conjecture~\ref{conj:density} for a fixed share
 $\vartheta>0.724$, whose missing piece is a version of Proposition~\ref{prop:kneser} at the split primes; an
-effective version of Theorem~\ref{thm:stab}; and an explanation of Observation~\ref{obs:six} (is the least
-number of triangles of a set with $d$ distances and $g(d)-m$ points always $T-6m$ for small $m$?).
+effective version of Theorem~\ref{thm:stab}; and to show that a set with $g(d)$ points has no stray points (then, by Corollary~\ref{cor:core}, it is
+completely filled away from its boundary, and Observation~\ref{obs:six} holds in the core of every stray-free set).
 \item \emph{Small sizes against large} (Section~\ref{sec:best}). Up to about $400$ points the best lattice sets we
 can find are hexagons and pieces of hexagons, they are filled and connected, and they attain or nearly attain
 Harborth's bound; from the hexagon of side $11$ on discs are better (Proposition~\ref{prop:hex}), and sets with
