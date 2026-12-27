@@ -26,7 +26,8 @@ def form(a,b,c,T,cond=lambda x,y:True):
     R=int(math.sqrt(T))+3
     return [x*e1+y*e2 for x in range(-R,R+1) for y in range(-R,R+1) if a*x*x+b*x*y+c*y*y<=T and cond(x,y)]
 test('square lattice disc',form(1,0,1,34))
-test('honeycomb disc',form(1,-1,1,60,lambda x,y:(x-y)%3!=0))
-test('honeycomb + centre',form(1,-1,1,60,lambda x,y:(x-y)%3!=0 or (x,y)==(0,0)))
+test('honeycomb disc',form(1,-1,1,60,lambda x,y:(x+y)%3!=0))
+test('honeycomb + centre',form(1,-1,1,60,lambda x,y:(x+y)%3!=0 or (x,y)==(0,0)))
+test('triangular lattice without every third line',form(1,-1,1,60,lambda x,y:(x-y)%3!=0))
 test('rhombic 2,1,2',form(2,1,2,300))
 test('sqrt(-7) ring',form(1,1,2,150))
