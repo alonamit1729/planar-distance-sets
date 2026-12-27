@@ -1892,6 +1892,29 @@ value $8$ is taken both by $2e_1$ and by $e_1-2e_2$, and this coincidence pins t
 So a set with $n\ge2d+5$ can be a lattice piece whose lattice is not determined by its $3$ shortest distances:
 what makes it rigid is an arithmetic coincidence between longer vectors.
 
+No bound on the number of classes holds for all sets with $n\ge2d+1$, or with $n\ge Cd$.
+
+\begin{proposition}[No fixed number of shortest classes suffices]\label{prop:nok}
+For every $k$ and every $C$ there is a planar set $X$ with $n\ge Cd$ points and $d$ distances such that some
+motion of $X$ keeps every pair of its $k$ shortest classes at its distance and is not a rigid motion. In $X$ no
+triangle has all its sides among the $k$ shortest distances.
+\end{proposition}
+
+\begin{proof}
+Let $N>k^2$ be an integer that is not a square, $\Lambda=\mathbb{Z}+\sqrt{-N}\,\mathbb{Z}$, and $X$ the set of the
+points of $\Lambda$ in a disc of radius $R$ about $0$. The squared distances of $X$ are values of $x^2+Ny^2$ up to
+$4R^2$, so $d=O_N(R^2/\sqrt{\log R})$ by Bernays's theorem \cite{Bernays}, while $n\sim\pi R^2/\sqrt N$; so
+$n\ge Cd$ for large $R$. A vector $(x,y)$ of $\Lambda$ with $y\ne0$ has squared length at least $N>k^2$, so for
+large $R$ the $k$ shortest distances of $X$ are $1,\dots,k$, and the pairs at these distances lie on common
+horizontal lines. Translating one horizontal line of $X$ along itself keeps all these pairs and is not a rigid
+motion of $X$; and three points with pairwise distances among $1,\dots,k$ are collinear.
+\end{proof}
+
+So the regularity of the table, that $2$ shortest classes determine a set with $n\ge2d+1$, is a statement about
+small $d$: there the sets with $n\ge2d+1$ contain a rhombus of two shortest triangles or are built on a regular
+polygon, as counted above, and a lattice whose short vectors all point one way needs far more points before it
+reaches $n\ge2d+1$.
+
 The same proof gives the statement for any number of classes: \emph{if one patch of nondegenerate triangles
 with sides among the $k$ shortest distances covers $X$, then the configurations near $X$ in which the pairs of
 each of these $k$ classes stay equal form, up to similarity, at most a $(k-1)$-parameter family}, parametrised by
