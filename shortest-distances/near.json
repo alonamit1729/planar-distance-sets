@@ -1,0 +1,440 @@
+{
+ "7,3": {
+  "sets": 2,
+  "no_triangle": 1,
+  "star_differs": 0,
+  "triangles_least": 6,
+  "triangles_bound": 6,
+  "edges_least": 12,
+  "edges_bound": 12,
+  "maxdeg": [
+   6,
+   6
+  ],
+  "largest_component_least": 7,
+  "triangles_star_least": 6,
+  "least_triangle_cards": [
+   2
+  ]
+ },
+ "6,3": {
+  "sets": 9,
+  "no_triangle": 4,
+  "star_differs": 0,
+  "triangles_least": 1,
+  "triangles_bound": 0,
+  "edges_least": 5,
+  "edges_bound": 6,
+  "maxdeg": [
+   3,
+   5
+  ],
+  "largest_component_least": 5,
+  "triangles_star_least": 1,
+  "least_triangle_cards": [
+   6,
+   7
+  ]
+ },
+ "9,4": {
+  "sets": 4,
+  "no_triangle": 1,
+  "star_differs": 0,
+  "triangles_least": 1,
+  "triangles_bound": 8,
+  "edges_least": 6,
+  "edges_bound": 16,
+  "maxdeg": [
+   3,
+   6
+  ],
+  "largest_component_least": 6,
+  "triangles_star_least": 1,
+  "least_triangle_cards": [
+   4
+  ]
+ },
+ "8,4": {
+  "sets": 15,
+  "no_triangle": 4,
+  "star_differs": 0,
+  "triangles_least": 1,
+  "triangles_bound": 2,
+  "edges_least": 5,
+  "edges_bound": 10,
+  "maxdeg": [
+   3,
+   6
+  ],
+  "largest_component_least": 5,
+  "triangles_star_least": 1,
+  "least_triangle_cards": [
+   13,
+   14
+  ]
+ },
+ "7,4": {
+  "sets": 42,
+  "no_triangle": 15,
+  "star_differs": 2,
+  "triangles_least": 1,
+  "triangles_bound": -4,
+  "edges_least": 4,
+  "edges_bound": 4,
+  "maxdeg": [
+   3,
+   5
+  ],
+  "largest_component_least": 4,
+  "triangles_star_least": 1,
+  "least_triangle_cards": [
+   7,
+   8,
+   11,
+   14,
+   24
+  ]
+ },
+ "12,5": {
+  "sets": 1,
+  "no_triangle": 0,
+  "star_differs": 0,
+  "triangles_least": 13,
+  "triangles_bound": 13,
+  "edges_least": 24,
+  "edges_bound": 24,
+  "maxdeg": [
+   6,
+   6
+  ],
+  "largest_component_least": 12,
+  "triangles_star_least": 13,
+  "least_triangle_cards": [
+   1
+  ]
+ },
+ "11,5": {
+  "sets": 4,
+  "no_triangle": 1,
+  "star_differs": 0,
+  "triangles_least": 7,
+  "triangles_bound": 7,
+  "edges_least": 18,
+  "edges_bound": 18,
+  "maxdeg": [
+   5,
+   6
+  ],
+  "largest_component_least": 11,
+  "triangles_star_least": 7,
+  "least_triangle_cards": [
+   2
+  ]
+ },
+ "10,5": {
+  "sets": 19,
+  "no_triangle": 4,
+  "star_differs": 0,
+  "triangles_least": 3,
+  "triangles_bound": 1,
+  "edges_least": 13,
+  "edges_bound": 12,
+  "maxdeg": [
+   4,
+   6
+  ],
+  "largest_component_least": 10,
+  "triangles_star_least": 3,
+  "least_triangle_cards": [
+   1
+  ]
+ },
+ "9,5": {
+  "sets": 57,
+  "no_triangle": 12,
+  "star_differs": 1,
+  "triangles_least": 1,
+  "triangles_bound": -5,
+  "edges_least": 10,
+  "edges_bound": 6,
+  "maxdeg": [
+   3,
+   6
+  ],
+  "largest_component_least": 7,
+  "triangles_star_least": 1,
+  "least_triangle_cards": [
+   35
+  ]
+ },
+ "13,6": {
+  "sets": 3,
+  "no_triangle": 2,
+  "star_differs": 0,
+  "triangles_least": 12,
+  "triangles_bound": 12,
+  "edges_least": 24,
+  "edges_bound": 24,
+  "maxdeg": [
+   6,
+   6
+  ],
+  "largest_component_least": 13,
+  "triangles_star_least": 12,
+  "least_triangle_cards": [
+   3
+  ]
+ },
+ "12,6": {
+  "sets": 14,
+  "no_triangle": 4,
+  "star_differs": 0,
+  "triangles_least": 6,
+  "triangles_bound": 6,
+  "edges_least": 18,
+  "edges_bound": 18,
+  "maxdeg": [
+   4,
+   6
+  ],
+  "largest_component_least": 12,
+  "triangles_star_least": 6,
+  "least_triangle_cards": [
+   7
+  ]
+ },
+ "11,6": {
+  "sets": 64,
+  "no_triangle": 15,
+  "star_differs": 0,
+  "triangles_least": 3,
+  "triangles_bound": 0,
+  "edges_least": 13,
+  "edges_bound": 12,
+  "maxdeg": [
+   4,
+   6
+  ],
+  "largest_component_least": 10,
+  "triangles_star_least": 3,
+  "least_triangle_cards": [
+   20,
+   34
+  ]
+ },
+ "10,6": {
+  "sets": 238,
+  "no_triangle": 49,
+  "star_differs": 0,
+  "triangles_least": 1,
+  "triangles_bound": -6,
+  "edges_least": 5,
+  "edges_bound": 6,
+  "maxdeg": [
+   3,
+   6
+  ],
+  "largest_component_least": 5,
+  "triangles_star_least": 1,
+  "least_triangle_cards": [
+   71,
+   110,
+   111,
+   237,
+   238
+  ]
+ },
+ "16,7": {
+  "sets": 2,
+  "no_triangle": 0,
+  "star_differs": 0,
+  "triangles_least": 18,
+  "triangles_bound": 18,
+  "edges_least": 33,
+  "edges_bound": 33,
+  "maxdeg": [
+   6,
+   6
+  ],
+  "largest_component_least": 16,
+  "triangles_star_least": 18,
+  "least_triangle_cards": [
+   1,
+   2
+  ]
+ },
+ "15,7": {
+  "sets": 16,
+  "no_triangle": 1,
+  "star_differs": 0,
+  "triangles_least": 12,
+  "triangles_bound": 12,
+  "edges_least": 27,
+  "edges_bound": 27,
+  "maxdeg": [
+   5,
+   6
+  ],
+  "largest_component_least": 15,
+  "triangles_star_least": 12,
+  "least_triangle_cards": [
+   9,
+   10,
+   12,
+   14,
+   15
+  ]
+ },
+ "14,7": {
+  "sets": 84,
+  "no_triangle": 3,
+  "star_differs": 0,
+  "triangles_least": 6,
+  "triangles_bound": 6,
+  "edges_least": 21,
+  "edges_bound": 21,
+  "maxdeg": [
+   4,
+   6
+  ],
+  "largest_component_least": 13,
+  "triangles_star_least": 6,
+  "least_triangle_cards": [
+   31,
+   64
+  ]
+ },
+ "13,7": {
+  "sets": 330,
+  "no_triangle": 10,
+  "star_differs": 0,
+  "triangles_least": 2,
+  "triangles_bound": 0,
+  "edges_least": 16,
+  "edges_bound": 15,
+  "maxdeg": [
+   4,
+   6
+  ],
+  "largest_component_least": 9,
+  "triangles_star_least": 2,
+  "least_triangle_cards": [
+   66
+  ]
+ },
+ "12,7": {
+  "sets": 957,
+  "no_triangle": 39,
+  "star_differs": 0,
+  "triangles_least": 1,
+  "triangles_bound": -6,
+  "edges_least": 6,
+  "edges_bound": 9,
+  "maxdeg": [
+   2,
+   6
+  ],
+  "largest_component_least": 3,
+  "triangles_star_least": 1,
+  "least_triangle_cards": [
+   593,
+   956,
+   957
+  ]
+ },
+ "19,8": {
+  "sets": 1,
+  "no_triangle": 0,
+  "star_differs": 0,
+  "triangles_least": 24,
+  "triangles_bound": 24,
+  "edges_least": 42,
+  "edges_bound": 42,
+  "maxdeg": [
+   6,
+   6
+  ],
+  "largest_component_least": 19,
+  "triangles_star_least": 24,
+  "least_triangle_cards": [
+   1
+  ]
+ },
+ "18,8": {
+  "sets": 5,
+  "no_triangle": 0,
+  "star_differs": 0,
+  "triangles_least": 18,
+  "triangles_bound": 18,
+  "edges_least": 36,
+  "edges_bound": 36,
+  "maxdeg": [
+   5,
+   6
+  ],
+  "largest_component_least": 18,
+  "triangles_star_least": 18,
+  "least_triangle_cards": [
+   1,
+   4
+  ]
+ },
+ "17,8": {
+  "sets": 27,
+  "no_triangle": 1,
+  "star_differs": 0,
+  "triangles_least": 12,
+  "triangles_bound": 12,
+  "edges_least": 30,
+  "edges_bound": 30,
+  "maxdeg": [
+   5,
+   6
+  ],
+  "largest_component_least": 17,
+  "triangles_star_least": 12,
+  "least_triangle_cards": [
+   17,
+   25
+  ]
+ },
+ "16,8": {
+  "sets": 137,
+  "no_triangle": 3,
+  "star_differs": 0,
+  "triangles_least": 6,
+  "triangles_bound": 6,
+  "edges_least": 24,
+  "edges_bound": 24,
+  "maxdeg": [
+   4,
+   6
+  ],
+  "largest_component_least": 15,
+  "triangles_star_least": 6,
+  "least_triangle_cards": [
+   124
+  ]
+ },
+ "15,8": {
+  "sets": 572,
+  "no_triangle": 11,
+  "star_differs": 0,
+  "triangles_least": 4,
+  "triangles_bound": 0,
+  "edges_least": 20,
+  "edges_bound": 18,
+  "maxdeg": [
+   3,
+   6
+  ],
+  "largest_component_least": 12,
+  "triangles_star_least": 4,
+  "least_triangle_cards": [
+   147,
+   459,
+   462,
+   479
+  ]
+ }
+}
