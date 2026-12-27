@@ -1,0 +1,5 @@
+square lattice disc n 109 d 54 shortest m classes determine (pairs, yes/no): [(196, False), (380, True), (554, True)]
+honeycomb disc n 146 d 72 shortest m classes determine (pairs, yes/no): [(270, False), (460, False), (704, True)]
+honeycomb + centre n 147 d 72 shortest m classes determine (pairs, yes/no): [(274, False), (470, False), (718, True)]
+rhombic 2,1,2 n 487 d 256 shortest m classes determine (pairs, yes/no): [(924, False), (1380, False), (1826, False)]
+sqrt(-7) ring n 361 d 195 shortest m classes determine (pairs, yes/no): [(342, False), (1010, False), (1981, True)]
