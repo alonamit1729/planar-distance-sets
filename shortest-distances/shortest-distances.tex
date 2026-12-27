@@ -1166,8 +1166,64 @@ So at these primes, and at level $q$, the gap is at least as large as at the non
 $1/0.724=1.38$. Sets $Y$ whose differences avoid the axes altogether have at most $q$ points (two points in a line
 parallel to an axis differ by an axis vector), and at most $3$ if all products of differences are equal (the
 classes are then pairwise at ``distance'' $c$, and three such points $0,u,v$ force $v=\zeta u$ with
-$\zeta^2-\zeta+1=0$ in both coordinates), so they are not competitive either. What is missing is the same statement
-modulo $q^k$ and for several primes together, mixed with the factor $\mathbb C$.
+$\zeta^2-\zeta+1=0$ in both coordinates), so they are not competitive either.
+
+At level $q$ this can be proved for every split prime: the eigenvalue bound, used twice, leaves only finitely
+many primes to the computer.
+
+\begin{proposition}[Split primes at level $q$]\label{prop:splitq}
+Let $q$ be a prime that splits in $\Z[\omega]$, let $0.7\le\vartheta<1$, and let $Y$ be a nonempty set of classes
+modulo $q$ with $\mu(Y-Y)<\frac1\vartheta\cdot|Y|/q^2$. Then $Y$ is a subset of relative density more than
+$\vartheta$ of a coset of one of the four ideals that contain $q$: one class; or more than $\vartheta q$ classes
+on a line parallel to an axis; or more than $\vartheta q^2$ classes.
+\end{proposition}
+
+\begin{proof}
+Let $y=|Y|$, let $m$ be the number of nonzero products $ab$, $(a,b)\in Y-Y$, and $H_c$ the hyperbola $ab=c$.
+
+\emph{No difference on an axis except $0$.} Then $y\le q$ and $\mu=m/q+1/q^2$. If $m=0$, $Y$ is one class. If
+$m=1$, then $y\le3$ and $\mu>1/q\ge y/(\vartheta q^2)$. If $m\ge2$, then $\mu>2/q>y/(\vartheta q^2)$.
+
+\emph{A difference on an axis.} Then $\mu=(1+m)/q$, and we must show $y\le\vartheta q(1+m)$ unless $Y$ is as stated.
+If $m=0$, all differences lie on the axes, so $Y$ lies on a line parallel to an axis (three points, of which two
+differ in the first coordinate only and two in the second only, have a difference off the axes), and
+$\mu=1/q<y/(\vartheta q^2)$ says $y>\vartheta q$. If $m=q-1$, then $\mu=1$ and $y>\vartheta q^2$.
+
+Let $m=1$, with products in $\{0,c\}$. If $3$ points of $Y$ lie on a line parallel to an axis, say $(a,b_i)$,
+then a point $(x,z)\in Y$ with $x\ne a$ has $z=b_i$ or $(x-a)(z-b_i)=c$ for each $i$; the second holds for at most
+one $i$ and the first for at most one, so there is no such point and $m=0$. So every such line has at most $2$
+points of $Y$. For $p\in Y$ all other points of $Y$ lie on $p+H_c$, except at most $2$ on the two lines through
+$p$. Two different translates of $H_c$ meet in at most $2$ points (their equations differ by a linear one). So for
+$p\ne p'$ in $Y$ the rest of $Y$ has at most $2+2+2$ points: $y\le8<2\vartheta q$ for $q\ge7$.
+
+Let $2\le m\le q-2$. The Cayley graph on $\mathbb F_q^2$ with connection set $H_c$ has degree $q-1$ and
+eigenvalues $\sum_{a\ne0}e\bigl((ua+vc/a)/q\bigr)$: Kloosterman sums, of absolute value at most $2\sqrt q$ by Weil's
+bound, if $uv\ne0$, and $-1$ if exactly one of $u,v$ is $0$. The graph with connection set the two axes without
+$0$ has degree $2q-2$ and the other eigenvalues $q-2$ and $-2$. For a regular graph of degree $D$ on $n$ vertices
+whose other eigenvalues are at most $\Lambda$, the number of ordered pairs of adjacent points of $Y$ is at most
+$Dy^2/n+\Lambda(y-y^2/n)$. Every pair of different points of $Y$ is adjacent in the axis graph or in one of the
+$m$ hyperbola graphs, so
+\[
+   y^2\ \le\ y+\frac{(2q-2)+m(q-1)}{q^2}\,y^2+\bigl(q-2+2m\sqrt q\bigr)\Bigl(y-\frac{y^2}{q^2}\Bigr),
+   \qquad\text{that is,}\qquad y\le\frac{A}{1-B},
+\]
+with $A=q-1+2m\sqrt q$ and $B=(q+m(q-1-2\sqrt q))/q^2$. Also $Y-Y$ misses some $H_c$, so $Y$ is an independent
+set of that graph, and by Hoffman's bound $y\le2q^2\sqrt q/(q-1+2\sqrt q)<2q^{3/2}$. If $1+m\ge2\sqrt q/\vartheta$
+the second bound gives $y<\vartheta q(1+m)$. Otherwise $B\le(1+m)/q<2/(\vartheta\sqrt q)$, and
+$A/(1-B)\le\vartheta q(1+m)$ follows from $q+2m\sqrt q\le(1+m)(\vartheta q-2\sqrt q)$, that is, from
+$(1-\vartheta)q+2\sqrt q\le m(\vartheta q-4\sqrt q)$; for $m\ge2$ this holds as soon as $10\sqrt q\le(3\vartheta-1)q$,
+so for $q\ge83$ when $\vartheta\ge0.7$. For the split primes $19\le q\le79$ the two bounds are below
+$0.7\,q(1+m)$ for every $m$ by direct evaluation
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/split_level_q.py}{\texttt{split\_level\_q.py}};
+the largest ratio is $0.694$, at $q=19$, $m=2$), and for $q=7$ and $q=13$ the statement is
+Observation~\ref{obs:split}.
+\end{proof}
+
+So at level $q$ no split prime allows a saving, and the nonsplit primes do not either
+(Proposition~\ref{prop:kneser}). What is missing for Conjecture~\ref{conj:density} is the same statement modulo
+$q^k$ and for several primes together, mixed with the factor $\mathbb C$. The proof above suggests how it should
+go: a set whose differences avoid one norm class is an independent set of a graph with square-root cancellation,
+hence very thin, and a thin set cannot pay for the classes it does hit.
 
 \subsection{Sets with exactly $g(d)$ points}
 
@@ -1564,7 +1620,7 @@ subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Coroll
 (Theorem~\ref{thm:planar}); the third version of this note claimed that passage with a circular argument, and the
 proof given now goes through the finite adeles. The proofs of Theorems~\ref{thm:stab} and~\ref{thm:planar} are new and long, and
 they should be checked independently before they are relied on. Open: Conjecture~\ref{conj:density} for a fixed share
-$\vartheta>0.724$, whose missing piece is a version of Proposition~\ref{prop:kneser} at the split primes; an
+$\vartheta>0.724$, whose missing piece is a version of Proposition~\ref{prop:kneser} at the split primes, proved here only at level $q$ (Proposition~\ref{prop:splitq}); an
 effective version of Theorem~\ref{thm:stab}; and to show that a set with $g(d)$ points has no stray points (then, by Corollary~\ref{cor:core}, it is
 completely filled away from its boundary, and Observation~\ref{obs:six} holds in the core of every stray-free set).
 \item \emph{Small sizes against large} (Section~\ref{sec:best}). Up to about $400$ points the best lattice sets we

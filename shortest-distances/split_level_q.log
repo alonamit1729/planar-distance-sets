@@ -1,0 +1,18 @@
+theta = 0.7: split primes 19 <= q < 20000: 1122; the bound fails for q in []
+q = 19: largest value of bound / (q (1 + m)) is 0.6939 at m = 2
+q = 31: largest value of bound / (q (1 + m)) is 0.6053 at m = 2
+q = 37: largest value of bound / (q (1 + m)) is 0.5794 at m = 2
+q = 43: largest value of bound / (q (1 + m)) is 0.5594 at m = 2
+q = 61: largest value of bound / (q (1 + m)) is 0.5195 at m = 2
+q = 67: largest value of bound / (q (1 + m)) is 0.5101 at m = 2
+q = 73: largest value of bound / (q (1 + m)) is 0.5020 at m = 2
+q = 79: largest value of bound / (q (1 + m)) is 0.4949 at m = 2
+theta = 0.6: split primes 19 <= q < 20000: 1122; the bound fails for q in [19, 31]
+q = 19: largest value of bound / (q (1 + m)) is 0.6939 at m = 2
+q = 31: largest value of bound / (q (1 + m)) is 0.6053 at m = 2
+q = 37: largest value of bound / (q (1 + m)) is 0.5794 at m = 2
+q = 43: largest value of bound / (q (1 + m)) is 0.5594 at m = 2
+q = 61: largest value of bound / (q (1 + m)) is 0.5195 at m = 2
+q = 67: largest value of bound / (q (1 + m)) is 0.5101 at m = 2
+q = 73: largest value of bound / (q (1 + m)) is 0.5020 at m = 2
+q = 79: largest value of bound / (q (1 + m)) is 0.4949 at m = 2
