@@ -1251,6 +1251,48 @@ $|H|=\sigma(N(H))<\delta/\vartheta$. The statements on $S_R$ follow from
 Proposition~\ref{prop:holes}: $N-h=n$ and $h<(1-\vartheta)N+O(\sqrt N)$.
 \end{proof}
 
+For an arbitrary modulus the argument of Proposition~\ref{prop:kneser} still works for sets that are not too thin.
+The loss comes from the classes that are not units at a split prime.
+
+\begin{proposition}[Dense sets, every modulus]\label{prop:dense}
+Let $M\ge1$ be an integer, $\varepsilon_M=1-\prod(1-\frac1q)^2$ with the product over the primes
+$q\equiv1\pmod3$ that divide $M$, and $\frac23<\vartheta<1$. Let $Y$ be a set of residue classes of $\Z[\omega]$
+modulo $M$ of density $\delta=|Y|/M^2$ with
+\[
+    \mu(Y-Y)<\frac\delta\vartheta\qquad\text{and}\qquad \delta\ \ge\ \frac{\varepsilon_M}{\frac32-\frac1\vartheta},
+\]
+where $\mu(Y-Y)=\sigma(N(\widetilde Y-\widetilde Y))$ for the preimage $\widetilde Y$ in $\widehat\cO$. Then $Y$ lies
+in a coset of an ideal $I\supseteq M\Z[\omega]$ and contains more than $\vartheta$ of its classes. Consequently
+Corollary~\ref{cor:periodic} holds for every modulus $M$ and every set $Y$ of classes of density at least
+$\varepsilon_M/(\frac32-\frac1\vartheta)$.
+\end{proposition}
+
+\begin{proof}
+Let $E$ be the set of the elements of $\widehat\cO$ that are units at every split prime $q\mid M$; its complement
+has measure $\varepsilon_M$. For measurable $T$ in the set of norms, $|N^{-1}(T)\cap E|\le\sigma(T)$: at a nonsplit
+prime $\sigma_q$ is the image of Haar measure under $N$, and at a split prime the image of Haar measure of
+$\Z_q^\times\times\Z_q^\times$ under $(a,b)\mapsto ab$ is $(1-\frac1q)$ times Haar measure of $\Z_q^\times$, which is
+at most $\sigma_q$. Hence $\sigma(N(Z))\ge|Z\cap E|\ge|Z|-\varepsilon_M$ for every compact open $Z$.
+
+With $Z=\widetilde Y-\widetilde Y$: $|Y-Y|/M^2<\delta/\vartheta+\varepsilon_M\le\frac32\delta$. By Kneser's theorem,
+as in the proof of Proposition~\ref{prop:kneser}, $Y-Y$ is a subgroup $H$ and $Y$ lies in one coset of it. Let $u$
+be a unit of $\widehat\cO$ of norm $1$. Then $N(uH)=N(H)$, so with $\widetilde H$ the preimage of $H$,
+$\sigma(N(\widetilde H))\ge|(\widetilde H\cup u\widetilde H)\cap E|$. If $u\widetilde H\ne\widetilde H$, this is at
+least $\frac32|\widetilde H|-\varepsilon_M\ge|\widetilde H|/\vartheta$, because $|\widetilde H|\ge\delta$; but
+$\sigma(N(\widetilde H))=\mu(Y-Y)<\delta/\vartheta\le|\widetilde H|/\vartheta$. So $\widetilde H$ is invariant under
+all units of norm $1$. It is the product of its components $\widetilde H_q$ at the primes $q\mid M$ (and $\cO_q$
+elsewhere), each a $\Z_q$-module invariant under the units of norm $1$ of $\cO_q$. These span $\cO_q$ over $\Z_q$:
+at a nonsplit prime they include $1$ and $\omega$, and at a split prime $q\ge7$ they include $(1,1)$ and
+$(t,t^{-1})$ with $t^2\not\equiv1\pmod q$, and $(t,t^{-1})-t^{-1}(1,1)=(t-t^{-1},0)$ has a unit in the first place.
+So $\widetilde H$ is an ideal. Finally $|\widetilde H|\le\sigma(N(\widetilde H))<\delta/\vartheta$. The statement on
+Corollary~\ref{cor:periodic} follows as in its proof.
+\end{proof}
+
+For $\vartheta=\frac34$ the condition is $\delta\ge6\,\varepsilon_M$, where $\varepsilon_M\le2\sum_{q\mid M,\ q\equiv1(3)}1/q$: it is
+no condition for moduli without split prime factors, mild when the split prime factors of $M$ are large, and it excludes
+everything when $7\mid M$. Thin sets are the open case, and Proposition~\ref{prop:splitq} is what handles them at
+level $q$.
+
 So at level $q$ no split prime allows a saving, and the nonsplit primes do not either
 (Proposition~\ref{prop:kneser}). What is missing for Conjecture~\ref{conj:density} is the same statement modulo
 $q^k$ and for several primes together, mixed with the factor $\mathbb C$. The proof above suggests how it should
