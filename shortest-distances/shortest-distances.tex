@@ -761,15 +761,20 @@ $\sigma_2(N_2(\cD(A_x,A_{x'})))=\kappa\sqrt{|A_x||A_{x'}|}$.
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:aet} the sets $E_t$ are, up to null sets, cosets of open subgroups $H_t$ for almost every $t$ with
-$|E_t|>0$, and they increase as $t$ decreases, so $E=E_0$ is a coset of the open subgroup $H=\bigcup_tH_t$, and
-$\sigma_1(N_1(H))=\lim\sigma_1(N_1(H_t))=|H|$. Let $b$ and $B$ be the essential infimum and supremum of $a$ on $E$,
-and suppose $b<B$. The measures $|E_t|$ are of the form $|E|/j$ with integers $j$, so $|E_t|\le|E|/2$ for $t>b$:
-the set $\{a=b\}\cap E$ has measure at least $|E|/2$, and $b>0$. Fix $\epsilon>0$ with $t^*:=\sqrt{b(B-\epsilon)}>b$ and let $V=\{a>B-\epsilon\}$, a set of positive
-measure. For every $u\in H$ the set $(V+u)\cap E$ has positive measure, so there are good points $x'\in V$ and
-$x=x'+u\in E$ with $a(x)\ge b$; then $h(N_1(u))\ge\kappa\sqrt{a(x)a(x')}\ge\kappa t^*$. So for $b<t<t^*$,
-$\sigma_1\{h>\kappa t\}\ge\sigma_1(N_1(H))=|E|>|E_t|$, which contradicts \eqref{eq:aet}. Hence $a=b$ almost
-everywhere on $E$, $h\ge\kappa b$ on $N_1(H)$, and by \eqref{eq:layer} $h=\kappa b$ almost everywhere on $N_1(H)$.
+The sets $E_t$, $t>0$, have finite measure, because $a$ is integrable. By \eqref{eq:aet}, for almost every $t$
+with $|E_t|>0$ the set $E_t$ is, up to a null set, a coset of an open subgroup $H_t$; then $\cD_{E_t}=H_t$ and
+$\sigma_1(N_1(H_t))=|E_t|$. Let $B$ be the essential supremum of $a$, and take such levels $t<t_0<B$. For every
+$u\in H_t$ the set $E_{t_0}+u$ lies in $E_t$ up to a null set, so there are good points $x'\in E_{t_0}$ and
+$x=x'+u$ with $a(x)>t$; then $h(N_1(u))\ge\kappa\sqrt{a(x)a(x')}>\kappa\sqrt{t\,t_0}$. So
+$\sigma_1\{h>\kappa\sqrt{t\,t_0}\}\ge\sigma_1(N_1(H_t))=|E_t|$, and by \eqref{eq:aet} at the level $\sqrt{t\,t_0}>t$
+(for almost every $t$) $|E_{\sqrt{t t_0}}|\ge|E_t|$. The function $s\mapsto|E_s|$ is non-increasing, so it is
+constant on the interval $[t,\sqrt{t\,t_0}]$ for almost every $t<t_0$; these intervals cover $(0,t_0)$ with
+overlaps, so $|E_s|$ is constant on $(0,t_0)$, and $E=\{a>0\}=E_s$ up to a null set for every $s<t_0$. As $t_0$
+can be taken arbitrarily close to $B$, $a=B=:b$ almost everywhere on $E$; $E$ has finite measure $m(A)/b$ and is
+a coset of an open subgroup $H$ with $\sigma_1(N_1(H))=|H|$. (This argument does not use that $\Gamma_1$ is compact;
+we need it for $\Gamma_1$ a product of local algebras in Lemma~\ref{lem:adelic}.) The same computation with two
+good points of $E$ gives $h\ge\kappa b$ on $N_1(H)$, and by \eqref{eq:layer}, $\int h\,d\sigma_1=\kappa\,b\,|H|$,
+so $h=\kappa b$ almost everywhere on $N_1(H)$.
 
 Now let $x_0,x_0'\in E$ be good and suppose
 $\sigma_2(N_2(\cD(A_{x_0},A_{x_0'})))>\kappa b+2\gamma$ with $\gamma>0$. The open sets
@@ -937,8 +942,9 @@ $\beta\in K^\times$.
 (finitely many, or a restricted product): replace $P,Q$ by subsets of bounded denominator of almost full measure,
 scale them into a product of the rings $\cO_q$, and use that $\cD$ of the subsets lies in $\cD(P,Q)$. Tool~2 holds
 with the neighbourhoods $x_0+k!\,\prod\cO_q$. Tool~3 and Lemma~\ref{lem:fibres} use only Tools~1 and~2, the
-inequality in $\Gamma_1$, and, in Lemma~\ref{lem:fibres}, that cosets of open subgroups of finite measure that are
-nested have measures $|E|/j$; so they hold in this setting, for sets of finite measure. In particular
+inequality in $\Gamma_1$, and the integrability of the fibre measure; so they hold in this setting, for sets of
+finite measure (Tool~2 by the martingale convergence theorem for the subgroups $k!\prod\cO_q$, applied to the
+functions $x\mapsto\|1_{A_x}-g\|_1$ for $g$ in a countable dense subset of $L^1(\Gamma_2)$). In particular
 \eqref{eq:layer} gives the inequality of the lemma, and the one-set inequality $\sigma(N(\cD_Y))\ge|Y|$ in every
 such product (start the induction from a single factor, where it follows from the case of $\cO_q$ by scaling
 subsets of bounded denominator).
