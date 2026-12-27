@@ -1879,6 +1879,19 @@ them, so the strips slide). The honeycomb disc with $138$ points, the square-lat
 $2x^2+xy+2y^2$ with $487$ and the disc of the ring of $\sqrt{-7}$ with $361$ and $785$ points are each covered
 by one patch.
 
+Step (ii) also fails for large $d$, and in a more interesting way. The four discs with $n\ge2d+2$ of
+Theorem~\ref{thm:zoo} are each covered by one patch of their two shortest distances, so for each of them the two
+classes leave the ratio as the only parameter. In the honeycomb ($138$ points) and the square lattice ($112$) the
+ratio is fixed and the two classes determine the set. In the disc of the integers of $\mathbb{Q}(\sqrt{-7})$
+($859$ points, $428$ distances, $n=2d+3$) it is not, and the third class is needed. In the disc of the rhombic
+lattice $2x^2+xy+2y^2$ ($931$ points, $463$ distances, $n=2d+5$) the three shortest classes do not determine
+the set, and the four shortest do: the three shortest distances are the side and the two diagonals of the
+fundamental rhombus, and they stay equal among themselves when the angle of the rhombus changes; the fourth
+value $8$ is taken both by $2e_1$ and by $e_1-2e_2$, and this coincidence pins the angle
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/zoo_classes.py}{\texttt{zoo\_classes.py}}).
+So a set with $n\ge2d+5$ can be a lattice piece whose lattice is not determined by its $3$ shortest distances:
+what makes it rigid is an arithmetic coincidence between longer vectors.
+
 The same proof gives the statement for any number of classes: \emph{if one patch of nondegenerate triangles
 with sides among the $k$ shortest distances covers $X$, then the configurations near $X$ in which the pairs of
 each of these $k$ classes stay equal form, up to similarity, at most a $(k-1)$-parameter family}, parametrised by

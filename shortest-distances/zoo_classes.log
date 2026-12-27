@@ -1,0 +1,4 @@
+honeycomb disc n 138 d 68 n-2d 2 largest patch k=1,2,3,4: [0, 138, 138, 138] k shortest classes determine: [False, True, True, True]
+square lattice disc n 112 d 55 n-2d 2 largest patch k=1,2,3,4: [0, 112, 112, 112] k shortest classes determine: [False, True, True, True]
+disc in the integers of Q(sqrt(-7)) n 859 d 428 n-2d 3 largest patch k=1,2,3,4: [0, 859, 859, 859] k shortest classes determine: [False, False, True, True]
+disc in the rhombic lattice 2x^2+xy+2y^2 n 931 d 463 n-2d 5 largest patch k=1,2,3,4: [0, 931, 931, 931] k shortest classes determine: [False, False, False, True]
