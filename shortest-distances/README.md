@@ -1,6 +1,6 @@
 # The graph of shortest distances
 
-Working note (27 December 2026, third version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
+Working note (27 December 2026, fourth version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
 
 For a planar set X with d distances, G(X) joins the pairs at the **smallest** distance (a penny graph). The note
 records what G looks like for every set with coordinates in the [Fixed Distances table](https://affinemess.com/fixed-distances.html)
@@ -15,7 +15,10 @@ nearest-neighbour distance is the robust object; a subset of the triangular latt
 best possible number of distances is, up to εn points, a full disc of a sublattice (new proof, not yet checked by
 anyone else), so its G* has about 3n edges and 2n triangles; thresholds 2/3, 3/4, 6/7 for triangles and for vertices
 of degree 5 and 6 at a fixed share of g(d), conditional on a density conjecture; and in the data each point missing
-from g(d) costs at most 6 triangles and 6 edges.
+from g(d) costs at most 6 triangles and 6 edges. Section 5.6 computes the best lattice sets for d ≤ 48 (two values improve
+on Bao and Yu, arXiv 2509.00880): they are filled hexagon-like patches that attain or nearly attain Harborth's edge
+bound; from the hexagon of side 11 on discs are better, which answers a conjecture of Bao and Yu, and sets with nearly
+the fewest distances then never attain Harborth's bound.
 
 | file | what it is |
 |---|---|
@@ -26,9 +29,12 @@ from g(d) costs at most 6 triangles and 6 edges.
 | `lattices.py` | the smallest discs with n ≥ 2d + 2 in the square lattice, the honeycomb, the integers of Q(√−7) and a rhombic lattice, with their graphs (Theorem 16); exact; output `lattices.log` |
 | `near.py` | sets with n ≥ 0.75 g(d): G against G*, least numbers of triangles and edges against T − 6m and E − 6m (Observation 22), and how often each distance occurs in lattice discs; output `near.log`, `near.json` |
 | `stray.py` | Theorem 19: exact n and number of distances of a lattice disc with one stray point, with thresholds on the circles; output `stray.log` (about 1 minute) |
+| `kneser_split.py` | Observation 29: can a set of residue classes modulo a split prime q = 7, 13, 19 save distances cheaply? Exact clique search; output `kneser_split.log` (about 10 minutes) |
+| `lattice_best.py` | Table 2: the largest subsets of the triangular lattice with d distances in an exact search over families of norms, and their graphs; `python3 lattice_best.py DMAX 4 12 > lattice_best.log` (DMAX = 48: about 15 minutes), sets in `lattice_best.json` |
+| `hexagons.py` | Proposition 34: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
 | `pentagonal.py`, `pentagonal.c` | model sets of Z[ζ₅]: checks Proposition 17 on small sets and counts the two sets of Theorem 16 with about 595,000 points; output `pentagonal.log` (build the C program first: `gcc -O2 -o pentagonal pentagonal.c -lm`) |
 
 Run: `pip install numpy scipy`, with a checkout of `alonamit1729/affinemess-website` next to this repository (or
-`$AFFINEMESS_WEBSITE`), then `python3 graphs.py` (about 30 seconds), `python3 examples.py`, `python3 cycles.py`, `python3 lattices.py`, `python3 pentagonal.py`, `python3 near.py > near.log` (seconds each) and `python3 stray.py > stray.log`.
+`$AFFINEMESS_WEBSITE`), then `python3 graphs.py` (about 30 seconds), `python3 examples.py`, `python3 cycles.py`, `python3 lattices.py`, `python3 pentagonal.py`, `python3 near.py > near.log` (seconds each) `python3 stray.py > stray.log`, `python3 hexagons.py 30 > hexagons.log`, and the two longer runs in the table.
 Distances are split into their classes from the coordinates; the script asserts a clean split for every set, so G is
 exact. The rigidity rank of G is a floating-point rank.
