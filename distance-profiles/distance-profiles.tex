@@ -35,7 +35,10 @@ have the same profile only when a symmetry of the disc swaps them. A point at di
 between $(s^*(\rho)/2)^2$ and $((1+\rho)/2)^2$ of all distances (proved, $s^*$ explicit), the centre exactly a quarter
 of them; the data follow the upper curve. Profiles are far from flat: the Cauchy--Schwarz bound behind every
 counting argument is off by a factor of order $\sqrt{\log n}$. Sets with fewer than $n/10$ distances need about
-$10^{22}$ points. The last section says what this suggests for the Erd\H{o}s--Fishburn problem.
+$10^{22}$ points. Section~\ref{sec:general} collects what holds for every set: constraints on one profile, on pairs
+of profiles (they are the margins of a matrix with entries $0,1,2$), on one distance across all profiles, and a deletion
+bound for sets with $g(d)$ points that is an equality for every $k$ in the hexagon of side 2. The last section says
+what this suggests for the Erd\H{o}s--Fishburn problem.
 \end{abstract}
 
 \section{Profiles}
@@ -240,6 +243,119 @@ sets (0.76 at 135 points) towards the disc value $17/24$. The least $d_p$ can be
 All of these sets are in the ``hexagon regime'' of \cite[Section~5.6]{SD}: almost every point is within one or two
 steps of the boundary, so the universal prefix is never longer than three entries.
 
+\section{What holds for every set}\label{sec:general}
+
+Everything above used the lattice. Here is what can be said about the profiles of an arbitrary set $X$ of $n$ points
+with $d$ distances. We sort it by how many profiles a statement involves. Most of it is classical; the deletion
+bound (Proposition~\ref{prop:deletion}) extends \cite[Proposition~7]{SD} ($\alpha(G_{r_1})\le g(d-1)$) from the shortest distance to any set of
+distances, and its equality cases in the data are new. The checks are in \gh{distance-profiles/covers.py}{covers.py},
+output \gh{distance-profiles/covers.log}{covers.log}.
+
+\begin{proposition}[One profile]\label{prop:onerow}
+For every $p\in X$: $\sum_r m_p(r)=n-1$ and $d_p\le d$, so some entry is at least $(n-1)/d$. Moreover
+$m_p(r_1)\le6$, with equality only if the six points form a regular hexagon about $p$; $m_p(r)\le 2d+1$ for every
+$r$; and if $p$ is a vertex of the convex hull of $X$, then $m_p(r)\le d+1$.
+\end{proposition}
+
+\begin{proof}
+Two points at distance $r_1$ from $p$ are at least $r_1$ apart, so they subtend an angle of at least $\pi/3$ at $p$.
+Points on a circle are in convex position, and $m$ points in convex position determine at least $\lfloor m/2\rfloor$
+distances (Altman \cite{Altman}), so $\lfloor m_p(r)/2\rfloor\le d$. If $p$ is a hull vertex, the points at distance
+$r$ from $p$ lie on an arc of angle less than $\pi$; seen from an end $x_0$ of that arc, the chords to the others
+have strictly increasing lengths $2r\sin(\theta/2)$, so $m_p(r)-1\le d$.
+\end{proof}
+
+\begin{proposition}[Two profiles]\label{prop:tworows}
+Let $p\ne q$ in $X$, $t=|pq|$, and $T(r,s)=\#\{x\in X\setminus\{p,q\}:|xp|=r,\ |xq|=s\}$. Then every entry of $T$ is
+$0$, $1$ or $2$ (an entry $2$ is a pair of mirror images in the line $pq$), $T(r,s)>0$ only if $|r-s|\le t\le r+s$,
+and the row and column sums of $T$ are $m_p(r)-[r=t]$ and $m_q(s)-[s=t]$. Consequently:
+\begin{enumerate}
+\item for every $k$, the $k$ largest entries of $m_p$ (each less $[r=t]$) add up to at most $\sum_s\min(2k,m_q(s))$
+(the Gale--Ryser condition for matrices with entries at most 2); for $k=1$: $m_p(r)\le 2d_q+1$;
+\item $d_pd_q\ge(n-2)/2$; so at most one point of $X$ sees fewer than $\sqrt{(n-2)/2}$ distances.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Two circles with distinct centres meet in at most two points, symmetric in the line of centres. The rest is
+counting: the entries of $T$ in $k$ rows that lie in column $s$ add up to at most $\min(2k,m_q(s))$, and $n-2=\sum T\le
+2d_pd_q$. If two points both saw fewer than $\sqrt{(n-2)/2}$ distances, their product would be too small.
+\end{proof}
+
+This is Erd\H{o}s's original argument for $d\gg\sqrt n$, read as a statement about pairs of profiles: they are the
+margins of a $\{0,1,2\}$-matrix. The exceptional point of (ii) exists: the centre of the 12-gon in $(13,6)$ sees one
+distance. In the sets with $g(d)$ points the bound $m_p(r)\le 2d_q+1$ is attained (slack 0) by the hexagon with its
+centre ($d=3$ and $d=6$), the 12-gon with its centre and one $(9,4)$ set, and has slack 1 for both sets with $g(7)$
+points and for the hexagon of side 2.
+
+\begin{proposition}[One distance in all profiles]\label{prop:column}
+For each distance $r$, $(m_p(r))_{p\in X}$ is the degree sequence of the graph $G_r$, which contains no $K_{2,3}$.
+Hence $\sum_p\binom{m_p(r)}2\le2\binom n2$, and $\sum_pm_p(r)=2e_r$ with $e_r=O(n^{4/3})$ (Spencer, Szemer\'edi and
+Trotter \cite{SST}); $e_{r_1}\le3n-\sqrt{12n-3}$ (Harborth \cite{Harborth}); for the diameter $e_{r_d}\le n$ (Hopf and
+Pannwitz \cite{HP}).
+\end{proposition}
+
+\begin{proposition}[Deletion]\label{prop:deletion}
+For any $k$ distances $S$ of $X$, every vertex cover of $\bigcup_{r\in S}G_r$ has at least $n-g(d-k)$ points (with
+$g(0)=1$). In particular, if $|X|=g(d)$, no $k$ distances can be removed by deleting fewer than $g(d)-g(d-k)$ points,
+and every distance occurs at least $g(d)-g(d-1)$ times.
+\end{proposition}
+
+\begin{proof}
+Deleting a vertex cover $C$ leaves $n-|C|$ points with at most $d-k$ distances, so $n-|C|\le g(d-k)$. A graph with
+$e$ edges has a vertex cover with at most $e$ points.
+\end{proof}
+
+\begin{corollary}\label{cor:deletion}
+There are $c>0$ and infinitely many $d$ such that in every set with $g(d)$ points every distance occurs at least
+$c\sqrt{\log d}$ times and cannot be removed by deleting fewer than $c\sqrt{\log d}$ points.
+\end{corollary}
+
+\begin{proof}
+Lattice discs give $g(D)\ge c_0D\sqrt{\log D}$. The $D$ gaps $g(j)-g(j-1)$, $j\le D$, add up to $g(D)-1$, so one of
+them, at some $j\le D$, is at least $c_0\sqrt{\log D}-1/D\ge c\sqrt{\log j}$. Letting $D\to\infty$ gives infinitely many
+such $j$ (the values $g(j)-g(j-1)$ found are unbounded).
+\end{proof}
+
+This needs no structure at all, only the construction. In the data the deletion bound is an equality surprisingly
+often (Table~\ref{tab:deletion}): for the hexagon of side 2, for every $k=1,\dots,8$ there are $k$ distances whose
+removal costs exactly $g(8)-g(8-k)$ points, and what remains is then a set with $g(8-k)$ points. The lattice extremal
+sets are nested in a tower, each obtained from the next by deleting as few points as the bound allows. The regular
+polygons are far from equality.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{ll}
+\toprule
+set with $g(d)$ points & least cover of $k$ distance graphs / $g(d)-g(d-k)$, for $k=1,\dots,d$\\
+\midrule
+hexagon + centre $(7,3)$ & 3/3\ \ 4/4\ \ 6/6\\
+lattice pieces $(9,4)$ & 2/2\ \ 5/5\ \ 6/6\ \ 8/8;\quad 3/2\ \ 5/5\ \ 6/6\ \ 8/8\\
+lattice piece $(12,5)$ & 3/3\ \ 5/5\ \ 8/8\ \ 9/9\ \ 11/11\\
+lattice piece $(13,6)$ & 3/1\ \ 4/4\ \ 6/6\ \ 9/9\ \ 10/10\ \ 12/12\\
+the two $(16,7)$ sets & 3/3\ \ 4/4\ \ 7/7\ \ 9/9\ \ 12/12\ \ 13/13\ \ 15/15;\quad second set 5/4 at $k=2$\\
+hexagon of side 2 $(19,8)$ & 3/3\ \ 6/6\ \ 7/7\ \ 10/10\ \ 12/12\ \ 15/15\ \ 16/16\ \ 18/18\\
+regular 13-gon $(13,6)$ & 7/1\ \ 8/4\ \ 9/6\ \ 10/9\ \ 11/10\ \ 12/12\\
+\bottomrule
+\end{tabular}
+\caption{The deletion bound of Proposition~\ref{prop:deletion} on the sets with $g(d)$ points
+(\gh{distance-profiles/covers.log}{covers.log} has all 13).}\label{tab:deletion}
+\end{table}
+
+\begin{proposition}[All profiles together]\label{prop:all}
+Let $I(X)=\sum_p\sum_rm_p(r)(m_p(r)-1)$ (isosceles triangles with a marked apex) and $Q(X)=\sum_r(2e_r)^2=
+\sum_r\bigl(\sum_pm_p(r)\bigr)^2$ (ordered pairs of pairs at equal distance). Then
+\[ \frac{n(n-1)^2}{d}-n(n-1)\le I(X)\le Cn^{2.137},\qquad \frac{n^2(n-1)^2}{d}\le Q(X)\le Cn^3\log n, \]
+the left sides by Cauchy--Schwarz over the rows and over the columns, the right sides by Pach and Tardos \cite{PachTardos}
+and by Guth and Katz \cite{GK}.
+\end{proposition}
+
+These two give the best general lower bounds, $d\gg n^{0.86}$ and $d\gg n/\log n$. For lattice discs
+$I\asymp n^2\log n$ (Proposition~\ref{prop:conc}) and $Q\asymp n^3\log n$, so the lattice attains the Guth--Katz bound,
+but both its sums of squares are a factor of order $\sqrt{\log n}$ above the Cauchy--Schwarz bound. That factor is
+exactly the gap between $n/\log n$ and the truth $n/\sqrt{\log n}$. So the two Cauchy--Schwarz steps lose that factor,
+and closing the gap means proving that rows or columns of a set with few distances must be concentrated, which is
+again a structural statement.
+
 \section{What this suggests for Erd\H{o}s--Fishburn}
 
 \paragraph{Profiles alone cannot see the lattice.} A counting argument that uses only that each row sums to $n-1$ with
@@ -291,9 +407,15 @@ In \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/distance
 \gh{distance-profiles/profiles.py}{profiles.py} (all statistics; output \gh{distance-profiles/profiles.log}{profiles.log},
 profiles of the sets with $g(d)$ points and all coincidences in \gh{distance-profiles/profiles.json}{profiles.json}),
 \gh{distance-profiles/disc_ratio.py}{disc\_ratio.py} (Section 2),
-\gh{distance-profiles/figures.py}{figures.py} (Figures \ref{fig:profiles} and \ref{fig:seen}).
+\gh{distance-profiles/figures.py}{figures.py} (Figures \ref{fig:profiles} and \ref{fig:seen}),
+\gh{distance-profiles/covers.py}{covers.py} (Section~\ref{sec:general}).
 
 \begin{thebibliography}{99}
+\bibitem{Altman} E.~Altman, On a problem of P.~Erd\H{o}s, \emph{Amer. Math. Monthly} 70 (1963), 148--157.
+\bibitem{Harborth} H.~Harborth, L\"osung zu Problem 664A, \emph{Elem. Math.} 29 (1974), 14--15.
+\bibitem{HP} H.~Hopf and E.~Pannwitz, Aufgabe Nr.~167, \emph{Jahresber. Deutsch. Math.-Verein.} 43 (1934), 114.
+\bibitem{SST} J.~Spencer, E.~Szemer\'edi and W.~T.~Trotter, Unit distances in the Euclidean plane, in \emph{Graph
+Theory and Combinatorics}, Academic Press, 1984, 293--303.
 \bibitem{EF} P.~Erd\H{o}s and P.~Fishburn, Maximum planar sets that determine $k$ distances, \emph{Discrete Math.}
 160 (1996), 115--125.
 \bibitem{EH} P.~Erd\H{o}s and R.~R.~Hall, On the angular distribution of Gaussian integers with fixed norm,
