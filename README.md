@@ -14,6 +14,7 @@ that determine at most d distinct distances. Erdős and Fishburn (1996) determin
 | [`collinear/`](collinear) | (check of the Fixed Distances table) | No collinear set is rigid in the plane: each bends into a circular arc with the same pattern. All 56 collinear patterns with at most seven distances compared with the table |
 | [`loops/`](loops) | *One-parameter families of planar distance sets close up into loops* ([PDF](loops/loops.pdf)) | Every one-parameter family with a given pattern of equal distances, continued through states where points merge, is a closed loop; conditions under which a merger cannot be avoided |
 | [`five-points/`](five-points) | (check of the Fixed Distances table) Independent check of the cell (5, 7) | the 76 seven-distance types of five points are all realizable, each a 3-parameter family, with no rigid or lower-dimensional configurations |
+| [`shortest-distances/`](shortest-distances) | *The graph of shortest distances of planar sets with few distances* ([PDF](shortest-distances/shortest-distances.pdf)), working note | The graph of pairs at the smallest distance for every set in the Fixed Distances table: it becomes connected, triangle-rich and rigid near the maximum; a covering patch of triangles forces a lattice piece; the graph is a poor tool for deletion arguments |
 
 Each folder has its own README: what each file proves, how to run it, and how long that takes. The papers
 cite these folders, and `eight-distances/` uses the seven-distance code (`fewdist.py`, `fourteen/`), so keep
