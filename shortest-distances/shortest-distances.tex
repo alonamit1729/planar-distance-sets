@@ -1969,6 +1969,29 @@ $2$ or $3$ on the boundary of a lattice set isolates that point and adds no dist
 $G$ can therefore be expected only of sets with exactly the largest number of points, and a giant component only
 of sets within $o(\sqrt n)$ of it; Corollary~\ref{cor:core} is a statement of the first kind.
 
+A wider cut shows that closeness to the maximum by a constant factor does not bound the number of classes
+either.
+
+\begin{proposition}[Wide cuts]\label{prop:widecut}
+For every $k$ and every $\vartheta<1$, every large enough disc $D$ of the triangular lattice, with $N$ points and
+$d$ distances, contains a set $X$ with at least $\vartheta N$ points and at most $d$ distances that has a motion
+keeping every pair of its $k$ shortest classes at its distance and not rigid.
+\end{proposition}
+
+\begin{proof}
+Choose $w$ with $(w+1)\sqrt3/2$ larger than the $k$-th smallest distance of the lattice, and remove from $D$ the
+points of $w$ consecutive lattice lines of one direction, the middle ones. This removes $O(w\sqrt N)$ points, so
+at least $\vartheta N$ remain when $N$ is large, and no distance is added. Two remaining points on different
+sides of the strip lie on lines at distance at least $(w+1)\sqrt3/2$, so no pair of the $k$ shortest classes of
+$X$ joins the two sides (the $k$ shortest distances of $X$ are those of the lattice, for large $N$). Translating
+one side keeps all these pairs.
+\end{proof}
+
+Here $\vartheta$ may be as close to $1$ as one likes, so this covers the regime of
+Theorem~\ref{thm:planar} as well: for sets within a constant factor of the maximum the classes that hold a set
+together can be arbitrarily long. There the shortest distances describe the bulk of the set, up to
+$\varepsilon n$ points, and not the rigidity of the whole.
+
 No bound on the number of classes holds for all sets with $n\ge2d+1$, or with $n\ge Cd$.
 
 \begin{proposition}[No fixed number of shortest classes suffices]\label{prop:nok}
