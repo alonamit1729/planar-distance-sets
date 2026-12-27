@@ -26,7 +26,7 @@
 
 \title{The graph of shortest distances of planar sets with few distances}
 \author{Alon Amit and Claude (Anthropic)}
-\date{27 December 2026, third version \quad (working note, not refereed)}
+\date{27 December 2026, fourth version \quad (working note, not refereed)}
 
 \begin{document}
 \maketitle
@@ -50,7 +50,9 @@ distances is within a factor $1+\eta$ of the best possible is, up to $\varepsilo
 sublattice; so its $G^*$ has about $3n$ edges and $2n$ triangles. For sets with a fixed share $\vartheta$ of
 $g(d)$ we give the sharp thresholds $\frac23$, $\frac34$, $\frac67$ for triangles and for vertices of degree $5$
 and $6$, conditionally on a density conjecture, and a law in the data: each point missing from $g(d)$ costs at
-most $6$ triangles and $6$ edges.
+most $6$ triangles and $6$ edges. An exact search gives the best lattice sets for $d\le48$: filled hexagon-like
+patches that attain or nearly attain Harborth's bound. From the hexagon of side $11$ on, discs are better, and sets
+with nearly the fewest distances then never attain Harborth's bound.
 \end{abstract}
 
 \section{Definitions and what is known}
@@ -918,13 +920,34 @@ tuples $u$ of units of norm $1$ \cite[Lemma~3.1]{norms}; if some $uH\ne H$, then
 $|H\cup uH|\ge\frac32|H|\ge\frac32|Y|$. So $H$ is saturated, and for $\Z[\omega]$ an ideal.
 \end{proof}
 
-In $\Z[i]$ the constant $\frac32$ is attained by $\Z+2i\Z$ \cite{norms}. A set with $\vartheta>0.724>\frac23$
-therefore saves no distances at the nonsplit primes. We expect the same at split primes (a set of classes modulo
+In $\Z[i]$ the constant $\frac32$ is attained by $\Z+2i\Z$ \cite{norms}. So a saving at the nonsplit primes costs
+at least the factor $\frac32$, more than the $1/0.724=1.38$ that a set with $\vartheta>0.724$ can afford. We expect the same at split primes (a set of classes modulo
 a split rational prime $q$ whose differences avoid even one of the hyperbolas $xy=c$ in
 $\cO/q=\mathbb F_q\times\mathbb F_q$ is an independent set of a Cayley graph with eigenvalues that are
 Kloosterman sums, so it has at most $2q^{3/2}$ of the $q^2$ classes), but a proof needs a version of
 Proposition~\ref{prop:kneser} for the measure $\sigma$ at split primes, mixed with the factor $\mathbb C$. This is
 the missing piece for Conjecture~\ref{conj:density}, even conditionally.
+
+At a single split prime the question can be put to a computer. Modulo a split prime $q$ the ring is
+$\mathbb F_q\times\mathbb F_q$ with norm $(a,b)\mapsto ab$, and for a set $Y$ of classes the norms of the lattice
+vectors lying in the classes of $Y-Y$ have density $\mu(Y-Y)$, which counts the nonzero products $ab$ that occur
+and whether an axis is met. Call $Y$ \emph{saving} if $Y-Y$ is not contained in an axis and $\mu(Y-Y)<1$.
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/kneser_split.py}{\texttt{kneser\_split.py}}
+finds, for every set $C$ of allowed products up to scaling, the largest $Y$ whose differences lie on the axes and
+the hyperbolas $ab=c$, $c\in C$, by an exact clique search.
+
+\begin{observation}\label{obs:split}
+For $q=7$ and $q=13$ every saving set of classes modulo $q$ has $\mu(Y-Y)\ge2$ times its density. For $q=19$ the
+same holds for sets with at most $8$ products, and every saving set has $\mu(Y-Y)\ge1.61$ times its density
+(Hoffman's eigenvalue bound for the remaining ones).
+\end{observation}
+
+So at these primes, and at level $q$, the gap is at least as large as at the nonsplit primes, and it exceeds
+$1/0.724=1.38$. Sets $Y$ whose differences avoid the axes altogether have at most $q$ points (two points in a line
+parallel to an axis differ by an axis vector), and at most $3$ if all products of differences are equal (the
+classes are then pairwise at ``distance'' $c$, and three such points $0,u,v$ force $v=\zeta u$ with
+$\zeta^2-\zeta+1=0$ in both coordinates), so they are not competitive either. What is missing is the same statement
+modulo $q^k$ and for several primes together, mixed with the factor $\mathbb C$.
 
 \subsection{Sets with exactly $g(d)$ points}
 
@@ -946,6 +969,158 @@ This is the vertex-cover form of Proposition~\ref{prop:alpha}. If $g(d)\sim d\sq
 differences $g(d)-g(d-1)$ are about $1.42\sqrt{\log d}$ on average, so an extremal set has no small set of points
 carrying a distance, at least for most $d$. Beyond this we have nothing for extremal sets that does not come from
 Corollary~\ref{cor:top}.
+
+Proposition~\ref{prop:private} also settles, for $d\le8$, a conjecture of Bao and Yu \cite[Conjecture~5]{BaoYu}:
+\emph{no distance of a maximum set occurs fewer than $3$ times.} A distance that occurs at most twice is carried by
+$2$ points, so it forces $g(d)\le g_\le(d-1)+2$; this excludes $d=5,7,8$ (where $g(d)-g(d-1)=3$) and every later
+$d$ with $g(d)\ge g_\le(d-1)+3$. For $d=3,4,6$ the extremal sets are classified and the least number of
+occurrences of a distance is $3$, $4$ and $3$. In the lattice sets of Table~\ref{tab:best} the least number is $3$
+or more except for $d=36$ and $d=43$, where $n$ is the same as for $d-1$ and the set found uses its largest distance twice.
+
+\subsection{The best lattice sets with up to 48 distances}\label{sec:best}
+
+What do the largest sets look like at sizes we can compute? For a set $\mathcal N$ of $d$ Loeschian numbers, the largest
+subset of $\Lambda$ whose squared distances all lie in $\mathcal N$ is a maximum clique of a finite graph, and can be found
+exactly. \href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/lattice_best.py}{\texttt{lattice\_best.py}}
+does this for every $\mathcal N$ that consists of $d$ of the first $d+4$ Loeschian numbers, the $4$ omitted ones being
+among the last $12$. Table~\ref{tab:best} lists the result. It is a lower bound for the largest subset of $\Lambda$
+with $d$ distances, exact within this family of sets $\mathcal N$, and for $d\le8$ it is $g(d)$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrlrr@{\qquad}|@{\qquad}rrlrr}
+$d$ & $n$ & avoids & $e$ & $h(n)$ & $d$ & $n$ & avoids & $e$ & $h(n)$\\\hline
+3 & 7 & -- & 12 & 12 & 26 & 69 & -- & 177 & 178\\
+4 & 9 & -- & 15 & 16 & 27 & 72 & -- & 186 & 186\\
+5 & 12 & -- & 24 & 24 & 28 & 75 & 75,\,76,\,79 & 195 & 195\\
+6 & 13 & -- & 24 & 26 & 29 & 75 & 75,\,76,\,79,\,84 & 195 & 195\\
+7 & 16 & -- & 33 & 34 & 30 & 79 & -- & 204 & 206\\
+8 & 19 & -- & 42 & 42 & 31 & 81 & 81,\,84 & 207 & 211\\
+9 & 21 & -- & 45 & 47 & 32 & 85 & -- & 222 & 223\\
+10 & 24 & -- & 54 & 55 & 33 & 88 & -- & 231 & 231\\
+11 & 27 & -- & 63 & 63 & 34 & 91 & 93,\,97 & 240 & 240\\
+12 & 27 & -- & 63 & 63 & 35 & 96 & -- & 252 & 254\\
+13 & 31 & -- & 72 & 73 & 36 & 96 & -- & 252 & 254\\
+14 & 34 & -- & 81 & 81 & 37 & 102 & -- & 270 & 271\\
+15 & 37 & -- & 90 & 90 & 38 & 105 & 108,\,109 & 279 & 279\\
+16 & 37 & -- & 90 & 90 & 39 & 108 & 108,\,109,\,112,\,117 & 288 & 288\\
+17 & 42 & -- & 102 & 103 & 40 & 109 & 111 & 288 & 290\\
+18 & 45 & -- & 111 & 111 & 41 & 111 & 111,\,117,\,121,\,124 & 291 & 296\\
+19 & 48 & 48 & 120 & 120 & 42 & 115 & -- & 306 & 307\\
+20 & 49 & -- & 120 & 122 & 43 & 115 & -- & 306 & 307\\
+21 & 55 & -- & 138 & 139 & 44 & 121 & -- & 324 & 324\\
+22 & 58 & -- & 147 & 147 & 45 & 124 & 127,\,129 & 333 & 333\\
+23 & 61 & 61,\,63 & 156 & 156 & 46 & 127 & 127,\,129,\,139 & 342 & 342\\
+24 & 63 & -- & 159 & 161 & 47 & 129 & -- & 345 & 347\\
+25 & 64 & 64,\,67,\,73 & 159 & 164 & 48 & 135 & -- & 363 & 364\\
+\end{tabular}
+\caption{The largest subset of the triangular lattice found with at most $d$ distances: its number of points $n$, the
+norms below its largest squared distance that it avoids, and the edges of its shortest-distance graph against
+Harborth's bound. Source: \href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/lattice_best.log}{\texttt{lattice\_best.log}};
+the sets are in \href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/lattice_best.json}{\texttt{lattice\_best.json}}.}\label{tab:best}
+\end{table}
+
+\begin{observation}\label{obs:best}
+\begin{enumerate}
+\item The table agrees with the constructions of Bao and Yu \cite{BaoYu}, who list $7\le d\le34$ (cliques for the
+first $d$ Loeschian numbers, and hexagons), except in $2$ places where it is larger: $64$ points with $25$ distances
+(they have $63$) and $81$ points with $31$ distances (they have $79$). (Their Conjecture~2, that $g(7)=16$ and
+$g(8)=19$ with $2$ and $1$ extremal sets in the lattice, is proved for all planar sets in \cite{g7,g8} and the note
+\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/eight-distances/nineteen}{\texttt{eight-distances/nineteen}}.)
+\item From $d=19$ on, the best set often avoids some of the largest norms below its diameter: for these $d$ the
+lattice points within a fixed diameter are not the best choice. The regular hexagons $H_4$ ($61$ points, $d=23$),
+$H_5$ ($91$, $d=34$), $H_6$ ($127$, $d=46$) and the equiangular hexagons with sides $3,4$ ($48$, $d=19$), $4,5$
+($75$, $d=28$), $5,6$ ($108$, $d=39$) are best in the family.
+\item Every set in the table consists of all the lattice points of its convex hull, its graph $G$ is connected with
+smallest degree $2$ or $3$, and $h(n)-e\le5$; in 22 of the 46 rows $e=h(n)$.
+\end{enumerate}
+\end{observation}
+
+Only one maximum clique is examined for each $d$, so the last item describes one best set, not all of them. The
+number of edges of such a set is a matter of its boundary:
+
+\begin{proposition}\label{prop:boundary}
+Let $X\subset\Lambda$ have least distance $1$, and suppose that $G(X)$ is a triangulation of a disc: it is
+connected, its outer boundary is a simple cycle through $b$ vertices, and every bounded face is a triangle. Then
+$e=3n-3-b$ and $t=2n-2-b$, and $e=h(n)$ if and only if $b=\lceil\sqrt{12n-3}\,\rceil-3$. For the lattice points of a
+convex region $K$ scaled by $\varrho\to\infty$, $b\sim\varrho\,\ell(K)$, where $\ell$ is the perimeter in the norm
+whose unit ball is the regular hexagon $H_1$; for a disc $\ell=4\sqrt3$ times the radius, so that
+\[h(n)-e\sim\Bigl(4\sqrt3\,\sqrt{\tfrac{\sqrt3}{2\pi}}-\sqrt{12}\Bigr)\sqrt n=0.174\ldots\sqrt n .\]
+\end{proposition}
+
+\begin{proof}
+Euler's formula gives $n-e+t=1$, and counting sides of faces gives $3t+b=2e$. Harborth's bound is
+$h(n)=3n-\lceil\sqrt{12n-3}\,\rceil$. A boundary step is a unit vector of $\Lambda$, of length $1$ in the hexagonal
+norm, and the boundary of the lattice polygon follows $\partial(\varrho K)$ within $O(1)$; convex curves that are
+close have close perimeters in any norm. On the circle of radius $\varrho$ the hexagonal length of the element
+$\varrho\,d\varphi$ is $\frac2{\sqrt3}\cos\varphi\,\varrho\,d\varphi$, with $\varphi\in[-\frac\pi6,\frac\pi6]$ the
+angle to the nearest unit direction, which integrates to $4\sqrt3\varrho$; and $n\sim\frac{2\pi}{\sqrt3}\varrho^2$.
+\end{proof}
+
+For lattice discs of radius $5$, $10$, $20$, $50$, $100$, $200$ the difference $h(n)-e$ is $0$, $2$, $8$, $15$,
+$33$, $63$; see
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/hexagons.log}{\texttt{hexagons.log}}.
+So attaining Harborth's bound and having few distances pull in different directions: the first wants a hexagon, the
+second, in the limit, a disc (Theorem~\ref{thm:stab}). By a theorem of Heitmann and Radin \cite{HR}, a set with
+least distance $1$ and exactly $h(n)$ pairs at distance $1$ is a subset of the triangular lattice; so an extremal
+set that attains Harborth's bound confirms the conjecture of Erd\H{o}s and Fishburn for its $d$. This happens for
+$d=3,4,5,8$, not for $d=6,7$, and the proposition says that it must stop happening for large $d$ if the extremal
+sets are close to discs up to $o(\sqrt n)$ boundary points, which Theorem~\ref{thm:stab} is far too weak to show.
+
+In one direction this can be made rigorous, given the stability theorem. Au Yeung, Friesecke and Schmidt
+\cite{AFS} proved that sets attaining Harborth's bound are, for large $n$, regular hexagons up to $o(n)$ points:
+after a rigid motion such a set $X_n\subset\Lambda$ has $|X_n\,\triangle\,(\sqrt n\,W\cap\Lambda)|=o(n)$, where $W$ is
+the regular hexagon of area $\frac{\sqrt3}2$ (they prove weak convergence of the normalised counting measures of
+$X_n/\sqrt n$ to the uniform measure on $W$; since $X_n$ lies in a lattice of the same density, this is the same
+statement).
+
+\begin{corollary}\label{cor:noharborth}
+For every $C$ there are $\eta>0$ and $n_0$ such that a set $S\subset\Lambda$ of $n\ge n_0$ points, contained in a
+disc with at most $Cn$ lattice points and with $D(S)\le(1+\eta)c_\triangle n/\sqrt{\log n}$, has fewer than $h(n)$
+pairs at its least distance.
+\end{corollary}
+
+\begin{proof}
+Let $\varepsilon>0$ be small and apply Theorem~\ref{thm:stab}: $S$ agrees with $\Delta\cap(a+\beta\Lambda)$ up to
+$\varepsilon n$ points. If $|\beta|>1$ and the least distance of $S$ is smaller than $|\beta|$, every pair at the
+least distance contains one of the $\varepsilon n$ exceptional points, so there are at most $6\varepsilon n<h(n)$
+of them. Otherwise the least distance is $|\beta|$ and we may take $\beta=1$. If $S$ had $h(n)$ pairs at distance
+$1$, it would agree up to $\varepsilon n$ points with the lattice points of a regular hexagon $P$ of area
+$\frac{\sqrt3}2n$ by \cite{AFS} (for $n\ge n_0$), and with those of the disc $\Delta$, of area
+$(1+O(\varepsilon))\frac{\sqrt3}2n$. But a disc and a regular hexagon of areas within a factor $1+O(\varepsilon)$
+differ in area by at least $c_0n$ for an absolute $c_0>0$, hence in at least $\frac{c_0}{2}n$ lattice points,
+which is more than $2\varepsilon n$ for small $\varepsilon$.
+\end{proof}
+
+So the equality $e=h(n)$ seen for $d=3,4,5,8$ and through most of Table~\ref{tab:best} is a feature of small sizes.
+Like Theorem~\ref{thm:stab} itself, the corollary extends to all planar sets with $n\ge(1-\eta)g(d)$ on Goel's
+theorem, and it shares the caveat that the proof of Theorem~\ref{thm:stab} has not been checked independently.
+
+\begin{proposition}[Hexagons are not always best]\label{prop:hex}
+The regular hexagon $H_{11}$ has $397$ points and $129$ distances. The lattice points at distance at most
+$\sqrt{331/3}$ from the centre of a lattice triangle number $402$ and also have $129$ distances.
+\end{proposition}
+
+\begin{proof}
+Direct count, by
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/hexagons.py}{\texttt{hexagons.py}}
+(the last lines of its output; pairs are enumerated).
+\end{proof}
+
+This answers a conjecture of Bao and Yu \cite[Conjecture~3]{BaoYu}, that the lattice points of a regular hexagon,
+or of an equiangular hexagon with sides alternating $k$ and $k+1$, always form a maximum set. Up to side $10$ no
+lattice disc (about a lattice point, a triangle centre or an edge midpoint) beats the hexagon with at most its
+number of distances; from $H_{11}$ on some disc does in most cases, by up to $1.6\%$ for sides up to $30$
+($2826$ points against $2791$ for $H_{30}$, with $776$ distances). The reason is the one behind
+Theorem~\ref{thm:stray}, in reverse. The differences of $H_k$ fill the hexagon $H_{2k}$, which realises every norm
+up to $3k^2$ and, of the norms between $3k^2$ and $4k^2$, those with a representation near a corner direction. As
+long as most norms have a single representation up to symmetry, the number of distances of a convex region is
+proportional to its area whatever its shape, and $n/d$ stays near $3$ (it is between $2.2$ and $2.8$ in
+Table~\ref{tab:best}, and $3.0$ for $H_9$). Once typical norms have several representations in different directions, $H_k$ pays for
+almost all norms up to $4k^2$ with only $3k^2$ points, while the disc of diameter $2k$ has
+$\frac{\pi}{2\sqrt3}\cdot4k^2=3.63k^2$; in the limit the disc should win by the factor $1.209$, but the number of
+representations grows like a power of $\log$, and at $3000$ points the gain is $1\%$.
+
 
 \section{Assessment and questions}
 
@@ -970,6 +1145,13 @@ it should be checked independently before it is relied on. Open: Conjecture~\ref
 $\vartheta>0.724$, whose missing piece is a version of Proposition~\ref{prop:kneser} at the split primes; an
 effective version of Theorem~\ref{thm:stab}; and an explanation of Observation~\ref{obs:six} (is the least
 number of triangles of a set with $d$ distances and $g(d)-m$ points always $T-6m$ for small $m$?).
+\item \emph{Small sizes against large} (Section~\ref{sec:best}). Up to about $400$ points the best lattice sets we
+can find are hexagons and pieces of hexagons, they are filled and connected, and they attain or nearly attain
+Harborth's bound; from the hexagon of side $11$ on discs are better (Proposition~\ref{prop:hex}), and sets with
+nearly the fewest distances then never attain Harborth's bound (Corollary~\ref{cor:noharborth}). The data for
+$d\le8$, and any table that can be computed, lies entirely in the first regime; conclusions drawn from it about
+large $d$ should be read with that in mind. \emph{Question:} is the largest subset of $\Lambda$ with $d$ distances
+always filled, and is its graph $G$ always a triangulation of a disc?
 \item \emph{For the rigidity program} (sets with $n\ge2d+1$ points): Proposition~\ref{prop:rigid} applies to any one
 class, not only the shortest. Near the top a single class often has $2n-3$ independent edges. A natural next
 experiment is to ask, in each rigid set with $n\ge2d+1$, whether some class or the union of two classes with a fixed
@@ -1008,5 +1190,12 @@ Lusternik, \emph{Proc. London Math. Soc.} (3) 3 (1953), 182--194.
 459--484.
 \bibitem{Shiu} P.~Shiu, A Brun--Titchmarsh theorem for multiplicative functions, \emph{J. reine angew. Math.} 313
 (1980), 161--170.
+\bibitem{AFS} Y.~Au~Yeung, G.~Friesecke and B.~Schmidt, Minimizing atomic configurations of short range pair
+potentials in two dimensions: crystallization in the Wulff shape, \emph{Calc. Var. Partial Differential Equations}
+44 (2012), 81--100; \href{https://arxiv.org/abs/0909.0927}{arXiv:0909.0927}.
+\bibitem{BaoYu} L.-R.~Bao and W.-H.~Yu, Constructions of large $m$-distance sets on triangular lattice,
+\href{https://arxiv.org/abs/2509.00880}{arXiv:2509.00880} (2025).
+\bibitem{HR} R.~C.~Heitmann and C.~Radin, The ground state for sticky disks, \emph{J. Statist. Phys.} 22 (1980),
+281--287.
 \end{thebibliography}
 \end{document}
