@@ -1056,6 +1056,32 @@ independent of $C$. For (2) use
 Proposition~\ref{prop:holes} for the image of $P$, which is filled with at most $\varepsilon n$ strays and holes.
 \end{proof}
 
+\begin{corollary}[Other invariants]\label{cor:invariants}
+Let $X$ be filled with defect $(s,h,b)$ in a disc, and $G_0$ the graph on $X_0$ of the pairs at distance $\lambda$,
+as in Proposition~\ref{prop:holes}. Write $O(\cdot)$ for $O(h+b)$ with an absolute constant; for the sets of
+Theorems~\ref{thm:stab} and~\ref{thm:planar} this is $O(\varepsilon n)$.
+\begin{enumerate}
+\item $e=3N-O(\cdot)$, $t=2N-O(\cdot)$, all but $O(\cdot)$ vertices have degree $6$, and the cyclomatic number
+$e-|X_0|+c$ is $2N-O(\cdot)$; the number $c$ of components is at most $1+5h$.
+\item Clique number $3$ and chromatic number $3$ (as soon as there is a triangle); independence number between
+$\frac13(N-h)$ and $\frac13N+h+O(b)$; a matching with $\frac12N-O(\cdot)$ edges.
+\item Every $4$-cycle has a chord, and there are $3N-O(\cdot)$ of them (the unit rhombi); there are $N-O(\cdot)$
+chordless $6$-cycles that bound a regular hexagon.
+\end{enumerate}
+If $X$ has no strays, these are statements about $G(X)=G^*(X)$.
+\end{corollary}
+
+\begin{proof}
+$G_0$ is an induced subgraph of the graph of the lattice $\Lambda'$, which is $3$-colourable, has $3$ edges,
+$2$ triangles and $3$ unit rhombi per vertex, and no other $4$-cycles; a rhombus has a diagonal of length
+$\lambda$. A hole or a boundary point spoils a bounded number of these objects, and removing a vertex raises the
+number of components by at most $5$. (The lattice points of a disc with centre $o$ are connected: a lattice point at distance $r>\lambda/\sqrt3$ from $o$ has a neighbour $p'$ with $|p'-o|^2\le r^2+\lambda^2-\sqrt3\,\lambda r<r^2$, and two lattice points within $\lambda/\sqrt3$ of $o$ are less than $\sqrt3\lambda$ apart, hence neighbours.) With $\zeta=e^{i\pi/3}$, the triangles $\{z,z+1,z+\zeta\}$,
+$z\in\sqrt{-3}\,\Z[\omega]$, partition $\Z[\omega]$; at least $\frac13N-h-O(b)$ of the corresponding triangles of
+$\Lambda'$ lie in $X_0$, and an independent set has at most one point in each, so it has at most
+$|X_0|-2(\frac13N-h-O(b))$ points. One of the $3$ colour classes has at least $\frac13|X_0|$ points. The rows of
+the lattice give the matching.
+\end{proof}
+
 \begin{remark}[The square lattice: girth $4$ with many squares]
 The proof of Lemma~\ref{lem:equality} uses of $\Z[\omega]$ only that the saturated open subgroups at the nonsplit
 primes are ideals, and this also holds for $\Z[i]$ \cite[Theorem~3.6(c)]{norms}. So Theorem~\ref{thm:stab} holds for
