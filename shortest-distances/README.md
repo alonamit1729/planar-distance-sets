@@ -36,6 +36,8 @@ the fewest distances then never attain Harborth's bound.
 | `kneser_split.py` | Observation 34: can a set of residue classes modulo a split prime q = 7, 13, 19 save distances cheaply? Exact clique search; output `kneser_split.log` (about 10 minutes) |
 | `lattice_best.py` | Table 2: the largest subsets of the triangular lattice with d distances in an exact search over families of norms, and their graphs; `python3 lattice_best.py DMAX 4 12 > lattice_best.log` (DMAX = 48: about 15 minutes), sets in `lattice_best.json` |
 | `lattice_all.py` | all the largest sets of that search for d ≤ 32, up to symmetry: how many, filled or not, connected or not; output `lattice_all.log` (about 2 minutes; reads `lattice_best.json`) |
+| `local_search.py` | exchange test on the sets of `lattice_best.json`: remove up to 3 points that carry a private distance, add one more than were removed; also the cheapest single addition and the runs of each set; output `local_search.log` (under a minute) |
+| `cheapest_addition.py` | cheapest single lattice point to add to hexagons and discs (new distances it creates, against the number of runs); output `cheapest_addition.log` |
 | `hexagons.py` | Proposition 45: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
 | `pentagonal.py`, `pentagonal.c` | model sets of Z[ζ₅]: checks Proposition 17 on small sets and counts the two sets of Theorem 16 with about 595,000 points; output `pentagonal.log` (build the C program first: `gcc -O2 -o pentagonal pentagonal.c -lm`) |
 
