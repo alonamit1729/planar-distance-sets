@@ -1,0 +1,10 @@
+hexagon of side 2: 19 points, 5612 patches with at least 4 points
+   one point removed: 66505 cases, rest not one patch of its two shortest distances: 0
+   two points, not neighbours: 256614 cases, not one patch: 0
+   two neighbours: 122046 cases, not one patch: 22962
+   two neighbours with all 8 neighbours of the pair present: 3078 cases, not one patch: 0
+parallelogram 4 x 6: 24 points, 22507 patches with at least 4 points
+   one point removed: 340230 cases, rest not one patch of its two shortest distances: 0
+   two points, not neighbours: 1866201 cases, not one patch: 0
+   two neighbours: 643298 cases, not one patch: 162163
+   two neighbours with all 8 neighbours of the pair present: 15836 cases, not one patch: 0

@@ -1,0 +1,9 @@
+seeds determined by their two classes (rhombus, triangle with centre, ring): [True, True, True]
+1 point(s) removed, best sets with d <= 48: {'sets': 3107, 'with n >= 2d+1': 3078, 'certified': 3107, 'certified, n >= 2d+1': 3078}
+   not certified (d of the best set, n, d, scope): count  {}
+2 point(s) removed, best sets with d <= 32: {'sets': 37473, 'with n >= 2d+1': 37152, 'certified': 37452, 'certified, n >= 2d+1': 37152}
+   not certified (d of the best set, n, d, scope): count  {(3, 5, 3, 'n <= 2d'): 9, (4, 7, 4, 'n <= 2d'): 6, (6, 11, 6, 'n <= 2d'): 6}
+3 point(s) removed, best sets with d <= 24: {'sets': 231559, 'with n >= 2d+1': 228093, 'certified': 231426, 'certified, n >= 2d+1': 228093}
+   not certified (d of the best set, n, d, scope): count  {(3, 4, 3, 'n <= 2d'): 27, (4, 6, 4, 'n <= 2d'): 44, (5, 9, 5, 'n <= 2d'): 11, (6, 10, 6, 'n <= 2d'): 51}
+4 point(s) removed, best sets with d <= 16: {'sets': 268709, 'with n >= 2d+1': 245209, 'certified': 267949, 'certified, n >= 2d+1': 245060}
+   not certified (d of the best set, n, d, scope): count  {(3, 3, 1, 'n >= 2d+1'): 8, (3, 3, 2, 'n <= 2d'): 15, (3, 3, 3, 'n <= 2d'): 12, (4, 5, 3, 'n <= 2d'): 9, (4, 5, 4, 'n <= 2d'): 90, (5, 8, 5, 'n <= 2d'): 135, (6, 9, 6, 'n <= 2d'): 209, (7, 12, 7, 'n <= 2d'): 64, (8, 15, 8, 'n <= 2d'): 36, (9, 17, 9, 'n <= 2d'): 18, (10, 20, 10, 'n <= 2d'): 23, (11, 23, 11, 'n >= 2d+1'): 33, (12, 23, 11, 'n >= 2d+1'): 33, (14, 30, 14, 'n >= 2d+1'): 15, (15, 33, 15, 'n >= 2d+1'): 30, (16, 33, 15, 'n >= 2d+1'): 30}
