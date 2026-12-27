@@ -2079,8 +2079,8 @@ Corollary~\ref{cor:core}.
 
 \subsection{Next to the maximum: proofs and exact certificates}\label{sec:nextmax}
 
-This subsection takes up the question just asked. It gives a proof for lattice patches with one point removed,
-and with two points removed that are not neighbours or lie in the interior; an exact combinatorial certificate, which replaces the
+This subsection takes up the question just asked. It gives a proof for lattice patches without any set of points no two of which are neighbours, and without two
+neighbours in the interior; an exact combinatorial certificate, which replaces the
 floating-point ranks above; and a complete list, within our family of norm sets, of the lattice sets with
 $n\ge2d+1$ points for $d\le14$.
 
@@ -2117,61 +2117,67 @@ with its centre, and the ring of the $6$ neighbours of a lattice point. We call 
 Let $P$ be a finite subset of the triangular lattice with smallest distance $1$ that is covered by one cluster of
 its unit triangles (clusters: triangles joined through common sides). Let $S$ be $P$ without
 \begin{enumerate}
-\item[\textup{(a)}] one point, where $|P|\ge4$; or
-\item[\textup{(b)}] two points that are not neighbours, where $|P|\ge5$; or
-\item[\textup{(c)}] two neighbours $x,y$ such that the $8$ other neighbours of $x$ or of $y$ all lie in $P$.
+\item[\textup{(a)}] any set $R$ of points no two of which are neighbours, where $|P|\ge5$, or $|P|=4$ and
+$|R|=1$; or
+\item[\textup{(b)}] two neighbours $x,y$ such that the $8$ other neighbours of $x$ or of $y$ all lie in $P$.
 \end{enumerate}
-Then $S$ is covered by one cluster of triangles with sides $1$ and $\sqrt3$, its two shortest distances. If $S$
-also contains a seed, then its two shortest classes determine $S$.
+Then $S$ is covered by one cluster of triangles with sides $1$ and $\sqrt3$. If $S$
+also contains a seed, then the classes of $1$ and $\sqrt3$ determine $S$.
 \end{theorem}
+
+In (a) the number of removed points is not bounded: removing a sublattice of index $3$ from a lattice disc
+leaves a piece of the honeycomb, with a third of the points gone and no unit triangle left
+(Section~\ref{sec:cycles}), and it is still one cluster of triangles with sides $1,1,\sqrt3$. The seed is needed:
+a trapezoid of $5$ points ($3$ on one line, $2$ on the next) without the middle point of the longer side is a
+path of $3$ unit steps, a cluster of $2$ triangles with sides $1,1,\sqrt3$, and it moves in the family of
+trapezoids with $3$ equal sides, which keeps both classes.
 
 \begin{proof}
 The last sentence is Lemma~\ref{lem:attach}(c). Let $C$ be the cluster that covers $P$. For a point $x$ of $P$
 list its neighbours in $P$ in cyclic order and cut the list into \emph{arcs} of consecutive lattice neighbours
 $a_1,\dots,a_m$. An arc with $m\ge2$ carries the \emph{fan} of unit triangles $xa_ia_{i+1}$, which are joined
-through the sides $xa_i$; so a fan lies in $C$ or is disjoint from it. A fan triangle $xa_ia_{i+1}$ has one more
-side, $a_ia_{i+1}$, and at most one more triangle on it, the \emph{outer} triangle. Three consecutive points of an
-arc form a triangle $Q_i=a_ia_{i+1}a_{i+2}$ with sides $1,1,\sqrt3$; the triangles $Q_i$ of one arc are joined
-through the sides $a_{i+1}a_{i+2}$, and every side $a_ia_{i+1}$ of an arc with $m\ge3$ lies in one of them. (If all $6$ neighbours are present, the
-arc is closed and the indices are taken cyclically.)
+through the sides $xa_i$; so a fan lies in $C$ or is disjoint from it. A side $a_ia_{i+1}$ of an arc lies in the
+fan triangle $xa_ia_{i+1}$ and in at most one more triangle, the \emph{outer} triangle on this side. Three
+consecutive points of an arc form a triangle $Q_i=a_ia_{i+1}a_{i+2}$ with sides $1,1,\sqrt3$. Call an arc
+\emph{long} if $m\ge3$ and its fan lies in $C$, and let $K(A)$ be the set of the triangles $Q_i$ of a long arc
+$A$: they are joined through the sides $a_{i+1}a_{i+2}$, and every side of $A$ lies in one of them. (If all $6$
+neighbours are present, the arc is closed and the indices are taken cyclically.)
 
-(a) Let $W$ consist of the triangles of $C$ without $x$ and of the $Q_i$ of the arcs of $x$ with $m\ge3$ whose
-fans lie in $C$. \emph{$W$ covers $S$.} A point $a\ne x$ lies in a triangle of $C$. If all such triangles contain
-$x$, then $a$ is in an arc whose fan is in $C$. If $m\ge3$, some $Q_i$ contains $a$. If $m=2$, the fan is one
-triangle $xa_1a_2$, and its only possible neighbour in $C$ is the outer triangle on $a_1a_2$; this exists, since
-$C$ has more than one triangle ($|P|\ge4$), it does not contain $x$, and it contains $a$.
-\emph{$W$ is connected.} A path in $C$ between two triangles without $x$ passes through fans in runs; a run
-enters an arc from the outer triangle on a side $a_ia_{i+1}$ and leaves it to the outer triangle on a side
-$a_ja_{j+1}$ of the same arc, with $i\ne j$ on a path without repetitions; so $m\ge3$, and the triangles $Q$ of
-this arc join the two outer triangles. The $Q$ of an arc are joined to an outer triangle of the arc, if it has
-one; if it has none, the fan is all of $C$ and $W$ is one chain of $Q$.
+(a) A unit triangle contains at most one point of $R$, and the neighbours in $P$ of a point of $R$ are in $S$;
+so the triangles $Q_i$ of the arcs of the points of $R$ have their vertices in $S$. Let $W$ consist of the
+triangles of $C$ without a point of $R$ and of the sets $K(A)$ for the long arcs $A$ of the points of $R$.
 
-(b) Let $x,y$ be the removed points. No triangle contains both, and each keeps all its neighbours. Let $W$
-consist of the triangles of $C$ without $x$ and $y$ and of the $Q$ of the arcs of $x$ and of $y$ with $m\ge3$
-whose fans lie in $C$. Covering: as in (a), except when the outer triangle of a fan $xa_1a_2$ with $m=2$ is
-$ya_1a_2$. Then $a_1,a_2$ lie in an arc of $y$; if it has $3$ points, a $Q$ of $y$ contains $a_1$ and $a_2$; if
-it has $2$, then $C=\{xa_1a_2,\,ya_1a_2\}$ and $|P|=4$. Connectedness: a run now passes through arcs of $x$ and of
-$y$ in turn. A passage from an arc of $x$ to an arc of $y$ is through a common side $ab$ of the triangles $xab$
-and $yab$; each arc is entered and left through different sides, so it has $m\ge3$, and its chain of $Q$ contains
-the entering and the leaving side. The chains of consecutive arcs then share the side $ab$, and the first and
-last are joined to the triangles outside. A chain of $Q$ of an arc $A$ of $x$ is joined to an outer triangle
-without $y$ if there is one; otherwise the only outer triangle of $A$ is $yab$ ($x$ and $y$ have two common
-neighbours, so there is at most one), and the chain is joined through $ab$ to a chain of $y$ or, if the arc of
-$y$ is $\{a,b\}$, it is all of $W$.
+\emph{$W$ covers $S$.} A point $a\in S$ lies in a triangle of $C$. If it has a point $x$ of $R$, then $a$ is in
+an arc $A$ of $x$ whose fan is in $C$. If $A$ is long, a triangle of $K(A)$ contains $a$. Otherwise $A=\{a_1,a_2\}$
+and the fan is the one triangle $xa_1a_2$, joined to the rest of $C$ only through the side $a_1a_2$; since
+$|P|\ge4$, the outer triangle $T$ on $a_1a_2$ exists and is in $C$. If $T$ has no point of $R$, it is in $W$ and
+contains $a$. If $T=ya_1a_2$ with $y\in R$, then $a_1,a_2$ lie in one arc $B$ of $y$ with its fan in $C$. If $B$
+is long, a triangle of $K(B)$ contains $a_1$ and $a_2$. If $B=\{a_1,a_2\}$, then by the same argument
+$C=\{xa_1a_2,\,ya_1a_2\}$, so $|P|=4$ and $|R|=2$, which is excluded.
 
-(c) Let $c,c'$ be the common neighbours of $x$ and $y$, let $c,p_1,p_2,p_3,c'$ be the other neighbours of $x$
+\emph{$W$ is connected.} Take two members of $W$, and for each a triangle of $C$: the triangle itself, or a fan
+triangle of $A$ for a member of $K(A)$. Join the two by a path in $C$ without repeated triangles. Every triangle
+of $C$ with a point of $R$ lies in exactly one fan, and the fans of two different arcs have no common side. So
+the path is a sequence of blocks: triangles without points of $R$, and runs inside one fan. A run in the fan
+of an arc $A$ is entered and left through sides of $A$. If it is entered and left, the two sides are different,
+since the same side would mean the same outer triangle twice; so $m\ge3$, the arc is long, and $K(A)$ contains
+both sides. If it is the first or the last block, $A$ is long by the choice of the ends, and $K(A)$ contains the
+one side used. Replace every run in a fan of $A$ by $K(A)$. Consecutive blocks had a common side, which is a
+side of the arcs involved; after the replacement they still have it. So the two members are joined inside $W$.
+
+(b) Let $c,c'$ be the common neighbours of $x$ and $y$, let $c,p_1,p_2,p_3,c'$ be the other neighbours of $x$
 in order and $c',q_1,q_2,q_3,c$ those of $y$. The $8$ points form a ring of unit steps. The triangles
 \[cp_1p_2,\ p_1p_2p_3,\ p_2p_3c',\ c'q_1q_2,\ q_1q_2q_3,\ q_2q_3c\quad(\text{sides }1,1,\sqrt3),\qquad
   cp_2c',\ cq_2c'\quad(\text{sides }\sqrt3)\]
-form a connected set $R$: the two last share the side $cc'$, and $cp_2c'$ shares $cp_2$ with $cp_1p_2$ and
-$p_2c'$ with $p_2p_3c'$, and likewise for $q$. Every step of the ring is a side of a triangle of $R$. The
+form a connected set $K$: the two last share the side $cc'$, and $cp_2c'$ shares $cp_2$ with $cp_1p_2$ and
+$p_2c'$ with $p_2p_3c'$, and likewise for $q$. Every step of the ring is a side of a triangle of $K$. The
 triangles of $P$ that contain $x$ or $y$ form two full wheels, which lie in $C$, and their sides not through $x$
-or $y$ are the steps of the ring. So $R$ together with the triangles of $C$ without $x$ and $y$ covers $S$, and
+or $y$ are the steps of the ring. So $K$ together with the triangles of $C$ without $x$ and $y$ covers $S$, and
 a path in $C$ that passes through the wheels enters and leaves through steps of the ring and can be led through
-$R$.
+$K$.
 \end{proof}
 
-Without the condition in (c) the statement fails, also for convex sets: the $12$ lattice points
+Without the condition in (b) the statement fails, also for convex sets: the $12$ lattice points
 $(x,y)$ with $x\in\{-1,0\}$ for $y=-2$ and $y=1$, and $-2\le x\le1$ for $y=-1$ and $y=0$
 (coordinates as in Proposition~\ref{prop:eleven}) are all the lattice points of a convex hexagon, and every point
 has degree at least $3$. Without the two interior points $(-1,-1)$ and $(0,0)$ the remaining $10$ points are two
@@ -2179,7 +2185,8 @@ pieces of $5$ points joined only by $3$ parallel pairs at distance $\sqrt3$, and
 three shortest classes and not by two (exact ranks). It has $7$ distances, so it is far from $n\ge2d+1$: the
 condition $n\ge2d+1$ in the question is what excludes thin rings of this kind.
 The theorem was checked on every patch inside the hexagon of side $2$ and inside a parallelogram of $4\times6$
-points: $28119$ patches, $406735$ cases for (a), $2122815$ for (b) and $18914$ for (c), with no exception; of the
+points: $28119$ patches, $19123459$ cases for (a) (one point: $406735$; two: $2122815$; three or more:
+$16593909$) and $18914$ for (b), with no exception; of the
 $765344$ pairs of neighbours, $185125$ leave a set that is not one cluster
 (\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/patch_removal.c}{\texttt{patch\_removal.c}}).
 
@@ -2248,9 +2255,10 @@ $n\ge2d+1$ determined by its two shortest classes?}
 For $d\le8$: yes, by the classification behind the table (Observation~\ref{obs:classes}; floating-point ranks
 for $d\le7$, exact for $d=8$). For subsets of the triangular lattice in our norm families: yes for $d\le14$
 (Observation~\ref{obs:2d1}), and yes for the best sets without up to $3$ points for $d\le24$. Proved in general:
-a patch without one point, or without two points that are not neighbours, or without two neighbours in its
-interior, stays one cluster of its two shortest distances, and is determined once it contains a seed
-(Theorem~\ref{thm:removal}). Not proved: pairs of neighbours at the boundary, three points, and that a set with
+a patch without any set of points no two of which are neighbours, or without two neighbours in its
+interior, stays one cluster of triangles with sides $1$ and $\sqrt3$, and is determined once it contains a seed
+(Theorem~\ref{thm:removal}). Not proved: removed points that are neighbours, apart from one pair in the
+interior, and that a set with
 at least $g(d)-3$ points is a lattice patch with few points removed in the first place; the last is the question
 of stray points of Section~\ref{sec:near} again.
 
@@ -2302,7 +2310,7 @@ sets with $n\ge2d+1$, and no fixed number of shortest classes suffices for large
 (Proposition~\ref{prop:nok}). Already for $d=11$ a set with $n=2d+1$ points needs its three shortest classes
 (Proposition~\ref{prop:eleven}). For subsets of the triangular lattice the two shortest classes do determine every set with
 $n\ge2d+1$ and $d\le13$ in our norm families, apart from $6$ sets with $d=11$, and every set with at least
-$g_\Lambda(d)-3$ points for $d\le14$ (Section~\ref{sec:nextmax}, where removing one or two points from a
+$g_\Lambda(d)-3$ points for $d\le14$ (Section~\ref{sec:nextmax}, where removing points from a
 lattice patch is also treated by proof). \emph{Question:} for $d=9$ and $d=10$, is every rigid
 set with $n\ge2d+1$ points, on a lattice or not, determined by its two shortest classes?
 \end{enumerate}
