@@ -1723,13 +1723,30 @@ them by the shortest class alone;
 \end{observation}
 
 For the $2642$ sets with $8$ distances and $14$ to $17$ points the statements ``these classes determine the set''
-are proved exactly, with the method of the note on these sets, \href{https://github.com/alonamit1729/planar-distance-sets/blob/main/eight-distances/ranks/smaller-sets.pdf}{\texttt{eight-distances/ranks/smaller-sets.pdf}} (each set rebuilt in a lattice or on a
+are proved exactly, with the method of \href{https://github.com/alonamit1729/planar-distance-sets/blob/main/eight-distances/ranks/smaller-sets.pdf}{the note on these sets} (each set rebuilt in a lattice or on a
 regular polygon, and the rank of the system computed modulo a prime, which can only lower it):
 \href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/class_rigidity_exact.py}{\texttt{class\_rigidity\_exact.py}}
 finds the same least numbers of classes as the floating-point ranks, set for set in total: $18$ and $9$ sets with
 $1$ and $2$ classes for $17$ points, $57$ and $80$ for $16$, $103$, $460$ and $9$ (with $3$ classes) for $15$, and
 $101$, $1765$ and $40$ for $14$. In particular, exactly: every set with $8$ distances and $17$ points is determined
 by its two shortest classes.
+
+\begin{remark}[A count that gives the threshold $2d$]\label{rem:count}
+If the classes of $S$ contain $E$ pairs in all, the system has $E-|S|$ equations once the rates $\lambda_k$ are
+eliminated, and $2n-4$ independent ones are needed. A set with $n$ points and $d$ distances has
+$\binom n2/d$ pairs in an average class, so $m$ classes of average size carry enough equations exactly when
+$m\bigl(\frac{n(n-1)}{2d}-1\bigr)\ge2n-4$. For $m=2$ this is the inequality $n(n-1)\ge2d(n-1)$, that is,
+\[
+      n\ \ge\ 2d ;
+\]
+for $m=3$ it is $n\ge\frac43d+1$ or so, and for $m=1$ it is $n\ge4d$. So $n=2d$ is exactly the size from which the
+two largest classes of every set carry the $2n-4$ conditions that rigidity needs, and Table~\ref{tab:classes}
+changes there from ``sometimes $3$ classes'' to ``always at most $2$''. One class suffices much earlier than
+$n=4d$ because the shortest class is far larger than the average one near the maximum: up to $3n-\sqrt{12n-3}$
+pairs against $\binom n2/d\approx n$. The count is only a necessary condition, but it singles out the same
+threshold as the rigidity seen in the table: all $344$ sets with $n\ge2d$ are rigid, and there is a family
+with $n=2d-1$.
+\end{remark}
 
 So the number of classes that are needed falls as $n$ approaches $2d$, and from $n=2d$ on the shortest distances
 carry the rigidity: alone for $n\ge2d+2$, and with the second shortest distance for $n=2d+1$ (the regular
