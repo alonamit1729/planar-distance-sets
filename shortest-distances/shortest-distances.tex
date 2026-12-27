@@ -1977,7 +1977,10 @@ distances) are determined by their two shortest classes, and $12966$ by the shor
 (\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/minus_one.py}{\texttt{minus\_one.py}},
 floating-point ranks). Remove three points, for $5\le d\le16$: of $37258$ sets, all but $7$ are determined by
 their two shortest classes, and these $7$ have $9$ points and $5$ distances or $10$ points and $6$ distances, so
-fewer than $2d+1$ points. The exceptions found above remove $4$ points. \emph{Question:} is a set with $d$
+fewer than $2d+1$ points. For one and two removed points there is an exact statement behind the ranks: each of the $3107$ sets, and each
+of the $15114$ except the same $3$, is one patch of triangles of its two shortest distances
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/minus_one_patches.py}{\texttt{minus\_one\_patches.py}},
+integer arithmetic), so Proposition~\ref{prop:patch2} applies to it. The exceptions found above remove $4$ points. \emph{Question:} is a set with $d$
 distances, at least $g(d)-3$ points and $n\ge2d+1$ always determined by its two shortest classes?
 
 A wider cut shows that closeness to the maximum by a constant factor does not bound the number of classes
