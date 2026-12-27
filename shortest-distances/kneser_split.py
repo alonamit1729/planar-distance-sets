@@ -6,7 +6,7 @@ the norms of the lattice points whose difference lies in a class of Y - Y have m
 (and + 1/q^2 instead of 1/q if it does not), while Y has density |Y| / q^2. Equality mu = density holds for one class,
 for a line parallel to an axis (a coset of an ideal) and for everything. A set "saves" if Y - Y is not inside an axis
 and yet mu(Y - Y) < 1. The question is how small mu / density can be for a saving set; at the nonsplit primes the
-answer is 3/2 (Proposition 28).
+answer is 3/2 (the proposition on nonsplit primes in Section 5.4 of the note).
 
 For every set C of allowed nonzero products (up to scaling) the program finds the largest set Y, by an exact
 maximum-clique search, all of whose differences lie on the axes or on the hyperbolas ab = c, c in C. A saving set
