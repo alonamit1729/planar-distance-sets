@@ -1,6 +1,6 @@
 # The graph of shortest distances
 
-Working note (27 December 2026, eighth version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
+Working note (27 December 2026, ninth version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
 
 For a planar set X with d distances, G(X) joins the pairs at the **smallest** distance (a penny graph). The note
 records what G looks like for every set with coordinates in the [Fixed Distances table](https://affinemess.com/fixed-distances.html)
@@ -55,6 +55,9 @@ the fewest distances then never attain Harborth's bound.
 | `subsets_one_class.py` | subsets with n ≥ 2d + 3 of the best lattice sets with 11, 13, 14 distances: the shortest class alone determines 325 of 379, 308 of 497, 4,220 of 6,580; the two shortest determine all; floating-point ranks; output `subsets_one_class.log` (a minute) |
 | `minus_one.py` | the 46 best lattice sets with one point removed (all d ≤ 48), two (d ≤ 24) or three (5 ≤ d ≤ 16): all 3,107, all but 3 of 15,114 and all but 7 of 37,258 are determined by their two shortest classes (the exceptions have fewer than 2d + 1 points); floating-point ranks; output `minus_one.log` (a few minutes) |
 | `minus_one_patches.py` | the same sets with one or two points removed as patches: all 3,107 and all but 3 of 15,114 are one patch of triangles of their two shortest distances; exact; output `minus_one_patches.log` (a few minutes) |
+| `attach.py` | Section 6.1 (Lemma "Attachment"): exact certificate that the two shortest classes determine a lattice set (seeds, points attached by two bars, unions); the best lattice sets with 1 point removed (d ≤ 48), 2 (d ≤ 32), 3 (d ≤ 24), 4 (d ≤ 16); output `attach.log` (a few minutes; reads `cut_line.py`, `lattice_best.json`) |
+| `lattice_2d1.py` | Table "all lattice sets with n ≥ 2d+1": every subset of the lattice in the norm families with at least 2d+1 points, certified by `attach.py` or else by exact ranks; `python3 lattice_2d1.py DMIN DMAX`, output `lattice_2d1_DMIN_DMAX.log` (d ≤ 13: about 10 minutes; d = 14: about 15 minutes) |
+| `patch_removal.c` | check of Theorem "Removing points from a patch" on every patch inside the hexagon of side 2 and a 4 × 6 parallelogram; `gcc -O2 -o patch_removal patch_removal.c && ./patch_removal > patch_removal.log` (about 1 minute) |
 | `hexagons.py` | Proposition 48: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
 | `pentagonal.py`, `pentagonal.c` | model sets of Z[ζ₅]: checks Proposition 17 on small sets and counts the two sets of Theorem 16 with about 595,000 points; output `pentagonal.log` (build the C program first: `gcc -O2 -o pentagonal pentagonal.c -lm`) |
 

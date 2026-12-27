@@ -1,0 +1,10 @@
+family d = 3: sets with 3 distances and 7 points: {'sets': 1, 'certified': 1}
+family d = 4: sets with 4 distances and 9 points: {'sets': 2, 'certified': 2}
+family d = 5: sets with 5 distances and 11 points: {'sets': 3, 'certified': 3}
+family d = 5: sets with 5 distances and 12 points: {'sets': 1, 'certified': 1}
+family d = 6: sets with 6 distances and 13 points: {'sets': 1, 'certified': 1}
+family d = 7: sets with 7 distances and 15 points: {'sets': 15, 'certified': 15}
+family d = 7: sets with 7 distances and 16 points: {'sets': 2, 'certified': 2}
+family d = 8: sets with 8 distances and 17 points: {'sets': 26, 'certified': 26}
+family d = 8: sets with 8 distances and 18 points: {'sets': 5, 'certified': 5}
+family d = 8: sets with 8 distances and 19 points: {'sets': 1, 'certified': 1}

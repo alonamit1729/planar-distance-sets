@@ -1,0 +1,9 @@
+family d = 14: sets with 13 distances and 29 points: {'sets': 75, 'certified': 75}
+family d = 14: sets with 13 distances and 30 points: {'sets': 7, 'certified': 7}
+family d = 14: sets with 13 distances and 31 points: {'sets': 1, 'certified': 1}
+family d = 14: sets with 14 distances and 29 points: {'sets': 188184, 'certified': 187832, 'two classes do NOT determine, three do': 352}
+family d = 14: sets with 14 distances and 30 points: {'sets': 31851, 'certified': 31840, 'two classes do NOT determine, three do': 11}
+family d = 14: sets with 14 distances and 31 points: {'sets': 4191, 'certified': 4191}
+family d = 14: sets with 14 distances and 32 points: {'sets': 411, 'certified': 411}
+family d = 14: sets with 14 distances and 33 points: {'sets': 30, 'certified': 30}
+family d = 14: sets with 14 distances and 34 points: {'sets': 2, 'certified': 2}
