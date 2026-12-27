@@ -1,0 +1,12 @@
+1. Small sets: k, s/sqrt(Q), P: n, shortest distance (phi^-k), edges, girth (0 = no cycle), degrees
+   k=3 s/sqrt(Q)=1.30 P=60.5: n=2271, shortest 0.236068 (0.236068), edges 2600, girth 5, degrees {0: 221, 1: 140, 2: 670, 3: 1240}
+   k=3 s/sqrt(Q)=1.50 P=60.5: n=1711, shortest 0.236068 (0.236068), edges 1210, girth 5, degrees {0: 451, 1: 290, 2: 780, 3: 190}
+   k=3 s/sqrt(Q)=1.70 P=60.5: n=1321, shortest 0.236068 (0.236068), edges 410, girth 5, degrees {0: 731, 1: 360, 2: 230}
+   k=3 s/sqrt(Q)=1.95 P=60.5: n=1041, shortest 0.236068 (0.236068), edges 20, girth 0, degrees {0: 1001, 1: 40}
+   k=4 s/sqrt(Q)=1.50 P=40.5: n=2971, shortest 0.145898 (0.145898), edges 2080, girth 5, degrees {0: 811, 1: 400, 2: 1520, 3: 240}
+   k=2 s/sqrt(Q)=1.50 P=150.5: n=1611, shortest 0.381966 (0.381966), edges 1140, girth 5, degrees {0: 451, 1: 230, 2: 740, 3: 190}
+2. Sets with n >= 2d + 2 (k = 7):
+   s/sqrt(Q)=1.50: P=450.500000 Q=374.666139 n_lo=595921 n_hi=595921 d_upper=297349  n-2d-2=1221  ratio d*sqrt(log n)/n=1.8196
+      5-cycle of G in X (coefficients in 1, zeta, zeta^2, zeta^3): [(-1, -14, -6, 6), (-22, -14, -19, -7), (-9, -22, -6, -7), (-9, -9, -14, 6), (-22, -22, -14, -15)]
+   s/sqrt(Q)=1.95: P=760.500000 Q=221.695941 n_lo=595351 n_hi=595351 d_upper=297037  n-2d-2=1275  ratio d*sqrt(log n)/n=1.8193
+      edge of G in X (coefficients in 1, zeta, zeta^2, zeta^3): [(-2, -14, 3, 13), (-23, -14, -10, 0)]

@@ -1,0 +1,5 @@
+square lattice: disc 4f(p - c/2) <= 130, c = (1, 1): n = 112, d = 55 (n - 2d = 2); smallest squared distance 1; edges 200, degrees [2, 3, 4], girth 4, triangles 0, 4-cycles without chord 89 (squares 89)
+honeycomb in the triangular lattice: disc 4f(p - c/2) <= 208, c = (0, 0): n = 138, d = 68 (n - 2d = 2); smallest squared distance 1; edges 192, degrees [2, 3], girth 6, triangles 0, 4-cycles without chord 0 (squares 0)
+maximal order of Q(sqrt(-7)): disc 4f(p - c/2) <= 1432, c = (0, 0): n = 859, d = 428 (n - 2d = 3); smallest squared distance 1; edges 830, degrees [1, 2], girth 0, triangles 0, 4-cycles without chord 0 (squares 0)
+rhombic lattice 2x^2 + xy + 2y^2: disc 4f(p - c/2) <= 2280, c = (0, 0): n = 931, d = 463 (n - 2d = 5); smallest squared distance 2; edges 1792, degrees [2, 3, 4], girth 4, triangles 0, 4-cycles without chord 862 (squares 0)
+honeycomb disc with the centre of one hexagon added: n = 139, d = 68, triangles 6
