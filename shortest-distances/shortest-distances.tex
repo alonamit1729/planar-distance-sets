@@ -22,7 +22,7 @@
 
 \title{The graph of shortest distances of planar sets with few distances}
 \author{Alon Amit and Claude (Anthropic)}
-\date{27 December 2026 \quad (working note, not refereed)}
+\date{27 December 2026, second version \quad (working note, not refereed)}
 
 \begin{document}
 \maketitle
@@ -36,7 +36,10 @@ triangle-rich and rigid as $n$ approaches the maximum $g(d)$, and several extrem
 for the number of edges of such a graph. On the proof side we explain why $G(X)$ is a poor tool for the deletion
 arguments that make the diameter graph useful, and prove two criteria that make it a good tool for recognising
 lattice sets and rigid sets. We also give examples showing that several patterns seen in the data are
-small-$d$ phenomena.
+small-$d$ phenomena. Section~\ref{sec:cycles} treats cycles: triangles and rhombi are faces; no girth is forced by
+$n\ge Cd$, since there are sets with $n\ge 2d+2$ whose graph has girth $4$ without squares, girth $5$, girth $6$, no
+cycle, or is a matching; inside the triangular lattice the girth is $3$ or at least $6$; and we state a conjecture
+for sets close to the maximum.
 \end{abstract}
 
 \section{Definitions and what is known}
@@ -233,6 +236,245 @@ The same construction (delete the neighbours of a point of an extremal lattice s
 $g(d)-O(1)$ points whenever the extremal sets are lattice discs. So disconnected sets do not disappear as $d$ grows.
 They only become rare among the sets near the maximum, which is what the data show.
 
+\section{Cycles: triangles, rhombi and girth}\label{sec:cycles}
+
+This section takes up four questions. If $G$ has girth $3$, does it have many triangles? If it has girth $4$, does
+it have many squares? Can the girth be $5$ or more? Which other invariants of $G$ are forced? Throughout, the
+smallest distance is $1$, and ``$n$ large'' can mean two things: $n\ge 2d+2$ (or $n\ge Cd$ for a constant $C$), or
+$n$ close to the maximum $g(d)$. The answers differ sharply between the two.
+
+\subsection{What holds for every set}
+
+\begin{lemma}\label{lem:faces}
+Let $X$ be a finite planar set with smallest distance $1$, and $G=G(X)$.
+\begin{enumerate}
+\item Every $3$-cycle of $G$ is an equilateral triangle of side $1$. Every $4$-cycle is a rhombus of side $1$ with
+angles between $60^\circ$ and $120^\circ$; it has a chord exactly when an angle is $60^\circ$.
+\item No point of $X$ other than the vertices lies in such a triangle, or in such a rhombus without a chord. So in
+the drawing of $G$ with straight edges, which has no crossings, these cycles bound faces.
+\item Let $t$ be the number of triangles of $G$, $q$ the number of $4$-cycles without a chord, $e$ the number of edges
+and $c$ the number of components. Then $t+q\le e-n+c$. With Harborth's bound, a connected $G$ has
+$t+q\le 2n-\sqrt{12n-3}+1$.
+\item If a vertex has degree $6$, its neighbours form a regular hexagon around it, so $1$, $\sqrt3$ and $2$ are
+distances of $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A closed quadrilateral with four sides of length $1$ and four different vertices is a rhombus: two opposite
+vertices are both at distance $1$ from the other two, so they are mirror images in the line through those. Its
+diagonals are at least $1$, which bounds the angles, and a diagonal equals $1$ exactly when an angle is $60^\circ$.
+(2) Every point of a triangle without an obtuse angle is within the circumradius of some vertex. For the
+equilateral triangle this radius is $1/\sqrt3<1$. A rhombus with acute angle $\theta\in(60^\circ,90^\circ]$ is cut by
+its short diagonal into two triangles with sides $1$, $1$ and apex angle $\theta$, which have no obtuse angle and
+circumradius $1/(2\cos(\theta/2))\le 1/\sqrt2<1$. So a further point of $X$ there would be closer than $1$ to a
+vertex. Two edges of $G$ cannot cross, since the four endpoints would form a convex quadrilateral whose diagonals
+have length $1$, and then one of its sides is shorter than $1$. (3) By (2) these cycles are bounded faces, and a
+plane graph has $e-n+c$ bounded faces. (4) Six points at distance $1$ from $p$ and at least $1$ apart are separated
+by angles of at least $60^\circ$ at $p$, hence of exactly $60^\circ$.
+\end{proof}
+
+A plane graph of girth $\gamma$ with a cycle has at most $\frac{\gamma}{\gamma-2}(n-2)$ edges, so a large girth
+forces few edges; a triangle-free penny graph has at most $2n-1.65\sqrt n$ edges (Eppstein \cite{Eppstein}).
+The known general facts are in Section 1: maximum degree at most $6$, a vertex of degree at most $3$, chromatic
+number at most $4$, at most $h(n)$ edges, and $8n/31\le\alpha(G)\le g(d-1)$.
+
+\subsection{What the data show}
+
+The program \gh{cycles.py}{cycles.py} computes the girth, the triangles and the $4$-cycles of every set. Its
+output is in \gh{cycles.json}{cycles.json} and \gh{cycles-special.txt}{cycles-special.txt}.
+
+\begin{observation}[Girth]\label{obs:girth}
+In the classified cells with $n\ge 2d$, the graph $G$ has girth $3$, or has no cycle, or is a regular polygon,
+possibly with its centre, with two exceptions: card $19$ of $(10,5)$, of girth $5$, and card $9$ of $(6,3)$, of
+girth $6$. Girth $4$ occurs only for $n\le 2d-1$ there. At $n=2d-1$ it occurs three times, and every $4$-cycle is a square:
+a square with a fifth point in $(5,3)$, and pieces of the square lattice in $(7,4)$ and $(9,5)$, with $2$ and $4$
+squares. Further down there
+are $4$-cycles that are not squares.
+\end{observation}
+
+\begin{observation}[Triangles]\label{obs:tcount}
+Among the sets of girth $3$, the number $t$ of triangles grows with $n$ and reaches the bound of
+Lemma~\ref{lem:faces}(3), or comes within $1$ of it, in every cell of the table below:
+
+\smallskip
+\centerline{\small
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+$(n,d)$ & $(13,7)$ & $(14,7)$ & $(15,7)$ & $(16,7)$ & $(14,8)$ & $(15,8)$ & $(16,8)$ & $(17,8)$ & $(18,8)$ & $(19,8)$\\
+\midrule
+least $t$ & 2 & 6 & 12 & 18 & 2 & 4 & 6 & 12 & 18 & 24\\
+mean $t$ & 8.8 & 11.4 & 14.3 & 18 & 9.3 & 11.6 & 14.1 & 16.9 & 20.2 & 24\\
+largest $t$ & 14 & 16 & 17 & 18 & 15 & 17 & 19 & 20 & 22 & 24\\
+$\lfloor 2n-\sqrt{12n-3}+1\rfloor$ & 14 & 16 & 17 & 19 & 16 & 17 & 19 & 20 & 22 & 24\\
+\bottomrule
+\end{tabular}}
+\smallskip
+\noindent So near the top, girth $3$ does come with many triangles: every set of girth $3$ with $g(d)-1$ points has
+at least $12$ triangles for $d=7$ and at least $18$ for $d=8$.
+\end{observation}
+
+\begin{observation}[Colourings and independent sets]
+For every set with $n\ge2d$ in the classified cells, $G$ is $3$-colourable. For the largest sets
+$\alpha(G)$ is far below $g(d-1)$: it is $7$ for $H_2$ and for both $16$-point $7$-distance sets, and $4$ for the
+$12$-point $5$-distance set. All sets with $g(d)$ points for $d=5,7,8$ have a $2$-connected $G$ with smallest degree
+$2$ or $3$.
+\end{observation}
+
+\subsection{Nothing about cycles is forced by $n\ge 2d+2$, or by $n\ge Cd$}
+
+\begin{theorem}\label{thm:zoo}
+Each of the following occurs for a set with $n\ge 2d+2$, and for every constant $C$ it occurs for sets with
+$n\ge Cd$.
+\begin{enumerate}
+\item Girth $4$, with about $n$ $4$-cycles, all squares: discs of the square lattice ($n=112$, $d=55$, $89$ squares).
+\item Girth $4$, with about $n$ $4$-cycles and no square: discs of the rhombic lattice with Gram form
+$2x^2+xy+2y^2$, whose rhombi have the angle $\arccos\frac14\approx75.5^\circ$ ($n=931$, $d=463$, $862$ rhombi).
+\item Girth $5$: pentagonal sets (Proposition~\ref{prop:penta}; $n=595{,}921$, $d\le297{,}349$).
+\item Girth $6$ and all degrees at most $3$, inside the triangular lattice: honeycomb discs, the lattice points
+$a+b\omega$ with $a-b\not\equiv0 \pmod 3$ ($n=138$, $d=68$).
+\item Girth $3$ with only $6$ triangles: the same honeycomb disc with the centre of one hexagon added
+($n=139$, $d=68$).
+\item No cycle, $G$ a union of paths: discs of the ring of integers of $\mathbb{Q}(\sqrt{-7})$, with Gram form
+$x^2+xy+2y^2$ ($n=859$, $d=428$).
+\item $G$ a matching, with most points isolated: pentagonal sets (Proposition~\ref{prop:penta};
+$n=595{,}351$, $d\le297{,}037$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The sets in parentheses are computed in exact integer arithmetic by \gh{lattices.py}{lattices.py} (items 1, 2, 4,
+5, 6; each is the smallest disc found with $n\ge2d+2$), and by \gh{pentagonal.py}{pentagonal.py} with
+\gh{pentagonal.c}{pentagonal.c} (items 3 and 7). There the values $|v|^2\in\Z[\varphi]$ are exact pairs of integers,
+the window is tested in floating point with a margin that no point comes near, and $d$ is bounded by the number of
+values $|v|^2$ over the vectors $v$ of the doubled window. For $n\ge Cd$: a disc of radius $r$ in a lattice with a positive definite
+integral Gram form $f$ has about $\pi r^2/\mathrm{covol}$ points, and its squared distances are values of $f$ up to
+$4r^2$, of which there are $O(r^2/\sqrt{\log r})$ by Bernays's theorem \cite{Bernays}. The same holds for a periodic
+subset of the lattice, such as the honeycomb. For pentagonal sets $d=(c_K+o(1))\,n/\sqrt{\log n}$ with
+$c_K=1.8085\ldots$ by the count of distances of model sets of CM fields \cite[Section 4]{AR3}; the computed sets have
+$d\sqrt{\log n}/n\le1.82$. The shape of $G$ does not change with the radius: in a lattice the edges are the pairs
+differing by a shortest lattice vector, and for pentagonal sets it is Proposition~\ref{prop:penta}.
+\end{proof}
+
+So the answer to ``can girth $5$ or more be excluded?'' is no, as long as only $n\ge Cd$ is assumed, and even inside
+the triangular lattice. Item 5 shows that girth $3$ alone does not give many triangles, and item 2 that girth $4$
+gives many $4$-cycles in the lattice examples, but not squares.
+
+\begin{proposition}[Pentagonal sets]\label{prop:penta}
+Let $\zeta=e^{2\pi i/5}$, $\varphi=\frac{1+\sqrt5}2$, and let $v\mapsto v^*$ be the automorphism $\zeta\mapsto\zeta^2$
+of $\mathbb{Q}(\zeta)$. For $P,Q>0$ put
+\[
+  X=\{v\in\Z[\zeta]:\ |v|^2\le P,\ |v^*|^2\le Q\},\qquad R=\sqrt Q ,
+\]
+where $2R$ is not a power of $\varphi$, and let $s=\varphi^k$ be the largest power of $\varphi$ with $s<2R$. Suppose that two points of $X$ differ by
+$\varphi^{-k}$ times a root of unity, which holds when $P$ is large. Then:
+\begin{enumerate}
+\item The smallest distance of $X$ is $\varphi^{-k}$, and the edges of $G$ are the pairs that differ by
+$\pm\zeta^j\varphi^{-k}$.
+\item $G$ has no $3$-cycle and no $4$-cycle, and every degree is at most $3$.
+\item If $s>2\cos18^\circ\cdot R=1.902\ldots R$, every degree is at most $1$: $G$ is a matching.
+\item If $s<1.902\,R$ and $P$ is large, $G$ has $5$-cycles, so its girth is $5$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The map $v\mapsto v^*$ is injective on $X$ and sends $X$ into the disc of radius $R$. For $v\in\Z[\zeta]$,
+$v\ne0$, the norm $N(v)=(|v|\,|v^*|)^2$ is a positive integer. The units of $\Z[\zeta]$ are the numbers
+$\pm\zeta^j\varphi^m$, and a non-unit has $N(v)\ge5$, because the norm of a prime ideal is $5$, or a prime
+$p\equiv1 \pmod 5$, or at least $16$.
+
+(1) Let $v=x-y\ne0$ with $x,y\in X$, so $|v^*|\le 2R$. If $v=\pm\zeta^j\varphi^m$, then $|v^*|=\varphi^{-m}\le2R$
+gives $\varphi^{-m}\le s$ and $|v|=\varphi^m\ge\varphi^{-k}$. If $v$ is not a unit, then
+$|v|\ge\sqrt5/(2R)>\sqrt5/(\varphi s)>\varphi^{-k}$, since $2R\le\varphi s$ by the choice of $s$. By the assumption
+the value $\varphi^{-k}$ occurs.
+
+(2) and (3). By (1), two adjacent points $x,y$ have $|x^*-y^*|=s$, and the direction of $x^*-y^*$ is one of ten
+directions, $36^\circ$ apart. A $3$-cycle would give three such vectors of equal length with sum $0$, pairwise at
+$120^\circ$, which is not a multiple of $36^\circ$. A $4$-cycle would give a rhombus of side $s$ in the disc of radius
+$R$ (as in Lemma~\ref{lem:faces}(1)) with an angle of $36^\circ$ or $72^\circ$; its long diagonal is at least
+$2s\cos36^\circ=\varphi s>2R$, which does not fit in the disc. Let $y,z$ be two neighbours of $x$. The triangle
+$x^*y^*z^*$ has two sides $s$ and the angle $\alpha\in\{36^\circ,72^\circ,108^\circ,144^\circ\}$ at $x^*$; the angle
+$180^\circ$ is excluded since $2s>2R$. It lies in a disc of radius $R$. For $\alpha\ge108^\circ$ this needs
+$s\sin54^\circ\le R$, which is false since $s>2R/\varphi$. For $\alpha=72^\circ$ it needs the circumradius
+$s/\varphi\le R$, and for $\alpha=36^\circ$ the circumradius $s/(2\cos18^\circ)\le R$. So the neighbours of $x$ lie in
+directions pairwise $36^\circ$ or $72^\circ$ apart, at most $3$ of them, and there is at most $1$ if $s>2\cos18^\circ R$.
+
+(4) The points $p,\ p+u,\ p+u+u\zeta,\dots$ with $u=\varphi^{-k}$ form a regular pentagon of side $\varphi^{-k}$, and
+their images under ${}^*$ form a pentagram of side $s$, with circumradius $s/(2\cos18^\circ)<R$. The pentagram lies in
+the open disc of radius $R$ for all $p^*$ in a nonempty open set $U$. The image of $\Z[\zeta]$ under ${}^*$ is dense
+in the plane, so some $p\in\Z[\zeta]$ has $p^*\in U$, and the five points lie in $X$ once $P$ is large enough.
+\end{proof}
+
+The program \gh{pentagonal.py}{pentagonal.py} confirms (1) to (4) on sets with $1{,}000$ to $3{,}000$ points by
+direct computation, and lists an explicit $5$-cycle and an explicit edge in the two large sets of
+Theorem~\ref{thm:zoo}. The pentagonal sets have about $0.39\,g(d)$ points, the ratio of the constants
+$0.7045$ and $1.8085$.
+
+\subsection{Inside the triangular lattice}
+
+\begin{proposition}\label{prop:lattice}
+Let $X$ be a subset of the triangular lattice $\Z[\omega]$ whose smallest distance is $1$. Then:
+\begin{enumerate}
+\item $G$ has girth $3$, or girth at least $6$, or no cycle. Girth $4$ and $5$ do not occur.
+\item $G$ is $3$-colourable, so $\alpha(G)\ge n/3$.
+\item If $G$ has no triangle, then every disc contains at most two thirds of its lattice points in $X$, up to a
+boundary term: $X$ misses a vertex of each of the $2N-O(\sqrt N)$ unit triangles of a disc with $N$ lattice points,
+and each point lies in $6$ triangles.
+\item If $X$ contains all but $\eta N$ of the $N$ lattice points of a disc, then $G$ has at least
+$(2-6\eta)N-O(\sqrt N)$ triangles and at least $(3-6\eta)N-O(\sqrt N)$ edges.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Suppose $G$ has no triangle and let $x_1,\dots,x_m$ be a cycle, with steps $e_i=x_{i+1}-x_i$, which are sixth
+roots of unity. If $e_{i+1}=e_i\,\omega^{\pm2}$, then $x_{i+2}-x_i=e_i+e_{i+1}$ has length $1$ and $x_ix_{i+1}x_{i+2}$
+is a triangle. Also $e_{i+1}\ne-e_i$. So the polygon turns by $0$ or $\pm60^\circ$ at each vertex. It is a simple
+polygon by Lemma~\ref{lem:faces}(2), so its total turning is $\pm360^\circ$, and $m\ge6$. (2) Colour $a+b\omega$ by
+$a-b$ modulo $3$; neighbours get different colours. (3) and (4) are counts: a missing point destroys at most $6$
+triangles and $6$ edges.
+\end{proof}
+
+The honeycomb shows that girth $6$ occurs and that two thirds is sharp in (3). The same proof in the square lattice
+gives girth $4$ or at least $8$. If the smallest distance of $X\subset\Z[\omega]$ is not $1$ but $\sqrt m$, and $m$ is
+the norm of $12$ or more lattice vectors (as $m=7$), rhombi without a chord can occur, for instance with sides
+$\sqrt7$ and diagonals $\sqrt{12}$ and $4$.
+
+\subsection{Close to the maximum}
+
+Write $n=\vartheta\,g(d)$. The lattice examples have, for large $d$, at most these proportions:
+square-lattice discs $\vartheta\le c_\triangle/c_\square+o(1)=0.724\ldots$, honeycomb discs $\vartheta\le\frac23+o(1)$,
+pentagonal sets $\vartheta\le0.39+o(1)$, by the asymptotic counts of their distances \cite{AR3}. These are upper bounds because $g(d)\ge(1/c_\triangle-o(1))\,d\sqrt{\log d}$
+holds unconditionally; they are equalities conditionally on Goel's theorem \cite{AR3}. On that hypothesis, every
+set with $\vartheta>c_\triangle/c_\square$ and $d$ large is similar to a subset of the triangular lattice
+\cite[Corollary E]{AR3}. This suggests:
+
+\begin{conjecture}\label{conj:girth}
+For every $\vartheta>c_\triangle/c_\square=0.724\ldots$ there are $d_0$ and $c>0$ such that every planar set with
+$d\ge d_0$ distances and $n\ge\vartheta\,g(d)$ points has a graph $G$ of girth $3$ with at least $c\,n$ triangles; and
+$c$ can be taken to tend to $2$ as $\vartheta\to1$.
+\end{conjecture}
+
+The square lattice shows that the threshold cannot be lower (conditionally, as explained). The data for $d=7$ and
+$d=8$ cannot test the threshold: regular polygons are triangle-free with $2d+1$ points, and $(2d+1)/g(d)$ is $0.94$
+and $0.89$ there. Polygons stop mattering for large $d$, since $g(d)/d\to\infty$.
+
+What is missing for a proof, even granting that $X$ lies in the triangular lattice, is that $X$ is \emph{filled}:
+that the smallest distance of $X$ is the unit of a lattice in which $X$ has density close to $1$ in a disc. Then
+Proposition~\ref{prop:lattice}(4) gives the triangles. The known results do not give this. The lower bound for dense
+subsets of a lattice disc \cite[Theorem A]{AR3} has the same constant for every density, and the honeycomb has
+density $\frac23$ and loses exactly the factor $\frac32$. So the right statement is a stability one:
+
+\begin{quote}
+\emph{Question.} Let $S$ be a subset of the triangular lattice with
+$D(S)\le(1+\eta)\,c_\triangle\,|S|/\sqrt{\log|S|}$ and $|S|$ large. Is there a lattice $\Lambda'$ similar to
+$\Z[\omega]$ and a disc $B$ such that $S\subset\Lambda'\cap B$ and $|S|\ge(1-\eta')\,|\Lambda'\cap B|$, with
+$\eta'\to0$ as $\eta\to0$?
+\end{quote}
+
+A positive answer, with Corollary E of \cite{AR3}, would prove Conjecture~\ref{conj:girth} for $\vartheta$ close
+to $1$, conditionally on Goel's theorem, and would show that near-extremal sets have a connected $G$ up to
+$o(n)$ points, about $3n$ edges and about $2n$ triangles.
+
 \section{Assessment and questions}
 
 \begin{enumerate}
@@ -246,6 +488,9 @@ $d$.
 \item \emph{Question.} Is there $c>0$ such that every set with $d$ distances and $n\ge g(d)-c$ points has
 $e(G)\ge h(n)-O(1)$? Observation~\ref{obs:edges} suggests that few distances and many shortest edges go together near
 the top.
+\item \emph{Cycles.} Under $n\ge Cd$ alone no girth, no number of triangles and no connectivity is forced
+(Theorem~\ref{thm:zoo}). Structure can only come from being close to $g(d)$: Conjecture~\ref{conj:girth} and the
+stability question after it.
 \item \emph{For the rigidity program} (sets with $n\ge2d+1$ points): Proposition~\ref{prop:rigid} applies to any one
 class, not only the shortest. Near the top a single class often has $2n-3$ independent edges. A natural next
 experiment is to ask, in each rigid set with $n\ge2d+1$, whether some class or the union of two classes with a fixed
@@ -255,8 +500,12 @@ ratio is already rigid.
 \begin{thebibliography}{99}
 \bibitem{Altman} E.~Altman, On a problem of P.~Erd\H{o}s, \emph{Amer. Math. Monthly} 70 (1963), 148--157.
 \bibitem{AR} L.~Asimow and B.~Roth, The rigidity of graphs, \emph{Trans. Amer. Math. Soc.} 245 (1978), 279--289.
+\bibitem{Bernays} P.~Bernays, \emph{\"Uber die Darstellung von positiven, ganzen Zahlen durch die primitiven,
+bin\"aren quadratischen Formen einer nicht-quadratischen Diskriminante}, Dissertation, G\"ottingen, 1912.
 \bibitem{Csizmadia} G.~Csizmadia, On the independence number of minimum distance graphs,
 \emph{Discrete Comput. Geom.} 20 (1998), 179--187.
+\bibitem{Eppstein} D.~Eppstein, Edge bounds and degeneracy of triangle-free penny graphs and squaregraphs,
+\emph{J. Graph Algorithms Appl.} 22 (2018), 483--499.
 \bibitem{EF} P.~Erd\H{o}s and P.~Fishburn, Maximum planar sets that determine $k$ distances,
 \emph{Discrete Math.} 160 (1996), 115--125.
 \bibitem{Harborth} H.~Harborth, L\"osung zu Problem 664A, \emph{Elem. Math.} 29 (1974), 14--15.
