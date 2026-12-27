@@ -1370,6 +1370,17 @@ lattice part beyond the count of runs; it applies to hexagons as well as discs. 
 because Theorem~\ref{thm:planar} allows $\varepsilon n$ holes and so does not bound the number of runs below
 $n^{1-\delta}$.
 
+The bound $r_u$ of Lemma~\ref{lem:neighbour} is far from the truth for the sets we can compute. For the sets
+of Table~\ref{tab:best} below ($5$ to $14$ runs) the cheapest lattice point to add creates between $1$ and $4$
+new distances; for the hexagons $H_k$, $k=2,4,6,8,10,14,18$, it creates $2,3,3,4,4,6,7$ (with $2k+1$ runs), and
+for lattice discs with $91$ to $2263$ points it creates $1$ or $2$ (with up to $57$ runs)
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/cheapest_addition.py}{\texttt{cheapest\_addition.py}}).
+So a disc can always be enlarged at a bounded cost, as far as we computed, and a hexagon cannot: one more sign
+that the hexagons are the right shape only for small sizes. We also tried the exchange of
+Proposition~\ref{prop:cheap} on every set of Table~\ref{tab:best}: remove up to $3$ points that carry a private
+distance and add one point more than were removed. It never succeeds, as it must not if the table is right
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/local_search.py}{\texttt{local\_search.py}}).
+
 \subsection{The best lattice sets with up to 48 distances}\label{sec:best}
 
 What do the largest sets look like at sizes we can compute? For a set $\mathcal N$ of $d$ Loeschian numbers, the largest

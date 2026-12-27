@@ -1,0 +1,46 @@
+d= 3 n=  7 |D|= 3 runs=[3, 3, 3] cheapest additions=[1, 1, 1] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d= 4 n=  9 |D|= 4 runs=[4, 4, 4] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=4 inequality violations=0 improvement=none
+d= 5 n= 12 |D|= 5 runs=[4, 4, 4] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d= 6 n= 13 |D|= 6 runs=[5, 5, 5] cheapest additions=[1, 1, 1] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d= 7 n= 16 |D|= 7 runs=[5, 5, 5] cheapest additions=[1, 1, 1] min occurrences=4 carriers tested=1 inequality violations=0 improvement=none
+d= 8 n= 19 |D|= 8 runs=[5, 5, 5] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d= 9 n= 21 |D|= 9 runs=[6, 6, 6] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=10 n= 24 |D|=10 runs=[6, 6, 6] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=11 n= 27 |D|=11 runs=[6, 6, 6] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=12 n= 27 |D|=11 runs=[6, 6, 6] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=13 n= 31 |D|=13 runs=[7, 7, 7] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=14 n= 34 |D|=14 runs=[7, 7, 7] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=15 n= 37 |D|=15 runs=[7, 7, 7] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=16 n= 37 |D|=15 runs=[7, 7, 7] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=17 n= 42 |D|=17 runs=[8, 8, 8] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=18 n= 45 |D|=18 runs=[8, 8, 8] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=19 n= 48 |D|=19 runs=[8, 8, 8] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=20 n= 49 |D|=20 runs=[9, 9, 9] cheapest additions=[1, 1, 1] min occurrences=4 carriers tested=0 inequality violations=0 improvement=none
+d=21 n= 55 |D|=21 runs=[9, 9, 9] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=22 n= 58 |D|=22 runs=[9, 9, 9] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=23 n= 61 |D|=23 runs=[9, 9, 9] cheapest additions=[3, 3, 3] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=24 n= 63 |D|=24 runs=[10, 10, 10] cheapest additions=[1, 2, 2] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=25 n= 64 |D|=25 runs=[11, 11, 11] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=26 n= 69 |D|=26 runs=[10, 10, 10] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=27 n= 72 |D|=27 runs=[10, 10, 10] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=28 n= 75 |D|=28 runs=[10, 10, 10] cheapest additions=[3, 3, 3] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=29 n= 75 |D|=28 runs=[10, 10, 10] cheapest additions=[3, 3, 3] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=30 n= 79 |D|=30 runs=[11, 11, 11] cheapest additions=[1, 1, 2] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=31 n= 81 |D|=31 runs=[12, 12, 12] cheapest additions=[2, 2, 2] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=32 n= 85 |D|=32 runs=[11, 11, 11] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=33 n= 88 |D|=33 runs=[11, 11, 11] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=34 n= 91 |D|=34 runs=[11, 11, 11] cheapest additions=[2, 2, 2] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=35 n= 96 |D|=35 runs=[12, 12, 12] cheapest additions=[2, 2, 2] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=36 n= 96 |D|=36 runs=[12, 12, 12] cheapest additions=[1, 1, 1] min occurrences=2 carriers tested=4 inequality violations=0 improvement=none
+d=37 n=102 |D|=37 runs=[12, 12, 12] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=38 n=105 |D|=38 runs=[12, 12, 12] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=39 n=108 |D|=39 runs=[12, 12, 12] cheapest additions=[4, 4, 4] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=40 n=109 |D|=40 runs=[13, 13, 13] cheapest additions=[2, 2, 2] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=41 n=111 |D|=41 runs=[14, 14, 14] cheapest additions=[2, 2, 2] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=42 n=115 |D|=42 runs=[13, 13, 13] cheapest additions=[2, 2, 2] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=43 n=115 |D|=43 runs=[13, 13, 13] cheapest additions=[1, 1, 1] min occurrences=2 carriers tested=4 inequality violations=0 improvement=none
+d=44 n=121 |D|=44 runs=[13, 13, 13] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
+d=45 n=124 |D|=45 runs=[13, 13, 13] cheapest additions=[1, 1, 1] min occurrences=6 carriers tested=1 inequality violations=0 improvement=none
+d=46 n=127 |D|=46 runs=[13, 13, 13] cheapest additions=[3, 3, 3] min occurrences=3 carriers tested=8 inequality violations=0 improvement=none
+d=47 n=129 |D|=47 runs=[14, 14, 14] cheapest additions=[1, 1, 1] min occurrences=9 carriers tested=0 inequality violations=0 improvement=none
+d=48 n=135 |D|=48 runs=[14, 14, 14] cheapest additions=[2, 2, 2] min occurrences=6 carriers tested=0 inequality violations=0 improvement=none
