@@ -35,6 +35,7 @@ the fewest distances then never attain Harborth's bound.
 | `stray.py` | Theorem 19: exact n and number of distances of a lattice disc with one stray point, with thresholds on the circles; output `stray.log` (about 1 minute) |
 | `kneser_split.py` | Observation 34: can a set of residue classes modulo a split prime q = 7, 13, 19 save distances cheaply? Exact clique search; output `kneser_split.log` (about 10 minutes) |
 | `split_level_q.py` | finite check for the proposition on split primes at level q (Proposition 35): the two eigenvalue bounds for the split primes 19 ≤ q < 20000; output `split_level_q.log` (seconds) |
+| `split_level_49.py` | search (simulated annealing) for cheap savings among the 343 classes modulo p²·p̄ for q = 7, the first level not covered by Proposition 35; none found; output `split_level_49.log` (2 minutes) |
 | `lattice_best.py` | Table 2: the largest subsets of the triangular lattice with d distances in an exact search over families of norms, and their graphs; `python3 lattice_best.py DMAX 4 12 > lattice_best.log` (DMAX = 48: about 15 minutes), sets in `lattice_best.json` |
 | `lattice_all.py` | all the largest sets of that search for d ≤ 32, up to symmetry: how many, filled or not, connected or not; output `lattice_all.log` (about 2 minutes; reads `lattice_best.json`) |
 | `local_search.py` | exchange test on the sets of `lattice_best.json`: remove up to 3 points that carry a private distance, add one more than were removed; also the cheapest single addition and the runs of each set; output `local_search.log` (under a minute) |
