@@ -26,7 +26,7 @@
 
 \title{The graph of shortest distances of planar sets with few distances}
 \author{Alon Amit and Claude (Anthropic)}
-\date{27 December 2026, seventh version \quad (working note, not refereed)}
+\date{27 December 2026, eighth version \quad (working note, not refereed)}
 
 \begin{document}
 \maketitle
@@ -62,6 +62,10 @@ in that direction, an extremal set with a regular lattice part has no point off 
 $n^{1/2-\delta}$ of them. For the density conjecture we prove the gap at the split primes at level $q$, with
 Weil's bound for Kloosterman sums, and for dense sets of classes modulo any integer, with Kneser's theorem; so the
 conjecture holds for periodic sets whose period is a split prime or has no split prime factor.
+Section~\ref{sec:classes} asks how few distance classes make a rigid set rigid. In the table the two shortest
+classes determine every rigid set with $n\ge2d+1$ points, and each of these sets is one patch of triangles of its
+two shortest distances; we prove that such a patch leaves only the ratio of the two distances free. For large $d$
+no fixed number of shortest classes suffices.
 \end{abstract}
 
 \section{Definitions and what is known}
@@ -2000,7 +2004,13 @@ distances always a triangulation of a disc, and is the set filled whenever the m
 \item \emph{For the rigidity program} (sets with $n\ge2d+1$ points): Proposition~\ref{prop:rigid} applies to any one
 class, not only the shortest. Near the top a single class often has $2n-3$ independent edges. Section~\ref{sec:classes} asks how few
 classes determine a rigid set: in the table the two shortest classes determine every rigid set with $n\ge2d+1$
-points, and the shortest class alone every one with $n\ge2d+2$ (Observation~\ref{obs:classes}).
+points, and the shortest class alone every one with $n\ge2d+2$ (Observation~\ref{obs:classes}). There is a
+reason one can read off: each of these sets is one patch of triangles of its two shortest distances
+(Observation~\ref{obs:patch2}), such a patch leaves only the ratio of the two distances free
+(Proposition~\ref{prop:patch2}), and a rhombus or a closing polygon fixes the ratio. Neither step holds for all
+sets with $n\ge2d+1$, and no fixed number of shortest classes suffices for large $d$
+(Proposition~\ref{prop:nok}). \emph{Question:} for small $d$, is every rigid
+set with $n\ge2d+1$ points one patch of its two shortest distances? A proof for $d=9$ would be a first test.
 \end{enumerate}
 
 \begin{thebibliography}{99}
