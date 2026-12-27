@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\gh}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/#1}{\texttt{#2}}}
+
+\title{What each point sees: distance profiles of planar sets with few distances}
+\author{Working note, 27 December 2026 (Alon Amit and Claude), not refereed}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every point $p$ of a finite planar set $X$ carries its \emph{profile}: for each distance $r$ of $X$, the number
+$m_p(r)$ of points of $X$ at distance $r$ from $p$. We look at the profiles of the sets in the Fixed Distances
+table ($d\le 8$), of the largest subsets of the triangular lattice with up to 48 distances, and of lattice discs with up
+to 10{,}891 points. In lattice discs a profile is an arithmetic function cut off by geometry: it equals $r(N)$, the
+number of Eisenstein integers of norm $N$, up to the distance from $p$ to the rim, and a truncated copy of it beyond.
+So profiles are never unimodal, every point's profile starts with the same sequence $6,6,6,12,6,\dots$, and two points
+have the same profile only when a symmetry of the disc swaps them. A point at distance $\rho R$ from the centre sees
+between $(s^*(\rho)/2)^2$ and $((1+\rho)/2)^2$ of all distances (proved, $s^*$ explicit), the centre exactly a quarter
+of them; the data follow the upper curve. Profiles are far from flat: the Cauchy--Schwarz bound behind every
+counting argument is off by a factor of order $\sqrt{\log n}$. Sets with fewer than $n/10$ distances need about
+$10^{22}$ points. The last section says what this suggests for the Erd\H{o}s--Fishburn problem.
+\end{abstract}
+
+\section{Profiles}
+
+Let $X$ be a set of $n$ points in the plane with distances $r_1<\dots<r_d$. For $p\in X$ and a distance $r$ let
+\[ m_p(r)=\#\{q\in X:\ |p-q|=r\},\qquad d_p=\#\{k:\ m_p(r_k)>0\}. \]
+The \emph{profile} of $p$ is the vector $m_p=(m_p(r_1),\dots,m_p(r_d))$; listing the $n-1$ distances from $p$ in
+increasing order gives the same information. Three facts are immediate:
+\begin{itemize}
+\item $\sum_k m_p(r_k)=n-1$ and $d_p\le d$; so some distance occurs at least $(n-1)/d_p\ge (n-1)/d$ times from $p$.
+\item $m_p(r)$ is the degree of $p$ in the graph $G_r$ of pairs at distance $r$. The profile matrix
+$(m_p(r_k))_{p,k}$ has the degree sequences of $G_{r_1},\dots,G_{r_d}$ as its columns; the first column is the
+graph of shortest distances studied in the companion note \cite{SD}.
+\item $\sum_p\sum_k m_p(r_k)^2=n(n-1)+I(X)$, where $I(X)$ counts triples $(p,q,q')$, $q\neq q'$, with
+$|pq|=|pq'|$ (isosceles triangles with a marked apex). By Cauchy--Schwarz, $\sum_k m_p(r_k)^2\ge (n-1)^2/d_p$, with
+equality only for a flat profile.
+\end{itemize}
+
+\section{How large is ``fewer than $n/10$ distances''?}
+
+Write $\Lambda=\Z[\omega]$, $\omega=e^{i\pi/3}$, $N(a+b\omega)=a^2+ab+b^2$, and let $L(x)$ be the number of
+Loeschian numbers $1\le N\le x$ (the norms of $\Lambda$). Then $L(x)\sim b\,x/\sqrt{\log x}$ with
+$b=0.638909\ldots$, the analogue of the Landau--Ramanujan constant. The disc $X_R=\{z\in\Lambda:|z|\le R\}$ has
+$n=\frac{2\pi}{\sqrt3}R^2+O(R)$ points, and its number of distances is $d=L(4R^2)(1+o(1))$: no norm above $4R^2$
+occurs, and every Loeschian $N\le(2R-2)^2$ does, because for $|z|\le 2R-2$ the discs $|x|\le R$ and $|x-z|\le R$ share
+a disc of radius $1$, which contains a point of $\Lambda$. Hence
+\[ \frac dn\sim\frac{4b}{2\pi/\sqrt3}\cdot\frac{1}{\sqrt{\log n}}\approx\frac{0.70}{\sqrt{\log n}}\to0, \]
+so sets with fewer than $n/10$ distances exist for every large $n$ (take subsets of discs). But the decay is very slow.
+Exact counts (\gh{distance-profiles/disc_ratio.py}{disc\_ratio.py}, output
+\gh{distance-profiles/disc_ratio.log}{disc\_ratio.log}):
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n\approx$ & 363 & 3{,}628 & 36{,}276 & $3.6\cdot10^6$ & $3.6\cdot10^8$\\
+$L(4R^2)/n$ & 0.336 & 0.271 & 0.233 & 0.189 & 0.164\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A fit with the next term, $L(x)=b\,x(\log x)^{-1/2}(1+c/\log x)$, $c\approx0.67$, puts $d/n=1/10$ at
+$\log(4R^2)\approx51$, that is at about $10^{22}$ points (the leading term alone says $3\cdot10^{21}$). No construction
+with fewer distances than lattice discs is known. So every set we can compute has $d/n$ between about $0.15$ and
+$0.5$, and the table's sets ($d\le8$) have $d/n\ge 0.4$.
+
+\section{Lattice discs: arithmetic times geometry}
+
+Let $r(N)=\#\{z\in\Lambda: N(z)=N\}=6\sum_{e\mid N}\chi_{-3}(e)$, and for $p\in X_R$ write $m_p(N)$ for the number
+of points of $X_R$ at squared distance $N$ from $p$.
+
+\begin{proposition}[Universal prefix]\label{prop:prefix}
+For $p\in X_R$: $m_p(N)=r(N)$ for every $N\le(R-|p|)^2$, and $m_p(N)=0$ for $N>(R+|p|)^2$. In between, $m_p(N)$ is the
+number of the $r(N)$ points $p+z$, $N(z)=N$, that lie in the disc.
+\end{proposition}
+
+\begin{proof}
+The circle $|x-p|^2=N$ lies inside the disc when $\sqrt N\le R-|p|$ and outside it when $\sqrt N>R+|p|$, and its
+lattice points are the $p+z$ with $N(z)=N$.
+\end{proof}
+
+So all profiles begin with the same sequence $r(1),r(3),r(4),r(7),r(9),r(12),r(13),\dots=6,6,6,12,6,6,12,\dots$,
+as far as the distance from $p$ to the rim allows, and differ only in the tail. Figure~\ref{fig:profiles} shows three
+profiles of the disc with 3{,}643 points.
+
+\begin{corollary}[Not unimodal]
+If $R-|p|\ge3$, the profile of $p$ is not unimodal as a function of the distance, even after deleting its zero
+entries: it reads $6,12,6$ at $N=4,7,9$.
+\end{corollary}
+
+In the data no profile of a disc with $R^2\ge13$ is unimodal, not even near the rim (Table~\ref{tab:discs}). What
+\emph{is} unimodal is the profile smoothed over distances: the average of $r(N)$ times the fraction of the circle
+inside the disc (the orange curves of Figure~\ref{fig:profiles}). It rises slowly, because the average of $r(N)$
+over Loeschian $N\le x$ grows like $\sqrt{\log x}$, and then falls to $0$ at $R+|p|$.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.92\textwidth]{fig-profiles.png}
+\caption{Profiles of three points of the disc $|z|^2\le1000$ (\gh{distance-profiles/figures.py}{figures.py}). The
+centre's profile is exactly $r(N)$ for $N\le1000$, all multiples of 6.}\label{fig:profiles}
+\end{figure}
+
+\begin{proposition}[How many distances a point sees]\label{prop:seen}
+Let $s^*(\rho)=\tfrac12\bigl(\sqrt3\,\rho+\sqrt{4-\rho^2}\bigr)$, so $s^*(0)=1$ and $s^*(1)=\sqrt3$. As $R\to\infty$,
+uniformly in $p\in X_R$ with $\rho=|p|/R$,
+\[ \Bigl(\frac{s^*(\rho)}2\Bigr)^2-o(1)\ \le\ \frac{d_p}{d}\ \le\ \Bigl(\frac{1+\rho}2\Bigr)^2+o(1). \]
+In particular every point sees at least $(\frac14-o(1))d$ distances, the centre sees $(\frac14+o(1))d$, and every point
+with $|p|\ge R-1$ sees at least $(\frac34-o(1))d$.
+\end{proposition}
+
+\begin{proof}
+Upper bound: by Proposition~\ref{prop:prefix} the squared distances seen from $p$ are Loeschian numbers at most
+$(1+\rho)^2R^2$, so $d_p\le L((1+\rho)^2R^2)$; and $d=L(4R^2)(1+o(1))$ by Section~2. Since $L$ is regularly varying of
+index 1, $L(cx)/L(x)\to c$ uniformly for $c$ in compact subsets of $(0,\infty)$.
+
+Lower bound: let $N$ be Loeschian with $\sqrt N\le s^*(\rho)R$. Put $p$ on the positive real axis at distance $a=\rho R$
+from $0$ and $s=\sqrt N$. The point $p+se^{i\varphi}$ lies in the disc if and only if $a^2+s^2+2as\cos\varphi\le R^2$,
+i.e.\ $\cos\varphi\le c:=(R^2-a^2-s^2)/(2as)$; this is a closed arc of the circle of angular width
+$2\pi-2\arccos c$ (the whole circle if $c\ge1$). The width is at least $\pi/3$ if and only if $c\ge-\sqrt3/2$, i.e.\
+$s^2-\sqrt3\,as-(R^2-a^2)\le0$, i.e.\ $s\le s^*(\rho)R$. The points $p+z$ with $N(z)=N$ form whole orbits of the
+rotation by $\pi/3$ about $p$ (multiplication of $z$ by the unit $\omega$), so a closed arc of width $\pi/3$ contains
+one of them. Hence every such $N$ is seen from $p$, $d_p\ge L(s^*(\rho)^2R^2)$, and the lower bound follows as before.
+\end{proof}
+
+\begin{remark}\label{rem:equi}
+The upper bound is the truth if, for almost all Loeschian $N$, the Eisenstein integers of norm $N$ are equidistributed
+in angle as $r(N)\to\infty$; for Gaussian integers this is the theorem of K\'atai and K\"ornyei \cite{KK} and of
+Erd\H{o}s and Hall \cite{EH}, and their proof should carry over, but we have not checked it. The data agree
+(Figure~\ref{fig:seen}): on the disc with 10{,}891 points, $|d_p/d-((1+\rho)/2)^2|$ averages $0.015$, and the remaining
+gap is the slowly varying factor $\sqrt{\log 4R^2/\log((1+\rho)^2R^2)}$. Averaged over the disc,
+$((1+\rho)/2)^2$ gives $\int_0^1((1+\rho)/2)^2\,2\rho\,d\rho=17/24=0.708$; the data give $0.709$ at 10{,}891 points.
+(The proved lower bound averages $0.578$.)
+\end{remark}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.66\textwidth]{fig-seen.png}
+\caption{Share of the distances seen from each point of the disc $|z|^2\le3000$ (10{,}891 points, 2{,}718 distances),
+against Proposition~\ref{prop:seen}.}\label{fig:seen}
+\end{figure}
+
+\begin{proposition}[Profiles are concentrated]\label{prop:conc}
+For every $\varepsilon>0$ there is $c_\varepsilon>0$ such that every point $p$ of $X_R$ with $|p|\le(1-\varepsilon)R$
+satisfies
+\[ \sum_N m_p(N)^2\ \ge\ c_\varepsilon\sqrt{\log n}\cdot\frac{(n-1)^2}{d_p}, \]
+i.e.\ the Cauchy--Schwarz bound is off by a factor of order $\sqrt{\log n}$; for the centre the ratio is of exact order
+$\sqrt{\log n}$. Consequently $I(X_R)\asymp n^2\log n$, against $n^3/d\asymp n^2\sqrt{\log n}$ from Cauchy--Schwarz.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:prefix}, $\sum_N m_p(N)^2\ge\sum_{N\le\varepsilon^2R^2}r(N)^2$. The Dirichlet series of
+$r(N)^2/36=(1*\chi_{-3})(N)^2$ has Euler factors $1+4p^{-s}+\dots$ at the primes $p\equiv1\bmod 3$ and
+$1+p^{-2s}+\dots$ at $p\equiv2\bmod3$, so it equals $\zeta(s)^2L(s,\chi_{-3})^2H(s)$ with $H$ holomorphic and nonzero
+near $s=1$. It has a double pole at $s=1$, and $\sum_{N\le x}r(N)^2\sim Ax\log x$ with $A>0$. So
+$\sum_N m_p(N)^2\gg\varepsilon^2R^2\log R$. On the other side, Proposition~\ref{prop:prefix} also gives
+$d_p\ge L(\varepsilon^2R^2)\gg\varepsilon^2R^2/\sqrt{\log R}$, so $(n-1)^2/d_p\ll\varepsilon^{-2}R^2\sqrt{\log R}$.
+Dividing gives the claim with $c_\varepsilon\asymp\varepsilon^4$. For the centre, $\sum_N m_0(N)^2=\sum_{N\le R^2}r(N)^2
+\sim AR^2\log R^2$ and $d_0=L(R^2)$, so the ratio is of exact order $\sqrt{\log n}$. Summing the lower bound over the
+$\asymp n$ points with $|p|\le R/2$ gives $I(X_R)\gg n^2\log n$; and $I(X_R)\le n\sum_{N\le4R^2}r(N)^2\ll n^2\log n$.
+\end{proof}
+
+In the data the mean ratio $\sum m_p^2/((n-1)^2/d_p)$ grows from $1.20$ (31 points) to $1.40$ (10{,}891 points).
+
+\begin{observation}[Profiles tell points apart]\label{obs:orbits}
+In every disc $X_R$ with $R^2\le3000$ (up to 10{,}891 points), two points have the same profile if and only if a
+symmetry of the disc (the dihedral group of order 12) maps one to the other. Even the sorted multiset of nonzero
+entries tells the orbits apart. So the number of distinct profiles is about $n/12$.
+\end{observation}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$R^2$ & $n$ & $d$ & $d/n$ & profiles & orbits & unimodal & mean $d_p/d$ & mean $\sum m^2/\mathrm{CS}$\\
+\midrule
+7 & 31 & 13 & 0.419 & 5 & 5 & 1 & 0.784 & 1.199\\
+31 & 121 & 44 & 0.364 & 15 & 15 & 0 & 0.746 & 1.243\\
+100 & 367 & 120 & 0.327 & 39 & 39 & 0 & 0.727 & 1.278\\
+300 & 1075 & 321 & 0.299 & 104 & 104 & 0 & 0.714 & 1.316\\
+1000 & 3643 & 980 & 0.269 & 329 & 329 & 0 & 0.712 & 1.359\\
+3000 & 10891 & 2718 & 0.250 & 951 & 951 & 0 & 0.709 & 1.401\\
+\bottomrule
+\end{tabular}
+\caption{Lattice discs (\gh{distance-profiles/profiles.py}{profiles.py}, output
+\gh{distance-profiles/profiles.log}{profiles.log}). ``Unimodal'': profiles unimodal after deleting zero entries.
+Proposition~\ref{prop:prefix} is checked exactly for every point.}\label{tab:discs}
+\end{table}
+
+\section{The table's sets and the best lattice sets}
+
+The same statistics for every rigid set of the Fixed Distances table with $d\le8$ and $n\ge2d-1$ (1{,}442 sets) and
+for the 46 largest lattice sets of \cite[Table~2]{SD} ($d\le48$, up to 135 points) are in
+\gh{distance-profiles/profiles.log}{profiles.log}. The profiles of the sets with $g(d)$ points are listed there in
+full; here is the hexagon of side 2 ($g(8)=19$), one line per orbit, distances
+$1,\sqrt3,2,\sqrt7,3,\sqrt{12},\sqrt{13},4$:
+\begin{center}\small
+\begin{tabular}{lcccccccc}
+\toprule
+centre (1 point) & 6&6&6&0&0&0&0&0\\
+inner ring (6) & 6&4&3&4&1&0&0&0\\
+outer edge midpoints (6) & 4&3&2&4&2&1&2&0\\
+outer corners (6) & 3&2&3&4&1&2&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The centre's row is the universal prefix $r(1),r(3),r(4)$ of Proposition~\ref{prop:prefix}, cut off at radius 2; every
+other row has the same first entries as far as its depth allows (the inner ring keeps $m=6$ at distance 1).
+
+\begin{observation}\label{obs:table}
+\begin{enumerate}
+\item In every set with exactly $g(d)$ points, $3\le d\le8$ (13 sets), two points have the same profile only when a
+symmetry swaps them. Among all 1{,}442 sets, 392 have a coincidence that no symmetry explains; they occur only
+below $g(d)$, mostly in the large cells with $n$ near $2d$ (98 of the 330 sets in $(13,7)$, 163 of the 572 in
+$(15,8)$). Among the 46 best lattice sets two have one coincidence each ($d=20$, 49 points; $d=43$, 115 points).
+\item Unimodality fades as $n$ grows: 71\% of the profiles of the sets in the cells $(7,3)$ to $(9,4)$ are unimodal after deleting
+zeros, 10\% in $(18,8)$, and one of the 19 profiles of the hexagon of side 2. Among the best lattice sets none is
+unimodal from 55 points on.
+\item The share of distances seen averages $0.81$ to $0.95$ in the cells $(g(d),d)$ and falls slowly in the best lattice
+sets (0.76 at 135 points) towards the disc value $17/24$. The least $d_p$ can be tiny for small $d$: the centre of the
+12-gon in $(13,6)$ sees one distance; but in the best lattice sets it grows with $n$ (17 at $d=48$).
+\item The largest entry in the sets with $g(d)$ points is 6 for $d\ge7$ (12 for the 12-gon with its centre), and 12
+($=r(7)$, the circle of radius $\sqrt7$ about a lattice point) in every best lattice set from 31 points on.
+\end{enumerate}
+\end{observation}
+
+All of these sets are in the ``hexagon regime'' of \cite[Section~5.6]{SD}: almost every point is within one or two
+steps of the boundary, so the universal prefix is never longer than three entries.
+
+\section{What this suggests for Erd\H{o}s--Fishburn}
+
+\paragraph{Profiles alone cannot see the lattice.} A counting argument that uses only that each row sums to $n-1$ with
+at most $d$ nonzero entries is a Cauchy--Schwarz argument, and Proposition~\ref{prop:conc} shows that the lattice
+is $\sqrt{\log n}$ away from equality in it. The lattice saves distances not by spreading each point's $n-1$
+neighbours evenly over few circles but by putting many of them on a few very rich circles (those $N$ with many split
+prime factors). Even the lower bound $d\gg n/\sqrt{\log n}$, which a sharp version of such an argument would have to
+imply, is open (Guth--Katz \cite{GK} give $n/\log n$). So profiles are a consequence of lattice structure, not a
+route to it; the information that matters is how the circles about \emph{different} points share points, i.e.\ the
+graphs $G_r$ themselves.
+
+\paragraph{Homogeneity is Erd\H{o}s--Fishburn in disguise.} The striking feature of lattice profiles is the common
+prefix. Its first entry already carries the structure: $m_p(r_1)=6$ forces the six nearest neighbours of $p$ to form a
+regular hexagon about $p$, and a connected family of such hexagons is a piece of the triangular lattice
+\cite[Proposition~8]{SD}. So the following statement would give the Erd\H{o}s--Fishburn conclusion away from the
+boundary.
+
+\begin{conjecture}[Homogeneity]\label{conj:hom}
+There are $C$ and $d_0$ such that in every set with $g(d)$ points, $d\ge d_0$, all but at most $C\sqrt n$ points
+$p$ have $m_p(r_1)=6$.
+\end{conjecture}
+
+With $\varepsilon n$ in place of $C\sqrt n$ this follows from \cite[Theorem~30]{SD}, which assumes Goel's theorems
+\cite{Goel}. Proving it without Price \cite{Price} or Goel would need an argument that a ``deficient'' point deep
+inside an extremal set can be repaired without new distances, in the spirit of the exchange lemmas of \cite{SD}
+(Lemma 43 there: adding a neighbour costs at most the number of runs). We do not see how to do that from profiles.
+
+\paragraph{Two concrete questions.}
+\begin{enumerate}
+\item (Inverse isosceles problem.) Lattice discs have $I(X)\asymp n^2\log n$ isosceles triangles, the most known
+(Pach and Tardos \cite{PachTardos} prove $I(X)=O(n^{2.137})$ in general). Is every set with $I(X)\ge cn^2\log n$ close to
+a lattice piece? This would be a structural statement with no number theory in its hypothesis. But extremal sets are
+only known to have $I(X)\ge n^3/d\gg n^2\sqrt{\log n}$, by Cauchy--Schwarz, so it would not apply to them directly.
+\item (Pinned distances in extremal sets.) In lattice discs every point sees at least a quarter of the distances
+(Proposition~\ref{prop:seen}). Does every point of a set with $g(d)$ points see at least $(\frac14-o(1))d$
+distances for large $d$? For small $d$ this fails (the 12-gon with its centre), and a proof for large $d$ would
+again seem to need the lattice structure first.
+\end{enumerate}
+
+\paragraph{Assessment.} The profiles are beautifully structured: a universal arithmetic prefix $r(N)$ and a
+geometric tail fixed by the distance to the rim. They answer the questions we asked of them (not unimodal; alike in
+their prefix and different everywhere else, one profile per symmetry orbit; a point sees between a quarter and all of
+the distances). But they are shadows of the lattice rather than tools that force it. The two aims, Erd\H{o}s--Fishburn
+from an explicit $d_0$ and the asymptotic result without Price or Goel, both need a statement of the type
+``few distances $\Rightarrow$ local lattice structure'' that profiles alone do not provide.
+
+\section*{Files}
+In \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/distance-profiles}{\texttt{planar-distance-sets/distance-profiles}}:
+\gh{distance-profiles/profiles.py}{profiles.py} (all statistics; output \gh{distance-profiles/profiles.log}{profiles.log},
+profiles of the sets with $g(d)$ points and all coincidences in \gh{distance-profiles/profiles.json}{profiles.json}),
+\gh{distance-profiles/disc_ratio.py}{disc\_ratio.py} (Section 2),
+\gh{distance-profiles/figures.py}{figures.py} (Figures \ref{fig:profiles} and \ref{fig:seen}).
+
+\begin{thebibliography}{99}
+\bibitem{EF} P.~Erd\H{o}s and P.~Fishburn, Maximum planar sets that determine $k$ distances, \emph{Discrete Math.}
+160 (1996), 115--125.
+\bibitem{EH} P.~Erd\H{o}s and R.~R.~Hall, On the angular distribution of Gaussian integers with fixed norm,
+\emph{Discrete Math.} 200 (1999), 87--94.
+\bibitem{Goel} D.~Goel, Planar sets with few distinct distances have number-field structure, rich lines and sharp
+line covers, \href{https://hexagonmath.org/2612.04101}{Hexagon 2612.04101} (2026).
+\bibitem{GK} L.~Guth and N.~H.~Katz, On the Erd\H{o}s distinct distances problem in the plane, \emph{Ann. of Math.}
+181 (2015), 155--190.
+\bibitem{KK} I.~K\'atai and I.~K\"ornyei, On the distribution of lattice points on circles, \emph{Ann. Univ. Sci.
+Budapest. E\"otv\"os Sect. Math.} 19 (1976), 87--91.
+\bibitem{PachTardos} J.~Pach and G.~Tardos, Isosceles triangles determined by a planar point set, \emph{Graphs Combin.}
+18 (2002), 769--779.
+\bibitem{Price} Price, manuscript on algebraicity of planar sets with few distances,
+\href{https://hexagonmath.org/2612.03581}{Hexagon 2612.03581}.
+\bibitem{SD} A.~Amit and Claude, The graph of shortest distances of planar sets with few distances, working note,
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/shortest-distances.pdf}{planar-distance-sets/shortest-distances}.
+\end{thebibliography}
+\end{document}
