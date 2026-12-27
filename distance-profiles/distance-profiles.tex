@@ -37,7 +37,10 @@ of them; the data follow the upper curve. Profiles are far from flat: the Cauchy
 counting argument is off by a factor of order $\sqrt{\log n}$. Sets with fewer than $n/10$ distances need about
 $10^{22}$ points. Section~\ref{sec:general} collects what holds for every set: constraints on one profile, on pairs
 of profiles (they are the margins of a matrix with entries $0,1,2$), on one distance across all profiles, and a deletion
-bound for sets with $g(d)$ points that is an equality for every $k$ in the hexagon of side 2. The last section says
+bound for sets with $g(d)$ points that is an equality for every $k$ in the hexagon of side 2.
+Section~\ref{sec:tables} pushes on pairs of profiles: their tables are sparse, mirror pairs and rich bisectors are
+forced, and a rich line turns the set of squared distances into a set with many quadratic progressions (Stewart's
+theorem), which is where arithmetic could enter without Price. The last section says
 what this suggests for the Erd\H{o}s--Fishburn problem.
 \end{abstract}
 
@@ -356,7 +359,111 @@ exactly the gap between $n/\log n$ and the truth $n/\sqrt{\log n}$. So the two C
 and closing the gap means proving that rows or columns of a set with few distances must be concentrated, which is
 again a structural statement.
 
+\section{Two-point tables}\label{sec:tables}
+
+Proposition~\ref{prop:tworows} is the only statement above that ties the profiles of different points together. Here
+we push on it. Fix $p\neq q$ and let $T_{pq}$ be their table. Write $S=\{|x-y|^2: x,y\in X\}$ for the set of squared
+distances together with $0$ ($|S|=d+1$).
+
+\paragraph{How full are the tables?} Erd\H{o}s's bound $n-2\le 2d_pd_q$ is tight only if almost every cell of
+$T_{pq}$ is occupied. In the data the tables are sparse, and get sparser with $n$ (Table~\ref{tab:tables},
+\gh{distance-profiles/tables.py}{tables.py}, output \gh{distance-profiles/tables.log}{tables.log}): at $367$ points
+only $5\%$ of the cells of an average table are occupied, and $8\%$ of the cells allowed by the triangle inequality. For
+lattice discs $n/(d_pd_q)\asymp\log n/n\to0$. So the content of a table is \emph{which} cells are occupied. Two
+features stand out: entries $2$ (mirror pairs) are common, and every set has a pair whose line is an axis of
+near-symmetry (about $48\%$ of the points form mirror pairs about it, the most possible being $50\%$).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+set & $n$ & $d$ & fill & admissible & mirror (mean) & mirror (max) & bisector & $(n-1)/d-1$\\
+\midrule
+hexagon of side 2 & 19 & 8 & 0.37 & 0.44 & 0.17 & 0.47 & 2.47 & 1.25\\
+best lattice set & 48 & 19 & 0.20 & 0.27 & 0.12 & 0.48 & 3.12 & 1.47\\
+best lattice set & 129 & 47 & 0.10 & 0.16 & 0.09 & 0.47 & 3.89 & 1.72\\
+disc $|z|^2\le31$ & 121 & 44 & 0.11 & 0.17 & 0.09 & 0.48 & 3.86 & 1.73\\
+disc $|z|^2\le100$ & 367 & 120 & 0.05 & 0.08 & 0.06 & 0.49 & 4.75 & 2.05\\
+\bottomrule
+\end{tabular}
+\caption{Two-point tables, averaged over pairs: occupied cells over $d_pd_q$ (fill) and over the cells allowed by the
+triangle inequality; mirror pairs over $n-2$ (mean, and the largest over pairs); mean number of points on the
+perpendicular bisector of a pair, against the bound of Proposition~\ref{prop:bisector}.}\label{tab:tables}
+\end{table}
+
+\begin{proposition}[Mirror pairs and bisectors]\label{prop:bisector}
+For a pair $\{x,x'\}$ let $k(x,x')$ be the number of points of $X$ on its perpendicular bisector. Then
+\[ \sum_{\{p,q\}}\#\{\text{entries 2 of }T_{pq}\}=\sum_{\{x,x'\}}\binom{k(x,x')}2,\qquad
+\sum_{\{x,x'\}}k(x,x')=\tfrac12 I(X). \]
+Consequently the mean of $k$ over the pairs is $\mu\ge (n-1)/d-1$; some line contains at least $\mu$ points of $X$;
+and the mean number of mirror pairs in a table is at least $\mu(\mu-1)/2$.
+\end{proposition}
+
+\begin{proof}
+An entry 2 of $T_{pq}$ is a pair $\{x,x'\}$ whose perpendicular bisector is the line $pq$, that is, a pair $\{x,x'\}$
+and two points $p,q$ of $X$ on its bisector. The second identity counts the triples of $I(X)$ by their legs. The bound on
+$\mu$ is Cauchy--Schwarz (Proposition~\ref{prop:all}), and the last claim is convexity of $\binom k2$.
+\end{proof}
+
+So few distances force rich bisectors: for $d<n/10$ the bisector of an average pair holds at least 9 points. This is the
+classical route to rich lines (it gives a line with $\gg\sqrt{\log n}$ points in a set with $O(n/\sqrt{\log n})$
+distances, Szemer\'edi's bound as quoted by Goel \cite{Goel}). It is also where Goel's own argument for the points
+outside the structured core starts: a point that sees many equidistant pairs lies on many bisectors.
+
+\paragraph{What a rich line does to the table.} Collinear points turn the table into arithmetic.
+
+\begin{lemma}[Stewart]\label{lem:stewart}
+Let $a_j=a+\lambda_jv$ ($j=1,\dots,k$) be points of $X$ on a line, $|v|=1$. For $x\in X$ put $f_x(\lambda)=|x-a-\lambda v|^2$.
+Then $f_x(\lambda)=\lambda^2+\beta_x\lambda+\gamma_x$, so the $k$ points $\bigl(\lambda_j,\ f_x(\lambda_j)-\lambda_j^2\bigr)$ lie on
+one line $y=\beta_x\lambda+\gamma_x$, and $f_x(\lambda_j)\in S$ for all $j$. Points $x$ that are not mirror images in the line
+give different lines.
+\end{lemma}
+
+\begin{proof}
+Expand $|x-a-\lambda v|^2$. The line $y=\beta_x\lambda+\gamma_x$ fixes $f_x(\lambda_1)$ and $f_x(\lambda_2)$, hence the distances
+from $x$ to $a_1,a_2$, hence $x$ up to reflection in the line.
+\end{proof}
+
+\begin{proposition}[A rich line forces many distances]\label{prop:richline}
+If a line contains $k$ points of $X$, then $n\le k+8C\,(d^2/k+d)$, with $C$ the constant of the Szemer\'edi--Trotter
+theorem in the form ``at most $C(N^2/k^3+N/k)$ lines contain $k$ of $N$ given points''. So
+$d\ge\sqrt{nk/(32C)}$ when $d\le n/(32C)$, and a set with $d$ distances has no line with more than $C'd^2/n$ points.
+\end{proposition}
+
+\begin{proof}
+Let $P=\{(\lambda_j,\,s-\lambda_j^2): j\le k,\ s\in S\}$, a set of $N=k(d+1)$ points in $k$ vertical columns. By
+Lemma~\ref{lem:stewart} each $x\in X$ off the line gives a non-vertical line through $k$ points of $P$, and these lines
+are distinct up to the pairing $x\leftrightarrow$ mirror image. So $(n-k)/2\le C(N^2/k^3+N/k)\le C(4d^2/k+2d)$ for
+$d\ge1$. If $d\le n/(32C)$, then $k\le d+1\le n/2$ (a line with $k$ points has $k-1$ distances from its first point), so
+$n/2\le n-k$ and $8Cd\le n/4$, which gives $n/4\le 8Cd^2/k$.
+\end{proof}
+
+This is the incidence argument behind the known upper bounds for collinear points in near-optimal sets (Sheffer, Zahl and
+de Zeeuw \cite{SZdZ} prove $O(n^{7/8})$ with a sharper bound for distances between a line and a set; we have not
+checked whether the simple form above is stated in the literature). In the data, the longest line has
+$kn/d^2$ between $0.5$ and $1.5$ for all our sets (\gh{distance-profiles/tables.log}{tables.log}): at these sizes
+Proposition~\ref{prop:richline} is tight up to its constant. For lattice discs $kn/d^2\asymp\log n/\sqrt n\to0$, so
+asymptotically it is not.
+
+\paragraph{The inverse question.} Lemma~\ref{lem:stewart} is the point where arithmetic can enter without Price. If
+$X$ has $d\le Cn/\sqrt{\log n}$ distances and a line with $k$ points, the $n$ points of $X$ give $(n-k)/2$ lines, each
+meeting all $k$ shifted copies $S-\lambda_j^2$ of the same set $S$ of $d+1$ numbers. For equally spaced $\lambda_j$ this
+says that $S$ contains $(n-k)/2$ ``quadratic progressions'' $(\lambda_j^2+\beta\lambda_j+\gamma)_{j\le k}$. A random set
+of $d$ numbers contains almost none for $k\ge3$; the norms of an imaginary quadratic field contain many. An inverse
+theorem of the form \emph{a set $S$ containing many quadratic progressions of length $k$ is, up to a small part, a set
+of values of a binary quadratic form} would be a structure theorem for $S$ that starts from a rich line instead of from
+Price's boxes. Two caveats. A rich line is itself not known to exist unconditionally beyond the $\sqrt{\log n}$ points
+above (Goel's $\Omega(\sqrt n)$ uses Price). And near-equality in Szemer\'edi--Trotter is not understood in general,
+which is the same difficulty in another form.
+
 \section{What this suggests for Erd\H{o}s--Fishburn}
+
+\paragraph{What the second aim contains.} Our Erd\H{o}s--Fishburn result \cite{AR3} includes the statement that
+$n$ points determine at least $(c_\triangle+o(1))n/\sqrt{\log n}$ distances: a set violating it would satisfy the
+hypothesis $D(P)\le cn/\sqrt{\log n}$ and hence lie in the triangular lattice, where the dense-subset theorem of
+\cite{AR3} gives that many distances. So a proof without Price or Goel contains a new proof of Erd\H{o}s's distinct distances conjecture in its sharp
+form (Erd\H{o}s Problem \#89, which Price's manuscript claims). Profiles and two-point tables are Erd\H{o}s's 1946 route to
+that problem; every known improvement (Moser, Chung, Sz\'ekely, Solymosi--T\'oth, Katz--Tardos, Guth--Katz) refines
+the counting of Section~\ref{sec:general}, and the best of them stops a factor $\sqrt{\log n}$ short.
 
 \paragraph{Profiles alone cannot see the lattice.} A counting argument that uses only that each row sums to $n-1$ with
 at most $d$ nonzero entries is a Cauchy--Schwarz argument, and Proposition~\ref{prop:conc} shows that the lattice
@@ -408,7 +515,8 @@ In \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/distance
 profiles of the sets with $g(d)$ points and all coincidences in \gh{distance-profiles/profiles.json}{profiles.json}),
 \gh{distance-profiles/disc_ratio.py}{disc\_ratio.py} (Section 2),
 \gh{distance-profiles/figures.py}{figures.py} (Figures \ref{fig:profiles} and \ref{fig:seen}),
-\gh{distance-profiles/covers.py}{covers.py} (Section~\ref{sec:general}).
+\gh{distance-profiles/covers.py}{covers.py} (Section~\ref{sec:general}),
+\gh{distance-profiles/tables.py}{tables.py} (Section~\ref{sec:tables}).
 
 \begin{thebibliography}{99}
 \bibitem{Altman} E.~Altman, On a problem of P.~Erd\H{o}s, \emph{Amer. Math. Monthly} 70 (1963), 148--157.
@@ -430,6 +538,10 @@ Budapest. E\"otv\"os Sect. Math.} 19 (1976), 87--91.
 18 (2002), 769--779.
 \bibitem{Price} Price, manuscript on algebraicity of planar sets with few distances,
 \href{https://hexagonmath.org/2612.03581}{Hexagon 2612.03581}.
+\bibitem{SZdZ} A.~Sheffer, J.~Zahl and F.~de Zeeuw, Few distinct distances implies no heavy lines or circles,
+\emph{Combinatorica} 36 (2016), 349--364.
+\bibitem{AR3} A.~Amit, Arithmetic rigidity of planar sets with few distinct distances,
+\href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}.
 \bibitem{SD} A.~Amit and Claude, The graph of shortest distances of planar sets with few distances, working note,
 \href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/shortest-distances.pdf}{planar-distance-sets/shortest-distances}.
 \end{thebibliography}
