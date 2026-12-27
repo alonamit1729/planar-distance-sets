@@ -859,13 +859,85 @@ least $1/\varepsilon$ vertices.
 Theorem~\ref{thm:stab} with $\varepsilon/100$ in place of $\varepsilon$, and Proposition~\ref{prop:holes}.
 \end{proof}
 
-On Goel's theorem the hypotheses of Theorem~\ref{thm:stab} hold, after removing $\varepsilon n$ points, for every
-planar set with $D\le c\,n/\sqrt{\log 2n}$, $c<c_\square$ \cite[Theorem D]{AR3}; removing points does not increase
-$D$, and it changes $n/\sqrt{\log n}$ by a factor $1-O(\varepsilon)$. So, conditionally, Corollary~\ref{cor:top}
-describes $G^*$ for all planar sets with $n\ge(1-\eta)\,g(d)$ points and $d$ large: this is the corrected form of
-the conjecture of the previous version for $\vartheta$ close to $1$, and it is now a theorem on that hypothesis.
-We have not written out the bookkeeping of the removed points, and the proof above has not been checked by anyone
-else.
+\subsubsection*{Planar sets: what is and is not proved}
+
+The third version of this note said that, on Goel's theorem, Corollary~\ref{cor:top} describes all planar sets with
+$n\ge(1-\eta)\,g(d)$ points. \emph{That step was circular, and the statement is withdrawn.} On Goel's theorem
+\cite[Theorem D]{AR3}, for every $\varepsilon_0$ a similarity maps all but $\varepsilon_0n$ points of a planar set
+$P$ with $D(P)\le c\,n/\sqrt{\log 2n}$, $c<c_\square$, into a disc of $\Z[\omega]$ with at most $C(\varepsilon_0)\,n$
+lattice points. The part $S$ of $P$ in that disc has $D(S)\le D(P)$ and at least $(1-\varepsilon_0)n$ points, so
+if $P$ is within the factor $1+\eta$ of the best possible, $S$ is within the factor $(1+\eta)/(1-\varepsilon_0)$.
+Theorem~\ref{thm:stab} applies to $S$ only if this factor is below $1+\eta_{\ref{thm:stab}}(C(\varepsilon_0),\varepsilon)$,
+and $C(\varepsilon_0)$ grows as $\varepsilon_0\to0$, at a rate that Goel's theorem does not specify; nothing excludes
+that $\eta_{\ref{thm:stab}}(C(\varepsilon_0),\varepsilon)<\varepsilon_0$ for every $\varepsilon_0$. What is true is
+conditional on one more statement:
+
+\begin{conjecture}[Uniform stability]\label{conj:uniform}
+In Theorem~\ref{thm:stab} the number $\eta$ can be chosen independently of $C$ (with $n_0$ depending on $C$).
+\end{conjecture}
+
+\begin{proposition}\label{prop:planar}
+Assume Goel's structure theorem in the form of \cite[Hypothesis~3.12]{AR3} and Conjecture~\ref{conj:uniform}. For every
+$\varepsilon>0$ there are $\eta>0$ and $n_0$ such that every planar set $P$ with $n\ge n_0$ points and
+$D(P)\le(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$ is mapped by a similarity onto a set that differs from the lattice
+points of a disc of $\Z[\omega]$ in at most $\varepsilon n$ points. This applies to every set with at most $d$
+distances and at least $(1-\eta)\,g_\le(d)$ points, for $d\ge d_0(\eta)$; for these sets the conclusions of
+Corollary~\ref{cor:top} hold.
+\end{proposition}
+
+\begin{proof}
+Let $\eta_u=\eta_u(\varepsilon/2)$ be the uniform constant, and put $\varepsilon_0=\min(\varepsilon/2,\eta_u/3)$,
+$\eta=\eta_u/3$. Theorem~D of \cite{AR3} with $c=0.9$ and $\varepsilon_0$ gives a similarity $\varphi$ and a set
+$S\subseteq\varphi(P)\cap\Z[\omega]$ with $n_1\ge(1-\varepsilon_0)n$ points in a disc with at most
+$C(\varepsilon_0)\,n\le2C(\varepsilon_0)\,n_1$ lattice points. Since $t\mapsto t/\sqrt{\log t}$ is increasing,
+$D(S)\le D(P)\le(1+\eta)c_\triangle n/\sqrt{\log n}\le\frac{1+\eta}{1-\varepsilon_0}\,c_\triangle n_1/\sqrt{\log n_1}
+\le(1+\eta_u)\,c_\triangle n_1/\sqrt{\log n_1}$. By uniform stability $S$ differs from
+$\Delta\cap(a+\beta\Z[\omega])$ in at most $\frac\varepsilon2n$ points, for large $n$; compose $\varphi$ with
+$z\mapsto(z-a)/\beta$. The second statement follows from \cite[Proposition~6.11(b)]{AR3}: such sets have
+$D(P)\le(c_\triangle/(1-\eta)+o(1))\,n/\sqrt{\log 2n}$.
+\end{proof}
+
+We expect Conjecture~\ref{conj:uniform} to hold, because spreading a set out wastes distances: two parts of a set
+that are far apart, relative to their sizes, share no distances with their cross-differences, and the two-set
+inequality (Tool~1 below) charges those cross-differences at the rate $\sqrt{|P||Q|}$, far more than the
+$\varepsilon_0n/\sqrt{\log n}$ that is available.
+
+\subsubsection*{A route to the planar statement (sketch, not checked)}
+
+There is a second route, which would prove Proposition~\ref{prop:planar} and Conjecture~\ref{conj:uniform} together
+from Goel's theorems. We record it as a plan; none of it has been written out or checked.
+
+\emph{Tightness in fixed coordinates.} Goel's paper \cite{Goel} gives more than \cite[Hypothesis~3.12]{AR3}
+retains: in the coordinates of his Theorem~4.10, which do not depend on $\varepsilon_0$, every point $z$ of $P$ lies
+in the field (his Theorem~5.2), with a denominator $Q(z)$ and a relative size $H(z)$, and for dyadic
+$X\ge X_0$ at most $n/X^4$ points have $X\le Q(z)H(z)<2X$ (his Remark~6.2). So in one coordinate system all but
+$O(n/X^4)$ points of $P$ lie in $\frac1{m_X}\Z[\omega]$ within radius $O(X\sqrt n)$, with $m_X=\mathrm{lcm}(1,\dots,X)$.
+The rescaled sets are therefore tight in $\mathbb C\times\mathbb A_f$, where
+$\mathbb A_f=\widehat\cO\otimes\mathbb Q$ is the ring of finite adeles of $\mathbb Q(\omega)$, and a sequence of sets
+that are within $1+\eta_i$ of the optimum, $\eta_i\to0$, has a limit object $F\,dm$ of full mass there. Applying the
+transfer of \cite[Section~5]{AR3} to the truncations (multiplied by $m_X$ they are dense subsets of model sets)
+and letting $X\to\infty$, the limit is $F=1_A$ with $A\subset\mathbb C\times\mathbb A_f$ an equality set,
+$(\mathrm{Leb}\times\sigma)(\mathsf N(\cD_A))=\frac4\pi m(A)$, of finite measure and not known to be bounded in either
+coordinate.
+
+\emph{Equality sets in $\mathbb C\times\mathbb A_f$.} What is needed is Lemma~\ref{lem:equality} there: such an $A$
+is $\Delta\times(a+\beta\widehat\cO)$ with $a\in\mathbb A_f$ and $\beta\in\mathbb Q(\omega)^\times$. The proof below
+uses boundedness in $\mathbb C$ nowhere (Step~C works for fibres of finite area), so the point is $\mathbb A_f$.
+Tools~1 to~3 and Lemma~\ref{lem:fibres} hold for sets of finite measure in products of the local fields $K_q$, by
+exhaustion and scaling. For a single factor the equality sets are still cosets of compact open ideals: at a
+nonsplit prime the argument of (B1) gives a coset of an open subgroup of finite measure; at a split prime
+$K_q=\mathbb Q_q\times\mathbb Q_q$, a pair of good points $x,x'$ at distance $r$ in the first coordinate gives
+$r\,a(x)\le|Y|$, so a set that is unbounded in that coordinate has $a=0$ almost everywhere, and (B2) applies to
+the bounded set. By Lemma~\ref{lem:fibres} with $\Gamma_1$ a finite product $\prod_{q\in T}K_q$, the projection of
+an equality set $Y\subset\mathbb A_f$ to $\Gamma_1$ is a coset of a fractional ideal with fibres of constant
+measure. If that coset is not inside $\prod_{q\in T}\cO_q$ in $k$ of the coordinates, at most $2^{-k}|Y|$ of $Y$
+is integral at all of them; since every adele is integral at almost all primes, only finitely many primes can be
+of this kind. So $Y$ lies in a coset of $\frac1m\widehat\cO$, and after multiplication by $m$ Steps~A and~B apply.
+
+If this is right, then on Goel's theorems every planar set within the factor $1+\eta$ of the fewest distances is,
+up to $\varepsilon n$ points and a similarity, the set of lattice points of a disc, and
+Conjecture~\ref{conj:uniform} holds as well (apply the same to $S$). It would also show that at most $o(n)$ points of
+such a set can be strays in the sense of Theorem~\ref{thm:stray}.
 
 \begin{remark}[The square lattice: girth $4$ with many squares]
 The proof of Lemma~\ref{lem:equality} uses of $\Z[\omega]$ only that the saturated open subgroups at the nonsplit
@@ -894,8 +966,8 @@ triangles and $(6-3/\vartheta)\,n$ edges; at least $(3-2/\vartheta)\,n$ vertices
 $(4-3/\vartheta)\,n$ vertices of degree at least $5$, a positive number exactly when $\vartheta>\frac34$; at least
 $(7-6/\vartheta)\,n$ centres of hexagons, positive when $\vartheta>\frac67$; and a component with at least
 $\frac49(\vartheta/(1-\vartheta))^2$ vertices. All of these are sharp for the sets it allows, by the examples in
-Proposition~\ref{prop:holes}. The conjecture holds for $\vartheta$ close to $1$ on Goel's theorem, by the previous
-subsection. The convex set of the definition cannot always be taken to be a disc: the lattice points in a Reuleaux triangle of
+Proposition~\ref{prop:holes}. For $\vartheta$ close to $1$ the conjecture would follow from Proposition~\ref{prop:planar}, that is, from Goel's
+theorem together with Conjecture~\ref{conj:uniform}. The convex set of the definition cannot always be taken to be a disc: the lattice points in a Reuleaux triangle of
 width $w$ have all their distances at most $w$, and their number is $0.897$ times that of a disc of diameter $w$
 (the ratio of the areas $(\pi-\sqrt3)/2$ and $\pi/4$); so these sets have $\vartheta$ up to $0.897$ and no holes at
 all. The count of holes in the conjecture is what the isodiametric inequality allows:
@@ -1093,8 +1165,9 @@ which is more than $2\varepsilon n$ for small $\varepsilon$.
 \end{proof}
 
 So the equality $e=h(n)$ seen for $d=3,4,5,8$ and through most of Table~\ref{tab:best} is a feature of small sizes.
-Like Theorem~\ref{thm:stab} itself, the corollary extends to all planar sets with $n\ge(1-\eta)g(d)$ on Goel's
-theorem, and it shares the caveat that the proof of Theorem~\ref{thm:stab} has not been checked independently.
+On the hypotheses of Proposition~\ref{prop:planar} the corollary extends to all planar sets with
+$n\ge(1-\eta)g_\le(d)$ points, because the theorem of \cite{AFS} is about arbitrary planar sets. It shares the caveat
+that the proof of Theorem~\ref{thm:stab} has not been checked independently.
 
 \begin{proposition}[Hexagons are not always best]\label{prop:hex}
 The regular hexagon $H_{11}$ has $397$ points and $129$ distances. The lattice points at distance at most
@@ -1139,8 +1212,10 @@ the top.
 (Theorem~\ref{thm:zoo}). Structure can only come from being close to $g(d)$.
 \item \emph{Near the maximum} (Section~\ref{sec:near}). The shortest distance itself is fragile
 (Theorem~\ref{thm:stray}); the typical nearest-neighbour distance is the right object. For it, almost optimal
-subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Corollary~\ref{cor:top}), and on Goel's
-theorem so are all planar sets with $n\ge(1-\eta)g(d)$. The proof of Theorem~\ref{thm:stab} is new and long, and
+subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Corollary~\ref{cor:top}), but the passage to
+all planar sets with $n\ge(1-\eta)g(d)$ needs, besides Goel's theorem, a stability statement that is uniform in the
+size of the enclosing disc (Conjecture~\ref{conj:uniform}, Proposition~\ref{prop:planar}); the third version of this
+note claimed that passage without it, wrongly. The proof of Theorem~\ref{thm:stab} is new and long, and
 it should be checked independently before it is relied on. Open: Conjecture~\ref{conj:density} for a fixed share
 $\vartheta>0.724$, whose missing piece is a version of Proposition~\ref{prop:kneser} at the split primes; an
 effective version of Theorem~\ref{thm:stab}; and an explanation of Observation~\ref{obs:six} (is the least
@@ -1183,6 +1258,8 @@ bin\"aren quadratischen Formen einer nicht-quadratischen Diskriminante}, Dissert
 \href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}.
 \bibitem{norms} A.~Amit, Norms in number fields,
 \href{https://hexagonmath.org/2612.05376}{Hexagon 2612.05376}.
+\bibitem{Goel} D.~Goel, Planar sets with few distinct distances have number-field structure, rich lines and sharp
+line covers, \href{https://hexagonmath.org/2612.04101}{Hexagon 2612.04101} (2026).
 \bibitem{Gardner} R.~J.~Gardner, The Brunn--Minkowski inequality, \emph{Bull. Amer. Math. Soc.} 39 (2002), 355--405.
 \bibitem{HM} R.~Henstock and A.~M.~Macbeath, On the measure of sum-sets. I. The theorems of Brunn, Minkowski, and
 Lusternik, \emph{Proc. London Math. Soc.} (3) 3 (1953), 182--194.
