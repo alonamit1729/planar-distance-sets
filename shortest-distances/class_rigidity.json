@@ -1,0 +1,606 @@
+{
+ "5,2": {
+  "counts": {
+   "sets": 1,
+   "2 needed, and a pair with the shortest class suffices": 1,
+   "2 needed, and the two shortest classes suffice": 1,
+   "2 needed, and shortest + longest suffice": 1,
+   "classes needed: 2": 1
+  },
+  "single": {},
+  "examples": [
+   [
+    1,
+    "regular pentagon",
+    2
+   ]
+  ]
+ },
+ "5,3": {
+  "counts": {
+   "sets": 34,
+   "2 needed, and a pair with the shortest class suffices": 20,
+   "2 needed, and the two shortest classes suffice": 15,
+   "2 needed, and shortest + longest suffice": 6,
+   "classes needed: 2": 24,
+   "classes needed: 3": 9,
+   "a bar-rigid class": 1,
+   "classes needed: 1": 1
+  },
+  "single": {
+   "1": 1
+  },
+  "examples": [
+   [
+    1,
+    "Square: the centre",
+    2
+   ],
+   [
+    2,
+    "Square: inner apex of the equilateral triangle on a side",
+    2
+   ],
+   [
+    3,
+    "Square: outer apex of that triangle",
+    2
+   ]
+  ]
+ },
+ "6,3": {
+  "counts": {
+   "sets": 9,
+   "2 needed, and a pair with the shortest class suffices": 7,
+   "2 needed, and the two shortest classes suffice": 6,
+   "2 needed, and shortest + longest suffice": 4,
+   "classes needed: 2": 7,
+   "a bar-rigid class": 2,
+   "classes needed: 1": 2
+  },
+  "single": {
+   "1": 2
+  },
+  "examples": [
+   [
+    1,
+    "regular pentagon + centre",
+    2
+   ],
+   [
+    2,
+    "regular heptagon minus a vertex",
+    2
+   ],
+   [
+    3,
+    "regular hexagon",
+    2
+   ]
+  ]
+ },
+ "7,3": {
+  "counts": {
+   "sets": 2,
+   "2 needed, and a pair with the shortest class suffices": 1,
+   "2 needed, and the two shortest classes suffice": 1,
+   "2 needed, and shortest + longest suffice": 1,
+   "classes needed: 2": 1,
+   "a bar-rigid class": 1,
+   "classes needed: 1": 1
+  },
+  "single": {
+   "1": 1
+  },
+  "examples": [
+   [
+    1,
+    "regular heptagon",
+    2
+   ]
+  ]
+ },
+ "7,4": {
+  "counts": {
+   "sets": 42,
+   "classes needed: 3": 6,
+   "2 needed, and a pair with the shortest class suffices": 33,
+   "2 needed, and the two shortest classes suffice": 30,
+   "2 needed, and shortest + longest suffice": 12,
+   "classes needed: 2": 34,
+   "a bar-rigid class": 2,
+   "classes needed: 1": 2
+  },
+  "single": {
+   "1": 2
+  },
+  "examples": [
+   [
+    1,
+    "regular nonagon minus two vertices (Lan\u2013Wei figs. 701\u2013703, 708: four versions, by the gap between the missing vertices)",
+    3
+   ],
+   [
+    2,
+    "regular nonagon minus two vertices (Lan\u2013Wei figs. 701\u2013703, 708: four versions, by the gap between the missing vertices)",
+    3
+   ],
+   [
+    3,
+    "regular nonagon minus two vertices (Lan\u2013Wei figs. 701\u2013703, 708: four versions, by the gap between the missing vertices)",
+    3
+   ]
+  ]
+ },
+ "8,4": {
+  "counts": {
+   "sets": 15,
+   "2 needed, and a pair with the shortest class suffices": 12,
+   "2 needed, and the two shortest classes suffice": 12,
+   "2 needed, and shortest + longest suffice": 5,
+   "classes needed: 2": 12,
+   "a bar-rigid class": 3,
+   "classes needed: 1": 3
+  },
+  "single": {
+   "1": 3
+  },
+  "examples": [
+   [
+    1,
+    "regular octagon",
+    2
+   ],
+   [
+    2,
+    "regular heptagon with its centre",
+    2
+   ],
+   [
+    3,
+    "square with the four outward equilateral apexes (Shinohara\u2019s fig. 1(e)); distances 1, \u221a2, \u221a(2+\u221a3), 1+\u221a3",
+    2
+   ]
+  ]
+ },
+ "9,4": {
+  "counts": {
+   "sets": 4,
+   "2 needed, and a pair with the shortest class suffices": 2,
+   "2 needed, and the two shortest classes suffice": 2,
+   "2 needed, and shortest + longest suffice": 1,
+   "classes needed: 2": 2,
+   "a bar-rigid class": 2,
+   "classes needed: 1": 2
+  },
+  "single": {
+   "1": 2
+  },
+  "examples": [
+   [
+    1,
+    "regular nonagon",
+    2
+   ],
+   [
+    4,
+    "three equilateral triangles with a common centre and parallel sides (Erd\u0151s\u2013Fishburn\u2019s description; 3-fold symmetry about (0, \u22121/\u221a3)). Equivalently: square ABCD (side \u221a2); on sides AD and CD the outward equilateral apexes H, I and the inward apexes F, G of isosceles triangles with apex angle 150\u00b0; E on the axis beyond D with DE = DF = \u221a3 \u2212 1. Distances \u221a3\u22121, \u221a2, 2, \u221a3+1 (the 12-gon chords c\u2081, c\u2082, c\u2083, c\u2085).",
+    2
+   ]
+  ]
+ },
+ "9,5": {
+  "counts": {
+   "sets": 57,
+   "2 needed, and a pair with the shortest class suffices": 44,
+   "2 needed, and the two shortest classes suffice": 41,
+   "2 needed, and shortest + longest suffice": 2,
+   "classes needed: 2": 44,
+   "a bar-rigid class": 7,
+   "classes needed: 1": 7,
+   "classes needed: 3": 6
+  },
+  "single": {
+   "1": 7
+  },
+  "examples": [
+   [
+    1,
+    "regular 8-gon with its centre; maximal (in no 10-point 5-distance set)",
+    2
+   ],
+   [
+    2,
+    "piece of the triangular lattice; maximal (in no 10-point 5-distance set)",
+    2
+   ],
+   [
+    3,
+    "regular 10-gon minus a vertex; a subset of one 10-point 5-distance set",
+    2
+   ]
+  ]
+ },
+ "10,5": {
+  "counts": {
+   "sets": 19,
+   "2 needed, and a pair with the shortest class suffices": 12,
+   "2 needed, and the two shortest classes suffice": 12,
+   "2 needed, and shortest + longest suffice": 3,
+   "classes needed: 2": 12,
+   "a bar-rigid class": 7,
+   "classes needed: 1": 7
+  },
+  "single": {
+   "1": 7
+  },
+  "examples": [
+   [
+    1,
+    "piece of the triangular lattice",
+    2
+   ],
+   [
+    3,
+    "piece of the triangular lattice",
+    2
+   ],
+   [
+    5,
+    "regular 9-gon with its centre",
+    2
+   ]
+  ]
+ },
+ "11,5": {
+  "counts": {
+   "sets": 4,
+   "2 needed, and a pair with the shortest class suffices": 2,
+   "2 needed, and the two shortest classes suffice": 2,
+   "2 needed, and shortest + longest suffice": 2,
+   "classes needed: 2": 2,
+   "a bar-rigid class": 2,
+   "classes needed: 1": 2
+  },
+  "single": {
+   "1": 2
+  },
+  "examples": [
+   [
+    1,
+    "regular 11-gon",
+    2
+   ],
+   [
+    2,
+    "the twelve-point five-distance set minus a point that had 6 nearest neighbours",
+    2
+   ]
+  ]
+ },
+ "12,5": {
+  "counts": {
+   "sets": 1,
+   "a bar-rigid class": 1,
+   "classes needed: 1": 1
+  },
+  "single": {
+   "1": 1
+  },
+  "examples": []
+ },
+ "11,6": {
+  "counts": {
+   "sets": 64,
+   "2 needed, and a pair with the shortest class suffices": 49,
+   "2 needed, and the two shortest classes suffice": 49,
+   "2 needed, and shortest + longest suffice": 15,
+   "classes needed: 2": 49,
+   "a bar-rigid class": 8,
+   "classes needed: 1": 8,
+   "classes needed: 3": 7
+  },
+  "single": {
+   "1": 8
+  },
+  "examples": [
+   [
+    1,
+    "regular 10-gon with its centre",
+    2
+   ],
+   [
+    2,
+    "piece of the triangular lattice",
+    2
+   ],
+   [
+    3,
+    "piece of the triangular lattice",
+    2
+   ]
+  ]
+ },
+ "12,6": {
+  "counts": {
+   "sets": 14,
+   "a bar-rigid class": 5,
+   "classes needed: 1": 5,
+   "2 needed, and a pair with the shortest class suffices": 9,
+   "2 needed, and the two shortest classes suffice": 9,
+   "2 needed, and shortest + longest suffice": 5,
+   "classes needed: 2": 9
+  },
+  "single": {
+   "1": 5
+  },
+  "examples": [
+   [
+    2,
+    "regular 12-gon with its centre minus a vertex",
+    2
+   ],
+   [
+    3,
+    "piece of the triangular lattice",
+    2
+   ],
+   [
+    4,
+    "piece of the triangular lattice",
+    2
+   ]
+  ]
+ },
+ "13,6": {
+  "counts": {
+   "sets": 3,
+   "2 needed, and a pair with the shortest class suffices": 2,
+   "2 needed, and the two shortest classes suffice": 2,
+   "2 needed, and shortest + longest suffice": 1,
+   "classes needed: 2": 2,
+   "a bar-rigid class": 1,
+   "classes needed: 1": 1
+  },
+  "single": {
+   "1": 1
+  },
+  "examples": [
+   [
+    1,
+    "regular 13-gon",
+    2
+   ],
+   [
+    2,
+    "regular 12-gon with its centre",
+    2
+   ]
+  ]
+ },
+ "13,7": {
+  "counts": {
+   "sets": 330,
+   "2 needed, and a pair with the shortest class suffices": 285,
+   "2 needed, and the two shortest classes suffice": 285,
+   "2 needed, and shortest + longest suffice": 222,
+   "classes needed: 2": 285,
+   "classes needed: 3": 8,
+   "a bar-rigid class": 37,
+   "classes needed: 1": 37
+  },
+  "single": {
+   "1": 37
+  },
+  "examples": [
+   [
+    1,
+    "table",
+    2
+   ],
+   [
+    2,
+    "table",
+    3
+   ],
+   [
+    3,
+    "table",
+    3
+   ]
+  ]
+ },
+ "14,7": {
+  "counts": {
+   "sets": 84,
+   "2 needed, and a pair with the shortest class suffices": 59,
+   "2 needed, and the two shortest classes suffice": 58,
+   "2 needed, and shortest + longest suffice": 55,
+   "classes needed: 2": 59,
+   "a bar-rigid class": 25,
+   "classes needed: 1": 25
+  },
+  "single": {
+   "1": 25
+  },
+  "examples": [
+   [
+    1,
+    "regular 13-gon with its centre",
+    2
+   ],
+   [
+    3,
+    "regular 14-gon",
+    2
+   ],
+   [
+    4,
+    "regular 15-gon minus vertex 14",
+    2
+   ]
+  ]
+ },
+ "15,7": {
+  "counts": {
+   "sets": 16,
+   "a bar-rigid class": 11,
+   "classes needed: 1": 11,
+   "2 needed, and a pair with the shortest class suffices": 5,
+   "2 needed, and the two shortest classes suffice": 5,
+   "2 needed, and shortest + longest suffice": 5,
+   "classes needed: 2": 5
+  },
+  "single": {
+   "1": 11
+  },
+  "examples": [
+   [
+    3,
+    "regular 15-gon",
+    2
+   ],
+   [
+    6,
+    "piece of the twelvefold set R\u2081\u2082 + R\u2081\u2082: 3 at radius 2, 6 at radius \u221a3, 5 at radius 1, the centre",
+    2
+   ],
+   [
+    7,
+    "piece of the twelvefold set R\u2081\u2082 + R\u2081\u2082: 3 at radius 2, 6 at radius \u221a3, 5 at radius 1, the centre",
+    2
+   ]
+  ]
+ },
+ "16,7": {
+  "counts": {
+   "sets": 2,
+   "a bar-rigid class": 2,
+   "classes needed: 1": 2
+  },
+  "single": {
+   "1": 2
+  },
+  "examples": []
+ },
+ "15,8": {
+  "counts": {
+   "sets": 572,
+   "2 needed, and a pair with the shortest class suffices": 460,
+   "2 needed, and the two shortest classes suffice": 454,
+   "2 needed, and shortest + longest suffice": 60,
+   "classes needed: 2": 460,
+   "a bar-rigid class": 103,
+   "classes needed: 1": 103,
+   "classes needed: 3": 9
+  },
+  "single": {
+   "1": 102,
+   "4": 1
+  },
+  "examples": [
+   [
+    1,
+    "the lattice piece with rows of 4, 5, 4, 3, 2 points, minus three points",
+    2
+   ],
+   [
+    6,
+    "hexagon of side 2 in the triangular lattice, with its 19 lattice points, minus four points",
+    2
+   ],
+   [
+    7,
+    "hexagon of side 2 in the triangular lattice, with its 19 lattice points, minus four points",
+    2
+   ]
+  ]
+ },
+ "16,8": {
+  "counts": {
+   "sets": 137,
+   "a bar-rigid class": 57,
+   "classes needed: 1": 57,
+   "2 needed, and a pair with the shortest class suffices": 80,
+   "2 needed, and the two shortest classes suffice": 79,
+   "2 needed, and shortest + longest suffice": 27,
+   "classes needed: 2": 80
+  },
+  "single": {
+   "1": 55,
+   "4": 3
+  },
+  "examples": [
+   [
+    5,
+    "the lattice piece with rows of 4, 5, 4, 3, 2 points, minus two points",
+    2
+   ],
+   [
+    10,
+    "hexagon of side 2 in the triangular lattice, with its 19 lattice points, minus three points",
+    2
+   ],
+   [
+    12,
+    "the lattice piece with rows of 4, 5, 4, 3, 2 points, minus two points",
+    2
+   ]
+  ]
+ },
+ "17,8": {
+  "counts": {
+   "sets": 27,
+   "a bar-rigid class": 18,
+   "classes needed: 1": 18,
+   "2 needed, and a pair with the shortest class suffices": 9,
+   "2 needed, and the two shortest classes suffice": 9,
+   "2 needed, and shortest + longest suffice": 5,
+   "classes needed: 2": 9
+  },
+  "single": {
+   "1": 18,
+   "4": 3
+  },
+  "examples": [
+   [
+    7,
+    "hexagon of side 2 in the triangular lattice, with its 19 lattice points, minus two points",
+    2
+   ],
+   [
+    10,
+    "the lattice piece with rows of 4, 5, 4, 3, 2 points, minus a point",
+    2
+   ],
+   [
+    14,
+    "hexagon of side 2 in the triangular lattice, with its 19 lattice points, minus two points",
+    2
+   ]
+  ]
+ },
+ "18,8": {
+  "counts": {
+   "sets": 5,
+   "a bar-rigid class": 5,
+   "classes needed: 1": 5
+  },
+  "single": {
+   "1": 5,
+   "4": 1
+  },
+  "examples": []
+ },
+ "19,8": {
+  "counts": {
+   "sets": 1,
+   "a bar-rigid class": 1,
+   "classes needed: 1": 1
+  },
+  "single": {
+   "1": 1
+  },
+  "examples": []
+ }
+}

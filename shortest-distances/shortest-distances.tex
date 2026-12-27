@@ -1673,6 +1673,68 @@ $\frac{\pi}{2\sqrt3}\cdot4k^2=3.63k^2$; in the limit the disc should win by the 
 representations grows like a power of $\log$, and at $3000$ points the gain is $1\%$.
 
 
+\section{How many classes make a set rigid}\label{sec:classes}
+
+Proposition~\ref{prop:rigid} uses one class as a bar framework. A weaker and more natural requirement uses only the
+pattern: for a set $S$ of classes of $X$, ask that the pairs inside each class of $S$ stay equal to each other,
+with no condition on the ratios between classes and none on the other classes. To first order this is the linear
+system
+\[
+   (p_i-p_j)\cdot(v_i-v_j)=\lambda_k\qquad\text{for every pair }\{i,j\}\text{ of class }k,\ k\in S,
+\]
+in the velocities $v_i$ and one rate $\lambda_k$ per class. Its solutions contain the $4$-dimensional space of
+similarities; if there are no others (rank $2n+|S|-4$) we say that \emph{the classes of $S$ determine $X$}. Then
+$X$ is isolated, up to similarity, among the configurations in which the pairs of each class of $S$ are equal, and
+in particular among those with the pattern of $X$. One class determines $X$ exactly when it is infinitesimally
+rigid as a bar framework (a flex of the bars is a solution with $\lambda=0$).
+
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/class_rigidity.py}{\texttt{class\_rigidity.py}}
+finds, for every rigid set of the \fdtable{} with $n\ge2d-3$ points ($8626$ sets), the least number of classes that
+determine it.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r|r|rrrr|rr}
+$n-2d$ & sets & $1$ class & $2$ & $3$ & more & shortest $+$ one & two shortest\\\hline
+$-3$ & $3768$ & $30$ & $2894$ & $689$ & $152$ & $2722$ & $2074$\\
+$-2$ & $3415$ & $153$ & $3077$ & $185$ & $0$ & $3037$ & $2863$\\
+$-1$ & $1099$ & $158$ & $896$ & $45$ & $0$ & $891$ & $874$\\
+$0$ & $278$ & $99$ & $179$ & $0$ & $0$ & $179$ & $176$\\
+$+1$ & $57$ & $35$ & $22$ & $0$ & $0$ & $22$ & $22$\\
+$+2$ & $8$ & $8$ & & & & &\\
+$+3$ & $1$ & $1$ & & & & &
+\end{tabular}
+\caption{Least number of distance classes that determine a rigid set, by $n-2d$. The last two columns count, among
+the sets that need $2$ classes, those for which the shortest class with one other class suffices, and those for
+which the two shortest classes suffice. For $n-2d=-3$ three sets (all with $5$ points) are rigid but not to first
+order and are not counted in the other columns.}\label{tab:classes}
+\end{table}
+
+\begin{observation}\label{obs:classes}
+In the table, with ranks computed in floating point:
+\begin{enumerate}
+\item every rigid set with $n\ge2d+2$ points ($9$ sets) is determined by its shortest class alone;
+\item every rigid set with $n\ge2d+1$ points ($66$ sets) is determined by its two shortest classes, and $44$ of
+them by the shortest class alone;
+\item every rigid set with $n\ge2d$ points ($344$ sets) is determined by its shortest class and one other class;
+\item every rigid set with $n\ge2d-2$ points ($4858$ sets) is determined by at most $3$ classes;
+\item when one class suffices it is the shortest class, in all but $4$ of $484$ sets (for $n\ge 2d+1$: always).
+\end{enumerate}
+\end{observation}
+
+So the number of classes that are needed falls as $n$ approaches $2d$, and from $n=2d$ on the shortest distances
+carry the rigidity: alone for $n\ge2d+2$, and with the second shortest distance for $n=2d+1$ (the regular
+$(2d+1)$-gon is determined by its sides and shortest diagonals, but not by its sides). For the rigidity program in
+the regime $n\ge2d+1$ this suggests a target that is much smaller than the full pattern:
+\emph{show that the two shortest classes of a set with $n\ge2d+1$ points determine it.} It cannot hold for all sets with $n\ge2d+1$: the honeycomb disc of Theorem~\ref{thm:zoo} with $146$ points and
+$72$ distances ($n=2d+2$) is not determined by its two shortest classes, although it is by its three shortest; a
+disc of the square lattice with $109$ points and $54$ distances is determined by its two shortest classes and not
+by the shortest
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/class_rigidity_examples.py}{\texttt{class\_rigidity\_examples.py}}).
+So, like the other regularities of the table, this one is a statement about small $d$ or about sets near the
+maximum; for large $d$ and sets with $g(d)$ points without stray points, the shortest class alone determines the
+core, by Corollary~\ref{cor:core}.
+
 \section{Assessment and questions}
 
 \begin{enumerate}
@@ -1711,9 +1773,9 @@ large $d$ should be read with that in mind. For $d\le32$ every largest set in ou
 points on the boundary of their hull. \emph{Question:} is the graph $G$ of a largest subset of $\Lambda$ with $d$
 distances always a triangulation of a disc, and is the set filled whenever the maximum for $d$ exceeds that for $d-1$?
 \item \emph{For the rigidity program} (sets with $n\ge2d+1$ points): Proposition~\ref{prop:rigid} applies to any one
-class, not only the shortest. Near the top a single class often has $2n-3$ independent edges. A natural next
-experiment is to ask, in each rigid set with $n\ge2d+1$, whether some class or the union of two classes with a fixed
-ratio is already rigid.
+class, not only the shortest. Near the top a single class often has $2n-3$ independent edges. Section~\ref{sec:classes} asks how few
+classes determine a rigid set: in the table the two shortest classes determine every rigid set with $n\ge2d+1$
+points, and the shortest class alone every one with $n\ge2d+2$ (Observation~\ref{obs:classes}).
 \end{enumerate}
 
 \begin{thebibliography}{99}
