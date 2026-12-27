@@ -1926,6 +1926,17 @@ this level does not help either. What the table shows for $d\le8$ is therefore a
 $d\le10$, and the statement to aim at for larger $d$ must allow a number of classes that grows, or must speak
 only of sets much closer to the maximum.
 
+For $d=9$ and $d=10$ we tested what we could reach: every subset with $n\ge2d+1$ points of the best lattice set
+with $9$ distances ($21$ points; $232$ subsets) and of the one with $10$ distances ($24$ points; $2325$
+subsets), subsets not reduced by symmetry. All of them are determined by their two shortest classes, with exact
+ranks
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/subsets_two_classes.py}{\texttt{subsets\_two\_classes.py}}).
+The same test on the best set with $11$ distances ($27$ points; $20854$ subsets) finds $33$ subsets that need
+three classes; all $20854$ are rigid. The patch property is lost one step earlier than the determination: all
+$232$ subsets for $d=9$ are one patch of their two shortest distances, and $2316$ of the $2325$ for $d=10$
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/subsets_patches.py}{\texttt{subsets\_patches.py}}).
+These are the subsets of one set for each $d$, not all sets with $n\ge2d+1$.
+
 The cut also answers, for sets close to the maximum but not at it, the question whether $G$ must be connected.
 Let $D$ be a disc of the triangular lattice with $N$ points and $d$ distances, and remove from it the lattice
 line through its centre. The rest has $N-O(\sqrt N)$ points and at most $d$ distances; two points on different

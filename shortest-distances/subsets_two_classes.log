@@ -1,0 +1,3 @@
+best set with 9 distances (21 points), up to 2 points removed: {'subsets with n >= 2d + 1': 232, 'determined by the two shortest classes': 232}
+best set with 10 distances (24 points), up to 3 points removed: {'subsets with n >= 2d + 1': 2325, 'determined by the two shortest classes': 2325}
+best set with 11 distances (27 points), up to 4 points removed: {'subsets with n >= 2d + 1': 20854, 'determined by the two shortest classes': 20821, 'by three and not by two': 33}

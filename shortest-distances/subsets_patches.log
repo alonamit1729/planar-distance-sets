@@ -1,0 +1,2 @@
+best set with 9 distances, up to 2 points removed: {'subsets with n >= 2d + 1': 232, 'one patch of shortest triangles': 55, 'one patch of the two shortest distances': 232}
+best set with 10 distances, up to 3 points removed: {'subsets with n >= 2d + 1': 2325, 'one patch of shortest triangles': 554, 'one patch of the two shortest distances': 2316}
