@@ -1780,8 +1780,10 @@ linked pairs is connected, all edges of $G$ turn by the same angle, and after a 
 constant. As $G$ is connected, $X_t$ is a translate of $X$.
 \end{proof}
 
-The honeycomb disc above shows what the rhombus is for: all its angles are $120^\circ$ and all its edges are linked,
-but nothing fixes the ratio of the two lengths, and the set flexes with it. Among the triangular-lattice sets
+The rhombus is one way to fix the ratio of the two lengths, and a closed polygon is another: in the honeycomb
+disc of Theorem~\ref{thm:zoo} ($138$ points, $68$ distances) all edges are linked and there is no rhombus, but each
+hexagon is a closed hexagon with equal sides and equal angles, which forces the ratio $\sqrt3$, and the first-order
+test confirms that its two shortest classes determine it. Among the triangular-lattice sets
 with $8$ distances the hypothesis holds for all $26$ sets with $17$ points, for $131$ of $134$ with $16$, for
 $517$ of $561$ with $15$ and for $1530$ of $1865$ with $14$
 (\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/linked_edges.py}{\texttt{linked\_edges.py}});
@@ -1870,9 +1872,10 @@ $M=7,9,11,12,13,15,17$, the ratio of the diagonal over two sides to the side in 
 last set has the golden ratio $2\cos(\pi/5)$; these $9$ sets are built on regular polygons, where the closing
 polygon fixes the ratio as in Proposition~\ref{prop:polygon} (we did not match each of them against the
 hypothesis of that proposition). Step (i) is a statement for small $d$ or for sets near the maximum, not for all sets with
-$n\ge2d+1$: the honeycomb disc with $146$ points and $72$ distances has $n=2d+2$, and its largest patch covers
-$31$ points (its two shortest distances give hexagons with their long diagonals missing, and the triangles of
-second neighbours split into two families). The square-lattice disc with $109$ points, the disc of the form
+$n\ge2d+1$: the disc of the triangular lattice with every third lattice line of one direction removed, with
+$146$ points and $72$ distances, has $n=2d+2$, and its largest patch covers $31$ points (the set is a union of
+strips two lines wide, and two neighbouring strips are joined only by pairs at distance $\sqrt3$ perpendicular to
+them, so the strips slide). The honeycomb disc with $138$ points, the square-lattice disc with $109$, the disc of the form
 $2x^2+xy+2y^2$ with $487$ and the disc of the ring of $\sqrt{-7}$ with $361$ and $785$ points are each covered
 by one patch.
 
@@ -1909,8 +1912,11 @@ So the number of classes that are needed falls as $n$ approaches $2d$, and from 
 carry the rigidity: alone for $n\ge2d+2$, and with the second shortest distance for $n=2d+1$ (the regular
 $(2d+1)$-gon is determined by its sides and shortest diagonals, but not by its sides). For the rigidity program in
 the regime $n\ge2d+1$ this suggests a target that is much smaller than the full pattern:
-\emph{show that the two shortest classes of a set with $n\ge2d+1$ points determine it.} It cannot hold for all sets with $n\ge2d+1$: the honeycomb disc of Theorem~\ref{thm:zoo} with $146$ points and
-$72$ distances ($n=2d+2$) is not determined by its two shortest classes, although it is by its three shortest; a
+\emph{show that the two shortest classes of a set with $n\ge2d+1$ points determine it.} It cannot hold for all sets with $n\ge2d+1$: the disc of the triangular lattice with every third
+lattice line of one direction removed, with $146$ points and
+$72$ distances ($n=2d+2$), is not determined by its two shortest classes, although it is by its three shortest; the
+honeycomb disc of Theorem~\ref{thm:zoo} ($138$ points, $68$ distances) is determined by its two shortest classes
+and not by the shortest; a
 disc of the square lattice with $109$ points and $54$ distances is determined by its two shortest classes and not
 by the shortest
 (\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/class_rigidity_examples.py}{\texttt{class\_rigidity\_examples.py}}).
