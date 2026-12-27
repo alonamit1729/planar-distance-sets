@@ -1302,7 +1302,13 @@ So at level $q$ no split prime allows a saving, and the nonsplit primes do not e
 (Proposition~\ref{prop:kneser}). What is missing for Conjecture~\ref{conj:density} is the same statement modulo
 $q^k$ and for several primes together, mixed with the factor $\mathbb C$. The proof above suggests how it should
 go: a set whose differences avoid one norm class is an independent set of a graph with square-root cancellation,
-hence very thin, and a thin set cannot pay for the classes it does hit.
+hence very thin, and a thin set cannot pay for the classes it does hit. At the first level beyond this, classes modulo
+$\mathfrak p^2\bar{\mathfrak p}$ for $q=7$ ($343$ classes), a search by simulated annealing found no saving:
+among the sets whose density in the least coset of an ideal that contains them is at most $0.7$, $0.5$, $0.3$, the
+least ratio of $\mu(Y-Y)$ to the density that it found was $1/0.7$, $1/0.5$, $1/0.3$ up to rounding, attained by
+sets whose differences realise every norm
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/split_level_49.py}{\texttt{split\_level\_49.py}};
+a search, not a proof).
 
 \subsection{Sets with exactly $g(d)$ points}
 
@@ -1752,6 +1758,9 @@ The count for $3$ classes is met from $n=5,6,8,9,10$ on for $d=3,\dots,7$. Below
 than $3$ classes occur: $146$ of $465$ for $(n,d)=(5,4)$, $612$ of $3061$ for $(6,5)$, $4$ of $508$ for
 $(7,5)$, $15$ of $1897$ for $(8,6)$; at the threshold and above they almost disappear ($2$ of $698$ for $(9,6)$,
 $3$ of $3807$ for $(10,7)$, none of the $6952$ sets with $n\ge2d-2$ or $(n,d)=(11,7)$).
+
+For each of the $46$ lattice sets of Table~\ref{tab:best} ($d\le48$, all with $n\ge2d+1$) the shortest class alone
+determines the set: $G$ is infinitesimally rigid.
 
 So the number of classes that are needed falls as $n$ approaches $2d$, and from $n=2d$ on the shortest distances
 carry the rigidity: alone for $n\ge2d+2$, and with the second shortest distance for $n=2d+1$ (the regular
