@@ -15,10 +15,10 @@ nearest-neighbour distance is the robust object; a subset of the triangular latt
 best possible number of distances is, up to εn points, a full disc of a sublattice (new proof, not yet checked by
 anyone else), so its G* has about 3n edges and 2n triangles; on the theorems of Goel's paper (Hexagon 2612.04101) the same holds for all planar sets
 with n ≥ (1 − η) g(d) points (Theorem 30, through the finite adeles; the third version claimed this with a circular
-argument; also new and unchecked); an exchange argument (Proposition 38, Corollary 39) then shows that a set with exactly g(d)
+argument; also new and unchecked); an exchange argument (Proposition 39, Corollary 40) then shows that a set with exactly g(d)
 points has at most as many holes in its core as it has stray points, which explains the "law of six" in the core; a point off the lattice costs such a set at least n^(1-δ) private distances
-(Proposition 40), and since adding a neighbour to a set costs at most as many new distances as the set has runs in that direction (Lemma 41), such a set has no point off the lattice, or at least n^(1/2-δ) of them, or a lattice part with n^(1-δ) holes (Proposition 42); thresholds 2/3, 3/4, 6/7 for triangles and for vertices
-of degree 5 and 6 at a fixed share of g(d), conditional on a density conjecture (its missing piece, a gap at the split primes, is proved at level q for every split prime: Proposition 35); and in the data each point missing
+(Proposition 41), and since adding a neighbour to a set costs at most as many new distances as the set has runs in that direction (Lemma 42), such a set has no point off the lattice, or at least n^(1/2-δ) of them, or a lattice part with n^(1-δ) holes (Proposition 43); thresholds 2/3, 3/4, 6/7 for triangles and for vertices
+of degree 5 and 6 at a fixed share of g(d), conditional on a density conjecture (its missing piece, a gap at the split primes, is proved at level q for every split prime, Proposition 35, so the conjecture holds for periodic sets whose period is a split prime or has only nonsplit prime factors, Corollary 36); and in the data each point missing
 from g(d) costs at most 6 triangles and 6 edges. Section 5.6 computes the best lattice sets for d ≤ 48 (two values improve
 on Bao and Yu, arXiv 2509.00880): they are filled hexagon-like patches that attain or nearly attain Harborth's edge
 bound; from the hexagon of side 11 on discs are better, which answers a conjecture of Bao and Yu, and sets with nearly
@@ -39,7 +39,7 @@ the fewest distances then never attain Harborth's bound.
 | `lattice_all.py` | all the largest sets of that search for d ≤ 32, up to symmetry: how many, filled or not, connected or not; output `lattice_all.log` (about 2 minutes; reads `lattice_best.json`) |
 | `local_search.py` | exchange test on the sets of `lattice_best.json`: remove up to 3 points that carry a private distance, add one more than were removed; also the cheapest single addition and the runs of each set; output `local_search.log` (under a minute) |
 | `cheapest_addition.py` | cheapest single lattice point to add to hexagons and discs (new distances it creates, against the number of runs); output `cheapest_addition.log` |
-| `hexagons.py` | Proposition 46: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
+| `hexagons.py` | Proposition 47: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
 | `pentagonal.py`, `pentagonal.c` | model sets of Z[ζ₅]: checks Proposition 17 on small sets and counts the two sets of Theorem 16 with about 595,000 points; output `pentagonal.log` (build the C program first: `gcc -O2 -o pentagonal pentagonal.c -lm`) |
 
 Run: `pip install numpy scipy`, with a checkout of `alonamit1729/affinemess-website` next to this repository (or

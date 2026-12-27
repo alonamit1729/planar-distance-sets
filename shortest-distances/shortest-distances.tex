@@ -1219,6 +1219,38 @@ the largest ratio is $0.694$, at $q=19$, $m=2$), and for $q=7$ and $q=13$ the st
 Observation~\ref{obs:split}.
 \end{proof}
 
+Together with Proposition~\ref{prop:kneser} this proves Conjecture~\ref{conj:density} for a class of sets:
+the periodic ones, for these periods.
+
+\begin{corollary}[Periodic sets]\label{cor:periodic}
+Let $M$ be a prime $\equiv1\pmod3$, or an integer all of whose prime factors are $3$ or $\equiv2\pmod3$. Let $Y$
+be a nonempty set of residue classes of $\Z[\omega]$ modulo $M$, let
+$S_R=\{z\in\Z[\omega]:\ |z|\le R,\ z\bmod M\in Y\}$, $n=|S_R|$, and let $0.7\le\vartheta<1$. Then one of the
+following holds.
+\begin{enumerate}
+\item $Y$ lies in a coset of an ideal $I\supseteq M\Z[\omega]$ and contains more than $\vartheta$ of its classes.
+Then $S_R$ is filled, in a coset of the lattice $I$, with no strays, fewer than $(1/\vartheta-1)\,n+O(\sqrt n)$ holes
+and $b=O(\sqrt n)$; its graph $G^*$ is the graph of the least distance of $I$, and it has at least
+$(6-4/\vartheta-o(1))\,n$ triangles.
+\item $\liminf_{R\to\infty}D(S_R)\sqrt{\log n}/n\ge c_\triangle/\vartheta$: the set $S_R$ has at most
+$\vartheta+o(1)$ times as many points as the lattice disc with the same number of distances.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $\widetilde Y\subseteq\widehat\cO$ be the preimage of $Y$, a compact open set of measure $\delta=|Y|/M^2$. The
+measures of the sets $S_R$ in the sense of \cite[Proposition~5.10]{AR3} converge to $1_A\,dm$ with
+$A=\Delta\times\widetilde Y$, $\Delta$ the unit disc, and $\mathsf N(\cD_A)=[0,4)\times N(\widetilde Y-\widetilde Y)$.
+By the first inequality in the proof of Theorem~\ref{thm:stab},
+$\liminf D(S_R)\sqrt{\log n}/n\ge c_\triangle\,\sigma(N(\widetilde Y-\widetilde Y))/\delta$. If
+$\sigma(N(\widetilde Y-\widetilde Y))\ge\delta/\vartheta$ this is (2). Otherwise, for a split prime $M$,
+Proposition~\ref{prop:splitq} gives the ideal ($\sigma(N(\widetilde Y-\widetilde Y))$ is the number
+$\mu(Y-Y)$ defined above); in the other case $\delta/\vartheta<\frac32\delta$, and Proposition~\ref{prop:kneser}
+gives a saturated open subgroup $H=\widetilde Y-\widetilde Y$, an ideal, with $\widetilde Y$ in one coset of it and
+$|H|=\sigma(N(H))<\delta/\vartheta$. The statements on $S_R$ follow from
+Proposition~\ref{prop:holes}: $N-h=n$ and $h<(1-\vartheta)N+O(\sqrt N)$.
+\end{proof}
+
 So at level $q$ no split prime allows a saving, and the nonsplit primes do not either
 (Proposition~\ref{prop:kneser}). What is missing for Conjecture~\ref{conj:density} is the same statement modulo
 $q^k$ and for several primes together, mixed with the factor $\mathbb C$. The proof above suggests how it should
