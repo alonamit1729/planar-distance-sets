@@ -1759,6 +1759,36 @@ than $3$ classes occur: $146$ of $465$ for $(n,d)=(5,4)$, $612$ of $3061$ for $(
 $(7,5)$, $15$ of $1897$ for $(8,6)$; at the threshold and above they almost disappear ($2$ of $698$ for $(9,6)$,
 $3$ of $3807$ for $(10,7)$, none of the $6952$ sets with $n\ge2d-2$ or $(n,d)=(11,7)$).
 
+For pieces of the triangular lattice the second class can be seen at work, and this part is a proof.
+
+\begin{proposition}[Two classes, for pieces of the triangular lattice]\label{prop:twoclasses}
+Let $X$ be a finite planar set in which the distances $1$ and $\sqrt3$ occur, and $G$ the graph of the pairs at
+distance $1$. Call two edges of $G$ \emph{linked} if they share a point and enclose an angle of $60^\circ$ or
+$120^\circ$. Suppose that $G$ is connected, that the graph of the linked pairs on the edges of $G$ is connected,
+and that $X$ contains a unit rhombus: two triangles of $G$ with a common edge. Then $X$ is isolated, up to
+similarity, among the configurations in which the pairs at distance $1$ stay equal to each other and the pairs at
+distance $\sqrt3$ stay equal to each other.
+\end{proposition}
+
+\begin{proof}
+Let $X_t$ be a continuous path of such configurations, $X_0=X$, scaled so that the first common length is $1$, and
+let $\ell_t$ be the second. In the rhombus the two triangles stay equilateral, and by continuity they stay on
+opposite sides of their common edge, so the two far vertices stay at distance $\sqrt3$; this pair belongs to the
+second class, so $\ell_t=\sqrt3$. Two linked edges $uv$, $uw$ span a triangle with sides $1,1,1$ or $1,1,\sqrt3$
+in every $X_t$, and its orientation does not change; so the angle from $uv$ to $uw$ is constant. Since the graph of
+linked pairs is connected, all edges of $G$ turn by the same angle, and after a rotation every edge vector of $G$ is
+constant. As $G$ is connected, $X_t$ is a translate of $X$.
+\end{proof}
+
+The honeycomb disc above shows what the rhombus is for: all its angles are $120^\circ$ and all its edges are linked,
+but nothing fixes the ratio of the two lengths, and the set flexes with it. Among the triangular-lattice sets
+with $8$ distances the hypothesis holds for all $26$ sets with $17$ points, for $131$ of $134$ with $16$, for
+$517$ of $561$ with $15$ and for $1530$ of $1865$ with $14$
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/linked_edges.py}{\texttt{linked\_edges.py}});
+the exact first-order test finds that the two shortest classes determine $26$, $134$, $556$ and $1794$ of them.
+So for lattice pieces the proposition explains most of Observation~\ref{obs:classes}; in the remaining sets $G$ or
+the linking is disconnected, and classes do the work in a way the proposition does not capture.
+
 For each of the $46$ lattice sets of Table~\ref{tab:best} ($d\le48$, all with $n\ge2d+1$) the shortest class alone
 determines the set: $G$ is infinitesimally rigid.
 
