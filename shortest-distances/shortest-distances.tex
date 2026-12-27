@@ -2082,7 +2082,7 @@ Corollary~\ref{cor:core}.
 This subsection takes up the question just asked. It gives a proof for lattice patches without any set of points no two of which are neighbours, and without two
 neighbours in the interior; an exact combinatorial certificate, which replaces the
 floating-point ranks above; and a complete list, within our family of norm sets, of the lattice sets with
-$n\ge2d+1$ points for $d\le14$.
+$n\ge2d+1$ points for $d\le16$.
 
 \begin{lemma}[Attachment]\label{lem:attach}
 Let $X$ be a finite planar set and $S$ a set of classes of $X$. Call a subset $Y\subset X$ \emph{determined} if it
@@ -2210,7 +2210,7 @@ set is the best one for $d=11,12$ and for $d=15,16$).
 So the floating-point statements above for one, two and three removed points are now exact, on a larger range,
 and four is the number of points whose removal first breaks the pattern.
 
-\paragraph{All lattice sets with $n\ge2d+1$, for $d\le14$.} A set with $g(d)-1$ points need not lie in a set
+\paragraph{All lattice sets with $n\ge2d+1$, for $d\le16$.} A set with $g(d)-1$ points need not lie in a set
 with $g(d)$ points. So we enumerated, for each norm set of the family of Section~\ref{sec:best}, \emph{every}
 subset of the lattice with these norms and at least $2d+1$ points, up to the symmetries of the lattice
 (\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/lattice_2d1.py}{\texttt{lattice\_2d1.py}}).
@@ -2233,28 +2233,38 @@ $d$ & points & sets & not determined by the two shortest classes\\\hline
 11 & 23--27 & 3947 & 6 sets, all with 23 points\\
 12 & 25--27 & 576 & none\\
 13 & 27--31 & 6328 & none\\
-14 & 29--34 & 224669 & 352 sets with 29 points, 11 with 30 points
+14 & 29--34 & 224669 & 352 sets with 29 points, 11 with 30 points\\
+15 & 31--37 & 668949 & 1841 sets with 31 points, 101 with 32, 3 with 33\\
+16 & 33--36 & 190209 & 669 sets with 33 points, 18 with 34
 \end{tabular}
 \caption{Subsets of the triangular lattice with exactly $d$ distances, smallest distance $1$ and $n\ge2d+1$
 points, in the norm families of Section~\ref{sec:best}, up to symmetry. All sets are certified by attachment
-except those of the last column, which are determined by their three shortest classes and not by two (exact
-ranks).}\label{tab:2d1}
+except those of the last column and $14$ sets with $15$ distances and $31$ points, which two classes do
+determine (exact ranks). The sets of the last column are determined by their three shortest classes, except
+$6$ with $d=15$ and $13$ with $d=16$.}\label{tab:2d1}
 \end{table}
 
 \begin{observation}\label{obs:2d1}
 Within the norm families searched, every subset of the triangular lattice with $d\le13$ distances and
 $n\ge2d+1$ points is determined by its two shortest classes, except $6$ sets with $23$ points and $11$ distances.
 In particular this holds for $d=9$ and $d=10$, and for every $d\le13$ it holds for all sets with $n\ge2d+2$
-points. For $d=14$ there are $363$ exceptions, $11$ of them with $n=2d+2=30$ points; all have at most
-$30=g_\Lambda(14)-4$ points, where $g_\Lambda(14)=34$ is the largest size in the family. For every $d\le14$,
-all sets with at least $g_\Lambda(d)-3$ points and $n\ge2d+1$ are determined by their two shortest classes.
+points. For $d=14$ there are $363$ exceptions, $11$ of them with $n=2d+2=30$ points, and for $d=15$ there are $1945$,
+$3$ of them with $n=2d+3=33$ points. Write $g_\Lambda(d)$ for the largest size in the family
+($g_\Lambda(14)=34$, $g_\Lambda(15)=g_\Lambda(16)=37$). For every $d\le15$, all sets with at least
+$g_\Lambda(d)-3$ points and $n\ge2d+1$ are determined by their two shortest classes. For $d=16$ this fails:
+$18$ sets with $16$ distances and $34=g_\Lambda(16)-3$ points are not. (The largest sets with exactly $16$
+distances have $36$ points; the set with $37$ has $15$.) Each of the $18$ has a point with only one partner at
+distance $1$ or $\sqrt3$ in the set, and such a point turns freely about its partner, whatever the rest does.
 \end{observation}
 
 \paragraph{Where the question stands.} \emph{Is a set with $d$ distances, at least $g(d)-3$ points and
 $n\ge2d+1$ determined by its two shortest classes?}
 For $d\le8$: yes, by the classification behind the table (Observation~\ref{obs:classes}; floating-point ranks
-for $d\le7$, exact for $d=8$). For subsets of the triangular lattice in our norm families: yes for $d\le14$
-(Observation~\ref{obs:2d1}), and yes for the best sets without up to $3$ points for $d\le24$. Proved in general:
+for $d\le7$, exact for $d=8$). For subsets of the triangular lattice in our norm families: yes for $d\le15$ and no for
+$d=16$, where $18$ sets with $g_\Lambda(16)-3=34$ points have a point that hangs on one pair
+(Observation~\ref{obs:2d1}). So the question has to be asked for sets in which every point has two partners
+at the two shortest distances, or with $g(d)-2$ in place of $g(d)-3$; in the family, every set with at least
+$g_\Lambda(d)-2$ points and $n\ge2d+1$ is determined by its two shortest classes for all $d\le16$. The best sets without up to $3$ points are determined for $d\le24$. Proved in general:
 a patch without any set of points no two of which are neighbours, or without two neighbours in its
 interior, stays one cluster of triangles with sides $1$ and $\sqrt3$, and is determined once it contains a seed
 (Theorem~\ref{thm:removal}). Not proved: removed points that are neighbours, apart from one pair in the
@@ -2310,7 +2320,7 @@ sets with $n\ge2d+1$, and no fixed number of shortest classes suffices for large
 (Proposition~\ref{prop:nok}). Already for $d=11$ a set with $n=2d+1$ points needs its three shortest classes
 (Proposition~\ref{prop:eleven}). For subsets of the triangular lattice the two shortest classes do determine every set with
 $n\ge2d+1$ and $d\le13$ in our norm families, apart from $6$ sets with $d=11$, and every set with at least
-$g_\Lambda(d)-3$ points for $d\le14$ (Section~\ref{sec:nextmax}, where removing points from a
+$g_\Lambda(d)-3$ points for $d\le15$, but not for $d=16$ (Section~\ref{sec:nextmax}, where removing points from a
 lattice patch is also treated by proof). \emph{Question:} for $d=9$ and $d=10$, is every rigid
 set with $n\ge2d+1$ points, on a lattice or not, determined by its two shortest classes?
 \end{enumerate}
