@@ -1,0 +1,35 @@
+== sets with g(d) points (table) ==
+(7,3) regular heptagon             n=   7 d=  3  fill 0.556  adm 0.632  twos mean 0.000 max 0.000  bis 1.00 vs 1.00  line k=2 kn/d^2=1.56
+(7,3) regular hexagon + centre     n=   7 d=  3  fill 0.619  adm 0.619  twos mean 0.229 max 0.400  bis 1.86 vs 1.00  line k=3 kn/d^2=2.33
+(9,4) regular nonagon              n=   9 d=  4  fill 0.438  adm 0.489  twos mean 0.000 max 0.000  bis 1.00 vs 1.00  line k=2 kn/d^2=1.12
+(9,4) piece of the triangular      n=   9 d=  4  fill 0.514  adm 0.536  twos mean 0.171 max 0.429  bis 1.83 vs 1.00  line k=3 kn/d^2=1.69
+(9,4) piece of the triangular      n=   9 d=  4  fill 0.446  adm 0.466  twos mean 0.155 max 0.286  bis 1.75 vs 1.00  line k=3 kn/d^2=1.69
+(9,4) three equilateral triang     n=   9 d=  4  fill 0.522  adm 0.586  twos mean 0.190 max 0.429  bis 2.08 vs 1.00  line k=3 kn/d^2=1.69
+(12,5) piece of the triangular     n=  12 d=  5  fill 0.482  adm 0.526  twos mean 0.168 max 0.500  bis 2.09 vs 1.20  line k=4 kn/d^2=1.92
+(13,6) regular 13-gon              n=  13 d=  6  fill 0.306  adm 0.409  twos mean 0.000 max 0.000  bis 1.00 vs 1.00  line k=2 kn/d^2=0.72
+(13,6) regular 12-gon with its     n=  13 d=  6  fill 0.397  adm 0.459  twos mean 0.119 max 0.455  bis 1.92 vs 1.00  line k=3 kn/d^2=1.08
+(13,6) piece of the triangular     n=  13 d=  6  fill 0.447  adm 0.508  twos mean 0.168 max 0.455  bis 2.08 vs 1.00  line k=4 kn/d^2=1.44
+(16,7) piece of the triangular     n=  16 d=  7  fill 0.403  adm 0.470  twos mean 0.160 max 0.429  bis 2.27 vs 1.14  line k=4 kn/d^2=1.31
+(16,7) piece of the triangular     n=  16 d=  7  fill 0.382  adm 0.450  twos mean 0.163 max 0.429  bis 2.25 vs 1.14  line k=4 kn/d^2=1.31
+(19,8) hexagon of side 2 in the    n=  19 d=  8  fill 0.366  adm 0.440  twos mean 0.167 max 0.471  bis 2.47 vs 1.25  line k=5 kn/d^2=1.48
+
+== best lattice sets ==
+best set, 3 distances              n=   7 d=  3  fill 0.619  adm 0.619  twos mean 0.229 max 0.400  bis 1.86 vs 1.00  line k=3 kn/d^2=2.33
+best set, 7 distances              n=  16 d=  7  fill 0.403  adm 0.470  twos mean 0.160 max 0.429  bis 2.27 vs 1.14  line k=4 kn/d^2=1.31
+best set, 11 distances             n=  27 d= 11  fill 0.293  adm 0.373  twos mean 0.143 max 0.480  bis 2.68 vs 1.36  line k=6 kn/d^2=1.34
+best set, 15 distances             n=  37 d= 15  fill 0.238  adm 0.317  twos mean 0.136 max 0.486  bis 2.95 vs 1.40  line k=7 kn/d^2=1.15
+best set, 19 distances             n=  48 d= 19  fill 0.200  adm 0.273  twos mean 0.123 max 0.478  bis 3.12 vs 1.47  line k=8 kn/d^2=1.06
+best set, 23 distances             n=  61 d= 23  fill 0.173  adm 0.242  twos mean 0.117 max 0.475  bis 3.33 vs 1.61  line k=9 kn/d^2=1.04
+best set, 27 distances             n=  72 d= 27  fill 0.156  adm 0.222  twos mean 0.109 max 0.471  bis 3.44 vs 1.63  line k=9 kn/d^2=0.89
+best set, 31 distances             n=  81 d= 31  fill 0.141  adm 0.202  twos mean 0.103 max 0.418  bis 3.50 vs 1.58  line k=9 kn/d^2=0.76
+best set, 35 distances             n=  96 d= 35  fill 0.129  adm 0.188  twos mean 0.099 max 0.468  bis 3.66 vs 1.71  line k=10 kn/d^2=0.78
+best set, 39 distances             n= 108 d= 39  fill 0.119  adm 0.175  twos mean 0.095 max 0.481  bis 3.75 vs 1.74  line k=12 kn/d^2=0.85
+best set, 43 distances             n= 115 d= 43  fill 0.114  adm 0.168  twos mean 0.093 max 0.469  bis 3.81 vs 1.65  line k=12 kn/d^2=0.75
+best set, 47 distances             n= 129 d= 47  fill 0.104  adm 0.155  twos mean 0.089 max 0.465  bis 3.89 vs 1.72  line k=12 kn/d^2=0.70
+
+== discs ==
+disc |z|^2 <= 7                    n=  31 d= 13  fill 0.269  adm 0.352  twos mean 0.140 max 0.483  bis 2.81 vs 1.31  line k=6 kn/d^2=1.10
+disc |z|^2 <= 13                   n=  55 d= 21  fill 0.187  adm 0.259  twos mean 0.119 max 0.472  bis 3.24 vs 1.57  line k=8 kn/d^2=1.00
+disc |z|^2 <= 31                   n= 121 d= 44  fill 0.112  adm 0.165  twos mean 0.092 max 0.479  bis 3.86 vs 1.73  line k=12 kn/d^2=0.75
+disc |z|^2 <= 49                   n= 187 d= 65  fill 0.082  adm 0.124  twos mean 0.079 max 0.481  bis 4.21 vs 1.86  line k=15 kn/d^2=0.66
+disc |z|^2 <= 100                  n= 367 d=120  fill 0.051  adm 0.079  twos mean 0.061 max 0.488  bis 4.75 vs 2.05  line k=21 kn/d^2=0.54
