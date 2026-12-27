@@ -1950,6 +1950,14 @@ A line cut gives $n\ge2d+2$ from $d=15$ on: the hexagon of side $3$ ($37$ points
 second row of $5$ points has $32$ points and $15$ distances, its outer row of $4$ points is joined to the rest by
 no pair at distance $1$, and it needs its three shortest classes (\texttt{cut\_line.py}, exact).
 
+The other half of Observation~\ref{obs:classes}, that the shortest class alone determines a set with
+$n\ge2d+2$, is lost sooner and more often: a point of degree $2$ in $G$ whose neighbours are not adjacent, or of
+degree $1$, is enough. Among the subsets with $n\ge2d+3$ points of the best sets with $11$, $13$ and $14$
+distances the shortest class determines $325$ of $379$, $308$ of $497$ and $4220$ of $6580$, while the two
+shortest classes determine all of them
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/subsets_one_class.py}{\texttt{subsets\_one\_class.py}},
+floating-point ranks).
+
 The cut also answers, for sets close to the maximum but not at it, the question whether $G$ must be connected.
 Let $D$ be a disc of the triangular lattice with $N$ points and $d$ distances, and remove from it the lattice
 line through its centre. The rest has $N-O(\sqrt N)$ points and at most $d$ distances; two points on different
