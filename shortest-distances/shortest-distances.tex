@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\gh}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/#1}{\texttt{#2}}}
+\newcommand{\fdtable}{\href{https://affinemess.com/fixed-distances.html}{Fixed Distances table}}
+
+\title{The graph of shortest distances of planar sets with few distances}
+\author{Alon Amit and Claude (Anthropic)}
+\date{27 December 2026 \quad (working note, not refereed)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The arguments about planar sets with few distinct distances, from Erd\H{o}s and Fishburn \cite{EF} to our own
+papers \cite{g7,g8}, all use the \emph{diameter graph}. We look at the opposite end: the graph $G(X)$ whose edges
+are the pairs at the \emph{smallest} distance of $X$. We computed it for all $118{,}549$ sets with coordinates in
+the \fdtable{} (every classified cell with $d\le8$ distances, and the lists for $d=7$). The graph becomes connected,
+triangle-rich and rigid as $n$ approaches the maximum $g(d)$, and several extremal sets attain Harborth's bound
+for the number of edges of such a graph. On the proof side we explain why $G(X)$ is a poor tool for the deletion
+arguments that make the diameter graph useful, and prove two criteria that make it a good tool for recognising
+lattice sets and rigid sets. We also give examples showing that several patterns seen in the data are
+small-$d$ phenomena.
+\end{abstract}
+
+\section{Definitions and what is known}
+
+Let $X\subset\R^2$ be finite with $n$ points and $d$ distinct distances, scaled so that its smallest distance is
+$1$. The \emph{shortest-distance graph} $G=G(X)$ has vertex set $X$ and an edge $xy$ whenever $|x-y|=1$. Unit
+discs about the points of $X$ have disjoint interiors and touch exactly along the edges of $G$, so $G$ is a
+\emph{penny graph} (a contact graph of unit discs, also called a minimum distance graph). Known facts:
+\begin{enumerate}
+\item $G$ is planar and every vertex has degree at most $6$, since two neighbours of a point subtend an angle of
+at least $60^\circ$ at it. A vertex of the convex hull with an interior angle below $180^\circ$ has degree at most
+$3$, so $G$ is $3$-degenerate and $4$-colourable.
+\item (Harborth \cite{Harborth}) $G$ has at most $h(n)=\lfloor 3n-\sqrt{12n-3}\rfloor$ edges, with equality for
+suitable ``spiral'' pieces of the triangular lattice.
+\item (Swanepoel \cite{Swanepoel}, after Csizmadia \cite{Csizmadia}) The independence number satisfies
+$\alpha(G)\ge 8n/31$. There are penny graphs with $\alpha(G)\le 5n/16$ (Pach and T\'oth \cite{PT}).
+\end{enumerate}
+Neither Erd\H{o}s and Fishburn \cite{EF}, nor Wei's proof of $g(6)=13$ \cite{Wei}, nor our papers \cite{g7,g8} use
+$G$. They use the diameter graph, whose main property is that every two diameters meet. As a result, the largest
+distance can be removed by deleting at most $\lceil m/2\rceil$ points, where $m\le 2d+1$ is the number of endpoints
+of diameters \cite[Lemma 8]{g7}.
+
+\section{Observations}\label{sec:obs}
+
+The program \gh{graphs.py}{graphs.py} reads every set of the table that has coordinates. That is all cells with
+$d\le6$; for $d=7$, the classified cells $11\le n\le 16$ and the lists for $7\le n\le10$, which are lower bounds;
+for $d=8$, the classified cells $14\le n\le19$. The cell $(6,7)$ is left out, since $n\le d$ there. The program
+splits the distances into their $d$ classes from the coordinates and checks that the split is clean: inside a class,
+values differ by at most $8.2\cdot10^{-8}$ of the diameter, and the gaps between classes are at least $10^6$ times
+larger. So $G$ is computed exactly. The rigidity rank in the last columns is a floating-point rank. Per-cell numbers
+are in \gh{summary.json}{summary.json}, and the sets behind the statements below are in
+\gh{special.txt}{special.txt}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$(n,d)$ & sets & connected & isolated pt & max edges & $h(n)$ & $G$ rigid & one patch & interior deg.\\
+\midrule
+$(9,4)$ & 4 & 75\% & 25\% & 16 & 16 & 50\% & 50\% & 4.38\\
+$(12,5)$ & 1 & 100\% & 0 & 24 & 24 & 100\% & 100\% & 6.00\\
+$(12,6)$ & 14 & 86\% & 14\% & 23 & 24 & 36\% & 36\% & 4.64\\
+$(13,6)$ & 3 & 67\% & 33\% & 24 & 26 & 33\% & 33\% & 4.50\\
+$(10,7)$ & 3807 & 36\% & 42\% & 18 & 19 & 0.4\% & 0.4\% & 3.27\\
+$(11,7)$ & 2094 & 59\% & 25\% & 21 & 21 & 1.2\% & 1.2\% & 3.72\\
+$(12,7)$ & 957 & 79\% & 13\% & 23 & 24 & 4\% & 4\% & 4.12\\
+$(13,7)$ & 330 & 91\% & 6\% & 26 & 26 & 11\% & 11\% & 4.49\\
+$(14,7)$ & 84 & 98\% & 2\% & 29 & 29 & 30\% & 27\% & 4.84\\
+$(15,7)$ & 16 & 100\% & 0 & 31 & 31 & 69\% & 50\% & 5.17\\
+$(16,7)$ & 2 & 100\% & 0 & 33 & 34 & 100\% & 100\% & 5.57\\
+$(14,8)$ & 1906 & 89\% & 7\% & 28 & 29 & 5\% & 5\% & 4.38\\
+$(15,8)$ & 572 & 95\% & 3\% & 31 & 31 & 18\% & 15\% & 4.72\\
+$(16,8)$ & 137 & 99\% & 1.5\% & 34 & 34 & 40\% & 31\% & 5.04\\
+$(17,8)$ & 27 & 100\% & 0 & 36 & 36 & 67\% & 52\% & 5.35\\
+$(18,8)$ & 5 & 100\% & 0 & 39 & 39 & 100\% & 80\% & 5.62\\
+$(19,8)$ & 1 & 100\% & 0 & 42 & 42 & 100\% & 100\% & 6.00\\
+\bottomrule
+\end{tabular}
+\caption{Rigid sets of some cells near the top. ``$G$ rigid'': the bar framework $(X,G)$ is infinitesimally rigid
+(rank $2n-3$). ``One patch'': the equilateral triangles of $G$, joined when they share an edge, form one cluster
+covering all of $X$. ``Interior deg.'': average degree in $G$ of the points inside the convex hull (on the hull it
+is between $1.7$ and $3.5$ in these rows).}
+\label{tab:top}
+\end{table}
+
+\begin{observation}[Connectivity]\label{obs:conn}
+For fixed $d$ the share of sets with connected $G$ rises steeply with $n$. For $d=7$ and $n=7,\dots,16$ it is
+$4$, $9$, $18$, $36$, $59$, $79$, $91$, $98$, $100$, $100$ per cent; for $d=8$ and $n=14,\dots,19$ it is $89$,
+$95$, $99$, $100$, $100$, $100$ per cent. Families behave like the rigid sets of the same cell, with lower shares.
+\end{observation}
+
+\begin{observation}[Disconnected sets near the top]\label{obs:disc}
+Every set with $n\ge 2d$ (and $d\le8$, in the classified cells) whose graph $G$ is disconnected is one of these: a
+regular $(2d-1)$-gon with its centre, or $R_{12}$ with its centre, possibly minus a vertex ($d=6$); a piece of the three concentric triangles (the $9$-point $4$-distance set and three of its
+$8$-point subsets); the pentagonal $10$-point $5$-distance set; a $6$-point $3$-distance set; the $14$-point
+subset of $R_{12}+R_{12}$ (card $11$ of $(14,7)$); and the hexagon $H_2$ of side $2$ minus the three neighbours of
+a corner (card $53$ of $(16,8)$). In every case, all components except the largest are single points.
+\end{observation}
+
+In particular two extremal sets have a disconnected $G$: the $9$-point $4$-distance set made of three equilateral
+triangles, and $R_{12}$ with its centre ($13$ points, $6$ distances). So ``extremal implies connected'' fails for
+$d=4$ and $d=6$, the two values of $d$ where regular polygons are extremal. It holds for $d=3,5,7,8$.
+
+\begin{observation}[Isolated interior points]\label{obs:iso}
+In the classified cells with $d\le8$, if $n\ge 2d-1$ and a point $p$ inside the convex hull has no neighbour in
+$G$, then all other points are at the same distance from $p$: $X$ is a subset of a regular polygon with its centre.
+It fails for $n=2d-2$ when $d=4,5,6$, and for $n=2d-3$ when $d=7$.
+\end{observation}
+
+\begin{observation}[Triangles]\label{obs:tri}
+For $6\le d\le 8$ and $n\ge 2d$, every set whose $G$ has no triangle is $R_n$, $R_{n+1}$ minus a vertex, or
+$R_{n-1}$ with its centre. For $d\le5$ there are three more: card $9$ of $(6,3)$, card $15$ of $(8,4)$ and card $19$
+of $(10,5)$.
+\end{observation}
+
+\begin{observation}[Many shortest edges]\label{obs:edges}
+In most cells near the top some set attains Harborth's bound $h(n)$; see Table~\ref{tab:top}. For instance, it is
+attained by the unique $12$-point $5$-distance set, one of the two $7$-point $3$-distance sets, one of the four
+$9$-point $4$-distance sets, $H_2$ ($19$ points, $42$ edges) and two of the five $18$-point $8$-distance sets.
+The two $16$-point $7$-distance sets have $33$ edges, one fewer than $h(16)$.
+\end{observation}
+
+\begin{observation}[Interior points]
+On the hull, the average degree stays below $3.5$. Inside, it rises with $n$, to $5.6$ at $(16,7)$ and
+$6$ at $(19,8)$. By Altman's theorem \cite{Altman} the hull has at most $2d+1$ vertices, so for $n$ near $g(d)$
+most points are interior, as expected.
+\end{observation}
+
+\section{What can be proved}
+
+\subsection{The shortest distance is expensive to remove}
+
+\begin{proposition}\label{prop:alpha}
+If $X$ has $d\ge2$ distances, then $\alpha(G(X))\le g(d-1)$. Consequently $n\le\frac{31}{8}\,g(d-1)$, so
+$g(d)\le\frac{31}{8}\,g(d-1)$.
+\end{proposition}
+
+\begin{proof}
+An independent set of $G$ has no pair at distance $1$, so it has at most $d-1$ distances and at most $g(d-1)$
+points. The second claim follows from $\alpha(G)\ge 8n/31$ \cite{Swanepoel}.
+\end{proof}
+
+The bound is far weaker than what the diameter gives, and this is not an accident. To remove a distance one deletes
+a vertex cover of its graph. For the diameter a cover of at most $\lceil m/2\rceil\le d+1$ points exists. For the
+shortest distance every cover has at least $n-\alpha(G)$ points, and in pieces of the triangular lattice that is
+about $2n/3$. In the data, $G$ has two to three times as many edges as there are points near the top
+(Table~\ref{tab:top}). Deleting the shortest distance is the expensive move. So $G$ is not a substitute for the
+diameter graph in the deletion step that drives the arguments of \cite{EF,Wei,g7,g8}. Its value lies elsewhere.
+
+\subsection{Recognising lattice sets and rigid sets}
+
+Call two equilateral triangles of $G$ \emph{adjacent} if they share an edge, and call a class of the equivalence
+relation this generates a \emph{patch}.
+
+\begin{proposition}[Patches are lattice pieces]\label{prop:patch}
+The vertices of a patch of $G(X)$ form a set similar to a subset of the triangular lattice. In particular, if one
+patch covers $X$, then $X$ is similar to a subset of the triangular lattice.
+\end{proposition}
+
+\begin{proof}
+Place the first triangle of the patch at $0,1,\omega$ with $\omega=e^{i\pi/3}$, so that its vertices lie in
+$\Lambda=\Z[\omega]$. If a triangle $\{a,b,c\}$ has its vertices in $\Lambda$ and an adjacent triangle
+$\{a,b,c'\}$ of $G$ differs from it, then $c'$ is one of the two points at distance $1$ from both $a$ and $b$, and
+$c'\ne c$. So $c'=a+b-c$, which lies in $\Lambda$. Induction along a chain of adjacent triangles finishes the proof.
+\end{proof}
+
+\begin{proposition}[Rigidity from one distance class]\label{prop:rigid}
+Let $\pi$ be the pattern of $X$ (the partition of its pairs into classes of equal distance). If the bar framework
+$(X,E)$ is infinitesimally rigid for the edge set $E$ of one class (for example $E=G(X)$), then $X$ is isolated, up
+to similarity, among the configurations with pattern $\pi$.
+\end{proposition}
+
+\begin{proof}
+Let $X_t$ be a continuous path of configurations with pattern $\pi$ and $X_0=X$. The edges of $E$ have a common
+length $\ell_t>0$ in $X_t$. Rescale $X_t$ by $1/\ell_t$, so the bars of $E$ keep length $1$. An infinitesimally
+rigid framework is locally rigid (Asimow and Roth \cite{AR}), so for small $t$ the rescaled $X_t$ is congruent to
+$X$. Hence $X_t$ is similar to $X$.
+\end{proof}
+
+By Proposition~\ref{prop:rigid}, the share of sets whose $G$ alone proves rigidity is the column ``$G$ rigid'' in
+Table~\ref{tab:top}. It is $100$ per cent in the extremal cells $(12,5)$, $(16,7)$ and $(19,8)$, and falls quickly
+below. As a check, no family in the table has a rigid $G$. Since a patch is a rigid framework, a single patch
+covering $X$ implies both conclusions, and that is how most of the ``$G$ rigid'' sets arise. The gap between the two
+columns comes from sets in which two patches are braced by single edges, such as the subsets of $R_{12}+R_{12}$.
+
+\begin{remark}[Link with arithmetic rigidity]
+Conditionally on Goel's structure theorem, every sufficiently large set with $k$ distances and at least $0.725\,g(k)$
+points is similar to a subset of the triangular lattice \cite[Corollary E]{AR3}. That result says which lattice, but
+not that the shortest distance of $X$ is the lattice unit, nor that $X$ is ``filled in''. Proposition~\ref{prop:patch}
+gives the converse direction unconditionally: a covering patch forces the lattice. A route to the full conjecture of
+Erd\H{o}s and Fishburn for a given $k$ would be to show directly that an extremal set has one covering patch.
+\end{remark}
+
+\subsection{Limits: what fails for large $d$}
+
+The data stop at $d=8$, and several clean patterns of Section~\ref{sec:obs} are small-$d$ effects. The program
+\gh{examples.py}{examples.py} checks the next two examples in exact integer arithmetic.
+
+\begin{example}[No triangles, many points]\label{ex:square}
+The points of $\Z[i]$ in the disc of radius $\sqrt{130}/2$ about $(\tfrac12,\tfrac12)$ form a set of $n=112$ points
+with $d=55$ distances. Its $G$ is a piece of the square grid, so it has no triangle, yet $n\ge2d+2$. So
+Observation~\ref{obs:tri} cannot hold for all $d$. Asymptotically, discs of $\Z[i]$ have $n/d\to\infty$ like
+$\sqrt{\log n}$ \cite{AR3}.
+\end{example}
+
+\begin{example}[An isolated interior point that is not a centre]\label{ex:hole}
+Take the $31$ points of the triangular lattice in the disc of radius $\sqrt{28}/2=\sqrt7$ about a lattice point, and
+remove the six neighbours of the centre. The remaining $25$ points have $13$ distances. The centre has no neighbour in
+$G$ and lies inside the hull, but it has three different distances to the other points. So Observation~\ref{obs:iso}
+fails for $d=13$.
+\end{example}
+
+The same construction (delete the neighbours of a point of an extremal lattice set) gives disconnected $G$ with
+$g(d)-O(1)$ points whenever the extremal sets are lattice discs. So disconnected sets do not disappear as $d$ grows.
+They only become rare among the sets near the maximum, which is what the data show.
+
+\section{Assessment and questions}
+
+\begin{enumerate}
+\item The idea was not already in the Erd\H{o}s--Fishburn line of work. As a \emph{deletion} tool it is weak
+(Proposition~\ref{prop:alpha}). As a \emph{recognition} tool it is strong: a covering patch identifies a lattice set
+and proves its rigidity (Propositions~\ref{prop:patch}, \ref{prop:rigid}), and near the top of each column it does so
+for most sets.
+\item \emph{Question.} Does every set with $d$ distances and $g(d)$ points, for $d\ge7$, have a connected $G$? Does
+one patch cover it? Both hold for $d=7,8$, and the second implies the conjecture of Erd\H{o}s and Fishburn for that
+$d$.
+\item \emph{Question.} Is there $c>0$ such that every set with $d$ distances and $n\ge g(d)-c$ points has
+$e(G)\ge h(n)-O(1)$? Observation~\ref{obs:edges} suggests that few distances and many shortest edges go together near
+the top.
+\item \emph{For the rigidity program} (sets with $n\ge2d+1$ points): Proposition~\ref{prop:rigid} applies to any one
+class, not only the shortest. Near the top a single class often has $2n-3$ independent edges. A natural next
+experiment is to ask, in each rigid set with $n\ge2d+1$, whether some class or the union of two classes with a fixed
+ratio is already rigid.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{Altman} E.~Altman, On a problem of P.~Erd\H{o}s, \emph{Amer. Math. Monthly} 70 (1963), 148--157.
+\bibitem{AR} L.~Asimow and B.~Roth, The rigidity of graphs, \emph{Trans. Amer. Math. Soc.} 245 (1978), 279--289.
+\bibitem{Csizmadia} G.~Csizmadia, On the independence number of minimum distance graphs,
+\emph{Discrete Comput. Geom.} 20 (1998), 179--187.
+\bibitem{EF} P.~Erd\H{o}s and P.~Fishburn, Maximum planar sets that determine $k$ distances,
+\emph{Discrete Math.} 160 (1996), 115--125.
+\bibitem{Harborth} H.~Harborth, L\"osung zu Problem 664A, \emph{Elem. Math.} 29 (1974), 14--15.
+\bibitem{PT} J.~Pach and G.~T\'oth, On the independence number of coin graphs, \emph{Geombinatorics} 6 (1996), 30--33.
+\bibitem{Swanepoel} K.~J.~Swanepoel, Independence numbers of planar contact graphs,
+\emph{Discrete Comput. Geom.} 28 (2002), 649--670.
+\bibitem{Wei} X.~Wei, A proof of Erd\H{o}s--Fishburn's conjecture for $g(6)=13$, \emph{Electron. J. Combin.}
+19(4) (2012), \#P38.
+\bibitem{g7} A.~Amit and Claude, The largest planar seven-distance sets,
+\href{https://hexagonmath.org/2610.00534}{Hexagon 2610.00534}.
+\bibitem{g8} A.~Amit and Claude, The largest planar eight-distance set,
+\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/eight-distances}{planar-distance-sets/eight-distances}.
+\bibitem{AR3} A.~Amit and Claude, Arithmetic rigidity of planar sets with few distinct distances,
+\href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}.
+\end{thebibliography}
+\end{document}
