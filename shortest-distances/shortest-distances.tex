@@ -1876,6 +1876,32 @@ second neighbours split into two families). The square-lattice disc with $109$ p
 $2x^2+xy+2y^2$ with $487$ and the disc of the ring of $\sqrt{-7}$ with $361$ and $785$ points are each covered
 by one patch.
 
+The same proof gives the statement for any number of classes: \emph{if one patch of nondegenerate triangles
+with sides among the $k$ shortest distances covers $X$, then the configurations near $X$ in which the pairs of
+each of these $k$ classes stay equal form, up to similarity, at most a $(k-1)$-parameter family}, parametrised by
+the ratios of the $k$ lengths. Table~\ref{tab:patchk} counts the rigid sets of the table that are covered
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/patches_k.py}{\texttt{patches\_k.py}}).
+Three distances suffice for every set with $n\ge2d$ and for all but $1$ of the $1099$ sets with $n=2d-1$; four
+suffice for every set with $n\ge2d-2$ and for all but $2$ of the $3768$ with $n=2d-3$. So in this range of the
+table the whole set is held together by triangles of its $4$ shortest distances, and what the remaining $d-4$
+distances do is fix at most $3$ ratios.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrr}
+$n-2d$ & rigid sets & $k=1$ & $k=2$ & $k=3$ & $k=4$\\\hline
+$-3$ & 3768 & 30 & 1953 & 3504 & 3766\\
+$-2$ & 3415 & 148 & 2845 & 3391 & 3415\\
+$-1$ & 1099 & 138 & 1025 & 1098 & 1099\\
+$0$ & 278 & 82 & 275 & 278 & 278\\
+$+1$ & 57 & 28 & 57 & 57 & 57\\
+$+2$ & 8 & 7 & 8 & 8 & 8\\
+$+3$ & 1 & 1 & 1 & 1 & 1
+\end{tabular}
+\caption{Rigid sets of the table covered by one patch of triangles with sides among the $k$ shortest
+distances.}\label{tab:patchk}
+\end{table}
+
 For each of the $46$ lattice sets of Table~\ref{tab:best} ($d\le48$, all with $n\ge2d+1$) the shortest class alone
 determines the set: $G$ is infinitesimally rigid.
 
