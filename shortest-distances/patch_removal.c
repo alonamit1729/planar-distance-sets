@@ -1,11 +1,12 @@
 /* Check of the theorem "Removing points from a patch" (Section 6 of the note) on every patch inside two
    regions of the triangular lattice: the hexagon of side 2 (19 points) and a 4 x 6 parallelogram (24 points).
 
-   A subset P with smallest distance 1 is a patch if one cluster of its unit triangles (clusters: triangles joined through common sides)
-   covers it.  For every patch P with at least 4 points the program removes one point, and every pair of points,
-   and tests whether the rest S is covered by one cluster of nondegenerate triangles with sides among the two
-   shortest distances of S.  The theorem says: always for one point (|P| >= 4); always for two points that are not
-   neighbours (|S| >= 3); for two neighbours if all 8 neighbours of the pair are in P.
+   A subset P with smallest distance 1 is a patch if one cluster of its unit triangles (clusters: triangles
+   joined through common sides) covers it.  For every patch P the program removes one point, every pair of
+   points, and every set of three or more points no two of which are neighbours, and tests whether the rest S
+   is covered by one cluster of nondegenerate triangles with sides among the two shortest distances of S.  The
+   theorem says: always for a set of points without neighbours (|P| >= 5, or |P| = 4 and one point); for two
+   neighbours if all 8 neighbours of the pair are in P.
 
    Build and run: gcc -O2 -o patch_removal patch_removal.c && ./patch_removal > patch_removal.log   (about 2 minutes)
 */
@@ -49,7 +50,7 @@ static void run(const char *name) {
         if ((X[b] - X[a]) * (Y[c] - Y[a]) == (Y[b] - Y[a]) * (X[c] - X[a])) continue;
         tri[NT][0] = a; tri[NT][1] = b; tri[NT][2] = c; NT++;
     }
-    long np = 0, one = 0, onebad = 0, far = 0, farbad = 0, adj = 0, adjbad = 0, ring = 0, ringbad = 0;
+    long np = 0, one = 0, onebad = 0, far = 0, farbad = 0, adj = 0, adjbad = 0, ring = 0, ringbad = 0, ind = 0, indbad = 0;
     for (unsigned P = 0; P < (1u << N); P++) {
         int n = __builtin_popcount(P);
         if (n < 4 || !patch(P, 1)) continue;
@@ -59,6 +60,15 @@ static void run(const char *name) {
         np++;
         for (int i = 0; i < N; i++) if (P >> i & 1) { one++; if (!patch(P & ~(1u << i), 2)) onebad++; }
         if (n < 5) continue;
+        unsigned nb[MAXN];                              /* any number of points, no two of them neighbours */
+        for (int i = 0; i < N; i++) { nb[i] = 0; for (int j = 0; j < N; j++) if (nr[i][j] == 1) nb[i] |= 1u << j; }
+        for (unsigned R = P; R; R = (R - 1) & P) {
+            if (__builtin_popcount(R) < 3 || n - __builtin_popcount(R) < 3) continue;
+            int ok = 1;
+            for (int i = 0; i < N && ok; i++) if ((R >> i & 1) && (nb[i] & R)) ok = 0;
+            if (!ok) continue;
+            ind++; if (!patch(P & ~R, 2)) indbad++;
+        }
         for (int i = 0; i < N; i++) if (P >> i & 1) for (int j = i + 1; j < N; j++) if (P >> j & 1) {
             int bad = !patch(P & ~(1u << i) & ~(1u << j), 2);
             if (nr[i][j] != 1) { far++; farbad += bad; continue; }
@@ -73,6 +83,7 @@ static void run(const char *name) {
     printf("   two points, not neighbours: %ld cases, not one patch: %ld\n", far, farbad);
     printf("   two neighbours: %ld cases, not one patch: %ld\n", adj, adjbad);
     printf("   two neighbours with all 8 neighbours of the pair present: %ld cases, not one patch: %ld\n", ring, ringbad);
+    printf("   three or more points, no two of them neighbours: %ld cases, not one patch: %ld\n", ind, indbad);
     fflush(stdout);
 }
 
