@@ -1333,7 +1333,18 @@ smallest degree $2$ or $3$, and $h(n)-e\le5$; in 22 of the 46 rows $e=h(n)$.
 \end{enumerate}
 \end{observation}
 
-Only one maximum clique is examined for each $d$, so the last item describes one best set, not all of them. The
+For $d\le32$ we also enumerated \emph{all} the sets of the largest size in the family, up to the symmetries of the
+lattice (\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/lattice_all.py}{\texttt{lattice\_all.py}},
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/lattice_all.log}{\texttt{lattice\_all.log}}).
+Their numbers for $d=3,\dots,32$ are
+\[1,2,1,1,2,1,1,2,1,4,\ 1,2,1,1,1,2,1,10,1,2,\ 1,2,2,1,2,1,1,2,2,1,\]
+with $2$ sets for $d=7$ and $1$ for $d=8$, as in \cite{g7,g8}. All of them have a connected graph $G$ with smallest
+degree $2$ or $3$, and all are filled, with one exception: for $d=12$, besides the equiangular hexagon with sides
+$2,3$ ($27$ points, $11$ distances) there are $3$ sets with $27$ points and exactly $12$ distances, and each of
+them misses $1$ or $2$ lattice points on the boundary of its convex hull; they have $57$, $59$ and $61$ edges
+against $h(27)=63$. So a largest set need not be filled, at least where two consecutive values of $d$ have the same
+maximum; for $d=16$ and $d=29$, the other such cases in this range, the hexagon is the only set. For $d>32$ only
+one largest set was examined. The
 number of edges of such a set is a matter of its boundary:
 
 \begin{proposition}\label{prop:boundary}
@@ -1429,10 +1440,15 @@ and proves its rigidity (Propositions~\ref{prop:patch}, \ref{prop:rigid}), and n
 for most sets.
 \item \emph{Question.} Does every set with $d$ distances and $g(d)$ points, for $d\ge7$, have a connected $G$? Does
 one patch cover it? Both hold for $d=7,8$, and the second implies the conjecture of Erd\H{o}s and Fishburn for that
-$d$.
+$d$. \emph{Partial answer for large $d$, on Goel's theorems} (Corollary~\ref{cor:core}): if the set has no stray
+point, then one patch covers its core, which holds all but $O(\kappa n)$ of its points, and $G$ is connected there.
+Whether stray points can occur is open (Proposition~\ref{prop:price}).
 \item \emph{Question.} Is there $c>0$ such that every set with $d$ distances and $n\ge g(d)-c$ points has
 $e(G)\ge h(n)-O(1)$? Observation~\ref{obs:edges} suggests that few distances and many shortest edges go together near
-the top.
+the top. \emph{Answer: not for large $d$.} Few distances and many shortest edges go together to first order
+($e=(3-o(1))n$), but the second-order terms disagree: on Goel's theorems a set with $n\ge(1-\eta)g(d)$ points never
+has $h(n)$ edges (Corollary~\ref{cor:noharborth}), and a lattice disc misses $h(n)$ by $0.174\sqrt n$
+(Proposition~\ref{prop:boundary}).
 \item \emph{Cycles.} Under $n\ge Cd$ alone no girth, no number of triangles and no connectivity is forced
 (Theorem~\ref{thm:zoo}). Structure can only come from being close to $g(d)$.
 \item \emph{Near the maximum} (Section~\ref{sec:near}). The shortest distance itself is fragile
@@ -1449,8 +1465,9 @@ can find are hexagons and pieces of hexagons, they are filled and connected, and
 Harborth's bound; from the hexagon of side $11$ on discs are better (Proposition~\ref{prop:hex}), and sets with
 nearly the fewest distances then never attain Harborth's bound (Corollary~\ref{cor:noharborth}). The data for
 $d\le8$, and any table that can be computed, lies entirely in the first regime; conclusions drawn from it about
-large $d$ should be read with that in mind. \emph{Question:} is the largest subset of $\Lambda$ with $d$ distances
-always filled, and is its graph $G$ always a triangulation of a disc?
+large $d$ should be read with that in mind. For $d\le32$ every largest set in our family is filled and has a connected $G$, except $3$ sets for $d=12$ that miss
+points on the boundary of their hull. \emph{Question:} is the graph $G$ of a largest subset of $\Lambda$ with $d$
+distances always a triangulation of a disc, and is the set filled whenever the maximum for $d$ exceeds that for $d-1$?
 \item \emph{For the rigidity program} (sets with $n\ge2d+1$ points): Proposition~\ref{prop:rigid} applies to any one
 class, not only the shortest. Near the top a single class often has $2n-3$ independent edges. A natural next
 experiment is to ask, in each rigid set with $n\ge2d+1$, whether some class or the union of two classes with a fixed

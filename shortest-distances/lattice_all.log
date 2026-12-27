@@ -1,0 +1,31 @@
+ d   n  norm sets  classes  filled  connected  e=h(n)  least e  h(n)  min degrees
+ 3    7        2        1       1         1        1       12    12   [3]   exactly 3 distances: 1
+ 4    9        1        2       2         2        1       15    16   [2]   exactly 4 distances: 2
+ 5   12        1        1       1         1        1       24    24   [3]   exactly 5 distances: 1
+ 6   13        1        1       1         1        0       24    26   [2]   exactly 6 distances: 1
+ 7   16        1        2       2         2        0       33    34   [2, 3]   exactly 7 distances: 2
+ 8   19        1        1       1         1        1       42    42   [3]   exactly 8 distances: 1
+ 9   21        1        1       1         1        0       45    47   [2]   exactly 9 distances: 1
+10   24        1        2       2         2        0       54    55   [2, 3]   exactly 10 distances: 2
+11   27        1        1       1         1        1       63    63   [3]   exactly 11 distances: 1
+12   27        5        4       1         4        1       57    63   [2, 3]   exactly 11 distances: 1   exactly 12 distances: 3
+13   31        1        1       1         1        0       72    73   [3]   exactly 13 distances: 1
+14   34        1        2       2         2        2       81    81   [3]   exactly 14 distances: 2
+15   37        1        1       1         1        1       90    90   [3]   exactly 15 distances: 1
+16   37        5        1       1         1        1       90    90   [3]   exactly 15 distances: 1
+17   42        1        1       1         1        0      102   103   [3]   exactly 17 distances: 1
+18   45        1        2       2         2        2      111   111   [3]   exactly 18 distances: 2
+19   48        1        1       1         1        1      120   120   [3]   exactly 19 distances: 1
+20   49        1       10      10        10        0      120   122   [2, 3]   exactly 20 distances: 10
+21   55        1        1       1         1        0      138   139   [3]   exactly 21 distances: 1
+22   58        1        2       2         2        2      147   147   [3]   exactly 22 distances: 2
+23   61        1        1       1         1        1      156   156   [3]   exactly 23 distances: 1
+24   63        1        2       2         2        0      159   161   [2, 3]   exactly 24 distances: 2
+25   64        1        2       2         2        0      159   164   [2]   exactly 25 distances: 2
+26   69        1        1       1         1        0      177   178   [3]   exactly 26 distances: 1
+27   72        1        2       2         2        2      186   186   [3]   exactly 27 distances: 2
+28   75        1        1       1         1        1      195   195   [3]   exactly 28 distances: 1
+29   75        5        1       1         1        1      195   195   [3]   exactly 28 distances: 1
+30   79        1        2       2         2        0      204   206   [3]   exactly 30 distances: 2
+31   81        1        2       2         2        0      207   211   [2]   exactly 31 distances: 2
+32   85        1        1       1         1        0      222   223   [3]   exactly 32 distances: 1
