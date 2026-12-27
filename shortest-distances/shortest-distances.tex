@@ -1969,6 +1969,15 @@ $2$ or $3$ on the boundary of a lattice set isolates that point and adds no dist
 $G$ can therefore be expected only of sets with exactly the largest number of points, and a giant component only
 of sets within $o(\sqrt n)$ of it; Corollary~\ref{cor:core} is a statement of the first kind.
 
+Next to the maximum the picture of the table does persist, as far as we can compute. Remove one point from each
+of the $46$ best lattice sets of Table~\ref{tab:best} ($3\le d\le48$) in every possible way: all $3107$ sets
+obtained are determined by their two shortest classes, and $3015$ of them by the shortest class alone. Remove two
+points, for $d\le24$: of $15114$ sets, all but $3$ sets with $7$ points (from the $9$-point set with $4$
+distances) are determined by their two shortest classes, and $12966$ by the shortest alone
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/minus_one.py}{\texttt{minus\_one.py}},
+floating-point ranks). The exceptions found above remove $4$ points. \emph{Question:} is a set with $d$ distances
+and at least $g(d)-2$ points always determined by its two shortest classes, for $d\ge5$?
+
 A wider cut shows that closeness to the maximum by a constant factor does not bound the number of classes
 either.
 
