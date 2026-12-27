@@ -1835,6 +1835,41 @@ $n\ge2d+1$
 For these sets the two shortest classes leave one parameter at most, and any one further relation that moves
 with the ratio removes it: a rhombus, a closing polygon, or two pairs of a third class whose lengths move differently with the ratio.
 
+The cleanest form uses triangles instead of chains, as Proposition~\ref{prop:patch} does for one class, and it
+has no exception in the regime $n\ge2d+1$.
+
+\begin{proposition}[Patches of two classes]\label{prop:patch2}
+Let $X$ be a finite planar set. Take the nondegenerate triangles in $X$ all of whose sides have the shortest or
+the second shortest distance of $X$, and call a set of them a \emph{patch} if it is connected through common
+sides. If one patch covers $X$, then the configurations near $X$ in which the pairs of the shortest class stay
+equal to each other and the pairs of the second shortest class stay equal to each other form, up to similarity,
+at most a one-parameter family, parametrised by the ratio of the two lengths.
+\end{proposition}
+
+\begin{proof}
+Scale the shortest length to $1$ and let $\varrho$ be the second. Each triangle of the patch has sides from
+$\{1,\varrho\}$ in a fixed pattern, so its shape is a function of $\varrho$, and near $X$ its orientation is
+constant. Two triangles with a common side then fit together in one way. So $\varrho$ determines the patch, and
+with it $X$, up to a rigid motion.
+\end{proof}
+
+\begin{observation}\label{obs:patch2}
+Each of the $66$ rigid sets of the table with $n\ge2d+1$ points is covered by one patch of triangles of its two
+shortest distances; so are $341$ of the $344$ with $n\ge2d$, and $1025$ of the $1099$ with $n=2d-1$
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/patches2.py}{\texttt{patches2.py}}).
+\end{observation}
+
+So for every set of the table with $n\ge2d+1$ there is a proof, short enough to read, that its two shortest
+classes leave at most one parameter; and Observation~\ref{obs:classes} says that nothing is left. This gives the
+rigidity program a concrete form for $n\ge2d+1$: \emph{(i) show that a set with $n\ge2d+1$ points and $d$
+distances is covered by one patch of its two shortest distances; (ii) show that the ratio of the two distances is
+then fixed by the set.} Step (ii) is a rhombus or a closing polygon in the two families above. Step (i) is a statement for small $d$ or for sets near the maximum, not for all sets with
+$n\ge2d+1$: the honeycomb disc with $146$ points and $72$ distances has $n=2d+2$, and its largest patch covers
+$31$ points (its two shortest distances give hexagons with their long diagonals missing, and the triangles of
+second neighbours split into two families). The square-lattice disc with $109$ points, the disc of the form
+$2x^2+xy+2y^2$ with $487$ and the disc of the ring of $\sqrt{-7}$ with $361$ and $785$ points are each covered
+by one patch.
+
 For each of the $46$ lattice sets of Table~\ref{tab:best} ($d\le48$, all with $n\ge2d+1$) the shortest class alone
 determines the set: $G$ is infinitesimally rigid.
 
