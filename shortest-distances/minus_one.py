@@ -1,6 +1,6 @@
-"""The best lattice sets of lattice_best.json (3 <= d <= 48) with one or two points removed: does the shortest
+"""The best lattice sets of lattice_best.json (3 <= d <= 48) with one, two or three points removed: does the shortest
 class alone determine the rest, and do the two shortest classes?  (Section 6 of the note.)
-Floating-point ranks as in subsets_2d2.py.  Two points are removed only for d <= 24.
+Floating-point ranks as in subsets_2d2.py.  Two points are removed only for d <= 24, three only for 5 <= d <= 16.
 
 Run: python3 minus_one.py   (a few minutes; output minus_one.log)
 """
@@ -30,8 +30,8 @@ def det(Q, k):
 tot = collections.defaultdict(collections.Counter); bad = collections.defaultdict(list)
 for key in sorted(best, key=int):
     P = [tuple(p) for p in best[key]['points']]
-    for r in (1, 2):
-        if r == 2 and int(key) > 24:
+    for r in (1, 2, 3):
+        if (r == 2 and int(key) > 24) or (r == 3 and not 5 <= int(key) <= 16):
             continue
         for rem in itertools.combinations(P, r):
             Q = [p for p in P if p not in rem]
@@ -39,8 +39,8 @@ for key in sorted(best, key=int):
             one = det(Q, 1); c['determined by the shortest class'] += one
             two = one or det(Q, 2); c['by the two shortest'] += two
             if not two:
-                bad[r].append((int(key), len(Q)))
+                bad[r].append((int(key), len(Q), len({nrm(a, b) for a, b in itertools.combinations(Q, 2)})))
 with open('minus_one.log', 'w') as out:
-    for r in (1, 2):
-        line = f"{r} point(s) removed: {dict(tot[r])}; not determined by two classes (d of the best set, n): {sorted(set(bad[r]))}"
+    for r in (1, 2, 3):
+        line = f"{r} point(s) removed: {dict(tot[r])}; not determined by two classes (d of the best set, n, d): {sorted(set(bad[r]))}"
         print(line, flush=True); out.write(line + '\n')
