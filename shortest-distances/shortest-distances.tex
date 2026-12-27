@@ -9,20 +9,24 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{observation}[theorem]{Observation}
 \newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cD}{\mathcal{D}}
 \newcommand{\gh}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/#1}{\texttt{#2}}}
 \newcommand{\fdtable}{\href{https://affinemess.com/fixed-distances.html}{Fixed Distances table}}
 
 \title{The graph of shortest distances of planar sets with few distances}
 \author{Alon Amit and Claude (Anthropic)}
-\date{27 December 2026, second version \quad (working note, not refereed)}
+\date{27 December 2026, third version \quad (working note, not refereed)}
 
 \begin{document}
 \maketitle
@@ -38,8 +42,15 @@ arguments that make the diameter graph useful, and prove two criteria that make 
 lattice sets and rigid sets. We also give examples showing that several patterns seen in the data are
 small-$d$ phenomena. Section~\ref{sec:cycles} treats cycles: triangles and rhombi are faces; no girth is forced by
 $n\ge Cd$, since there are sets with $n\ge 2d+2$ whose graph has girth $4$ without squares, girth $5$, girth $6$, no
-cycle, or is a matching; inside the triangular lattice the girth is $3$ or at least $6$; and we state a conjecture
-for sets close to the maximum.
+cycle, or is a matching; inside the triangular lattice the girth is $3$ or at least $6$.
+Section~\ref{sec:near} treats sets close to the maximum. One stray point can reduce $G$ to a single edge in sets
+that are asymptotically as good as lattice discs, although only at sizes beyond $10^{3000}$; the graph $G^*$ of
+the typical nearest-neighbour distance is not affected. A subset of the triangular lattice whose number of
+distances is within a factor $1+\eta$ of the best possible is, up to $\varepsilon n$ points, a full disc of a
+sublattice; so its $G^*$ has about $3n$ edges and $2n$ triangles. For sets with a fixed share $\vartheta$ of
+$g(d)$ we give the sharp thresholds $\frac23$, $\frac34$, $\frac67$ for triangles and for vertices of degree $5$
+and $6$, conditionally on a density conjecture, and a law in the data: each point missing from $g(d)$ costs at
+most $6$ triangles and $6$ edges.
 \end{abstract}
 
 \section{Definitions and what is known}
@@ -446,34 +457,495 @@ square-lattice discs $\vartheta\le c_\triangle/c_\square+o(1)=0.724\ldots$, hone
 pentagonal sets $\vartheta\le0.39+o(1)$, by the asymptotic counts of their distances \cite{AR3}. These are upper bounds because $g(d)\ge(1/c_\triangle-o(1))\,d\sqrt{\log d}$
 holds unconditionally; they are equalities conditionally on Goel's theorem \cite{AR3}. On that hypothesis, every
 set with $\vartheta>c_\triangle/c_\square$ and $d$ large is similar to a subset of the triangular lattice
-\cite[Corollary E]{AR3}. This suggests:
+\cite[Corollary E]{AR3}. So structure can only be expected for $\vartheta>0.724\ldots$, and the data for $d=7$ and
+$d=8$ cannot test this: regular polygons are triangle-free with $2d+1$ points, and $(2d+1)/g(d)$ is $0.94$ and
+$0.89$ there. Polygons stop mattering for large $d$, since $g(d)/d\to\infty$. The first version of this section
+conjectured that $\vartheta>0.724\ldots$ forces $G$ to have at least $c\,n$ triangles. As stated that is false
+(Theorem~\ref{thm:stray}), for a reason that has nothing to do with triangles; Section~\ref{sec:near} gives the
+corrected statement and what can be proved.
 
-\begin{conjecture}\label{conj:girth}
-For every $\vartheta>c_\triangle/c_\square=0.724\ldots$ there are $d_0$ and $c>0$ such that every planar set with
-$d\ge d_0$ distances and $n\ge\vartheta\,g(d)$ points has a graph $G$ of girth $3$ with at least $c\,n$ triangles; and
-$c$ can be taken to tend to $2$ as $\vartheta\to1$.
+\section{Near the maximum}\label{sec:near}
+
+Throughout, $\Lambda=\Z[\omega]$ is the triangular lattice, $B(x)$ is the number of positive integers up to $x$
+that are norms of $\Lambda$ (Loeschian numbers), $B(x)\sim C_3\,x/\sqrt{\log x}$ \cite{Bernays}, and
+$c_\triangle=C_3\cdot2\sqrt3/\pi=0.7045\ldots$\,. The benchmark is the disc: the lattice points in a disc of
+radius $\varrho$ number $(2\pi/\sqrt3)\varrho^2+O(\varrho)$ and have at most $B(4\varrho^2)$ distances, so
+$D=(c_\triangle+o(1))\,n/\sqrt{\log n}$ for discs, where $D(X)$ denotes the number of distinct distances of $X$.
+
+\subsection{One stray point}
+
+Let $f(\nu)=\sum_{e\mid\nu}\chi(e)$ with $\chi$ the nontrivial character modulo $3$, so that $6f(\nu)$ is the
+number of vectors of $\Lambda$ of norm $\nu$.
+
+\begin{theorem}\label{thm:stray}
+Let $p=\frac13$, and for $x\ge3$ and $T\ge1$ let
+\[
+  X(x,T)=\{p,\,0\}\ \cup\ \bigl\{z\in\Lambda:\ \nu(z)\le x,\ f(\nu(z))\ge T\bigr\},\qquad \nu(z)=N(3z-1)=9\,|z-p|^2 .
+\]
+\begin{enumerate}
+\item The shortest distance of $X(x,T)$ is $|p-0|=\frac13$ and it occurs once: $G(X(x,T))$ is a single edge, and
+the other $n-2$ points are isolated.
+\item Let $T=(\log x)^{0.45}$. As $x\to\infty$, the set $X=X(x,T)$ contains all but $o(x)$ of the
+$(2\pi/9\sqrt3)\,x+O(\sqrt x)$ lattice points of the disc $|z-p|\le\sqrt x/3$, and
+$D(X)\le(1+o(1))\,B(4x/9)$. Hence $D(X)=(c_\triangle+o(1))\,n/\sqrt{\log n}$: these sets are asymptotically as good
+as discs.
+\end{enumerate}
+Consequently, if $g(d)\le(1/c_\triangle+o(1))\,d\sqrt{\log d}$ (which holds on Goel's theorem \cite{AR3}), then for
+every $\vartheta<1$ and every large $d$ there is a set with at most $d$ distances and at least $\vartheta\,g(d)$
+points whose graph $G$ is a single edge.
+\end{theorem}
+
+\begin{proof}
+For $z\in\Lambda$ the element $3z-1$ is congruent to $-1$ modulo $3$, so $\nu(z)\equiv1\pmod 3$. The six units of
+$\Lambda$ represent the six invertible classes modulo $3$ (the difference of two units has norm $1$, $3$ or $4$,
+never $9$), and they permute the $6f(\nu)$ vectors of norm $\nu$ freely. So for $\nu\equiv1\pmod3$ exactly
+$f(\nu)$ vectors of norm $\nu$ are congruent to $-1$: the circle of radius $\sqrt\nu/3$ about $p$ holds exactly
+$f(\nu)$ lattice points.
+
+(1) $f(1)=f(4)=1$, so the two nearest lattice points to $p$ are $0$ at distance $\frac13$ and $1$ at distance
+$\frac23$. Two lattice points are at distance at least $1$.
+
+(2) The points of the disc that are not in $X$ lie on circles with $f(\nu)<T$, so their number is at most
+$T\cdot\#\{\nu\le x:f(\nu)>0\}=T\,B(x)\ll x(\log x)^{0.45-0.5}=o(x)$. The distances between lattice points of $X$
+are square roots of Loeschian numbers up to $4x/9$. The distances from $p$ are the numbers $\sqrt\nu/3$ with
+$\nu=1$ or $\nu\in\mathcal K=\{\nu\le x:f(\nu)\ge T\}$, and
+\[
+  |\mathcal K|\ \le\ T^{-1/2}\sum_{\nu\le x}f(\nu)^{1/2}\ \ll\ T^{-1/2}\,x\,(\log x)^{\sqrt2/2-1}
+  \ =\ x\,(\log x)^{-0.5178\ldots}\ =\ o\bigl(B(4x/9)\bigr).
+\]
+The middle bound is Shiu's theorem \cite{Shiu} for the nonnegative multiplicative function $f^{1/2}$, which
+satisfies $f(q^k)^{1/2}\le\sqrt{k+1}\le2^{k/2}$ at prime powers:
+$\sum_{\nu\le x}f(\nu)^{1/2}\ll\frac{x}{\log x}\exp\bigl(\sum_{q\le x}f(q)^{1/2}/q\bigr)$, and $f(q)=2$ for primes
+$q\equiv1\pmod3$, $f(q)=0$ for $q\equiv2$, with $\sum_{q\le x,\,q\equiv1\,(3)}1/q=\frac12\log\log x+O(1)$. The last
+claim follows: for given $d$ take the largest $x$ for which the bound of (2) is at most $d$.
+\end{proof}
+
+\begin{remark}
+The reason is that the lattice points of a disc lie mostly on circles with $2^{(1+o(1))\log\log x}$ points, while
+most circles (most Loeschian numbers) carry only $2^{(\frac12+o(1))\log\log x}$ points. The same proof works for a
+stray point at the centre of a lattice triangle ($G$ is the star $K_{1,3}$; its circles hold $3f(\nu)$ points with
+$\nu=3|z-p|^2$) or at the midpoint of an edge ($G$ is a path with $2$ edges).
+
+The effect lives on the scale of $\log\log n$ and is invisible at any size one can compute. With $T=1$ (the full
+disc plus $p$) the ratio of $n$ to the size of the benchmark disc with the same number of distances tends to
+$\frac25$ for $p=\frac13$ and to $\frac23$ for the centre of a triangle, both below $0.724$, and thresholds help
+only much later. The program \gh{stray.py}{stray.py} computes $n$ and $D$ exactly:
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+stray point & $T$ & radius & $n$ & $D$ & $n/n_{\rm disc}(D)$\\
+\midrule
+$\frac13$ & $1$ & $1000$ & $3{,}627{,}621$ & $1{,}665{,}076$ & $0.399$\\
+$\frac13$ & $4$ & $1000$ & $2{,}718{,}392$ & $1{,}210{,}513$ & $0.416$\\
+centre of a triangle & $1$ & $1000$ & $3{,}627{,}550$ & $1{,}024{,}625$ & $0.659$\\
+centre of a triangle & $4$ & $1000$ & $2{,}638{,}579$ & $859{,}814$ & $0.575$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A crude model (the number of prime factors $\equiv1\pmod 3$ of a Loeschian number is Poisson with mean about
+$\frac12\log\log x$, fitted to these counts) puts the first sets of this kind with ratio $0.75$ at
+$\log\log x\approx9$, that is beyond $10^{3000}$ points. So Theorem~\ref{thm:stray} is a statement about what
+can be \emph{proved}: no theorem of the form ``$n\ge\vartheta\,g(d)$ forces two edges in $G$'' is available for
+$\vartheta<1$, although nothing of the kind happens at sizes that will ever be listed.
+\end{remark}
+
+\subsection{The graph of the typical nearest-neighbour distance}
+
+The stray point is the only thing wrong with $G$ in Theorem~\ref{thm:stray}, and the repair is simple. For
+$x\in X$ let $\operatorname{nn}(x)$ be the distance from $x$ to its nearest neighbour in $X$, let $\delta^*(X)$ be
+the most common value of $\operatorname{nn}$ (the smallest one in case of a tie), and let $G^*(X)$ be the graph of
+the pairs at distance $\delta^*$. If more than half of the points have a neighbour at the smallest distance, then
+$G^*=G$.
+
+\begin{definition}
+A finite set $X$ is \emph{filled with defect $(s,h,b)$} if $X=X_0\cup X_1$, where $|X_1|=s$ (the \emph{strays}),
+and $X_0\subseteq\Omega=\Lambda'\cap C$ for a lattice $\Lambda'$ similar to $\Z[\omega]$, with smallest distance
+$\lambda$, and a convex set $C$; $h=|\Omega\setminus X_0|$ is the number of \emph{holes}, and $b$ is the number of
+points of $\Omega$ with a lattice neighbour outside $\Omega$, plus the number of points of
+$\Lambda'\setminus\Omega$ with a lattice neighbour in $\Omega$ (the boundary). We write $N=|\Omega|$.
+\end{definition}
+
+For a disc, or any convex set that contains a disc of radius comparable to its diameter, $b=O(\sqrt N)$.
+
+\begin{proposition}[What holes can and cannot do]\label{prop:holes}
+Let $X$ be filled with defect $(s,h,b)$, and let $G_0$ be the graph on $X_0$ of the pairs at distance $\lambda$.
+\begin{enumerate}
+\item If $8s+h+b<n/2$, then $\delta^*(X)=\lambda$ and $G_0\subseteq G^*(X)$.
+\item $G_0$ has at least $3(N-b)-6h$ edges and at least $2(N-b)-6h$ triangles.
+\item $G_0$ has at least $N-3h-2b$ vertices of degree at least $4$, at least $N-4h-3b$ vertices of degree at
+least $5$, and at least $N-7h-6b$ vertices of degree $6$ (each the centre of a regular hexagon in $X$).
+\item The largest component of $G_0$ has at least $\bigl(2(N-h)/(3h+3b)\bigr)^2$ vertices.
+\end{enumerate}
+The constants are sharp: for $h/N$ just above $\frac13$, $\frac14$, $\frac17$ there are sets with $s=0$ and
+$b=O(\sqrt N)$ that have no triangle and no vertex of degree $4$, no vertex of degree $5$, and no vertex of
+degree $6$, respectively; and for every small $\eta>0$ there are sets with $h\le\eta N$ whose components all have at most
+$C/\eta^2$ vertices.
+\end{proposition}
+
+\begin{proof}
+(1) A stray point has at most $7$ points of $\Lambda'$ at distance less than $\lambda$ (they are $\lambda$ apart
+and lie in a disc of radius $\lambda$). A point of $X_0$ without a stray that close has nearest-neighbour distance
+$\lambda$ unless none of its $6$ lattice neighbours is in $X_0$; by the count in (3) there are at most $h+b$ such
+points. So at most $s+7s+h+b<n/2$ points have $\operatorname{nn}\ne\lambda$.
+
+(2) A point of $\Omega$ that is not on the boundary has $6$ neighbours in $\Omega$ and lies in $6$ unit triangles
+of $\Omega$; so $\Omega$ has at least $3(N-b)$ edges and $2(N-b)$ triangles, and a hole destroys at most $6$ of
+each.
+
+(3) Count the pairs $(v,u)$ with $v\in X_0$ and $u$ a lattice neighbour of $v$ not in $X_0$: $u$ is a hole or a
+boundary point outside $\Omega$, and each such $u$ has $6$ neighbours, so
+$\sum_{v\in X_0}(6-\deg v)\le6h+6b$. Hence at most $(6h+6b)/k$ vertices have degree at most $6-k$, for $k=1,2,3$,
+and $|X_0|=N-h$.
+
+(4) Let $C_1,\dots,C_r$ be the components and $\partial C_i$ the set of lattice points outside $C_i$ with a
+neighbour in $C_i$. If $C_i$ meets $k$ lattice lines of one direction and $l$ of another, then $|C_i|\le kl$, and
+each of these lines contains two points of $\partial C_i$ (just beyond the two extreme points of $C_i$ on it); so
+$|\partial C_i|\ge2\max(k,l)\ge2\sqrt{|C_i|}$. No point of $\partial C_i$ is in $X_0$, so it is a hole or a
+boundary point; and a lattice point lies in $\partial C_i$ for at most $3$ values of $i$, because its $6$
+neighbours form a cycle and neighbours in different components are not adjacent. With $m=\max|C_i|$,
+\[
+   \frac{2(N-h)}{\sqrt m}\ \le\ \sum_i2\sqrt{|C_i|}\ \le\ \sum_i|\partial C_i|\ \le\ 3h+3b .
+\]
+
+Sharpness: remove from a disc one residue class modulo $\sqrt{-3}$ (the honeycomb: every degree is $3$); the
+sublattice $2\Lambda$ (the kagome pattern: every degree is $4$); a sublattice $\pi\Lambda$ with $N(\pi)=7$ (every
+point outside it has exactly one neighbour in it, so every degree is $5$). For the components, remove the points
+on the sides of a tiling by regular hexagons of side $L$ along lattice lines: a proportion about $1/L$ of the
+points, and the components have about $3L^2$ points.
+\end{proof}
+
+So for filled sets the invariants are governed by the proportion of holes, with three thresholds for the degrees:
+a set that fills more than $\frac23$, $\frac34$, $\frac67$ of a lattice disc has a triangle and a vertex of degree
+$4$, a vertex of degree $5$, a regular hexagon with its centre. No positive proportion of holes is compatible with
+a forced giant component, but the largest component must have size of order at least (holes/points)$^{-2}$.
+
+\begin{observation}[A law of six in the data]\label{obs:six}
+For $d=5,6,7,8$ let $T$ and $E$ be the largest numbers of triangles and edges of $G$ over the sets with $d$
+distances and $g(d)$ points ($T=13,12,18,24$ and $E=24,24,33,42$). Among the rigid sets of the \fdtable{} with $d$
+distances, $g(d)-m$ points and at least one triangle, the least number of triangles is exactly $T-6m$ and the least
+number of edges is exactly $E-6m$, for $m=1$ ($d=5$ and $d=6$), $m\le2$ ($d=7$) and $m\le3$ ($d=8$); for
+larger $m$ both are larger than that (\gh{near.log}{near.log}). The sets without a triangle in these
+cells are regular polygons and their relatives (at most $4$ sets per cell). Among all the rigid sets with
+$n\ge0.75\,g(d)$ and $3\le d\le8$, $G^*\ne G$ for three sets only, all without a triangle: two with $7$ points and
+$4$ distances and one with $9$ points and $5$ distances.
+\end{observation}
+
+This is Proposition~\ref{prop:holes}(2) with the best constant: near the top of the columns $d\le8$, a set behaves
+like an extremal set with $m$ holes, even though many of these sets are not subsets of an extremal set
+\cite{g7}.
+
+\begin{remark}[The shortest distance is not the most frequent one]
+In the hexagon with $19$ points the distance $1$ occurs $42$ times and $\sqrt7$ occurs $36$ times. In the lattice
+disc with $31$ points and $13$ distances $\sqrt7$ occurs $84$ times and $1$ occurs $72$ times, and in large discs
+the most frequent distances are $\sqrt{91}$, $\sqrt{133}$ and so on (a distance $\sqrt\nu$ occurs about
+$3f(\nu)\,n$ times). So $G$ and $G^*$ are not the unit-distance graph of the most frequent distance, except for
+small $d$.
+\end{remark}
+
+\subsection{Stability: almost optimal subsets of the triangular lattice are almost discs}
+
+The question at the end of the previous version of this note has a positive answer. We use the notation and two
+results of \cite{AR3}: with $\cO=\Z[\omega]$, $\widehat\cO=\prod_q\cO_q$ and $\mathsf G=\mathbb C\times\widehat\cO$
+with the measure $m=$ Lebesgue $\times$ Haar, the norm map is $\mathsf N(w,y)=(|w|^2,N(y))$, and the target
+carries the measure $\mathrm{Leb}\times\sigma$, where $\sigma$ is the product over the primes $q$ of the
+normalised restrictions of Haar measure to the local norms. For measurable $P,Q$ in a group of this kind put
+\[
+   \cD(P,Q)=\{u:\ |P\cap(Q+u)|>0\},\qquad \cD_P=\cD(P,P).
+\]
+These sets are open, $\cD(P,Q)\subseteq P'-Q'$ for all subsets $P'\subseteq P$, $Q'\subseteq Q$ of full measure,
+and $\cD(P,Q)=P^*-Q^*$ for the sets of density points.
+
+\begin{theorem}[Stability]\label{thm:stab}
+For every $C\ge1$ and $\varepsilon>0$ there are $\eta>0$ and $n_0$ with the following property. Let
+$S\subset\Z[\omega]$ have $n\ge n_0$ points, lie in a disc that contains at most $Cn$ lattice points, and satisfy
+\[
+    D(S)\ \le\ (1+\eta)\,c_\triangle\,\frac{n}{\sqrt{\log n}} .
+\]
+Then there are $\beta\ne0$ and $a$ in $\Z[\omega]$ and a disc $\Delta$ such that
+$\bigl|S\,\triangle\,\bigl(\Delta\cap(a+\beta\Z[\omega])\bigr)\bigr|\le\varepsilon n$. In the terms of the
+definition above, $S$ is filled, in the lattice $a+\beta\Z[\omega]$ and the disc $\Delta$, with at most
+$\varepsilon n$ strays, at most $\varepsilon n$ holes and $b=O(\sqrt n)$.
+\end{theorem}
+
+The numbers $\eta$ and $n_0$ are not effective. The proof is the compactness argument of \cite[Section~5]{AR3}
+together with a classification of the limit objects that attain the constant, which \cite{AR3} left open
+(see the end of its Section~5).
+
+\begin{lemma}[The limit objects that attain the constant]\label{lem:equality}
+Let $A\subset\mathsf G$ be measurable, bounded in the first coordinate, with $m(A)>0$. Then
+$(\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_A)\bigr)\ge\frac4\pi\,m(A)$, and equality holds if and only if $A$
+coincides, up to a null set, with $\Delta\times(a+\beta\widehat\cO)$ for a closed disc $\Delta$ and some
+$a,\beta\in\cO$, $\beta\ne0$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stab} from Lemma~\ref{lem:equality}]
+Suppose the theorem fails for some $C$ and $\varepsilon$. Then there are sets $S_i\subset\cO$, $|S_i|\to\infty$,
+in discs $|z-c_i|\le R_i$ with at most $C|S_i|$ lattice points, with
+$D(S_i)\le(1+\eta_i)c_\triangle|S_i|/\sqrt{\log|S_i|}$, $\eta_i\to0$, and without the conclusion. Translating by
+lattice points we may take $|c_i|\le1$, so that $S_i$ lies in the model set $M(\cO,R_i+1)$ of \cite{AR3} and has
+density at least $1/2C$ in it for large $i$. Let $\lambda_i$ be the measures of \cite[Proposition~5.10]{AR3};
+along a subsequence they converge weakly to $F\,dm$ with $0\le F\le1$ and $\int F>0$. By
+\cite[Propositions~5.10 and~5.7]{AR3} and the computation that ends the proof of \cite[Theorem~5.1]{AR3},
+\[
+  \liminf_i\frac{D(S_i)\sqrt{\log|S_i|}}{|S_i|}\ \ge\ c_\triangle\,
+  \frac{(\mathrm{Leb}\times\sigma)\{\Psi_{F\star\tilde F}>0\}}{\frac4\pi\int F\,dm}
+  \ \ge\ c_\triangle\,\frac{m(\{F>0\})}{\int F\,dm}\ \ge\ c_\triangle .
+\]
+The left side is at most $c_\triangle$, so both inequalities are equalities. The last one gives $F=1_A$ almost
+everywhere, with $A=\{F>0\}$. Then $F\star\tilde F(u)=m(A\cap(A+u))$, and $\{\Psi_{F\star\tilde F}>0\}$ is, up
+to a null set, $\mathsf N(\cD_A)$ (it is contained in it by definition, and it contains it by the last step of
+the proof of \cite[Proposition~5.7]{AR3}). So $A$ attains equality in Lemma~\ref{lem:equality}, and
+$A=\Delta\times(a+\beta\widehat\cO)=:E$ up to a null set. The boundary of $E$ is null, so
+$\lambda_i(E)\to m(E)=\lim_i\lambda_i(\mathsf G)$. In words: all but $o(|S_i|)$ points of $S_i$ lie in
+$a+\beta\cO$ and in the disc $R_i'\Delta$ (with $R_i'=R_i+1$), and $S_i$ contains all but $o(|S_i|)$ of the points of
+$a+\beta\cO$ in that disc. This contradicts the choice of $S_i$.
+\end{proof}
+
+The proof of Lemma~\ref{lem:equality} takes the rest of this subsection. The inequality is
+\cite[Proposition~5.7]{AR3}; we need its proof in a form that keeps track of equality, for measurable sets. The
+compact open case in the profinite factor is \cite[Theorem~3.6]{norms} (after ChatGPT-Astra), and for sets of
+finite level with compact windows the statement is announced in \cite[Remark~4.9]{norms} without proof. Three
+tools are used throughout.
+
+\emph{Tool 1: the two-set inequality for measurable sets.} For a product $\Gamma$ of local factors $\cO_q$
+(finitely or infinitely many primes) with its norm map $N$ and measure $\sigma$, and measurable $P,Q\subseteq\Gamma$
+of positive measure, $\sigma(N(\cD(P,Q)))\ge\sqrt{|P|\,|Q|}$. This follows from the compact open case
+\cite[Theorem~3.4]{norms} by the exhaustion in the proof of \cite[Proposition~5.7]{AR3}: take compact sets
+$Z\subseteq P^*$, $Z'\subseteq Q^*$ of almost full measure, thicken them to compact open sets $Z_j,Z'_j$ of level
+$j!$, and let $j\to\infty$; the compact sets $N(Z_j-Z'_j)$ decrease to $N(Z-Z')\subseteq N(\cD(P,Q))$. For
+measurable $P,Q\subset\mathbb C$ of positive measure, $\cD(P,Q)$ is open,
+$|\cD(P,Q)|\ge(\sqrt{|P|}+\sqrt{|Q|})^2$ by the Brunn--Minkowski inequality, and the set of the numbers $|v|^2$,
+$v\in\cD(P,Q)$, has Lebesgue measure at least $|\cD(P,Q)|/\pi\ge\frac4\pi\sqrt{|P||Q|}$.
+
+\emph{Tool 2: good points.} Let $A\subseteq\Gamma_1\times\Gamma_2$ be measurable of finite measure, where
+$\Gamma_1$ is a product of local factors, and let $A_x\subseteq\Gamma_2$ be the fibre over $x\in\Gamma_1$. The map
+$x\mapsto1_{A_x}\in L^1(\Gamma_2)$ is Bochner integrable, so almost every $x_0$ is a Lebesgue point: the average of
+$\|1_{A_x}-1_{A_{x_0}}\|_1$ over $x\in x_0+k!\,\Gamma_1$ tends to $0$ as $k\to\infty$. Call these points
+\emph{good}. If $x_0,x_0'$ are good, then
+\begin{equation}\label{eq:transfer}
+   \{x_0-x_0'\}\times\cD(A_{x_0},A_{x_0'})\ \subseteq\ \cD_A .
+\end{equation}
+Indeed $\varphi_{x,x'}=1_{A_x}\star\tilde1_{A_{x'}}$ depends continuously on the two fibres,
+$\|\varphi_{x,x'}-\varphi_{x_0,x_0'}\|_\infty\le\|1_{A_x}-1_{A_{x_0}}\|_1+\|1_{A_{x'}}-1_{A_{x_0'}}\|_1$; if
+$\varphi_{x_0,x_0'}(v)>0$, then $\varphi_{x,x-u}(v)>0$ with $u=x_0-x_0'$ for a set of $x$ of positive measure near
+$x_0$, and $m(A\cap(A+(u,v)))=\int\varphi_{x,x-u}(v)\,dx>0$.
+
+\emph{Tool 3: the layer cake.} In the same situation let $N=(N_1,N_2)$, $\sigma=\sigma_1\times\sigma_2$, and suppose
+the two-set inequality holds in $\Gamma_1$ with constant $1$ and in $\Gamma_2$ with a constant $\kappa$
+($\kappa=1$ for a product of local factors, $\kappa=\frac4\pi$ for $\mathbb C$). Put $a(x)=|A_x|$,
+$E_t=\{a>t\}$, and let $h(z)$ be the $\sigma_2$-measure of the section of $N(\cD_A)$ over $z$. For good
+$x,x'\in E_t$, by \eqref{eq:transfer} and the inequality in $\Gamma_2$, $h(N_1(x-x'))\ge\kappa\sqrt{a(x)a(x')}>\kappa t$; and the
+good points of $E_t$ have full measure in $E_t$, so their difference set contains $\cD_{E_t}$. Hence
+\begin{equation}\label{eq:layer}
+  \sigma(N(\cD_A))=\int h\,d\sigma_1=\kappa\int_0^\infty\sigma_1\{h>\kappa t\}\,dt\ \ge\
+  \kappa\int_0^\infty\sigma_1\bigl(N_1(\cD_{E_t})\bigr)\,dt\ \ge\ \kappa\int_0^\infty|E_t|\,dt=\kappa\,m(A).
+\end{equation}
+Call $A$ an \emph{equality set} if $\sigma(N(\cD_A))=\kappa\,m(A)$ (with $\kappa=1$ when there is no factor
+$\mathbb C$). If $A$ is an equality set, then for almost every $t$
+\begin{equation}\label{eq:aet}
+   \sigma_1\{h>\kappa t\}=\sigma_1(N_1(\cD_{E_t}))=|E_t| ,
+\end{equation}
+so $E_t$ is an equality set of $\Gamma_1$ or a null set.
+
+\begin{lemma}[Fibres of an equality set]\label{lem:fibres}
+In the situation of Tool~3 let $A$ be an equality set, and suppose that every equality set of $\Gamma_1$ is, up
+to a null set, a coset of an open subgroup. Then $E=\{a>0\}$ is such a coset, $a$ is constant almost everywhere on
+$E$, and for all good $x,x'\in E$ the pair of fibres attains equality:
+$\sigma_2(N_2(\cD(A_x,A_{x'})))=\kappa\sqrt{|A_x||A_{x'}|}$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:aet} the sets $E_t$ are, up to null sets, cosets of open subgroups $H_t$ for almost every $t$ with
+$|E_t|>0$, and they increase as $t$ decreases, so $E=E_0$ is a coset of the open subgroup $H=\bigcup_tH_t$, and
+$\sigma_1(N_1(H))=\lim\sigma_1(N_1(H_t))=|H|$. Let $b$ and $B$ be the essential infimum and supremum of $a$ on $E$,
+and suppose $b<B$. The measures $|E_t|$ are of the form $|E|/j$ with integers $j$, so $|E_t|\le|E|/2$ for $t>b$:
+the set $\{a=b\}\cap E$ has measure at least $|E|/2$, and $b>0$. Fix $\epsilon>0$ with $t^*:=\sqrt{b(B-\epsilon)}>b$ and let $V=\{a>B-\epsilon\}$, a set of positive
+measure. For every $u\in H$ the set $(V+u)\cap E$ has positive measure, so there are good points $x'\in V$ and
+$x=x'+u\in E$ with $a(x)\ge b$; then $h(N_1(u))\ge\kappa\sqrt{a(x)a(x')}\ge\kappa t^*$. So for $b<t<t^*$,
+$\sigma_1\{h>\kappa t\}\ge\sigma_1(N_1(H))=|E|>|E_t|$, which contradicts \eqref{eq:aet}. Hence $a=b$ almost
+everywhere on $E$, $h\ge\kappa b$ on $N_1(H)$, and by \eqref{eq:layer} $h=\kappa b$ almost everywhere on $N_1(H)$.
+
+Now let $x_0,x_0'\in E$ be good and suppose
+$\sigma_2(N_2(\cD(A_{x_0},A_{x_0'})))>\kappa b+2\gamma$ with $\gamma>0$. The open sets
+$\{\varphi_{x_0,x_0'}>2\epsilon\}$ increase to $\cD(A_{x_0},A_{x_0'})$ as $\epsilon\to0$, so for some $\epsilon$
+the image of $\{\varphi_{x_0,x_0'}>2\epsilon\}$ under $N_2$ has measure more than $\kappa b+\gamma$. Let $Y$ and $Y'$
+be the sets of good $x\in E$ with $\|1_{A_x}-1_{A_{x_0}}\|_1<\epsilon$, respectively
+$\|1_{A_x}-1_{A_{x_0'}}\|_1<\epsilon$; they have positive measure because $x_0,x_0'$ are Lebesgue points. For
+$x\in Y$, $x'\in Y'$ the set $\cD(A_x,A_{x'})$ contains $\{\varphi_{x_0,x_0'}>2\epsilon\}$, so
+$h(N_1(x-x'))>\kappa b+\gamma$. The differences $x-x'$ cover $\cD(Y,Y')$, and
+$\sigma_1(N_1(\cD(Y,Y')))\ge\sqrt{|Y||Y'|}>0$ by Tool~1. This contradicts $h=\kappa b$ almost everywhere.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:equality}]
+\emph{Step A: an equality set of $\widehat\cO$ is a cylinder over finitely many primes.} Let
+$Y\subseteq\widehat\cO$ be an equality set. The open set $\cD_Y$ contains $0$, hence $L\widehat\cO$ for some
+integer $L\ge1$. Write $\widehat\cO=\Gamma_1\times\Gamma_2$ with $\Gamma_1=\prod_{q\mid L}\cO_q$ and
+$\Gamma_2=\prod_{q\nmid L}\cO_q$, and use Tool~3 with $A=Y$, $\kappa=1$; here $0\le a\le1$. For
+$z\in N_1(L\Gamma_1)$ the section of $N(\cD_Y)$ over $z$ is all of $N_2(\Gamma_2)$, so $h(z)=1$; and
+$c_0:=\sigma_1(N_1(L\Gamma_1))>0$. By \eqref{eq:aet}, $|E_t|=\sigma_1\{h>t\}\ge c_0$ for almost every $t<1$, so
+$E'=\{a=1\}=\bigcap_{t<1}E_t$ has measure at least $c_0$. For good $x\in E$ and good $x'\in E'$ the fibre $A_{x'}$ has
+full measure, so $\cD(A_x,A_{x'})=\Gamma_2$ and $h(N_1(x-x'))=1$. By Tool~1,
+$\sigma_1\{h\ge1\}\ge\sigma_1(N_1(\cD(E,E')))\ge\sqrt{|E||E'|}$, while
+$\sigma_1\{h\ge1\}\le\sigma_1\{h>t\}=|E_t|$ for almost every $t<1$, and $|E_t|\to|E'|$ as $t\to1$. So
+$|E|\le|E'|$, that is, $Y=E'\times\Gamma_2$ up to a null set; and then $E'$ is an equality set of the finite
+product $\Gamma_1$.
+
+\emph{Step B: equality sets of a finite product $\Gamma=\prod_{q\mid L}\cO_q$ are cosets of open ideals.} This is
+\cite[Theorem~3.6(a)]{norms} for measurable sets, and the proof there adapts as follows.
+
+(B1) \emph{The nonsplit factors ($q=3$ and $q\equiv2\pmod 3$) alone.} There $\sigma$ is the image of Haar measure
+under $N$ \cite[Lemma~3.1]{norms}, so $\sigma(N(\cD_Y))=|N^{-1}N(\cD_Y)|\ge|\cD_Y|\ge|Y|$, because
+$\cD_Y\supseteq Y^*-y$ for $y\in Y^*$. In case of equality $Y^*-y$ has full measure in $\cD_Y$ for every
+$y\in Y^*$, so $Y^*-Y^*$ lies in the closed subgroup $J$ of the elements $u$ with $|Y\triangle(Y+u)|=0$; $J$
+contains the open set $\cD_Y$, so it is open, $Y\subseteq y+J$ and $Y$ is $J$-invariant up to null sets: $Y=y+J$
+almost everywhere, $\cD_Y=J$, and $|N^{-1}N(J)|=|J|$, so $J$ is saturated; for $\Z[\omega]$ the saturated open
+subgroups are the open ideals \cite[Theorem~3.6(b),(c)]{norms}.
+
+(B2) \emph{One split factor $\cO_q=\Z_q\times\Z_q$, $N(x,y)=xy$, $\sigma=$ Haar measure of $\Z_q$.} Let $Y$ be an
+equality set, $A_1$ the set of good $x\in\Z_q$ that are density points of $\{a>0\}$, and $r$ the largest value of
+$|x-x'|_q$ for $x,x'\in A_1$; so $A_1$ lies in a ball $D$ of measure $r$, and every $x\in A_1$ has a set of
+positive measure of partners $x'\in A_1$ with $|x-x'|_q=r$. For such a pair, by \eqref{eq:transfer},
+$N(\cD_Y)\supseteq(x-x')\,\cD(Y_x,Y_{x'})$, of measure $r\,|\cD(Y_x,Y_{x'})|\ge r\max(a(x),a(x'))$. Hence
+$r\,a(x)\le|Y|$ on $A_1$, and $|Y|=\int_{A_1}a\le|A_1|\,|Y|/r\le|Y|$: so $A_1=D$ and $a=|Y|/r=:b$ almost
+everywhere on $D$. Now take $x,x'$ in the set $A_2$ of the points of $A_1$ with $a=b$, at distance $r$. Then
+$|\cD(Y_x,Y_{x'})|=b$ and $N(\cD_Y)=(x-x')\cD(Y_x,Y_{x'})$ up to a null set. Two sets $P,Q\subseteq\Z_q$ of measure
+$b$ with $|\cD(P,Q)|=b$ are, up to null sets, cosets of one open subgroup $J$ (as in (B1): $P^*-y$ has full
+measure in $\cD(P,Q)$ for each $y\in Q^*$, so $Q^*-Q^*$ lies in the closed group of almost-periods of $P$, which
+therefore has measure at least $b$ and is open; and $|P|=b$). So $\cD(Y_x,Y_{x'})$ is a coset $c+J$; it has $0$ in
+its closure, because $N(\cD_Y)$ contains a neighbourhood of $0$ in $\Z_q$; so $c\in J$ and $Y_x=Y_{x'}$. A point
+$x''\in A_2$ at distance less than $r$ from $x$ has a common partner $x'$ at distance $r$ from both. So all the
+fibres over $A_2$ are one coset $y_0+J$, and $Y=D\times(y_0+J)$ almost everywhere, a coset of an open ideal
+(every open subgroup of $\Z_q$ is an ideal).
+
+(B3) \emph{Assembly.} For a product of split factors use Lemma~\ref{lem:fibres} with $\Gamma_1$ one split factor
+(its equality sets are known by (B2)) and $\Gamma_2$ the product of the others, by induction: the fibres over good
+points are equality sets of $\Gamma_2$, hence cosets of open ideals, and each pair of them attains equality in the
+two-set inequality, which for two cosets of open ideals of a product of split factors happens only if they
+coincide \cite[proof of Theorem~3.6, Step~3]{norms}. So the equality sets of a product of split factors are the
+cosets of open ideals. Then use Lemma~\ref{lem:fibres} with $\Gamma_1$ the product of the nonsplit factors (B1)
+and $\Gamma_2$ the product of the split ones. With Step~A: the equality sets of $\widehat\cO$ are, up to null
+sets, the cosets $a+\beta\widehat\cO$.
+
+\emph{Step C: the factor $\mathbb C$.} Apply Tool~3 and Lemma~\ref{lem:fibres} to $A\subset\mathsf G$ with
+$\Gamma_1=\widehat\cO$, $\Gamma_2=\mathbb C$, $\kappa=\frac4\pi$ (the roles of the coordinates are exchanged; this
+changes nothing). The inequality of the lemma is \eqref{eq:layer}. If $A$ is an equality set, then
+$E=a+\beta\widehat\cO$ up to a null set, the fibres $A_y$ have one area $b$ for almost every $y\in E$, and for good
+$y,y'\in E$ the set $V=\cD(A_y,A_{y'})$ satisfies $\mathrm{Leb}\{|v|^2:v\in V\}=\frac4\pi b$. By Tool~1 this forces
+$|V|=4b=(\sqrt{|A_y|}+\sqrt{|A_{y'}|})^2$ and $V=\{v:|v|^2\in\mathcal E\}$ up to a null set, for a set
+$\mathcal E\subset[0,\infty)$. By the case of equality in the Brunn--Minkowski inequality for measurable sets
+\cite{HM,Gardner} (applied to the density points of $A_y$ and of $-A_{y'}$, whose sum is $V$), $A_y$ is a convex
+body $K_y$ up to a null set, and $-A_{y'}$ is a translate of it. First take $y'=y$: then $-K_y$ is a translate of
+$K_y$, so $K_y$ is centrally symmetric, and $V$ is the interior of $2K_y$ moved to the centre $0$; a convex body
+that agrees up to a null set with a set invariant under rotations about $0$ is a disc about $0$. So every $K_y$ is a
+disc of area $b$. For a pair $y,y'$ the set $V$ is then a disc about the difference of the two centres, and it is
+invariant under rotations about $0$: the centres agree. So all fibres over good points are one closed disc
+$\Delta$, up to null sets, and $A=\Delta\times(a+\beta\widehat\cO)$ up to a null set. Conversely, for such a set
+$\mathsf N(\cD_A)=[0,4r^2)\times N(\beta\widehat\cO)$ with $r$ the radius of $\Delta$, of measure
+$4r^2\,|\beta\widehat\cO|=\frac4\pi m(A)$, because $\sigma(N(\beta\widehat\cO))=|\beta\widehat\cO|$
+\cite[Theorem~3.6]{norms}.
+\end{proof}
+
+\begin{corollary}\label{cor:top}
+For every $C\ge1$ and $\varepsilon>0$ there are $\eta>0$ and $n_0$ such that every $S\subset\Z[\omega]$ as in
+Theorem~\ref{thm:stab} satisfies: $\delta^*(S)$ is the smallest distance of a lattice $\Lambda'$ containing all but
+$\varepsilon n$ points of $S$; $G^*(S)$ has at least $(3-\varepsilon)n$ edges and $(2-\varepsilon)n$ triangles; at
+least $(1-\varepsilon)n$ of its vertices are centres of regular hexagons of $S$; and its largest component has at
+least $1/\varepsilon$ vertices.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:stab} with $\varepsilon/100$ in place of $\varepsilon$, and Proposition~\ref{prop:holes}.
+\end{proof}
+
+On Goel's theorem the hypotheses of Theorem~\ref{thm:stab} hold, after removing $\varepsilon n$ points, for every
+planar set with $D\le c\,n/\sqrt{\log 2n}$, $c<c_\square$ \cite[Theorem D]{AR3}; removing points does not increase
+$D$, and it changes $n/\sqrt{\log n}$ by a factor $1-O(\varepsilon)$. So, conditionally, Corollary~\ref{cor:top}
+describes $G^*$ for all planar sets with $n\ge(1-\eta)\,g(d)$ points and $d$ large: this is the corrected form of
+the conjecture of the previous version for $\vartheta$ close to $1$, and it is now a theorem on that hypothesis.
+We have not written out the bookkeeping of the removed points, and the proof above has not been checked by anyone
+else.
+
+\begin{remark}[The square lattice: girth $4$ with many squares]
+The proof of Lemma~\ref{lem:equality} uses of $\Z[\omega]$ only that the saturated open subgroups at the nonsplit
+primes are ideals, and this also holds for $\Z[i]$ \cite[Theorem~3.6(c)]{norms}. So Theorem~\ref{thm:stab} holds for
+subsets of $\Z[i]$ with $c_\square$ in place of $c_\triangle$: such a set is, up to $\varepsilon n$ points, a full
+disc of a lattice $a+\beta\Z[i]$, and its graph $G^*$ has girth $4$, at least $(2-\varepsilon)n$ edges and at least
+$(1-\varepsilon)n$ unit squares (a hole destroys at most $4$ edges and $4$ squares). This is the precise form of
+``girth $4$ comes with many squares'': it holds near the optimum of the square lattice, which is the share $0.724$
+of $g(d)$, and by Theorem~\ref{thm:zoo} it fails further down, where there are sets with $n\ge2d+2$ and girth $4$
+without any square.
+\end{remark}
+
+\subsection{Between $0.724$ and $1$}
+
+For a fixed $\vartheta$ between $c_\triangle/c_\square$ and $1$ the limit objects are not classified. What is
+needed is a statement that distances cannot be saved without losing as many points:
+
+\begin{conjecture}[Density]\label{conj:density}
+For every $\vartheta>c_\triangle/c_\square=0.724\ldots$ and $\varepsilon>0$ there is $d_0$ such that every planar
+set $X$ with $d\ge d_0$ distances and $n\ge\vartheta\,g(d)$ points is filled with at most $\varepsilon n$ strays,
+$b\le\varepsilon n$ and at most $(1/\vartheta-1+\varepsilon)\,n$ holes.
 \end{conjecture}
 
-The square lattice shows that the threshold cannot be lower (conditionally, as explained). The data for $d=7$ and
-$d=8$ cannot test the threshold: regular polygons are triangle-free with $2d+1$ points, and $(2d+1)/g(d)$ is $0.94$
-and $0.89$ there. Polygons stop mattering for large $d$, since $g(d)/d\to\infty$.
+By Proposition~\ref{prop:holes} the conjecture gives, for $G^*$ and up to $o(n)$: at least $(6-4/\vartheta)\,n$
+triangles and $(6-3/\vartheta)\,n$ edges; at least $(3-2/\vartheta)\,n$ vertices of degree at least $4$; at least
+$(4-3/\vartheta)\,n$ vertices of degree at least $5$, a positive number exactly when $\vartheta>\frac34$; at least
+$(7-6/\vartheta)\,n$ centres of hexagons, positive when $\vartheta>\frac67$; and a component with at least
+$\frac49(\vartheta/(1-\vartheta))^2$ vertices. All of these are sharp for the sets it allows, by the examples in
+Proposition~\ref{prop:holes}. The conjecture holds for $\vartheta$ close to $1$ on Goel's theorem, by the previous
+subsection. The convex set of the definition cannot always be taken to be a disc: the lattice points in a Reuleaux triangle of
+width $w$ have all their distances at most $w$, and their number is $0.897$ times that of a disc of diameter $w$
+(the ratio of the areas $(\pi-\sqrt3)/2$ and $\pi/4$); so these sets have $\vartheta$ up to $0.897$ and no holes at
+all. The count of holes in the conjecture is what the isodiametric inequality allows:
+$|\Lambda'\cap C|\le(\pi/2\sqrt3)(\operatorname{diam}C/\lambda)^2+O(\operatorname{diam}C/\lambda)$.
 
-What is missing for a proof, even granting that $X$ lies in the triangular lattice, is that $X$ is \emph{filled}:
-that the smallest distance of $X$ is the unit of a lattice in which $X$ has density close to $1$ in a disc. Then
-Proposition~\ref{prop:lattice}(4) gives the triangles. The known results do not give this. The lower bound for dense
-subsets of a lattice disc \cite[Theorem A]{AR3} has the same constant for every density, and the honeycomb has
-density $\frac23$ and loses exactly the factor $\frac32$. So the right statement is a stability one:
+A set can fail the conjecture only by realising far fewer distances than the lattice points of its convex hull do.
+Subsets of sublattices do this, and they pay for it:
 
-\begin{quote}
-\emph{Question.} Let $S$ be a subset of the triangular lattice with
-$D(S)\le(1+\eta)\,c_\triangle\,|S|/\sqrt{\log|S|}$ and $|S|$ large. Is there a lattice $\Lambda'$ similar to
-$\Z[\omega]$ and a disc $B$ such that $S\subset\Lambda'\cap B$ and $|S|\ge(1-\eta')\,|\Lambda'\cap B|$, with
-$\eta'\to0$ as $\eta\to0$?
-\end{quote}
+\begin{proposition}[A gap at the nonsplit primes]\label{prop:kneser}
+Let $\Gamma$ be a finite product of nonsplit local factors, and $Y\subseteq\Gamma$ a nonempty compact open set with
+$\sigma(N(Y-Y))<\frac32|Y|$. Then $Y-Y$ is a saturated open subgroup $H$ and $Y$ lies in one coset of $H$. For
+$\Z[\omega]$ and a modulus $M$ whose prime factors are $3$ or $\equiv2\pmod3$: a set $Y$ of residue classes
+modulo $M$ either realises, by its differences, every norm of the ideal generated by $Y-Y$, or it realises
+norms of measure at least $\frac32$ times its own density.
+\end{proposition}
 
-A positive answer, with Corollary E of \cite{AR3}, would prove Conjecture~\ref{conj:girth} for $\vartheta$ close
-to $1$, conditionally on Goel's theorem, and would show that near-extremal sets have a connected $G$ up to
-$o(n)$ points, about $3n$ edges and about $2n$ triangles.
+\begin{proof}
+Here $\sigma(N(Z))=|N^{-1}N(Z)|\ge|Z|$. By Kneser's theorem \cite{Kneser} in a finite quotient of $\Gamma$,
+$|Y-Y|\ge2|Y+H|-|H|$ with $H$ the stabiliser of $Y-Y$; if $Y+H$ consists of $k$ cosets of $H$ this is at least
+$(2-\frac1k)|Y|$, so $k=1$, and then $Y-Y=H$. The set $N^{-1}N(H)$ is the union of the subgroups $uH$ over the
+tuples $u$ of units of norm $1$ \cite[Lemma~3.1]{norms}; if some $uH\ne H$, then
+$|H\cup uH|\ge\frac32|H|\ge\frac32|Y|$. So $H$ is saturated, and for $\Z[\omega]$ an ideal.
+\end{proof}
+
+In $\Z[i]$ the constant $\frac32$ is attained by $\Z+2i\Z$ \cite{norms}. A set with $\vartheta>0.724>\frac23$
+therefore saves no distances at the nonsplit primes. We expect the same at split primes (a set of classes modulo
+a split rational prime $q$ whose differences avoid even one of the hyperbolas $xy=c$ in
+$\cO/q=\mathbb F_q\times\mathbb F_q$ is an independent set of a Cayley graph with eigenvalues that are
+Kloosterman sums, so it has at most $2q^{3/2}$ of the $q^2$ classes), but a proof needs a version of
+Proposition~\ref{prop:kneser} for the measure $\sigma$ at split primes, mixed with the factor $\mathbb C$. This is
+the missing piece for Conjecture~\ref{conj:density}, even conditionally.
+
+\subsection{Sets with exactly $g(d)$ points}
+
+Theorem~\ref{thm:stray} does not apply to extremal sets:
+
+\begin{proposition}\label{prop:private}
+Let $X$ have $d$ distances and $g(d)$ points, and let $Y\subseteq X$ be such that $k$ of the distances of $X$ do
+not occur in $X\setminus Y$. Then $|Y|\ge g(d)-g_\le(d-k)$, where $g_\le(j)=\max_{i\le j}g(i)$. In particular every
+set of vertices that meets all edges of $G(X)$, or of the graph of any other distance of $X$, has at least
+$g(d)-g_\le(d-1)$ points; if $g(d)\ge g_\le(d-1)+2$, as for $d=3,4,5,7,8$, then $G(X)$ is not a star: it has a triangle or two disjoint edges, and
+no single point carries the shortest distance.
+\end{proposition}
+
+\begin{proof}
+$X\setminus Y$ has at most $d-k$ distances.
+\end{proof}
+
+This is the vertex-cover form of Proposition~\ref{prop:alpha}. If $g(d)\sim d\sqrt{\log d}/c_\triangle$, the
+differences $g(d)-g(d-1)$ are about $1.42\sqrt{\log d}$ on average, so an extremal set has no small set of points
+carrying a distance, at least for most $d$. Beyond this we have nothing for extremal sets that does not come from
+Corollary~\ref{cor:top}.
 
 \section{Assessment and questions}
 
@@ -489,8 +961,15 @@ $d$.
 $e(G)\ge h(n)-O(1)$? Observation~\ref{obs:edges} suggests that few distances and many shortest edges go together near
 the top.
 \item \emph{Cycles.} Under $n\ge Cd$ alone no girth, no number of triangles and no connectivity is forced
-(Theorem~\ref{thm:zoo}). Structure can only come from being close to $g(d)$: Conjecture~\ref{conj:girth} and the
-stability question after it.
+(Theorem~\ref{thm:zoo}). Structure can only come from being close to $g(d)$.
+\item \emph{Near the maximum} (Section~\ref{sec:near}). The shortest distance itself is fragile
+(Theorem~\ref{thm:stray}); the typical nearest-neighbour distance is the right object. For it, almost optimal
+subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Corollary~\ref{cor:top}), and on Goel's
+theorem so are all planar sets with $n\ge(1-\eta)g(d)$. The proof of Theorem~\ref{thm:stab} is new and long, and
+it should be checked independently before it is relied on. Open: Conjecture~\ref{conj:density} for a fixed share
+$\vartheta>0.724$, whose missing piece is a version of Proposition~\ref{prop:kneser} at the split primes; an
+effective version of Theorem~\ref{thm:stab}; and an explanation of Observation~\ref{obs:six} (is the least
+number of triangles of a set with $d$ distances and $g(d)-m$ points always $T-6m$ for small $m$?).
 \item \emph{For the rigidity program} (sets with $n\ge2d+1$ points): Proposition~\ref{prop:rigid} applies to any one
 class, not only the shortest. Near the top a single class often has $2n-3$ independent edges. A natural next
 experiment is to ask, in each rigid set with $n\ge2d+1$, whether some class or the union of two classes with a fixed
@@ -518,7 +997,16 @@ bin\"aren quadratischen Formen einer nicht-quadratischen Diskriminante}, Dissert
 \href{https://hexagonmath.org/2610.00534}{Hexagon 2610.00534}.
 \bibitem{g8} A.~Amit and Claude, The largest planar eight-distance set,
 \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/eight-distances}{planar-distance-sets/eight-distances}.
-\bibitem{AR3} A.~Amit and Claude, Arithmetic rigidity of planar sets with few distinct distances,
+\bibitem{AR3} A.~Amit, Arithmetic rigidity of planar sets with few distinct distances,
 \href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}.
+\bibitem{norms} A.~Amit, Norms in number fields,
+\href{https://hexagonmath.org/2612.05376}{Hexagon 2612.05376}.
+\bibitem{Gardner} R.~J.~Gardner, The Brunn--Minkowski inequality, \emph{Bull. Amer. Math. Soc.} 39 (2002), 355--405.
+\bibitem{HM} R.~Henstock and A.~M.~Macbeath, On the measure of sum-sets. I. The theorems of Brunn, Minkowski, and
+Lusternik, \emph{Proc. London Math. Soc.} (3) 3 (1953), 182--194.
+\bibitem{Kneser} M.~Kneser, Absch\"atzung der asymptotischen Dichte von Summenmengen, \emph{Math. Z.} 58 (1953),
+459--484.
+\bibitem{Shiu} P.~Shiu, A Brun--Titchmarsh theorem for multiplicative functions, \emph{J. reine angew. Math.} 313
+(1980), 161--170.
 \end{thebibliography}
 \end{document}

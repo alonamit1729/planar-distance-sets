@@ -1,6 +1,6 @@
 # The graph of shortest distances
 
-Working note (27 December 2026, second version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
+Working note (27 December 2026, third version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
 
 For a planar set X with d distances, G(X) joins the pairs at the **smallest** distance (a penny graph). The note
 records what G looks like for every set with coordinates in the [Fixed Distances table](https://affinemess.com/fixed-distances.html)
@@ -8,8 +8,14 @@ records what G looks like for every set with coordinates in the [Fixed Distances
 triangles makes a set a lattice piece and that a rigid class graph makes it rigid, explains why G is a poor tool for
 the deletion arguments that the diameter graph drives, and gives examples that break small-d patterns for large d.
 Section 4 is about cycles: triangles and rhombi are faces; sets with n ≥ 2d + 2 can have girth 4 without squares,
-girth 5, girth 6, no cycle, or a matching; inside the triangular lattice the girth is 3 or at least 6; and a
-conjecture for sets close to the maximum.
+girth 5, girth 6, no cycle, or a matching; inside the triangular lattice the girth is 3 or at least 6.
+Section 5 is about sets close to the maximum g(d): one stray point can reduce G to a single edge in sets that are
+asymptotically as good as lattice discs (only beyond about 10^3000 points); the graph G* of the typical
+nearest-neighbour distance is the robust object; a subset of the triangular lattice within a factor 1 + η of the
+best possible number of distances is, up to εn points, a full disc of a sublattice (new proof, not yet checked by
+anyone else), so its G* has about 3n edges and 2n triangles; thresholds 2/3, 3/4, 6/7 for triangles and for vertices
+of degree 5 and 6 at a fixed share of g(d), conditional on a density conjecture; and in the data each point missing
+from g(d) costs at most 6 triangles and 6 edges.
 
 | file | what it is |
 |---|---|
@@ -18,9 +24,11 @@ conjecture for sets close to the maximum.
 
 | `cycles.py` | girth, triangles, 4-cycles without a chord (and how many are squares), smallest degree, 2-connectedness, and for n ≥ 2d the independence and chromatic numbers; writes `cycles.json` and `cycles-special.txt` (Section 4.2) |
 | `lattices.py` | the smallest discs with n ≥ 2d + 2 in the square lattice, the honeycomb, the integers of Q(√−7) and a rhombic lattice, with their graphs (Theorem 16); exact; output `lattices.log` |
+| `near.py` | sets with n ≥ 0.75 g(d): G against G*, least numbers of triangles and edges against T − 6m and E − 6m (Observation 22), and how often each distance occurs in lattice discs; output `near.log`, `near.json` |
+| `stray.py` | Theorem 19: exact n and number of distances of a lattice disc with one stray point, with thresholds on the circles; output `stray.log` (about 1 minute) |
 | `pentagonal.py`, `pentagonal.c` | model sets of Z[ζ₅]: checks Proposition 17 on small sets and counts the two sets of Theorem 16 with about 595,000 points; output `pentagonal.log` (build the C program first: `gcc -O2 -o pentagonal pentagonal.c -lm`) |
 
 Run: `pip install numpy scipy`, with a checkout of `alonamit1729/affinemess-website` next to this repository (or
-`$AFFINEMESS_WEBSITE`), then `python3 graphs.py` (about 30 seconds), `python3 examples.py`, `python3 cycles.py`, `python3 lattices.py` and `python3 pentagonal.py` (seconds each).
+`$AFFINEMESS_WEBSITE`), then `python3 graphs.py` (about 30 seconds), `python3 examples.py`, `python3 cycles.py`, `python3 lattices.py`, `python3 pentagonal.py`, `python3 near.py > near.log` (seconds each) and `python3 stray.py > stray.log`.
 Distances are split into their classes from the coordinates; the script asserts a clean split for every set, so G is
 exact. The rigidity rank of G is a floating-point rank.
