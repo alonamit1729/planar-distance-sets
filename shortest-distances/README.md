@@ -41,6 +41,7 @@ the fewest distances then never attain Harborth's bound.
 | `cheapest_addition.py` | cheapest single lattice point to add to hexagons and discs (new distances it creates, against the number of runs); output `cheapest_addition.log` |
 | `class_rigidity.py` | Section 6: for every rigid set of the table with n ≥ 2d − SLACK, the least number of distance classes whose internal equalities determine the set to first order; output `class_rigidity.log`, `class_rigidity.json` (SLACK 1, seconds) and `class_rigidity_3.log` (SLACK 3, 20 seconds); needs the website checkout like `graphs.py` |
 | `class_rigidity_examples.py` | the same test for the m shortest classes of lattice examples (square lattice, honeycomb, rhombic, ring of √−7); output `class_rigidity_examples.log` |
+| `class_rigidity_exact.py` | exact version of the class test for the 2642 sets with 8 distances and 14 to 17 points (ranks modulo a prime, with `../eight-distances/ranks/rigid.py`); same counts as the floating-point run; output `class_rigidity_exact.log` (40 seconds, standard library) |
 | `hexagons.py` | Proposition 48: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
 | `pentagonal.py`, `pentagonal.c` | model sets of Z[ζ₅]: checks Proposition 17 on small sets and counts the two sets of Theorem 16 with about 595,000 points; output `pentagonal.log` (build the C program first: `gcc -O2 -o pentagonal pentagonal.c -lm`) |
 
