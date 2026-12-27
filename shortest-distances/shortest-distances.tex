@@ -64,8 +64,9 @@ Weil's bound for Kloosterman sums, and for dense sets of classes modulo any inte
 conjecture holds for periodic sets whose period is a split prime or has no split prime factor.
 Section~\ref{sec:classes} asks how few distance classes make a rigid set rigid. In the table the two shortest
 classes determine every rigid set with $n\ge2d+1$ points, and each of these sets is one patch of triangles of its
-two shortest distances; we prove that such a patch leaves only the ratio of the two distances free. For large $d$
-no fixed number of shortest classes suffices.
+two shortest distances; we prove that such a patch leaves only the ratio of the two distances free. This ends at $d=11$,
+where a set with $23$ points needs its three shortest classes, and for large $d$ no fixed number of shortest
+classes suffices.
 \end{abstract}
 
 \section{Definitions and what is known}
@@ -1896,6 +1897,35 @@ value $8$ is taken both by $2e_1$ and by $e_1-2e_2$, and this coincidence pins t
 So a set with $n\ge2d+5$ can be a lattice piece whose lattice is not determined by its $3$ shortest distances:
 what makes it rigid is an arithmetic coincidence between longer vectors.
 
+The regularity of the table ends soon after the table.
+
+\begin{proposition}[Eleven distances]\label{prop:eleven}
+There is a set with $23$ points and $11$ distances, so $n=2d+1$, that is determined by its three shortest classes
+and not by its two shortest. In the coordinates $x+y\omega^2$ of the triangular lattice ($\omega=e^{i\pi/3}$, so the squared length is $x^2-xy+y^2$) it
+consists of the points $(x,y)$ with
+\begin{gather*}
+0\le y\le2\ \ (x=0),\qquad 0\le y\le4\ \ (x=2),\qquad 0\le y\le5\ \ (x=3),\\
+1\le y\le5\ \ (x=4),\qquad 2\le y\le5\ \ (x=5),
+\end{gather*}
+with squared distances $1,3,4,7,9,12,13,16,19,21,25$.
+\end{proposition}
+
+\begin{proof}
+The set is the $27$-point set with $11$ distances of Table~\ref{tab:best} without its lattice line $x=1$, which
+leaves the three points with $x=0$ on one side. No pair at distance $1$ joins the two sides, and the pairs at
+distance $\sqrt3$ that do are parallel, so the pairs of the two shortest classes allow the three points to move
+against the rest. The ranks, computed exactly over $\mathbb{Q}$, are below $2n+k-4$ for $k=1,2$ and equal to it
+for $k=3$
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/cut_line.py}{\texttt{cut\_line.py}}).
+\end{proof}
+
+The same construction, one lattice line removed from a best lattice set, gives $198$ sets with $n\ge2d+1$ and
+$d\le24$, and none of them is determined by its two shortest classes; it gives none with $d\le10$. The $23$-point
+set has $23/27=0.85$ of the largest number of points known for $11$ distances, so closeness to the maximum at
+this level does not help either. What the table shows for $d\le8$ is therefore a fact about $d\le8$, or possibly
+$d\le10$, and the statement to aim at for larger $d$ must allow a number of classes that grows, or must speak
+only of sets much closer to the maximum.
+
 No bound on the number of classes holds for all sets with $n\ge2d+1$, or with $n\ge Cd$.
 
 \begin{proposition}[No fixed number of shortest classes suffices]\label{prop:nok}
@@ -1946,7 +1976,8 @@ distances.}\label{tab:patchk}
 \end{table}
 
 For each of the $46$ lattice sets of Table~\ref{tab:best} ($d\le48$, all with $n\ge2d+1$) the shortest class alone
-determines the set: $G$ is infinitesimally rigid.
+determines the set: each of them is one patch of triangles of the shortest distance, so
+Proposition~\ref{prop:patch} applies, and $G$ is infinitesimally rigid.
 
 So the number of classes that are needed falls as $n$ approaches $2d$, and from $n=2d$ on the shortest distances
 carry the rigidity: alone for $n\ge2d+2$, and with the second shortest distance for $n=2d+1$ (the regular
@@ -2009,8 +2040,9 @@ reason one can read off: each of these sets is one patch of triangles of its two
 (Observation~\ref{obs:patch2}), such a patch leaves only the ratio of the two distances free
 (Proposition~\ref{prop:patch2}), and a rhombus or a closing polygon fixes the ratio. Neither step holds for all
 sets with $n\ge2d+1$, and no fixed number of shortest classes suffices for large $d$
-(Proposition~\ref{prop:nok}). \emph{Question:} for small $d$, is every rigid
-set with $n\ge2d+1$ points one patch of its two shortest distances? A proof for $d=9$ would be a first test.
+(Proposition~\ref{prop:nok}). Already for $d=11$ a set with $n=2d+1$ points needs its three shortest classes
+(Proposition~\ref{prop:eleven}). \emph{Question:} for $d=9$ and $d=10$, is every rigid
+set with $n\ge2d+1$ points one patch of its two shortest distances?
 \end{enumerate}
 
 \begin{thebibliography}{99}
