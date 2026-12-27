@@ -26,7 +26,7 @@
 
 \title{The graph of shortest distances of planar sets with few distances}
 \author{Alon Amit and Claude (Anthropic)}
-\date{27 December 2026, fourth version \quad (working note, not refereed)}
+\date{27 December 2026, fifth version \quad (working note, not refereed)}
 
 \begin{document}
 \maketitle
@@ -52,7 +52,9 @@ $g(d)$ we give the sharp thresholds $\frac23$, $\frac34$, $\frac67$ for triangle
 and $6$, conditionally on a density conjecture, and a law in the data: each point missing from $g(d)$ costs at
 most $6$ triangles and $6$ edges. An exact search gives the best lattice sets for $d\le48$: filled hexagon-like
 patches that attain or nearly attain Harborth's bound. From the hexagon of side $11$ on, discs are better, and sets
-with nearly the fewest distances then never attain Harborth's bound.
+with nearly the fewest distances then never attain Harborth's bound. On the theorems of Goel's paper on planar sets
+with few distances, the stability statement extends to all planar sets with $n\ge(1-\eta)g(d)$ points; an earlier
+version claimed this with a circular argument, and the proof given here goes through the finite adeles.
 \end{abstract}
 
 \section{Definitions and what is known}
@@ -869,8 +871,8 @@ lattice points. The part $S$ of $P$ in that disc has $D(S)\le D(P)$ and at least
 if $P$ is within the factor $1+\eta$ of the best possible, $S$ is within the factor $(1+\eta)/(1-\varepsilon_0)$.
 Theorem~\ref{thm:stab} applies to $S$ only if this factor is below $1+\eta_{\ref{thm:stab}}(C(\varepsilon_0),\varepsilon)$,
 and $C(\varepsilon_0)$ grows as $\varepsilon_0\to0$, at a rate that Goel's theorem does not specify; nothing excludes
-that $\eta_{\ref{thm:stab}}(C(\varepsilon_0),\varepsilon)<\varepsilon_0$ for every $\varepsilon_0$. What is true is
-conditional on one more statement:
+that $\eta_{\ref{thm:stab}}(C(\varepsilon_0),\varepsilon)<\varepsilon_0$ for every $\varepsilon_0$. One way to repair the step is
+conditional on one more statement; a second way, below, proves that statement from Goel's theorems.
 
 \begin{conjecture}[Uniform stability]\label{conj:uniform}
 In Theorem~\ref{thm:stab} the number $\eta$ can be chosen independently of $C$ (with $n_0$ depending on $C$).
@@ -899,45 +901,158 @@ $D(P)\le(c_\triangle/(1-\eta)+o(1))\,n/\sqrt{\log 2n}$.
 
 We expect Conjecture~\ref{conj:uniform} to hold, because spreading a set out wastes distances: two parts of a set
 that are far apart, relative to their sizes, share no distances with their cross-differences, and the two-set
-inequality (Tool~1 below) charges those cross-differences at the rate $\sqrt{|P||Q|}$, far more than the
+inequality (Tool~1) charges those cross-differences at the rate $\sqrt{|P||Q|}$, far more than the
 $\varepsilon_0n/\sqrt{\log n}$ that is available.
 
-\subsubsection*{A route to the planar statement (sketch, not checked)}
+\subsubsection*{The planar statement from Goel's theorems}
 
-There is a second route, which would prove Proposition~\ref{prop:planar} and Conjecture~\ref{conj:uniform} together
-from Goel's theorems. We record it as a plan; none of it has been written out or checked.
+There is a second route, which gives Proposition~\ref{prop:planar} and Conjecture~\ref{conj:uniform} together from
+the theorems of Goel's paper \cite{Goel}. It uses more of that paper than \cite[Hypothesis~3.12]{AR3} retains: the
+coordinates of his Theorem~4.10 and \S5.1, which do not depend on $\varepsilon_0$, and a bound for the points far
+from the lattice in these coordinates. The proof has the status of that of Theorem~\ref{thm:stab}: it was written
+on the day of this version and has not been checked by anyone else; in addition it rests on \cite{Goel}, which is
+not refereed.
 
-\emph{Tightness in fixed coordinates.} Goel's paper \cite{Goel} gives more than \cite[Hypothesis~3.12]{AR3}
-retains: in the coordinates of his Theorem~4.10, which do not depend on $\varepsilon_0$, every point $z$ of $P$ lies
-in the field (his Theorem~5.2), with a denominator $Q(z)$ and a relative size $H(z)$, and for dyadic
-$X\ge X_0$ at most $n/X^4$ points have $X\le Q(z)H(z)<2X$ (his Remark~6.2). So in one coordinate system all but
-$O(n/X^4)$ points of $P$ lie in $\frac1{m_X}\Z[\omega]$ within radius $O(X\sqrt n)$, with $m_X=\mathrm{lcm}(1,\dots,X)$.
-The rescaled sets are therefore tight in $\mathbb C\times\mathbb A_f$, where
-$\mathbb A_f=\widehat\cO\otimes\mathbb Q$ is the ring of finite adeles of $\mathbb Q(\omega)$, and a sequence of sets
-that are within $1+\eta_i$ of the optimum, $\eta_i\to0$, has a limit object $F\,dm$ of full mass there. Applying the
-transfer of \cite[Section~5]{AR3} to the truncations (multiplied by $m_X$ they are dense subsets of model sets)
-and letting $X\to\infty$, the limit is $F=1_A$ with $A\subset\mathbb C\times\mathbb A_f$ an equality set,
-$(\mathrm{Leb}\times\sigma)(\mathsf N(\cD_A))=\frac4\pi m(A)$, of finite measure and not known to be bounded in either
-coordinate.
+Let $\mathbb A_f=\widehat\cO\otimes\mathbb Q$ be the ring of finite adeles of $K=\mathbb Q(\omega)$, the restricted
+product of the local algebras $K_q=\cO_q\otimes\mathbb Q$, with the Haar measure that gives $\widehat\cO$ measure $1$,
+and $\mathsf G^+=\mathbb C\times\mathbb A_f$ with $m=\mathrm{Leb}\times$Haar. The norm map and the measure $\sigma$
+extend to $\mathbb A_f$ (each $\sigma_q$ is a multiple of Haar measure of $\mathbb Q_q$ on the local norms). For a
+rational number $\varrho\ne0$ the map $(w,y)\mapsto(\varrho w,\varrho y)$ preserves $m$, and the induced map on
+norms preserves $\mathrm{Leb}\times\sigma$: the factors $\varrho^2$ at the infinite place and $\prod_q|\varrho|_q^2
+=\varrho^{-2}$ at the finite places cancel. We call this \emph{scaling}. A measurable set of $\mathsf G^+$ or of
+$\mathbb A_f$ is \emph{of bounded denominator} if it lies, up to a null set, in a coset of $\frac1M\widehat\cO$ in the
+adelic coordinate; scaling by $M$ and a translation move such a set into $\mathsf G$, respectively $\widehat\cO$.
 
-\emph{Equality sets in $\mathbb C\times\mathbb A_f$.} What is needed is Lemma~\ref{lem:equality} there: such an $A$
-is $\Delta\times(a+\beta\widehat\cO)$ with $a\in\mathbb A_f$ and $\beta\in\mathbb Q(\omega)^\times$. The proof below
-uses boundedness in $\mathbb C$ nowhere (Step~C works for fibres of finite area), so the point is $\mathbb A_f$.
-Tools~1 to~3 and Lemma~\ref{lem:fibres} hold for sets of finite measure in products of the local fields $K_q$, by
-exhaustion and scaling. For a single factor the equality sets are still cosets of compact open ideals: at a
-nonsplit prime the argument of (B1) gives a coset of an open subgroup of finite measure; at a split prime
-$K_q=\mathbb Q_q\times\mathbb Q_q$, a pair of good points $x,x'$ at distance $r$ in the first coordinate gives
-$r\,a(x)\le|Y|$, so a set that is unbounded in that coordinate has $a=0$ almost everywhere, and (B2) applies to
-the bounded set. By Lemma~\ref{lem:fibres} with $\Gamma_1$ a finite product $\prod_{q\in T}K_q$, the projection of
-an equality set $Y\subset\mathbb A_f$ to $\Gamma_1$ is a coset of a fractional ideal with fibres of constant
-measure. If that coset is not inside $\prod_{q\in T}\cO_q$ in $k$ of the coordinates, at most $2^{-k}|Y|$ of $Y$
-is integral at all of them; since every adele is integral at almost all primes, only finitely many primes can be
-of this kind. So $Y$ lies in a coset of $\frac1m\widehat\cO$, and after multiplication by $m$ Steps~A and~B apply.
+\begin{lemma}[Equality sets in the adelic space]\label{lem:adelic}
+Let $A\subset\mathsf G^+$ be measurable with $0<m(A)<\infty$. Then
+$(\mathrm{Leb}\times\sigma)(\mathsf N(\cD_A))\ge\frac4\pi m(A)$, and equality holds if and only if $A$ is, up to a
+null set, $\Delta\times(a+\beta\widehat\cO)$ for a closed disc $\Delta$, some $a\in\mathbb A_f$ and some
+$\beta\in K^\times$.
+\end{lemma}
 
-If this is right, then on Goel's theorems every planar set within the factor $1+\eta$ of the fewest distances is,
-up to $\varepsilon n$ points and a similarity, the set of lattice points of a disc, and
-Conjecture~\ref{conj:uniform} holds as well (apply the same to $S$). It would also show that at most $o(n)$ points of
-such a set can be strays in the sense of Theorem~\ref{thm:stray}.
+\begin{proof}
+\emph{The tools.} Tool~1 holds for measurable sets of finite measure in any product of local algebras $K_q$
+(finitely many, or a restricted product): replace $P,Q$ by subsets of bounded denominator of almost full measure,
+scale them into a product of the rings $\cO_q$, and use that $\cD$ of the subsets lies in $\cD(P,Q)$. Tool~2 holds
+with the neighbourhoods $x_0+k!\,\prod\cO_q$. Tool~3 and Lemma~\ref{lem:fibres} use only Tools~1 and~2, the
+inequality in $\Gamma_1$, and, in Lemma~\ref{lem:fibres}, that cosets of open subgroups of finite measure that are
+nested have measures $|E|/j$; so they hold in this setting, for sets of finite measure. In particular
+\eqref{eq:layer} gives the inequality of the lemma, and the one-set inequality $\sigma(N(\cD_Y))\ge|Y|$ in every
+such product (start the induction from a single factor, where it follows from the case of $\cO_q$ by scaling
+subsets of bounded denominator).
+
+\emph{Finitely many factors.} Let $Y$ be an equality set of finite measure in $\Gamma_T=\prod_{q\in T}K_q$, $T$
+finite. If no prime of $T$ splits, the argument of (B1) applies word for word: $Y$ is a coset of the group $J$ of
+its almost-periods, $J$ is open of finite measure, hence compact, and saturated, hence a fractional ideal. If
+$T=\{q\}$ with $q$ split, $K_q=\mathbb Q_q\times\mathbb Q_q$; let $A_1$ be as in (B2). For good $x,x'\in A_1$ at
+distance $r=|x-x'|_q$ the set $N(\cD_Y)$ contains $(x-x')\cD(Y_x,Y_{x'})$, of measure at least $r\,a(x)$, so
+$r\,a(x)\le|Y|$. If $A_1$ were not contained in a ball, every $x\in A_1$ would have partners at arbitrarily large
+distances, and $a(x)=0$: impossible. So $A_1$ lies in a ball, the largest distance $r$ exists, and the rest of
+(B2) shows $Y=D\times(y_0+J)$ with $D$ a ball and $J$ an open subgroup of $\mathbb Q_q$ of finite measure: a coset
+of a fractional ideal. The general case follows as in (B3), by Lemma~\ref{lem:fibres}: first the products of split
+factors by induction, then the nonsplit factors against the split ones. (Step~3 of \cite[Theorem~3.6]{norms}, on
+two cosets of ideals that attain equality, is invariant under scaling.) So the equality sets of finite measure of
+$\Gamma_T$ are the cosets of fractional ideals.
+
+\emph{All factors: bounded denominator.} Let $Y\subset\mathbb A_f$ be an equality set of finite measure. For a
+finite set $T$ of primes apply Lemma~\ref{lem:fibres} with $\Gamma_1=\Gamma_T$ and $\Gamma_2$ the restricted product
+over the other primes: the set $E_T$ of the $x\in\Gamma_T$ whose fibre $Y_x$ has positive measure is a coset
+$\prod_{q\in T}(a_q+I_q)$ of a fractional ideal, and $|Y_x|$ is constant on it. The cosets $a_q+I_q$ do not depend
+on $T$, because $E_T$ is the projection of $E_{T'}$ for $T\subseteq T'$. Call $q$ \emph{bad} if $a_q+I_q$ is not
+contained in $\cO_q$; then $(a_q+I_q)\cap\cO_q$ is empty or a coset of $I_q\cap\cO_q$, a proper subgroup of $I_q$,
+so it has at most half the measure of $a_q+I_q$. For bad primes $q_1,\dots,q_k$ the part of $Y$ that is integral at
+all of them therefore has measure at most $2^{-k}|Y|$. If there were infinitely many bad primes $q_1,q_2,\dots$,
+then for every $k_0$ the part of $Y$ that is integral at all $q_i$ with $i>k_0$ would be null; but every adele is
+integral at almost all primes, so these parts cover $Y$, and $|Y|=0$. So the bad primes are finitely many, each
+$a_q+I_q$ lies in some $q^{-e}\cO_q$, and $Y$ lies up to a null set in $\frac1M\widehat\cO$ for an integer $M$. Then
+$MY\subseteq\widehat\cO$ is an equality set, and by Steps~A and~B it is a coset $a'+\beta'\widehat\cO$ with
+$\beta'\in\cO$. So the equality sets of finite measure of $\mathbb A_f$ are the sets $a+\beta\widehat\cO$,
+$\beta\in K^\times$.
+
+\emph{The factor $\mathbb C$.} Step~C applies with $\Gamma_1=\mathbb A_f$: it uses Tool~3 and
+Lemma~\ref{lem:fibres}, the classification just obtained, and the case of equality in the Brunn--Minkowski
+inequality for sets of finite measure. Nowhere does it use that $A$ is bounded in $\mathbb C$.
+\end{proof}
+
+\begin{theorem}[Planar sets, on Goel's theorems]\label{thm:planar}
+Assume Theorems~4.10, 5.2 and~5.6 of \cite{Goel}. For every $\varepsilon>0$ there are $\eta>0$ and $n_0$ such that
+every planar set $P$ with $n\ge n_0$ points and $D(P)\le(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$ is mapped by a
+similarity onto a set that differs from the lattice points of a disc of $\Z[\omega]$ in at most $\varepsilon n$
+points. Consequently, on these theorems:
+\begin{enumerate}
+\item Conjecture~\ref{conj:uniform} holds.
+\item For $d\ge d_0(\varepsilon)$, every planar set with at most $d$ distances and at least $(1-\eta)\,g_\le(d)$
+points has this form, the conclusions of Corollary~\ref{cor:top} hold for it, and at most $\varepsilon n$ of its
+points lie off the lattice or outside the disc. In particular the sets of Theorem~\ref{thm:stray} cannot have more
+than $o(n)$ stray points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose not: there are $\varepsilon>0$ and sets $P_i$ with $n_i\to\infty$ points,
+$D(P_i)\le(1+\eta_i)c_\triangle n_i/\sqrt{\log n_i}$, $\eta_i\to0$, without the conclusion. By
+\cite[Theorem~D]{AR3} (whose hypothesis is \cite[Theorem~6.1]{Goel}, a consequence of the theorems assumed) the
+field of $P_i$ is $K=\mathbb Q(\omega)$ for large $i$, and it is the field of \cite[Theorem~4.10]{Goel}. Place
+$P_i$ by the similarity of that theorem and the homothety of \cite[\S5.1]{Goel}. Then every $z\in P_i$ lies in $K$
+\cite[Theorem~5.2]{Goel} and has a denominator $Q(z)$ and a height $H(z)\ge\max(1,c|z|/\sqrt{n_i})$, and for dyadic
+$X\ge X_0$ at most $n_i/X^4$ points of $P_i$ have $X\le Q(z)H(z)<2X$ \cite[Theorem~5.6 and Remark~6.2]{Goel}. So
+for every dyadic $X\ge X_0$ the set
+\[
+   P_i^X=\bigl\{z\in P_i:\ z\in\tfrac1{M_X}\cO,\ |z|\le c'X\sqrt{n_i}\bigr\},\qquad M_X=\mathrm{lcm}(1,\dots,X),
+\]
+with a constant $c'$ that depends only on the coordinates, has at least $(1-2X^{-4})n_i$ points (a point with
+$Q(z)H(z)<X$ has $Q(z)<X$, so $Q(z)$ divides $M_X$, and $H(z)<X$).
+
+Embed $K$ in $\mathbb A_f$ diagonally and let $\mu_i$ be the measure on $\mathsf G^+$ that gives each point
+$(z/\sqrt{n_i},z)$, $z\in P_i$, the mass $\frac{\sqrt3}{2n_i}$. The sets
+$R_X=\{|w|\le c'X\}\times\frac1{M_X}\widehat\cO$ are compact and $\mu_i(\mathsf G^+\setminus R_X)\le2X^{-4}$, so the
+sequence is tight; pass to a subsequence that converges weakly to a measure $\mu$ of total mass $\frac{\sqrt3}2$.
+At this normalisation the points of $\frac1{M_X}\cO$ are equidistributed in $R_X$ with respect to $m$ (the lattice
+$\frac1{M_X\sqrt{n_i}}\cO$ has $\frac2{\sqrt3}M_X^2n_i$ points per unit area, and $\frac1{M_X}\widehat\cO$ has measure
+$M_X^2$), so $\mu=F\,dm$ with $0\le F\le1$, and $\int F\,dm=\frac{\sqrt3}2$.
+
+Fix $X$. The set $M_XP_i^X$ lies in $\cO$, in a disc with at most $C_Xn_i$ lattice points, and has at least
+$n_i/2$ points; its measures in the sense of \cite[Proposition~5.10]{AR3} converge, after scaling back by $M_X$, to
+$F_X\,dm$ with $F_X=F\cdot1_{R_X}$ ($R_X$ is closed and open in the adelic coordinate, and its boundary in the
+coordinate $\mathbb C$ is null for $m$). As in the proof of Theorem~\ref{thm:stab}, and because $D(P_i)\ge D(P_i^X)$
+and $|P_i^X|\le n_i$,
+\[
+   c_\triangle\ \ge\ \liminf_i\frac{D(P_i)\sqrt{\log n_i}}{n_i}\ \ge\
+   c_\triangle\,\frac{(\mathrm{Leb}\times\sigma)(U_X)}{\frac4\pi\cdot\frac{\sqrt3}{2}},\qquad
+   U_X=\{\Psi_{F_X\star\tilde F_X}>0\},
+\]
+where we used that scaling preserves the measures on both sides, and
+$(\mathrm{Leb}\times\sigma)(U_X)\ge\frac4\pi m(\{F_X>0\})\ge\frac4\pi\int F_X\,dm$ by \cite[Proposition~5.7]{AR3}.
+The sets $U_X$ increase with $X$. Let $U$ be their union and $A=\{F>0\}$. Letting $X\to\infty$,
+\[
+   \tfrac4\pi\cdot\tfrac{\sqrt3}2\ \ge\ (\mathrm{Leb}\times\sigma)(U)\ \ge\ \tfrac4\pi\,m(A)\ \ge\ \tfrac4\pi\int F\,dm
+   =\tfrac4\pi\cdot\tfrac{\sqrt3}2,
+\]
+so $F=1_A$ almost everywhere and $(\mathrm{Leb}\times\sigma)(U)=\frac4\pi m(A)$. As in the proof of
+Theorem~\ref{thm:stab}, $U_X$ contains $\mathsf N(\cD_{A\cap R_X})$ up to a null set, and
+$\cD_A=\bigcup_X\cD_{A\cap R_X}$ because $m(A\cap(A+u))=\lim_Xm(A\cap R_X\cap(A\cap R_X+u))$. Hence
+$(\mathrm{Leb}\times\sigma)(\mathsf N(\cD_A))\le\frac4\pi m(A)$: $A$ is an equality set of $\mathsf G^+$, and by
+Lemma~\ref{lem:adelic} $A=\Delta\times(a+\beta\widehat\cO)=:E$ up to a null set.
+
+The boundary of $E$ is null, so $\mu_i(E)\to\mu(E)=\mu(\mathsf G^+)$: all but $o(n_i)$ points of $P_i$ lie in
+$\sqrt{n_i}\Delta$ and, in the adelic coordinate, in $a+\beta\widehat\cO$. The points of $K$ in $a+\beta\widehat\cO$
+form a coset $a_0+\beta\cO$ of a lattice ($K$ is dense in $\mathbb A_f$). The number of its points in
+$\sqrt{n_i}\Delta$ is $(1+o(1))\frac{2}{\sqrt3}\,|\Delta|\,|\beta\widehat\cO|\,n_i=(1+o(1))\frac{2}{\sqrt3}\,m(E)\,n_i
+=(1+o(1))n_i$. So $P_i$ differs from the points of $a_0+\beta\cO$ in the
+disc $\sqrt{n_i}\Delta$ in $o(n_i)$ points, and $z\mapsto(z-a_0)/\beta$ maps these onto the lattice points of a
+disc. This contradicts the choice of the $P_i$.
+
+For (1), let $S\subset\Z[\omega]$ be as in Theorem~\ref{thm:stab}, for any $C$, and apply the statement to $S$.
+It gives a triangular lattice $L=x+\gamma\Z[\omega]$ (the preimage of $\Z[\omega]$ under the similarity) and a disc
+$\Delta$ such that $S$ differs from $\Delta\cap L$ in at most $\varepsilon n$ points. So $L$ and $\Z[\omega]$ share
+non-collinear points, $\gamma\in K^\times$, and $L\cap\Z[\omega]$ is a coset of the lattice
+$\gamma\Z[\omega]\cap\Z[\omega]$, of some index $j$ in $\gamma\Z[\omega]$. The points of $\Delta\cap L$ that lie in
+$\Z[\omega]$ are a proportion $\frac1j+o(1)$ of all, and at least $1-2\varepsilon$; so $j=1$, that is,
+$\gamma\in\Z[\omega]$ and $x\in\Z[\omega]$, and this is the conclusion of Theorem~\ref{thm:stab} with $\eta$
+independent of $C$. For (2) use
+\cite[Proposition~6.11(b)]{AR3} as in the proof of Proposition~\ref{prop:planar}, and Corollary~\ref{cor:top} for
+the set $S$ of the lattice points involved.
+\end{proof}
 
 \begin{remark}[The square lattice: girth $4$ with many squares]
 The proof of Lemma~\ref{lem:equality} uses of $\Z[\omega]$ only that the saturated open subgroups at the nonsplit
@@ -966,8 +1081,7 @@ triangles and $(6-3/\vartheta)\,n$ edges; at least $(3-2/\vartheta)\,n$ vertices
 $(4-3/\vartheta)\,n$ vertices of degree at least $5$, a positive number exactly when $\vartheta>\frac34$; at least
 $(7-6/\vartheta)\,n$ centres of hexagons, positive when $\vartheta>\frac67$; and a component with at least
 $\frac49(\vartheta/(1-\vartheta))^2$ vertices. All of these are sharp for the sets it allows, by the examples in
-Proposition~\ref{prop:holes}. For $\vartheta$ close to $1$ the conjecture would follow from Proposition~\ref{prop:planar}, that is, from Goel's
-theorem together with Conjecture~\ref{conj:uniform}. The convex set of the definition cannot always be taken to be a disc: the lattice points in a Reuleaux triangle of
+Proposition~\ref{prop:holes}. For $\vartheta$ close to $1$ the conjecture holds on Goel's theorems, by Theorem~\ref{thm:planar}. The convex set of the definition cannot always be taken to be a disc: the lattice points in a Reuleaux triangle of
 width $w$ have all their distances at most $w$, and their number is $0.897$ times that of a disc of diameter $w$
 (the ratio of the areas $(\pi-\sqrt3)/2$ and $\pi/4$); so these sets have $\vartheta$ up to $0.897$ and no holes at
 all. The count of holes in the conjecture is what the isodiametric inequality allows:
@@ -1165,8 +1279,8 @@ which is more than $2\varepsilon n$ for small $\varepsilon$.
 \end{proof}
 
 So the equality $e=h(n)$ seen for $d=3,4,5,8$ and through most of Table~\ref{tab:best} is a feature of small sizes.
-On the hypotheses of Proposition~\ref{prop:planar} the corollary extends to all planar sets with
-$n\ge(1-\eta)g_\le(d)$ points, because the theorem of \cite{AFS} is about arbitrary planar sets. It shares the caveat
+On Goel's theorems the corollary extends to all planar sets with $n\ge(1-\eta)g_\le(d)$ points
+(Theorem~\ref{thm:planar}), because the theorem of \cite{AFS} is about arbitrary planar sets. It shares the caveat
 that the proof of Theorem~\ref{thm:stab} has not been checked independently.
 
 \begin{proposition}[Hexagons are not always best]\label{prop:hex}
@@ -1212,11 +1326,10 @@ the top.
 (Theorem~\ref{thm:zoo}). Structure can only come from being close to $g(d)$.
 \item \emph{Near the maximum} (Section~\ref{sec:near}). The shortest distance itself is fragile
 (Theorem~\ref{thm:stray}); the typical nearest-neighbour distance is the right object. For it, almost optimal
-subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Corollary~\ref{cor:top}), but the passage to
-all planar sets with $n\ge(1-\eta)g(d)$ needs, besides Goel's theorem, a stability statement that is uniform in the
-size of the enclosing disc (Conjecture~\ref{conj:uniform}, Proposition~\ref{prop:planar}); the third version of this
-note claimed that passage without it, wrongly. The proof of Theorem~\ref{thm:stab} is new and long, and
-it should be checked independently before it is relied on. Open: Conjecture~\ref{conj:density} for a fixed share
+subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Corollary~\ref{cor:top}), and the same is proved for all planar sets with $n\ge(1-\eta)g(d)$ on the theorems of Goel's paper
+(Theorem~\ref{thm:planar}); the third version of this note claimed that passage with a circular argument, and the
+proof given now goes through the finite adeles. The proofs of Theorems~\ref{thm:stab} and~\ref{thm:planar} are new and long, and
+they should be checked independently before they are relied on. Open: Conjecture~\ref{conj:density} for a fixed share
 $\vartheta>0.724$, whose missing piece is a version of Proposition~\ref{prop:kneser} at the split primes; an
 effective version of Theorem~\ref{thm:stab}; and an explanation of Observation~\ref{obs:six} (is the least
 number of triangles of a set with $d$ distances and $g(d)-m$ points always $T-6m$ for small $m$?).
