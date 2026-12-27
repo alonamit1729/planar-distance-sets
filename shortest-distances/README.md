@@ -1,6 +1,6 @@
 # The graph of shortest distances
 
-Working note (27 December 2026, seventh version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
+Working note (27 December 2026, eighth version, not refereed): [`shortest-distances.pdf`](shortest-distances.pdf) (source `.tex`).
 
 For a planar set X with d distances, G(X) joins the pairs at the **smallest** distance (a penny graph). The note
 records what G looks like for every set with coordinates in the [Fixed Distances table](https://affinemess.com/fixed-distances.html)
@@ -19,7 +19,7 @@ argument; also new and unchecked); an exchange argument (Proposition 40, Corolla
 points has at most as many holes in its core as it has stray points, which explains the "law of six" in the core; a point off the lattice costs such a set at least n^(1-δ) private distances
 (Proposition 42), and since adding a neighbour to a set costs at most as many new distances as the set has runs in that direction (Lemma 43), such a set has no point off the lattice, or at least n^(1/2-δ) of them, or a lattice part with n^(1-δ) holes (Proposition 44); thresholds 2/3, 3/4, 6/7 for triangles and for vertices
 of degree 5 and 6 at a fixed share of g(d), conditional on a density conjecture (its missing piece, a gap at the split primes, is proved at level q for every split prime, Proposition 35, so the conjecture holds for periodic sets whose period is a split prime or has only nonsplit prime factors, Corollary 36, and for every period when the set of classes is not too thin, Proposition 37); and in the data each point missing
-from g(d) costs at most 6 triangles and 6 edges. Section 6 asks how few distance classes determine a rigid set: in the table the two shortest classes determine every rigid set with n ≥ 2d+1 points (66 sets), and the shortest class alone every one with n ≥ 2d+2. Section 5.6 computes the best lattice sets for d ≤ 48 (two values improve
+from g(d) costs at most 6 triangles and 6 edges. Section 6 asks how few distance classes determine a rigid set: in the table the two shortest classes determine every rigid set with n ≥ 2d+1 points (66 sets), and the shortest class alone every one with n ≥ 2d+2; each of these 66 sets is one patch of triangles of its two shortest distances, and such a patch leaves only the ratio of the two distances free (proved); for large d no fixed number of shortest classes suffices (proved). Section 5.6 computes the best lattice sets for d ≤ 48 (two values improve
 on Bao and Yu, arXiv 2509.00880): they are filled hexagon-like patches that attain or nearly attain Harborth's edge
 bound; from the hexagon of side 11 on discs are better, which answers a conjecture of Bao and Yu, and sets with nearly
 the fewest distances then never attain Harborth's bound.
