@@ -1876,7 +1876,7 @@ the triangles do not move with $\varrho$, so $\varrho=\sqrt3$. For $8$ sets the 
 $M=7,9,11,12,13,15,17$, the ratio of the diagonal over two sides to the side in a regular $M$-gon, and the
 last set has the golden ratio $2\cos(\pi/5)$; these $9$ sets are built on regular polygons, where the closing
 polygon fixes the ratio as in Proposition~\ref{prop:polygon} (we did not match each of them against the
-hypothesis of that proposition). Step (i) is a statement for small $d$ or for sets near the maximum, not for all sets with
+hypothesis of that proposition). Step (i) is a statement for small $d$ (it already fails for $9$ subsets of the best set with $10$ distances, see below), not for all sets with
 $n\ge2d+1$: the disc of the triangular lattice with every third lattice line of one direction removed, with
 $146$ points and $72$ distances, has $n=2d+2$, and its largest patch covers $31$ points (the set is a union of
 strips two lines wide, and two neighbouring strips are joined only by pairs at distance $\sqrt3$ perpendicular to
@@ -2034,9 +2034,11 @@ and not by the shortest; a
 disc of the square lattice with $109$ points and $54$ distances is determined by its two shortest classes and not
 by the shortest
 (\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/class_rigidity_examples.py}{\texttt{class\_rigidity\_examples.py}}).
-So, like the other regularities of the table, this one is a statement about small $d$ or about sets near the
-maximum; for large $d$ and sets with $g(d)$ points without stray points, the shortest class alone determines the
-core, by Corollary~\ref{cor:core}.
+So, like the other regularities of the table, this one is a statement about small $d$: it holds for $d\le8$, it
+holds in our sample for $d=9$ and $10$, and it fails at $d=11$ (Proposition~\ref{prop:eleven}), also for sets
+with $0.85$ of the largest known number of points. What survives for large $d$ concerns sets with exactly $g(d)$
+points: if such a set has no stray points, the shortest class alone determines its core, by
+Corollary~\ref{cor:core}.
 
 \section{Assessment and questions}
 
