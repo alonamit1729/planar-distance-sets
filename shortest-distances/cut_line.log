@@ -8,5 +8,6 @@ d = 11, n = 23 (best set with 12 distances without the line y = 4): 1, 2, 3 shor
 d = 14, n = 29 (best set with 14 distances without the line x = 1): 1, 2, 3 shortest classes determine: [False, False, True]
 d = 14, n = 29 (best set with 14 distances without the line x = 5): 1, 2, 3 shortest classes determine: [False, False, True]
 of all 198 sets, determined by the two shortest classes: 0
+smallest with n >= 2d + 2: d = 15, n = 32 (best set with 15 distances without the line x = 1): 1, 2, 3 shortest classes determine: [False, False, True]; points [(0, 0), (0, 1), (0, 2), (0, 3), (2, 0), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (3, 0), (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (6, 3), (6, 4), (6, 5), (6, 6)]
 the first of them: [(0, 0), (0, 1), (0, 2), (2, 0), (2, 1), (2, 2), (2, 3), (2, 4), (3, 0), (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (5, 2), (5, 3), (5, 4), (5, 5)]
 its squared distances: [1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25]

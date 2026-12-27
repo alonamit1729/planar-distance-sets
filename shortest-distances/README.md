@@ -51,6 +51,7 @@ the fewest distances then never attain Harborth's bound.
 | `cut_line.py` | best lattice sets with one lattice line removed: 198 sets with n ≥ 2d + 1 and d ≤ 24, none determined by its two shortest classes; the smallest has 23 points and 11 distances; exact ranks over Q; output `cut_line.log` (seconds) |
 | `subsets_two_classes.py` | every subset with n ≥ 2d + 1 of the best lattice sets with 9, 10, 11 distances: all 232 and 2,325 subsets for d = 9, 10 are determined by their two shortest classes; 33 of 20,854 for d = 11 need three; exact; output `subsets_two_classes.log` (6 minutes) |
 | `subsets_patches.py` | the same subsets for d = 9, 10 as patches: all 232 and 2,316 of 2,325 are one patch of their two shortest distances; output `subsets_patches.log` (seconds) |
+| `subsets_2d2.py` | subsets with n ≥ 2d + 2 of the best lattice sets with 12, 13, 14 distances: no exception for 12 and 13; for 14 distances 15 subsets with 30 points need three classes; floating-point ranks; output `subsets_2d2.log` (minutes) |
 | `hexagons.py` | Proposition 48: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
 | `pentagonal.py`, `pentagonal.c` | model sets of Z[ζ₅]: checks Proposition 17 on small sets and counts the two sets of Theorem 16 with about 595,000 points; output `pentagonal.log` (build the C program first: `gcc -O2 -o pentagonal pentagonal.c -lm`) |
 

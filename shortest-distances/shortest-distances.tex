@@ -1937,6 +1937,19 @@ $232$ subsets for $d=9$ are one patch of their two shortest distances, and $2316
 (\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/subsets_patches.py}{\texttt{subsets\_patches.py}}).
 These are the subsets of one set for each $d$, not all sets with $n\ge2d+1$.
 
+The $33$ exceptions for $d=11$ all have exactly $23=2d+1$ points and $11$ distances. In $3$ of them a row of
+$3$ points is cut off, in $12$ one point is isolated in $G$, and in $18$ the graph $G$ is connected. So in this
+sample the determination by two classes still holds for $n\ge2d+2$ at $d=11$. For $n\ge2d+2$ the first exception
+we know has $30$ points and $14$ distances: the best lattice set with $14$ distances ($34$ points) without the $3$
+neighbours of one of its corners and one further point; the corner is then isolated in $G$, and the set is
+determined by its three shortest classes and not by two (exact ranks). The same scan finds no exception with
+$n\ge2d+2$ among the subsets of the best sets with $12$ and $13$ distances ($28$ and $4992$ subsets,
+floating-point ranks;
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/subsets_2d2.py}{\texttt{subsets\_2d2.py}}).
+A line cut gives $n\ge2d+2$ from $d=15$ on: the hexagon of side $3$ ($37$ points, $15$ distances) without its
+second row of $5$ points has $32$ points and $15$ distances, its outer row of $4$ points is joined to the rest by
+no pair at distance $1$, and it needs its three shortest classes (\texttt{cut\_line.py}, exact).
+
 The cut also answers, for sets close to the maximum but not at it, the question whether $G$ must be connected.
 Let $D$ be a disc of the triangular lattice with $N$ points and $d$ distances, and remove from it the lattice
 line through its centre. The rest has $N-O(\sqrt N)$ points and at most $d$ distances; two points on different

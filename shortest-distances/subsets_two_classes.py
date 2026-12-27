@@ -51,11 +51,26 @@ def determined(Q, k):
     return rank(rows) == 2 * n + k - 4
 
 
+def components(Q):
+    """sizes of the components of the graph of the shortest distance"""
+    m = min(nrm(a, b) for a, b in itertools.combinations(Q, 2))
+    par = list(range(len(Q)))
+
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]; x = par[x]
+        return x
+    for i, j in itertools.combinations(range(len(Q)), 2):
+        if nrm(Q[i], Q[j]) == m:
+            par[find(i)] = find(j)
+    return tuple(sorted(collections.Counter(find(i) for i in range(len(Q))).values()))
+
+
 best = json.load(open('lattice_best.json'))
 with open('subsets_two_classes.log', 'w') as out:
     for key, maxrem in (('9', 2), ('10', 3), ('11', 4)):
         P = [tuple(p) for p in best[key]['points']]
-        c = collections.Counter()
+        c = collections.Counter(); shapes = collections.Counter()
         for r in range(maxrem + 1):
             for rem in itertools.combinations(P, r):
                 Q = [p for p in P if p not in rem]
@@ -67,9 +82,13 @@ with open('subsets_two_classes.log', 'w') as out:
                     c['determined by the two shortest classes'] += 1
                 elif determined(Q, 3):
                     c['by three and not by two'] += 1
+                    shapes[(len(Q), d, components(Q))] += 1
                 elif determined(Q, d):
                     c['rigid, more than three needed'] += 1
                 else:
                     c['not rigid to first order'] += 1
         line = f"best set with {key} distances ({len(P)} points), up to {maxrem} points removed: {dict(c)}"
         print(line, flush=True); out.write(line + '\n'); out.flush()
+        for (n, d, comp), m in sorted(shapes.items()):
+            line = f"   needing three classes: n = {n}, d = {d}, components of G of sizes {list(comp)}: {m} subsets"
+            print(line, flush=True); out.write(line + '\n'); out.flush()

@@ -6,7 +6,8 @@ it to first order.  The test is exact: in the coordinates (x - y/2, y) the rigid
 rank is computed over Q by fraction-free elimination on integers.
 
 Smallest case found: 23 points with 11 distances (n = 2d + 1), from the 27-point set with 11 distances; it is
-determined by its three shortest classes and not by two.
+determined by its three shortest classes and not by two.  Smallest with n >= 2d + 2: 32 points with 15 distances,
+the hexagon of side 3 without its second row.
 
 Run: python3 cut_line.py   (about 20 seconds; output cut_line.log)
 """
@@ -75,6 +76,9 @@ with open('cut_line.log', 'w') as out:
             f"1, 2, 3 shortest classes determine: {[determined(Q, k) for k in (1, 2, 3)]}")
     two = sum(determined(Q, 2) for d, n, key, name, v, Q in found)
     say(f"of all {len(found)} sets, determined by the two shortest classes: {two}")
+    d, n, key, name, v, Q = next(x for x in found if x[1] >= 2 * x[0] + 2)
+    say(f"smallest with n >= 2d + 2: d = {d}, n = {n} (best set with {key} distances without the line {name} = {v}): "
+        f"1, 2, 3 shortest classes determine: {[determined(Q, k) for k in (1, 2, 3)]}; points {sorted(Q)}")
     d, n, key, name, v, Q = found[0]
     say(f"the first of them: {sorted(Q)}")
     say(f"its squared distances: {sorted({nrm(a, b) for a, b in itertools.combinations(Q, 2)})}")
