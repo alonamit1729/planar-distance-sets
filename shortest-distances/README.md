@@ -16,7 +16,8 @@ best possible number of distances is, up to εn points, a full disc of a sublatt
 anyone else), so its G* has about 3n edges and 2n triangles; on the theorems of Goel's paper (Hexagon 2612.04101) the same holds for all planar sets
 with n ≥ (1 − η) g(d) points (Theorem 30, through the finite adeles; the third version claimed this with a circular
 argument; also new and unchecked); an exchange argument (Proposition 36, Corollary 37) then shows that a set with exactly g(d)
-points has at most as many holes in its core as it has stray points, which explains the "law of six" in the core; thresholds 2/3, 3/4, 6/7 for triangles and for vertices
+points has at most as many holes in its core as it has stray points, which explains the "law of six" in the core; a point off the lattice costs such a set at least c n^(2/3) private distances
+(Proposition 38); thresholds 2/3, 3/4, 6/7 for triangles and for vertices
 of degree 5 and 6 at a fixed share of g(d), conditional on a density conjecture; and in the data each point missing
 from g(d) costs at most 6 triangles and 6 edges. Section 5.6 computes the best lattice sets for d ≤ 48 (two values improve
 on Bao and Yu, arXiv 2509.00880): they are filled hexagon-like patches that attain or nearly attain Harborth's edge
@@ -34,7 +35,7 @@ the fewest distances then never attain Harborth's bound.
 | `stray.py` | Theorem 19: exact n and number of distances of a lattice disc with one stray point, with thresholds on the circles; output `stray.log` (about 1 minute) |
 | `kneser_split.py` | Observation 33: can a set of residue classes modulo a split prime q = 7, 13, 19 save distances cheaply? Exact clique search; output `kneser_split.log` (about 10 minutes) |
 | `lattice_best.py` | Table 2: the largest subsets of the triangular lattice with d distances in an exact search over families of norms, and their graphs; `python3 lattice_best.py DMAX 4 12 > lattice_best.log` (DMAX = 48: about 15 minutes), sets in `lattice_best.json` |
-| `hexagons.py` | Proposition 41: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
+| `hexagons.py` | Proposition 42: hexagons against discs (the hexagon of side 11 loses), and edges of lattice discs against Harborth's bound; output `hexagons.log` (2 minutes) |
 | `pentagonal.py`, `pentagonal.c` | model sets of Z[ζ₅]: checks Proposition 17 on small sets and counts the two sets of Theorem 16 with about 595,000 points; output `pentagonal.log` (build the C program first: `gcc -O2 -o pentagonal pentagonal.c -lm`) |
 
 Run: `pip install numpy scipy`, with a checkout of `alonamit1729/affinemess-website` next to this repository (or
