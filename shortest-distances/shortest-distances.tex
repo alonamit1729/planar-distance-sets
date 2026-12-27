@@ -1926,6 +1926,17 @@ this level does not help either. What the table shows for $d\le8$ is therefore a
 $d\le10$, and the statement to aim at for larger $d$ must allow a number of classes that grows, or must speak
 only of sets much closer to the maximum.
 
+The cut also answers, for sets close to the maximum but not at it, the question whether $G$ must be connected.
+Let $D$ be a disc of the triangular lattice with $N$ points and $d$ distances, and remove from it the lattice
+line through its centre. The rest has $N-O(\sqrt N)$ points and at most $d$ distances; two points on different
+sides of the removed line are at distance at least $\sqrt3$, so $G$ and $G^*$ have no edge between the two halves,
+each of which holds half of the points. So for every $\varepsilon>0$ there are lattice sets with at least
+$(1-\varepsilon)$ of the points of the disc with the same number of distances whose graph $G$ has no component
+with more than half of the points. On a smaller scale, removing the $2$ or $3$ neighbours of a point of degree
+$2$ or $3$ on the boundary of a lattice set isolates that point and adds no distance. Connectivity of the whole of
+$G$ can therefore be expected only of sets with exactly the largest number of points, and a giant component only
+of sets within $o(\sqrt n)$ of it; Corollary~\ref{cor:core} is a statement of the first kind.
+
 No bound on the number of classes holds for all sets with $n\ge2d+1$, or with $n\ge Cd$.
 
 \begin{proposition}[No fixed number of shortest classes suffices]\label{prop:nok}
