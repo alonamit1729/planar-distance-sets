@@ -1810,6 +1810,31 @@ So in both families the shortest class supplies a connected chain of equal steps
 angles between consecutive steps; what fixes the ratio of the two lengths is a rhombus in one case and the
 closing of the polygon in the other.
 
+Without the rhombus or the closing polygon the argument still gives a statement, and it covers almost all of
+the table near the threshold.
+
+\begin{proposition}[Chains]\label{prop:chains}
+Let $X$ be a finite planar set and $G$ the graph of its shortest distance. Call two edges of $G$ \emph{linked} if
+they share a point and their other ends are at the shortest or the second shortest distance of $X$. If $G$ is
+connected and the graph of linked pairs on the edges of $G$ is connected, then the configurations near $X$ in which
+the pairs of the shortest class stay equal to each other and the pairs of the second shortest class stay equal to
+each other form, up to similarity, at most a one-parameter family: two of them on a path through $X$, with the
+same ratio of the two lengths, are similar.
+\end{proposition}
+
+\begin{proof}
+On a path through $X$, scaled so that the shortest length is $1$, let $\varrho$ be the second length. Two linked
+edges span a triangle with sides $1,1,1$ or $1,1,\varrho$, of constant orientation near $X$, so the angle between
+them is a function of $\varrho$. As in the proof of Proposition~\ref{prop:twoclasses}, the directions of all edges
+of $G$, and then the set, are determined by $\varrho$ up to a rotation and a translation.
+\end{proof}
+
+Of the $344$ rigid sets of the table with $n\ge2d$, $326$ satisfy the hypothesis, and $64$ of the $66$ with
+$n\ge2d+1$
+(\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/shortest-distances/chains.py}{\texttt{chains.py}}).
+For these sets the two shortest classes leave one parameter at most, and any one further relation that moves
+with the ratio removes it: a rhombus, a closing polygon, or two pairs of a third class whose lengths move differently with the ratio.
+
 For each of the $46$ lattice sets of Table~\ref{tab:best} ($d\le48$, all with $n\ge2d+1$) the shortest class alone
 determines the set: $G$ is infinitesimally rigid.
 
