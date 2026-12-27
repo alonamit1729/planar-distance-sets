@@ -1789,6 +1789,27 @@ the exact first-order test finds that the two shortest classes determine $26$, $
 So for lattice pieces the proposition explains most of Observation~\ref{obs:classes}; in the remaining sets $G$ or
 the linking is disconnected, and classes do the work in a way the proposition does not capture.
 
+The same argument settles the other family that fills the table near $n=2d+1$.
+
+\begin{proposition}[Regular polygons]\label{prop:polygon}
+For $n\ge5$ the regular $n$-gon is isolated, up to similarity, among the configurations in which its $n$ sides
+stay equal to each other and its $n$ shortest diagonals stay equal to each other. The sides alone do not
+determine it.
+\end{proposition}
+
+\begin{proof}
+Let $v_1,\dots,v_n$ be the vertices in order, and scale a path of such configurations so that the sides have
+length $1$; let $\ell_t$ be the common length of the diagonals $v_{i-1}v_{i+1}$. The triangles
+$v_{i-1}v_iv_{i+1}$ have sides $1,1,\ell_t$, and their orientation does not change, so the polygon turns by one and
+the same angle $\varphi_t$ at every vertex. A closed polygon with $n$ equal sides and equal turning angles has
+$n\varphi_t\in2\pi\Z$. So $\varphi_t$ is constant, and the polygon stays regular. A polygon with $n\ge5$ equal
+sides is a flexible linkage.
+\end{proof}
+
+So in both families the shortest class supplies a connected chain of equal steps and the second class fixes the
+angles between consecutive steps; what fixes the ratio of the two lengths is a rhombus in one case and the
+closing of the polygon in the other.
+
 For each of the $46$ lattice sets of Table~\ref{tab:best} ($d\le48$, all with $n\ge2d+1$) the shortest class alone
 determines the set: $G$ is infinitesimally rigid.
 
