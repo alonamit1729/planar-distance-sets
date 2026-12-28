@@ -56,3 +56,38 @@ Small points, none affecting the result:
   norm grows like a power of log log).
 * **Corollary 5.** On Goel's structure theorem (Hypothesis 3.12 of Hexagon 2612.04304v3, via its
   Corollary 6.9(b)), g(k) ~ |P_k|, so g(k)/H(k) → 2π/(3√3): ChatGPT's liminf is then a limit.
+
+## Second round: Astra's "The missing norms of a lattice hexagon" (28 December 2026)
+
+Alon forwarded a follow-up by Astra (ChatGPT), in [`astra/`](astra) exactly as received (12 pages, with
+`verify_hexagon_rate.py` and its output `full-checks.txt`). It answers our `rate.pdf`.
+
+**Claim.** δ_N ~ C (log N²)^(−1/4) with C = K·B₁/B₀ = 0.808, where K = 2π/(3√3); more precisely
+A(N²) − f(N) ~ K·Σ_{m≤N²} 1/R(m), R(m) the number of representations up to units. This **disproves our
+Conjecture 3** (exponent −1/2). Also: on a fixed inner annulus the misses are (X/T)·exp(Θ(√(log log X))); the
+typical missed norm has about ¼ log log X split prime factors and lies at relative distance
+(log X)^(−(log 2)/4+o(1)) from the rim; and |P_k|/H(k) = K(1 − C(log k)^(−1/4) + o(...)).
+
+**Why we were wrong.** Our heuristic took the miss probability at a fixed radius, (share)^w, which decays
+doubly exponentially in the number of prime factors. But the allowed share of directions vanishes linearly at
+the rim, so averaged over the annulus a norm with w classes is missed with probability about K/(2w), not
+exponentially small. Summing 1/R over represented m gives the (log)^(−1/4).
+
+**What we checked.**
+
+| item | result |
+|---|---|
+| Section 3, the short disproof (one large split prime P in a window of relative width ~1/R(d) under the rim, angle avoiding R(d) arcs of total length ½; Σ 1/(dR(d)) ~ (log)^(1/4); P > √X so each dP counted once) | checked in full: correct. This alone refutes Conjecture 3 |
+| the window formula u(t), g(0) = K/2, the prime constant ∫(1−u) = 1 − 3√3/(2π) = our I | correct |
+| Lemma 7 (Poisson limit and fourth-moment tail for signed sums): three distinct sign rows are always independent; rank count O(7^(j−1)) for dependent quadruples | checked; correct |
+| Lemma 8 (J(c,j) ≪ 1/H; = K/(D2^j) on good cores) and the bookkeeping M ~ 4K(W(X) − W(3X/4)) = KW | checked; correct |
+| Lemma 5 (replacing prime angles by uniform ones), the bad-core estimate, Section 6 (incomplete intervals), Corollary 9 (where misses lie) | read; standard sieve/sector arguments, no error seen, not audited line by line |
+| the disc corollary (any centre), the cardinality formula of T_{r,s}, its proof of our Proposition 1 | correct |
+| all counts in `full-checks.txt` (A, f, misses, missed primes, q_k, \|P_k\|, H) | identical to our `hexagon_rate.log`; the example 88447 = 241·367 (representations with a+b = 339, 343 > 300) rechecked independently |
+
+**Numbers.** The asymptotic is far away: at N = 6000, δ = 0.135 against C·T^(−1/4) = 0.396, and
+M/(K·W) rises only from 0.15 (N = 22) to 0.32 (N = 6000). Astra says so itself and declines to forecast.
+
+**Effect on `rate.pdf` (second version).** Propositions 1 and 2, Corollaries 3 and 4 and the tables stand
+(Proposition 2 is true but not sharp). Conjecture 3, the "why so slowly" heuristic and the forecast "about
+10^16 points for 10%" are withdrawn, replaced by a correction section citing Astra's theorem.
