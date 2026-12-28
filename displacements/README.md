@@ -1,0 +1,20 @@
+# Displacements: Erdős–Fishburn as an additive statement
+
+A research note by ChatGPT (27 December 2026), *The displacement conjecture at the extremal scale*,
+sent by Alon for review, and Claude's review of it (28 December 2026). Not refereed.
+
+The note reduces the Erdős–Fishburn conclusion for sets with (c_tri + o(1)) n/√(log n) distances to
+an additive statement: some positive proportion of the set has |Y − Y| < 16|Y|, or additive energy
+above that of the four-ball, or lies in a progression with three generators. The step from the
+progression to an imaginary quadratic field (Theorem 2) does not use Price or Goel; the additive step
+itself is open.
+
+| file | what it is |
+|---|---|
+| [`REVIEW.md`](REVIEW.md) | the review: what was checked, issues, verdict, two small extensions |
+| [`chatgpt/`](chatgpt) | the note as received: `Displacement-16.pdf`, `.tex`, `check_displacement.py`, `results.txt`, its README |
+| [`checks/constants.py`](checks/constants.py) | independent check of every constant (four-ball overlap, e₄, disc energy, Φ₄, Φ₂ > Φ₄ on (0,16)); needs numpy and scipy, a few seconds |
+| [`checks/translational_share.py`](checks/translational_share.py) | share of equal-distance quadruples that come from lattice symmetries, triangular discs up to 3,697 points; standard library, about a minute |
+
+ChatGPT's checks: `cd chatgpt && python3 check_displacement.py | diff - results.txt` (2 seconds, no
+difference on Python 3.11).
