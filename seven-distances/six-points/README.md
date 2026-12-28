@@ -11,7 +11,8 @@ only for this cell.
   families (step 7). A corrected file will replace it.
 * **9,093 patterns carrying continuous families**: 8,933 with curves only, 160 with 2-parameter families. `families6_7.txt.gz`
   gives one real configuration of the largest family of each.
-* 67 further patterns have positive-dimensional complex solutions but no real configuration at all.
+* 67 further patterns have positive-dimensional complex solutions but no real configuration on them. Eight of them
+  have rigid sets on separate zero-dimensional components (counted above).
 * No collinear set is rigid. Any collinear set bends into a circular arc with the same pattern (put the points on a large
   circle at the same arc lengths), so it always lies on a family.
 
@@ -53,7 +54,7 @@ distinct and non-zero.
    components (the nine 3-dimensional ones are such). For the rest, all curves, `realcheck.py` sweeps a generic linear
    form l along the curve. Its breakpoints are the critical points of l, the singular points, the points with a degenerate
    value and the points of Gram rank ≤ 1. One slice per interval between breakpoints meets every real arc. In 67
-   patterns no real configuration exists, and in the other 35 the sweep only adds points to families already found.
+   patterns these components carry no real configuration, and in the other 35 the sweep only adds points to families already found.
 5. **Exact extension** (`extension/`, independent code). Every set containing five points with at most four distances is
    one of the complete (5,2), (5,3) or (5,4) sets plus a point. Adding the point in exact arithmetic gives 141,088 rigid
    sets and 2,806 family patterns.
@@ -77,7 +78,15 @@ distinct and non-zero.
 * ChatGPT (OpenAI), asked by Alon to audit the list, found that a set listed as rigid in pattern 000121234505605 moves,
   while another set with the same seven distances is rigid. That led to step 7. A floating-point check of all 2,692
   sets that the list then had in the positive-dimensional patterns agrees: 24 move, and the 46 others whose Jacobian
-  drops rank showed no motion; `rigid7.py` proves the latter isolated. The audit is still running.
+  drops rank showed no motion; `rigid7.py` proves the latter isolated.
+* ChatGPT's full audit (report of 27 December 2026) covers the 9,160 positive-dimensional patterns. In exact
+  arithmetic and independently of our code, it proves that every real point on a positive-dimensional component moves,
+  that these patterns hold exactly 2,668 rigid sets (the same as step 7, set for set, edge labelling included), and
+  that the 24 sets move. It also recounts the 579,529 patterns and solves the 2,681 patterns with an identically zero
+  minor on its own: outside the 9,160 they hold 2,084 rigid sets in 927 patterns, the same counts as our list. It does
+  not check the other rigid sets or which patterns are positive-dimensional; there the total rests on our computation. It found one wrong count, now fixed in `collate.py`: 1,591 patterns (not
+  1,599) have both a real family and rigid sets, since eight of the 67 above have rigid sets but no real family.
+  Rerunning `collate.py` gives the same list, line for line.
 * All 98,615 rigid sets and all 5,488 family patterns of the table's earlier lower-bound list are found. The dimensions
   agree except for eight patterns. On five the list had a curve where there is also a 2-parameter family. On three
   (120113241460035, 111140431342065, 002332014541165 in the list's point order) it had a 2-parameter family measured
@@ -120,4 +129,4 @@ distinct and non-zero.
 
 To rebuild the counts: put the release files and `data/` in one folder and run `python3 collate.py <folder>`.
 
-Audited in part by ChatGPT (OpenAI), see Checks; otherwise not checked by anyone else yet.
+Audited by ChatGPT (OpenAI) on the positive-dimensional patterns, see Checks; the rest is not checked by anyone else yet.
