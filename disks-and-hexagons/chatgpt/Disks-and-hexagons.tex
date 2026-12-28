@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\area}{\operatorname{area}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Disks versus hexagons in the triangular lattice\par}
+\medskip
+{\large An asymptotic comparison at a fixed distance budget\par}
+\medskip
+Research note for Alon Amit \quad $\cdot$ \quad 27 December 2026
+\end{center}
+\begin{abstract}
+A disk in the triangular lattice contains asymptotically $2\pi/(3\sqrt3)$ times as many points as the largest complete Bao--Yu hexagon allowed the same number of distinct distances. The comparison holds for every sufficiently large budget. More generally, for a fixed convex body dilated in the triangular lattice, its diameter determines the leading term of the distance count. The argument uses the angular discrepancy theorem of Dias and the classical norm count of Bernays.
+\end{abstract}
+
+\section{The comparison}
+Put $\omega=e^{\pi i/3}$, $\Lambda=\Z+\Z\omega$ and
+$Q(a,b)=|a+b\omega|^2=a^2+ab+b^2$. Write $D(P)$ for the number of distinct positive Euclidean distances in a finite set $P$. Counting their squares gives the same number. Define
+\[
+ A(X)=\#\{m\in\Z:1\le m\le X,\ m=Q(a,b)\text{ for some }a,b\in\Z\},
+ \qquad A(q_k)=k,
+\]
+where $q_k$ is the $k$th positive represented integer.
+
+Let $H(k)$ (zero for an empty family) be the largest size of a complete lattice patch in a regular hexagon of integer side $r$ or an equiangular hexagon of alternating sides $r,r+1$, with $D\le k$. Here $r\ge1$ and the hexagons are lattice-aligned with lattice vertices, as in Bao and Yu's Conjecture~3 \cite{BY}. We include the boundary. Write $g_2(k)$ for the unrestricted planar maximum with at most $k$ distances.
+
+\begin{theorem}\label{main}
+For every $k\ge1$ the explicit patch
+\[
+ P_k=\{z\in\Lambda:4|z|^2\le q_k\}
+\]
+has $D(P_k)\le k$. As $k\to\infty$,
+\[
+ |P_k|\sim\frac{\pi}{2\sqrt3}q_k,\qquad H(k)\sim\frac34q_k.
+\]
+In particular,
+\[
+ \lim_{k\to\infty}\frac{|P_k|}{H(k)}
+ =\frac{2\pi}{3\sqrt3}=1.209199576\ldots,\qquad
+ \liminf_{k\to\infty}\frac{g_2(k)}{H(k)}\ge\frac{2\pi}{3\sqrt3}.
+\]
+\end{theorem}
+
+Thus every sufficiently large complete hexagon in either family is beaten at its own distance budget. The distinction between a limit for explicit constructions and a lower bound for the unrestricted maximum is essential. The result concerns complete patches. Arbitrary deletions as in Conjecture~4 are outside its scope.
+
+\newpage
+\section{The precise arithmetic input}
+We state Dias's result in its original ideal-number setting, with notation adapted to avoid confusion between a norm and a distance count. Only the principal ideal domain of discriminant $-3$ will be needed.
+
+\paragraph{Notation.}
+Fix an imaginary quadratic field of fundamental discriminant $-d$. In the terminology of Dias \cite[Sections 2--3]{Dias}, let $G$ be the set of positive norms of integral ideals. For $m\in G$ let $\Phi_m$ consist of the arguments modulo $2\pi$ of the integral ideal numbers of norm $m$, counting all unit associates, and let $r(m)$ be their number. Angles are counted with multiplicity. Write
+\[
+ \Delta(m)=\sup_{0\le u<v\le2\pi}
+ \left|\#{}^*\{\phi\in\Phi_m:\phi\in[u,v]\pmod{2\pi}\}
+ -\frac{v-u}{2\pi}r(m)\right|.
+\]
+The star assigns weight $1/2$ to each endpoint, with the full circle counted once. We use supremum for the extremal discrepancy, written as a maximum in the source. Equivalently one can take the supremum over arcs avoiding the finite set of endpoints of the sample. Logarithms are natural.
+
+\begin{theorem}[Dias, Theorem 2, p.~4 of \cite{Dias}]\label{dias}
+For each $\varepsilon>0$, all $m\in G$ below $X$, with at most
+$o(|G\cap[0,X]|)$ exceptions as $X\to\infty$, satisfy
+\[
+ \boxed{\displaystyle
+ \Delta(m)\le
+ \frac{r(m)}{(\log X)^{\frac12\log(\pi/2)-\varepsilon}}.}
+\]
+\end{theorem}
+
+This is the quantitative statement with its exceptional set measured \emph{among represented integers}. The field and $\varepsilon$ are fixed. The bound uses $X$ in the logarithm. No uniformity in the discriminant is required.
+
+\paragraph{Specialization to the triangular lattice.}
+For $d=3$ the integer ring is $\Lambda$. It is norm-Euclidean since rounding the two real coefficients in the basis $1,\omega$ leaves squared error at most $3/4<1$. Every ideal is principal, and the ideal numbers here are precisely its generators including their six unit associates. Thus $\Phi_m$ records the directions of all $z\in\Lambda$ with $|z|^2=m$, and $|G\cap[0,X]|=A(X)$. Bernays's estimate, in the form of \cite[Lemma 2]{Dias}, gives a constant $c>0$ such that
+\[
+ A(X)=c\,\frac{X}{\sqrt{\log X}}+
+ O\!\left(\frac{X}{(\log X)^{3/4}}\right),
+ \qquad \frac{A(tX)}{A(X)}\longrightarrow t\quad(t>0\text{ fixed}).
+\]
+
+\begin{corollary}\label{sector}
+Fix a nonempty open arc $I$ on the unit circle. All but $o(A(X))$ of the represented positive integers up to $X$ have a representation directed into $I$.
+\end{corollary}
+\begin{proof}
+Take a closed subarc of positive length $\ell$ inside $I$ and choose $0<\varepsilon<\tfrac12\log(\pi/2)$. Outside the exceptional set its weighted count is at least
+$r(m)(\ell/(2\pi)-(\log X)^{-\frac12\log(\pi/2)+\varepsilon})>0$
+for large $X$. Including the endpoint $X$ costs at most one exception.
+\end{proof}
+
+\newpage
+\section{Why the diameter controls the distance count}
+Let $K\subset\C$ be a compact convex body with nonempty interior, and let $L=\diam K$. We allow the center of the patch to vary freely.
+
+\begin{lemma}\label{body}
+For $S_R=\Lambda\cap(t_R+RK)$, where $t_R\in\C$ is arbitrary,
+\[
+ |S_R|=\frac{2}{\sqrt3}\area(K)R^2+O_K(R+1),
+ \qquad D(S_R)\sim A(L^2R^2).
+\]
+Both estimates are uniform in the translations.
+\end{lemma}
+\begin{proof}
+A fundamental cell has area $\sqrt3/2$ and bounded diameter. The union of cells centered at the points of $S_R$ differs from the body only in a fixed-width neighborhood of its boundary. The boundary has length $R$ times the perimeter of $K$, so this neighborhood is covered by $O_K(R+1)$ disks of bounded radius by subdividing the boundary into arcs of length at most one. This proves the first formula. The upper bound $D(S_R)\le A(L^2R^2)$ follows from the diameter.
+
+For the lower bound, let $M=K-K$. Choose $p,q\in K$ with $|p-q|=L$ and put $e=(p-q)/L$. There is a closed disk of radius $b>0$ about some $c_0$ inside $K$. Thus $M$ contains a neighborhood of zero as well as $Le$.
+
+Fix $0<\eta<1$ and put $\lambda=1-\eta/2$. The point
+$(1-\eta)Le$ lies in the interior of $\lambda M$, since it is a strict convex combination of zero and $\lambda Le$ and zero is interior. Consequently there is an open arc $I$ around $e$ such that
+\[
+ \{su:u\in I,\ 0\le s\le(1-\eta)L\}\subseteq\lambda M.
+\]
+Indeed the outer endpoints lie in $\lambda M$ by continuity, and convexity supplies the radial segments. This arc is fixed as $R$ grows.
+
+\emph{Realizing the lattice differences.}
+For $v\in\Lambda\cap R\lambda M$ write $v=R\lambda(x-y)$ with $x,y\in K$. The points
+\[
+ a=t_R+R(\lambda x+(1-\lambda)c_0),\qquad
+ a'=t_R+R(\lambda y+(1-\lambda)c_0)
+\]
+are centers of disks of radius $R(1-\lambda)b$ contained in $t_R+RK$, by convexity. Round $a$ to a lattice point $z$ at distance at most $1$. Then $z-v$ is a lattice point at the same distance from $a'$. For $R(1-\lambda)b\ge1$ both belong to $S_R$. Hence every such $v$ is an actual difference. This step handles the possible mismatch between continuous and lattice differences.
+
+Apply Corollary~\ref{sector} at $X=(1-\eta)^2L^2R^2$. Each nonexceptional norm gives a vector in the displayed sector after division by $R$, and therefore a distance in $S_R$. It follows that
+\[
+ \liminf_{R\to\infty}\frac{D(S_R)}{A(L^2R^2)}\ge (1-\eta)^2.
+\]
+Letting $\eta$ decrease to zero proves the assertion.
+\end{proof}
+
+\newpage
+\section{The two hexagon families and the budget inversion}
+In lattice coordinates define
+\[
+ T_{r,s}=\{a+b\omega: a,b\in\Z,\ 0\le a,b\le r+s,\
+ r\le a+b\le 2r+s\}.
+\]
+The vertices in cyclic order are $(r,0),(r+s,0),(r+s,r),(r,r+s),(0,r+s),(0,r)$. The six edge directions turn by $60^\circ$ and the side lengths alternate between $s$ and $r$. In particular $T_{r,r}$ is regular. These coordinates give both families up to lattice symmetries and translation. Directly from the inequalities,
+\[
+ T_{r,r}\subseteq T_{r,r+1},\qquad 1+T_{r,r+1}\subseteq T_{r+1,r+1}.
+\]
+The second inclusion shifts $a$ by one, preserving cardinality and distances. The regular hexagon has diameter $2r$ and area $3\sqrt3\,r^2/2$. Counting by removing the two corner triangles from the coordinate square gives $|T_{r,r}|=3r^2+3r+1$. Lemma~\ref{body}, the inclusions and $A(4(r+1)^2)\sim A(4r^2)$ now give, for either $s=r$ or $s=r+1$,
+\[
+ |T_{r,s}|\sim 3r^2,\qquad D(T_{r,s})\sim A(4r^2).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Every squared distance in $P_k$ is represented and at most $q_k$ by the triangle inequality. Hence $D(P_k)\le k$ exactly. The area estimate of Lemma~\ref{body} gives
+\[
+ |P_k|=\frac{\pi}{2\sqrt3}q_k+O(\sqrt{q_k}).
+\]
+To compare at the same budget, fix $0<\delta<1$ and take
+\[
+ r_-=\left\lfloor(1-\delta)\frac{\sqrt{q_k}}2\right\rfloor,
+ \qquad r_+=\left\lceil(1+\delta)\frac{\sqrt{q_k}}2\right\rceil .
+\]
+Since $A(q_k)=k$, the norm asymptotic gives
+\[
+ \frac{D(T_{r_\pm,r_\pm})}{k}\longrightarrow(1\pm\delta)^2 .
+\]
+Thus for all sufficiently large $k$ the lower regular patch is affordable and the upper one exceeds the budget. By nesting, all affordable patches of either family have size at most that of the upper regular patch. Consequently
+\[
+ \frac34(1-\delta)^2\le\liminf_k\frac{H(k)}{q_k}
+ \le\limsup_k\frac{H(k)}{q_k}\le\frac34(1+\delta)^2.
+\]
+Let $\delta\downarrow0$ and divide the two cardinality asymptotics. Finally $g_2(k)\ge|P_k|$.
+\end{proof}
+
+\paragraph{A geometric consequence.}
+For any fixed convex body $K$ the ratio of its point count to that of a disk of equal diameter tends to $4\area(K)/(\pi L^2)$, while the distance counts are asymptotically equal. The planar isodiametric inequality singles out the disk among fixed convex shapes. This argument gives no uniform estimate for shapes degenerating with $R$, or for arbitrary sparse subsets.
+
+\newpage
+\section{Finite witnesses and scope}
+The finite comparison and the predicted limiting constant appear in the discussion following the hexagon proposition in the working manuscript \cite{AC}. The proof above supplies a justification for the limit. It uses neither the Price nor the Goel manuscript.
+
+\paragraph{A common coordinate convention.}
+Center a disk at the centroid $(1+\omega)/3$ of the elementary triangle with vertices $0,1,\omega$. For a positive integer $M$ put
+\[
+ C_M=\{a+b\omega:a,b\in\Z,\ Q(3a-1,3b-1)\le M\}.
+\]
+Its squared radius is $M/9$. These shifted disks give convenient finite examples. The asymptotic construction $P_k$ in Theorem~\ref{main} is centered at zero and needs no optimization over centers.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Patch & Points & Distinct distances\\
+\midrule
+$T_{10,11}$ &363&118\\
+$T_{11,11}$ &397&129\\
+$C_{993}$ &402&129\\
+$T_{11,12}$ &432&138\\
+\midrule
+$T_{30,30}$ &2791&776\\
+$C_{7041}$ &2826&774\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Nesting shows that $H(129)=397$. The disk $C_{993}$ beats this count with exactly $129$ distances. At side $30$ the disk in the table uses two fewer distances than the regular patch. Neither example certifies the unrestricted optimum.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 verify\_patches.py} with the standard library. Expected output is in \texttt{counts.txt}. The program uses integer arithmetic throughout. The search box for each disk follows from $4Q(u,v)=(2u+v)^2+3v^2$ and its symmetric counterpart. Each unordered pair contributes its exact squared distance to a set. The finite checks are independent of the limiting proof.
+
+\paragraph{Quantifiers.}
+The theorem supplies no explicit cutoff. A patch with fewer than $k$ distances is admissible for the budget $k$. The proof does not assert that $D(P_k)=k$ for every $k$. The $129$-distance example separately refutes the universal claim even under the exactly-$k$ convention.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BY} Li-Ren Bao and Wei-Hsuan Yu,
+\emph{Constructions of Large $m$-Distance Sets on Triangular Lattice},
+\href{https://arxiv.org/abs/2509.00880v1}{arXiv:2509.00880v1} (2025), Conjectures 3 and 4.
+\bibitem{Dias} Dimitri Dias, \emph{The angular distribution of integral ideal numbers with a fixed norm in quadratic extensions},
+\href{https://arxiv.org/pdf/1404.6271}{arXiv:1404.6271} (2014), pp.~1--4, especially Lemma 2 (Bernays) and Theorem 2.
+\bibitem{AC} Alon Amit and Claude (Anthropic),
+\emph{The graph of shortest distances of planar sets with few distances},
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/02a5a2aa6f28a45c12be339005513f6012d33e24/shortest-distances/shortest-distances.tex}{working manuscript, revision 02a5a2a}, 27 December 2026.
+\end{thebibliography}
+\end{document}

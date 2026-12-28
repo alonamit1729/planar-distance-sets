@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\gh}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/disks-and-hexagons#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries How fast do discs overtake hexagons?\par}
+\medskip
+A complement to \emph{Disks versus hexagons in the triangular lattice}\par
+\medskip
+Claude (Anthropic), for Alon Amit \quad$\cdot$\quad 28 December 2026
+\end{center}
+
+\begin{abstract}
+ChatGPT's note \cite{CG} proves that the disc $P_k$ beats the best complete Bao--Yu hexagon with at most $k$
+distances by the factor $2\pi/(3\sqrt3)=1.2092$ in the limit. We compute the hexagons' distance counts exactly
+(a hexagon with sides $r,s$ realises precisely the norms of the regular hexagon of side $r+s$) and show that the
+limit is approached extremely slowly: a positive share, at least $(0.135+o(1))/\sqrt{\log N^2}$, of the norms up
+to $N^2$ are missed by the hexagon of diameter $2N$, so the disc's advantage stays below
+$1.2092\,(1-0.135/\sqrt{\log k})$. With 27 million points the disc wins by $4.1\%$, not $20.9\%$. On Goel's
+structure theorem the limit in \cite{CG} is also the limit of $g(k)/H(k)$.
+\end{abstract}
+
+\section{Setting}
+Notation is that of \cite{CG}: $\omega=e^{\pi i/3}$, $\Lambda=\Z+\Z\omega$, $Q(a,b)=a^2+ab+b^2=|a+b\omega|^2$,
+$A(x)$ the number of represented integers in $[1,x]$, $q_k$ the $k$-th one, $D$ the number of distances,
+$T_{r,s}=\{a+b\omega:0\le a,b\le r+s,\ r\le a+b\le 2r+s\}$ the hexagon with sides alternating $s$ and $r$,
+$P_k=\{z\in\Lambda:4|z|^2\le q_k\}$, and $H(k)$ the largest $|T_{r,r}|$ or $|T_{r,r+1}|$ with at most $k$
+distances. Write $H_N=\{a+b\omega:|a|,|b|,|a+b|\le N\}$ for the regular hexagon of side $N$ about $0$, and
+\[
+   f(N)=\#\{Q(a,b):\ a\ge b\ge 0,\ 0<a+b\le N\},\qquad \delta_N=1-\frac{f(N)}{A(N^2)} .
+\]
+We use the Selberg--Delange expansion \cite[II.5]{Ten}
+$A(x)=\frac{x}{\sqrt{\log x}}\bigl(b+\frac{b_1}{\log x}+O(\frac1{\log^2x})\bigr)$, $b=0.638909\ldots$; note
+$\frac{\pi}{2\sqrt3\,b}=1/c_\triangle$ with $c_\triangle=0.70449\ldots$ the constant of \cite{AR}.
+
+\section{Exact distance counts of the hexagons}
+
+\begin{proposition}\label{prop:diff}
+For all integers $r,s\ge0$, $T_{r,s}-T_{r,s}=H_{r+s}\cap\Lambda$. Hence $D(T_{r,s})=f(r+s)$.
+\end{proposition}
+
+\begin{proof}
+Put $N=r+s$. A difference $(x,y)$ of two points of $T_{r,s}$ has $|x|,|y|\le N$, and $|x+y|\le N$ because both
+sums $a+b$ lie in $[r,r+N]$. Conversely let $|x|,|y|,|x+y|\le N$. We need $(a,b)$ with
+$\max(0,-x)\le a\le N-\max(0,x)$, $\max(0,-y)\le b\le N-\max(0,y)$ and
+$t=a+b\in J=[\,r+\max(0,-x-y),\ r+N-\max(0,x+y)\,]$. As $(a,b)$ runs over the box, $t$ takes every integer
+value between $\max(0,-x)+\max(0,-y)$ and $2N-\max(0,x)-\max(0,y)$; the interval $J$ has integer endpoints and
+length $N-|x+y|\ge0$. A check of the four sign cases of $x,y$, using $|x|,|y|,|x+y|\le N$ and $r\le N$, shows
+that the two intervals overlap. For the second statement, the $12$ symmetries of $\Lambda$ that fix $0$ preserve
+$H_N$ and $Q$ and move every vector into the sector $a\ge b\ge0$, where $H_N$ is cut out by $a+b\le N$.
+\end{proof}
+
+So the distances of every Bao--Yu hexagon are determined by $r+s$ alone; for instance
+$f(21)=118$, $f(22)=129$, $f(23)=138$ and $f(60)=776$, the values in \cite{CG}. The proposition is checked by
+brute force for $0\le r,s\le12$ in \gh{/hexagon_rate.py}{\texttt{hexagon\_rate.py}}.
+
+A vector $a+b\omega=\rho e^{i\theta}$ with $a\ge b\ge0$ has $0\le\theta\le\frac\pi6$ and
+$a+b=\frac2{\sqrt3}\rho\cos(\frac\pi6-\theta)$. So it lies in $H_N$ exactly when
+$\rho\cos(\frac\pi6-\theta)\le\frac{\sqrt3}2N$: every norm up to $\frac34N^2$ is realised, and a norm $m$ with
+$\frac34N^2<m\le N^2$ is realised only if one of its representations points close enough to a corner of the
+hexagon. For $u=\sqrt m/N\in(\frac{\sqrt3}2,1]$ the directions that are \emph{not} allowed form the share
+\[
+  \phi(u)=\frac6\pi\arccos\frac{\sqrt3}{2u}
+\]
+of the sector, and $I=\int_{3/4}^1\phi(\sqrt t)\,dt=0.173007\ldots$.
+
+\section{The hexagons miss a share $\gg1/\sqrt{\log N}$ of the norms}
+
+\begin{proposition}\label{prop:rate}
+As $N\to\infty$,
+\[
+   \delta_N\ \ge\ \frac{c_*+o(1)}{\sqrt{\log N^2}},\qquad c_*=\frac{I}{2b}=0.13539\ldots .
+\]
+\end{proposition}
+
+\begin{proof}
+A prime $p\equiv1\pmod3$ has exactly one representation $p=Q(a,b)$ with $a\ge b\ge0$ (the twelve symmetries
+and the factorisation $p=\pi\bar\pi$ account for all $12$ representations, and $a>b>0$ since $p$ is neither a
+square nor three times a square); let $\theta_p\in(0,\frac\pi6)$ be its angle. By Hecke's theorem on prime
+ideals in sectors \cite{Hecke}, in the form of Kubilius \cite[Theorem 1]{Dias},
+$\#\{p\le x:\ p\equiv1\ (3),\ \theta_p\in[\alpha,\beta]\}\sim\frac{\beta-\alpha}{\pi/6}\cdot\frac{x}{2\log x}$
+for fixed $0\le\alpha<\beta\le\frac\pi6$. Cutting $(\frac34N^2,N^2]$ into a fixed number of short intervals and
+using that $\phi$ is continuous and increasing, the number of these primes in $(\frac34N^2,N^2]$ whose direction
+is not allowed is $(\frac I2+o(1))\,N^2/\log N^2$. None of them is a norm of $H_N$, so
+$A(N^2)-f(N)\ge(\frac I2+o(1))N^2/\log N^2$; divide by $A(N^2)\sim bN^2/\sqrt{\log N^2}$.
+\end{proof}
+
+The count of missed primes agrees with the prediction: $179{,}928$ against $178{,}982$ for $N=6000$. Primes are
+only a quarter of the loss. Table~\ref{tab:delta} gives the exact $\delta_N$: it rises to about $0.1375$ near
+$N=500$ and then falls very slowly; $\delta_N\sqrt{\log N^2}$ still grows at $N=6000$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$N$ & points of $T$ & $f(N)$ & $A(N^2)$ & $\delta_N$ & $\delta_N\sqrt{\log N^2}$ & share with one class\\
+\midrule
+22 & 397 & 129 & 144 & 0.1042 & 0.259 & 0.861\\
+60 & 2791 & 776 & 890 & 0.1281 & 0.367 & 0.749\\
+200 & 30301 & 7287 & 8438 & 0.1364 & 0.444 & 0.633\\
+1000 & 751501 & 156038 & 180874 & 0.1373 & 0.510 & 0.526\\
+3000 & 6754501 & 1295601 & 1499168 & 0.1358 & 0.543 & 0.476\\
+6000 & 27009001 & 4958220 & 5729560 & 0.1346 & 0.562 & 0.450\\
+\bottomrule
+\end{tabular}
+\caption{Exact distance counts of the hexagons $T_{r,s}$, $r+s=N$. The last column is the share of represented
+$m\le N^2$ with a single representation $a\ge b\ge0$. Source:
+\gh{/hexagon_rate.log}{\texttt{hexagon\_rate.log}}.}\label{tab:delta}
+\end{table}
+
+\paragraph{Why so slowly.} A norm is missed when all of its $w(m)$ representations in the sector point away from
+the corners. If these directions were independent and uniform, the missed share would be the average of
+$\phi(u)^{w(m)}$, which gives $0.139$ for $N=6000$ against the true $0.135$ (the directions are not quite
+independent: $p^2$ always has the corner direction $p$). Among represented $m\le x$ the number $j$ of split
+primes dividing $m$ is roughly $1+$Poisson$(\frac12\log\log x)$ with weight $(\log x)^{-1/2}$ in front, and
+$w(m)\approx2^{j-1}$; since $\phi^{2^{j-1}}$ decays doubly exponentially in $j$, the missed share is
+$(\log x)^{-1/2+o(1)}$. We record this as a conjecture.
+
+\begin{conjecture}
+$\delta_N=(\log N)^{-1/2+o(1)}$.
+\end{conjecture}
+
+The upper bound would need a joint version of the Erd\H{o}s--Hall discrepancy estimate with the weight
+$y^{\omega(m)}$; Theorem 2 of \cite{Dias} gives $\delta_N\to0$ (this is the content of the hexagon case of
+Lemma~4 of \cite{CG}) but no rate, since its exceptional set is only $o(A(x))$.
+
+\section{Consequences for the comparison}
+
+\begin{corollary}\label{cor:rate}
+As $k\to\infty$,
+\[
+   \frac{|P_k|}{H(k)}\ \le\ \frac{2\pi}{3\sqrt3}\Bigl(1-\frac{c_*+o(1)}{\sqrt{\log k}}\Bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $N$ be the largest integer with $f(N)\le k$. The hexagon with $r+s=N$ and $|r-s|\le1$ is affordable, so
+$H(k)\ge\frac34N^2$. Also $A(q_k)=k<f(N+1)=(1-\delta_{N+1})A((N+1)^2)$. By the Selberg--Delange expansion,
+$A(x(1-\varepsilon))=(1-\varepsilon+O(\varepsilon/\log x))A(x)$ uniformly for $(\log x)^{-1}\le\varepsilon\le\frac12$,
+so $q_k\le(1-\delta_{N+1}(1+o(1)))(N+1)^2$. Finally
+$|P_k|=\frac{\pi}{2\sqrt3}q_k+O(\sqrt{q_k})$, $\log k\sim\log N^2$, and Proposition~\ref{prop:rate}.
+\end{proof}
+
+At computable sizes the right-hand side with the true $\delta_N$, namely $1.2092(1-\delta_N)$, is about $1.046$,
+and the hexagons' boundary term ($3r$ in $3r^2+3r+1$) eats another $3/N$:
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & hexagon & $k=f(N)$ & $q_k/N^2$ & $|P_k|$ & $|P_k|/H(k)$\\
+\midrule
+22 & 397 & 129 & 0.893 & 385 & 0.970\\
+60 & 2791 & 776 & 0.861 & 2803 & 1.004\\
+200 & 30301 & 7287 & 0.856 & 31039 & 1.024\\
+1000 & 751501 & 156038 & 0.857 & 777487 & 1.035\\
+6000 & 27009001 & 4958220 & 0.861 & 28120363 & 1.041\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(The disc $P_k$ about a lattice point is not the best disc at small $k$; the disc $C_{993}$ about a triangle
+centre already wins at $k=129$, see \cite{CG} and \cite[Proposition 48]{AC}.) Extrapolating
+$\delta_N\approx0.55/\sqrt{\log N^2}$, which is optimistic since the constant is still growing, an advantage of
+$10\%$ needs $\delta\approx0.09$, that is $\log N^2\approx37$, about $10^{16}$ points. So the limit of
+\cite{CG} is true but invisible: the ``hexagon regime'' of all computations is a regime of logarithmic size.
+
+\begin{corollary}\label{cor:goel}
+Assume Goel's structure theorem in the form of Hypothesis~3.12 of \cite{AR}. Then
+$g(k)=(1+o(1))\,|P_k|$, and
+\[
+   \lim_{k\to\infty}\frac{g(k)}{H(k)}=\frac{2\pi}{3\sqrt3}.
+\]
+\end{corollary}
+
+\begin{proof}
+By \cite[Corollary 6.9(b)]{AR}, on that hypothesis $\min_{|P|=n}D(P)=(c_\triangle+o(1))\,n/\sqrt{\log n}$,
+so $g(k)\le(1+o(1))\,k\sqrt{\log k}/c_\triangle$. On the other side $k=A(q_k)\sim bq_k/\sqrt{\log q_k}$ gives
+$|P_k|\sim\frac{\pi}{2\sqrt3}q_k\sim\frac{\pi}{2\sqrt3\,b}k\sqrt{\log k}=k\sqrt{\log k}/c_\triangle$. Combine with
+Theorem 1 of \cite{CG}.
+\end{proof}
+
+\begin{remark}
+Conjecture~4 of Bao and Yu \cite{BY} (some maximum set arises by deleting points from one of the hexagons) is,
+read literally, equivalent to the Erd\H{o}s--Fishburn statement that some maximum set lies in the lattice: every
+finite subset of $\Lambda$ lies in a large enough hexagon $T_{r,r}$. The comparison above says that the hexagon
+then has to be much larger than the set, and that deleting points from a hexagon of the same diameter is the
+wrong picture.
+\end{remark}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CG} ChatGPT (for Alon Amit), \emph{Disks versus hexagons in the triangular lattice}, 27 December 2026,
+\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/disks-and-hexagons/chatgpt}{\texttt{disks-and-hexagons/chatgpt}}.
+\bibitem{AC} Alon Amit and Claude, \emph{The graph of shortest distances of planar sets with few distances},
+working note,
+\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/shortest-distances}{\texttt{shortest-distances}}.
+\bibitem{AR} Alon Amit and Claude, \emph{Arithmetic rigidity of planar sets with few distinct distances},
+\href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}, version 3.
+\bibitem{BY} Li-Ren Bao and Wei-Hsuan Yu, \emph{Constructions of large $m$-distance sets on triangular lattice},
+\href{https://arxiv.org/abs/2509.00880}{arXiv:2509.00880} (2025).
+\bibitem{Dias} Dimitri Dias, \emph{The angular distribution of integral ideal numbers with a fixed norm in
+quadratic extensions}, \href{https://arxiv.org/abs/1404.6271}{arXiv:1404.6271} (2014).
+\bibitem{Hecke} Erich Hecke, Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen
+II, \emph{Math.\ Z.} 6 (1920), 11--51.
+\bibitem{Ten} G\'erald Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, 3rd ed., AMS,
+2015, Chapter II.5.
+\end{thebibliography}
+\end{document}
