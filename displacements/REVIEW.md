@@ -163,14 +163,17 @@ and P(m \| all) ≤ 2/m by CRT give mean excess 2(∏_{p > U^δ}(1 + O(s/p²)) �
 Hölder at s = (log U)² costs (U^{2C})^{1/s} = 1 + o(1). Lemma 5: the assignment of primes to the first
 progression vector on which ℓ_p is nonzero, with the interval upper bound applied in order, is valid
 (later tests are independent of earlier coefficients). Missed primes are handled by freezing the short
-coefficients. Detail: the argument proves O(ρVΩ), stronger than the stated O(VΩ(ρ^{1/2} + n^{−c₀})).
+coefficients. Correction (same day, while writing it up): an earlier version of this line said the
+argument proves O(ρVΩ). It proves O(ρVΩ·exp(O(log(1/ρ)/U^δ))) = O(ρ^{1−o(1)}VΩ), which implies the
+stated O(VΩ(ρ^{1/2} + n^{−c₀})) but not O(ρVΩ).
 
 **Section 10.** The greedy-product step (a partial product just over Ct^{4A}/ρ is still ≤ n^{1/32}
 because ρ ≥ n^{−1/1000}) and partial summation give Σ_missed 1/p ≪ (1 + log(1/ρ))/U^δ. With
 N₃ ≥ B^{1/100}, ρ ≪ B^{−1/4} + 1/N₃. The choice of side at each split prime works because P₁ and P₂
 cannot both vanish mod p, since P is onto. Detail: the "boundary slices" paragraph (N₃ < B^{1/100})
 is the sketchiest step of the note. Its structure (homogeneous difference lattice per slice, the same
-denominator and strip bounds, O(N₃²) slices) is right, but a write-up should spell it out.
+denominator and strip bounds, O(N₃²) slices) is right, but a write-up should spell it out. Now done:
+Lemma 13 and Proposition 18 of [`three-generators/three-generators.pdf`](three-generators/three-generators.pdf).
 
 **Section 11.** The mean truncated valuation of a primitive binary quadratic is O(1/p) (odd p), O(1)
 at 2, and the content at fixed third difference t divides 2t². The lost log-mass is
