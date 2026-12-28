@@ -17,4 +17,4 @@ itself is open.
 | [`checks/translational_share.py`](checks/translational_share.py) | share of equal-distance quadruples that come from lattice symmetries, triangular discs up to 3,697 points; standard library, about a minute |
 
 ChatGPT's checks: `cd chatgpt && python3 check_displacement.py | diff - results.txt` (2 seconds, no
-difference on Python 3.11).
+difference on Python 3.13).
