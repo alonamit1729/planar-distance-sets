@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\gh}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/#1}{\texttt{#2}}}
+\newcommand{\ght}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/#1}{\texttt{#2}}}
+
+\title{Any number of generators:\\ the field that must appear, and the step that is missing}
+\author{\parbox{0.9\textwidth}{\centering Working note, 28 December 2026 (Alon Amit and Claude), not refereed.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A set of $n$ points in the plane that lies in a progression with $r$ generators and volume $O(n)$ should, if it
+has only $O(n/\sqrt{\log n})$ distinct distances, lie in a number field. For $r\le3$ this is proved \cite{TG}, and
+for $r=4$ in a weaker form \cite{FG}. This note looks at every $r$. Three things are proved. (1) Few distances force
+many pairs of perpendicular difference vectors, in a precise count. (2) If no two vectors of the progression are
+proportional by an irrational real number, and the box has three long sides, the set has at least $cn$ distances.
+(3) The condition that every vector has as many perpendicular partners as a field would give it holds exactly when
+the generators span $c\cdot K$ for a number field $K$ of degree $r$ that is stable under complex conjugation; so
+that is the class of fields that can appear, and it includes fields that are not CM from $r=6$ on. What is missing
+is the count that connects (1) to (3), and then the sieve in $K$. We say exactly what these two steps are. Nothing
+here uses the manuscripts of Price or Goel.
+\end{abstract}
+
+\section{Setting and target}
+
+Let $u_1,\dots,u_r\in\C$ be linearly independent over $\Q$ and not all real multiples of one number. Put
+$\Gamma=\Z u_1+\dots+\Z u_r$ and $V=\Q\Gamma$, a $\Q$-vector space of dimension $r$. For integers $N_1\ge N_2\ge\dots
+\ge N_r\ge1$ the \emph{box} is $B=\{\sum_i j_iu_i:\ |j_i|\le N_i\}$, with $|B|=\prod_i(2N_i+1)$ points, and
+$B^*=\{\sum j_iu_i:|j_i|\le4N_i\}$. For a finite set $Y$, $D(Y)$ is the number of distinct nonzero distances
+between points of $Y$. For $a\in V$, $a\ne0$, put
+\[
+   L(a)=V\cap i\R a ,\qquad R(a)=V\cap\R a ,
+\]
+the vectors of $V$ perpendicular to $a$ and parallel to $a$; both are $\Q$-subspaces, $R(a)\ni a$, and
+$L(a)\cap R(a)=0$.
+
+The target is Problem 8 of \cite{EQ}: if $D(X)\le Cn/\sqrt{\log n}$ and a piece $Y\subset X$ with $|Y|\ge\alpha n$
+lies in a translate of a box with $|B|\le K_0n$, then $X$ is similar to a subset of a number field $K\subset\C$,
+stable under conjugation, of degree at most $r$ and from a finite list, and most of $X$ lies in a model set of $K$
+of size $O(n)$. With that statement, the dense-subset theorems and the gap theorem of \cite{AR} and of its companion papers in
+\ght{arithmetic-rigidity/paper}{arithmetic-rigidity/paper} (the constant of every such field other than
+$\Q(\sqrt{-3})$ is at least $0.973>c_\triangle=0.704$) would reduce the Erd\H{o}s--Fishburn conclusion, for sets with $(c_\triangle+o(1))\,n/\sqrt{\log n}$ distances, to
+the existence of one piece with $|Y-Y|\le K|Y|$ for some constant $K$.
+
+\section{From few distances to perpendicular pairs}
+
+Let
+\[
+   P(B^*)=\#\{(a,b):\ a,b\in B^*\setminus\{0\},\ \re(\bar ab)=0\},\qquad
+   P_\R(B^*)=\#\{(a,b):\ a,b\in B^*\setminus\{0\},\ b\in\R a\}.
+\]
+
+\begin{lemma}\label{lem:perp}
+Let $Y$ be a subset of a translate of $B$. Then
+\[
+   P(B^*)\ \ge\ \frac{(|Y|-1)^2}{D(Y)}-2|B^*| .
+\]
+In particular, if $|Y|\ge\alpha|B|$ and $D(Y)\le C|B|/\sqrt{\log|B|}$, then
+$P(B^*)\ge c\,\alpha^2C^{-1}|B|\sqrt{\log|B|}$ for $|B|$ large.
+\end{lemma}
+
+\begin{proof}
+Write $d=D(Y)$. For a distance $t$ let $p_t$ be the number of ordered pairs of points of $Y$ at distance $t$, and
+$N_t$ the number of $\gamma\in(Y-Y)\setminus\{0\}$ with $|\gamma|=t$. A given $\gamma$ is the difference of at
+most $|Y|$ ordered pairs, so $p_t\le|Y|N_t$. By the Cauchy--Schwarz inequality
+$\sum_tp_t^2\ge|Y|^2(|Y|-1)^2/d$, hence $E=\sum_tN_t^2\ge(|Y|-1)^2/d$. Here $E$ counts the pairs
+$(\gamma,\gamma')$ of nonzero elements of $Y-Y$ with $|\gamma|=|\gamma'|$. Put $a=\gamma-\gamma'$,
+$b=\gamma+\gamma'$. Then $a,b\in B^*$, the map $(\gamma,\gamma')\mapsto(a,b)$ is injective, and
+$\re(\bar ab)=|\gamma|^2-|\gamma'|^2=0$. At most $|Y-Y|\le|B^*|$ pairs have $a=0$ and as many have $b=0$.
+The second statement follows since $|B^*|\le4^r|B|$.
+\end{proof}
+
+\begin{lemma}\label{lem:lines}
+For a line $\ell$ through $0$ let $n_\ell=\#(B^*\cap\ell\setminus\{0\})$ and let $\ell^\perp$ be the perpendicular
+line. Then
+\[
+   P(B^*)=\sum_\ell n_\ell\,n_{\ell^\perp}\ \le\ \sum_\ell n_\ell^2=P_\R(B^*) .
+\]
+\end{lemma}
+
+\begin{proof}
+The two equalities are the definitions, and the inequality is Cauchy--Schwarz, since $\ell\mapsto\ell^\perp$ is a
+bijection of the set of lines.
+\end{proof}
+
+So few distances force many pairs of parallel vectors as well: more than a bounded number of points of the box, on
+average, on the line through a point of the box.
+
+\section{No irrational real multipliers: at least $cn$ distances}
+
+\begin{theorem}\label{thm:nomult}
+Suppose $R(a)=\Q a$ for every nonzero $a\in V$, and $N_1N_2\log(2N_1)\le K_1|B|$. Then every subset $Y$ of a
+translate of $B$ with $|Y|\ge\alpha|B|\ge2$ has
+\[
+   D(Y)\ \ge\ c\,\alpha^2|B| ,\qquad c=c(r,K_1)>0 .
+\]
+\end{theorem}
+
+The condition on the box says that the product of the sides beyond the two longest is at least a constant times
+$\log N_1$. It cannot be dropped: for $r=2$ and $\Gamma=\Z[i]$ the first hypothesis holds and
+$D(B)\asymp|B|/\sqrt{\log|B|}$. For $r\ge3$ the theorem says that a progression of volume $O(n)$ with three long
+sides and $o(n)$ distances contains two vectors whose ratio is an irrational real number: a real field of
+scalars begins to appear.
+
+\begin{proof}
+Let $\ell_1=\R u_1$. The set of lines other than $\ell_1$ and $\ell_1^\perp$ is mapped to itself by
+$\ell\mapsto\ell^\perp$, so as in Lemma~\ref{lem:lines}
+\begin{equation}\label{eq:split}
+   P(B^*)\ \le\ \sum_{\ell\ne\ell_1}n_\ell^2+2\,n_{\ell_1}n_{\ell_1^\perp} .
+\end{equation}
+Let $\ell\ne\ell_1$ be a line with $n_\ell>0$. By hypothesis $\Gamma\cap\ell=\Z a_0$ with $a_0=\sum_ij_iu_i$, and
+$n_\ell=2T$, where $T=T(\ell)$ is the largest integer with $Ta_0\in B^*$, that is with $T|j_i|\le4N_i$ for all
+$i$. Some $j_i$ with $i\ge2$ is not zero, because $\ell\ne\ell_1$ and $\Gamma\cap\ell_1=\Z u_1$; hence
+$T\le4N_2$. In particular $n_{\ell_1^\perp}\le8N_2$, and $n_{\ell_1}=8N_1$, so the last term of \eqref{eq:split}
+is at most $128N_1N_2$. The number of lines with $T(\ell)\ge g$ is at most the number of integer vectors with
+$|j_i|\le4N_i/g$ for all $i$, which is $\prod_if_i(g)$ with $f_i(g)=2\lfloor4N_i/g\rfloor+1$. So
+\[
+   \sum_{\ell\ne\ell_1}n_\ell^2=4\sum_{\ell\ne\ell_1}T(\ell)^2\le8\sum_{g=1}^{4N_2}g\cdot\#\{\ell:T(\ell)\ge g\}
+   \le8\sum_{g=1}^{4N_2}g\prod_{i=1}^rf_i(g).
+\]
+Here $f_i(g)=1$ if $g>4N_i$, $f_i(g)\le12N_i/g$ if $g\le4N_i$, and always $f_i(g)\le4(2N_i+1)$. If $r\ge3$ and
+$g\le4N_3$, the first three factors are at most $12N_i/g\le6(2N_i+1)/g$, so the term is at most
+$6^34^{r-3}|B|/g^2$. If $g>4N_3$ (or $r=2$), all factors with $i\ge3$ are $1$ and the term is at most
+$144N_1N_2/g$. Summing over $g$,
+\[
+   \sum_{\ell\ne\ell_1}n_\ell^2\le C_r|B|+C\,N_1N_2\log(8N_2)\le C_r(1+K_1)|B| .
+\]
+With \eqref{eq:split} and Lemma~\ref{lem:perp}, $(|Y|-1)^2/D(Y)\le C_r(1+K_1)|B|+2\cdot4^r|B|$, and
+$|Y|-1\ge\alpha|B|/2$.
+\end{proof}
+
+\section{The field}
+
+\begin{theorem}\label{thm:field}
+The following are equivalent.
+\begin{enumerate}
+\item[\textup{(a)}] $\dim_\Q L(a)\ge r/2$ for every nonzero $a\in V$.
+\item[\textup{(b)}] $r=2m$ is even and $V=cK$ for some $c\in\C^\times$ and a number field $K\subset\C$ of degree $r$
+that is stable under complex conjugation and not real; that is, $K=F(\theta)$ with $F=K\cap\R$ of degree $m$,
+$\theta\in i\R$ and $\theta^2\in F$.
+\end{enumerate}
+In that case $\dim L(a)=\dim R(a)=m$ for every $a$, with $R(a)=aF$ and $L(a)=a\theta F$.
+\end{theorem}
+
+\begin{proof}
+(b)$\Rightarrow$(a): for $a\in cK$, $a\theta F\subset cK\cap i\R a$ has dimension $m$.
+
+(a)$\Rightarrow$(b). \emph{Step 1.} Let $a\ne0$ and choose $a'\ne0$ in $L(a)$. Then $L(a')=V\cap\R a=R(a)$, so
+$\dim R(a)\ge r/2$ too. Since $L(a)\cap R(a)=0$, both have dimension exactly $r/2=m$, and $V=R(a)\oplus L(a)$.
+
+\emph{Step 2.} Put $F_a=\{\lambda\in\R:\lambda a\in V\}$, so $R(a)=aF_a$ and $F_a$ is a $\Q$-subspace of $\R$ of
+dimension $m$ containing $1$. Let $a,b\in V$ be independent over $\R$. Then $R(a)\cap R(b)=0$, so
+$V=aF_a\oplus bF_b$ by dimensions. For $\nu\in F_{a+b}$ we have $\nu a+\nu b\in V$, so
+$\nu a+\nu b=\lambda a+\mu b$ with $\lambda\in F_a$, $\mu\in F_b$, and independence over $\R$ gives
+$\nu=\lambda=\mu$. So $F_{a+b}\subset F_a\cap F_b$, and since all three have dimension $m$, $F_a=F_b$. If $a,b$
+are nonzero and dependent over $\R$, take $c\in V$ outside $\R a$ (it exists because $V$ is not contained in a
+line); then $F_a=F_c=F_b$. So $F=F_a$ does not depend on $a$, and $FV\subset V$. For $\lambda,\mu\in F$ and
+$a\in V$, $\lambda\mu a=\lambda(\mu a)\in V$, so $\lambda\mu\in F$: $F$ is a subring of $\R$ of finite dimension
+over $\Q$, hence a field of degree $m$, and $V$ is a vector space of dimension $2$ over $F$.
+
+\emph{Step 3.} Replace $V$ by $a_0^{-1}V$ for some $a_0\in V$; this multiplies every $L(a)$ and $R(a)$ by
+$a_0^{-1}$ and keeps (a). Now $1\in V$, $R(1)=F$, and $L(1)=V\cap i\R=\theta F$ for any nonzero $\theta=it$ in it.
+So $V=F\oplus\theta F$, the decomposition of an element into its real and imaginary parts. Apply (a) to
+$a=1+\theta$: there is a real $\tau\ne0$ with $i\tau(1+\theta)=-\tau t+(\tau/t)\theta\in V$. Hence $\tau t\in F$
+and $\tau/t\in F$, so $t^2\in F$ and $\theta^2=-t^2\in F$. Thus $V=F(\theta)$ is a field, stable under
+conjugation because $\bar\theta=-\theta$.
+\end{proof}
+
+\begin{corollary}\label{cor:most}
+If \textup{(b)} fails, then $\dim L(a)<r/2$ for all $a\in B$ outside a set of at most $r|B|/(2N_r+1)$ points.
+\end{corollary}
+
+\begin{proof}
+Let $\theta_1,\dots,\theta_s$ be a basis over $\Q$ of the span of the numbers $\re(\bar u_iu_j)$, and write
+$\re(\bar ab)=\sum_k\theta_kB_k(a,b)$ with rational bilinear forms $B_k$ in the coordinates of $a$ and $b$. Then
+$L(a)$ is the kernel of the $s\times r$ matrix $M(a)=(B_k(a,u_j))$, whose entries are linear in the coordinates of
+$a$, and $\dim L(a)\ge r/2$ means that all minors of $M(a)$ of size $\lfloor r/2\rfloor+1$ vanish. If (b) fails,
+by Theorem~\ref{thm:field} one of these minors is a nonzero polynomial of degree at most $r$ in $j_1,\dots,j_r$,
+and a nonzero polynomial of degree $D$ vanishes at no more than $D|B|/\min_i(2N_i+1)$ points of a box
+(Schwartz--Zippel).
+\end{proof}
+
+\begin{remark}[which fields]\label{rem:fields}
+The fields in (b) are exactly the fields $K\subset\C$ that are stable under conjugation and not real. $F$ need
+not be totally real, so $K$ need not be a CM field: $K=\Q(\sqrt[3]{2},i)$, with $r=6$, is the smallest case. Such
+fields do carry sets with $O(n/\sqrt{\log n})$ distances: the squared distances in a box of the ring of integers
+are the relative norms $x^2+y^2$ from $K$ to $F$, which lie in a box of $O(n)$ integers of $F$ and have even
+valuation at every prime of $F$ that is inert in $K$; an upper bound sieve over those primes gives
+$O(n/\sqrt{\log n})$ (we have not written this out). For $r\le5$ the field is always CM: $F=\Q$ or $F$ real
+quadratic, as in \cite{FG}. The lower bounds for the constant of fields that are not CM are in the papers of
+\ght{arithmetic-rigidity/paper}{arithmetic-rigidity/paper} (the constant is above $1.143$), so these fields do
+not disturb the application to the Erd\H{o}s--Fishburn problem. For odd $r$ condition (a) never holds, which is
+why for $r=3$ the conclusion of \cite{TG} is a field of degree $2$.
+\end{remark}
+
+\section{Where the argument stops}
+
+Lemma~\ref{lem:perp} gives $P(B^*)\gg|B|\sqrt{\log|B|}$, and Theorem~\ref{thm:field} says which $V$ have
+$\dim L(a)\ge r/2$ throughout. Three steps are missing between them and the target.
+
+\paragraph{1. The count.}
+\begin{problem}\label{prob:count}
+Suppose $\dim L(a)<r/2$ for all $a$ outside a proper subvariety. Show that $P(B^*)\le C|B|$ for boxes with
+$N_r\ge\eps N_1$, with $C$ independent of $N_1,\dots,N_r$.
+\end{problem}
+For a typical $a$ the lattice $\Gamma\cap L(a)$ has rank $k<r/2$ and is cut out by $r-k$ equations whose
+coefficients are of the size of $a$, so its determinant should be about $|a|^{r-k}$, and a box of side $|a|$
+should contain $O(|a|^{k-(r-k)})=O(1)$ of its points other than $0$. Making this rigorous is a count of integer
+points on the variety $\{(a,b):M(a)b=0\}$, weighted by common divisors, and we do not have it for general $r$.
+The script \gh{displacements/every-rank/perpendicular.py}{perpendicular.py} computes $P$ for small boxes:
+for $V=\Q+\Q i+\Q\sqrt2+\Q i\sqrt3$, which has $\dim L(a)=1<2$, $P/|B^*|$ stays near $2.3$ for $N\le10$, while for
+$\Q(i,\sqrt2)$ it grows ($9.1$, $12.7$, $15.0$, $16.0$, $17.3$ for $N=2,\dots,10$). Theorem~\ref{thm:nomult}
+is the case of this problem in which $P_\R$ itself is small. For $r=4$, \cite{FG} carries out a count of this kind by hand.
+
+\paragraph{2. Thin boxes and smaller fields inside.}
+When some sides of the box are bounded, Corollary~\ref{cor:most} says nothing, and it should not: a square
+lattice with a few translates by vectors outside $\Q(i)$ is a box of rank $4$ and volume $O(n)$. More generally
+$V$ may contain $cK'$ for a field $K'$ of smaller degree, and the pairs counted by $P$ may all come from there.
+The statement to prove is then about a sub-box of lower rank in which $Y$ is still dense, followed by the
+argument that brings the rest of $X$ into the field (the pins of \cite{TG}). The induction on
+the rank that this suggests is not written.
+
+\paragraph{3. The sieve in $K$.}
+Once $V=cK$, the target asks for more: $K$ from a finite list, and the box comparable to a model set, which means
+that $\Gamma$ has bounded index in a fractional ideal after bounded scaling. In \cite{TG} this is the sieve over
+split primes of $\Q(\sqrt{-\Delta})$. For $m=[F:\Q]\ge2$ the squared distances are relative norms with values in
+$F$, the sieve runs over primes of $F$, and $F$ has infinitely many units, so the shape of the box must be
+controlled modulo units as well. We expect the method of \cite{TG} to carry over, with the counting of
+\cite{AR} for model sets as the model, but this is a paper's worth of work and none of it is done.
+
+\paragraph{What this note adds.} The class of fields (Theorem~\ref{thm:field}), which shows that Problem~8 of
+\cite{EQ} is stated with the right conclusion; the reduction of ``few distances'' to the count $P$
+(Lemma~\ref{lem:perp}); and the first case of the count (Theorem~\ref{thm:nomult}). The proofs have been read by
+their author only.
+
+\begin{thebibliography}{9}
+\bibitem{AR} A.~Amit, Arithmetic rigidity of planar sets with few distinct distances,
+\href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}.
+\bibitem{EQ} A.~Amit and Claude, Equilateral triangles and few distances, working note, 28 December 2026,
+\gh{displacements/equilateral/equilateral.pdf}{displacements/equilateral/equilateral.pdf}.
+\bibitem{FG} ChatGPT (Astra), Four generators and the field of squared distances, research note, 27 December 2026,
+\gh{displacements/four-generators/Four-generators.pdf}{displacements/four-generators/Four-generators.pdf}.
+\bibitem{TG} A.~Amit and Claude, A three-generator piece and few distances force an imaginary quadratic field,
+working note, third version, 28 December 2026,
+\gh{displacements/three-generators/three-generators.pdf}{displacements/three-generators/three-generators.pdf}.
+\end{thebibliography}
+
+\end{document}
