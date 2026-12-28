@@ -11,7 +11,7 @@ itself is open.
 
 | file | what it is |
 |---|---|
-| [`three-generators/`](three-generators) | *A three-generator piece and few distances force an imaginary quadratic field* (`three-generators.pdf`, `.tex`): Theorem 2 of the note written up in full for a second audit, with the boundary-slices step proved (Lemma 13, Proposition 18) |
+| [`three-generators/`](three-generators) | *A three-generator piece and few distances force an imaginary quadratic field* (`three-generators.pdf`, `.tex`): Theorem 2 of the note written up in full. Second version, after an independent referee report by ChatGPT (Astra), `referee-report-astra.pdf`: its corrections are made, and its single graph estimate (Lemma 13) replaces the boundary-slices step |
 | [`REVIEW.md`](REVIEW.md) | the review: what was checked, issues, verdict, two small extensions |
 | [`chatgpt/`](chatgpt) | the note as received: `Displacement-16.pdf`, `.tex`, `check_displacement.py`, `results.txt`, its README |
 | [`checks/constants.py`](checks/constants.py) | independent check of every constant (four-ball overlap, e₄, disc energy, Φ₄, Φ₂ > Φ₄ on (0,16)); needs numpy and scipy, a few seconds |

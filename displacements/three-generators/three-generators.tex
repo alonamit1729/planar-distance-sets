@@ -27,7 +27,7 @@
 \newcommand{\ght}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/#1}{\texttt{#2}}}
 
 \title{A three-generator piece and few distances force an imaginary quadratic field}
-\author{\parbox{0.9\textwidth}{\centering Working note, 28 December 2026 (Alon Amit and Claude), not refereed.\\[2pt]
+\author{\parbox{0.9\textwidth}{\centering Working note, 28 December 2026, second version (Alon Amit and Claude), not refereed.\\[2pt]
 \small The argument is ChatGPT's (Theorem~2 of \cite{CG}); this is a complete write-up of it for an independent audit.}}
 \date{}
 
@@ -42,9 +42,9 @@ list depending only on the constants, and that for every $\eta>0$ all but $\eta 
 integers in a disc of radius $O_\eta(\sqrt n)$ after one further similarity. The proof uses neither Price's
 algebraicity theorem nor Goel's structure theorem: it bounds the index and the shape of the progression with
 perpendicular-pair counts, and then excludes every rotation other than $\pm I$ with a one-sided sieve on the pins in
-the style of Goel. The argument and its structure are due to ChatGPT \cite{CG}. This note writes every step out,
-proves in full the \emph{boundary slices} step that \cite{CG} only sketches, and corrects the strength claimed for one
-lemma in our earlier audit \cite{REV}.
+the style of Goel. The argument and its structure are due to ChatGPT \cite{CG}. This note writes every step out. This
+second version incorporates the corrections and two simplifications of an independent referee report \cite{Astra}
+(Section~\ref{sec:audit}).
 \end{abstract}
 
 \tableofcontents
@@ -83,22 +83,22 @@ the strategy of \cite[Section 5]{Goel}. Our review of \cite{CG} and a first sect
 \cite{REV}; the review found no error. The additive input (finding the piece) remains open; it is where Price's work
 does its job.
 
-\paragraph{Outside results used.} (a) Sheffer, Zahl and de Zeeuw \cite{SZZ}: if $D(X)=o(n)$ then every line and
-every circle contains $o(n^{7/8})$ points of $X$. (b) Minkowski's second theorem and the lattice point counts it
-gives (Lemma~\ref{lem:mink}). (c) The fundamental lemma of sieve theory (Lemma~\ref{lem:sieverule}). (d) Elementary
-facts about a real character: the hyperbola method and Mertens' theorem (Lemma~\ref{lem:Omega}). Nothing else.
+\paragraph{Outside results used.} (a) Minkowski's second theorem (Lemma~\ref{lem:mink}). (b) The fundamental lemma
+of sieve theory, for an upper bound in an interval (Lemma~\ref{lem:sieverule}(a)). (c) Elementary facts about a real
+character: the hyperbola method and Mertens' theorem (Lemma~\ref{lem:Omega}). Nothing else; in particular the first
+version's appeal to the theorem of Sheffer, Zahl and de Zeeuw on heavy lines is gone.
 
 \paragraph{Plan of the proof.} Section~\ref{sec:reductions} reduces to $P:\Z^r\to\Z^2$ onto, with the metric a
 primitive integral form $G$; Section~\ref{sec:zonotope} attaches to the progression three numbers: the index $B$, the
 shape $H$ and the eccentricity $T\asymp H/B$. Section~\ref{sec:perp} counts perpendicular pairs and shows that $B$
-and $H$ are at most polylogarithmic in $n$. Section~\ref{sec:rotations} shows that a rotation other than $\pm I$ maps
-few points of the box back into it. Sections~\ref{sec:sieve}--\ref{sec:boundary} build a sieve that keeps
-$\gg V\Omega$ targets per pin, with $\Omega\gg\sqrt{\log H/\log n}$, and show that the sieve also kills the rotation
-graphs; Section~\ref{sec:boundary} is the boundary-slices step. Section~\ref{sec:Hbounded} concludes that $H$ is
-bounded, so the field comes from a finite list, and Section~\ref{sec:pins} bounds the denominators of the remaining
-points. Section~\ref{sec:audit} lists what an auditor should look at first.
+and $H$ are at most polylogarithmic in $n$, and that two sides of the box are long. Section~\ref{sec:rotations}
+shows that a rotation other than $\pm I$ maps few points of the box back into it. Sections~\ref{sec:sieve}--\ref{sec:lemma5}
+build a sieve that keeps $\gg V\Omega$ targets per pin, with $\Omega\gg\sqrt{\log H/\log n}$, and show that the sieve
+also kills the rotation graphs. Section~\ref{sec:Hbounded} concludes that $H$ is bounded, so the field comes from a
+finite list, and Section~\ref{sec:pins} bounds the denominators of the remaining points. Section~\ref{sec:audit}
+records the provenance and the referee report.
 
-\paragraph{Conventions.} All constants may depend on $C,K_0,\alpha$ and on the auxiliary constants $\delta,\eta,
+\paragraph{Conventions.} All constants may depend on $C,K_0,\alpha$ and on the auxiliary constants $\delta,\xi,
 \kappa,A$ fixed in the course of the proof, never on $n$. We prove uniform statements by contradiction along sequences
 $n\to\infty$, passing to subsequences freely; ``$f\to\infty$'' means along the subsequence. $a\ll b$ and $a=O(b)$
 mean $|a|\le\mathrm{const}\cdot b$, and $a\asymp b$ means $a\ll b\ll a$. Write $J=\left(\begin{smallmatrix}0&-1\\
@@ -109,35 +109,45 @@ centred and aligned with the axes; ``a fixed dilate of the box'' means $\prod_i[
 \section{Lattice counting}\label{sec:counting}
 
 \begin{lemma}[Minkowski's second theorem and its consequences]\label{lem:mink}
-Let $\Lambda$ be a lattice of rank $k$ (fixed) in a real vector space $E$, $K\subset E$ a centrally symmetric convex
-body, and $\lambda_1\le\dots\le\lambda_k$ the successive minima of $K$ with respect to $\Lambda$. Then
-\[
-  \#(\Lambda\cap K)\ \ll_k\ \prod_{i=1}^k\max(1,\lambda_i^{-1}),\qquad
-  \frac{2^k}{k!}\covol\Lambda\ \le\ \lambda_1\cdots\lambda_k\vol K\ \le\ 2^k\covol\Lambda .
-\]
-In particular $\#(\Lambda\cap K)\ll_k\vol K/\covol\Lambda$ when $\lambda_k\le 1$ (that is, when the points of
-$\Lambda\cap K$ span $E$). If $k=2$, vectors $e_1,e_2$ attaining $\lambda_1,\lambda_2$ form a basis of $\Lambda$, and
-every $x=s e_1+t e_2\in K$ has $|s|\le 4/\lambda_1$, $|t|\le 4/\lambda_2$.
+Let $\Lambda$ be a lattice of rank $j$ (fixed) in a real vector space $E$ of dimension $j$, $K\subset E$ a centrally
+symmetric convex body, and $\lambda_1\le\dots\le\lambda_j$ the successive minima of $K$ with respect to $\Lambda$.
+\begin{enumerate}
+\item[(a)] $\dfrac{2^j}{j!}\covol\Lambda\le\lambda_1\cdots\lambda_j\vol K\le2^j\covol\Lambda$.
+\item[(b)] Let $e_1,\dots,e_j\in\Lambda$ be independent with $e_i\in\lambda_iK$. They generate a sublattice of index
+at most $j!$, and every $x=\sum_ix_ie_i\in K$ has $|x_i|\le j!/\lambda_i$.
+\item[(c)] $\#(\Lambda\cap K)\ll_j\prod_i\max(1,\lambda_i^{-1})$, and $\#(\Lambda\cap K)\ll_j\vol K/\covol\Lambda$ when
+$\lambda_j\le1$, that is, when the points of $\Lambda\cap K$ span $E$.
+\item[(d)] If $j=2$, the vectors $e_1,e_2$ in (b) can be chosen to form a basis of $\Lambda$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-The volume inequalities are Minkowski's second theorem, and the count is Henk's bound
-$\#(\Lambda\cap K)\le 2^{k-1}\prod_i\lfloor 2/\lambda_i+1\rfloor$ \cite{Henk}; see \cite[Chapter 3]{TV}. In rank two,
-if $e_1,e_2$ attaining the minima did not form a basis, some lattice point $se_1+te_2$ with $|s|,|t|\le1/2$ and not
-both zero would lie in $\lambda_2K$ and be independent of $e_1$ (or a shorter multiple of $e_1$ would exist), against
-the choice of $e_2$. For the coefficients: the convex hull of $\pm x,\pm e_2/\lambda_2$ lies in $K$ and has area
-$2|\det(x,e_2)|/\lambda_2=2|s|\,|\det(e_1,e_2)|/\lambda_2$, which is at most $\vol K\le 4\covol\Lambda/(\lambda_1
-\lambda_2)$; as $|\det(e_1,e_2)|=\covol\Lambda$, $|s|\le2/\lambda_1$. The same for $t$.
+(a) is Minkowski's second theorem \cite[Chapter 3]{TV}. (b) The cross-polytope with vertices $\pm e_i/\lambda_i$ lies
+in $K$ and has volume $2^jD/(j!\prod_i\lambda_i)$, where $D=|\det(e_1,\dots,e_j)|\ge\covol\Lambda$; with (a),
+$D\le j!\covol\Lambda$, which is the index bound. Replacing the vertex $\pm e_i/\lambda_i$ by $\pm x$ gives a
+cross-polytope in $K$ of volume $2^j|x_i|\lambda_iD/(j!\prod_l\lambda_l)\le\vol K\le2^j\covol\Lambda/\prod_l\lambda_l$,
+so $|x_i|\le j!/\lambda_i$. (c) Two points of $\Lambda\cap K$ in the same coset of the sublattice differ by $\sum
+m_ie_i$ with integers $|m_i|\le2j!/\lambda_i$ (apply (b) to $2K$), so each of the at most $j!$ cosets contains at most
+$\prod_i(4j!/\lambda_i+1)$ points; the second form follows from (a). (d) Among the pairs as in (b) choose one with
+$|\det(e_1,e_2)|$ least. If it does not generate $\Lambda$, a nontrivial coset has a representative $w=se_1+te_2$
+with $|s|,|t|\le1/2$, and $t\ne0$ because $e_1$ is primitive. Then $w\in\frac12(\lambda_1+\lambda_2)K\subset\lambda_2
+K$ and $w$ is independent of $e_1$, so $(e_1,w)$ is another pair as in (b), with determinant $|t||\det(e_1,e_2)|$,
+which is smaller. (Two arbitrary minimisers need not form a basis: for the square $[-1,1]^2$ and $\Z^2$, the vectors
+$(1,1)$ and $(1,-1)$ attain both minima.)
 \end{proof}
 
 \begin{lemma}[residues in boxes]\label{lem:residues}
 Let $q\ge1$, let $\ell:\Z^2\to\Z/q$ be an affine map whose linear part is onto, and let $I_1\times I_2$ be a box of
-integers with side lengths $S_1,S_2\ge q$. Then $\#\{x\in I_1\times I_2:\ell(x)=0\}\le 4S_1S_2/q$.
+integers with side lengths $S_1,S_2\ge q$. Then
+\[
+  \#\{x\in I_1\times I_2:\ell(x)=0\}=\frac{S_1S_2}q\Bigl(1+O\Bigl(\frac q{\min(S_1,S_2)}\Bigr)\Bigr)\le\frac{4S_1S_2}q .
+\]
 \end{lemma}
 
 \begin{proof}
-Tile the box by at most $\lceil S_1/q\rceil\lceil S_2/q\rceil\le 4S_1S_2/q^2$ translates of $[0,q)^2$; each contains
-exactly $q$ solutions, as $\ell$ is onto with kernel of index $q$ in $(\Z/q)^2$.
+Each translate of $[0,q)^2$ contains exactly $q$ solutions, as $\ell$ is onto with kernel of index $q$ in $(\Z/q)^2$.
+The box contains $\lfloor S_1/q\rfloor\lfloor S_2/q\rfloor$ disjoint translates and is covered by $\lceil
+S_1/q\rceil\lceil S_2/q\rceil\le4S_1S_2/q^2$ of them.
 \end{proof}
 
 \section{Reductions}\label{sec:reductions}
@@ -146,14 +156,11 @@ Let $Y\subset X$ be the given points in the progression, $|Y|\ge\alpha n$, and l
 vector $j(y)\in\prod_i[0,N_i)$. Order $N_1\ge\dots\ge N_r$, and write $P:\R^r\to\R^2$, $Pu=\sum u_iv_i$, so that
 $y=x_0+Pj(y)$. Since $|Y|\le V$ we have $V\asymp n$.
 
-\paragraph{Rank one, and long sides.} If all $v_i$ are parallel, $Y$ lies on a line, and $m$ collinear points
+\paragraph{Rank one, and the shortest side.} If all $v_i$ are parallel, $Y$ lies on a line, and $m$ collinear points
 determine at least $m-1$ distances; so $\alpha n\le D(X)+1$, impossible. If $r=3$ and $N_3$ stays bounded along a
 subsequence, the most populated slice $j_3=\mathrm{const}$ has at least $|Y|/N_3$ points: replace $Y$ by it and $r$
-by $2$. Repeating, we may assume $N_r\to\infty$. Each row $\{j:\ j_2,\dots,j_r\text{ fixed}\}$ maps into a line (if
-$v_1\ne0$) and so contains $o(n^{7/8})$ points of $Y$ by \cite{SZZ}; there are $V/N_1$ rows, so $N_1\ll n^{7/8}$ (if
-$v_1=0$, then $|Y|\le V/N_1$ forces $V\ll1$). Hence $N_2\cdots N_r\gg n^{1/8}$ and $N_2\gg n^{1/16}$. If $r=3$ and
-$N_3\le n^{1/32}$, then $v_1,v_2$ are not parallel: otherwise each of the $N_3$ slices lies on a line and
-$|Y|=o(N_3n^{7/8})=o(n)$.
+by $2$. So we may assume $N_3\to\infty$ when $r=3$. Also $v_1\ne0$: otherwise $|Y|\le V/N_1\le V^{1-1/r}$. (Lower
+bounds for the side lengths come later, in Lemma~\ref{lem:longsides}.)
 
 \begin{lemma}[rational chart]\label{lem:chart}
 Let $e_1,e_2\in\R^2$ be independent, $c\in\R^2$, and $S=c+\Q e_1+\Q e_2$. If $|X\cap S|>2D(X)+1$, then the squared
@@ -200,11 +207,11 @@ through their image. The rational preimage of a line is a subspace of $\Q^3$ of 
 one line has a two-dimensional preimage (two such planes would meet in a rational line mapped into both lines,
 hence to $0$). For that line $\ell^*$, a pair with $Pu\in\ell^*$ and $Pw\perp\ell^*$ determines $Px'$ from $Px$ (the
 components along $\ell^*$ and across it), so these pairs number $O(V)$; the same with the roles exchanged. Every
-other line has preimage $\Q a$ for a primitive $a\in\Z^3$, and its multiplicity $m(a)$, the number of nonzero
-multiples of $a$ in the quadrupled box, is positive only if $|a_i|\le4N_i$. Perpendicularity pairs lines one to one,
-so by Cauchy--Schwarz the pairs number at most $\sum_am(a)^2$ over primitive $a$ with $a_3\ne0$. The number of such
-$a$ with $m(a)\ge j$ is at most $\prod_i(8N_i/j+1)\ll V/j^3$ for $j\le 4N_3$ (and zero beyond), so
-$\sum_am(a)^2\le\sum_j(2j)\#\{a:m(a)\ge j\}\ll V$.
+other line has preimage $\Q a$ for a primitive $a\in\Z^3$, determined up to sign; let $m(a)$ be the number of positive
+multiples of $a$ in the quadrupled box, so the line contains $2m(a)$ of our vectors. Perpendicularity pairs lines one
+to one, so by Cauchy--Schwarz the pairs number at most $4\sum_am(a)^2$ over primitive $a$ with $a_3\ne0$. If
+$m(a)\ge j$ then $|a_i|\le4N_i/j$ for each $i$, so $j\le4N_3$ and the number of such $a$ is at most
+$\prod_i(8N_i/j+1)\ll V/j^3$. Hence $\sum_am(a)^2\le\sum_j(2j)\#\{a:m(a)\ge j\}\ll V$.
 
 Together, $n\sqrt{\log n}\ll V\asymp n$, a contradiction.
 \end{proof}
@@ -251,8 +258,9 @@ $P(j(y)-j(y_0))$, which span. By Lemma~\ref{lem:mink}, $|Y|\le\#(Z'\cap\Z^2)\ll\
 (d) Two preimages differ by $mk$ with $|m||k_i|\le2cN_i$ for every $i$, so $|m|\le 2c/B$.
 \end{proof}
 
-\paragraph{The planar box.} Apply Lemma~\ref{lem:mink} to $\Z^2$ and $Z$: with $e_1,e_2$ attaining $\lambda_1\le
-\lambda_2$, both minima are at most $1$ (by (c), $Z\cap\Z^2$ spans), $e_1,e_2$ is a basis, and in this basis
+\paragraph{The planar box.} Apply Lemma~\ref{lem:mink} to $\Z^2$ and $Z$: both minima $\lambda_1\le
+\lambda_2$ are at most $1$ (by (c), $Z\cap\Z^2$ spans), and by Lemma~\ref{lem:mink}(d) there is a basis $e_1,e_2$ of
+$\Z^2$ with $e_i\in\lambda_iZ$. In this basis, by Lemma~\ref{lem:mink}(b),
 \[
   \{|s|\le 1/(2\lambda_1),\ |t|\le1/(2\lambda_2)\}\ \subset\ Z\ \subset\ \{|s|\le 4/\lambda_1,\ |t|\le4/\lambda_2\},
 \]
@@ -409,6 +417,18 @@ If $T\to\infty$, Lemma~\ref{lem:perpbox} and \eqref{eq:planarlower} give $\sqrt{
 Proposition~\ref{prop:B}.
 \end{proof}
 
+\begin{lemma}[long sides]\label{lem:longsides}
+$N_1\le\sqrt{HV}$ and $N_2\ge(V/H)^{1/4}$. In particular $N_1\ge N_2\gg n^{1/4}/\sqrt{\log n}\ge n^{1/5}$ for large
+$n$.
+\end{lemma}
+
+\begin{proof}
+$P_1\ne0$ is integral, so $Q(P_1)\ge1$ and $H\ge N_1^2/V$. Then $N_2^2\ge N_2\cdots N_r=V/N_1\ge\sqrt{V/H}$, and
+$H\le(\log n)^2$ by Corollary~\ref{cor:polylog}.
+\end{proof}
+
+So every box met below (the parameter box and a fixed number of subdivisions of it) has two sides at least $n^{1/16}$.
+
 \section{Rotations rarely map the box into itself}\label{sec:rotations}
 
 Let $r=3$. A \emph{rotation} is a real linear map $R$ of $\R^2$ with $Q\circ R=Q$ and $\det R=1$. Every rotation is
@@ -424,118 +444,64 @@ in a fixed dilate $\mathcal B=\prod_i[-cN_i,cN_i]$ of the box is
 \end{equation}
 If $\Gamma_R$ contains a point with $Pu\ne0$, then $R$ maps a rational vector to a rational vector of the same norm,
 so $c,s\in\Q$ by \eqref{eq:cs} and $R$ is rational. Points with $Pu=0$ have $u,v\in\Z k$, and there are none
-besides $0$ once $B>2c$. We assume $B\to\infty$ in this section and the next three.
+besides $0$ once $B>2c$. We assume $B\to\infty$ in this section and in Section~\ref{sec:lemma5}.
 
-\begin{lemma}[long third side]\label{lem:rotlong}
-If $N_3\ge B^{1/100}$, then $\rho\ll B^{-1/100}$.
+\begin{lemma}[one graph estimate]\label{lem:graph}
+If some $(u,v)\in\Gamma_R$ has $u_3\ne0$, then
+\[
+  \rho\ll B^{-1/2}+N_2^{-1} .
+\]
 \end{lemma}
 
+This bounds the whole graph, including the points with $u_3=0$. The lemma and its proof are from the referee report
+\cite{Astra}; the first version of this note split into a long and a short third side and sieved the short case slice
+by slice.
+
 \begin{proof}
-The lattice $\{(u,v)\in\Z^6:Pv=RPu\}$ has rank $4$ for rational $R$. Use the scaled coordinates $u_i/N_i$, $v_i/N_i$,
-in which $\mathcal B^2$ is a cube of volume $O(1)$.
+For $B>2c$ the map $P$ is injective on $\Z^3\cap\mathcal B$, so the given point has $Pu\ne0$ and $R$ is rational. Let
+$F$ be the real span of the inputs $u$ of $\Gamma_R$ and $E$ the real span of $\Gamma_R$. The projection $E\to F$ has
+kernel inside $\R(0,k)$, so $\dim E\in\{\dim F,\dim F+1\}$.
 
-\emph{The box points span four dimensions.} The projection $(u,v)\mapsto u$ maps the lattice onto a lattice of
-rank $3$ in $\Z^3$, of scaled covolume at least $1/V$, with kernel $\Z(0,k)$ of scaled length at least $B$. So the
-scaled covolume is at least $B/V$ and Lemma~\ref{lem:mink} gives $\rho V\ll V/B$.
+\emph{$\dim F\le2$.} Choose $\beta\ne0$ with $\beta\cdot u=0$ on $F$. Since $F$ contains a vector with $u_3\ne0$,
+$(\beta_1,\beta_2)\ne(0,0)$, and $\beta\cdot u=0$ determines $u_1$ or $u_2$ from the other two coordinates. So there
+are $O(N_1N_3)=O(V/N_2)$ inputs, each with at most one output: $\rho\ll1/N_2$.
 
-\emph{The inputs $u$ of $\Gamma_R$ span at most a plane.} Then they lie in a plane $\{\beta\cdot u=0\}$; choosing $i$
-with $\beta_i\ne0$, the coordinate $u_i$ is determined by the other two, so there are $\ll N_1N_2=V/N_3$ inputs and,
-with bounded fibres, $\rho\ll1/N_3\le B^{-1/100}$.
+\emph{$\dim E=4$.} Scale both copies of the coordinate $i$ by $1/N_i$, so that $\mathcal B^2$ is a cube of volume
+$O(1)$. The lattice $\{(u,v)\in\Z^6:Pv=RPu\}$ has rank $4$; it projects onto a lattice of inputs of rank $3$ and
+scaled covolume at least $1/V$, with kernel $\Z(0,k)$ of scaled length at least $B$. Its scaled covolume is therefore
+at least $B/V$: take lifts of a basis of the input lattice, project them orthogonally off the kernel, then project to
+the input coordinates, which does not increase three-dimensional volume. The points of $\Gamma_R$ span, so
+Lemma~\ref{lem:mink}(c) gives $\rho V\ll V/B$.
 
-\emph{Otherwise} the span of $\Gamma_R$ is the graph of a linear map $A$ of $\R^3$, rational because it maps three
-independent integer vectors to integer vectors, and $PA=RP$. Let $q$ be the least common denominator of the entries
-of $A$. The inputs lie in $\Lambda=\{u\in\Z^3:Au\in\Z^3\}$, the kernel of $u\mapsto Au\bmod\Z^3$; the image of this
+\emph{$\dim F=\dim E=3$.} Then $E$ is the graph of a linear map $A$ of $\R^3$, rational because it maps three
+independent integer vectors to integer vectors, and $PA=RP$. Let $q$ be the least common denominator of the entries of
+$A$. The inputs lie in $\Lambda=\{u\in\Z^3:Au\in\Z^3\}$, the kernel of $u\mapsto Au\bmod\Z^3$; the image of this
 map is a finite group of exponent $q$, so $[\Z^3:\Lambda]\ge q$. They also lie in the convex body $K=\mathcal B\cap
-A^{-1}\mathcal B$ and span, so Lemma~\ref{lem:mink} gives $\rho V\ll\vol K/q\ll V/q$, that is,
+A^{-1}\mathcal B$ and span, so Lemma~\ref{lem:mink}(c) gives $\rho V\ll\vol K/q$. Bounding $\vol K$ by $\vol\mathcal
+B\ll V$, and then by the volume $\ll(V/N_j)\cdot N_i/|A_{ij}|$ of the part of $\mathcal B$ in the slab
+$|(Au)_i|\le cN_i$ (fix the coordinates other than $u_j$), we get
 \begin{equation}\label{eq:qrho}
-  q\ll1/\rho .
+  q\ll\rho^{-1},\qquad |qA_{ij}|\ll\rho^{-1}N_i/N_j\quad(i,j\in\{1,2,3\}).
 \end{equation}
-Moreover $K$ lies in the slab $|(Au)_i|\le cN_i$, whose intersection with $\mathcal B$ has volume $\ll(V/N_j)\cdot
-N_i/|A_{ij}|$ (fix the coordinates other than $u_j$). Hence
-\begin{equation}\label{eq:Aentries}
-  |A_{ij}|\ll\rho^{-1}N_i/N_j .
-\end{equation}
-Since $P(Ak)=RPk=0$, $Ak=sk$ for a rational $s$ with $qs\in\Z$ ($k$ primitive), and the characteristic polynomial of
-$A$ is $(x-s)$ times that of $R$ (the map induced on $\R^3/\R k\cong\R^2$ is $R$). So $t=\tr A-s$ and $qt\in\Z$.
-The matrix $E=q^2(A^2-tA+I)$ is integral, and $PE=q^2(R^2-tR+I)P=0$ by Cayley--Hamilton, so its columns lie in $\Z
-k$. It is not zero: $Ek=q^2(s^2-ts+1)k$ and $s^2-ts+1>0$ as $|t|<2$. A nonzero column $Ee_j$ is a nonzero multiple
-of $k$, so by \eqref{eq:qrho} and \eqref{eq:Aentries}
+Since $P(Ak)=RPk=0$, $Ak=sk$ for a rational $s$ with $qs\in\Z$ ($k$ is primitive), and the characteristic polynomial
+of $A$ is $(x-s)$ times that of $R$ (the map induced on $\R^3/\R k\cong\R^2$ is $R$). So $t=\tr A-s$ and $qt\in\Z$,
+$|qt|<2q$. The integer matrix
 \[
-  |k_i|\le|(Ee_j)_i|\ll q^2\rho^{-2}N_i/N_j\ll\rho^{-4}N_i/N_j\quad(i=1,2,3),
+  \mathcal D=(qA)^2-(qt)(qA)+q^2I
 \]
-and $B=\max_i|k_i|/N_i\ll\rho^{-4}$. In all three cases $\rho\ll B^{-1}+B^{-1/100}+B^{-1/4}$.
-\end{proof}
-
-The case $N_3<B^{1/100}$ is the subject of Section~\ref{sec:boundary}, where it is combined with the sieve. Its
-algebraic core is the following lemma. Since $B$ is polylogarithmic, $N_3<n^{1/32}$ there, so by
-Section~\ref{sec:reductions} the columns $P_1,P_2$ are independent and
+has $P\mathcal D=q^2(R^2-tR+I)P=0$ by Cayley--Hamilton, so its columns lie in $\Z k$, and $\mathcal Dk=q^2(s^2-ts+1)k
+\ne0$ as $|t|<2$. A nonzero column $\mathcal De_j$ is a nonzero multiple of $k$, so by \eqref{eq:qrho}
 \[
-  P=P'(I\mid w),\qquad P'=(P_1\ P_2)\in\Z^{2\times2},\ \det P'\ne0,\ w\in\Q^2,
+  |k_i|\le|\mathcal D_{ij}|\ll\sum_l\rho^{-1}\frac{N_i}{N_l}\,\rho^{-1}\frac{N_l}{N_j}+\rho^{-1}\cdot\rho^{-1}
+  \frac{N_i}{N_j}+\rho^{-2}\delta_{ij}\ll\rho^{-2}\frac{N_i}{N_j}\le\rho^{-2}N_i\qquad(i=1,2,3),
 \]
-so $Pu=P'(u'+u_3w)$ with $u'=(u_1,u_2)$, and $\ker P=\{(x',x_3):x'=-x_3w\}$. Let $A=P'^{-1}RP'$ ($R$ in the basis
-$P_1,P_2$); $\det A=1$ and $\tr A=t$. For $b,b'\in\Z$ the \emph{slice} of $\Gamma_R$ is
-\[
-  \Gamma_R(b,b')=\{(u,v)\in\Gamma_R:\ u_3=b,\ v_3=b'\}=\{(u',v'):\ v'=Au'+h\},\qquad h=(bA-b'I)w,
-\]
-with $u',v'$ in the two-dimensional box $\mathcal B'=[-cN_1,cN_1]\times[-cN_2,cN_2]$. Let
-\[
-  \Lambda_A=\{x\in\Z^2:\ Ax\in\Z^2\},\qquad K_A=2\mathcal B'\cap A^{-1}(2\mathcal B'),\qquad
-  \sigma_*N_1N_2=\#(\Lambda_A\cap K_A).
-\]
-The number $\sigma_*$ depends on $R$ only. If $(u_0',v_0')\in\Gamma_R(b,b')$, then every other point is
-$(u_0'+x,v_0'+Ax)$ with $x\in\Lambda_A\cap K_A$; so each slice has at most $\sigma_*N_1N_2$ points.
-
-\begin{lemma}[short third side]\label{lem:rotshort}
-Suppose some slice $\Gamma_R(b,b')$ with $b\ne0$ is nonempty. Then
-\[
-  \sigma_*\ll\max\bigl((N_3/B)^{1/4},\ 1/N_2\bigr).
-\]
-\end{lemma}
-
-\begin{proof}
-If the points of $\Lambda_A\cap K_A$ lie on a line through $0$, there are $O(N_1)$ of them (a line meets the box
-$2\mathcal B'$ in $O(N_1)$ lattice points), so $\sigma_*\ll1/N_2$. Assume they span $\R^2$. Then $A$ maps two
-independent integer vectors to integer vectors, so $A$ is rational; let $q_A$ be the least common denominator of its
-entries. As in the proof of Lemma~\ref{lem:rotlong}, $[\Z^2:\Lambda_A]\ge q_A$, and Lemma~\ref{lem:mink} gives
-\begin{equation}\label{eq:slicebounds}
-  q_A\ll1/\sigma_*,\qquad |A_{ij}|\ll\sigma_*^{-1}N_i/N_j\quad(i,j\in\{1,2\}),
-\end{equation}
-the second because $K_A$ lies in the strip $|(Ax)_i|\le2cN_i$, which meets $2\mathcal B'$ in area $\ll N_{j'}N_i/
-|A_{ij}|$ ($\{j,j'\}=\{1,2\}$), while $\sigma_*N_1N_2\ll\area K_A/[\Z^2:\Lambda_A]\le\area K_A$. Note $\sigma_*\ll1$.
-
-Take a point $(u_0',v_0')$ of the given slice. Then $h=v_0'-Au_0'$, so $q_Ah\in\Z^2$ and, by
-\eqref{eq:slicebounds},
-\begin{equation}\label{eq:h}
-  |h_i|\le|v'_{0,i}|+\sum_j|A_{ij}||u'_{0,j}|\ll N_i+\sum_j\sigma_*^{-1}(N_i/N_j)N_j\ll\sigma_*^{-1}N_i .
-\end{equation}
-Let $D=q_A(bA-b'I)$, an integral matrix with
-\[
-  \det D=q_A^2\det(bA-b'I)=q_A^2(b^2-tbb'+b'^2)\ne0,
-\]
-since $\det A=1$, $\tr A=t$, $|t|<2$ makes $b^2-tbb'+b'^2$ positive definite, and $b\ne0$. From $h=(bA-b'I)w$ we get
-$Dw=q_Ah$, so $(\det D)\,w=\adj(D)\,q_Ah$. Hence
-\[
-  \kappa:=\bigl(\adj(D)\,q_Ah,\ -\det D\bigr)\in\Z^3
-\]
-satisfies $\kappa'+\kappa_3w=0$, so $P\kappa=0$; and $\kappa\ne0$. So $\kappa$ is a nonzero multiple of $k$ and
-$|k_i|\le|\kappa_i|$. We bound $\kappa$ using $|b|,|b'|\le cN_3$, \eqref{eq:slicebounds} and \eqref{eq:h}:
-\[
-  |\kappa_3|=q_A^2|b^2-tbb'+b'^2|\ll q_A^2N_3^2,\qquad\text{so}\qquad |k_3|/N_3\ll q_A^2N_3\ll\sigma_*^{-2}N_3 .
-\]
-The adjugate of $bA-b'I$ is $\left(\begin{smallmatrix}bA_{22}-b'&-bA_{12}\\-bA_{21}&bA_{11}-b'\end{smallmatrix}
-\right)$, whose $(i,j)$ entry is $\ll N_3\sigma_*^{-1}N_i/N_j$ (the diagonal entries of $A$ are $\ll\sigma_*^{-1}$ and
-$\sigma_*\ll1$). So
-\[
-  |\kappa_i|=q_A^2\Bigl|\sum_j\adj(bA-b'I)_{ij}h_j\Bigr|\ll q_A^2\sum_jN_3\sigma_*^{-1}\frac{N_i}{N_j}\,
-  \sigma_*^{-1}N_j\ll\sigma_*^{-4}N_3N_i\qquad(i=1,2).
-\]
-Therefore $B=\max_i|k_i|/N_i\ll\sigma_*^{-4}N_3$, which is the claim.
+that is, $B\ll\rho^{-2}$.
 \end{proof}
 
 \section{The sieve}\label{sec:sieve}
 
 Let $U\to\infty$ with $U\le(\log n)^{O(1)}$ and $\Delta\le U^{O(1)}$ (we shall take $U=H$, and $\Delta\le T^2\le
-H^2$). Fix small constants $\delta,\eta>0$ and set $y=n^\eta$. A prime $p$ is \emph{tested} if
+H^2$). Fix small constants $\delta,\xi>0$ and set $y=n^\xi$ ($\xi$ is the \emph{sieve exponent}). A prime $p$ is \emph{tested} if
 \[
   U^\delta<p\le y,\qquad p\nmid2\Delta,\qquad Q\ \text{splits into two distinct linear factors modulo}\ p .
 \]
@@ -547,18 +513,18 @@ $p$, as a linear form on $\Z^2$; composed with $P$ it is a linear form on $\Z^r$
 \]
 
 \begin{lemma}[sieve density]\label{lem:Omega}
-$\Omega\gg_{\delta,\eta}\sqrt{\log U/\log n}$.
+$\Omega\gg_{\delta,\xi}\sqrt{\log U/\log n}$.
 \end{lemma}
 
 \begin{proof}
-For $p\nmid2\Delta$, $Q$ splits modulo $p$ if and only if $\chi(p)=1$, where $\chi$ is the real character
-$p\mapsto(-\Delta/p)$, nonprincipal, of modulus $m\le4\Delta\le U^{O(1)}$. So
+For $p\nmid2\Delta$, $Q$ splits modulo $p$ if and only if $\chi(p)=1$, where $\chi$ is the Kronecker
+character $(-4\Delta/\cdot)$, real, nonprincipal, of modulus $m=4\Delta\le U^{O(1)}$. So
 \[
-  -\log\Omega=\sum_{U^\delta<p\le y}\frac{1+\chi(p)}{2p}+O(1)=\tfrac12\log\frac{\eta\log n}{\delta\log U}+
+  -\log\Omega=\sum_{U^\delta<p\le y}\frac{1+\chi(p)}{2p}+O(1)=\tfrac12\log\frac{\xi\log n}{\delta\log U}+
   \tfrac12\sum_{U^\delta<p\le y}\frac{\chi(p)}p+O(1),
 \]
-and we need an upper bound $O(1)$ for the last sum (no lower bound for $L(1,\chi)$ is needed, so Siegel zeros do not
-enter). Let $W=U^{C'}$ with $C'$ so large that $W\ge m^4$ and $W\ge U^\delta$. Up to $W^2$ the sum is at most
+and we need a one-sided bound, $\le O(1)$, for the last sum (no lower bound for $L(1,\chi)$ and no bound on the
+absolute value of the sum is needed, so Siegel zeros do not enter). Let $W=U^{C'}$ with $C'$ so large that $W\ge m^4$ and $W\ge U^\delta$. Up to $W^2$ the sum is at most
 $\sum_{U^\delta<p\le W^2}1/p=\log(2C'/\delta)+o(1)$. With $s=1+1/\log y$, the Euler product gives
 $\log L(s,\chi)=\sum_{p\le y}\chi(p)/p+O(1)$, bounding the smoothing error $\sum_{p\le y}(p^{-1}-p^{-s})\ll1$ and the
 tail $\sum_{p>y}p^{-s}\ll1$ absolutely.
@@ -586,7 +552,7 @@ $\#\{x\in I:x\bmod p\notin F_p\ \forall p\in\mathcal P\}\ll L\prod_{p\in\mathcal
 \item[(b)] (Boxes.) Let $\mathcal B_0\subset\Z^r$ ($r\le3$) be a box with two sides at least $n^{1/16}$, and for each
 tested prime $p$ let $F_p$ be the union of one or two parallel affine hyperplanes modulo $p$, defined by a linear
 form that is nonconstant on those two coordinates; let $\omega_p\in\{1,2\}$ be the number of hyperplanes. Given
-$\eps>0$, if $\eta$ is small enough, the proportion of $x\in\mathcal B_0$ avoiding every $F_p$ is
+$\eps>0$, if $\xi$ is small enough, the proportion of $x\in\mathcal B_0$ avoiding every $F_p$ is
 $(1+O(\eps))\prod_p(1-\omega_p/p)$, the product of the local proportions, for $n$ large. The same holds jointly with one further congruence condition, on the two long
 coordinates, modulo a prime power of size $(\log n)^{O(1)}$ prime to all tested primes, with the local factor of that
 condition added to the product.
@@ -603,63 +569,76 @@ differ in expectation by at most $C^{2(M+i)}/(2(M+i))!$. Multiplying the upper b
 bound for the survival indicator; subtracting, for each group, its gap times the upper bounds of the other groups
 gives a lower bound (telescoping). In the independent model their expectations agree with the product to within a
 relative error that is small for $M$ large. Every monomial is the indicator of a congruence modulo some $m\le
-y^{O(M+1)}=n^{O(\eta(M+1))}$, and for $m\le n^{1/16}$ the proportion of the box satisfying it is the CRT proportion
-up to a relative error $O(m\,n^{-1/16})$ (Lemma~\ref{lem:residues} on the two long sides); a further congruence of
-polylogarithmic modulus costs a polylogarithmic factor in this error. The total of the absolute values of all
-monomial weights is $\ll\prod_p(1+2/p)^{O(1)}\cdot(\log n)^{O(1)}=n^{o(1)}$, so for $\eta$ small (given $M$) the
-errors are negligible.
+y^{4M+4}=n^{\xi(4M+4)}$ (sum $2(M+i)2^{-i}$ over $i$), and for $m\le n^{1/32}$ the proportion of the box satisfying it
+is the CRT proportion up to a relative error $O(m\,n^{-1/16})$, by the two-sided count of Lemma~\ref{lem:residues} on
+the two long sides with the other coordinate fixed; with a further congruence of modulus $h'$ prime to $m$ the same
+count modulo $mh'$ gives relative error $O(mh'n^{-1/16})$. The total of the absolute values of all
+monomial weights, each weighted by its independent probability, is $\ll(\log\log n)\prod_p(1+2/p)=n^{o(1)}$, so
+for $\xi(4M+4)<1/32$ the errors are negligible. The same upper truncation in one variable, with $M$ fixed and then $A$
+large, also proves (a) directly.
 \end{proof}
 
 \section{Averaging over pins}\label{sec:pins-average}
 
 \begin{lemma}[pin averaging]\label{lem:pinavg}
-Let the box $\mathcal B_0\subset\Z^r$ contain a set $\mathcal Z$ of pins and a set $\mathcal X$ of targets. For a pin
-$z$ and target $x$ say that $x$ \emph{survives} $z$ if $\ell_p(x-z)\not\equiv0\pmod p$ for every tested $p$ (or an
-affine variant $\ell_p(q'x-z')\not\equiv0$ with $q'$ prime to the tested primes). Suppose one of:
-\begin{enumerate}
-\item[(i)] $\mathcal Z$ and $\mathcal X$ each contain a fixed positive proportion of $\mathcal B_0$, and $\mathcal B_0$
-has two sides at least $n^{1/16}$;
-\item[(ii)] $r=2$, $\mathcal B_0$ is a square of side $\asymp U^{O(1)}\sqrt n$, $|\mathcal Z|\gg U^{-C_1}|\mathcal
-B_0|$, and $\mathcal X$ is a fixed positive proportion of a square of side $\asymp\sqrt n$.
-\end{enumerate}
-Let $\mathcal B$ be the box of the targets ($\mathcal B_0$ in case (i), the square in case (ii)). Then for every
-fixed $\eps>0$ and $n$ large, $f(x)=\Pr_{z\in\mathcal Z}(x\text{ survives }z)$ satisfies $\mathbb E_{x\in\mathcal
-B}(f(x)-\Omega)^2\le\eps\Omega^2$. Consequently, for every subset $\mathcal X'\subset\mathcal X$ with $|\mathcal X'|
-\ge\theta|\mathcal B|$, $\theta>0$ fixed, the pairs $(z,x)\in\mathcal Z\times\mathcal X'$ with $x$ surviving $z$
-number at least $\frac12\Omega|\mathcal Z||\mathcal X'|$.
+Let $\mathcal B_0\subset\Z^r$ be a box of pins and $\mathcal B\subset\Z^r$ a box of targets, each with two sides of
+length at least $n^{1/16}$, and suppose every tested form $\ell_p$ is nonconstant modulo $p$ on those two coordinates
+of each box. Let $\mathcal Z\subset\mathcal B_0$ with $|\mathcal Z|\ge U^{-C_1}|\mathcal B_0|$, and let $q'\ge1$ be an
+integer prime to all tested primes. Put
+\[
+  f(x)=\Pr_{z\in\mathcal Z}\bigl(\ell_p(q'x-z)\not\equiv0\ (\mathrm{mod}\ p)\ \text{for every tested }p\bigr),
+  \qquad x\in\mathcal B .
+\]
+Given $\theta>0$, fix a tolerance $0<e<\theta/16$; then, if the sieve exponent $\xi$ is small enough (in terms of
+$e$) and $n$ is large,
+\[
+  \mathbb E_{x\in\mathcal B}(f(x)-\Omega)^2\le(3e+o(1))\Omega^2 ,
+\]
+and every $\mathcal X'\subset\mathcal B$ with $|\mathcal X'|\ge\theta|\mathcal B|$ has $\mathbb E_{x\in\mathcal
+X'}f(x)\ge\Omega/2$.
 \end{lemma}
 
-\begin{proof}
-$\mathbb E_{x\in\mathcal B}f(x)=(1+o(1))\Omega$ by Lemma~\ref{lem:sieverule}(b) for each pin. Next,
-$f(x)^2=\Pr_{z,z'}(x$ survives $z$ and $z')$, and for fixed $z,z'$ the two conditions at $p$ forbid one or two
-classes; with $I_p(z,z')=1$ if $\ell_p(z)\equiv\ell_p(z')$, the local factor is $1-(2-I_p)/p\le(1-1/p)^2
-\exp(2I_p/p)$. By Lemma~\ref{lem:sieverule}(b), $\mathbb E_xf^2\le(1+\eps)\Omega^2\,\mathbb E_{z,z'}\exp(2\sum_p
-I_p/p)$, and it suffices to show that the last mean is $1+o(1)$; then $\mathbb E(f-\Omega)^2\le\eps'\Omega^2$, and
-by Cauchy--Schwarz the mean of $f$ over $\mathcal X'$ is at least $\Omega-(\eps'\Omega^2/\theta)^{1/2}\ge\Omega/2$
-for $\eps'$ small.
+In Section~\ref{sec:Hbounded} both boxes are the parameter box, the pins are the lifted piece and $q'=1$. In
+Section~\ref{sec:pins} the pins are numerators, in a square of side $\asymp U\sqrt n$, and $q'$ is their common
+denominator. The order of the choices matters: Lemma~\ref{lem:sieverule}(b) gives relative error $e$ only once $\xi$
+is small in terms of $e$. The proof of the moment bound below is the one of the report \cite{Astra}; it needs no bound
+on the norm of a difference of pins.
 
-If $I_p=1$ then $p\mid\ell_p(z-z')$, so $p\mid Q(P(z-z'))$, an integer of size $n^{O(1)}$. Pairs with $P(z-z')=0$
-are a proportion $O(1/|\mathcal Z|)$ (bounded fibres) and contribute at most $\exp(2s\sum_{p\le y}1/p)\ll(\log
-n)^{2s}=n^{o(1)}$ each, with $s$ as below. For the others, the product of the coinciding primes is at most $n^{O(1)}$; as $\eta<1/100$, we can split them
-greedily into $J=O(1)$ groups, each of product at most $n^{1/40}$. In case (i) put $s=1$; in case (ii) use
-H\"older with $s=(\log U)^2$: $\mathbb E_{\mathcal Z^2}\exp(2\sum I_p/p)\le(\mathbb E_{\mathcal B_0^2}\exp(2s\sum
-I_p/p))^{1/s}\cdot(|\mathcal B_0|/|\mathcal Z|)^{2/s}$, and the last factor is $U^{O(1/s)}=1+o(1)$. In both cases,
-$\exp(2s\sum I_p/p)$ is at most the largest of the $J$ group terms raised to the power $J$, so at most
-$\sum_g\prod_{p\in g}(1+(e^{2Js/p}-1))$, and expanding, at most $1$ plus the sum over squarefree $m\le n^{1/40}$,
-$m>1$, composed of tested primes all of which coincide, of $\prod_{p\mid m}(4Js/p)$. For a fixed $m$, coincidence at
-all $p\mid m$ is a congruence modulo $m$ on $z-z'$, of probability at most $2/m$ on the full box (the long sides
-exceed $m$). The mean excess is therefore at most
+\begin{proof}
+All sums and products are over tested primes. For each pin $z$ the tests forbid one hyperplane per prime, and for two
+pins $z,z'$ they forbid $2-I_p$ hyperplanes, where $I_p=I_p(z,z')=1$ if $\ell_p(z)\equiv\ell_p(z')\pmod p$ and $0$
+otherwise. Since $1-(2-I_p)/p\le(1-1/p)^2\exp(2I_p/p)$, Lemma~\ref{lem:sieverule}(b) with relative error $e$ gives
 \[
-  2J\sum_{m>1}\prod_{p\mid m}\frac{4Js}{p^2}\le 2J\Bigl(\prod_{p>U^\delta}\Bigl(1+\frac{4Js}{p^2}\Bigr)-1\Bigr)
-  \ll\frac{s}{U^\delta}=o(1).
+  \mathbb E_{\mathcal B}f\ge(1-e)\Omega,\qquad
+  \mathbb E_{\mathcal B}f^2\le(1+e)\Omega^2\,\mathbb E_{(z,z')\in\mathcal Z^2}\exp\Bigl(2\sum_pI_p/p\Bigr).
 \]
-In case (i) the means over $\mathcal Z^2$ are at most the means over the box divided by the squared proportion of
-$\mathcal Z$, which is enough because only the excess over $1$ is divided.
+We show that the last mean is $1+o(1)$. Put $s=(\log U)^2$, $D=n^{1/40}$ and $a_p=\exp(2s/p)-1\le4s/p$ (for large
+$n$, as $p>U^\delta$). Then $\exp(2s\sum_pI_p/p)=\prod_p(1+a_pI_p)=\sum_da_dI_d$ over squarefree products $d$ of
+tested primes, with $a_d=\prod_{p\mid d}a_p$ and $I_d=\prod_{p\mid d}I_p$. Take the mean over the full box $\mathcal
+B_0^2$. For $d\le D$, $I_d=1$ is a congruence modulo $d$ on $z$ for fixed $z'$, onto on the two long coordinates,
+so $\mathbb EI_d\le4/d$ by Lemma~\ref{lem:residues}. The terms with $1<d\le D$ contribute at most
+\[
+  4\Bigl(\prod_p\bigl(1+4s/p^2\bigr)-1\Bigr)\ll s/U^\delta=o(1).
+\]
+Let $\xi<1/80$. Each $d>D$ has a divisor $b$ with $\sqrt D<b\le D$ (multiply its primes until the product first
+exceeds $\sqrt D$; each prime is at most $n^\xi\le\sqrt D$). Since $I_d\le I_b$ and $a_d=a_ba_{d/b}$, the terms with
+$d>D$ contribute at most
+\[
+  \prod_p(1+a_p)\sum_{\sqrt D<b\le D}\frac{4a_b}b\le4D^{-1/4}\prod_p(1+a_p)\prod_p\bigl(1+4s/p^{3/2}\bigr)=o(1),
+\]
+because both products are $\exp(O(s\log\log n))=n^{o(1)}$. So $\mathbb E_{\mathcal B_0^2}\exp(2s\sum_pI_p/p)=1+o(1)$,
+and by H\"older
+\[
+  \mathbb E_{\mathcal Z^2}\exp\Bigl(2\sum_pI_p/p\Bigr)\le\Bigl(\frac{|\mathcal B_0|}{|\mathcal Z|}\Bigr)^{2/s}
+  \Bigl(\mathbb E_{\mathcal B_0^2}\exp\Bigl(2s\sum_pI_p/p\Bigr)\Bigr)^{1/s}\le U^{2C_1/s}(1+o(1))=1+o(1).
+\]
+Expanding the square, $\mathbb E(f-\Omega)^2\le\Omega^2((1+e)(1+o(1))-2(1-e)+1)=(3e+o(1))\Omega^2$. By
+Cauchy--Schwarz the mean of $|f-\Omega|$ over $\mathcal X'$ is at most $\Omega\sqrt{(3e+o(1))/\theta}<\Omega/2$.
 \end{proof}
 
 \section{The sieve kills the rotation graphs}\label{sec:lemma5}
 
-In this section and the next we take $U=H$ and assume $H\to\infty$ and $B\to\infty$. For a rotation $R$ we sieve the
+In this section we take $U=H$ and assume $H\to\infty$ and $B\to\infty$. For a rotation $R$ we sieve the
 inputs of its graph: a point $(u,v)\in\Gamma_R$ is \emph{sifted} if $\ell_p(u)\not\equiv0\pmod p$ for every tested
 $p$, where now each $\ell_p$ is a linear form on $\Z^3$ that is nonconstant modulo $p$ on the first two coordinates
 (this is how the forms are chosen in Section~\ref{sec:Hbounded}).
@@ -673,17 +652,18 @@ points of $\Gamma_R$ are sifted. More precisely the number is $O(\rho V\Omega\ex
 $\rho\ge n^{-1/1000}$.
 \end{lemma}
 
-The statement in \cite{CG} is the first bound; our audit \cite{REV} said the proof gives $O(\rho V\Omega)$. That was
-too strong: the proof gives the second bound, with a factor $\rho^{-o(1)}$, which implies the first.
+The statement in \cite{CG} is the first bound. The proof gives the second, with a factor $\rho^{-o(1)}$, which
+implies the first (an earlier remark in \cite{REV} that it gives $O(\rho V\Omega)$ was too strong).
 
 \begin{proof}
 If $\rho<n^{-1/1000}$, the trivial bound $\rho V$ is at most $V\Omega n^{-1/2000}$ by Lemma~\ref{lem:Omega}. Assume
 $\rho\ge n^{-1/1000}$. Let $E$ be the real span of $\Gamma_R$ and apply Lemma~\ref{lem:mink} to the lattice
 $\{(u,v):Pv=RPu\}\cap E$ and the body $\mathcal B^2\cap E$, of dimension $j\le4$. With successive-minimum vectors
 $g_1,\dots,g_j$ and $L_i=\max(1,\lambda_i^{-1})$, ordered $L_1\ge\dots\ge L_j$, the points of $\Gamma_R$ lie in
-$O(1)$ translates of the progression $\{\sum_ix_ig_i:|x_i|\le O(L_i)\}$, with $\prod_iL_i\asymp\rho V$ (the minimum
-vectors span a sublattice of bounded index, and coefficients are bounded by Cramer's rule as in
-Lemma~\ref{lem:mink}). Enlarging the $L_i$ by constant factors absorbs roundings. Projection to the input $u$ has
+$O(1)$ translates of the progression $\{\sum_ix_ig_i:|x_i|\le O(L_i)\}$, with $\prod_iL_i\ll\rho V$
+(Lemma~\ref{lem:mink}(b): the minimum vectors span a sublattice of index at most $j!$ with bounded coefficients; and
+the sums $\sum m_ig_i$ with integers $|m_i|\le1/(j\lambda_i)$ are distinct lattice points of the body, which bounds
+the product). Enlarging the $L_i$ by constant factors absorbs roundings. Projection to the input $u$ has
 bounded fibres.
 
 \emph{Assigning primes.} For a tested $p$, call $p$ \emph{assigned} to $i$ if $i$ is the first index with
@@ -708,8 +688,8 @@ $N_1,N_2\gg n^{1/16}\ge q$) and bounded fibres, each choice gives $O(V/q)$ point
   q\le C_2t^{4A}/\rho .
 \]
 Now multiply the missed primes up to $t$ in increasing order. If the full product exceeded $C_2t^{4A}/\rho$, the first
-partial product exceeding it would be at most $C_2t^{4A+1}/\rho\le C_2n^{(4A+1)\eta+1/1000}\le n^{1/32}$ (we choose
-$\eta$ with $(4A+1)\eta+1/1000<1/32$), a contradiction. Hence $\theta(t):=\sum_{p\le t\ \text{missed}}\log p\le4A\log
+partial product exceeding it would be at most $C_2t^{4A+1}/\rho\le C_2n^{(4A+1)\xi+1/1000}\le n^{1/32}$ (we choose
+$\xi$ with $(4A+1)\xi+1/1000<1/32$), a contradiction. Hence $\theta(t):=\sum_{p\le t\ \text{missed}}\log p\le4A\log
 t+\log(C_2/\rho)$ for all $t\le y$, and by partial summation
 \[
   \sum_{p\ \text{missed}}\frac1p=\int_{U^\delta}^{y}\frac{d\theta(t)}{t\log t}\ \ll\ \int_{U^\delta}^\infty
@@ -719,66 +699,24 @@ This gives the second bound. Since $U\to\infty$, the factor $\exp(O((A+\log(1/\r
 $O(\rho^{-1/2})$ for large $n$, which gives the first.
 \end{proof}
 
-\section{Boundary slices}\label{sec:boundary}
-
-This section proves the step that \cite[Section 10]{CG} calls ``boundary slices''.
 
 \begin{proposition}\label{prop:rotations}
 Assume $H\to\infty$ and $B\ge H^{1/2}$. Then for every rotation $R\ne\pm I$, the number of sifted points of
-$\Gamma_R$ with $u_3\ne0$ is $O(V\Omega H^{-c_1})$, with $c_1=1/400$.
+$\Gamma_R$ with $u_3\ne0$ is $O(V\Omega H^{-c_1})$, with $c_1=1/8$.
 \end{proposition}
 
 \begin{proof}
-\emph{Long third side, $N_3\ge B^{1/100}$.} By Lemma~\ref{lem:rotlong}, $\rho\ll B^{-1/100}$ (this counts all graph
-points, including those with $u_3=0$), and Lemma~\ref{lem:five} gives $O(V\Omega(B^{-1/200}+n^{-c_0}))$. As
-$B\ge H^{1/2}$ and $H\le(\log n)^2$, this is $O(V\Omega H^{-1/400})$.
-
-\emph{Short third side, $N_3<B^{1/100}$.} We sieve each slice separately. Fix $b\ne0$ and $b'$ with
-$|b|,|b'|\le cN_3$; there are $O(N_3^2)$ such slices. Suppose $\Gamma_R(b,b')$ is not empty, so
-Lemma~\ref{lem:rotshort} applies:
-\begin{equation}\label{eq:sigmastar}
-  \sigma_*\ll(N_3/B)^{1/4}+1/N_2 .
-\end{equation}
-On the slice the test at $p$ reads $\ell_p(u)=\ell_p'(u')+\gamma_pb\not\equiv0$, where $\ell_p'$, the restriction
-of $\ell_p$ to the first two coordinates, is nonzero modulo $p$. Choose $(u_0',v_0')$ in the slice; its points are
-$(u_0'+x,\ v_0'+Ax)$ with $x\in\Lambda_A\cap K_A$, so we must count $x\in\Lambda_A\cap K_A$ with
-\[
-  \ell_p'(x)\not\equiv c_p\pmod p\quad\text{for every tested }p,\qquad c_p=-\ell_p'(u_0')-\gamma_pb .
-\]
-This is the situation of Lemma~\ref{lem:five} in dimension two, with affine tests, $N_1N_2$ in place of $V$ and
-$\sigma_*$ in place of $\rho$; we repeat the argument. If $\sigma_*<n^{-1/1000}$, the slice has at most
-$\sigma_*N_1N_2\le N_1N_2\Omega n^{-1/2000}$ points. Otherwise the points $x$ span (if they lie on a line, $\sigma_*
-\ll1/N_2<n^{-1/1000}$), and by Lemma~\ref{lem:mink} in rank two, with a basis $e_1,e_2$ of $\Lambda_A$ attaining the
-successive minima of $K_A$, they lie in $\{x_1e_1+x_2e_2:|x_i|\le L_i\}$ with $L_1\ge L_2\ge1$ and $L_1L_2\asymp
-\sigma_*N_1N_2$. Assign a tested $p$ to the first $i$ with $\ell_p'(e_i)\not\equiv0$ and $L_i\ge p^A$, and call it
-missed otherwise. Sieving $x_1$ for fixed $x_2$, then $x_2$, by Lemma~\ref{lem:sieverule}(a) (each test forbids one
-class of $x_i$),
-\[
-  \#\{\text{sifted points of the slice}\}\ \ll\ \sigma_*N_1N_2\,\Omega\prod_{p\ \text{missed}}(1-1/p)^{-1}.
-\]
-For the missed primes, let $q\le n^{1/32}$ be a product of missed primes at most $t$. Freezing the coefficients with
-$L_i<t^A$ ($O(t^{2A})$ choices), the remaining points have $\ell_p'(u_0'+x)$ fixed modulo every $p\mid q$, so they
-lie in one class of the onto map $u'\mapsto(\ell'_p(u'))_{p\mid q}$ on the box $\mathcal B'$; by
-Lemma~\ref{lem:residues} there are $O(N_1N_2/q)$ of them. Hence $\sigma_*N_1N_2\ll t^{2A}N_1N_2/q$, i.e. $q\ll t^{2A}/
-\sigma_*$, and the greedy argument and partial summation of Lemma~\ref{lem:five} give $\sum_{\rm missed}1/p\ll(A+
-\log(1/\sigma_*))/U^\delta$. So, for large $n$, each slice has
-\[
-  O\bigl(N_1N_2\,\Omega\,(\sigma_*^{1/2}+n^{-c_0})\bigr)
-\]
-sifted points. Summing over the $O(N_3^2)$ slices with $b\ne0$ and using \eqref{eq:sigmastar} and $V=N_1N_2N_3$,
-\[
-  O\bigl(V\Omega N_3\bigl((N_3/B)^{1/8}+N_2^{-1/2}+n^{-c_0}\bigr)\bigr).
-\]
-With $N_3<B^{1/100}$, $N_2\gg n^{1/16}$ and $B\le(\log n)^2$, this is $O(V\Omega(B^{1/100+1/800-1/8}+n^{-c_0/2}))=
-O(V\Omega B^{-1/10})=O(V\Omega H^{-1/20})$.
+If $\Gamma_R$ has no point with $u_3\ne0$ the number is zero. Otherwise Lemma~\ref{lem:graph} and
+Lemma~\ref{lem:longsides} give $\rho\ll B^{-1/2}+N_2^{-1}\ll B^{-1/2}$, and Lemma~\ref{lem:five} bounds the sifted
+points of the whole graph by $O(V\Omega(B^{-1/4}+n^{-c_0}))=O(V\Omega H^{-1/8})$, as $B\ge H^{1/2}$ and
+$H\le(\log n)^2$.
 \end{proof}
 
 \begin{remark}
-The slices are needed because when $N_3$ is short the graph can be large: with $N_3$ bounded, $\rho$ may be of order
-$1$ (a rotation of the plane of the first two steps), and Lemma~\ref{lem:rotlong} says nothing. The slice with
-$u_3=b\ne0$ is an affine copy of the homogeneous graph $\Lambda_A\cap K_A$, shifted by $h=(bA-b'I)w$, and the shift
-is what produces the kernel vector $\kappa$ in Lemma~\ref{lem:rotshort}. The slices with $u_3=0$ are not controlled
-(there $h=-b'w$ carries no information), which is why the application below only uses targets with $u_3\ne0$.
+\cite[Section 10]{CG} treats a short third side by ``boundary slices'', and the first version of this note proved
+that step in full (slice by slice, with a kernel vector built from the shift of each slice). Lemma~\ref{lem:graph}
+makes it unnecessary. The exclusion of $u_3=0$ is still needed: a rotation of the plane of the first two steps can
+have a graph of order $N_1N_2$ inside $u_3=v_3=0$, and Lemma~\ref{lem:graph} does not apply to it.
 \end{remark}
 
 \section{The shape is bounded}\label{sec:Hbounded}
@@ -794,12 +732,13 @@ Suppose $H\to\infty$; take $U=H$ in Section~\ref{sec:sieve}.
 independent modulo $p$. If $\lambda\circ P$ and $\lambda'\circ P$ both vanished on $e_1,e_2$ modulo $p$, then
 $\lambda(P_i)\equiv\lambda'(P_i)\equiv0$ for $i=1,2$, so $P_1\equiv P_2\equiv0\pmod p$, and $P$ modulo $p$ would have
 image $\mathbb F_pP_3$, not onto. So we can choose $\ell_p\in\{\lambda,\lambda'\}$ with $\ell_p\circ P$ nonconstant
-on the first two coordinates. (For $r=2$ any factor works.)
+on the first two coordinates, which are long by Lemma~\ref{lem:longsides}. (For $r=2$ any factor works.)
 
-\emph{Pins and targets.} Translate so that the lifted piece lies in the box, and apply Lemma~\ref{lem:pinavg}(i) with
-pins and targets the lifted points of $Y$. We obtain $\gg V^2\Omega$ ordered pairs $(z,x)$ of lifted points of $Y$
-with $u=x-z$ surviving, i.e. $\ell_p(u)\not\equiv0$ for every tested $p$. We impose three more conditions, each
-discarding a small proportion of these pairs.
+\emph{Pins and targets.} Translate so that the lifted piece lies in the box, and apply Lemma~\ref{lem:pinavg} with
+both boxes the parameter box, $q'=1$, and pins and targets the lifted points of $Y$ (so $\theta$ is the proportion of
+the box they fill, and the tolerance $e$ and then $\xi$ are chosen accordingly). We obtain $\gg V^2\Omega$ ordered pairs $(z,x)$ of lifted points of $Y$
+with $u=x-z$ surviving, i.e. $\ell_p(u)\not\equiv0$ for every tested $p$. We impose three more conditions. The pairs they discard are counted over the full
+parameter boxes, where upper bounds are available, and are a small multiple of $V^2\Omega$.
 \begin{enumerate}
 \item[(1)] $u_3\ne0$ (for $r=3$). The pairs with $u_3=0$ have, for each pin, targets in one slice, a proportion
 $O(1/N_3)$ of the box; by Lemma~\ref{lem:sieverule}(b) on the first two coordinates, they are $O(V^2\Omega/N_3)$.
@@ -808,7 +747,7 @@ the direction of $P_i$: the projection of $Pu$ is $\pi(u)=\sum_j\beta_ju_j$ with
 \sqrt{HV}$. For fixed $u_j$ ($j\ne i$), the set where $|\pi(u)|\le C\eps\sqrt{HV}$ is an interval of $u_i$ of
 relative length $O(\eps)$. Partition the box into $\eps^{-r}$ cells of relative side $\eps$. On each cell $\pi$ varies
 by $O(\eps\sqrt{HV})$, so the cells meeting $\{|\pi|\le\eps\sqrt{HV}\}$ lie in $\{|\pi|\le C\eps\sqrt{HV}\}$ and form
-a proportion $O(\eps)$ of the cells. Each cell has two sides $\gg\eps n^{1/16}$, so Lemma~\ref{lem:sieverule}(b)
+a proportion $O(\eps)$ of the cells. Each cell has two sides $\gg\eps n^{1/5}$, so Lemma~\ref{lem:sieverule}(b)
 applies to it and these cells contain $O(\eps V\Omega)$ survivors per pin. Outside them $Q(Pu)\gg\pi(u)^2\ge\eps^2HV$.
 \item[(3)] Small primes, below.
 \end{enumerate}
@@ -832,11 +771,11 @@ surviving pairs, with a factor $O(\Omega)$. Summing $\log p$ times the mean valu
 \]
 and Markov's inequality at the level $\kappa\log H$ discards a proportion $O(\delta/\kappa)+o(1)$ (the truncation
 only matters above the level). The implied constants do not grow as $\delta$ decreases, since the sieve rule gives
-relative errors; so we fix $\kappa$, then $\delta$ small, then $\eta$ small.
+relative errors; so we fix $\kappa<1/24$, then $\delta$ small in terms of $\kappa$, then the sieve exponent $\xi$.
 
 \emph{Allocations.} For each split prime $p>y$ dividing $N$, $Q$ factors over $\Z_p$ as $\lambda\lambda'$ and we record
-the pair $(v_p(\lambda(Pu)),v_p(\lambda'(Pu)))$. As $N\le n^{O(1)}$, there are $O_\eta(1)$ primes $p>n^\eta$ dividing
-$N$ with valuations $O_\eta(1)$, so $O_\eta(1)$ \emph{allocations} in total. Now let $v=Pu$ and $w=Pu'$ be two
+the pair $(v_p(\lambda(Pu)),v_p(\lambda'(Pu)))$. As $N\le n^{O(1)}$, there are $O_\xi(1)$ primes $p>n^\xi$ dividing
+$N$ with valuations $O_\xi(1)$, so $O_\xi(1)$ \emph{allocations} in total. Now let $v=Pu$ and $w=Pu'$ be two
 retained vectors for the same pin, with $Q(v)=Q(w)=N$ and the same allocation, and let $s=(v\wedge w)/N$. We claim the
 reduced denominator of $s$ divides $N_{\rm bad}(v)\le H^\kappa$. Indeed, at an inert prime $p\nmid2\Delta$,
 $v=p^ev_0$ with $p\nmid Q(v_0)$, so $v_p(N)=2e$ and $p^{2e}\mid v\wedge w$ (the same $e$ for $w$). At a tested prime,
@@ -856,11 +795,11 @@ and $w=\pm v$.
 \emph{Case $B\ge H^{1/2}$.} For each of the $O(H^{3\kappa})$ rotations $R\ne\pm I$, a retained pair $(z,x)$ whose
 $u=x-z$ has a partner $u'$ with $Pu'=RPu$ gives a sifted point $(u,u')$ of $\Gamma_R$ with $u_3\ne0$; by
 Proposition~\ref{prop:rotations} there are $O(V\Omega H^{-c_1})$ such $u$, each coming from at most $V$ pairs. With
-$3\kappa<c_1$ we delete all these pairs at a cost $o(V^2\Omega)$.
+$3\kappa<c_1=1/8$ we delete all these pairs at a cost $o(V^2\Omega)$.
 
 \emph{Conclusion.} In both cases a positive proportion of the $\gg V^2\Omega$ pairs remain, so some pin $z$ keeps
 $\gg V\Omega$ targets, any two of which with the same distance from $z$ and the same allocation satisfy $w=\pm v$. By
-bounded fibres, $z$ has $\gg V\Omega/O_\eta(1)$ distinct distances to $X$, and by Lemma~\ref{lem:Omega}
+bounded fibres, $z$ has $\gg V\Omega/O_\xi(1)$ distinct distances to $X$, and by Lemma~\ref{lem:Omega}
 \[
   \frac{Cn}{\sqrt{\log n}}\ \ge\ D(X)\ \gg\ V\Omega\ \gg\ n\sqrt{\frac{\log H}{\log n}},
 \]
@@ -868,15 +807,16 @@ which is false as $H\to\infty$.
 \end{proof}
 
 \paragraph{What bounded $H$ gives.} By Lemma~\ref{lem:zonotope}(b) and Lemma~\ref{lem:T}, $B$, $T$ and $\Delta$ are
-bounded, and $a\le T$, $c\le T$, so $G$ belongs to a finite list depending only on $C,K_0,\alpha$. Also $1\le L/M\le
-T$ and $LM\asymp BV\asymp n$, so $L,M\asymp\sqrt n$, and the piece is (after translation) a positive proportion of the
-integer points of a box of side $\asymp\sqrt n$, the \emph{core}. All of $X$ lies in $x_0+\Q^2$. This proves (i), with
-the field $\Q(\sqrt{-\Delta})$ (see the end of Section~\ref{sec:pins}).
+bounded, and $a\le T$, $c\le TL/M\le T^2$, so $G$ belongs to a finite list depending only on $C,K_0,\alpha$. Also
+$1\le L/M\le T$ and $LM\asymp BV\asymp n$, so $L,M\asymp\sqrt n$, and the piece is (after subtracting the origin of the
+progression) a positive proportion of the integer points of a box of side $\asymp\sqrt n$, the \emph{core}. All of $X$
+lies in $x_0+\Q^2$. This proves (i), with the field $\Q(\sqrt{-\Delta})$ (see the end of Section~\ref{sec:pins}).
 
 \section{Denominators of the remaining points}\label{sec:pins}
 
-Write $R_0=\sqrt n$ and put the core in $|z|\le R_0$ (coordinate norm, $G$ fixed). For $z\in X$ write $z=a/q$ with
-$q\ge1$ least, so $\gcd(a_1,a_2,q)=1$, and $h(z)=\max(1,|z|/R_0)$.
+Write $R_0=\sqrt n$; the core consists of integer points with $|x|\le C_*R_0$ (coordinate norm; $G$ is fixed and
+$C_*\ge1$ is a constant). For $z\in X$ write $z=a/q$ with $q\ge1$ least, so $\gcd(a_1,a_2,q)=1$, and
+$h(z)=\max(1,|z|/R_0)$.
 
 \begin{lemma}[first pin estimate]\label{lem:firstpin}
 Every $z\in X$ has $q\,h(z)\ll\sqrt{\log n}$.
@@ -891,10 +831,11 @@ $x-y=mu$ with $u$ primitive, $|u|\asymp D$ dyadic, $1\le D\ll R_0$. Then $2u^tGz
 \]
 The first condition defines a sublattice of index at least $q/(2\Delta)$ (since $\adj(G)Ga=\Delta a$ and
 $\gcd(a_1,a_2,q)=1$, the coefficients $2Ga$ have a common factor with $q$ dividing $2\Delta$), and when $h>1$ the
-second confines $u$ to a strip of relative width $O(1/h)$. So there are $O(1+D^2/(qh))$ possible $u$. For each, $m$
-has $O(R_0/D)$ values and $x+y$ lies on the line $u^tGw=2u^tGz$, whose integer points are spaced by a primitive
-vector proportional to $JGu$, of length $\gg D$; so $O(R_0/D)$ values. Hence
-$n\sqrt{\log n}\ll\sum_D(1+D^2/(qh))(R_0/D)^2\ll n+n\log n/(qh)$.
+second confines $u$ to a strip of relative width $O(1/h)$. If the admissible $u$ span the plane,
+Lemma~\ref{lem:mink}(c) gives $O(D^2/(qh))$ of them; otherwise they lie on a line and, being primitive, are at most
+$2$. So there are $O(1+D^2/(qh))$ possible $u$. For each, $m$ has $O(R_0/D)$ values and $x+y$ lies on the line
+$u^tGw=2u^tGz$, whose integer points are spaced by a primitive vector proportional to $JGu$, of length $\gg D$; so
+$O(R_0/D)$ values. Hence $n\sqrt{\log n}\ll\sum_D(1+D^2/(qh))(R_0/D)^2\ll n+n\log n/(qh)$.
 \end{proof}
 
 \begin{lemma}[tail]\label{lem:tail}
@@ -903,77 +844,125 @@ For dyadic $U$ larger than a constant, fewer than $n/U^2$ points $z\in X$ have $
 
 \begin{proof}
 Suppose not, along a sequence $U\to\infty$ (polylogarithmic by Lemma~\ref{lem:firstpin}). Pigeonholing on $q\le2U$,
-$\gg n/U^3$ such pins share one denominator $q$, and their numerators $a=qz$ lie in a square of side $O(UR_0)$: this
-is case (ii) of Lemma~\ref{lem:pinavg}. We sieve $v=qx-a$ over core targets $x$, testing $\ell_p(v)\not\equiv0$ at the
-tested primes $p\nmid q$ (an affine test in $x$, since $q$ is invertible modulo $p$); a coincidence of two pins at $p$
-implies $p\mid Q(a-a')$. With the slab argument of (2) and the small-prime discard of (3) in
-Proposition~\ref{prop:Hbounded} (for $p\nmid q$: $p\le U^\delta$ and $p\mid2\Delta$; for $p\mid q$ with $e=v_p(q)\le
-v_p(2\Delta)$, which are finitely many primes, conditioning on a residue class raises the mean valuation by at most the
-fixed factor $p^{2e}$), some pin keeps $\gg n\Omega$ targets with $N=Q(v)\asymp U^2n$ and $N_{\rm bad}\le U^\kappa$.
+$\gg n/U^3$ such points share one denominator $q$, and their (distinct) numerators $a=qz$ lie in a square of side
+$O(UR_0)$, of which they are a proportion $\gg U^{-5}$. We use them as pins in Lemma~\ref{lem:pinavg}, with the core
+as targets and $q'=q$: the tested primes are now those of Section~\ref{sec:sieve} that do not divide $q$ (leaving
+out the at most $O(1/\delta)$ primes $p>U^\delta$ dividing $q$ changes $\log\Omega$ by $O(U^{-\delta})$), and we
+test $\ell_p(v)\not\equiv0$ for $v=qx-a$.
 
-Let $p\mid q$ with $e=v_p(q)>v_p(2\Delta)$, and let $w=qy-a$ be a second target with $Q(w)=N$. Then $v\equiv w\equiv
--a\pmod{p^e}$, $v$ is primitive at $p$, and $v+w\equiv-2a$ has content valuation $v_p(2)$. Since $Q(v)=Q(w)$, $w-v$
-is $G$-perpendicular to $v+w\ne0$, so $w-v=t\,JG(v+w)$ with $t\in\Q$; applying $\adj(G)J^{-1}$ gives
-$\adj(G)J^{-1}(w-v)=t\Delta(v+w)$, hence $v_p(t)\ge e-v_p(2\Delta)>0$. A direct computation gives
+\emph{Size of the norm.} We may require $N=Q(v)\asymp U^2n$. If $q<U/(2C_*)$ then $h>2C_*$, $|a|=qhR_0\ge UR_0$ and
+$|qx-a|\ge UR_0/2$ on the whole core. Otherwise $q\asymp U$, and $|qx-a|\le\eps UR_0$ confines $x$ to a square of side
+$O(\eps R_0)$ around $z$, which meets a proportion $O(\eps)$ of the cells of the core; the cell argument of (2) in
+Proposition~\ref{prop:Hbounded} discards them.
+
+\emph{Bad part of the norm.} Let $e_p=v_p(q)$ and
+\[
+  \mathcal S=\{p\text{ prime}:\ p\mid q,\ e_p>v_p(2\Delta)\},\qquad
+  N_{\rm bad}=\prod_{\substack{p\notin\mathcal S\\ p\le U^\delta\text{ or }p\mid2\Delta}}p^{v_p(N)} .
+\]
+The primes of $\mathcal S$ must be left out of $N_{\rm bad}$: a high power of a small split prime dividing $q$ can
+divide every target norm. (For $Q=X^2+Y^2$, $q=5^e$ and $a=(r,1)$ with $r^2\equiv-1\pmod{5^e}$, $q$ divides $Q(qx-a)$
+for every integral $x$.) Those primes are used below instead, in the numerator of $s$. For the primes in $N_{\rm bad}$
+the discard of (3) in Proposition~\ref{prop:Hbounded} applies: for $p\nmid q$, $Q(qx-a)$ is a primitive quadratic
+polynomial in $x$ up to content dividing $2$; for $p\mid q$ with $e_p\le v_p(2\Delta)$, which are finitely many
+primes, the polynomial is $Q$ restricted to the class $-a$ modulo $p^{e_p}$, and conditioning on a residue class
+raises the mean truncated valuation by at most the fixed factor $p^{2e_p}$. So some pin keeps $\gg n\Omega$ targets
+with $N\asymp U^2n$ and $N_{\rm bad}\le U^\kappa$.
+
+\emph{Gain at the primes of $\mathcal S$.} Let $p\in\mathcal S$, $e=e_p$, and let $w=qy-a$ be a second retained
+target with $Q(w)=N$. Then $v\equiv w\equiv-a\pmod{p^e}$, $a$ is primitive at $p$, and $v+w\equiv-2a$ has content
+valuation $v_p(2)$ (as $e>v_p(2)$); in particular $v+w\ne0$. Since $Q(v)=Q(w)$, $w-v$ is $G$-perpendicular to $v+w$,
+so $w-v=t\,JG(v+w)$ with $t\in\Q$; applying $\adj(G)J^{-1}$ gives $\adj(G)J^{-1}(w-v)=t\Delta(v+w)$, hence
+$v_p(t)\ge e-v_p(2\Delta)>0$. A direct computation ($v=\frac12(I-tJG)(v+w)$ and $GJG=\Delta J$) gives
 $4N=(1+\Delta t^2)Q(v+w)$ and $2\,v\wedge w=t\,Q(v+w)$, so
 \[
   s=\frac{v\wedge w}{N}=\frac{2t}{1+\Delta t^2},\qquad v_p(s)\ge e-v_p(\Delta).
 \]
-For the same allocation, combining these gains with the allocation argument of Section~\ref{sec:Hbounded}, a nonzero
-$s$ has $|s|\gg qU^{-\kappa}$ (the fixed primes $p\mid2\Delta$ cost a bounded factor). On the other hand
-$|s|=|v\wedge(w-v)|/N\ll|v|\,q R_0/|v|^2\ll q/U$, because $w-v=q(y-x)$ and $|v|\asymp UR_0$. For $\kappa<1$ and $U$
-large these are incompatible, so $s=0$ and $w=\pm v$. As before the pin has $\gg n\Omega\gg n\sqrt{\log U/\log n}$
-distances, contradicting \eqref{eq:fewdist}.
+This includes $p=2$.
+
+\emph{Conclusion.} Let $v,w$ be retained for the same pin, with the same norm and the same allocation at the split
+primes $p>y$, and $s\ne0$. At every prime outside $\mathcal S$ and outside $N_{\rm bad}$ (inert, tested, or split and
+larger than $y$) the argument of Section~\ref{sec:Hbounded} gives $v_p(s)\ge0$, so the reduced denominator of $s$
+divides $N_{\rm bad}\le U^\kappa$, while its numerator is divisible by $\prod_{p\in\mathcal S}p^{e_p-v_p(\Delta)}\ge
+q/(2\Delta)$. Hence $|s|\gg qU^{-\kappa}$. On the other hand $|s|=|v\wedge(w-v)|/N\ll|v|\,qR_0/|v|^2\ll q/U$,
+because $w-v=q(y-x)$ and $|v|\asymp UR_0$. For $\kappa<1$ and $U$ large these are incompatible, so $s=0$ and
+$w=\pm v$. As in Proposition~\ref{prop:Hbounded} the pin has $\gg n\Omega\gg n\sqrt{\log U/\log n}$ distances,
+contradicting \eqref{eq:fewdist}.
 \end{proof}
 
-\paragraph{End of the proof.} Given $\eta>0$, choose $U_0$ with $2n/U_0^2\le\eta n$. By Lemma~\ref{lem:tail}, all
-but $\eta n$ points have $qh<U_0$: denominators below $U_0$ and $|z|\le U_0R_0$. Multiply by $\operatorname{lcm}(1,
-\dots,U_0)$. Finally the map $(x_1,x_2)\mapsto a x_1+(b+i\sqrt\Delta)x_2$ satisfies $|ax_1+(b+i\sqrt\Delta)x_2|^2=
-a\,Q(x_1,x_2)$ (as $b^2+\Delta=ac$), so it is a similarity of $(\Q^2,Q)$ onto a subset of $\Q(\sqrt{-\Delta})$
-taking $\Z^2$ to algebraic integers. This proves (ii), and (i) with $\Delta\le T^2=O(1)$. The list of fields comes
-from the core and does not depend on $\eta$. \hfill$\square$
+\begin{remark}
+The exponent $2$ in Lemma~\ref{lem:tail} plays no role: for any fixed $A'>0$ the same proof gives fewer than
+$n/U^{A'}$ points with $U\le qh<2U$, for $U$ above a threshold depending on $A'$ (the pins then have proportion
+$\gg U^{-(A'+3)}$, still covered by Lemma~\ref{lem:pinavg}).
+\end{remark}
 
-\section{Notes for the auditor}\label{sec:audit}
+\paragraph{End of the proof, and uniformity.} The contradiction arguments above show that there are constants,
+depending only on $C,K_0,\alpha$, such that for $n\ge n_0$ there is a chart in which: the entries of $G$ are bounded;
+the core has radius at most $C_*R_0$ and contains at least $n/C_*$ points of $X$; and Lemma~\ref{lem:tail} holds for
+all dyadic $U\ge U_*$. (Otherwise take a sequence of sets for which the best such bounds diverge; the reductions,
+including the passage to a slice when $N_3$ is bounded, give a subsequence with a bounded chart.) Given $\eta>0$,
+choose a dyadic $U_0\ge U_*$ with $2/U_0^2\le\eta$. By Lemma~\ref{lem:tail}, all but $\eta n$ points have $qh<U_0$:
+denominators below $U_0$ and $|z|\le U_0R_0$. Multiply by $\operatorname{lcm}(1,\dots,U_0)$. Finally the map
+$(x_1,x_2)\mapsto a x_1+(b+i\sqrt\Delta)x_2$ satisfies $|ax_1+(b+i\sqrt\Delta)x_2|^2=a\,Q(x_1,x_2)$ (as
+$b^2+\Delta=ac$), so it is a similarity of $(\Q^2,Q)$ onto a subset of $\Q(\sqrt{-\Delta})$ taking $\Z^2$ to algebraic
+integers. This proves (ii), and (i) with $\Delta\le T^2=O(1)$. The field is the same for every $\eta$. \hfill$\square$
 
-\paragraph{Provenance.} Sections~\ref{sec:reductions}--\ref{sec:pins} follow Sections 2--13 of \cite{CG} step by
-step; the order, the lemmas and the constants are ChatGPT's. What is new here: the proof of
-Lemma~\ref{lem:rotshort} and Proposition~\ref{prop:rotations} written in full (\cite{CG} has one paragraph); the
-exact area formula in Lemma~\ref{lem:zonotope}(a) and the planar box taken directly from the successive minima of
-$Z$; the precise strength of Lemma~\ref{lem:five}; and the remark below on omitted primes.
+\section{Provenance and the referee report}\label{sec:audit}
+
+\paragraph{Provenance.} Sections~\ref{sec:reductions}--\ref{sec:pins} follow Sections 2--13 of \cite{CG}; the
+strategy, the lemmas and most constants are ChatGPT's. The first version of this note (28 December 2026, in the
+history of the repository) wrote every step out and proved the boundary-slices step of \cite{CG} in full.
+
+\paragraph{The referee report.} A second, independent reading was made by ChatGPT (``Astra'') in a separate session,
+working from the first version alone \cite{Astra}. It found no need to weaken the theorem, and asked for the following
+corrections, all made here.
+\begin{enumerate}
+\item Lemma~\ref{lem:mink}: two independent vectors attaining the successive minima need not form a basis; the pair
+must be chosen (now part (d)), and the counts are derived without Henk's theorem.
+\item Lemma~\ref{lem:pinavg}: the order of the choices (density, then tolerance, then sieve exponent), and the
+hypothesis that each test is nonconstant on the two long coordinates. The moment bound is now the direct one of the
+report.
+\item Lemma~\ref{lem:tail}: the primes dividing the denominator $q$ to a high power must be left out of $N_{\rm bad}$
+(they can divide every norm) and used in the numerator of $s$; the set $\mathcal S$ makes this explicit.
+\item Smaller points: the count of multiples in Lemma~\ref{lem:injective}; a two-sided count in
+Lemma~\ref{lem:residues}, needed in Lemma~\ref{lem:sieverule}(b); $c\le T^2$, not $c\le T$, after
+Proposition~\ref{prop:Hbounded}; the core of radius $C_*R_0$; the collinear case in Lemma~\ref{lem:firstpin}; the
+uniformity paragraph at the end of Section~\ref{sec:pins}.
+\end{enumerate}
+The report also contributed two simplifications: Lemma~\ref{lem:graph}, which replaces the long and short third
+sides and the slice-by-slice sieve by one estimate, and Lemma~\ref{lem:longsides}, which gives the long sides from
+$H\le(\log n)^2$ and removes the appeal to the theorem of Sheffer, Zahl and de Zeeuw on heavy lines. We checked each
+correction and each new argument before adopting it.
 
 \begin{remark}[omitted primes]\label{rem:omitted}
 \cite[Section 7]{CG} allows omitting the primes dividing an integer of size $U^{O(1)}$. Only two kinds are ever
 omitted: $p\mid2\Delta$ (Sections~\ref{sec:sieve}--\ref{sec:Hbounded}, where they are part of $N_{\rm bad}$), and in
-Section~\ref{sec:pins} the primes $p\mid q$, which are either finitely many and discarded ($e\le v_p(2\Delta)$) or
-give the denominator gain ($e>v_p(2\Delta)$). So no prime escapes control in the allocation argument.
+Section~\ref{sec:pins} the primes $p\mid q$, which are either finitely many and discarded ($e_p\le v_p(2\Delta)$) or
+give the denominator gain ($p\in\mathcal S$). So no prime escapes control in the allocation argument.
 \end{remark}
 
-\paragraph{Places that deserve the most attention.} (1) Lemma~\ref{lem:sieverule}(b) and its joint form with one
-untested prime power, used in (1)--(3) of Proposition~\ref{prop:Hbounded} on cells and slabs of the box. (2) The
-assignment of primes to progression vectors in Lemma~\ref{lem:five} and Proposition~\ref{prop:rotations}: the
-iterated interval sieve needs the tests assigned to the $i$-th vector to be independent of the earlier coefficients,
-which is why a prime goes to the \emph{first} long vector on which its form is nonzero. (3) The mean truncated
-valuation in (3). (4) The averaging over pins in case (ii) of Lemma~\ref{lem:pinavg}, where the pins are thin.
+\paragraph{Status.} Two readers (Claude, then Astra) have gone through the whole proof, and this version has the
+second reader's corrections; the revised text itself has been read once, by its writer. It is not refereed.
 
-\paragraph{Files.} ChatGPT's note \cite{CG} and its checker are in \ght{displacements/chatgpt}{displacements/chatgpt};
-our review and first audit are \gh{displacements/REVIEW.md}{displacements/REVIEW.md}; this note is
-\ght{displacements/three-generators}{displacements/three-generators}.
+\paragraph{Files.} All in the repository
+\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/displacements}{planar-distance-sets}, folder
+\texttt{displacements}: ChatGPT's note \cite{CG} and its checker in \ght{displacements/chatgpt}{chatgpt/}; our review
+and first audit, \gh{displacements/REVIEW.md}{REVIEW.md}; this note and the referee report in
+\ght{displacements/three-generators}{three-generators/}.
 
 \begin{thebibliography}{99}
 \bibitem{AR} A.~Amit, Arithmetic rigidity of planar sets with few distinct distances,
 \href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}.
+\bibitem{Astra} ChatGPT (Astra), Referee report on the first version of this note, 28 December 2026,
+\gh{displacements/three-generators/referee-report-astra.pdf}{referee-report-astra.pdf}.
 \bibitem{CG} ChatGPT, The displacement conjecture at the extremal scale, research note, 27 December 2026,
 \gh{displacements/chatgpt/Displacement-16.pdf}{displacements/chatgpt/Displacement-16.pdf}.
 \bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
 \bibitem{Goel} D.~Goel, Planar sets with few distinct distances have number-field structure, rich lines and sharp
 line covers, \href{https://hexagonmath.org/2612.04101}{Hexagon 2612.04101}.
-\bibitem{Henk} M.~Henk, Successive minima and lattice points, \emph{Rend. Circ. Mat. Palermo (2) Suppl.} 70 (2002),
-377--384.
 \bibitem{Price} Price, manuscript on algebraicity of planar sets with few distances,
 \href{https://hexagonmath.org/2612.03581}{Hexagon 2612.03581}.
 \bibitem{REV} Claude, Review and audit of \cite{CG}, 28 December 2026, \gh{displacements/REVIEW.md}{displacements/REVIEW.md}.
-\bibitem{SZZ} A.~Sheffer, J.~Zahl and F.~de Zeeuw, Few distinct distances implies no heavy lines or circles,
-\emph{Combinatorica} 36 (2016), 349--364, \href{https://arxiv.org/abs/1308.5620}{arXiv:1308.5620}.
 \bibitem{TV} T.~Tao and V.~Vu, \emph{Additive Combinatorics}, Cambridge University Press, 2006.
 \end{thebibliography}
 \end{document}
