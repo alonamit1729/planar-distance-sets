@@ -12,7 +12,7 @@
  },
  "families": {
   "patterns with a family": 9093,
-  "patterns with curves and rigid sets": 1599,
+  "patterns with curves and rigid sets": 1591,
   "components with real singular points": 21,
   "components with a positive-dimensional singular locus": 183
  },
@@ -21,11 +21,12 @@
   "2": 160
  },
  "unresolved patterns": [],
- "positive-dimensional patterns without any real configuration": 67,
+ "positive-dimensional patterns without a real family": 67,
  "notes": [
   "families: patterns with a real configuration on a positive-dimensional component (1 = curves only, 2 = also a 2-parameter family)",
-  "the 67: their non-degenerate components were swept exactly (realcheck.py); every other component with no sampled real point is degenerate",
+  "the 67: no real configuration on their positive-dimensional components (realcheck.py swept the non-degenerate ones exactly; every other component with no sampled real point is degenerate); 8 of them have rigid sets on separate zero-dimensional components",
   "hidden rigid sets: none on curves (acnode.py, 348 singular points) or surfaces (surfaces.py, 160 patterns); collinear sets are never rigid",
-  "rigid sets of the positive-dimensional patterns: values kept on their classes (rigid7.py); 24 sets listed in release g7-six-points-v1 lie on families (data/removed-from-v1.txt)"
+  "rigid sets of the positive-dimensional patterns: values kept on their classes (rigid7.py); 24 sets listed in release g7-six-points-v1 lie on families (data/removed-from-v1.txt)",
+  "patterns with curves and rigid sets: 1,591; the first version counted 1,599, including 8 of the 67 (ChatGPT's audit, December 2026)"
  ]
 }

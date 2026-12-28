@@ -65,7 +65,7 @@ for k, (r, kind) in curves.items():
         src['posdim'] += len(S - rigid); rigid |= S
     dims = sorted({c['dim'] for c in r['comps'] if c.get('real_psd')})
     if dims: fam['patterns with a family'] += 1; famdim[max(dims)] += 1
-    if r.get('rigid'): fam['patterns with curves and rigid sets'] += 1
+    if dims and r.get('rigid'): fam['patterns with curves and rigid sets'] += 1  # a real family, not only complex (ChatGPT's audit)
     for c in r['comps']:
         if isinstance(c.get('sing'), list) and c['sing']: fam['components with real singular points'] += 1
         if c.get('sing') == 'posdim': fam['components with a positive-dimensional singular locus'] += 1
