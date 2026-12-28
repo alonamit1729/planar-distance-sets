@@ -1,0 +1,48 @@
+Part 1: dim L(a) for 20 random a with coordinates in [-50, 50] (minimum, maximum), against r/2
+  r = 2   dim L(a): min 1, max 1   r/2 = 1   Q(i)                       basis 1, i
+  r = 4   dim L(a): min 2, max 2   r/2 = 2   Q(i, sqrt2)                basis 1, i, sqrt2, i sqrt2
+  r = 4   dim L(a): min 2, max 2   r/2 = 2   Q(sqrt-3, sqrt2)           basis 1, i sqrt3, sqrt2, i sqrt6
+  r = 4   dim L(a): min 1, max 1   r/2 = 2   not a field                basis 1, i, sqrt2, i sqrt3
+  r = 4   dim L(a): min 0, max 0   r/2 = 2   Q(i) + Q sqrt2 + Q sqrt3   basis 1, i, sqrt2, sqrt3
+  r = 3   dim L(a): min 1, max 1   r/2 = 1.5   Q(i) + Q sqrt2             basis 1, i, sqrt2
+  r = 4   dim L(a): min 2, max 2   r/2 = 2   Q(sqrt2) + Q(sqrt2) i sqrt3, basis 1, sqrt2, i sqrt3, i sqrt6 (a field: Q(sqrt2, sqrt-3))
+  r = 6   dim L(a): min 2, max 2   r/2 = 3   not a field, rank 6        basis 1, i, sqrt2, i sqrt2, sqrt3, i sqrt3
+  r = 8   dim L(a): min 4, max 4   r/2 = 4   Q(i, sqrt2, sqrt3), rank 8
+
+Part 2: P(N)/points and R(N)/points
+  Q(i)                       basis 1, i
+    N =    4   points       80   P/points    4.800   R/points    4.800
+    N =    8   points      288   P/points    6.222   R/points    6.222
+    N =   16   points     1088   P/points    8.000   R/points    8.000
+    N =   32   points     4224   P/points    9.424   R/points    9.424
+    N =   64   points    16640   P/points   11.131   R/points   11.131
+    N =  128   points    66048   P/points   12.785   R/points   12.785
+  Q(i, sqrt2)                basis 1, i, sqrt2, i sqrt2
+    N =    2   points      624   P/points    9.128   R/points    9.128
+    N =    4   points     6560   P/points   12.683   R/points   12.683
+    N =    6   points    28560   P/points   15.024   R/points   15.024
+    N =    8   points    83520   P/points   16.043   R/points   16.043
+    N =   10   points   194480   P/points   17.262   R/points   17.262
+  Q(sqrt-3, sqrt2)           basis 1, i sqrt3, sqrt2, i sqrt6
+    N =    2   points      624   P/points    1.846   R/points    9.128
+    N =    4   points     6560   P/points    4.666   R/points   12.683
+    N =    6   points    28560   P/points    7.065   R/points   15.024
+    N =    8   points    83520   P/points    5.687   R/points   16.043
+    N =   10   points   194480   P/points    6.958   R/points   17.262
+  not a field                basis 1, i, sqrt2, i sqrt3
+    N =    2   points      624   P/points    2.769   R/points    4.103
+    N =    4   points     6560   P/points    2.639   R/points    4.410
+    N =    6   points    28560   P/points    2.482   R/points    4.509
+    N =    8   points    83520   P/points    2.337   R/points    4.438
+    N =   10   points   194480   P/points    2.263   R/points    4.473
+  Q(i) + Q sqrt2 + Q sqrt3   basis 1, i, sqrt2, sqrt3
+    N =    2   points      624   P/points    2.205   R/points   26.590
+    N =    4   points     6560   P/points    2.141   R/points   83.005
+    N =    6   points    28560   P/points    2.114   R/points  171.187
+    N =    8   points    83520   P/points    2.057   R/points  291.185
+    N =   10   points   194480   P/points    2.043   R/points  443.256
+  Q(i) + Q sqrt2             basis 1, i, sqrt2
+    N =    4   points      728   P/points    3.363   R/points   11.516
+    N =    8   points     4912   P/points    3.290   R/points   19.857
+    N =   16   points    35936   P/points    3.040   R/points   36.189
+    N =   32   points   274624   P/points    2.772   R/points   68.262
