@@ -1,0 +1,6 @@
+two 9-gons: n=18, motions with >=3 matches: largest non-turning 18, turning ones 18, largest turning 9
+two 12-gons: n=24, motions with >=3 matches: largest non-turning 24, turning ones 24, largest turning 12
+T + t iT: n=9, motions with >=3 matches: largest non-turning 9, turning ones 0, largest turning 0
+three discs, R^2=7: n=93, motions with >=3 matches: largest non-turning 93, turning ones 15888, largest turning 3
+disc + point, R^2=12: n=44, motions with >=3 matches: largest non-turning 44, turning ones 0, largest turning 0
+disc + point, R^2=21: n=86, motions with >=3 matches: largest non-turning 86, turning ones 0, largest turning 0
