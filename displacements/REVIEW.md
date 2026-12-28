@@ -172,8 +172,9 @@ because ρ ≥ n^{−1/1000}) and partial summation give Σ_missed 1/p ≪ (1 + 
 N₃ ≥ B^{1/100}, ρ ≪ B^{−1/4} + 1/N₃. The choice of side at each split prime works because P₁ and P₂
 cannot both vanish mod p, since P is onto. Detail: the "boundary slices" paragraph (N₃ < B^{1/100})
 is the sketchiest step of the note. Its structure (homogeneous difference lattice per slice, the same
-denominator and strip bounds, O(N₃²) slices) is right, but a write-up should spell it out. Now done:
-Lemma 13 and Proposition 18 of [`three-generators/three-generators.pdf`](three-generators/three-generators.pdf).
+denominator and strip bounds, O(N₃²) slices) is right, but a write-up should spell it out. Done in the first
+version of [`three-generators/three-generators.pdf`](three-generators/three-generators.pdf); the second version
+replaces the slices by one graph estimate (its Lemma 13), from Astra's referee report.
 
 **Section 11.** The mean truncated valuation of a primitive binary quadratic is O(1/p) (odd p), O(1)
 at 2, and the content at fixed third difference t divides 2t². The lost log-mass is
