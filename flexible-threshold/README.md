@@ -9,9 +9,9 @@ Question (Alon, 28 December 2026): two regular m-gons on one circle, one turning
 - **The count is right, and it is optimal for points on a circle** (Theorem 23a of the rigidity draft in `erdos-fishburn-research`).
 - **In general the answer is no.** 9 points with 5 distances flex (T + t·iT); three translating discs of the triangular lattice have
   (2/3 + o(1))n distances (Proposition 3, with an exact formula); a lattice disc with one point sliding on a mirror line has (1/2 + o(1))n.
-  So the threshold is 1/2: the asymptotic form of Conjecture A (n ≤ 2d for flexible sets).
-- **Rigid = algebraic** (Theorem 5): a set is rigid iff it lies on no flex, and every flexible set flexes through sets with transcendental
-  coordinates. So the rigidity threshold is the algebraicity threshold; on Price's Assertion A or Goel's Theorem 5.2 flexible sets have
+  So the threshold is conjecturally 1/2 (only the upper side is proved): the asymptotic form of Conjecture A (n ≤ 2d for flexible sets).
+- **Rigid sets are algebraic** (Theorem 5): every rigid set is similar to one with algebraic coordinates, and every flexible set flexes through
+  sets with transcendental coordinates (a flexible set may itself be algebraic). So X(n,d) is finite iff all its sets are algebraic, and the rigidity threshold is the algebraicity threshold; on Price's Assertion A or Goel's Theorem 5.2 flexible sets have
   d/(n/√log n) → ∞ (Corollary). Unconditionally only d ≥ cn/log n (Guth–Katz) is known.
 - **New structure theorem** (Theorem 6, unconditional): a flexible set with d ≤ c₀n/log(2K) distances has two K-point subsets that stay
   directly congruent along the flex while the angle between them changes. In the examples below 3/4 such pairs have at most 3 points.
