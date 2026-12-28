@@ -27,7 +27,7 @@
 \newcommand{\ght}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/#1}{\texttt{#2}}}
 
 \title{A three-generator piece and few distances force an imaginary quadratic field}
-\author{\parbox{0.9\textwidth}{\centering Working note, 28 December 2026, second version (Alon Amit and Claude), not refereed.\\[2pt]
+\author{\parbox{0.9\textwidth}{\centering Working note, 28 December 2026, third version (Alon Amit and Claude), not refereed.\\[2pt]
 \small The argument is ChatGPT's (Theorem~2 of \cite{CG}); this is a complete write-up of it for an independent audit.}}
 \date{}
 
@@ -41,8 +41,7 @@ $O(n)$ terms. We show that, for $n$ large, $X$ is similar to a subset of an imag
 list depending only on the constants, and that for every $\eta>0$ all but $\eta n$ of its points become algebraic
 integers in a disc of radius $O_\eta(\sqrt n)$ after one further similarity. The proof uses neither Price's
 algebraicity theorem nor Goel's structure theorem: it bounds the index and the shape of the progression with
-perpendicular-pair counts, and then excludes every rotation other than $\pm I$ with a one-sided sieve on the pins in
-the style of Goel. The argument and its structure are due to ChatGPT \cite{CG}. This note writes every step out. This
+perpendicular-pair counts, and then, with a one-sided sieve on the pins in the style of Goel, finds a pin at which no rotation other than $\pm I$ survives. The argument and its structure are due to ChatGPT \cite{CG}. This note writes every step out. This
 second version incorporates the corrections and two simplifications of an independent referee report \cite{Astra}
 (Section~\ref{sec:audit}).
 \end{abstract}
@@ -54,7 +53,7 @@ second version incorporates the corrections and two simplifications of an indepe
 For a finite set $X\subset\R^2$ let $D(X)$ be the number of distinct positive distances between its points. A
 \emph{progression of rank $r$} is a set
 \[
-  x_0+\Bigl\{\sum_{i=1}^r j_iv_i:\ 0\le j_i<N_i\Bigr\},\qquad x_0,v_1,\dots,v_r\in\R^2,\ N_i\ge 1,
+  x_0+\Bigl\{\sum_{i=1}^r j_iv_i:\ 0\le j_i<N_i\Bigr\},\qquad x_0,v_1,\dots,v_r\in\R^2,\ j_i\in\Z,\ N_i\in\Z_{\ge1},
 \]
 and $V=\prod_iN_i$ is its \emph{volume} (we do not ask the progression to be proper).
 
@@ -93,8 +92,8 @@ primitive integral form $G$; Section~\ref{sec:zonotope} attaches to the progress
 shape $H$ and the eccentricity $T\asymp H/B$. Section~\ref{sec:perp} counts perpendicular pairs and shows that $B$
 and $H$ are at most polylogarithmic in $n$, and that two sides of the box are long. Section~\ref{sec:rotations}
 shows that a rotation other than $\pm I$ maps few points of the box back into it. Sections~\ref{sec:sieve}--\ref{sec:lemma5}
-build a sieve that keeps $\gg V\Omega$ targets per pin, with $\Omega\gg\sqrt{\log H/\log n}$, and show that the sieve
-also kills the rotation graphs. Section~\ref{sec:Hbounded} concludes that $H$ is bounded, so the field comes from a
+build a sieve for which some pin keeps $\gg V\Omega$ targets, with $\Omega\gg\sqrt{\log H/\log n}$, and show that the sieve
+also kills the rotation graphs, so that the kept vectors at that pin with the same norm and the same allocation of split primes agree up to sign (we do not bound every pin, and we do not exclude all nontrivial rotations of the original configuration). Section~\ref{sec:Hbounded} concludes that $H$ is bounded, so the field comes from a
 finite list, and Section~\ref{sec:pins} bounds the denominators of the remaining points. Section~\ref{sec:audit}
 records the provenance and the referee report.
 
@@ -109,8 +108,8 @@ centred and aligned with the axes; ``a fixed dilate of the box'' means $\prod_i[
 \section{Lattice counting}\label{sec:counting}
 
 \begin{lemma}[Minkowski's second theorem and its consequences]\label{lem:mink}
-Let $\Lambda$ be a lattice of rank $j$ (fixed) in a real vector space $E$ of dimension $j$, $K\subset E$ a centrally
-symmetric convex body, and $\lambda_1\le\dots\le\lambda_j$ the successive minima of $K$ with respect to $\Lambda$.
+Let $\Lambda$ be a lattice of rank $j$ (fixed) in a real vector space $E$ of dimension $j$, $K\subset E$ a convex
+body symmetric about the origin, and $\lambda_1\le\dots\le\lambda_j$ the successive minima of $K$ with respect to $\Lambda$.
 \begin{enumerate}
 \item[(a)] $\dfrac{2^j}{j!}\covol\Lambda\le\lambda_1\cdots\lambda_j\vol K\le2^j\covol\Lambda$.
 \item[(b)] Let $e_1,\dots,e_j\in\Lambda$ be independent with $e_i\in\lambda_iK$. They generate a sublattice of index
@@ -176,7 +175,7 @@ $Q_1$ if $c_1=c_2=0$) is nonzero and vanishes on all vectors of that length, so 
 each line the positive definite square length takes a given value at two points. So each distance is the length of at
 most $4$ difference vectors of $X\cap S$. But $m$ points of a vector space have at least $2m-1$ differences, so
 $2m-2\le4D(X)$, a contradiction. Hence the metric is $\theta Q_1$. Now let $z\in X$. It has at most $D(X)$
-distances to the more than $2D(X)+1$ points of $X\cap S$, so three of them lie on one circle around $z$; three points
+positive distances to the more than $2D(X)$ points of $X\cap S$ other than $z$, so three of them lie on one circle around $z$; three points
 of a circle are not collinear, and the circumcentre of three points of $S$ solves two linear equations with rational
 coefficients in the chart, so $z\in S$.
 \end{proof}
@@ -347,13 +346,13 @@ For $r=2$, $B=1$. Let $r=3$ and bound $\sum\mu(p)\mu(p^\perp)$ over pairs allowe
 two rank-one directions whose primitive vectors both have $u_3=0$ only contributes pairs with $u_3=w_3=0$, which are
 not allowed. The other rank-one/rank-one pairs: by the rearrangement inequality (the pairing is injective) and
 Lemma~\ref{lem:weights}(c), they contribute $\ll\sum_{i\le O(V)}(V/i)^{2/3}+\sum_{i\le O(V)}(V/i)^{1/3}(N_1N_2/i)^{1/2}
-\ll V+V^{1/3}(N_1N_2)^{1/2}V^{1/6}\ll V$, plus $O(N_1N_2)=O(V/N_3)$ for the first axis, whose partner has at most
-$N_2$ multiples (its primitive vector has a nonzero second or third entry). Rank two against rank two: the exceptional
+\ll V+V^{1/3}(N_1N_2)^{1/2}V^{1/6}\ll V$, plus $O(N_1N_2)=O(V/N_3)$ for the first axis, whose partner has $O(N_2)$
+multiples in the quadrupled box (its primitive vector has a nonzero second or third entry). Rank two against rank two: the exceptional
 direction of Lemma~\ref{lem:weights}(d) costs $\mu(p)\mu(p^\perp)\ll\lambda(p)\lambda(p^\perp)/B^2\ll LM/B^2\asymp
 V/B$ (multiples $sp+tp^\perp$ are distinct points of a dilated box, so $\lambda(p)\lambda(p^\perp)\ll LM$), and the
 rest at most $\sum_iV/(Bi)\ll(V/B)\log V$ by Cauchy--Schwarz. Rank two against rank one: if the rank-one partner has
-primitive vector $u$, then $u\notin a^\perp$, so $a_iu_i\ne0$ for some $i$ and the partner has at most
-$N_i/|u_i|\le h(a)$ multiples; with $\mu(p)\ll V/h(a)$ the pair costs $O(V)$. This handles the exceptional rank-two
+primitive vector $u$, then $u\notin a^\perp$, so $a_iu_i\ne0$ for some $i$ and the partner has
+$O(N_i/|u_i|)=O(h(a))$ multiples; with $\mu(p)\ll V/h(a)$ the pair costs $O(V)$. This handles the exceptional rank-two
 direction and any rank-two partner of the first axis. For the others, Cauchy--Schwarz with $\sum\mu^2\ll(V/B)\log V$
 (rank two) and $\sum\mu^2\ll V+N_1N_2\log V\ll V\log V$ (rank one, without the first axis) gives $\ll V\log V/
 \sqrt B$. In total $\Pi_{\rm par}\ll V(1+\log V/\sqrt B)$, and with \eqref{eq:perplower}, $\sqrt B\ll\sqrt{\log n}$.
@@ -500,8 +499,8 @@ that is, $B\ll\rho^{-2}$.
 
 \section{The sieve}\label{sec:sieve}
 
-Let $U\to\infty$ with $U\le(\log n)^{O(1)}$ and $\Delta\le U^{O(1)}$ (we shall take $U=H$, and $\Delta\le T^2\le
-H^2$). Fix small constants $\delta,\xi>0$ and set $y=n^\xi$ ($\xi$ is the \emph{sieve exponent}). A prime $p$ is \emph{tested} if
+Let $U\to\infty$ with $U\le(\log n)^{O(1)}$ and $\Delta\le U^{O(1)}$ (we shall take $U=H$, and $\Delta\le T^2\ll
+H^2$, by $T\asymp H/B$ and $B\gg1$). Fix small constants $\delta,\xi>0$ and set $y=n^\xi$ ($\xi$ is the \emph{sieve exponent}). A prime $p$ is \emph{tested} if
 \[
   U^\delta<p\le y,\qquad p\nmid2\Delta,\qquad Q\ \text{splits into two distinct linear factors modulo}\ p .
 \]
@@ -538,9 +537,9 @@ multiplicative,
 \]
 with $\Pi_\chi=\prod_{p\le W^2}(1-\chi(p)/p)^{-1}\ge\prod_{p\le W^2}(1+1/p)^{-1}\gg1/\log W$. Hence
 $L(1,\chi)\ll\Pi_\chi$. Truncating the series at $W^2$ and summing the tails by parts,
-$|L(s,\chi)-L(1,\chi)|\ll(\log W)^2/\log y+m/W^2$, which is $o(1/\log W)$ because $\log W\asymp\log\log n$. So
-$L(s,\chi)\ll\Pi_\chi$, and $\sum_{p\le y}\chi(p)/p\le\log\Pi_\chi+O(1)=\sum_{p\le W^2}\chi(p)/p+O(1)$: the sum over
-$W^2<p\le y$ is $O(1)$.
+$|L(s,\chi)-L(1,\chi)|\ll(\log W)^2/\log y+m/W^2$, which is $o(1/\log W)$: here $\log W\ll\log\log n$ (it is a constant multiple of $\log U$, which may grow arbitrarily slowly), so $(\log W)^3/\log y\to0$, and $m\log W/W^2\to0$ since $W\ge m^4$. So
+$L(s,\chi)\ll\Pi_\chi$, and $\sum_{p\le y}\chi(p)/p\le\log\Pi_\chi+O(1)=\sum_{p\le W^2}\chi(p)/p+O(1)$: that is,
+$\sum_{W^2<p\le y}\chi(p)/p\le C$ (an upper bound only), and so $\Omega\gg_{\delta,\xi}\sqrt{\log U/\log n}$.
 \end{proof}
 
 \begin{lemma}[sieve rule]\label{lem:sieverule}
@@ -562,7 +561,7 @@ condition added to the product.
 \begin{proof}
 (a) is the upper-bound half of the fundamental lemma of sieve theory, for a sieve of dimension at most $2$ with level
 $L^{1/2}$ (see \cite[Chapter 6]{FI}). For (b), group the primes into the ranges $(y^{2^{-i-1}},y^{2^{-i}}]$. In each
-group the sum of local proportions $|F_p|/p$ is bounded and the local survival product is bounded below (Mertens).
+group the sum of local proportions $\omega_p/p$ (the proportion of $(\Z/p)^r$ covered by $F_p$) is bounded and the local survival product is bounded below (Mertens).
 Inclusion--exclusion truncated at an even degree $2(M+i)$ is an upper bound for the survival indicator of the group,
 and truncation at the odd degree below is a lower bound; in the model where the residues are independent, the two
 differ in expectation by at most $C^{2(M+i)}/(2(M+i))!$. Multiplying the upper bounds of all groups gives an upper
@@ -648,7 +647,7 @@ There is an absolute $c_0>0$ such that for every rotation $R$, with $|\Gamma_R|=
 \[
   O\bigl(V\Omega(\rho^{1/2}+n^{-c_0})\bigr)
 \]
-points of $\Gamma_R$ are sifted. More precisely the number is $O(\rho V\Omega\exp(O((A+\log(1/\rho))/U^\delta)))$ if
+points of $\Gamma_R$ are sifted. More precisely the number is $O(\rho V\Omega\exp(O((A+\log(C_2/\rho))/U^\delta)))$ ($C_2$ a constant; $\rho$ can exceed $1$ in a dilated box) if
 $\rho\ge n^{-1/1000}$.
 \end{lemma}
 
@@ -658,7 +657,7 @@ implies the first (an earlier remark in \cite{REV} that it gives $O(\rho V\Omega
 \begin{proof}
 If $\rho<n^{-1/1000}$, the trivial bound $\rho V$ is at most $V\Omega n^{-1/2000}$ by Lemma~\ref{lem:Omega}. Assume
 $\rho\ge n^{-1/1000}$. Let $E$ be the real span of $\Gamma_R$ and apply Lemma~\ref{lem:mink} to the lattice
-$\{(u,v):Pv=RPu\}\cap E$ and the body $\mathcal B^2\cap E$, of dimension $j\le4$. With successive-minimum vectors
+$\{(u,v)\in\Z^6:Pv=RPu\}=E\cap\Z^6$ and the body $\mathcal B^2\cap E$, of dimension $j\le4$. With successive-minimum vectors
 $g_1,\dots,g_j$ and $L_i=\max(1,\lambda_i^{-1})$, ordered $L_1\ge\dots\ge L_j$, the points of $\Gamma_R$ lie in
 $O(1)$ translates of the progression $\{\sum_ix_ig_i:|x_i|\le O(L_i)\}$, with $\prod_iL_i\ll\rho V$
 (Lemma~\ref{lem:mink}(b): the minimum vectors span a sublattice of index at most $j!$ with bounded coefficients; and
@@ -695,7 +694,7 @@ t+\log(C_2/\rho)$ for all $t\le y$, and by partial summation
   \sum_{p\ \text{missed}}\frac1p=\int_{U^\delta}^{y}\frac{d\theta(t)}{t\log t}\ \ll\ \int_{U^\delta}^\infty
   \frac{4A\log t+\log(C_2/\rho)}{t^2\log t}\,dt+\frac{\theta(y)}{y\log y}\ \ll\ \frac{A+\log(C_2/\rho)}{U^\delta}.
 \]
-This gives the second bound. Since $U\to\infty$, the factor $\exp(O((A+\log(1/\rho))/U^\delta))$ is at most
+This gives the second bound. Since $U\to\infty$, the factor $\exp(O((A+\log(C_2/\rho))/U^\delta))$ is at most
 $O(\rho^{-1/2})$ for large $n$, which gives the first.
 \end{proof}
 
@@ -823,7 +822,7 @@ Every $z\in X$ has $q\,h(z)\ll\sqrt{\log n}$.
 \end{lemma}
 
 \begin{proof}
-The core has $\asymp n$ points and $z$ has at most $D(X)$ distances to them, so there are $\gg n^2/D(X)\gg
+The core has $\asymp n$ points and $z$ has at most $D(X)$ positive distances to those other than $z$, so there are $\gg n^2/D(X)\gg
 n\sqrt{\log n}$ ordered pairs $x\ne y$ of core points with $Q(x-z)=Q(y-z)$, i.e. $(x-y)^tG(x+y-2z)=0$. Write
 $x-y=mu$ with $u$ primitive, $|u|\asymp D$ dyadic, $1\le D\ll R_0$. Then $2u^tGz=u^tG(x+y)\in\Z$, so
 \[
@@ -934,6 +933,18 @@ sides and the slice-by-slice sieve by one estimate, and Lemma~\ref{lem:longsides
 $H\le(\log n)^2$ and removes the appeal to the theorem of Sheffer, Zahl and de Zeeuw on heavy lines. We checked each
 correction and each new argument before adopting it.
 
+\paragraph{The second report.} Astra then read the second version \cite{Astra2}: ``minor revision; both parts of
+Theorem~\ref{thm:main} are proved once the local inaccuracies are corrected''. This third version makes those
+corrections: $\Delta\le T^2\ll H^2$ (not $\le H^2$) at the start of Section~\ref{sec:sieve}; in
+Lemma~\ref{lem:Omega}, $\log W\ll\log\log n$ and an explicitly one-sided conclusion; the local proportion
+$\omega_p/p$ in the proof of Lemma~\ref{lem:sieverule}(b); and several points of wording (the body in
+Lemma~\ref{lem:mink} is symmetric about the origin, $O(\cdot)$ for two counts in Proposition~\ref{prop:B},
+$\log(C_2/\rho)$ in Lemma~\ref{lem:five}, and the summary now says that \emph{some} pin keeps $\gg V\Omega$
+targets). The report also proposes a strengthening of the remark after Lemma~\ref{lem:tail}: with
+$R_z=q_z\max(1,|z|/\sqrt n)$, for every fixed $A'$,
+$\#\{z\in X:R_z\ge t\}\ll n\exp(-t^{A'})+\sqrt{\log n/\log\log n}$ uniformly in $t\ge1$, and hence
+$C_\eta=\exp(O(\sqrt{\log(2/\eta)}))$ in Theorem~\ref{thm:main}(ii). We have not yet checked that argument, and it is not used here.
+
 \begin{remark}[omitted primes]\label{rem:omitted}
 \cite[Section 7]{CG} allows omitting the primes dividing an integer of size $U^{O(1)}$. Only two kinds are ever
 omitted: $p\mid2\Delta$ (Sections~\ref{sec:sieve}--\ref{sec:Hbounded}, where they are part of $N_{\rm bad}$), and in
@@ -955,6 +966,8 @@ and first audit, \gh{displacements/REVIEW.md}{REVIEW.md}; this note and the refe
 \href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}.
 \bibitem{Astra} ChatGPT (Astra), Referee report on the first version of this note, 28 December 2026,
 \gh{displacements/three-generators/referee-report-astra.pdf}{referee-report-astra.pdf}.
+\bibitem{Astra2} ChatGPT (Astra), Second report, on the second version of this note, 28 December 2026,
+\gh{displacements/three-generators/referee-report-astra-2.pdf}{referee-report-astra-2.pdf}.
 \bibitem{CG} ChatGPT, The displacement conjecture at the extremal scale, research note, 27 December 2026,
 \gh{displacements/chatgpt/Displacement-16.pdf}{displacements/chatgpt/Displacement-16.pdf}.
 \bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
