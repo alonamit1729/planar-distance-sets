@@ -11,7 +11,7 @@ itself is open.
 
 | file | what it is |
 |---|---|
-| [`three-generators/`](three-generators) | *A three-generator piece and few distances force an imaginary quadratic field* (`three-generators.pdf`, `.tex`): Theorem 2 of the note written up in full. Second version, after an independent referee report by ChatGPT (Astra), `referee-report-astra.pdf`: its corrections are made, and its single graph estimate (Lemma 13) replaces the boundary-slices step |
+| [`three-generators/`](three-generators) | *A three-generator piece and few distances force an imaginary quadratic field* (`three-generators.pdf`, `.tex`): Theorem 2 of the note written up in full. Third version, after two independent referee reports by ChatGPT (Astra), `referee-report-astra.pdf` and `referee-report-astra-2.pdf` (second verdict: minor revision, both parts of the theorem proved; its corrections are made): its corrections are made, and its single graph estimate (Lemma 13) replaces the boundary-slices step |
 | [`four-generators/`](four-generators) | a second note by ChatGPT (Astra), *Four generators and the field of squared distances*, as received, with Claude's first reading: d = o(n) and a 4-generator piece put X in a field of degree at most 4 |
 | [`REVIEW.md`](REVIEW.md) | the review: what was checked, issues, verdict, two small extensions |
 | [`chatgpt/`](chatgpt) | the note as received: `Displacement-16.pdf`, `.tex`, `check_displacement.py`, `results.txt`, its README |
