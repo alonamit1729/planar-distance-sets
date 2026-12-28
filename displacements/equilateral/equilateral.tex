@@ -331,6 +331,33 @@ four-ball set $X_R$, $R^2=160$ & $20{,}857$ & & $0.3797$\\\bottomrule
 ($d=4$) and $0.6327$ ($d=3$), and between $0.578$ and $0.593$ for $d\ge9$. The sets for $7$ and $8$ distances
 have $g(7)=16$ and $g(8)=19$ points, so they are extremal sets.
 
+\paragraph{The sets of the table.} The script \gh{displacements/equilateral/table_sets.py}{table\_sets.py}
+counts the equilateral triangles of every rigid set of the Fixed Distances table with $d\le8$ distances and
+$n\ge d+1$ points (output: \gh{displacements/equilateral/table_sets.log}{table\_sets.log}). These sets are small, and
+the threshold $0.38$ is an asymptotic one, so this is an illustration and not evidence about large $k$. Of the
+$344$ sets with $n\ge2d$ points (and $n\ge5$), $312$ have $T_\omega/n^2\ge0.38$. The other $32$ are regular polygons, with or
+without the centre and possibly less one vertex, or sets built on the pentagon or the $12$-gon, except two pieces of
+the triangular lattice with $0.3700$ ($10$ points, $5$ distances) and $0.3789$ ($16$ points, $8$ distances). In the
+cells with the most points the values fall into two groups with nothing between $0.15$ and $0.30$:
+
+\begin{center}
+\begin{tabular}{rrrrrrrr}\toprule
+$d$ & $n$ & sets & below $0.15$ & $0.15$ to $0.30$ & $0.30$ to $0.45$ & $0.45$ to $0.55$ & above $0.55$\\\midrule
+7 & 14 & 84 & 3 & 0 & 6 & 64 & 11\\
+7 & 15 & 16 & 1 & 0 & 0 & 8 & 7\\
+7 & 16 & 2 & 0 & 0 & 0 & 0 & 2\\
+8 & 16 & 137 & 3 & 0 & 14 & 92 & 28\\
+8 & 17 & 27 & 1 & 0 & 1 & 14 & 11\\
+8 & 18 & 5 & 0 & 0 & 0 & 2 & 3\\
+8 & 19 & 1 & 0 & 0 & 0 & 0 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The sets with the largest number of points: for $5$, $7$ and $8$ distances all of them are pieces of the
+lattice, with values $0.604$, $0.578$ and $0.590$, $0.601$; for $3$, $4$ and $6$ distances there are also the regular
+heptagon ($0.143$, no equilateral triangle), the regular nonagon ($0.222$) and the three-triangle set ($0.444$), and
+the regular $13$-gon ($0.077$) and the $12$-gon with its centre ($0.361$).
+
 \section{The step that is missing}\label{sec:open}
 
 \begin{problem}\label{prob:T}

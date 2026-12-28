@@ -1,0 +1,99 @@
+rigid sets of the table with n >= d+1 points: d, n, sets, min T/n^2, max T/n^2, sets with T/n^2 >= 0.38
+  d=2 n= 5  sets=     1  min=0.2000  max=0.2000  reach 0.38:      0
+  d=3 n= 5  sets=    34  min=0.2000  max=0.5600  reach 0.38:      8
+  d=3 n= 6  sets=     9  min=0.1667  max=0.5833  reach 0.38:      4
+  d=3 n= 7  sets=     2  min=0.1429  max=0.6327  reach 0.38:      1
+  d=4 n= 5  sets=   468  min=0.2000  max=0.4400  reach 0.38:     17
+  d=4 n= 6  sets=   149  min=0.1667  max=0.5000  reach 0.38:     37
+  d=4 n= 7  sets=    42  min=0.1429  max=0.5714  reach 0.38:     28
+  d=4 n= 8  sets=    15  min=0.1250  max=0.5938  reach 0.38:     12
+  d=4 n= 9  sets=     4  min=0.2222  max=0.5926  reach 0.38:      3
+  d=5 n= 6  sets=  3062  min=0.1667  max=0.5000  reach 0.38:     80
+  d=5 n= 7  sets=   508  min=0.1429  max=0.5102  reach 0.38:    155
+  d=5 n= 8  sets=   165  min=0.1250  max=0.5469  reach 0.38:     98
+  d=5 n= 9  sets=    57  min=0.1111  max=0.5556  reach 0.38:     40
+  d=5 n=10  sets=    19  min=0.1000  max=0.5800  reach 0.38:     14
+  d=5 n=11  sets=     4  min=0.0909  max=0.5868  reach 0.38:      3
+  d=5 n=12  sets=     1  min=0.6042  max=0.6042  reach 0.38:      1
+  d=6 n= 7  sets=  7161  min=0.1429  max=0.4490  reach 0.38:    574
+  d=6 n= 8  sets=  1897  min=0.1250  max=0.5000  reach 0.38:    357
+  d=6 n= 9  sets=   698  min=0.1111  max=0.5185  reach 0.38:    302
+  d=6 n=10  sets=   238  min=0.1000  max=0.5500  reach 0.38:    162
+  d=6 n=11  sets=    64  min=0.0909  max=0.5620  reach 0.38:     48
+  d=6 n=12  sets=    14  min=0.0833  max=0.5833  reach 0.38:     10
+  d=6 n=13  sets=     3  min=0.0769  max=0.5740  reach 0.38:      1
+  d=7 n= 8  sets= 12696  min=0.1250  max=0.5000  reach 0.38:    498
+  d=7 n= 9  sets=  6527  min=0.1111  max=0.5185  reach 0.38:    804
+  d=7 n=10  sets=  3807  min=0.1000  max=0.5200  reach 0.38:   1367
+  d=7 n=11  sets=  2094  min=0.0909  max=0.5372  reach 0.38:   1407
+  d=7 n=12  sets=   957  min=0.0833  max=0.5625  reach 0.38:    791
+  d=7 n=13  sets=   330  min=0.0769  max=0.5917  reach 0.38:    308
+  d=7 n=14  sets=    84  min=0.0714  max=0.5918  reach 0.38:     81
+  d=7 n=15  sets=    16  min=0.1333  max=0.5867  reach 0.38:     15
+  d=7 n=16  sets=     2  min=0.5781  max=0.5898  reach 0.38:      2
+  d=8 n=14  sets=  1906  min=0.0714  max=0.5765  reach 0.38:   1717
+  d=8 n=15  sets=   572  min=0.0667  max=0.5733  reach 0.38:    546
+  d=8 n=16  sets=   137  min=0.0625  max=0.5781  reach 0.38:    133
+  d=8 n=17  sets=    27  min=0.0588  max=0.5882  reach 0.38:     26
+  d=8 n=18  sets=     5  min=0.5000  max=0.5926  reach 0.38:      5
+  d=8 n=19  sets=     1  min=0.6011  max=0.6011  reach 0.38:      1
+
+the sets with the most points for each d (n = g(d)): T/n^2, triangles, label
+  d=3 n= 7  0.1429     0  regular heptagon
+  d=3 n= 7  0.6327     8  regular hexagon + centre
+  d=4 n= 9  0.2222     3  regular nonagon
+  d=4 n= 9  0.4444     9  three equilateral triangles with a common centre and parallel sides (Erdős–Fishburn’s description; 3-fold symmetry about (0, −1/√3)). Equivalently: square ABCD (side √2); on sides AD and CD the outward equilateral apexes H, I and the inward apexes F, G of isosceles triangles with apex angle 150°; E on the axis beyond D with DE = DF = √3 − 1. Distances √3−1, √2, 2, √3+1 (the 12-gon chords c₁, c₂, c₃, c₅).
+  d=4 n= 9  0.5556    12  piece of the triangular lattice: rows of 1, 3, 3 and 2 points
+  d=4 n= 9  0.5926    13  piece of the triangular lattice: a regular hexagon, its centre, and two adjacent points of the next ring
+  d=5 n=12  0.6042    25  piece of the triangular lattice: rows of 3, 4, 3 and 2 points
+  d=6 n=13  0.0769     0  regular 13-gon
+  d=6 n=13  0.3609    16  regular 12-gon with its centre
+  d=6 n=13  0.5740    28  piece of the triangular lattice: a regular hexagon, its centre and the six points of the next ring
+  d=7 n=16  0.5781    44  piece of the triangular lattice with distances 1, √3, 2, √7, 3, √12, √13 (Erdős–Fishburn, Fig. 4): rows of 4, 4, 4, 2, 2 points
+  d=7 n=16  0.5898    45  piece of the triangular lattice with distances 1, √3, 2, √7, 3, √12, √13 (Erdős–Fishburn, Fig. 4): rows of 4, 4, 4, 2, 2 points
+  d=8 n=19  0.6011    66  hexagon of side 2 in the triangular lattice, with its 19 lattice points
+
+distribution of T/n^2 in the cells with many points (bins of width 0.05, from 0.05):
+  d=7 n=13     2    7    0    0    0    4   24   83  105   89   16    0
+  d=7 n=14     2    1    0    0    0    0    0    6   21   43   11    0
+  d=7 n=15     0    1    0    0    0    0    0    0    2    6    7    0
+  d=7 n=16     0    0    0    0    0    0    0    0    0    0    2    0
+  d=8 n=15    10    1    0    0    0    3   20   91  251  173   23    0
+  d=8 n=16     2    1    0    0    0    0    3   11   38   54   28    0
+  d=8 n=17     1    0    0    0    0    0    0    1    5    9   11    0
+  d=8 n=18     0    0    0    0    0    0    0    0    0    2    3    0
+  d=8 n=19     0    0    0    0    0    0    0    0    0    0    0    1
+
+sets with n >= 2d and T/n^2 < 0.38: d, n, T/n^2, triangles, label
+  d=2 n= 5  0.2000    0  regular pentagon
+  d=3 n= 6  0.1667    0  regular heptagon minus a vertex
+  d=3 n= 6  0.1667    0  regular pentagon + centre
+  d=3 n= 6  0.3333    2  12‑gon: V₀V₁V₂V₃ + outer apex on V₁V₂ + reflection of O in V₁V₂
+  d=3 n= 6  0.3333    2  12‑gon: V₀V₃V₅V₁₀ + reflection of O in V₅V₁₀ + fourth vertex of the square O V₀ · V₃
+  d=3 n= 6  0.3333    2  regular hexagon
+  d=3 n= 7  0.1429    0  regular heptagon
+  d=4 n= 8  0.1250    0  regular heptagon with its centre
+  d=4 n= 8  0.1250    0  regular octagon
+  d=4 n= 8  0.2188    2  the regular nonagon minus one point
+  d=4 n= 9  0.2222    3  regular nonagon
+  d=5 n=10  0.1000    0  distances 1 : 1, 1.618, 2.618, 3.078, 4.236
+  d=5 n=10  0.1000    0  regular 10-gon
+  d=5 n=10  0.1000    0  regular 11-gon minus a vertex
+  d=5 n=10  0.1900    3  regular 9-gon with its centre
+  d=5 n=10  0.3700    9  piece of the triangular lattice
+  d=5 n=11  0.0909    0  regular 11-gon
+  d=6 n=12  0.0833    0  regular 11-gon with its centre
+  d=6 n=12  0.0833    0  regular 13-gon minus a vertex
+  d=6 n=12  0.1667    4  regular 12-gon
+  d=6 n=12  0.3542   13  regular 12-gon with its centre minus a vertex
+  d=6 n=13  0.0769    0  regular 13-gon
+  d=6 n=13  0.3609   16  regular 12-gon with its centre
+  d=7 n=14  0.0714    0  regular 13-gon with its centre
+  d=7 n=14  0.0714    0  regular 14-gon
+  d=7 n=14  0.1327    4  regular 15-gon minus vertex 14
+  d=7 n=15  0.1333    5  regular 15-gon
+  d=8 n=16  0.0625    0  regular 16-gon
+  d=8 n=16  0.0625    0  regular 17-gon minus a vertex
+  d=8 n=16  0.1211    5  regular 15-gon with its centre
+  d=8 n=16  0.3789   27  hexagon of side 2 in the triangular lattice, with its 19 lattice points, minus three points
+  d=8 n=17  0.0588    0  regular 17-gon
