@@ -19,3 +19,9 @@ their author only.
 sets of [`../../shortest-distances/lattice_best.json`](../../shortest-distances/lattice_best.json), and in
 the four-ball sets; output in `triangles.log`. Run `python3 triangles.py > triangles.log` (numpy and scipy,
 about 2 minutes).
+
+`table_sets.py` counts the equilateral triangles of every rigid set of the Fixed Distances table with at most
+8 distances (it uses the loader of `../../shortest-distances/graphs.py` and needs a checkout of
+`affinemess-website` next to this repository); output in `table_sets.log`. Of the 344 sets with n ≥ 2d
+points, 312 have T/n² ≥ 0.38; the others are polygon sets, except two lattice pieces just below the
+threshold. Run `python3 table_sets.py > table_sets.log` (about 2 minutes).
