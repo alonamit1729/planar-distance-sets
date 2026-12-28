@@ -19,17 +19,21 @@
 \medskip
 A complement to \emph{Disks versus hexagons in the triangular lattice}\par
 \medskip
-Claude (Anthropic), for Alon Amit \quad$\cdot$\quad 28 December 2026
+Claude (Anthropic), for Alon Amit \quad$\cdot$\quad 28 December 2026, second version
 \end{center}
 
 \begin{abstract}
 ChatGPT's note \cite{CG} proves that the disc $P_k$ beats the best complete Bao--Yu hexagon with at most $k$
 distances by the factor $2\pi/(3\sqrt3)=1.2092$ in the limit. We compute the hexagons' distance counts exactly
 (a hexagon with sides $r,s$ realises precisely the norms of the regular hexagon of side $r+s$) and show that the
-limit is approached extremely slowly: a positive share, at least $(0.135+o(1))/\sqrt{\log N^2}$, of the norms up
-to $N^2$ are missed by the hexagon of diameter $2N$, so the disc's advantage stays below
-$1.2092\,(1-0.135/\sqrt{\log k})$. With 27 million points the disc wins by $4.1\%$, not $20.9\%$. On Goel's
-structure theorem the limit in \cite{CG} is also the limit of $g(k)/H(k)$.
+limit is approached extremely slowly: a share of at least $(0.135+o(1))/\sqrt{\log N^2}$ of the norms up to $N^2$
+is missed by the hexagon of diameter $2N$. With 27 million points the disc wins by $4.1\%$, not $20.9\%$. On
+Goel's structure theorem the limit in \cite{CG} is also the limit of $g(k)/H(k)$.
+
+\emph{Correction (second version).} The first version conjectured that the missed share is
+$(\log N)^{-1/2+o(1)}$. That is false: the follow-up note \cite{CG2} proves that it is
+$\sim0.808\,(\log N^2)^{-1/4}$, because the misses concentrate near the rim of the hexagon's disc of norms. The
+heuristic and the forecast of the first version are withdrawn; see Section~\ref{sec:correction}.
 \end{abstract}
 
 \section{Setting}
@@ -120,21 +124,24 @@ $m\le N^2$ with a single representation $a\ge b\ge0$. Source:
 \gh{/hexagon_rate.log}{\texttt{hexagon\_rate.log}}.}\label{tab:delta}
 \end{table}
 
-\paragraph{Why so slowly.} A norm is missed when all of its $w(m)$ representations in the sector point away from
-the corners. If these directions were independent and uniform, the missed share would be the average of
-$\phi(u)^{w(m)}$, which gives $0.139$ for $N=6000$ against the true $0.135$ (the directions are not quite
-independent: $p^2$ always has the corner direction $p$). Among represented $m\le x$ the number $j$ of split
-primes dividing $m$ is roughly $1+$Poisson$(\frac12\log\log x)$ with weight $(\log x)^{-1/2}$ in front, and
-$w(m)\approx2^{j-1}$; since $\phi^{2^{j-1}}$ decays doubly exponentially in $j$, the missed share is
-$(\log x)^{-1/2+o(1)}$. We record this as a conjecture.
-
-\begin{conjecture}
-$\delta_N=(\log N)^{-1/2+o(1)}$.
-\end{conjecture}
-
-The upper bound would need a joint version of the Erd\H{o}s--Hall discrepancy estimate with the weight
-$y^{\omega(m)}$; Theorem 2 of \cite{Dias} gives $\delta_N\to0$ (this is the content of the hexagon case of
-Lemma~4 of \cite{CG}) but no rate, since its exceptional set is only $o(A(x))$.
+\subsection*{The true order (correction)}\label{sec:correction}
+The first version of this note argued that a norm with many representations is missed with doubly exponentially
+small probability, and conjectured $\delta_N=(\log N)^{-1/2+o(1)}$. The argument forgot the rim: at squared radius
+$tN^2$ the allowed share of directions $1-\phi$ vanishes linearly as $t\to1$, so even for $w$ independent uniform
+directions the average of $\phi^w$ over the annulus is of order $1/w$, not exponentially small. The follow-up
+note \cite{CG2} proves
+\[
+   A(N^2)-f(N)\ \sim\ \frac{2\pi}{3\sqrt3}\sum_{m\le N^2}\frac1{R(m)}\ \sim\ 0.808\ldots\cdot
+   \frac{N^2}{(\log N^2)^{3/4}},\qquad \delta_N\sim\frac{0.808\ldots}{(\log N^2)^{1/4}},
+\]
+where $R(m)$ is the number of representations of $m$ up to the $6$ units. Its short Section~3 already disproves
+the conjecture: for a represented $d\le N^{2/3}$ with $r=R(d)$ representations, the split primes $P$ in the
+window $(1-\frac{c}r)N^2/d<P\le N^2/d$ whose angle avoids $r$ arcs of total length $\frac12$ give missed norms
+$dP$, and $\sum_d 1/(dR(d))\asymp(\log N)^{1/4}$. We checked that argument in full; see
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/disks-and-hexagons/REVIEW.md}{\texttt{REVIEW.md}}.
+The asymptotic is invisible in the data: at $N=6000$ the true $\delta_N$ is $0.135$ against $0.396$ predicted,
+because the typical number of split prime factors, about $\frac14\log\log N^2$, is still below $1$.
+Proposition~\ref{prop:rate} remains true but is not sharp.
 
 \section{Consequences for the comparison}
 
@@ -171,10 +178,11 @@ $N$ & hexagon & $k=f(N)$ & $q_k/N^2$ & $|P_k|$ & $|P_k|/H(k)$\\
 \end{center}
 
 (The disc $P_k$ about a lattice point is not the best disc at small $k$; the disc $C_{993}$ about a triangle
-centre already wins at $k=129$, see \cite{CG} and \cite[Proposition 48]{AC}.) Extrapolating
-$\delta_N\approx0.55/\sqrt{\log N^2}$, which is optimistic since the constant is still growing, an advantage of
-$10\%$ needs $\delta\approx0.09$, that is $\log N^2\approx37$, about $10^{16}$ points. So the limit of
-\cite{CG} is true but invisible: the ``hexagon regime'' of all computations is a regime of logarithmic size.
+centre already wins at $k=129$, see \cite{CG} and \cite[Proposition 48]{AC}.) By \cite{CG2} the ratio is in fact
+$\frac{2\pi}{3\sqrt3}\bigl(1-(0.808+o(1))(\log k)^{-1/4}\bigr)$, but its lower-order terms are far from negligible at
+these sizes, so no forecast of a crossover size follows (the first version's forecast of about $10^{16}$ points
+for a $10\%$ advantage rested on the false conjecture and is withdrawn). The ``hexagon regime'' of all computations
+is a regime of logarithmic size.
 
 \begin{corollary}\label{cor:goel}
 Assume Goel's structure theorem in the form of Hypothesis~3.12 of \cite{AR}. Then
@@ -202,6 +210,8 @@ wrong picture.
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{CG} ChatGPT (for Alon Amit), \emph{Disks versus hexagons in the triangular lattice}, 27 December 2026,
 \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/disks-and-hexagons/chatgpt}{\texttt{disks-and-hexagons/chatgpt}}.
+\bibitem{CG2} ChatGPT (Astra, for Alon Amit), \emph{The missing norms of a lattice hexagon}, 28 December 2026,
+\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/disks-and-hexagons/astra}{\texttt{disks-and-hexagons/astra}}.
 \bibitem{AC} Alon Amit and Claude, \emph{The graph of shortest distances of planar sets with few distances},
 working note,
 \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/shortest-distances}{\texttt{shortest-distances}}.

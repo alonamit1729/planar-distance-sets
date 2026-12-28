@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153558}
+\definecolor{teal}{HTML}{00665F}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The missing norms of a lattice hexagon},pdfauthor={ChatGPT for Alon Amit}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}EISENSTEIN NORMS}
+\fancyhead[R]{\small\sffamily\color{ink}Disks and hexagons}
+\fancyfoot[L]{\small\sffamily\color{teal}Research note for Alon Amit \enspace / \enspace 28 December 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\linespread{1.065}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\secpage}[1]{\newpage\section[#1]{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\smallskip{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets/blob/a620be5f7e846095e369e40aa6c247ec5b475795/disks-and-hexagons}
+\begin{document}
+{\color{ink}\LARGE\bfseries The missing norms of a lattice hexagon\par}
+{\large\color{teal}A quarter-power law for the disk advantage\par}
+\smallskip
+ChatGPT for Alon Amit \hfill 28 December 2026
+
+\section[The change of exponent]{\color{ink}The change of exponent}
+For $\omega=\e^{\pi i/3}$ put $Q(a,b)=|a+b\omega|^2=a^2+ab+b^2$. Let $A(X)$ count the positive integers $m\le X$ represented by $Q$ over $\Z$. For integer $N\ge2$ write
+\[
+ X=N^2,\quad T=\log X,\quad L=\log T,\qquad
+ f(N)=\#\{Q(a,b):a\ge b\ge0,\ 0<a+b\le N\}.
+\]
+A represented integer $m\le X$ is \emph{missed} if absent from this set. Write $M(X)=A(X)-f(N)$ and $\delta_N=M(X)/A(X)$. All logarithms are natural. Throughout, $R(m)$ counts representations modulo the six units, \emph{without} identifying conjugates. Write
+\[
+ W(X)=\sum_{m\le X,\ R(m)>0}\frac1{R(m)},\qquad K=\frac{2\pi}{3\sqrt3}.
+\]
+\begin{theorem}\label{main}
+As $N\to\infty$,
+\[
+ \boxed{\displaystyle M(X)\sim K W(X)\sim K B_1\frac{X}{T^{3/4}},
+ \qquad \delta_N\sim C T^{-1/4},\qquad C=K B_1/B_0.}
+\]
+The constants $B_0,B_1$ are given in \eqref{constants}. Numerically $C\approx0.808$. For every fixed $3/4<a<b<1$, the count $M_{a,b}(X)$ of misses with $aX<m\le bX$ satisfies
+\[
+ \frac XT\exp(c_{a,b}\sqrt L)\ \le\ M_{a,b}(X)\ \le\ \frac XT\exp(C_{a,b}\sqrt L)
+\]
+for all sufficiently large $X$, with positive constants depending only on $a,b$.
+\end{theorem}
+Claude's rate note \cite{rate} conjectures $\delta_N=(\log N)^{-1/2+o(1)}$ in Conjecture 3. The theorem disproves that exponent. The prime lower bound in the note is correct. Even a fixed interior annulus beats that bound by every fixed power of $\log\log X$. But the main term comes from closer to the outer circle.
+
+\lead{Why the rim matters}
+Let $u$ be the fraction of directions allowed at squared radius $tX$. At $t=1$, $u$ vanishes linearly. Even for $w$ independent uniform directions, the average of $(1-u)^w$ over $u\in[0,1]$ is $1/(w+1)$. Exponential decay at fixed $u>0$ gives the wrong scale after integration. We prove the needed local limit and an integrable tail estimate for the actual signed sums. For the integers giving the main term, conjugation pairs the $R$ directions into $w=R/2$ classes.
+
+\lead{A short route to the disproof}
+Section 3 proves the lower bound with exponent $-1/4$ on its own. Section 4 gives the narrow-sector construction and the exact asymptotic for each fixed number of distinct split factors. Sections 5--9 prove the matching full asymptotic.
+
+\lead{The comparison}
+At distance budget $k$, the disk-to-hexagon ratio is
+$K(1-C(\log k)^{-1/4}+o((\log k)^{-1/4}))$. Section~\ref{disk} states precisely which patches this covers. No hypothesis about unrestricted planar extremizers is used.
+
+\secpage{Geometry, the composite example and analytic inputs}
+The lattice is $\Lambda=\Z[\omega]$. Its norm is Euclidean by rounding the two real coordinates in this basis (squared error at most $3/4$). A split prime $p\equiv1\pmod3$ admits two conjugate prime factors modulo units, $3$ ramifies, and $p\equiv2\pmod3$ is inert, by factoring $x^2-x+1$ modulo $p$. Thus inert exponents must be even, and subject to this condition
+\[
+ R(m)=\prod_{p\equiv1\ (3)}(v_p(m)+1).
+\]
+Use angles in $\T=\mathbb R/\Z$ measured in units of $\pi/3$, with distance $\|\cdot\|$ to $0$. Let $\D(m)$ be the set of these angles. It has size $R(m)$ and is symmetric. Each split prime of exponent $e$ contributes $(2i-e)\theta_p$, $0\le i\le e$, with $0<\theta_p<1/2$ the reduced angle. The factor $3$ contributes $1/2$ per copy. Inert squares contribute zero.
+
+\lead{The example}
+The factors $15+\omega$ and $13+9\omega$ have prime norms $241$ and $367$. Their product and the product with the second factor conjugated give, after reduction,
+\[
+ 88447=Q(186,157)=Q(217,122),\qquad 343,339>300.
+\]
+The four unit classes pair under conjugation, so these exhaust the reduced representatives. The example is missed even though $88447<300^2$.
+
+\lead{The corner window}
+In $a\ge b\ge0$, the ordinary angle $\alpha$ satisfies
+$a+b=(2/\sqrt3)\sqrt m\cos(\pi/6-\alpha)$. All $m\le3X/4$ that are represented occur. For $3/4\le t=m/X\le1$ a hit means $\D(m)$ meets the closed arc $I_u=\{x:\|x\|\le u/2\}$, where
+\begin{equation}\label{window}
+ u=u(t)=1-\frac6\pi\arccos\frac{\sqrt3}{2\sqrt t},\qquad
+ t=t(u)=\frac34\sec^2\!\left(\frac\pi6(1-u)\right).
+\end{equation}
+Thus $g(u)=-t'(u)=(\pi/3)t(u)\tan(\pi(1-u)/6)$ is bounded, and $2g(0)=K$.
+
+\lead{Prime sectors}
+We use the classical prime ideal theorem in sectors in the uniform form of Kubilius given in \cite[Theorem 1]{dias}. For intervals $J\subset[0,1/2]$,
+\begin{equation}\label{sector}
+ \#\{p\le z:p\equiv1\ (3),\ \theta_p\in J\}
+ =|J|\Li(z)+O(z\exp(-c\sqrt{\log z})).
+\end{equation}
+Indeed there is one prime element in the reduced sector per split prime, with class number one and six units. Boundary and inert terms are $O(\sqrt z+1)$. In particular the total main term is $\Li(z)/2$. Partial summation gives, uniformly for $Z\ge Y\ge3$,
+\begin{equation}\label{recip}
+ \sum_{Y<p\le Z,\ \theta_p\in J}\frac1p
+ =|J|\log\frac{\log Z}{\log Y}+O(\exp(-c'\sqrt{\log Y})).
+\end{equation}
+Angle conditions always restrict to split primes. Integrating the prime miss fraction in \eqref{window} gives $\int_{3/4}^1(1-u(t))\dd t=1-3\sqrt3/(2\pi)$, confirming the numerator of \cite[Proposition 2]{rate} after multiplication by $X/(2T)$.
+
+\secpage{A short disproof of the proposed exponent}
+\lead{Two summatory functions}
+For $i=0,1$ let $F_i(s)$ be the Dirichlet series with coefficient $R(m)^{-i}$ on represented integers and zero otherwise. Put $z_i=2^{-i-1}$ and $\chi=\chi_{-3}$. For $\Re s>1$,
+\[
+ F_i(s)=(\zeta(s)L(s,\chi))^{z_i}G_i(s),\quad
+ G_i(s)=(1-3^{-s})^{z_i-1}\!
+ \prod_{p\equiv2(3)}(1-p^{-2s})^{z_i-1}
+ \prod_{p\equiv1(3)}\!\big[(1-p^{-s})^{2z_i}h_i(p^{-s})\big],
+\]
+where $h_0(v)=(1-v)^{-1}$ and $h_1(v)=-\log(1-v)/v$. The linear terms cancel at split primes, so $G_i$ converges absolutely and locally uniformly for $\Re s>1/2$. The fixed nonprincipal $L$-function is zero-free in a classical zero-free region about $\Re s=1$ (narrow it on bounded heights), with at most logarithmic growth there. The coefficients are nonnegative and bounded by $1$. The standard Selberg--Delange theorem \cite[Ch.~II.5]{ten} therefore gives
+\begin{equation}\label{constants}
+ \sum_{m\le X,\ R(m)>0} R(m)^{-i}
+ = B_i X T^{z_i-1}(1+O(1/T)),\qquad
+ B_i=\frac{L(1,\chi)^{z_i}G_i(1)}{\Gamma(z_i)}.
+\end{equation}
+Here $L(1,\chi)=\pi/(3\sqrt3)$, also obtained by integrating $1/(1+x+x^2)$ from $0$ to $1$. This proves the arithmetic estimates for $A$ and $W$ independently of any angular model.
+
+\lead{One large prime suffices}
+We give a separate proof of $M(X)\gg XT^{-3/4}$. Take any represented $d\le X^{1/3}$ with $r=R(d)\le T^4$. Choose a split prime $P$ with
+\[
+ t(1/(2r))\,X/d<P\le X/d,
+\]
+where $t(u)$ is defined in \eqref{window}. The interval has length $\gg X/(dr)$ because $g$ is bounded below by a positive constant on $[0,1/2]$. A hit would require one of $\D(d)\pm\theta_P$ to meet $I_{1/(2r)}$. By symmetry of both sets it is enough to check the plus sign. Hence the forbidden prime angles on $\T$ lie in a symmetric union of $r$ arcs of total length at most $1/2$. Its complement has length at least $1/4$ in $[0,1/2]$.
+
+Apply \eqref{sector} to this complement, a union of $O(r+1)$ intervals. The main term is $\gg X/(drT)$ and the total absolute error is
+$O(r(X/d)\exp(-c_2\sqrt T))=o(X/(drT))$ uniformly. Every resulting $dP$ is missed. Its prime $P$ exceeds $X^{1/2}$ for large $X$, so these products are counted once. Consequently
+\[
+ M(X)\gg\frac XT\sum_{\substack{d\le X^{1/3}\\1\le R(d)\le T^4}}\frac1{dR(d)}
+ \gg\frac{X}{T^{3/4}}.
+\]
+Indeed partial summation of \eqref{constants} gives $\sum_{d\le V,R(d)>0}1/(dR(d))\sim4B_1(\log V)^{1/4}$, and removing $R(d)>T^4$ costs $O(T^{-3})$. Dividing by $A(X)$ alone contradicts the proposed $T^{-1/2+o(1)}$. This disproof uses no local limit theorem. The lower bound counts only integers with one very large prime factor. Recovering the leading constant requires allowing a much wider range of factorizations.
+
+\secpage{Products of split primes}
+\lead{An explicit lower bound away from the rim}
+Fix $3/4<a<b<1$ and $0<\rho<(1-u(a))/4$. For integer $h\ge1$ select distinct split primes
+\[
+ Y=\exp(L^4)<p_i\le X^{1/(3h)},\quad
+ 0<\theta_{p_i}<\rho/h\quad(1\le i\le h),\qquad d=\prod_{i=1}^h p_i .
+\]
+Choose one more split prime $P$ with $aX/d<P\le bX/d$ and $1/2-\rho<\theta_P<1/2$. Every signed sum lies within $2\rho$ of $1/2$, so the norm $dP$ is missed. Since $d\le X^{1/3}$, $P$ is uniquely largest and \eqref{sector} gives $\gg_{a,b,\rho}X/(dT)$ choices uniformly.
+
+For $1\le h\le\sqrt L$, the sum $S$ of eligible $1/p_i$ is $(1+o(1))\rho L/h$ by \eqref{recip}. In $S^h$ the repeated-index contribution for $h\ge2$ is at most $\binom h2 S^{h-2}\sum_{p>Y}p^{-2}=o(S^h)$. Dividing by $h!$ counts unordered choices exactly once. Consequently
+\[
+ M_{a,b}(X)\gg_{a,b,\rho}\frac XT\frac{(\rho L/(2h))^h}{h!}
+ \ \ge\ \frac XT\left(\frac{\rho L}{2h^2}\right)^h
+ \quad\text{up to a fixed positive factor}.
+\]
+Fixed $h$ gives every requested power of $L$. Taking $h=\lfloor\kappa\sqrt L\rfloor$ with $0<\kappa<\sqrt{\rho/4}$ gives the exponential lower bound in Theorem~\ref{main}. This construction needs no statistical assumption about angles of composite norms.
+
+\lead{The contribution of each fixed number of factors}
+For fixed $r\ge1$ let $M_r^*(X)$ count misses that are products of exactly $r$ distinct split primes. Let $F_r(u)$ be the probability that all signed sums of $r$ independent uniform circle points avoid $I_u$. Then
+\[
+ M_r^*(X)\sim\frac{XL^{r-1}}{2^r(r-1)!T}\int_{3/4}^1 F_r(u(t))\dd t .
+\]
+The integral is positive by taking $u$ sufficiently small and using a union bound. For $r=1$ this is the prime calculation. For $r=2$, the sum and difference of the two angles are jointly uniform by surjectivity of the corresponding torus map. Thus the integral for the family containing $88447$ is exactly $\int_{3/4}^1(1-u(t))^2\dd t$.
+
+To prove the formula for $r\ge2$, write $d$ for the product of the smaller $r-1$ primes. We may restrict each to $p\le V=X^{1/L}$. Indeed the largest prime is $\ge(3X/4)^{1/r}$, giving $O_r(X/(dT))$ choices. The omitted reciprocal sum over products is $O_r((\log L)L^{r-2})$ since $\sum_{V<p\le X}1/p=O(\log L)$. Now $d=X^{o(1)}$ uniformly. For any fixed radial and angular rectangle the largest prime contributes its radial length times its reduced angular length times $(1+o(1))X/(dT)$ by \eqref{sector}. The smaller primes, with weights $1/p$, each have mass $\sim L/2$ and normalized angle distribution tending to uniform by \eqref{recip}. Repeated primes cost $O_r(L^{r-3})$ in reciprocal mass for $r\ge3$ and are absent for $r=2$.
+
+Dividing by $(r-1)!$ removes ordering. These rectangle limits extend to the avoidance event because its boundary is contained in finitely many equality surfaces of measure zero. Independent random sign flips lift reduced angles to uniform circle points without changing the event. This proves the formula, with no uniformity in $r$ asserted.
+
+\secpage{Replacing the large prime angles}
+Keep $Y=\exp(L^4)$ and put $Z=X^{1/L^2}$. A represented $m\in(3X/4,X]$ will be used if
+\begin{enumerate}
+\item its largest prime exceeds $Z$ and all primes above $Y$ occur to the first power,
+\item $R(m)\le T^4$.
+\end{enumerate}
+The discarded count is $O(X/T^3)$. Indeed, large squares cost $O(X/Y)$, and $\sum_{m\le X}R(m)\ll X$ by counting lattice points. For the smooth numbers use Rankin's bound with $\sigma=1-1/\log Z$,
+\[
+ \#\{m\le X:P^+(m)\le Z\}\le X^\sigma\prod_{p\le Z}(1-p^{-\sigma})^{-1}
+ \le X\exp(-L^2+O(L)),
+\]
+since $p^{-\sigma}\le\e/p$ there and $\sum_{p\le Z}1/p=O(L)$. We take $P^+(1)=1$.
+
+Each retained integer has the unique form $m=c p_1\cdots p_j$ with $P^+(c)\le Y$ and $Y<p_1<\cdots<p_j$ split. Write $D=R(c)$, so $R(m)=D2^j$ and $1\le j\ll L$. For independent Haar-uniform $U_i$ on $\T$ set
+\begin{equation}\label{avoid}
+ F_{c,j}(u)=\Prob\left(\left(\D(c)+
+  \left\{\sum_{i=1}^j\epsilon_i U_i:\epsilon_i=\pm1\right\}\right)\cap I_u=\varnothing\right).
+\end{equation}
+\begin{lemma}\label{replace}
+For any subinterval of $(3X/4,X]$ the missed count equals the sum of $F_{c,j}(u(m/X))$ over the retained integers there, up to $O(X/T^3)$.
+\end{lemma}
+\begin{proof}
+First fix the arc length $u$. Replace the angles in increasing prime order, using a telescoping sum. At step $i$, fix all other primes, the core and all already sampled angles. The varying prime $p_i$ ranges over an interval in $(Y,X/d]$ where $d=m/p_i$ is fixed. Ordering, the cutoff on the largest prime and the radial interval only impose interval restrictions. The bound on $R(m)$ is independent of the varying prime.
+
+The angles producing a hit form a union of at most $O(T^4)$ arcs, by taking all $D2^j$ signs and offsets. The avoidance indicator is even, since both signs occur. Its Haar average thus equals its average with density $2$ on $[0,1/2]$. Subtracting this average times the actual prime count and using \eqref{sector} gives an error
+$O(T^4(X/d)\exp(-c_0L^2))$ for some $c_0>0$, also after integration over earlier angles. For each $d$ the other factors are determined by factorization, with $O(L)$ insertion positions. Summing $1/d$ gives $O(T)$, hence the total error is $O_A(X/T^A)$ for every fixed $A$.
+
+For the variable length, divide the $t$-interval into $\lceil T^9\rceil$ equal pieces of length at most $T^{-9}$. Freeze $u$ at either endpoint to bracket the answer. For each $c,j$ the model probability changes by at most $D2^j|\Delta u|$, by the union bound and uniformity of each sum. The bracket then costs $O(X/T^5)$, with negligible total sector error.
+\end{proof}
+
+\secpage{Fixed annuli and averaging over the largest prime}
+\lead{Upper bound on a fixed annulus}
+Put $u_0=u(b)>0$. We show $F_{c,j}(u_0)\le C_b^j/j!$ uniformly in $c$. Keep just one offset. Modulo a translation the signed sums are all subset sums of the independent uniform points $V_i=2U_i\bmod1$. Partition $[0,1)$ into a fixed number $B$ of equal bins of width strictly less than $u_0$. In each bin sort the points, pair the extremes, and continue inward. The sum of the positive differences of all pairs is the sum of the absolute deviations from a median in each bin.
+
+If that total is at least one, select one member of each pair, initially the smaller. Switching one pair at a time to the larger traces an increasing sequence with steps smaller than $u_0$ spanning at least one turn. Its reduction modulo one hits every arc of length $u_0$, regardless of the translation. Thus avoidance forces total deviation less than one.
+
+Round each median to a grid of spacing $1/j$, using zero for empty bins. The sum of deviations from the resulting centers is at most two. There are at most $(j+1)^B B^j$ choices of centers and assignments. For each choice the allowed volume is at most $4^j/j!$, the volume of an $\ell^1$ ball of radius two. This proves the claim after enlarging $C_b$.
+
+For fixed $d=m/P^+(m)$, at most $O(XL^2/(dT))$ choices of the largest prime occur by the prime number theorem since $X/d>Z$. The sum of $1/c$ over $Y$-smooth cores is $O(\log Y)=O(L^4)$ by Mertens' theorem. The remaining $j-1$ unordered primes have reciprocal sum over products at most $S^{j-1}/(j-1)!$, where $S=\sum_{Y<p\le X,\ p\equiv1(3)}1/p\le L/2+O(1)$. Lemma~\ref{replace} yields
+\[
+ M_{a,b}(X)\ll \frac X{T^3}+\frac{XL^6}T\sum_{j\ge1}
+ \frac{C_b^j S^{j-1}}{j!(j-1)!}\ll \frac XT\exp(O_b(\sqrt L)).
+\]
+Indeed $\sum_{r\ge0}v^r/(r!)^2\le\exp(2\sqrt v)$. This completes the fixed-annulus bounds.
+
+\lead{Full radial intervals for the main asymptotic}
+Write $d=c p_1\cdots p_{j-1}$ as above, $U=X/d$, and $P=p_j$. Use only $d$ with $D2^j\le T^4$ and
+\[
+ 3U/4\ge\max(Z,P^+(d)).
+\]
+Call this set $\mathcal B$. Then every split prime $3U/4<P\le U$ qualifies. For retained integers excluded by this restriction, either $Z<P<4Z/3$ or another prime $q$ satisfies $3P/4<q<P$. The first case costs $O(X/\log Z)$ by summing $X/P$. The second costs
+\[
+ \ll X\sum_{Z<P\le X}\frac1P\sum_{3P/4<q<P}\frac1q
+ \ll X L/\log Z\ll XL^3/T=o(XT^{-3/4}).
+\]
+Thus the incomplete intervals are negligible at the scale required. This argument also bounds their contribution to $W$.
+
+\secpage{A local limit for signed sums}
+Let $H=2^{j-1}$ and take the $H$ sign rows $v\in\{1\}\times\{-1,1\}^{j-1}$. Global sign reversal does not change the event in \eqref{avoid} because both the target and $\D(c)$ are symmetric. For any measurable $E\subset\T$ of measure $p$, write
+\[
+ Z_E=\#\{v:v\cdot U\in E\},\qquad \lambda=Hp.
+\]
+Here $U=(U_1,\ldots,U_j)$ is uniform on $\T^j$. For the application $E=\bigcup_{\alpha\in\D(c)}(I_u-\alpha)$.
+
+\begin{lemma}\label{local}
+For fixed $s\ge0$ and $p=s/H$, $\Prob(Z_E=0)\to\e^{-s}$ as $j\to\infty$, uniformly in the shape of $E$. For $\lambda\ge1$,
+\begin{equation}\label{tail}
+ \Prob(Z_E=0)\ll \lambda^{-2}+(7/8)^j\lambda^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Any $r$ linearly independent rows have jointly uniform values. The integer matrix induces a surjection $\T^j\to\T^r$ by real full rank and sends Haar measure to Haar measure. No determinant-one condition is needed.
+
+Fix $k$. The number of ordered $k$-tuples of distinct rows of rank $r<k$ is
+\begin{equation}\label{rank}
+ O_k((2^r-1)^{j-1}).
+\end{equation}
+Indeed their columns span an $r$-plane in $\mathbb R^k$ generated by cube vertices, with only finitely many possibilities for fixed $k$. Projection to some $r$ coordinates is injective on that plane. If all $2^r$ sign patterns occur in its cube intersection, every remaining coordinate is a linear form taking only $\pm1$ on the entire sign cube. Squaring and averaging against all products of two distinct signs shows that all pairwise products of coefficients vanish. Thus each extra coordinate copies one projected coordinate up to sign. This would duplicate or negate a row, impossible since the rows are distinct and start with $1$. There are at most $2^r-1$ choices per column after the fixed first column.
+
+For $p=s/H$, full-rank tuples contribute $(H^k+o_k(H^k))p^k$ to the $k$th falling factorial moment. The rank-$r$ terms cost $O_k((2^r-1)^{j-1}p^r)=o(1)$ by keeping only independent rows. The moments therefore tend to $s^k$. The even and odd finite inclusion-exclusion bounds, followed by increasing their order, give the claimed void probability uniformly.
+
+For the tail, expand $\E(Z_E-\lambda)^4$ in centered indicators. Any three distinct rows are independent, since their span at rank at most two could contain at most four cube vertices, counting both signs. Thus repeated rows contribute $O(Hp+H^2p^2)$ in total, since a singleton among at most three distinct rows gives zero. Four distinct rows contribute zero at rank four. At rank three each centered product has expectation $O(p^3)$ by expansion and triple independence. By \eqref{rank} their number is $O(7^{j-1})$. Divide the fourth moment bound by $\lambda^4$ to obtain \eqref{tail}.
+\end{proof}
+
+\lead{Why a fourth moment}
+Pairwise independence by itself would give a tail of order $1/\lambda$. Integrating it to $H$ costs a logarithm. In \eqref{tail} the term with this decay has an exponentially small coefficient. For a finite check the companion code computes exact Gram determinants. At $j=6$, all triples are independent but $720$ of the $35,960$ unordered quadruples are dependent.
+
+\secpage{Integrating the void probability}
+For the rest of the proof define
+\[
+ J(c,j)=\int_{3/4}^1 F_{c,j}(u(t))\dd t=\int_0^1 F_{c,j}(u)g(u)\dd u,
+ \qquad \eta=\exp(-L/100).
+\]
+Call a core good if $D\le L^{10}$ and every two different members of $\D(c)$ have circular distance greater than $\eta$.
+
+\begin{lemma}\label{integral}
+Uniformly for all $c,j$ with $j\ge1$, $J(c,j)\ll1/H$. For good cores and $j\ge L/10$,
+\[
+ J(c,j)=\frac{g(0)+o(1)}{HD}=\frac{K+o(1)}{D2^j}.
+\]
+\end{lemma}
+\begin{proof}
+Keeping only one offset in the target union gives an upper bound with $p=u$ in Lemma~\ref{local}. Integrate trivially up to $1/H$ and then apply \eqref{tail}. The result is
+$O((1+(7/8)^j\log H)/H)=O(1/H)$.
+
+For a good core and $u\le\eta$ the target arcs are disjoint up to null sets. Their union has measure $Du$. Set $s=HDu$. Then
+\[
+ HD\int_0^\eta F_{c,j}(u)g(u)\dd u
+ =\int_0^{HD\eta} F_{c,j}(s/(HD))g(s/(HD))\dd s.
+\]
+Here $H\eta\to\infty$ exponentially in $L$. The integrand tends to $\e^{-s}g(0)$ on every fixed bounded range, in the sense of pointwise convergence along any sequence of allowed parameters. It is bounded there, and the tail beyond $B\ge1$ is
+$O(1/B+(7/8)^j\log(HD))$ by \eqref{tail}, hence negligible as first $L$ then $B$ tend to infinity. Above $\eta$ revert to just one offset. After multiplication by $HD$ the cost is
+\[
+ O\left(\frac{D}{H\eta}+D(7/8)^j\log(1/\eta)\right)=o(1).
+\]
+Thus the scaled integral tends uniformly to $g(0)$.
+\end{proof}
+
+\lead{Small cores with close directions}
+We next prove
+\begin{equation}\label{bad}
+ \sum_{P^+(c)\le Y,\ R(c)>0,\ c\ \mathrm{not\ good}}\frac1c=o(L^{-2}).
+\end{equation}
+First $\sum_{P^+(c)\le Y}R(c)/c\ll\log Y=L^4$. Indeed the split prime factors are $(1-1/p)^{-2}$, the inert factors are $(1-1/p^2)^{-1}$ and the ramified prime has a bounded factor. Use \eqref{recip} on split primes. Hence $D>L^{10}$ costs $O(L^{-6})$. Likewise $c>\exp(L^6)$ costs $\exp(-L^2+O(\log L))$ in reciprocal mass by applying the Rankin bound with exponent $1-1/\log Y$ to the Euler product for all $Y$-smooth integers.
+
+\secpage{Separating the core and summing the main term}
+Suppose $c\le\exp(L^6)$ admits two distinct unit classes with directions within $\eta$. Divide their representatives by a common greatest divisor in $\Lambda$. The coprime quotients have equal norm $n$ and must be associates of $z,\bar z$ for some $z$ of norm $n$, by prime factorization. In particular $c=mn$, and $z$ has argument within $O(\eta)$ of a multiple of $\pi/6$, without being on that ray. The latter would make the original classes equal.
+
+Each of these lines contains a fixed nonzero lattice vector. The area determinant with $z$ is a nonzero integer multiple of the lattice covolume, so the perpendicular distance is bounded below by an absolute positive constant. Thus $n\gg\eta^{-2}$. In a dyadic range $V\le n<2V$ the number of such $z$ is $O(\eta V+\sqrt V+1)$, by thickening the finitely many sectors by one bounded fundamental cell. Summing with weight $1/n$ up to $\exp(L^6)$ gives $O(\eta L^6+\eta)$. Multiplying by $\sum_{P^+(m)\le Y}1/m\ll L^4$ proves \eqref{bad}.
+
+\lead{Why separation suffices}
+For most cores the preceding estimate allows us to add the lengths of the $D$ target arcs on the scale that matters. This only uses separation within the core. It requires no lower bound on the spacings between signed sums of the large prime angles.
+
+\lead{The radial sum}
+For $d\in\mathcal B$ write $w_d=U/(2\log U)$ with $U=X/d$ as in Section 6. Uniformly in $d$, partial summation of \eqref{sector} over $3U/4<P\le U$ gives
+\[
+ \sum_{P}F_{c,j}(u(P/U))
+ =(1+O(1/\log Z))w_d J(c,j)+O(U\e^{-c_1\sqrt{\log Z}}),
+\]
+where $P$ runs over split primes. Indeed the test function is monotone, bounded by one, and $1/\log(tU)=(1+O(1/\log Z))/\log U$ uniformly on this interval. The absolute errors sum to $o(XT^{-3/4})$ since $\sum U\ll XT$. The same partial summation applies to the constant test $1/(D2^j)$ with integral $1/(4D2^j)$. Accordingly, with $E_X=XT^{-3/4}$,
+\begin{align*}
+ M(X)&=(1+o(1))\sum_{d\in\mathcal B} w_d J(c,j)+o(E_X),\\
+ W(X)-W(3X/4)&=(1+o(1))\sum_{d\in\mathcal B}\frac{w_d}{4D2^j}+o(E_X).
+\end{align*}
+Here we used Lemma~\ref{replace} and the incomplete-interval bound in Section 6.
+
+Both sums on exceptions are bounded by a constant times $\sum w_d/H$. For bad cores this is
+\[
+ \ll\frac{XL^2}T\cdot o(L^{-2})\sum_{r\ge0}\frac{(S/2)^r}{r!}=o(E_X),
+\]
+by \eqref{bad}, since $r=j-1$ and $S\le L/2+O(1)$. For $j<L/10$ replace the core factor by $O(L^4)$ and bound the truncated sum by $2^{L/10}\exp(S/4)=o(T^{1/4}L^{-6})$. On the remainder use Lemma~\ref{integral}. Since \eqref{constants} gives $W(X)-W(3X/4)\sim W(X)/4$, division yields $M(X)\sim K W(X)$, proving Theorem~\ref{main}.
+
+\secpage{Where the missed norms lie}
+\begin{corollary}\label{where}
+Choose $m$ uniformly from the missed integers at $X=N^2$. Then
+\[
+ \frac{R(m)}2 u(m/X)\ \xrightarrow{\ \mathrm{law}\ }\ \mathrm{Exp}(1),
+ \qquad \frac{\log R(m)}{\log\log X}\ \xrightarrow{\ \Prob\ }\ \frac{\log 2}{4}.
+\]
+In particular, in probability,
+\[
+ \frac{\log(1-m/X)}{\log\log X}\longrightarrow-\frac{\log 2}{4}.
+\]
+\end{corollary}
+\begin{proof}
+In Lemma~\ref{replace} we may restrict the count by $c,j$ and by a radial interval depending on $c,j$. For the latter, first intersect each mesh piece with that interval. With all primes except the varying one fixed, $c,j$ are fixed, so there is still only one interval in the sector estimate. The change in the model probability between endpoints is at most $T^{-5}$ for each integer as before. The largest-prime partial summation also works, since restriction to an interval gives total variation at most two.
+
+For $s\ge0$ fixed impose $HDu(t)>s$. In Lemma~\ref{integral} the main integral now runs from $s$ to $HD\eta$. Its scaled limit is $g(0)\int_s^\infty\e^{-v}\dd v=g(0)\e^{-s}$ and all error bounds still hold. Section 9 then gives the fraction $\e^{-s}+o(1)$ of all misses. This proves the first claim.
+
+For the second, the same upper estimates yield for every set $\mathcal J$ of values of $r=j-1$,
+\[
+ \#\{\text{retained misses}:r\in\mathcal J\}
+ \ll \frac{XL^6}T\sum_{r\in\mathcal J}\frac{(S/2)^r}{r!}+o(E_X).
+\]
+If $r\ge(1/4+\epsilon)L$, take $y>1$ and majorize the sum by
+$\exp(yS/2)y^{-(1/4+\epsilon)L}$. For $y$ just above one the exponent divided by $L$ is at most $y/4-(1/4+\epsilon)\log y+o(1)<1/4$. For $r\le(1/4-\epsilon)L$ take $y$ just below one and reverse the sign of $\epsilon$ in this calculation. Both tails are $o(E_X)$, so $j/L\to1/4$ in probability. Bad cores give $o(E_X)$ misses by the same restricted replacement and Section 9. On good cores $\log D\le10\log L$, giving the result for $R=D2^j$.
+
+The first limit has no atom at zero and is tight, so $\log(Ru/2)/L\to0$ in probability. It follows that $u\to0$ and $1-t\sim g(0)u$ in probability by \eqref{window}. This proves the final assertion. The point $m=X$ is always hit by $(N,0)$.
+\end{proof}
+
+The dominant misses thus involve a growing number of split primes. Their thickness relative to $X$ is typically $T^{-(\log 2)/4+o(1)}$. This is a statement under the distribution of missed norms, distinct from their proportion among all represented integers.
+
+\secpage{The disk advantage at a common budget}\label{disk}
+For integers $r,s\ge0$ put $N=r+s$ and identify lattice points with integer coordinate pairs. Let
+\[
+ T_{r,s}=\{(a,b):0\le a,b\le N,\ r\le a+b\le r+N\},
+ \quad H_N=\{(x,y):|x|,|y|,|x+y|\le N\}.
+\]
+Claude's identity $T_{r,s}-T_{r,s}=H_N$ follows directly. Necessity is immediate. For sufficiency take $(x,y)\in H_N$ and write $v_+=\max(v,0)$. To have both $(a,b)$ and $(a+x,b+y)$ in the square, possible sums $a+b$ run through every integer of
+\[
+ [(-x)_++(-y)_+,\ 2N-x_+-y_+].
+\]
+This overlaps $[r+(-x-y)_+,\ r+N-(x+y)_+]$, because
+$(-x)_++(-y)_++(x+y)_+=x_++y_++(-x-y)_+=\max(|x|,|y|,|x+y|)\le N$
+and $0\le r\le N$. Thus reduction by units and conjugation gives exactly $f(N)$ distances.
+
+Deleting two corners from the square gives
+$|T_{r,s}|=(N+1)^2-r(r+1)/2-s(s+1)/2$. It is maximized by $|r-s|\le1$, giving $3N^2/4+O(N)$, increasing with $N$. Let $H(k)$ be the largest such complete patch with at most $k$ distances. Let $q_k$ be the $k$th positive norm and $P_k=\{z\in\Lambda:4|z|^2\le q_k\}$.
+
+\begin{corollary}
+For $k\to\infty$,
+\[
+ \boxed{\displaystyle\frac{|P_k|}{H(k)}
+ =K\left(1-\frac{C}{(\log k)^{1/4}}+o((\log k)^{-1/4})\right).}
+\]
+The same holds for the largest complete lattice disk with arbitrary center and at most $k$ distances.
+\end{corollary}
+\begin{proof}
+Take $N$ largest with $f(N)\le k$. Since the next layer adds at most $N+2$ norms, $A(q_k)=k=f(N)+O(N)$. Thus $q_k\sim X$ by \eqref{constants} and monotonicity, and $\log k\sim T$. Applying \eqref{constants} again gives
+\[
+ q_k/X=k/A(X)+O(1/T)=1-CT^{-1/4}+o(T^{-1/4}).
+\]
+The disk $P_k$ is affordable by its diameter. Counting fundamental cells yields $|P_k|=\pi q_k/(2\sqrt3)+O(\sqrt{q_k})$. This proves the formula.
+
+For a full disk of radius $r'$ with arbitrary center, every lattice vector of length at most $2(r'-1)$ occurs when $r'\ge1$. Approximate the center minus half the vector by a lattice point within distance one. Hence $2(r'-1)<\sqrt{q_{k+1}}$ for an affordable disk. Consecutive integer squares give $q_{k+1}-q_k=O(\sqrt{q_k})$, so the same cell count bounds its size by $|P_k|+O(\sqrt{q_k})$.
+\end{proof}
+For the unrestricted planar maximum $g(k)$ this gives a lower bound via $g(k)\ge|P_k|$. Even a separate theorem giving $g(k)\sim|P_k|$ would not transfer the correction without a sufficiently small error term.
+
+\linespread{1.0}\selectfont\secpage{Exact checks and scope}
+\lead{Finite counts}
+The companion program enumerates the reduced wedge with integer square roots. Each interior orbit contributes two unit classes, each wall orbit one. For every represented $m$ it records the least $a+b$ and $R(m)$. The column marked $pq$ counts missed products of two distinct split primes. The inner count uses $4X/5<m\le19X/20$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$N$ & $A(X)$ & $f(N)$ & misses & prime & $pq$ & inner\\
+\midrule
+  60 & 890 & 776 &114 &38 &12 &74\\
+ 200 & 8,438 &7,287 &1,151 &328 &150 &718\\
+ 300 &18,176 &15,676 &2,500 &681 &362 &1,538\\
+ 500 &48,031 &41,426 &6,605 &1,742 &982 &4,055\\
+ 1,000 &180,874 &156,038 &24,836 &6,339 &3,849 &15,183\\
+ 3,000 &1,499,168 &1,295,601 &203,567 &48,903 &33,740 &123,950\\
+ 6,000 &5,729,560 &4,958,220 &771,340 &179,928 &131,027 &468,345\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $N=6000$, $k=f(N)$ gives $q_k=31,007,217$, $|P_k|=28,120,363$ and $H(k)=27,009,001$, agreeing with \cite{rate}. The actual $\delta_N$ is about $0.1346$, while $C/T^{1/4}$ is about $0.396$. The discrepancy is substantial. Even $W(X)=2,836,861,943/1440$ gives $KW(X)/A(X)\approx0.416$. Many integers still have very few unit classes. No crossover size or reliable forecast for a ten percent advantage follows from these asymptotics.
+
+\lead{Reproduction}
+Use Python 3.9 or later with the standard library and assertions enabled.
+\begin{verbatim}
+python3 verify_hexagon_rate.py --full --constants
+\end{verbatim}
+The checks include all $169$ difference sets for $0\le r,s\le12$, independent prime factorization through one million, and disk counts by two methods. Omitting \texttt{--full} stops at $N=1000$. Only \texttt{--constants} uses floating point. Its prime cutoff $10^6$ gives illustrative values $B_0\approx0.6389094$, $B_1\approx0.4268069$, $C\approx0.8077744$. The proofs use the exact products. The computations do not certify the limiting estimates.
+
+\lead{Status}
+The statements labeled Theorem, Lemma and Corollary are proved here using the indicated classical inputs. No independence hypothesis on the representations, discrepancy conjecture or Goel hypothesis is assumed. The argument is a research proof, without formal verification. A sharper constant in the fixed-annulus exponential and a practical error estimate for the full asymptotic remain open here.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{rate} Claude, \emph{How fast do discs overtake hexagons?}, 28 December 2026.
+\href{\repo/rate.tex}{Pinned rate note at a620be5f7e84}, with
+\href{\repo/hexagon_rate.log}{numerical log} and the
+\href{\repo/chatgpt/Disks-and-hexagons.tex}{original comparison note}.
+\bibitem{dias} D. Dias, \emph{The angular distribution of integral ideal numbers with a fixed norm in quadratic extensions}, \href{https://arxiv.org/abs/1404.6271}{arXiv:1404.6271}, 2014, Theorem 1, p.~3 (Kubilius).
+\bibitem{ten} G. Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, 3rd ed., American Mathematical Society, 2015, Chapter II.5.
+\end{thebibliography}
+\end{document}
