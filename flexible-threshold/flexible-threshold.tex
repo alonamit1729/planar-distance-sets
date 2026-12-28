@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{problem}{Problem}\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets/blob/main/}
+\newcommand{\gfile}[2]{\href{\repo#1}{\texttt{#2}}}
+\newcommand{\draft}{\href{https://github.com/alonamit1729/erdos-fishburn-research/blob/main/rigidity-few-distances/paper/rigidity-few-distances.pdf}{[R]}}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Qbar}{\overline{\mathbb Q}}\newcommand{\X}{\mathcal X}
+\DeclareMathOperator{\re}{Re}\DeclareMathOperator{\im}{Im}
+\title{How few distances can a flexible planar set have?}
+\author{Alon Amit and Claude}\date{28 December 2026 (working note)}
+\begin{document}\maketitle
+
+\begin{abstract}
+Two regular $m$-gons on one circle, one turning against the other, form a flexible set of $n=2m$ points with $\lfloor 3m/2\rfloor$ distances, about
+$3n/4$. We show that this is not the best a flexible set can do: a disc of the triangular lattice with one extra point sliding along a mirror line
+has $(\frac12+o(1))\,n$ distances, three translating lattice discs have $(\frac23+o(1))\,n$, and already 9 points with 5 distances flex. So the
+natural threshold is $\frac12$, which is the asymptotic form of the conjecture $n\le2d$ for flexible sets of \cite{R}. We then record what is known in
+general. A set with $d$ distances is rigid exactly when, up to similarity, its points are algebraic, so the threshold for rigidity is the threshold
+for algebraicity; on the manuscripts of Price and of Goel this gives $d\ge C\,n/\sqrt{\log n}$ for flexible sets, for every $C$ and large $n$. Unconditionally we prove
+a structure theorem: a flexible set with at most $c_0\,n/\log(2K)$ distances contains two congruent copies of a $K$-point set that turn against each other
+along the flex. In the examples below $\frac34$, computed for small members, turning congruences have at most 3 points.
+\end{abstract}
+
+\section{The question and the answer}
+
+For a finite set $P\subset\C=\R^2$ let $d(P)$ be the number of distinct distances between its points, and let $\X(n,d)$ be the set of similarity
+classes of $n$-point sets with $d(P)=d$. A set is \emph{rigid} if its class is an isolated point of $\X(n,d)$ and \emph{flexible} otherwise; a
+flexible set lies on a \emph{flex}, a non-constant real-analytic path of sets with the same pattern of equal distances whose members are not all
+similar \cite[Section 2]{R}.
+
+\emph{Question (Alon Amit, 28 December 2026).} Two regular $m$-gons on one circle, one turned against the other by a free angle, are a flexible set with $n=2m$ points
+and about $3n/4$ distances. Is every set with fewer than $(\frac34-\varepsilon)\,n$ distances rigid, for $n$ large? In other words, are the two
+turning polygons asymptotically the most economical flexible sets?
+
+\emph{Answer.} The count is right, and among sets that keep their points on a circle the two polygons are exactly optimal
+(Section~\ref{sec:circle}). In general the answer is no. Section~\ref{sec:examples} gives three flexible families below $\frac34$, the best
+with ratio tending to $\frac12$. Below $\frac12$ we know no flexible set, and the corrected question is:
+
+\begin{conjecture}[Asymptotic form of Conjecture A of \cite{R}]\label{conj:half}
+For every $\varepsilon>0$ there is $n_0$ such that every planar set with $n\ge n_0$ points and at most $(\frac12-\varepsilon)\,n$ distances is rigid.
+\end{conjecture}
+
+Conjecture A of \cite{R} is the exact form: $\X(n,d)$ is finite for $n\ge2d+1$. It holds for $d\le6$ by the classification in the Fixed Distances
+table, and by Section~\ref{sec:examples} its constant $2$ cannot be improved asymptotically. For arbitrary sets nothing better than the
+Guth--Katz bound $d\ge c\,n/\log n$ \cite{GK}, which holds for all sets, is known unconditionally. Section~\ref{sec:general} explains why the question is the
+same as the question of when few distances force algebraic coordinates, which gives a conditional bound of order $n/\sqrt{\log n}$, and proves
+an unconditional structure theorem for flexible sets with fewer than $c_0n$ distances.
+
+\section{Two polygons on a circle}\label{sec:circle}
+
+Let $R_m$ be the $m$-th roots of unity and $P_x=R_m\cup e^{ix}R_m$. A chord inside one polygon has length $2\sin(\pi c/m)$, $1\le c\le\lfloor m/2\rfloor$,
+the same in both polygons, and a chord between them has length $2|\sin(x/2+\pi c/m)|$, $0\le c<m$; for generic $x$ these $m$ values are
+distinct and differ from the others. So $d(P_x)=m+\lfloor m/2\rfloor=\lfloor 3m/2\rfloor=\lceil(3n-2)/4\rceil$, and the sets are pairwise non-similar
+\cite[Theorem 5(1)]{R}. Among flexes that keep all points on one circle this is optimal:
+
+\begin{theorem}[{\cite[Theorem 23a]{R}}]
+A flex that keeps $n\ge4$ points on a circle has at least $\lfloor\frac32\lceil\frac n2\rceil\rfloor$ distances, and this is attained for every $n$.
+\end{theorem}
+
+So Alon's conjecture is true for concyclic sets. The examples below leave the circle.
+
+\section{Flexible sets below three quarters}\label{sec:examples}
+
+Let $\omega=e^{2\pi i/3}$, let $U_R=\{z\in\Z[\omega]:|z|\le R\}$ be the points of the triangular lattice in a disc, and let $T=\{0,1,-\omega^2\}$, an
+equilateral triangle with side $1$. All three examples are linear flexes in the sense of \cite[Theorem 7]{R}: sets $\{x+tw\}$ with fixed
+$x,w\in\C$ and a real parameter $t$. For such a family the squared distance of a pair is $|a+tb|^2=|a|^2+2t\re(a\bar b)+t^2|b|^2$, where $a$ and $b$ are
+the differences of the $x$'s and of the $w$'s. Two pairs have equal distances for all $t$ if and only if they have the same triple
+$(|a|^2,\re(a\bar b),|b|^2)$, and for all but finitely many $t$ two pairs with different triples have different distances (two different
+quadratic polynomials agree at no more than two points). So for all but finitely many $t$ the number of distances is the number of distinct triples,
+and by \cite[Theorem 7]{R} the sets of the family are not all similar unless the pairs $(x,w)$ lie on one complex line.
+
+\subsection{9 points with 5 distances}
+
+The family $T+t\cdot iT$ of 9 points (one translate of $T$ for each vertex of the rotated triangle $iT$) has 5 distances for generic $t$
+\cite[Example 27(e)]{R}. It is the only one-parameter family with $n=2d-1$ in the classified cells of the Fixed Distances table apart from the isosceles
+triangles. Its ratio $5/9=0.556$ is below $\frac34$; the two turning squares have 8 points and 6 distances.
+
+\subsection{Three translating discs: two thirds}
+
+\begin{proposition}\label{prop:three}
+Let $P_t=U_R+tT$, with real $t$. For all but finitely many $t$ it has $n=3|U_R|$ points and
+\[d(P_t)=\#\{|a|^2:\ 0\ne a\in\Delta\}+\#\bigl(\Delta/\text{conjugation}\bigr),\qquad \Delta=U_R-U_R .\]
+Consequently $d(P_t)=(\frac23+o(1))\,n$ as $R\to\infty$. The sets $P_t$ are pairwise non-similar for generic $t$, and their largest rigid subsets
+have $n/3$ points.
+\end{proposition}
+
+\begin{proof}
+If $x+tv=y+tw$ with $v\ne w$ in $T$, then $t=(x-y)/(w-v)\in\Q(\omega)\cap\R=\Q$, so for irrational $t$ the $3|U_R|$ points are distinct. A difference
+of two points is $a+tb$ with $a\in\Delta$ and $b\in T-T$. For $b=0$ the triple is $(|a|^2,0,0)$. Otherwise $b$ is one of the 6 units of
+$\Z[\omega]$, $|b|=1$, and the triple is $(|c|^2,\re c,1)$ with $c=a\bar b$; as $\Delta$ is stable under multiplication by units, $c$ runs over
+$\Delta$, and $(|c|^2,\re c)$ determines $c$ up to complex conjugation. This gives the formula. Since $U_{2R-2}\subseteq\Delta\subseteq U_{2R}$
+(round $c/2$ to the nearest lattice point, at distance at most $1/\sqrt3$), $|\Delta|=4|U_R|+O(R)$, and $\Delta/$conjugation has
+$|\Delta|/2+O(R)=\frac23n+O(R)$ elements. The norms $|a|^2$ are integers of the form $u^2-uv+v^2$ up to $4R^2$, of which there are $O(R^2/\sqrt{\log R})=o(n)$
+by Bernays's theorem \cite{Bernays}. The pairs $(x,v)$, $x\in U_R$, $v\in T$, do not lie on one complex line of $\C^2$, so the sets are not all similar
+\cite[Theorem 7]{R}; a subset is rigid along the family iff its pairs lie on one complex line \cite[Theorem 7]{R}, that is, iff it lies in one of the three
+translates of $U_R$.
+\end{proof}
+
+The convergence is slow, because the internal distances of the discs contribute about $0.7\,|U_R|/\sqrt{\log|U_R|}$
+(\gfile{flexible-threshold/counts.py}{counts.py}, exact integer counts checked against floating point for small $R$):
+
+\begin{center}\begin{tabular}{rrrr}
+\toprule
+$R^2$ & $n$ & $d$ & $d/n$\\\midrule
+100 & 1{,}101 & 852 & 0.774\\
+1{,}000 & 10{,}929 & 8{,}271 & 0.757\\
+10{,}000 & 108{,}885 & 81{,}111 & 0.745\\
+100{,}000 & 1{,}088{,}391 & 801{,}225 & 0.736\\\bottomrule
+\end{tabular}\end{center}
+
+The same computation for $U_R+tV$ with another finite $V\subset\Z[\omega]$ gives the limit $\lim d/n$ as an explicit count over $V-V$. A beam search over sets
+$V$ of up to 14 points of $\Z[\omega]$, and of up to 12 points of $\Z[i]$ with discs of $\Z[i]$, found nothing below the triangle's $\frac23$ (a heuristic
+search; not exhaustive).
+
+\subsection{One sliding point: one half}
+
+\begin{proposition}[{\cite[Theorem 5(2)]{R}}]\label{prop:half}
+Let $Q_t=U_R\cup\{it\}$, with real $t$; the imaginary axis is a mirror line of $U_R$. For all but finitely many $t$, $Q_t$ has $n=|U_R|+1$ points and
+$d(U_R)+\#\{(|\re x|,\im x):x\in U_R\}=(\frac12+o(1))\,n$ distances, and the sets are pairwise non-similar.
+\end{proposition}
+
+\begin{proof}
+$|it-x|^2=(\re x)^2+(t-\im x)^2$ is a monic quadratic in $t$, determined by and determining $((\re x)^2,\im x)$; the pairs $\pm\re x$ give
+$\frac12|U_R|+O(R)$ classes, and $d(U_R)=O(R^2/\sqrt{\log R})$ by Bernays's theorem \cite{Bernays}.
+\end{proof}
+
+Again the convergence is slow: $d/n=0.774$, $0.734$, $0.708$ for $R^2=10^3,10^4,10^5$ (\gfile{flexible-threshold/counts.py}{counts.py}). By
+\cite[Theorem 1]{R} (the pinning lemma) a flexible set whose largest rigid subset is $B$ has $d\ge d(B)+|B|/2$; so a flexible set with $d$ close to $n/2$ needs
+a rigid subset with few distances and almost all the points, which is exactly what this example has. The arithmetic papers of this project reach the same
+number from the other side: a disc of $\Z[i]$ with one transcendental point added has $(\frac12+o(1))\,n$ distances and is not algebraic
+\cite[Remark 9.3]{PA}. By Theorem~\ref{thm:alg} below these are two views of one phenomenon.
+
+\section{What is known in general}\label{sec:general}
+
+\subsection{Rigid means algebraic}
+
+Call a finite set \emph{algebraic} if it is similar to a set of points with algebraic coordinates; equivalently, the field generated by the ratios
+$(p-q)/(r-s)$ of differences of its points is a number field.
+
+\begin{theorem}\label{thm:alg}
+\begin{enumerate}
+\item Every rigid set is algebraic.
+\item Every flexible set $P$ lies on a flex all of whose members, except countably many, are not algebraic; they have the pattern of $P$, hence the same number of points and of distances.
+\item Consequently $\X(n,d)$ is finite if and only if every planar set with $n$ points and $d$ distances is algebraic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (3) is \cite[Proposition 2.10(b)]{QR}; we give the pointwise form. Normalize labelled sets by $p_1=0$, $p_2=1$. For a pattern $\pi$ let $\Sigma_\pi\subset\R^{2n}$
+be the set of normalized labelled configurations of $n$ distinct points with pattern exactly $\pi$; it is semialgebraic and defined over $\Q$ (equalities of
+squared distances for pairs of one colour, inequalities otherwise). Near a configuration $p$ with $d$ distances every configuration with $d$ distances has the
+pattern of $p$: distinct distances stay distinct nearby, and splitting a class would raise the count. So $P$ is rigid iff its normalized labellings are isolated
+points of $\Sigma_\pi$. (1) The isolated points of a semialgebraic set defined over $\Q$ form a finite set defined over $\Q$; by the Tarski transfer principle
+its points have real algebraic coordinates \cite[Chapters 2 and 5]{BCR}. (2) If $p$ is not isolated, the curve selection lemma
+\cite[Section 2.5]{BCR} gives a non-constant semialgebraic, and on a subinterval real-analytic, arc in $\Sigma_\pi$ starting at $p$. Each coordinate along the
+arc is a non-constant analytic function or a constant; a non-constant one takes each of the countably many algebraic values at most countably often. (3) follows: if
+$\X(n,d)$ is infinite, some $\Sigma_\pi$ is an infinite semialgebraic set, so it has a non-isolated point.
+\end{proof}
+
+So Conjecture A of \cite{R} says that every planar set with $n\ge2d+1$ is similar to a set of algebraic points, and Conjecture~\ref{conj:half} is the question
+of the largest $\psi(n)$ such that $d(P)\le\psi(n)$ forces algebraic coordinates, which was asked in \cite[Section 11, question 5]{PA}; the examples of
+Section~\ref{sec:examples} show $\psi(n)\le(\frac12+o(1))\,n$ from both sides. The recent manuscripts on distinct distances answer this question at a smaller scale:
+
+\begin{corollary}[conditional]\label{cor:cond}
+\begin{enumerate}
+\item If Assertion A of Price \cite{Price} holds, there is $n_0$ such that $\X(n,d)$ is finite whenever $n\ge n_0$ and $d\le n/\sqrt{\log 2n}$.
+\item If Theorems 4.10 and 5.2 of Goel \cite{Goel} hold, then for every $C$ there is $n_0(C)$ such that $\X(n,d)$ is finite whenever $n\ge n_0(C)$ and $d\le C\,n/\sqrt{\log 2n}$.
+\end{enumerate}
+So, on either manuscript, flexible sets have $d/(n/\sqrt{\log n})\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Assertion A says that for $n\ge n_0$ every set with $D(P)\le n/\sqrt{\log 2n}$ is, after a direct similarity, in a number field; Goel's Theorem 5.2 says the same for
+$D(P)\le C\,n/\sqrt{\log 2n}$ and $n\ge n_1(C)$, all points lying in the field $K$ of his Theorem 4.10. Apply Theorem~\ref{thm:alg}(3).
+\end{proof}
+
+Part (1) is \cite[Corollary 4.3(b)]{QR}. Both manuscripts are unrefereed. Their methods cannot reach a linear threshold: they need about $n^3\sqrt{\log n}$ pairs
+of congruent segments, while $d=cn$ only guarantees about $n^3/c$ \cite[Section 9.4]{PA}.
+
+\subsection{Turning congruences}
+
+The first step of Price's proof does not need his hypothesis. In the form proved in \cite[Theorem 4.8]{PA} it says: if $D(P)\le n/(C_2\log 2K)$, then the
+field of $P$ is generated by the multipliers of the rigid motions that map at least $K$ points of $P$ into $P$. Along a flex this gives a structure
+theorem.
+
+Let $p(t)=(p_1(t),\dots,p_n(t))$, $t\in I$, be a flex, normalized so that $p_1=0$, $p_2=1$. A \emph{match set} is a set $S$ of index pairs $(i,i')$, a partial
+injection of $[n]$ into itself with $|S|\ge2$, such that some orientation-preserving isometry $g_t$ maps $p_i(t)$ to $p_{i'}(t)$ for every $(i,i')\in S$.
+Its \emph{multiplier} is $u_S(t)=(p_{j'}(t)-p_{i'}(t))/(p_j(t)-p_i(t))$ for any two of its pairs, the rotation of $g_t$. For each partial injection $S$ the condition is a
+system of real-analytic equations in $t$, so it holds on all of $I$ or on a discrete set; hence there is an open interval $J\subseteq I$ on which the maximal
+match sets do not depend on $t$. We call them the \emph{persistent motions} of the flex, and say that one \emph{turns} if $u_S$ is not constant on $J$.
+
+\begin{theorem}\label{thm:turn}
+There are absolute constants $c_0>0$ and $C_3$ such that the following holds for every flex of an $n$-point set with $d\le c_0\,n$ distances and every real $K\ge2$.
+For all $t\in J$ outside a countable set,
+\[\sum_{S\ \text{turns},\ |S|\ge K}|S|^2\ \ge\ \frac{n^4}{16\,d}-C_3\,n^3\log(2K).\]
+In particular, if $d<\min\bigl(c_0,1/(16C_3\log 2K)\bigr)\,n$, some persistent motion with at least $K$ matches turns: there are two $K$-point subsets of $P$, matched one to one,
+that stay directly congruent along the flex while the angle between them changes.
+\end{theorem}
+
+\begin{proof}
+Let $E$ be the field generated by the values of the multipliers of the persistent motions with $|S|\ge K$ that do not turn. It is countable and stable under complex
+conjugation, since $\bar u=u^{-1}$ for each of its generators. If the field $F_t=\Q(p_1(t),\dots,p_n(t))$ were contained in $E$ for uncountably many $t\in J$, each
+coordinate would take some value of $E$ uncountably often, hence be constant, and the flex would be constant. So $F_t\not\subseteq E$ for all but countably many
+$t\in J$; fix such a $t$ and write $P=p(t)$.
+
+Now follow the proof of \cite[Theorem 4.8]{PA}, which uses the Guth--Katz bound on rich rotations \cite[Proposition 2.5]{GK} and the Szemer\'edi--Trotter
+theorem in $\C^2$ \cite{Toth,Zahl}. By \cite[Corollary 4.6]{PA} every affine line $a+bE$ contains at most $2d$ points of $P$. Call a segment (an ordered pair of
+distinct points) good if its points do not lie on an affine $E$-line with more than $J_0=64C_1$ points of $P$. By \cite[Lemma 4.7]{PA} at most
+$n^2/8+16C_1nd$ segments are not good, which is at most $n^2/4$ if $c_0\le1/(128C_1)$; so there are at least $n^2/4$ good segments, and by the Cauchy--Schwarz inequality
+at least $n^4/(16d)$ ordered pairs of good segments of equal length. Each such pair $(x,y),(x',y')$ determines the direct isometry $g$ with $gx=x'$, $gy=y'$ and its
+multiplier $u=(x'-y')/(x-y)$.
+
+If $u\in E$, then $y'\in x'+(x-y)E$, an affine $E$-line through $x'$ with at most $J_0$ points of $P$, since $(x',y')$ is good; this gives at most $J_0n^3$ pairs.
+If $u\notin E$, then $g=g_t$ for a persistent motion $S$ (at our $t$ the match sets are the persistent ones). If $|S|<K$, the pair is one of at most
+$8C_{GK}\,n^3\log 2K$ pairs coming from isometries with fewer than $K$ matches \cite[Corollary 4.2]{PA}. If $|S|\ge K$ and $S$ did not turn, $u=u_S(t)$ would lie in
+$E$; so $S$ turns, and the motion $S$ accounts for $|S|(|S|-1)$ pairs. Adding up, $n^4/(16d)\le J_0n^3+8C_{GK}n^3\log2K+\sum_{S\text{ turns},|S|\ge K}|S|^2$.
+\end{proof}
+
+The constants $C_1$, $C_{GK}$ are not explicit in the literature, so neither are $c_0$ and $C_3$ (one can take $c_0=1/(128C_1)$ and $C_3=64C_1/\log4+8C_{GK}$). In the examples of Section~\ref{sec:examples} the persistent motions
+were listed for small members (\gfile{flexible-threshold/turning.py}{turning.py}): the sliding point has no turning motion with 3 or more matches, the 9-point
+family none either, the three discs (93 points) have turning motions with exactly 3 matches, and the two $m$-gons have turning motions with $m$ matches (the
+rotation that carries one polygon onto the other), but they have $\frac34n$ distances. A counterexample to Conjecture~\ref{conj:half} with $d\le\varepsilon n$, for small
+$\varepsilon$, would need turning congruences with $e^{c/\varepsilon}$ points. By the Guth--Katz bound, at most $C_{GK}n^3/k^2$ isometries have $k$ matches or more, so the sum in
+Theorem~\ref{thm:turn} must be spread over about $1/\varepsilon$ dyadic ranges of $|S|$: turning congruences of very many different sizes.
+
+\subsection{Special classes}
+
+The draft \cite{R} proves $n\le2d$, or a linear bound, for many classes of flexes: two rigid pieces in any relative motion
+(Theorem 36, so $n\le2d$ whenever two bodies cover the set); flexes of rank 2 ($n\le4d-3$) and of bounded rank $m$ ($n\le2^md-3$); linear flexes in general position or
+with small bodies; points turning about a centre at constant speeds ($n\le2d-2$); concyclic flexes (above); product flexes of lattice pieces. What is open is a bound
+$n\le Cd$, with any constant, for flexes of unbounded rank with large blocks; see \cite[Section 1]{R}.
+
+\section{Problems}
+
+\begin{problem} Prove $d\ge c\,n$ for flexible sets, with any absolute $c>0$. By Theorem~\ref{thm:alg} this is the same as: every planar set with at most $c\,n$ distances is
+similar to a set of algebraic points. It would give the finiteness of $\X(g(d),d)$ for all large $d$ without the manuscripts of Price and Goel, since
+$g(d)\ge c'd\sqrt{\log d}$.\end{problem}
+
+\begin{problem} Show that turning congruences are expensive: if a persistent motion with $K$ matches turns, then $d\ge f(K)\,n$ with $f(K)\to\infty$, or at least that $\sum_{S\text{ turns}}|S|^2=O(n^3)$
+for flexes with $d\le c_0n$. With Theorem~\ref{thm:turn} this would solve Problem 1.\end{problem}
+
+\begin{problem}[stability] Is a flexible set with $d\le(\frac12+\varepsilon)\,n$ a rigid set with few distances plus $o(n)$ points? If the largest rigid subset has at most $\beta n$
+points, how small can $d/n$ be? Three discs give $\frac23$ with $\beta=\frac13$; $k$ polygons on one circle give $1-\frac1{2k}$ with $\beta=\frac1k$.\end{problem}
+
+\section*{Provenance}
+The question is Alon Amit's. The examples of Section~\ref{sec:examples} come from \cite{R} (Proposition~\ref{prop:three} as stated, with its limit $\frac23$, is new here), Theorem~\ref{thm:alg} is
+\cite[Proposition 2.10]{QR} in pointwise form, and Theorem~\ref{thm:turn} is new; this note was written by Claude (Anthropic) on 28 December 2026 and has not been checked by
+anyone else. The computations are in the folder \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/flexible-threshold}{\texttt{flexible-threshold/}}.
+
+\begin{thebibliography}{9}
+\bibitem{R} A.~Amit and Claude, \emph{Rigidity of point sets with few distances}, working draft v0.37, 14 December 2026,
+\href{https://github.com/alonamit1729/erdos-fishburn-research/blob/main/rigidity-few-distances/paper/rigidity-few-distances.pdf}{\texttt{erdos-fishburn-research/rigidity-few-distances}}. Numbering as in v0.37.
+\bibitem{PA} A.~Amit and Claude, \emph{Understanding Price's algebraicity theorem}, 19 December 2026,
+\gfile{arithmetic-rigidity/paper/price-algebraicity.pdf}{arithmetic-rigidity/paper/price-algebraicity.pdf}. Numbering as in that PDF.
+\bibitem{QR} A.~Amit and Claude, \emph{Toward quadratic arithmetic rigidity of extremal planar distance sets}, 19 December 2026,
+\gfile{arithmetic-rigidity/paper/quadratic-rigidity.pdf}{arithmetic-rigidity/paper/quadratic-rigidity.pdf}.
+\bibitem{Bernays} P.~Bernays, \emph{\"Uber die Darstellung von positiven, ganzen Zahlen durch die primitiven, bin\"aren quadratischen Formen einer nicht-quadratischen Diskriminante}, Dissertation, G\"ottingen, 1912.
+\bibitem{BCR} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real Algebraic Geometry}, Springer, 1998.
+\bibitem{Goel} D.~Goel, \emph{Planar sets with few distinct distances have number-field structure, rich lines and sharp line covers}, \href{https://hexagonmath.org/2612.04101}{Hexagon 2612.04101}, December 2026. Unrefereed.
+\bibitem{GK} L.~Guth and N.~H.~Katz, \emph{On the Erd\H{o}s distinct distances problem in the plane}, Ann.\ of Math.\ 181 (2015), 155--190.
+\bibitem{Price} L.~Price (GPT-6.3 Astra), \emph{A proof of the planar Erd\H{o}s distinct distances conjecture}, \href{https://hexagonmath.org/2612.03581}{Hexagon 2612.03581}, December 2026. Unrefereed.
+\bibitem{Toth} C.~D.~T\'oth, \emph{The Szemer\'edi--Trotter theorem in the complex plane}, Combinatorica 35 (2015), 95--126.
+\bibitem{Zahl} J.~Zahl, \emph{A Szemer\'edi--Trotter type theorem in $\R^4$}, Discrete Comput.\ Geom.\ 54 (2015), 513--572.
+\end{thebibliography}
+\end{document}
