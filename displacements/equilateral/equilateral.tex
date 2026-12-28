@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ctri}{c_\triangle}
+\newcommand{\csq}{c_\square}
+\newcommand{\gh}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/#1}{\texttt{#2}}}
+\newcommand{\ght}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/#1}{\texttt{#2}}}
+
+\title{Equilateral triangles and few distances:\\ a geometric test for the triangular lattice}
+\author{\parbox{0.9\textwidth}{\centering Working note, 28 December 2026 (Alon Amit and Claude), not refereed.\\[2pt]
+\small It rests on the three-generator theorem of \cite{TG}, whose argument is ChatGPT's \cite{CG}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $X$ be a set of $n$ points in the plane with at most $Cn/\sqrt{\log n}$ distinct distances. We show that if
+$X$ contains at least $0.127\,n^2$ equilateral triangles, then, for $n$ large, $X$ is similar to a subset of
+$\Q(\sqrt{-3})$, and all but a small proportion of it lies in a disc of the triangular lattice in which it has
+positive density. The threshold is $\rho_4/3=0.12658\ldots$ with $\rho_4=1-9\sqrt3/(8\pi)$, and it cannot be
+lowered. A disc of
+the triangular lattice has $(0.1955+o(1))\,n^2$ equilateral triangles, and no set with $o(n)$ distances has more. Two
+consequences: a set with that many equilateral triangles has at least $(\ctri-o(1))\,n/\sqrt{\log n}$ distinct
+distances, the sharp constant; and for sets with $(\ctri+o(1))\,n/\sqrt{\log n}$ distances, which include the
+extremal sets of the Erd\H{o}s--Fishburn problem, the whole set lies in the triangular lattice as soon as the
+following statement about distances alone holds: in some positive proportion of the set, more than $38\%$ of the
+ordered pairs $(z,x)$ have the point obtained by turning $x$ about $z$ through $60^\circ$ in the set. This statement
+is equivalent to the set containing a nearly full disc of the lattice. Nothing here uses the manuscripts of Price or
+Goel. The step that is still missing for the conjecture, proving that $38\%$ for extremal sets, is open.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+
+For a finite set $X\subset\R^2=\C$ let $D(X)$ be the number of distinct positive distances between its points, and
+let $\Delta(X)$ be the number of equilateral triangles with all three vertices in $X$. Put $\omega=e^{i\pi/3}$, so
+that $z+\omega(x-z)$ is the point obtained by turning $x$ about $z$ through $60^\circ$ counterclockwise. More
+generally, for a complex number $u\notin\{0,1\}$ let
+\[
+  T_u(X)=\#\{(z,x)\in X^2:\ (1-u)z+ux\in X\}.
+\]
+The $n$ pairs with $z=x$ are counted. A pair with $z\ne x$ is counted exactly when $X$ contains the third vertex of
+the triangle on $z,x$ that is directly similar to the triangle $0,1,u$. Each equilateral triangle, with its vertices
+named counterclockwise as $a,b,c$, gives the three pairs $(a,b)$, $(b,c)$, $(c,a)$, and so
+\begin{equation}\label{eq:TDelta}
+  T_\omega(X)=3\Delta(X)+n .
+\end{equation}
+For $m\ge1$ let
+\[
+  \rho_m=\Pr\bigl(|U_1+U_2|\le1\bigr),\qquad U_1,U_2\ \text{independent and uniform in the unit ball of }\R^m .
+\]
+Then $\rho_1=\frac34$, $\rho_2=1-\frac{3\sqrt3}{4\pi}=0.58650\ldots$, $\rho_3=\frac{15}{32}$,
+$\rho_4=1-\frac{9\sqrt3}{8\pi}=0.37975\ldots$, $\rho_5=\frac{159}{512}$, and $\rho_m\to0$ as $m\to\infty$
+(Section~\ref{sec:constants}).
+
+A \emph{progression of rank $r$} is a set $x_0+\{\sum_{i\le r}j_iv_i:\ j_i\in\Z,\ 0\le j_i<N_i\}$ with $x_0,v_i\in\C$,
+and $\prod_iN_i$ is its volume, as in \cite{TG}. A \emph{piece} of $X$ is a subset with at least $\alpha n$ points,
+for a constant $\alpha>0$.
+
+\begin{theorem}[one shape of triangle]\label{thm:main}
+Fix $C>0$, $\eps>0$ and $\alpha\in(0,1]$. There are $n_0$ and $\Delta_0$, depending only on $C,\eps,\alpha$, and for
+every $\eta>0$ a constant $C_\eta$ depending only on $C,\eps,\alpha,\eta$, with the following property. Let
+$X\subset\C$ have $n\ge n_0$ points and $D(X)\le Cn/\sqrt{\log n}$. Suppose that for some complex number
+$u\notin\{0,1\}$ and some $Y\subseteq X$ with $|Y|\ge\alpha n$,
+\begin{equation}\label{eq:hyp}
+  T_u(Y)\ \ge\ (\rho_4+\eps)\,|Y|^2 .
+\end{equation}
+Then:
+\begin{enumerate}
+\item[(i)] there are an integer $1\le\Delta\le\Delta_0$ and a similarity $\varphi$ of the plane with
+$\varphi(X)\subset\Q(\sqrt{-\Delta})$, and $u\in\Q(\sqrt{-\Delta})$;
+\item[(ii)] for every $\eta>0$ there is a similarity taking all but at most $\eta n$ points of $X$ to algebraic
+integers of $\Q(\sqrt{-\Delta})$ of absolute value at most $C_\eta\sqrt n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[equilateral triangles]\label{cor:eq}
+Fix $C,\eps>0$. For $n\ge n_0(C,\eps)$, every set $X$ of $n$ points in the plane with
+\[
+  D(X)\le\frac{Cn}{\sqrt{\log n}}\qquad\text{and}\qquad \Delta(X)\ \ge\ \Bigl(\frac{\rho_4}3+\eps\Bigr)n^2
+  \qquad\Bigl(\frac{\rho_4}3=0.12658\ldots\Bigr)
+\]
+is similar to a subset of $\Q(\sqrt{-3})$, and for every $\eta>0$ a similarity takes all but $\eta n$ of its points
+into the triangular lattice $\Z[\omega]$, inside the disc $|z|\le C_\eta\sqrt n$. The same holds if the second
+hypothesis is assumed for a piece $Y$ in place of $X$, with $|Y|^2$ in place of $n^2$.
+\end{corollary}
+
+So the set is, up to $\eta n$ points, a subset of density at least $\sqrt3/(4\pi C_\eta^2)$ of a disc of the
+triangular lattice (for $\eta\le\frac12$ and $n$ large). For the square lattice the same holds with right isosceles triangles: if at least
+$(\rho_4+\eps)n^2$ ordered pairs $(z,x)$ have $z+i(x-z)\in X$, then $X$ is similar to a subset of $\Q(i)$ and
+all but $\eta n$ points go to Gaussian integers in a disc of radius $C_\eta\sqrt n$. Discs of $\Z[i]$ satisfy
+this hypothesis: their proportion tends to $0.43169\ldots$ (Section~\ref{sec:constants}).
+
+\begin{proposition}[the range of $\Delta(X)$, and sharpness]\label{prop:sharp}
+\begin{enumerate}
+\item[(a)] If $X$ is the set of points of the triangular lattice in a disc, then
+$\Delta(X)=(\rho_2/3+o(1))\,n^2$, with $\rho_2/3=\frac13-\frac{\sqrt3}{4\pi}=0.19550\ldots$.
+\item[(b)] If $D(X)=o(n)$, then $\Delta(X)\le(\rho_2/3+o(1))\,n^2$, and $T_u(X)\le(\rho_2+o(1))n^2$ for every
+$u\notin\{0,1\}$.
+\item[(c)] If $D(X)=o(n)$ and $T_u(X)\ge(\rho_3+\eps)n^2$ for some $u$, then $\gg_\eps n$ points of $X$ lie in a
+progression of rank at most $2$ and volume $O_\eps(n)$.
+\item[(d)] The constant $\rho_4$ in Theorem~\ref{thm:main} cannot be replaced by a smaller one: there are sets
+$X_R$ with $n\to\infty$ points, $D(X_R)\ll n/\sqrt{\log n}$ and $T_\omega(X_R)=(\rho_4+o(1))n^2$ that are not
+similar to a subset of any imaginary quadratic field.
+\end{enumerate}
+\end{proposition}
+
+Let $\ctri=0.70449\ldots$ and $\csq=0.97303\ldots$ be the constants of the discs of the triangular and the square
+lattice \cite{AR}: such a disc with $n$ points has $(\ctri+o(1))\,n/\sqrt{\log n}$, respectively
+$(\csq+o(1))\,n/\sqrt{\log n}$, distinct distances.
+
+\begin{corollary}[the sharp distance bound for sets with many equilateral triangles]\label{cor:sharp}
+For every $\eps>0$ and $\tau>0$ there is $n_0$ such that every set $X$ of $n\ge n_0$ points in the plane with
+$\Delta(X)\ge(\rho_4/3+\eps)n^2$ has
+\[
+  D(X)\ \ge\ (1-\tau)\,\ctri\,\frac{n}{\sqrt{\log n}} .
+\]
+Likewise, if at least $(\rho_4+\eps)n^2$ ordered pairs $(z,x)\in X^2$ have $z+i(x-z)\in X$, then
+$D(X)\ge(1-\tau)\,\csq\,n/\sqrt{\log n}$.
+\end{corollary}
+
+So within the class of sets rich in equilateral triangles the Erd\H{o}s distance problem is settled with its sharp
+constant, without Price's manuscript \cite{Price}: the largest such set with at most $k$ distances has
+$(1/\ctri+o(1))\,k\sqrt{\log k}$ points, as the discs of the triangular lattice do.
+
+\paragraph{The Erd\H{o}s--Fishburn conjecture.} Erd\H{o}s and Fishburn conjectured that for large $k$ every set
+with $k$ distinct distances and the largest possible number $g(k)$ of points is similar to a subset of the
+triangular lattice. Such sets satisfy
+\begin{equation}\label{eq:extremal}
+  D(X)\le(\ctri+o(1))\,\frac{n}{\sqrt{\log n}} ,
+\end{equation}
+since the discs of the lattice do \cite{AR}. In \cite{CG} ChatGPT proved that for sequences of sets satisfying
+\eqref{eq:extremal} the following are equivalent: (D) some piece $Y$ has $|Y-Y|\le(16-\eps)|Y|$; (E) some piece has
+additive energy at least $(e_4+\eps)|Y|^3$, $e_4=1-\frac{1024}{135\pi^2}$; (P) some piece lies in a progression of
+rank at most $3$ and volume $O(n)$; (L) for every $\eta>0$, after a similarity, some disc of the triangular lattice
+contains $\gg_\eta n$ lattice points of which a proportion at least $1-\eta$ belongs to $X$. Each of them implies
+that the whole of $X$ is similar to a subset of the triangular lattice.
+
+\begin{corollary}[the conjecture in terms of equilateral triangles]\label{cor:EF}
+For a sequence of sets satisfying \eqref{eq:extremal}, the statements \textup{(D)}, \textup{(E)}, \textup{(P)},
+\textup{(L)} are equivalent to
+\begin{enumerate}
+\item[\textup{(T)}] for some fixed $\eps>0$, some piece $Y$ has $\Delta(Y)\ge(\rho_4/3+\eps)\,|Y|^2$.
+\end{enumerate}
+If they hold, then for every $\eps>0$ some piece $Y$ has $\Delta(Y)\ge(\rho_2/3-\eps)|Y|^2$. So there is a gap:
+along such a sequence there cannot be pieces with $\Delta(Y)\ge0.127\,|Y|^2$ without there also being pieces with
+$\Delta(Y)\ge0.195\,|Y|^2$.
+\end{corollary}
+
+In words: by \eqref{eq:TDelta}, (T) says that in some piece more than $38\%$ of the ordered pairs $(z,x)$ are
+\emph{closed under the sixth of a turn}, meaning that the point obtained by turning $x$ about $z$ through $60^\circ$
+lies in the piece. In a full disc of the lattice the proportion is $58.65\%$. The statement (T) is about the
+distances alone: an equilateral triangle is a triple of points with three equal distances, so $\Delta(Y)$ is the
+number of triangles of one colour when each pair of points is coloured by its distance.
+
+\paragraph{What is and is not proved.} Theorem~\ref{thm:main} is a short deduction from two results:
+Shao's theorem on large values of additive energy \cite{Shao} and the three-generator theorem \cite{TG}. The
+latter is a working note of this project, written up from ChatGPT's argument \cite{CG} and read twice by an
+independent referee (ChatGPT ``Astra''), not by a human referee. Corollaries~\ref{cor:sharp} and~\ref{cor:EF} use in
+addition the dense-subset theorem of \cite{AR}, and Corollary~\ref{cor:EF} uses the equivalence of \cite{CG}.
+None of this uses \cite{Price} or \cite{Goel}. The missing step for the conjecture is to prove (T), or any of the
+equivalent statements, from \eqref{eq:extremal}. That step is open, and this note does not make it easier in any
+way we can prove; it only gives it a form that speaks of distances and nothing else. Section~\ref{sec:open} says
+what we know about it.
+
+\section{Proofs}\label{sec:proofs}
+
+\paragraph{Shao's theorem.} For finite subsets $A_1,A_2,A_3$ of a torsion-free abelian group let
+$E_3(A_1,A_2,A_3)$ be the number of triples $(a_1,a_2,a_3)\in A_1\times A_2\times A_3$ with $a_1+a_2+a_3=0$.
+\cite[Theorem 2.1]{Shao}, for three sets of equal size $N$, says: let $d\ge1$ and $\eps>0$; if
+\[
+  E_3(A_1,A_2,A_3)\ \ge\ \rho_{d+1}N^2+\eps\,|A_1\cup A_2\cup A_3|^2 ,
+\]
+then there is a proper progression $Q$ of rank at most $d$ with $|Q|\ll_{\eps}N$ and
+$|Q\cap(A_1\cup A_2\cup A_3)|\gg_{\eps}N$. (In \cite{Shao} the comparison term is the number
+$\lambda\{(b_1,b_2)\in B_1\times B_2:-b_1-b_2\in B_3\}$ for balls $B_i\subset\R^{d+1}$ about the origin with volume
+$|A_i|$; for three balls of volume $N$ it equals $\rho_{d+1}N^2$ by scaling.)
+
+\begin{lemma}\label{lem:shao}
+Let $u\in\C\setminus\{0,1\}$, $d\ge1$, $\eps>0$, and let $Y\subset\C$ be finite with
+$T_u(Y)\ge(\rho_{d+1}+\eps)|Y|^2$. Then there is a progression of rank at most $d$ and volume $O_\eps(|Y|)$ that
+contains $\gg_\eps|Y|$ points of $Y$. The implied constants do not depend on $u$.
+\end{lemma}
+
+\begin{proof}
+Put $A_1=(1-u)Y$, $A_2=uY$, $A_3=-Y$. Each has $|Y|$ elements, and $E_3(A_1,A_2,A_3)=T_u(Y)$. The union has at
+most $3|Y|$ elements, so the hypothesis of Shao's theorem holds with $\eps/9$. The progression $Q$ meets one of
+the three sets in $\gg_\eps|Y|$ points, and then $(1-u)^{-1}Q$, $u^{-1}Q$ or $-Q$, which is again a progression of
+the same rank and volume, contains that many points of $Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:shao} with $d=3$, a progression of rank at most $3$ and volume at most $K_0n$ contains at least
+$\alpha'n$ points of $X$, where $K_0$ and $\alpha'>0$ depend only on $\eps$ and $\alpha$. Now \cite[Theorem 1]{TG}
+gives (ii), and a similarity $\varphi$ with $\varphi(X)\subset\Q(\sqrt{-\Delta})$, $\Delta\le\Delta_0$. For $n$
+large, \eqref{eq:hyp} exceeds $|Y|$, so there are $z\ne x$ in $Y$ with $x'=(1-u)z+ux\in Y$. Then
+$(\varphi(x')-\varphi(z))/(\varphi(x)-\varphi(z))$ equals $u$ or $\bar u$, according to whether $\varphi$ preserves
+orientation, and it lies in $\Q(\sqrt{-\Delta})$, which is stable under conjugation.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:eq}]
+By \eqref{eq:TDelta} the hypothesis gives $T_\omega(Y)\ge(\rho_4+3\eps)|Y|^2$. Theorem~\ref{thm:main} gives a field
+$\Q(\sqrt{-\Delta})$ that contains $\omega$; it is $\Q(\sqrt{-3})$, whose ring of integers is $\Z[\omega]$. For the
+square lattice, $u=i$ gives $\Q(i)$ and $\Z[i]$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+(a) For a disc $B$ of radius $R$ and $z\in B$, the points $x\in B$ with $z+\omega(x-z)\in B$ are those of
+$B\cap(z+\omega^{-1}(B-z))$, the intersection of two discs of radius $R$. A convex set of diameter $O(R)$ contains
+(area)$/$(covolume)$+O(R)$ lattice points. Summing over $z$ and comparing with the integral,
+$T_\omega(X)=n^2\Pr(\bar\omega U_1+\omega U_2\in B_1)+O(n^{3/2})$ with $U_1,U_2$ uniform in the unit disc $B_1$,
+and $\bar\omega U_1$, $\omega U_2$ are again independent and uniform in $B_1$. So $T_\omega(X)=(\rho_2+o(1))n^2$.
+
+(b), (c) If $T_u(X)\ge(\rho_{d+1}+\eps)n^2$, Lemma~\ref{lem:shao} gives a progression of rank at most $d$ and
+volume $O_\eps(n)$ with $\gg_\eps n$ points of $X$. For $d=1$ these points are collinear, and $m$ collinear points
+determine at least $m-1$ distances, which contradicts $D(X)=o(n)$. This proves (b), and $d=2$ is (c).
+
+(d) Let $\zeta=e^{2\pi i/3}$ and
+\[
+  X_R=\bigl\{p+q\sqrt2:\ p,q\in\Z[\zeta],\ 2|p|^2+4|q|^2\le R^2\bigr\}.
+\]
+The map $(p,q)\mapsto p+q\sqrt2$ is injective on $\Z[\zeta]^2$, and it carries multiplication by $\omega=1+\zeta$
+on both coordinates to multiplication by $\omega$. In the coordinates $(\sqrt2\,p,2q)\in\C^2=\R^4$ the set $X_R$
+is the set of points of a lattice in a ball, and $\omega$ acts by an isometry. As in (a),
+$T_\omega(X_R)=(\rho_4+o(1))n^2$. Next, $X_R$ is the set of integers $z$ of the field
+$K=\Q(\sqrt{-3},\sqrt2)$ with $|\sigma_1z|^2+|\sigma_2z|^2\le R^2$, where $\sigma_1,\sigma_2$ are the two
+embeddings up to conjugation (the ring of integers is $\Z[\zeta,\sqrt2]$ because the discriminants $-3$ and $8$
+are coprime). This window is compact, convex and invariant under rotation of each coordinate, so
+$D(X_R)=(c_K+o(1))\,n/\sqrt{\log n}$ by \cite[Theorem 4.1(b)]{AR}. Finally $X_R\ni0,1,\sqrt2$, and a
+similarity preserves the ratio $\sqrt2=(\sqrt2-0)/(1-0)$, which lies in no imaginary quadratic field.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sharp}]
+Suppose $D(X)<(1-\tau)\ctri\,n/\sqrt{\log n}$. Apply Corollary~\ref{cor:eq} with $C=1$ and $\eta=\tau/2$: for
+$n\ge n_0$ a similarity takes a set $S\subseteq X$ with $|S|\ge(1-\tau/2)n$ into $\Z[\omega]\cap\{|z|\le
+C_\eta\sqrt n\}$. This disc has $(2\pi/\sqrt3)C_\eta^2n+O(\sqrt n)$ lattice points, so $S$ has density at least a
+positive constant $\delta(\eps,\tau)$ in it. By \cite[Theorems 5.1 and 4.2]{AR}, for $n$ large
+$D(S)\ge(1-\tau/2)\,\ctri\,|S|/\sqrt{\log|S|}\ge(1-\tau/2)^2\ctri\,n/\sqrt{\log n}$, and $D(X)\ge D(S)$, a
+contradiction. The square lattice is the same with $\kappa_{\Q(i)}=\csq$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:EF}]
+(T) implies (P) by Lemma~\ref{lem:shao} with $d=3$, applied to $Y$ and $u=\omega$. Conversely assume (L), let
+$\eta>0$, and let $Y$ be the set of points of $X$ in the disc given by (L), which has $N\gg_\eta n$ lattice points.
+By Proposition~\ref{prop:sharp}(a) the full disc has $(\rho_2+o(1))N^2$ pairs $(z,x)$ with third vertex in the disc.
+A lattice point of the disc that is missing from $X$ spoils at most $3N$ of these pairs, as $z$, as $x$, or as the
+third vertex. Hence $T_\omega(Y)\ge(\rho_2-3\eta-o(1))N^2\ge(\rho_2-3\eta-o(1))|Y|^2$, and
+$\Delta(Y)\ge(\rho_2/3-\eta-o(1))|Y|^2$. For $\eta<(\rho_2-\rho_4)/6$ this is (T), and letting $\eta\to0$ gives the
+second statement, and the last one follows from the two.
+\end{proof}
+
+\section{The constants}\label{sec:constants}
+
+Two unit balls of $\R^m$ with centres at distance $t\le2$ overlap in the proportion
+$I_{1-t^2/4}\bigl(\frac{m+1}2,\frac12\bigr)$ of their volume ($I$ is the regularized incomplete beta function), and
+$|U_2|$ has density $mt^{m-1}$ on $[0,1]$. Hence
+\[
+  \rho_m=\int_0^1mt^{m-1}\,I_{1-t^2/4}\Bigl(\frac{m+1}2,\frac12\Bigr)\,dt .
+\]
+The script \gh{displacements/equilateral/triangles.py}{triangles.py} evaluates this:
+
+\begin{center}
+\begin{tabular}{crrrrrrrr}\toprule
+$m$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
+$\rho_m$ & $0.7500$ & $0.5865$ & $0.4688$ & $0.3798$ & $0.3105$ & $0.2557$ & $0.2117$ & $0.1760$\\
+$\rho_m/3$ & $0.2500$ & $0.1955$ & $0.1563$ & $0.1266$ & $0.1035$ & $0.0852$ & $0.0706$ & $0.0587$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The value $\rho_4=1-9\sqrt3/(8\pi)$ is the number $\Phi_4(1)$ of \cite[Section 16]{CG}. The value
+$\rho_2/3=\frac13-\frac{\sqrt3}{4\pi}$ is the constant of \'Abrego and Fern\'andez-Merchant \cite{AFM} for the
+number of equilateral triangles in discs of the triangular lattice, which they conjecture to be the largest
+possible for $n$ points in the plane.
+
+\paragraph{Other shapes.} For a lattice $\Lambda$ with $u\Lambda=\Lambda$ and a disc of $\Lambda$, the same
+count gives $T_u/n^2\to\Pr(|(1-u)U_1+uU_2|\le1)$ in the plane. A rotation $u\ne1$ that preserves a lattice is a root
+of unity of order $2$, $3$, $4$ or $6$, so there are four cases, and the script finds
+
+\begin{center}
+\begin{tabular}{llr}\toprule
+shape & lattice & limit of $T_u/n^2$ in a disc\\\midrule
+equilateral, $u=e^{i\pi/3}$ & triangular & $0.58650$\\
+right isosceles, $u=i$ & square & $0.43169$\\
+apex angle $120^\circ$, $u=e^{2\pi i/3}$ & triangular & $0.32584$\\
+three points in progression, $u=-1$ & any & $0.25000$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Only the first two exceed $\rho_4=0.37975$, and only the first exceeds $\rho_3$; it equals $\rho_2$, the
+bound of Proposition~\ref{prop:sharp}(b), because $|1-u|=|u|=1$ exactly for $u=e^{\pm i\pi/3}$. (The second value
+agrees with $\frac34-\frac1\pi$ to 11 digits; we did not prove this closed form.)
+
+\paragraph{Examples.} The script also counts triangles exactly in some sets (\gh{displacements/equilateral/triangles.log}{triangles.log}).
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+set & $n$ & $\Delta(X)$ & $T_\omega(X)/n^2$\\\midrule
+triangular disc, radius$^2$ $19$ & $73$ & $1{,}014$ & $0.5845$\\
+triangular disc, radius$^2$ $400$ & $1{,}459$ & $415{,}614$ & $0.5864$\\
+triangular disc, radius$^2$ $6400$ & $23{,}233$ & $105{,}518{,}314$ & $0.5865$\\
+best lattice set found for $7$ distances & $16$ & $45$ & $0.5898$\\
+best lattice set found for $8$ distances & $19$ & $66$ & $0.6011$\\
+best lattice set found for $25$ distances & $64$ & $768$ & $0.5781$\\
+best lattice set found for $48$ distances & $135$ & $3{,}520$ & $0.5868$\\
+four-ball set $X_R$ of Proposition~\ref{prop:sharp}(d), $R^2=80$ & $5{,}335$ & & $0.3800$\\
+four-ball set $X_R$, $R^2=160$ & $20{,}857$ & & $0.3797$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For the best lattice sets found for $3\le d\le48$ distances (the table of
+\gh{shortest-distances/lattice_best.json}{lattice\_best.json}) the proportion $T_\omega/n^2$ lies between $0.5556$
+($d=4$) and $0.6327$ ($d=3$), and between $0.578$ and $0.593$ for $d\ge9$. The sets for $7$ and $8$ distances
+have $g(7)=16$ and $g(8)=19$ points, so they are extremal sets.
+
+\section{The step that is missing}\label{sec:open}
+
+\begin{problem}\label{prob:T}
+Let $X_k$ have $g(k)$ points and $k$ distinct distances. Prove that for large $k$ some piece $Y$ of $X_k$ has
+$\Delta(Y)\ge0.13\,|Y|^2$, or that $T_\omega(X_k)\ge0.38\,n^2$.
+\end{problem}
+
+By Corollary~\ref{cor:EF} and \cite{CG}, the first form implies the Erd\H{o}s--Fishburn conclusion for large $k$
+(every $X_k$ is similar to a subset of the triangular lattice), and it holds if and only if $X_k$ contains a nearly
+full disc of the lattice in the sense of (L). It is what an independent proof still needs. Some remarks on it.
+
+\paragraph{1. It cannot follow from $D(X)\ll n/\sqrt{\log n}$ alone.} The square lattice has no equilateral
+triangle at all, and its discs have $(\csq+o(1))n/\sqrt{\log n}$ distances. So a proof must use the constant in
+\eqref{eq:extremal}, or at least a constant below $\csq$. A statement that could hold for every constant is that
+\emph{some} shape $u$ from a finite list depending on $C$ has $T_u(Y)\ge(\rho_4+\eps)|Y|^2$ on a piece; by
+Theorem~\ref{thm:main} this would give an imaginary quadratic field. It fails as stated: the sets $X_R$ of
+Proposition~\ref{prop:sharp}(d) have $\ll n/\sqrt{\log n}$ distances and are not similar to subsets of an imaginary
+quadratic field, so by Theorem~\ref{thm:main} every piece $Y$ of them has $T_u(Y)\le(\rho_4+o(1))|Y|^2$ for all $u$.
+
+\paragraph{2. What few distances give for free.} Every point $z$ has at least $(n-1)^2/D(X)-n$ ordered pairs
+$x\ne x'$ at equal distance from it, so $X$ contains $\gg n^2\sqrt{\log n}$ isosceles triangles: on average every
+pair $(z,x)$ has $\gg\sqrt{\log n}$ partners $x'$ on the circle about $z$ through $x$. Statement (T) asks that for
+$38\%$ of the pairs one of these partners is at $60^\circ$. The count of isosceles triangles does not see the angle,
+and in a disc of the lattice the circle about $z$ through a typical $x$ carries of the order of $\log n$ points on
+average, of which $5$ are at multiples of $60^\circ$ from $x$. So (T) is not a counting statement about isosceles
+triangles, in the same way that (E) is not one about equal distances (compare the share of lattice symmetries
+computed in \cite{REV}).
+
+\paragraph{3. Smaller proportions.} For a fixed $\delta>0$, Lemma~\ref{lem:shao} turns $T_\omega(Y)\ge\delta|Y|^2$
+into a dense piece of a progression of rank at most $d$, where $\rho_{d+1}<\delta$; the rank grows like
+$\log(1/\delta)$. For rank $4$, that is for $T_\omega(Y)\ge(\rho_5+\eps)|Y|^2=(0.3106+\eps)|Y|^2$, the
+four-generator theorem of ChatGPT (Astra) \cite{FG}, of which we have made a first reading only, gives that $X$
+is similar to a subset of $F(\sqrt{-3})$ with $F=\Q$ or $F$ real quadratic. To replace $38\%$ by an arbitrary
+positive proportion in Corollary~\ref{cor:EF} one needs the following, which we state as the next target.
+
+\begin{problem}[every rank]\label{prob:rank}
+Let $r\ge1$. Show that if $D(X)\le Cn/\sqrt{\log n}$ and a piece of $X$ lies in a progression of rank $r$ and
+volume $O(n)$, then $X$ is similar to a subset of a number field $K\subset\C$, stable under conjugation and of
+degree at most $r$, from a finite list depending on the constants, and all but $\eta n$ points of $X$ lie in a
+model set of $K$ of size $O_\eta(n)$ (a box of bounded parameter in the sense of \cite{AR}).
+\end{problem}
+
+For $r\le3$ this is \cite{TG}. With it for every $r$, the dense-subset theorem and the gap theorem of \cite{AR}
+would give: for sets satisfying \eqref{eq:extremal}, the Erd\H{o}s--Fishburn conclusion holds as soon as some piece
+has $|Y-Y|\le K|Y|$ for some constant $K$, or additive energy $\gg|Y|^3$, or $\Delta(Y)\gg|Y|^2$. The additive
+hypothesis would then be the weakest possible one, but it would still be a hypothesis.
+
+\paragraph{4. Relation to rich partial symmetries.} $T_\omega(X)=\sum_{z\in X}k_z$, where $k_z$ is the number of
+points of $X$ that the rotation through $60^\circ$ about $z$ maps into $X$. So (T) says that $\gg n$ of these $n$
+rotations map $\gg n$ points of the set into it. This is a special case of the hypothesis of
+\cite[Section 9]{FG} (linearly many rigid motions with a positive proportion of matches), with the motions
+named. The theorem of Guth and Katz allows $O(n)$ such motions, and few distances are known to force many
+matches only when summed over all scales of richness.
+
+\section{Provenance}
+
+The idea of testing with Shao's theorem for three sets is ChatGPT's \cite[Section 16]{CG}, where the sets are
+$Y$, $-Y$ and a list of popular differences. Applying it to the rotated copies $\bar\omega Y$, $\omega Y$, $-Y$,
+which makes the hypothesis a count of equilateral triangles and fixes the field as $\Q(\sqrt{-3})$ for every
+constant $C$, was found in this session (Claude Fable 5.2, 28 December 2026), together with the sharpness example
+and Corollary~\ref{cor:sharp}. The proofs above have been read by their author only.
+
+\begin{thebibliography}{9}
+\bibitem{AFM} B.~M.~\'Abrego and S.~Fern\'andez-Merchant, On the maximum number of equilateral triangles, I,
+\emph{Discrete Comput.\ Geom.}\ 23 (2000), \href{https://doi.org/10.1007/PL00009486}{doi:10.1007/PL00009486}.
+\bibitem{AR} A.~Amit, Arithmetic rigidity of planar sets with few distinct distances,
+\href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}.
+\bibitem{CG} ChatGPT, The displacement conjecture at the extremal scale, research note, 27 December 2026,
+\gh{displacements/chatgpt/Displacement-16.pdf}{displacements/chatgpt/Displacement-16.pdf}.
+\bibitem{FG} ChatGPT (Astra), Four generators and the field of squared distances, research note, 27 December 2026,
+\gh{displacements/four-generators/Four-generators.pdf}{displacements/four-generators/Four-generators.pdf}.
+\bibitem{Goel} D.~Goel, Planar sets with few distinct distances have number-field structure, rich lines and sharp
+line covers, \href{https://hexagonmath.org/2612.04101}{Hexagon 2612.04101}.
+\bibitem{Price} L.~Price, A proof of the planar Erd\H{o}s distinct distances conjecture,
+\href{https://hexagonmath.org/2612.03581}{Hexagon 2612.03581}.
+\bibitem{REV} Claude, Review and audit of \cite{CG}, 28 December 2026,
+\gh{displacements/REVIEW.md}{displacements/REVIEW.md}.
+\bibitem{Shao} X.~Shao, Large values of the additive energy in $\R^d$ and $\Z^d$,
+\href{https://arxiv.org/abs/1308.2247}{arXiv:1308.2247}.
+\bibitem{TG} A.~Amit and Claude, A three-generator piece and few distances force an imaginary quadratic field,
+working note, third version, 28 December 2026,
+\gh{displacements/three-generators/three-generators.pdf}{displacements/three-generators/three-generators.pdf}.
+\end{thebibliography}
+
+\end{document}

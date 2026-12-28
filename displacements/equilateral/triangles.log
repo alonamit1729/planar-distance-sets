@@ -1,0 +1,79 @@
+1. Comparison constants rho_m = P(|U1+U2| <= 1), unit ball of R^m
+   m=1  rho=0.750000000000  rho/3=0.250000000000
+   m=2  rho=0.586503328434  rho/3=0.195501109478   closed form 0.586503328434
+   m=3  rho=0.468750000000  rho/3=0.156250000000   closed form 0.468750000000
+   m=4  rho=0.379754992650  rho/3=0.126584997550   closed form 0.379754992650
+   m=5  rho=0.310546875000  rho/3=0.103515625000
+   m=6  rho=0.255705991181  rho/3=0.085235330394
+   m=7  rho=0.211669921875  rho/3=0.070556640625
+   m=8  rho=0.175960204521  rho/3=0.058653401507
+   right isosceles in a planar disc: P(|sqrt2 U1 + U2| <= 1) = 0.431690113813
+   apex angle 120 degrees in a planar disc: P(|sqrt3 U1 + U2| <= 1) = 0.325835182324
+   three-term progressions in a planar disc: P(|2 U1 - U2| <= 1) = 0.25
+
+2a. Discs of the triangular lattice: n, T, T/n^2   (limit rho_2 = 0.586503)
+   r^2=    1  n=     7  triangles=         8  T/n^2=0.632653
+   r^2=    4  n=    19  triangles=        66  T/n^2=0.601108
+   r^2=   19  n=    73  triangles=      1014  T/n^2=0.584537
+   r^2=  100  n=   367  triangles=     26222  T/n^2=0.586781
+   r^2=  400  n=  1459  triangles=    415614  T/n^2=0.586420
+   r^2= 1600  n=  5815  triangles=   6608658  T/n^2=0.586492
+   r^2= 6400  n= 23233  triangles= 105518314  T/n^2=0.586503
+
+2b. Best lattice sets found for d distances (lattice_best.json): d, n, triangles, T/n^2
+   d= 3  n=  7  triangles=    8  T/n^2=0.6327
+   d= 4  n=  9  triangles=   12  T/n^2=0.5556
+   d= 5  n= 12  triangles=   25  T/n^2=0.6042
+   d= 6  n= 13  triangles=   28  T/n^2=0.5740
+   d= 7  n= 16  triangles=   45  T/n^2=0.5898
+   d= 8  n= 19  triangles=   66  T/n^2=0.6011
+   d= 9  n= 21  triangles=   79  T/n^2=0.5850
+   d=10  n= 24  triangles=  105  T/n^2=0.5885
+   d=11  n= 27  triangles=  135  T/n^2=0.5926
+   d=12  n= 27  triangles=  135  T/n^2=0.5926
+   d=13  n= 31  triangles=  178  T/n^2=0.5879
+   d=14  n= 34  triangles=  216  T/n^2=0.5900
+   d=15  n= 37  triangles=  258  T/n^2=0.5924
+   d=16  n= 37  triangles=  258  T/n^2=0.5924
+   d=17  n= 42  triangles=  332  T/n^2=0.5884
+   d=18  n= 45  triangles=  382  T/n^2=0.5881
+   d=19  n= 48  triangles=  436  T/n^2=0.5885
+   d=20  n= 49  triangles=  449  T/n^2=0.5814
+   d=21  n= 55  triangles=  576  T/n^2=0.5894
+   d=22  n= 58  triangles=  641  T/n^2=0.5889
+   d=23  n= 61  triangles=  710  T/n^2=0.5888
+   d=24  n= 63  triangles=  754  T/n^2=0.5858
+   d=25  n= 64  triangles=  768  T/n^2=0.5781
+   d=26  n= 69  triangles=  911  T/n^2=0.5885
+   d=27  n= 72  triangles=  991  T/n^2=0.5874
+   d=28  n= 75  triangles= 1075  T/n^2=0.5867
+   d=29  n= 75  triangles= 1075  T/n^2=0.5867
+   d=30  n= 79  triangles= 1194  T/n^2=0.5866
+   d=31  n= 81  triangles= 1242  T/n^2=0.5802
+   d=32  n= 85  triangles= 1390  T/n^2=0.5889
+   d=33  n= 88  triangles= 1488  T/n^2=0.5878
+   d=34  n= 91  triangles= 1590  T/n^2=0.5870
+   d=35  n= 96  triangles= 1770  T/n^2=0.5866
+   d=36  n= 96  triangles= 1765  T/n^2=0.5850
+   d=37  n=102  triangles= 2005  T/n^2=0.5879
+   d=38  n=105  triangles= 2121  T/n^2=0.5867
+   d=39  n=108  triangles= 2241  T/n^2=0.5856
+   d=40  n=109  triangles= 2286  T/n^2=0.5864
+   d=41  n=111  triangles= 2359  T/n^2=0.5834
+   d=42  n=115  triangles= 2550  T/n^2=0.5871
+   d=43  n=115  triangles= 2547  T/n^2=0.5865
+   d=44  n=121  triangles= 2830  T/n^2=0.5881
+   d=45  n=124  triangles= 2967  T/n^2=0.5870
+   d=46  n=127  triangles= 3108  T/n^2=0.5860
+   d=47  n=129  triangles= 3203  T/n^2=0.5852
+   d=48  n=135  triangles= 3520  T/n^2=0.5868
+
+2c. 4-ball model sets in Z[zeta,sqrt2]: n, T/n^2   (limit rho_4 = 0.379755)
+   r^2=  40  n=  1297  T/n^2=0.379516
+   r^2=  80  n=  5335  T/n^2=0.379993
+   r^2= 160  n= 20857  T/n^2=0.379711
+
+2d. Discs of the square lattice, right isosceles triangles (apex z, rotation by 90 degrees):
+   r^2=  100  n=   317  T_90/n^2=0.431381   (limit 0.431690)
+   r^2=  400  n=  1257  T_90/n^2=0.431653   (limit 0.431690)
+   r^2= 1600  n=  5025  T_90/n^2=0.431688   (limit 0.431690)
