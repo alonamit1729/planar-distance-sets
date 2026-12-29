@@ -1,0 +1,274 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.95in,top=0.90in,bottom=0.89in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{RGB}{20,52,79}\definecolor{sea}{RGB}{0,102,102}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={Rigidity of distance patterns}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} PLANAR DISTANCE SETS\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{sea}28 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Rigidity of distance patterns}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\head}[1]{\pdfbookmark[1]{#1}{page\thepage}{\color{ink}\sffamily\Large\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lab}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\PP}{\mathbb P}
+\linespread{1.07}\selectfont\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Id}{\mathfrak a}
+\pdfstringdefDisableCommands{\def\quad{  }}
+\begin{document}
+\pdfbookmark[1]{Statements and scope}{statements}
+\newcommand{\C}{\mathbb C}
+\newcommand{\G}{\Gamma}
+\newcommand{\av}{\mathop{\rm Av}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\bin}{\operatorname{bin}}
+\newcommand{\en}{\mathcal E}
+\newcommand{\llog}{\ell}
+\newcommand{\Om}{\Omega}
+{\color{ink}\sffamily\LARGE Rigidity of distance patterns below 16\par}
+{\large\color{sea}Simultaneous transfer of displacements and a ternary collision bound\par}
+
+\lab{Scope} Proposed proofs for review. Let $X$ be a labelled set of $n$ points in the real plane with $D=o(n)$ distinct positive distances. Use $q(x)=x_1^2+x_2^2$, also over $\C$. Call $b:X\to\C^2$ a realization if
+\[
+ q(b(x)-b(y))=\phi(q(x-y))\ne0\qquad(x\ne y).
+\]
+Only the forward implication on equalities is required. A velocity $v:X\to\R^2$ is admissible if $(x-y)\cdot(v(x)-v(y))$ depends only on $q(x-y)$.
+
+\lab{Theorem A} Suppose some $Y\subset X$ of size $m\ge\alpha n$ satisfies either of
+\[
+ |Y-Y|\le(16-\eps)m,\qquad
+ E(Y)\ge(e_4+\eps)m^3,\quad E(Y)=\sum_t |Y\cap(Y+t)|^2,
+\]
+where $\alpha,\eps>0$ are fixed and $e_4$ is the additive energy of a volume-one Euclidean four-ball. Then eventually every realization is a similarity $b(x)=Lx+c$, $L^tL=\lambda I$, $\lambda\ne0$. Every admissible velocity is an infinitesimal similarity $v(x)=Ax+c$, $A+A^t$ scalar. This also holds for complex velocities by taking real and imaginary parts.
+
+\lab{Theorem B} If only $E(X)\ge\delta n^3$ for fixed $\delta>0$, the number of complex realizations with two prescribed points fixed at $(0,0),(1,0)$ is bounded in terms of $\delta$ alone. These include labelled realizations merging distance classes.
+
+No forward structure theorem of Price or Goel or unrefereed arithmetic estimate is used. Neither theorem supplies the missing hypothesis for maximizers. Section 3 gives an equivalent covering problem in distance labels. Sections 14--15 show that both thresholds in Theorem A are sharp for uniqueness.
+\clearpage
+\head{1\quad Every frequent translation survives}
+Lift a point to the tuple $g(x)$ consisting of $x$ and its values under \emph{all} realizations and admissible velocities. This is an element of an additive complex vector space. Only the span of finitely many tuples matters. We claim that
+\[
+ |A_t|>4D+2,\quad A_t=\{x\in X:x+t\in X\}
+ \quad\Longrightarrow\quad g(x+t)-g(x)\text{ is constant on }A_t.       \tag{1}
+\]
+
+Indeed any realization has at most $2D+1$ points on a line. Two points on it force the direction to be nonisotropic, and each squared label from one of them cuts the line at most twice. On a circle $q(x-c)=r\ne0$ the same bound holds, by subtracting a squared-distance equation from a point on the circle. The circle contains no line (in coordinates $U=x_1+ix_2,V=x_1-ix_2$ its equation after translation is $UV=r$).
+
+Assume $t\ne0$. The correspondence $b(x)\mapsto b(x+t)$ preserves squared distances on $b(A_t)$. A noncollinear triple determines a unique affine isometry by equality of Gram matrices, and every further match follows by subtracting distances to the triple. The squared movement is a single nonzero value. A linear isometry preserving $UV$ either scales $U,V$ reciprocally or interchanges them with reciprocal factors, by factoring the polynomial. In the first case a nonidentity linear part gives an affine fixed center and the movement level is a circle of nonzero squared radius. In the second case the linear part minus identity has rank one with nonisotropic image (the $-1$ eigenspace), so the level is contained in at most two lines. Both are impossible. The map is a translation.
+
+For a velocity put $w(x)=v(x+t)-v(x)$. Then $(x-y)\cdot(w(x)-w(y))=0$ on $A_t$. Thus $w(x)=Sx+c$ with $S$ skew. Indeed interpolate on a triangle, whose three sides kill the symmetric part, then subtract and use the three anchors. Now $t\cdot w(x)$ is constant, forcing $S^tt=0$, hence $S=0$. This proves (1), including the trivial case $t=0$.
+\clearpage
+\head{2\quad Removing the rare differences}
+For $Y$ as on page one, (1) immediately gives
+\[
+              0\le E(Y)-E(g(Y))\le (4D+2)m^2=o(m^3).           \tag{2}
+\]
+When $|Y-Y|\le Km$ with $K$ fixed, we claim there is $Y'\subset Y$ of size $m-o(m)$ with
+\[
+                     |g(Y')-g(Y')|\le |Y-Y|+o(m).              \tag{3}
+\]
+In particular the loss does not multiply the threshold by a constant.
+
+Here is the general fact used. Suppose $A$ has size $m$ in an abelian group, and a list $P$ of at most $Km$ differences covers all but $o(m^2)$ ordered pairs. Remove $o(m)$ elements so each remaining element has at least $3m/4$ outgoing good pairs into $A$. Write $B$ for the remaining set. Each $b-b'$ has at least $m/2$ representations as $(b-z)-(b'-z)$ in $P-P$, by common neighbors. Thus $|B-B|\le 2K^2m$.
+
+Let $R=(B-B)\setminus P$. Use a tripartite graph with parts $B,B-B,B-B$ (separate copies). Join $x$ to $y,z$ in the other parts when $x-y,x-z$ respectively lie in $B$. Join $y$ to $z$ when $z-y\in R$. Every triangle gives a bad pair $(x-y,x-z)$, hence there are $o(m^3)$ triangles. By the triangle removal lemma [R] delete $o(m^2)$ edges to destroy all triangles. In each of the three edge types discard labels occurring on at least $|B|/3$ deleted edges, at cost $o(m)$ labels. No equation $a-b=r$ remains among surviving labels, since otherwise the triangles $(x,x-a,x-b)$ for $x\in B$ could not all have been destroyed. Remove from $B$ the discarded labels of the first two types. Only $o(m)$ differences outside $P$ can remain.
+
+For (3) use $A=g(Y)$ and the increments in (1) for differences of $Y$ occurring more than $4D+2$ times there. The other pairs total at most $(4D+2)Km=o(m^2)$.
+\clearpage
+\head{3\quad A criterion in distance labels alone}
+Call an injection $f:S\to Y$, $S\subset Y$, eligible if $|S|>4D+2$, all pair labels are preserved, and the movement labels of $(x,f(x))$ are constant (zero allowed). The following two existence assertions are equivalent, with a possible decrease of the positive density and fixed slack.
+\begin{enumerate}
+\item A positive-density piece has displacement ratio below 16 by a fixed margin.
+\item On a positive-density $Y$, at most $(16-\eps)m$ eligible maps cover all but $o(m^2)$ ordered pairs by their graphs.
+\end{enumerate}
+For the forward implication take the restrictions of the frequent translations. For the reverse, Section 1 with the physical coordinates shows every eligible map is a translation on its domain. Apply Section 2's general fact. In particular (2) or (3) now transfers the corresponding hypothesis of Theorem A to the lift. There is no lower bound here on the number of eligible maps available in a maximizer.
+
+\lab{Three parameters} Either transferred hypothesis supplies $\gg n$ lifted points in a translate of a progression with at most three generators and parameter volume $O(n)$. For the energy condition use Shao [S, Theorem 2.1] with $d=3$ and the four sets $A,A,-A,-A$ for $A=g(Y)$. The continuous comparison is $e_4 |A|^3$ by scaling, and $|A\cup(-A)|\le2|A|$. Negate the progression if necessary. For the difference condition apply [V, Theorem 1.3] in the integers with $A,-A$ for $A=g(Y')$, $k=4$ and fixed cover number $j$ so large that $(2-c/j)^4>16-\eps/2$. It gives a cover by $j$ translates of a proper three-parameter progression of size $O(n)$. Take the richest translate.
+
+To justify the integer step choose rational coordinates on the span over $\Q$, clear denominators and encode by powers of an integer $M\to\infty$. All difference comparisons stabilize. For the fixed finite input pass to a subsequence fixing the selected points, side lengths and their parameter tuples. Every rational left null vector of the linear system for the origin and steps annihilates the encoded right side identically as a polynomial in $M$. Thus the system is solvable coordinatewise. Properness after transfer is unnecessary.
+\clearpage
+\head{4\quad Two quadratic forms in three parameters}
+Discard bounded sides by fixing a most populated slice. Formally argue by contradiction along a sequence and pass to a subsequence so every surviving side tends to infinity. Write $L_1\ge L_2\ge L_3$ in rank three, $V=\prod L_i\asymp n$ in any rank. Let $A$ be the selected points, one integer tuple per point. Their physical coordinates span the plane affinely because a line has at most $D+1$ physical points.
+
+Fix a realization or velocity. On differences of the parameter tuples write $P$ for the physical linear map and $B$ for the second map. Use the forms
+\[
+               Q=q(Pu),\qquad
+               F=q(Bu)\quad\text{or}\quad F=Pu\cdot Bu .
+\]
+There are at most $D$ joint values on nonzero differences. We may take the physical and velocity maps real (take real parts of a transferred parametrization). Write $U,V_0$ for the two independent physical linear forms $P_1+iP_2,P_1-iP_2$, so $Q=UV_0$.
+
+\lab{No third variable} If $B$ factors through $P$ and $F$ is not proportional to $Q$, fixing $Q\ne0,F$ leaves at most four physical vectors. Substitute $V_0=Q/U$ in the binary quadratic. This contradicts $|A|-1\gg D$ in the sense $|A|/D\to\infty$, using differences from a single anchor. Proportionality gives exactly a similarity or an infinitesimal similarity on $A$ by polarization. In the realization case the scalar cannot vanish. This settles rank at most two.
+
+Otherwise we are in rank three with a genuine third variable. In the realization case $F=ST$ for independent forms $S,T$ (the image is noncollinear), and $F$ must involve the third variable by unique factorization. In the velocity case in coordinates $(p_1,p_2,w)$ with $p=Pu$,
+\[
+                   F=p^t M p+w\,a^tp,\qquad 0\ne a\in\R^2.
+\]
+We will rule out both cases.
+\clearpage
+\head{5\quad The exceptional pencil}
+Identify forms with their symmetric matrices over $\C$. Except for a common factor of $Q,F$ in the realization case, the pencil has nonzero determinant polynomial and every nonzero member has rank at least two.
+
+For velocities the determinant of $F-\lambda Q$ has nonzero linear coefficient $|a|^2/4$ by expansion in the last row (use symmetric $M$). The nonzero off-diagonal last column with zero last diagonal gives rank at least two. For a realization, if both $S,T$ involve $w$, the coefficient of $\lambda^2$ is nonzero in physical Cartesian coordinates. If only $S$ involves it, use $S$ as third coordinate. The off-diagonal column is now half the coefficient vector of $T$ in physical coordinates. Its squared norm is nonzero unless $T$ is proportional to $U$ or $V_0$. Finally a rank-one member $F-\lambda Q=L^2$ would have $\lambda\ne0$. If $L$ involves the third variable then $F=\lambda Q+L^2$ has rank three in coordinates $(p,L)$, impossible. Otherwise $F$ has no third variable.
+
+\lab{Common factor} Say $F=UT$. Use $U,V_0,T$ also for affine coordinates of the selected points, adjusting constants and rescaling $T$ as needed. For each pin in $A$ the other points on a fixed physical circle have the same ratio $\Delta T/\Delta V_0=F/Q$. In the complex plane of coordinates $(V_0,T)$ these targets lie on a line through the pin. The first coordinate separates points. A complex line containing more than $2D+1$ points must contain all of them. Indeed if $T=cV_0+d$ there, an outside pin sees two such targets at one physical distance. Subtracting $cQ$ from $F$ on these edges gives the same nonzero coefficient times two distinct $U$ differences, impossible. If all lie on that line then $B$ factors through $P$ on the selected points, giving the preceding binary argument.
+
+Otherwise the complex line estimate in Section 6 contradicts this covering by $D$ lines per pin. The other common factor is symmetric.
+\clearpage
+\head{6\quad Rich lines and removal of planes}
+For $N$ distinct points in $\C^2$ with at most $H$ per line, the number of ordered distinct pairs on lines of richness at least $k\ge2$ is
+\[
+                       O(N^2/k+NH).                            \tag{4}
+\]
+Indeed the complex Szemer\'edi--Trotter theorem [T] gives $O(N^2/t^3+N/t)$ lines of richness at least $t$ (enlarge the constant for small $t$). Sum dyadically. In Section 5 at most $NDk$ pairs use smaller lines. Taking $N=|A|$, $H=2D+1$ and $k\to\infty$ slowly gives the contradiction.
+
+Now assume the pencil conclusion of Section 5. For nonzero vectors $d$ the two functionals $Qd,Fd$ are dependent only on a bounded list of complex lines through zero: each is the kernel of a singular pencil member, including $Q$. Neither functional pair vanishes jointly, since a common kernel would make the pencil identically singular. Write
+\[
+                  H_d=\{s:d^tQs=d^tFs=0\}.
+\]
+This is a plane for the exceptional directions and a line otherwise. The relation $s\in H_d$ is symmetric.
+
+Take the $\gg n$ nonzero differences $u$ in parameter space from one fixed point of $A$. We may discard those on any bounded list of planes through zero. Indeed, after solving for a coordinate with nonzero coefficient, each plane contains $O(V/L_3)=o(n)$ integer tuples in the difference box. For every exceptional line $\ell$ with $\ell\subset H_\ell$ discard $H_\ell$. For the first coordinate axis, if nonexceptional, discard its span with its partner line (extend to a plane if necessary).
+
+There remain $\gg n$ vectors giving at least $\gg n^2/D$ ordered equal-value pairs $(u,v)$ by Cauchy--Schwarz. Set $d=u-v$, $s=u+v$. Then $s\in H_d$ and $|d_i|,|s_i|\le 2L_i$. The zero cases cost $O(V)$. If $d$ is exceptional, only the transverse case remains, where $2u=d+s$ determines the two summands uniquely for that line. This costs $O(V)$, and likewise for $s$.
+\clearpage
+\head{7\quad Pairing directions without a logarithm}
+Include the plane $u_3=0$ in the preceding discard before applying Cauchy--Schwarz. When $d,s$ are both nonexceptional their lines pair one-to-one by symmetry. Neither is the first axis, and at least one has nonzero third coordinate. Give a line the weight of its nonzero integer points in the box of sides bounded by $2L_i$ in absolute value. Let $a_j$ be the decreasing weights off the first axis, and $b_j$ those with nonzero third coordinate. Pad by zeros.
+
+A line of weight $\ge t$ has an integer primitive generator with entries bounded by $4L_i/t$. Off the first axis this requires $t\le4L_2$, so
+\[
+ \#\{j:a_j\ge t\}\ll L_1 L_2/t^2+V/t^3.
+\]
+For integer $t\ge1$ this is $O(V/t^2)$. Thus $a_j\ll\sqrt{V/j}$. For $b$ we have $t\le4L_3$ and the count is $O(V/t^3)$. Consequently
+\[
+ \sum_j b_j/\sqrt j
+ \ll \sum_{t\ge1}\sqrt{\#\{j:b_j\ge t\}}
+ \ll\sqrt V \sum_{t\ge1}t^{-3/2}\ll\sqrt V.
+\]
+Rearrangement bounds the paired count by $2\sum_j a_j b_j=O(V)$. This contradicts $n^2/D\gg V$ with diverging ratio. In particular there is no loss depending on how slowly the shortest side grows.
+
+\lab{Global extension} In the realization case undo the similarity on $A$. Every outside point sees three points of $A$ at one distance, necessarily noncollinear. The two linear equations obtained by subtracting their squared distances determine that point uniquely, also over $\C$. For velocities subtract the infinitesimal similarity on $A$. Equality of the three rates forces the remaining velocity to be perpendicular to two independent differences, hence zero. This proves Theorem A.
+
+\clearpage
+\head{8\quad A weaker input and a finite family}
+We prove Theorem B. By (2) the simultaneous lift has energy at least $(\delta/2)n^3$ eventually. The Balog--Szemer\'edi--Gowers theorem and Freiman's theorem in torsion-free abelian groups [TV] give a set $A$ of $\gg_\delta n$ points whose lifts belong to a progression of bounded rank. Only the finite-dimensional span consequence is needed. On $A$ take the complex vector space $W$ spanned modulo constants by all scalar coordinate functions of the lifts, of dimension $r=O_\delta(1)$. Indeed each scalar coordinate is affine in the same bounded list of parameter functions. Choose two distinct points $a,c$ in $A$. Represent functions by their translates vanishing at $a$.
+
+Use null coordinates $U,V_0$ in each realization, so squared differences are products. In $\mathbb P(W)\times\mathbb P(W)$ impose
+\[
+        (U_i-U_j)(V_{0,i}-V_{0,j})
+       =(U_k-U_l)(V_{0,k}-V_{0,l})
+\]
+for all physical equalities on $A$. Restrict to the open part where all off-diagonal products are nonzero. Both functions are then injective and can be scaled separately to take value one at $c$. Every normalized realization (now normalizing at $a,c$) gives such a point, and restriction is injective by the circumcenter argument. Changing the normalizing pair is a bijection by translating and scaling null coordinates separately.
+
+The projective equations cut the Segre variety by hyperplanes. Put $B=\binom{2r-2}{r-1}$. The Segre degree is $B$ by the Hilbert function $\binom{j+r-1}{r-1}^2$ in degree $j$. The sum of the degrees of the irreducible components of a linear section is at most $B$, by cutting one hyperplane at a time, retaining contained components and using the hyperplane degree formula on the others. Thus at most $B$ components occur.
+
+It remains to exclude a positive-dimensional component meeting the open part. A finite degree bound on each separate realization would not by itself give finiteness of the family.
+\clearpage
+\head{9\quad Products in the function field}
+Suppose such a component exists and work in its function field over $\C$. Normalize at $a,c$ as above. The coordinate values of $U$ lie in the complex span of its $r$ coefficient functions, and likewise for $V_0$. In these two spaces of functions a fixed nonzero product, up to constant factors, admits at most $B$ pairs of projective factors. Indeed multiplication maps their tensor product linearly to the span of products. The inverse image of a prescribed projective point on the Segre variety is a linear section missing the hyperplane where the scalar of proportionality vanishes, because the field has no zero divisors. Hence the section is finite (positive-dimensional projective varieties meet every hyperplane), of size at most $B$ by the same degree calculation.
+
+Fix a pin $z$ in $A$. On each physical circle about it, split the targets by these projective factor pairs for $(U_x-U_z)(V_{0,x}-V_{0,z})$. There are at most $BD$ blocks in total at the pin. Within a block the ratios of the first differences, and separately of the second differences, are constants in $\C$. Thus for any two points of the open component, denoted by superscripts $1,2$, each block together with the pin is collinear in both projections
+\[
+                    (U^1,U^2),\qquad (V_0^1,V_0^2).
+\]
+The identities hold everywhere on the open part by clearing the nonvanishing normalizations. Both projections give $N=|A|$ distinct points.
+
+Discard blocks of size less than $k$ with $k\to\infty$ so slowly that $BDk=o(N)$. This costs $o(N^2)$ ordered pairs. In either projection the pairs on lines of richness between $k$ and $\rho N$ number $O(N^2/k+\rho N^2)$ by the same dyadic sum as (4). Choose a sufficiently small absolute $\rho>0$. A positive fraction of pairs therefore use lines of richness at least $\rho N$ in both projections. There are only $O_\rho(1)$ such lines in either projection by counting point pairs.
+\clearpage
+\head{10\quad Constancy and arithmetic consequences}
+Some pair of lines thus has $\gg_\rho N$ common indices. On them the second realization is obtained from the first by separate nonzero affine changes of the two null coordinates, a similarity. This extends to all of $A$. Indeed after undoing it each remaining point sees three agreeing targets of a common physical label. In either realization these targets are on a nonzero circle and cannot be collinear. Subtract the squared equations. The normalizations now force identical coordinates. This contradicts positive dimension and proves Theorem B.
+
+\lab{Consequences} Under Theorem B the normalized Cartesian coordinates generate a number field of degree at most $B$. A transcendental coordinate would have infinitely many images under embeddings into $\C$ (move a transcendence basis and extend algebraically). In the finite case the embeddings give distinct normalized realizations. Under Theorem A there are just two normalized realizations, the physical one and its reflection. Every normalized squared length is therefore rational, since all its conjugates agree. The horizontal coordinates are rational by distances to the fixed pair. Choosing a point with nonzero vertical coordinate $h$ gives $h^2\in\Q$ and every other vertical coordinate is a rational multiple of $h$ by polarization. In complex notation the configuration lies in $\Q(ih)$.
+
+\lab{Reversed labels} For a piece of size $m$, count ordered $(a,c,b,d)$ with $a\ne c$ and $|a-b|=|c-d|$, $|c-b|=|a-d|$. The count is $E(Y)+o(m^3)$ when $m\gg n$. Indeed $d$ is either $a+c-b$ or the reflection of $b$ in the bisector of $a,c$, by subtraction. The first count misses at most $m^2$ coincident pins. Fixed reflected points contribute at most $m^2(D+1)$. Other reflections cost at most the bisector energy [L], $O_\eta(M^{2/5}m^{12/5+\eta}+Mm^2)$ where $M$ is the maximum line or circle population. Here $M\le2D+1=o(m)$ and $\eta=1/20$ suffices. Thus both energy tests can be stated using only distance equalities. No new lower bound for this count is presumed.
+\clearpage
+\head{11\quad Branch choices in sparse reconstruction}
+This additional observation is independent of Theorems A and B. Suppose a prescribed equality pattern has lists of at most $B$ possible locations per vertex when the coordinates on a seed are supplied, valid for every realization. The lists may include spurious candidates. The next argument works for complex realizations, assuming the specified nonzero squared distances as throughout.
+
+For each label $s$ fix a representative edge and form the list $L_s$ of possible squared lengths from its two location lists, of size at most $B^2$. For a candidate $p\ne b(x)$ test it at a true landmark $b(y)$ by
+\[
+                 q(p-b(y))\in L_{q(x-y)},\qquad y\ne x.
+\]
+It passes at most $2B^2D$ landmarks. Indeed for a fixed physical label the true landmark lies on a nonzero circle centered at $b(x)$. Each allowed second radius cuts it at most twice since the difference of the equations is a nonconstant linear equation. This includes isotropic center differences.
+
+For fixed $B$, a single landmark thus eliminates all false candidates at all but $O(B^3D+1)$ vertices on average, by summing over candidates. For some landmark the survivors with unique locations therefore suffice to recover all remaining points by circumcenters. For any fixed true realization a random sample of $\lceil 3\log_2 n\rceil$ independent landmarks succeeds at every vertex with probability $1-O_B(n^{-2})$, by the union bound when $(1+2B^2D)/n<1/2$. Alternatively the number of simultaneous completions of a fixed seed is eventually at most $B$. Among $B+1$ completions at least two agree at each vertex, yet each pair agrees on at most $2D$ vertices by the circumcenter argument. So one landmark outside all pairwise agreements separates all completions.
+
+\lab{Scope} The location lists in the preceding note \emph{Sparse reconstruction}, Sections 1--5, have constant size for fixed depth: intersect pairs of nonzero circles on the prescribed trees, discarding coincident centers and invalid solutions, then use triples for remaining vertices. The argument above only needs such lists. It does not determine the correct seed coordinates.
+\clearpage
+\head{12\quad Rational recovery and limits}
+For those tree lists, the single-landmark conclusion has a local rational form. On vertices passing uniquely, only a bounded number of seed entries and the landmark are needed per output. For the location list use one tree or three trees and a circumcenter. For the test use also the two lists on the representative edge. Over the field of the involved coordinates, all the lists, including their validity conditions, are invariant under automorphisms of its algebraic closure. Use all complex roots, requiring nonzero distances and distinct centers at each actual circle step and noncollinearity for a circumcenter. A unique survivor is rational over that field by separability. The remaining outputs use three recovered vertices each.
+
+In fact only finitely many rational formulas are needed for fixed tree depth. To see this, list membership and unique survival are first-order ring conditions of bounded size over $\Q$, with finitely many possible templates. For any one template on its unique-output locus over $\C$, use quantifier elimination in algebraically closed fields to obtain a constructible graph. On an irreducible closure of a constructible input piece, apply the same uniqueness at its generic point over an algebraic closure of its function field (the locus contains a dense open). Its output is rational over that function field by the preceding fixed-point argument. The rational formula works on a dense open by constructibility. Remove it and proceed by Noetherian induction on the closed remainder, also treating the finitely many components separately. This gives the stated finite list. The choice of successful landmark and of formula can depend on the realization.
+
+\lab{Open} These results apply at the sharp triangular upper bound, and to both extremal problems by the exact-count construction of \emph{Sparse reconstruction}, Appendices A--C. In particular a nonsimilar realization or an extra infinitesimal motion along such a sequence would obstruct the conjecture. No such example at that constant has been produced. Conversely rigidity by itself supplies no density of translations. The fourfold-constant thinning obstruction remains relevant at unspecified big O. The separate route from positive energy to a ratio near four at the sharp constant still requires the additional arithmetic gap and support inputs.
+\clearpage
+\head{13\quad A rigid obstruction at the larger constant}
+Theorem A has a useful change of scale. Suppose $Z\subset X$ has more than $2D(X)+1$ points, $D(Z)=o(|Z|)$, and the displacement or energy hypothesis holds on a fixed positive fraction of $Z$. Apply the theorem to $Z$ alone. Every realization and velocity on $X$ restricts to one on $Z$. The circumcenter argument then applies to $X$ with $Z$ as the anchors. For Theorem B the same extension argument bounds the number of realizations by the count on $Z$.
+
+\lab{Application using the earlier thinning theorem} This paragraph uses the proposed result of \emph{Residue dispersion}, Sections 12--16, as a separate input. For a prime $p$ take the triangular lattice disk $B$ of radius $R=p/12$ in coordinates $a+b e^{2\pi i/3}$. Keep the points with least residue of $ab$ modulo $p$ less than $\lfloor p/4\rfloor$, obtaining $X_0$ of size $n_0\sim|B|/4$. That theorem gives distance constant $4c_\triangle$ and limiting minimum difference ratio 16 on every fixed positive fraction.
+
+Adjoin the full concentric lattice disk $Z$ of radius $R/(\log R)^{1/8}$. The union $X$ has size $n\sim n_0$ and the same limiting distance constant by squeezing between $X_0$ and $B$ using the classical triangular norm count. We have $|Z|\asymp n/(\log n)^{1/4}\gg D(X)$ with diverging ratio. The doubled smaller disk bounds $|Z-Z|$ by $(4+o(1))|Z|$ by area comparison. Thus $X$ has both forms of rigidity just proved.
+
+Nevertheless for $|Y|\ge\alpha n$ the set $Y\cap X_0$ has $(1-o(1))|Y|$ points, so the lower ratio bound $16-o(1)$ persists. The doubled outer disk gives the matching upper bound for $Y=X$. Even the bounded count of motions with any fixed match fraction above $1/4$ on positive-density pieces persists: delete the $o(n)$ added points on each side, decreasing the match fraction by $o(1)$. This obstruction concerns the larger constant only.
+\clearpage
+\head{14\quad Both thresholds are sharp for uniqueness}
+Let $B_L$ be the integer points of a Euclidean four-ball of radius $L$ about zero. For $L\to\infty$ take its injective image
+\[
+       X_L=\{(a+b\sqrt2,c+d\sqrt2):(a,b,c,d)\in B_L\}.
+\]
+We prove
+\[
+  D(X_L)\ll n/\sqrt{\log n},\qquad
+  |X_L-X_L|/n\to16,\qquad E(X_L)/n^3\to e_4 .
+\]
+The first bound has an unspecified constant. The second follows since the lattice difference set contains the integer ball of radius $2L-2$ (round the half-vector to a nearest lattice point and subtract the full vector), and lies in the ball of radius $2L$. The energy limit is the Riemann sum for triples $u,v,w$ in the unit ball with $u+v-w$ also in it, divided by the cubed volume. The boundaries have measure zero. All these additive comparisons are exact under projection by rational independence.
+
+\lab{Four normalized realizations} Assume the distance bound proved below. Each unit coordinate step in the four-ball occurs $(1-o(1))n$ times by the inner ball. By (1) every realization is linear on the ball after translating the origin to zero, since unit steps connect every point to zero by decreasing coordinates. Fix the first image vector to $(1,0)$. Write $A,B,C,H$ for the images of the four steps in the order displayed. Equality of lengths of the first and third and of their sum and difference gives $C=(0,\pm1)$. Now $q(B)=q(H)=2$ by comparison with the sum of steps one and three. Equal lengths of the sum and difference for the pairs $(B,C)$ and $(A,H)$ give $B=\pm\sqrt2 A$, $H=\pm\sqrt2 C$. Comparing $A+B$ to $C+H$ forces the same sign. All four options work, by reflection and the field automorphism negating $\sqrt2$. The latter changes the length of the first plus second step.
+
+Thus neither fixed margin in Theorem A can be dropped for uniqueness. Applying that theorem to any positive-density piece shows in addition that the minimum ratio on such pieces tends to 16 and the maximum normalized energy tends to $e_4$ (the whole set attains both limits). The theorem on infinitesimal motions alone is not shown sharp by this example.
+\clearpage
+\head{15\quad Counting the quartic labels}
+A squared label is $s+t\sqrt2$ with integers $|s|,|t|\le M=\lceil 40L^2\rceil$. For each prime $p\equiv7\bmod8$ choose a root $r$ of 2 modulo $p^2$ (quadratic reciprocity and simple-root lifting). Each of $s\pm rt$ is a sum of two squares modulo $p^2$. Since $-1$ is a nonsquare, neither may be divisible by $p$ but not $p^2$. The two tests are independent on the uniform residue square modulo $p^2$, since $2r$ is invertible. The density of the forbidden union is
+\[
+                   \delta_p=1-(1-1/p+1/p^2)^2=2/p+O(p^{-2}).
+\]
+For completeness set $h_p=(\delta_p-\one_{\rm forbidden})/\sqrt{\delta_p(1-\delta_p)}$. Use the products $h_d$ for squarefree $d\le Z=M^{1/20}$ on these primes, including 1. They have identity Gram matrix on complete common periods by the Chinese remainder theorem. On the integer square $[-M,M]^2$ with probability measure each Gram entry differs from its complete average by $O(Z^6/M)$: the common modulus is at most $Z^4$, giving total variation $O(Z^4/M)$, and $|h_d|\le d$. Thus the operator norm is at most two eventually by row sums.
+
+On the surviving set $S$ each $h_d$ equals $\prod_{p\mid d}\sqrt{\delta_p/(1-\delta_p)}$. Applying the adjoint norm bound to $\one_S$ gives
+\[
+             \Pr(S)\sum_{d\le Z}\prod_{p\mid d}
+                       \frac{\delta_p}{1-\delta_p}\le2
+\]
+with the indicated squarefree restriction. The sum is $\gg\sqrt{\log Z}$. Indeed the unrestricted product over allowed primes up to $Z^\tau$ is $\asymp\sqrt{\log(Z^\tau)}$ by Mertens in progressions [W]. Normalizing its weights, the expected $\log d$ is $\sum_{p\le Z^\tau}\delta_p\log p\ll\tau\log Z$ by the elementary Chebyshev bound, summing only allowed primes. Choose a small fixed $\tau>0$ and use Markov to retain half. Thus $D(X_L)\ll M^2/\sqrt{\log M}$ as claimed.
+\clearpage
+\head{16\quad Inputs and checks}
+\lab{[R]} The triangle removal lemma in its usual dense graph form: a graph on $N$ vertices with $o(N^3)$ triangles can be made triangle-free by deleting $o(N^2)$ edges. See J.~Fox, \href{https://arxiv.org/abs/1006.1300}{A new proof of the graph removal lemma}.
+
+\lab{[S]} X.~Shao, \href{https://arxiv.org/abs/1308.2247}{Large values of the additive energy in $\R^d$ and $\Z^d$}, Theorem 2.1. We use the integral of the squared overlap of a ball with its translates, divided by the cube of its volume. For the unit four-ball the relative overlap at distance $2x$ is the volume fraction in two caps, namely $2\int_x^1(1-t^2)^{3/2}\,dt/\int_{-1}^1(1-t^2)^{3/2}\,dt$. Thus $e_4$ is 64 times the integral from zero to one of its square against $x^3\,dx$.
+
+\lab{[V]} P.~van Hintum, P.~Keevash and M.~Tiba, \href{https://arxiv.org/abs/2306.13225}{On Ruzsa's discrete Brunn--Minkowski conjecture}, Theorem 1.3.
+
+\lab{[T]} C.~D.~T\'oth, \href{https://arxiv.org/abs/math/0305283}{The Szemer\'edi--Trotter theorem in the complex plane}, Theorem 2.
+
+\lab{[TV]} T.~Tao and V.~Vu, \emph{Additive Combinatorics}, chapters on the Balog--Szemer\'edi--Gowers and Freiman theorems. We use their standard consequence that energy $\ge\delta n^3$ gives a positive fraction in a bounded-rank progression in a torsion-free group.
+
+\lab{[L]} B.~Lund, A.~Sheffer and F.~de Zeeuw, \href{https://arxiv.org/abs/1411.6868}{Bisector energy and few distinct distances}.
+
+\lab{[W]} K.~S.~Williams, \href{https://doi.org/10.1016/0022-314X(74)90032-8}{Mertens' theorem for arithmetic progressions}, J.~Number Theory 6 (1974).
+
+\lab{Checks} The accompanying script checks finite identities and examples, including nontrivial fibers of the exceptional pencil and a failed extension at small multiplicity. None of the numerical tests proves the asymptotic statements.
+\end{document}
