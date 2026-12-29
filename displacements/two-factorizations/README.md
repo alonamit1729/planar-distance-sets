@@ -43,26 +43,46 @@ check scripts (finite examples only).
 ## Audit of the step from energy to a field
 
 The chain claimed in Appendices L to O: E ≫ n³ ⟹ a piece in a progression of bounded rank and volume O(n)
-(Appendix L) ⟹ X in a number field stable under conjugation ([7]) from a finite list, with most points
-among integers of bounded embeddings ([10], [11]) ⟹ with the gap and dense-subset theorems of Hexagon
-2612.04304, the triangular lattice at the sharp constant.
+(Appendix L) ⟹ a piece in a progression with rationally independent steps ([11]) ⟹ X in a number field
+stable under conjugation, from a finite list, with all but εn points among integers of bounded embeddings
+([7], [10]) ⟹ with the gap and dense-subset theorems of Hexagon 2612.04304, the triangular lattice at the
+sharp constant.
 
-| part | status |
-|---|---|
-| Appendix L (energy to a progression, by Bogolyubov and Minkowski, no inverse theorem quoted) | read; standard; not checked in detail |
-| [7] Section 11 (few distances ⟹ many perpendicular pairs ⟹ field or m ≤ C√(Vd)) | followed, correct; same reduction as Lemma 1 and Theorem 4 of [`../every-rank`](../every-rank), found independently |
-| [7] Sections 6, 8, 10 (scalar field of a family of lines; pairing a strong list with a weak list) | followed, correct |
-| [7] Sections 3 to 5, 7, 9 (weak and strong lemmas for arbitrary lattices, by flags and prefixes) | read; tested against examples (skew boxes, lattice discs, spreads from a field), not verified |
-| [10] Sections 1 to 3 (the count for boxes with comparable sides = Problem 7 of the every-rank note) | followed, correct, with one step completed (the pairing of half-dimensional lines with smaller ones needs the strong/weak pairing of [7] Section 10, not Cauchy–Schwarz) |
-| [10] Section 3, correction to Remark 6 of the every-rank note | Astra is right: Q(i·2^(1/4)) is not CM, in degree 4. Our note is corrected |
-| [10] Sections 4 to 21 (unequal sides, order bound, sieve, outliers: finite list of fields, integers in a box) | not audited |
-| [11] (progressions with dependent steps) | not audited |
-| Appendices N, O (sharp constant) | rest on the dense-subset and gap theorems of Hexagon 2612.04304 and its companions, which are ours and unrefereed |
+Second pass, 29 December 2026 (same reader). Grades: **verified** = every step reproduced; **followed** =
+every step read and found plausible, displayed identities recomputed, prunings not tracked; **read** = the
+argument's plan is clear but steps could not be confirmed from the text.
 
-So the qualitative statement "few distances and a piece in a progression of any fixed rank put X in a
-field" now has a proof that we have followed for boxes with comparable sides, and read but not verified in
-general. The quantitative statements that the application needs ([10] Sections 4 to 21 and [11], about
-110 pages of TeX source between them) are unaudited.
+| part | what it does | status |
+|---|---|---|
+| Appendix L | energy to a progression (Bogolyubov, Minkowski) | followed |
+| [7] Sections 2 to 5 | weak lemma: the j-th richest of a family of disjoint rational subspaces has at most C√(V/j) lattice points of the unit ball, for any lattice and any rational map with kernel minimum bounded below (prefixes, last large span, kernel flag, first crossing) | verified |
+| [7] Sections 6 to 9 | strong lemma: Σ w_j*/√j ≪ √V outside full scalar-field families; images outside a subspace; packing of a polynomial family of planes by a rank argument | verified |
+| [7] Sections 10, 11 | pairing a line with its perpendicular costs O(V) unless the metric is defined over the scalar field; the theorem m ≤ C√(Vd) or X ⊂ F(√−Δ) | verified |
+| [7] Sections 12 to 14 | applications through Shao's theorem; the six-ball constant | not audited |
+| [10] Sections 1 to 6 | the count for boxes with independent steps, thin sides included; the field | verified, with one step completed in Section 3 (pair half-dimensional lines with smaller ones by the strong/weak pairing, not by Cauchy–Schwarz) |
+| [10] Sections 7, 8 | a cluster of ≫ (log n)^c nearby field lines with nearby perpendiculars; a primitive scalar acting on one plane with polylogarithmic norm and denominator | verified |
+| [10] Sections 9 to 11 | two derivatives extend the bound to the whole space; the perpendicular operator; local Smith forms; discriminant, index and multiplier norm are polylogarithmic; N_j ≍ n^(1/r) | followed; the identities DX′ = X′A, 2X′B₁X′ = DX″ − X″A and s ≤ e′₁₂ + 2e₂₃ recomputed |
+| [10] Sections 12 to 17 | the sieve over split primes of L/F: survival product ≫ √(log U/log n), second moment over pins, proper-subfield multipliers by pole depth, generating multipliers by U ≪ (hT)^C | followed; it is the sieve of [`../three-generators`](../three-generators) carried to a relative quadratic extension, and each step has its counterpart there |
+| [10] Sections 18 to 21 | outlying pins: denominator and height of a pin satisfy QH ≪ √(log n); all but εn points among integers of bounded embeddings | followed |
+| [11] Sections 1, 5 to 8 | shortest relation tends to infinity; near and far pairs; the long axes span the field; all kernel minima are polylogarithmic | followed |
+| [11] Sections 2 to 4 | a refinement of the induction of [7] with polylogarithmic bookkeeping ("terminal lattices") | read; the statements are plausible, the text is too compressed to confirm |
+| [11] Sections 9 to 16 | a box sieve with sides of several scales (triangular CRT), the sieve on the graph of a rotation with "missed" primes | read |
+| [11] Sections 17 to 22 | the long coordinates carry an action of the field generated by the observed rotations; a quotient space Z; if dim Z ≥ 2 a generic re-embedding keeps every observed match and contradicts [7] | read; the idea is clear and attractive, Sections 18 and 19 could not be confirmed |
+| Appendices N, O | sharp constant | rest on the dense-subset and gap theorems of Hexagon 2612.04304 and its companions, which are ours and unrefereed |
+
+No error was found anywhere. What the second pass supports:
+
+- **[7] is proved**: few distances and m points in a progression of rank r and volume V give m ≤ C_r√(Vd), or
+  X in a field F(√−Δ). No independence, properness or comparable sides needed.
+- **[10] is, as far as one careful reading goes, proved**: with rationally independent steps the field comes
+  from a finite list and all but εn points are integers with embeddings O(n^(1/s)). This is Problem 8 of
+  the equilateral note for independent steps. Sections 9 to 21 deserve a second reader.
+- **[11] is not certified.** It is needed to pass from a progression given by an inverse theorem (whose
+  steps may satisfy long rational relations) to one with independent steps. Its plan is coherent, and one
+  natural test case behaves as it predicts (N translates of an N × N square of Z[i] by multiples of a huge
+  Gaussian integer: a rank 3 progression of volume n with a long relation; it has ≫ n distances, because a
+  short arc of a large circle carries at most 2 lattice points). An expanded version of Sections 2 to 4 and
+  15 to 19, like the expanded version of the two-factorizations note, is what an audit needs.
 
 ## What is still open
 
