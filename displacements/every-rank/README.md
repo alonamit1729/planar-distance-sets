@@ -13,9 +13,13 @@ argument stops.
 | few distances in a dense subset of a box force many pairs of perpendicular vectors: P ≥ (\|Y\|−1)²/D(Y) − 2\|B*\| | Lemma 1 |
 | P is at most the number of pairs of parallel vectors | Lemma 2 |
 | if no two vectors of the progression have an irrational real ratio, and the box has three long sides, every dense subset has at least c n distances | Theorem 3 |
-| every vector has perpendicular partners in dimension ≥ r/2 exactly when the generators span c·K, K a number field of degree r stable under conjugation (not necessarily CM from r = 6 on) | Theorem 4, Corollary 5, Remark 6 |
+| every vector has perpendicular partners in dimension ≥ r/2 exactly when the generators span c·K, K a number field of degree r stable under conjugation (not necessarily CM from r = 4 on; corrected 29 December, the first version said r = 6) | Theorem 4, Corollary 5, Remark 6 |
 
-Not proved (Section 5): the count that connects Lemma 1 to Theorem 4 (Problem 7), thin boxes and smaller
+Added 29 December 2026: ChatGPT (Astra) answered Problem 7 for boxes with comparable sides in Sections 1 to 3 of
+[`../two-factorizations/archive/Independent-generators.pdf`](../two-factorizations/archive/Independent-generators.pdf);
+we checked that argument (Section 5 of the note, with one step completed).
+
+Not proved here (Section 5): the count that connects Lemma 1 to Theorem 4 (Problem 7), thin boxes and smaller
 fields inside the progression, and the sieve in K that bounds the field and the denominators. The proofs
 have been read by their author only.
 
