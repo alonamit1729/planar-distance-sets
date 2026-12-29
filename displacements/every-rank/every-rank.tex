@@ -38,7 +38,7 @@ many pairs of perpendicular difference vectors, in a precise count. (2) If no tw
 proportional by an irrational real number, and the box has three long sides, the set has at least $cn$ distances.
 (3) The condition that every vector has as many perpendicular partners as a field would give it holds exactly when
 the generators span $c\cdot K$ for a number field $K$ of degree $r$ that is stable under complex conjugation; so
-that is the class of fields that can appear, and it includes fields that are not CM from $r=6$ on. What is missing
+that is the class of fields that can appear, and it includes fields that are not CM from $r=4$ on. What is missing
 is the count that connects (1) to (3), and then the sieve in $K$. We say exactly what these two steps are. Nothing
 here uses the manuscripts of Price or Goel.
 \end{abstract}
@@ -203,16 +203,18 @@ and a nonzero polynomial of degree $D$ vanishes at no more than $D|B|/\min_i(2N_
 \end{proof}
 
 \begin{remark}[which fields]\label{rem:fields}
-The fields in (b) are exactly the fields $K\subset\C$ that are stable under conjugation and not real. $F$ need
-not be totally real, so $K$ need not be a CM field: $K=\Q(\sqrt[3]{2},i)$, with $r=6$, is the smallest case. Such
-fields do carry sets with $O(n/\sqrt{\log n})$ distances: the squared distances in a box of the ring of integers
-are the relative norms $x^2+y^2$ from $K$ to $F$, which lie in a box of $O(n)$ integers of $F$ and have even
-valuation at every prime of $F$ that is inert in $K$; an upper bound sieve over those primes gives
-$O(n/\sqrt{\log n})$ (we have not written this out). For $r\le5$ the field is always CM: $F=\Q$ or $F$ real
-quadratic, as in \cite{FG}. The lower bounds for the constant of fields that are not CM are in the papers of
-\ght{arithmetic-rigidity/paper}{arithmetic-rigidity/paper} (the constant is above $1.143$), so these fields do
-not disturb the application to the Erd\H{o}s--Fishburn problem. For odd $r$ condition (a) never holds, which is
-why for $r=3$ the conclusion of \cite{TG} is a field of degree $2$.
+The fields in (b) are exactly the fields $K\subset\C$ that are stable under conjugation and not real. $K$ is
+a CM field only if $F$ is totally real and $\theta^2$ is negative in every embedding of $F$, and neither is
+forced. The smallest case that is not CM has $r=4$: $K=\Q(i\sqrt[4]2)$, with $F=\Q(\sqrt2)$ and
+$\theta^2=-\sqrt2$, has two real embeddings. (The first version of this note said wrongly that the field is
+always CM for $r\le5$; the correction is due to ChatGPT (Astra) \cite[Section 3]{IG}.) Such fields do carry sets
+with $O(n/\sqrt{\log n})$ distances: the squared distances in a box of the ring of integers are relative norms
+from $K$ to $F$, which lie in a box of $O(n)$ integers of $F$ and cannot have valuation $1$ at a prime of $F$
+that is inert in $K$; an upper bound sieve over those primes gives $O(n/\sqrt{\log n})$. This is written out in
+\cite[Section 24]{IG}, which we have not checked. The lower bounds for the constant of fields that are not CM are
+in the papers of \ght{arithmetic-rigidity/paper}{arithmetic-rigidity/paper} (the constant is above $1.143$), so
+these fields do not disturb the application to the Erd\H{o}s--Fishburn problem. For odd $r$ condition (a) never
+holds, which is why for $r=3$ the conclusion of \cite{TG} is a field of degree $2$.
 \end{remark}
 
 \section{Where the argument stops}
@@ -233,6 +235,20 @@ The script \gh{displacements/every-rank/perpendicular.py}{perpendicular.py} comp
 for $V=\Q+\Q i+\Q\sqrt2+\Q i\sqrt3$, which has $\dim L(a)=1<2$, $P/|B^*|$ stays near $2.3$ for $N\le10$, while for
 $\Q(i,\sqrt2)$ it grows ($9.1$, $12.7$, $15.0$, $16.0$, $17.3$ for $N=2,\dots,10$). Theorem~\ref{thm:nomult}
 is the case of this problem in which $P_\R$ itself is small. For $r=4$, \cite{FG} carries out a count of this kind by hand.
+
+\emph{Added 29 December 2026.} ChatGPT (Astra) has answered Problem~\ref{prob:count} in
+\cite[Sections 1 to 3]{IG}, and we have checked that argument. Lines $\ell$ with $\dim(V\cap\ell)=k<r/2$ are
+grouped by the length $D$ of their shortest vector: there are $O(D^r)$ of them, each with $O((N/D)^k)$ points,
+so the sum of $n_\ell^2$ over them is $O(|B|)$. If there are three lines with $\dim(V\cap\ell)=r/2$, then
+$V=A\times A$ in suitable coordinates with a field $F$ of scalars of $A$; if $[F:\Q]<r/2$ a packing bound gives
+$\sum n_\ell^2=O(|B|)$ for these lines too, and if $[F:\Q]=r/2$ and three of them have perpendiculars of the same
+kind, the metric is defined over $F$ and $V=cK$. One step needs a sentence more than \cite{IG} gives it: when
+$[F:\Q]=r/2$ but the metric is not defined over $F$, lines of dimension $r/2$ are paired with lines of smaller
+dimension, and Cauchy--Schwarz alone would lose $\sqrt{\log}$; the weights of the first kind are
+$O(\sqrt{|B|/j})$ at rank $j$, those of the second kind have $\sum_jw_j^*/\sqrt j=O(\sqrt{|B|})$ by the same
+grouping, and the rearrangement inequality gives $O(|B|)$ (this is Section 10 of \cite{AR7}). Points 2 and 3
+below are the subject of \cite{AR7}, of the rest of \cite{IG} and of a third note of the same author, which we
+have not audited.
 
 \paragraph{2. Thin boxes and smaller fields inside.}
 When some sides of the box are bounded, Corollary~\ref{cor:most} says nothing, and it should not: a square
@@ -262,6 +278,10 @@ their author only.
 \gh{displacements/equilateral/equilateral.pdf}{displacements/equilateral/equilateral.pdf}.
 \bibitem{FG} ChatGPT (Astra), Four generators and the field of squared distances, research note, 27 December 2026,
 \gh{displacements/four-generators/Four-generators.pdf}{displacements/four-generators/Four-generators.pdf}.
+\bibitem{AR7} ChatGPT (Astra), Fields from progressions of arbitrary rank, research note, 28 December 2026,
+\gh{displacements/two-factorizations/archive/Arbitrary-rank.pdf}{displacements/two-factorizations/archive/Arbitrary-rank.pdf}.
+\bibitem{IG} ChatGPT (Astra), Independent generators in every rank, research note, 28 December 2026,
+\gh{displacements/two-factorizations/archive/Independent-generators.pdf}{displacements/two-factorizations/archive/Independent-generators.pdf}.
 \bibitem{TG} A.~Amit and Claude, A three-generator piece and few distances force an imaginary quadratic field,
 working note, third version, 28 December 2026,
 \gh{displacements/three-generators/three-generators.pdf}{displacements/three-generators/three-generators.pdf}.
