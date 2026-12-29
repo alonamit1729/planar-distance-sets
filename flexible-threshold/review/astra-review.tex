@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,51,79}
+\definecolor{accent}{RGB}{0,102,103}
+\usepackage[colorlinks,allcolors=accent,pdftitle={Turning congruences and flexible distance sets}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} FLEXIBLE DISTANCE SETS}
+\fancyhead[R]{\small\sffamily\color{accent} Independent review and extensions}
+\fancyfoot[L]{\small\color{ink} Review of the December 28 working note by A. Amit and Claude}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\color{accent}\bfseries #1}\enspace}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\wt}{\mathsf w}\newcommand{\GK}{C_{\rm GK}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\src}{\operatorname{src}}
+\newcommand{\bP}{\mathcal P}
+\newcommand{\comp}{\mathcal C}
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets/blob/}
+\newcommand{\old}{\repo 18b7744bdc190814eed0a2395833f8ff55cc7fd6/flexible-threshold/flexible-threshold.tex}
+\newcommand{\latest}{\repo 19ee73ef9ad13269b0c1cd631c218b96c2eb1373/flexible-threshold/flexible-threshold.tex}
+\newtheoremstyle{compact}{4pt}{4pt}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{compact}
+\newtheorem{thm}{Theorem}\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\next}[1]{\clearpage\head{#1}}
+\begin{document}
+{\color{accent}\sffamily\small RESEARCH NOTE \quad / \quad 28 DECEMBER 2026\par}
+{\huge\bfseries\color{ink} Turning congruences and flexible\\[3pt] planar distance sets\par}
+{\large Independent review of \emph{How few distances can a flexible planar set have?}\par}
+\smallskip
+\textbf{Verdict.} The turning theorem survives. The three-disc and sliding-point counts survive as well, including the asymptotic upper bound $1/2$ for the minimum possible ratio. The proposed matching lower bound is open. The strongest general conclusion here is a reduction to two simultaneous large congruences with a common source segment. It gives an unconditional linear bound under explicit conditions on the trajectories, with no rank bound. I do not obtain it for every flex.
+
+\sub{Reading guide.} Pages 2--4 give the repairs and the audit. Theorems B and C on pages 5--6 give the weighted count and the two-source obstruction. Pages 7--10 give tests using collision blocks, divisors and quadratic relations. Page 11 discusses counterexamples and reproducibility.
+
+\sub{Versions reviewed.} The principal text is \href{\old}{the December 28 source, \texttt{18b7744bdc19}}. I also checked \href{\latest}{\texttt{19ee73ef9ad1}}, dated December 29 in its title. Both call the three-disc result Proposition 2, the slider Proposition 3, the conditional result Corollary 5 and the turning result Theorem 6. The fixed-$x$ objection concerns the three discs. Numbered references in the discussion refer to the manuscript. Lettered statements are local to this review.
+
+\sub{What to change.} Replace the description of the rigid subsets by the full affine-line classification on page 2. Use a positive fundamental domain for both parameters. Delete the inference from pinning to stability. In the abstract and Corollary 5 separate the two conditional statements as follows.
+
+\begin{quote}
+Write $L_n=n/\sqrt{\log(2n)}$. Under Price's stated Assertion A, for all sufficiently large $n$ every flexible $n$-point set has $d>L_n$. Under the stated Goel input, for each fixed $C>0$ and all sufficiently large $n$ depending on $C$, every such set has $d>C L_n$.
+\end{quote}
+
+Indeed, the first implication yields $\liminf d\sqrt{\log n}/n\ge1$ along any sequence with $n\to\infty$. Divergence follows from the second. The first numerical conclusion alone is compatible even with $d=\lfloor L_n\rfloor+1$. This is a test of the quantifiers, not a construction of flexible sets. The review uses the hypotheses as quoted, without assuming either manuscript proved.
+
+\sub{Why algebraicity suffices.} Normalize two labelled points to $0,1$. The exact pattern is a rational semialgebraic locus. Distinct old lengths remain distinct locally, so keeping $d$ prevents splitting any colour. Each similarity class has finitely many normalized representatives. If a point is nonisolated, real analytic semialgebraic curve selection gives a nonconstant arc with this pattern (reparametrize at the endpoint if necessary). A varying coordinate is algebraic at only countably many times. Conversely, isolated points of a rational semialgebraic set are finite and algebraic by semialgebraic finiteness and transfer. This proves the cellwise implication used in Corollary 5 and confirms Theorem 4. Algebraicity of one member does not imply rigidity.
+
+\next{1 \quad The three discs and the slider}
+Put $\omega=e^{2\pi i/3}$, $U=\{z\in\Z[\omega]:|z|\le R\}$, $m=|U|$ and $T=\{0,1,1+\omega\}$. Assume $R\ge1$ throughout. For $0\le R<1$ the disc is a singleton, and both constructions have constant shape off collisions. A \emph{body} below is a maximal subset keeping its shape along the given flex. This is a relative notion. Intrinsic rigidity means isolation in the appropriate similarity-class space.
+
+\begin{prop}[Replacement for the three-disc rigidity assertion]
+In $P_t=U+tT$, every subset with at least two labels keeping its shape lies either in one layer $v=\mathrm{const}$ or on a graph
+\[
+                     x=a+bv,\qquad v\in T,\quad x\in U .
+\]
+Both kinds keep their shape. The maximum size is $m=n/3$. Every full graph is an equilateral triangle, including $x+tT$ for each fixed $x$. For generic $t$ the largest intrinsically rigid subset also has size $m$.
+\end{prop}
+\begin{proof}
+Write the labels as $(x,v)$. On a connected collision-free interval, a labelled subset has constant shape exactly when every difference divided by a chosen nonzero difference is constant. For unlabelled similarity, or if reflection is allowed, the normalized tuple has finitely many possible values and continuity gives the same conclusion. Comparing coefficients in $x+tv$ gives precisely complex affine collinearity of the labels in $\C^2$. A line with nonconstant $v$ is the asserted graph and has at most three labels. Its trajectories are $a+(b+t)v$.
+
+The unit triangles of $U$ form a connected assembly across shared edges covering $U$. Start with the six around zero. Each lattice point $z$ of modulus greater than $1$ has two adjacent unit directions bracketing its ray (use either sector on a boundary). Subtracting either direction decreases the modulus strictly, since the projection is at least $|z|/2>1/2$. The two earlier neighbours are a unit apart. Equivalently, one may induct on radius keeping every unit edge covered. For a new point the inward unit directions form a consecutive run of at least two, and the triangles on consecutive directions attach to earlier edges. For equal-radius unit neighbours, their common inward triangle has third point of strictly smaller radius and attaches to the inward runs. Thus the unit framework is rigid up to similarity, by successive intersections of two circles. This proves intrinsic rigidity of a layer. For a generic parameter, the full pattern and every subpattern persist locally, so any subset changing shape is nonisolated.
+\end{proof}
+
+\sub{Why the sign is the only ambiguity.} In both $P_t$ and $Q_t=U\cup\{it\}$, negation carries the set at $t$ to the set at $-t$. Omit collisions and coincidences of distinct squared-length polynomials, a finite exceptional set. In the three-disc example a cross-layer colour cannot support two equilateral triangles on a shared edge. All edges would cross layers, and the two possible third vertices are the rotations by $\pm60^\circ$ of the edge about one endpoint. Their velocity coefficients are different, and only one can be the remaining vertex of $T$. These identities persist because the colour pattern persists and the choice of side is locally constant. In the slider example no generic equilateral triangle contains the slider, since an internal length is constant.
+
+\next{2 \quad Parameter identification and exact counts}
+A similarity to a second generic member sends a layer's unit edges to a single colour supporting adjacent equilateral triangles. By the preceding argument it is an internal colour, and connectivity puts the whole layer in one target layer. Equal cardinalities make the image a whole layer. Comparing diameters forces scale $1$. For three discs the layer centroids are $tT$, so their distances recover $|t|$. For the slider use the distance of the remaining point to the disc centroid. Thus in each family
+\[
+                 P_s\sim P_t\ \Longleftrightarrow\ |s|=|t|,
+       \qquad Q_s\sim Q_t\ \Longleftrightarrow\ |s|=|t|.
+\]
+For the two regular polygons the analogous parameter is $x$ modulo $x\mapsto\pm x+2\pi j/m$. The smaller cyclic gap determines the representative in $(0,\pi/m)$ for generic angles.
+
+\sub{Distance count.} Let $\Delta=U-U$ and let $d_0$ count its nonzero norms $|z|^2$. Internal colours contribute $d_0$. Every interlayer difference, after a unit rotation, is $t+c$ for $c\in\Delta$, and all $c$ occur. Its polynomial determines $\Re c$ and $|c|^2$, hence $c$ up to conjugation. For the slider the polynomial determines $|x|^2$ and $\Im x$, hence $x$ up to $x\mapsto-\bar x$. Therefore
+\[
+ d(P_t)=d_0+\frac{|\Delta|+|\Delta\cap\R|}{2},\qquad
+ d(Q_t)=d_0+\frac{m+|U\cap i\R|}{2}.
+\]
+Rounding the midpoint of a lattice vector gives $U_{2R-2}\subseteq\Delta\subseteq U_{2R}$. A bounded fundamental cell gives $|U_R|=2\pi R^2/\sqrt3+O(R)$ and the axes contribute $O(R)$. Even the qualitative $d_0=o(R^2)$ suffices. For instance every prime $p\equiv2\bmod3$ occurs to even order in a nonzero norm, by reduction modulo $p$ and division by $p^2$. Sieving out valuation $1$ for any finite list of these primes gives density at most $\prod_p(1-1/p+1/p^2)$ by CRT. The divergence of the reciprocal prime sum in that progression gives density zero. The ratios thus tend to $2/3$ and $1/2$.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$R^2$ & $m$ & $|\Delta|$ & $d_0$ & $d(P_t)$ & $d(Q_t)$\\\midrule
+100&367&1,423&120&852&309\\
+1,000&3,643&14,455&980&8,271&2,820\\
+10,000&36,295&144,955&8,433&81,111&26,638\\
+100,000&362,797&1,450,747&75,219&801,225&256,800\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Pinning.} In the frame fixing a maximal body $B$, at least one outsider moves. Its distances to $B$ have multiplicity at most two, since three distinct equidistant anchors fix a circumcentre. If a distance repeats, the outsider travels on a bisector and no distance to a fixed anchor can be constant. Otherwise at most one of the $|B|$ different distances is constant. Thus $d\ge d(B)+\lceil |B|/2\rceil$, as in the cited pinning lemma. This gives an \emph{upper} bound on $|B|$. The claim that $|B|=n-o(n)$ near $n/2$ needs a separate stability theorem.
+
+\next{3 \quad Theorem 6 and the meaning of a turn}
+On an open interval take distinct analytic trajectories $p_i$ with fixed distance pattern. We may shrink the interval whenever needed. A direct congruence acts by $z\mapsto uz+s$, an opposite one by $z\mapsto v\bar z+b$, with $|u|=|v|=1$. All coefficients may vary. Each ordered comparison of two nonzero segments determines one motion of each kind. Take \emph{all} labels matched identically in each motion. Two matches determine a motion of specified orientation, so these maximal sets count comparisons without duplication within that orientation. The identities extend throughout the interval. There are finitely many potential extra matches and their nonidentical equations have discrete zero sets. A common generic time thus realizes every persistent count faithfully. At such a time, distinct persistent maps of the same orientation are distinct isometries, since coincidence would add matches. A direct motion turns if $u$ is nonconstant.
+
+\sub{Audit of the working note.} Lines 200--225 of the December 28 source are sound with the following conventions. Generate $E$ over $\Q$. A nonconstant coordinate of a normalized flex avoids that countable field outside countably many times. A line over $E$ with more than $2d$ points would force all points onto it by the circumcentre argument over the conjugation-stable field $E$. Normalization then puts every point in $E$. The rich-line estimate in [PA, Lemma 4.7] follows by a generic projection preserving all collinear triples and all noncollinear triples, then complex Szemer\'edi--Trotter and dyadic summation. It discards at most
+\[
+    8C_1(n^2/J_0+2nd)\le n^2/4
+    \quad(J_0=64C_1,\ d\le n/(128C_1)).
+\]
+For a fixed first segment and target initial point the target lies on one specified $E$-line when $u\in E$. Goodness of the \emph{target} segment gives the required cap. The other case uses [GK, Proposition 2.5]. These steps justify the stated $C_3$. Take $\lceil K\rceil$ labels for real $K$ and allow source and image to overlap. The lower bound concerns persistent data alone, so it requires no exceptional times in its statement. The dyadic conclusion is \emph{at least} $\Omega(1/\varepsilon)$ occupied ranges for small $\varepsilon$, with no corresponding upper bound from this argument.
+
+\sub{Exact maxima for the examples.} For affine trajectories, if a turn takes differences $f_j$ to $h_j=uf_j$, the reduced rational function $u$ has a nonconstant linear denominator. Indeed a polynomial of constant modulus on the real interval is constant. Every nonzero $f_j$ is a scalar multiple of that denominator. Hence the matched source is in a body, and all its velocities are distinct. The slider allows at most two matches and the three discs at most three. In the latter, $(\omega+t)T$ and $(\bar\omega+t)T$ attain three for every $R\ge1$.
+
+For $T+itT$, three matches would require a graph $x=a+bv$ over $v\in iT$. Either $b=0$ or the graph induces a direct similarity of $iT$ onto $T$, so $b=-i\omega^j$, $0\le j<3$. The four choices have distinct pairs $(|b|^2,\Re b)$. Equal triangle side polynomials $|t+b|^2$ force the same $b$, precluding a turn. Both examples with maximum two attain it by comparing $t+i$ and $t-i$ up to fixed unit factors (unit horizontal anchors for the slider, parallel unit differences for the nine points).
+
+\next{4 \quad Counting comparisons by bodies}
+Let $W$ be the finite-dimensional complex span of the trajectory differences as functions, and translate one trajectory to zero. The points are now vectors of $W$. Complex affine lines spanned by these points cut out exactly their bodies, by the ratio argument on page 2. They are preserved by every persistent congruence on its matched set, allowing conjugation for opposite motions. For a directed segment $e$ let $b_e$ be the size of its body and put
+\[
+       w_e=(b_e-1)^{-1},\qquad M=\sum_e w_e,\qquad
+       M_c=\sum_{e\text{ of colour }c} w_e .
+\]
+For each starting point the weights in one complex direction sum to one. Thus $M$ counts point-line incidences. If $d\le n/3$, pinning gives $b_e\le2d\le 2n/3$. Generic complex projection to $\C^2$ preserves the finite incidence structure. Langer's inequality [L] gives
+\[
+                         M\ge n(n+3)/3.                         \tag{1}
+\]
+For the remainder let $\GK\ge1$ denote a constant in [GK, Proposition 2.5]. For either orientation, the number of persistent motions with $s\ge k$ matches is at most $C n^3/k^2$, where $C=8\GK$ suffices. For opposite motions apply the direct theorem to $P\cup\bar P$ at a generic time. By dyadic summation, for integer $K\ge2$,
+\[
+ \sum_{2\le s<K}s^2\le 4 C n^3\lceil\log_2 K\rceil,\qquad
+ \sum_{s\ge K}s\le4 C n^3/K.                                    \tag{2}
+\]
+Each sum is over motions of one orientation. For direct motions alone use $\GK$.
+
+\begin{thm}[Weighted form of Theorem 6]
+For every flex and integer $K\ge2$,
+\[
+ \sum_{\substack{g\ {\rm direct,\ turning}\\ s_g\ge K}}s_g(s_g-1)
+ \ \ge\ \frac{M^2}{d}-nM-4\GK n^3\lceil\log_2 K\rceil.             \tag{3}
+\]
+For $d\le n/3$ the first term is at least $n^2(n+3)^2/(9d)$. When $K=2$ omit the logarithmic term.
+\end{thm}
+\begin{proof}
+Give each comparison $(e,e')$ weight $w_e w_{e'}$. The total is $\sum_c M_c^2\ge M^2/d$. For fixed $e$ and starting point of $e'$, a constant direct multiplier places $e'$ in a single complex direction, of total weight at most one. This costs at most $nM$. Discard small motions by (2) and bound each remaining weight by one.
+\end{proof}
+
+\sub{Frames.} For one fixed frame a constant opposite multiplier likewise specifies a single target direction, since after undoing the frame every target difference is a constant multiple of the same function. Hence $m$ frames covering all comparisons together with the constant direct multipliers give $M^2/d\le(m+1)nM$. Thus $d\ge(n+3)/(3(m+1))$ when $d\le n/3$, and the bound holds also for $d>n/3$ if $m\ge1$. Likewise in any one frame $\sum_c k_c\ge M/(2n)$ by Cauchy--Schwarz on the speed classes of the later revision. Equal absolute speeds as functions imply equal or opposite signed speeds by analyticity.
+
+\next{5 \quad A simultaneous obstruction in both orientations}
+A matched source $A$ has \emph{defect}
+\[
+              \delta(A)=|A|-\max_B |A\cap B|
+\]
+where $B$ ranges over bodies. Call a motion large for this section if $\delta(A)\ge K$, an integer fixed in advance. This demands many matches outside every body. The following theorem gives a test for individual source segments, without assuming $d$ small.
+
+\begin{thm}[Two large sources]
+Let $F$ be any set of directed segments for which no equal-length target admits large motions in \emph{both} orientations from that segment. Write $M_F=\sum_{e\in F}w_e$. Then
+\[
+              d\ \ge\ \frac{M_F^2}
+              {8C n^3(\lceil\log_2 K\rceil+3)} ,
+                 \qquad K\ge2.                                   \tag{4}
+\]
+In particular a fixed positive fraction of $n^2$ in such weight gives a linear lower bound for bounded $K$. The same conclusion holds if we also allow targets explained by a fixed number $m$ of exceptional multiplier classes per source, adding $mnM$ to the denominator. A class consists of functions proportional by nonzero complex constants, with orientation specified.
+\end{thm}
+\begin{proof}
+Consider only comparisons with both segments in $F$. Their weight is at least $M_F^2/d$. For each orientation discard motions of size $s<K$ by (2). A remaining motion of defect less than $K$ has all but $a<K$ source labels on a body. Ordered source pairs within that body have weight sum at most $s$, since each start contributes at most one. The other pairs number at most $2as$. Target weights never exceed one, so the cost is at most $(1+2K)s$. Use (2) to obtain at most $12Cn^3$ for these motions per orientation. Adding both estimates proves (4). For exceptional classes use the one-direction argument of (3).
+\end{proof}
+
+\sub{A useful contrapositive.} Take $F$ to be \emph{all} segments failing the simultaneous condition, allowing constant direct multipliers as exceptions. If $d/n=\varepsilon\le1/3$, their weight divided by $n^2$ is at most
+\[
+       \sqrt{\varepsilon\,\big[8C(\lceil\log_2 K\rceil+3)+1\big]}.
+\]
+Thus along a putative sequence $d=o(n)$ almost all incidence weight admits both large sources, including a direct turn, whenever $\log K=o(n/d)$. Even $K=\lfloor\exp(cn/d)\rfloor$ leaves a positive proportion for a sufficiently small absolute $c>0$, by (1). This forces two large matched sets on the \emph{same comparison}, far from any one body. The two sets need not coincide.
+
+\sub{A distinction in the later abstract.} The bound $nM$ per class is for weighted comparisons. The manuscript's unweighted proof bounds direct or mirror comparisons \emph{among good segments}. Its lower bound on the unexplained count is valid. A global upper bound on all explained comparisons does not follow by subtracting that lower bound from a lower bound on the total.
+
+\next{6 \quad A product test and a collision test}
+Write $f^*(t)=\overline{f(t)}$ on the real interval and extend this involution to the fraction field of the analytic functions. Put $WW^*=\Span_\C\{fg^*: f,g\in W\}$. Fix a source segment $e=(i,j)$ of difference $z=p_j-p_i$ and a target of difference $w$. The direct and opposite multipliers are $u=w/z$ and $v=w/z^*$. Let their respective source sets be $A,D$. For any differences $f$ in $A$ and $g$ in $D$ one has
+\[
+              (uf)(vg^*)^*=\frac{z^*}{z}fg\ \in WW^* .             \tag{5}
+\]
+Indeed $ww^*=zz^*$. Crucially, the right side is independent of the target.
+
+\begin{cor}[Test using the trajectories alone]
+Make a bipartite graph on two copies of the labels. Join $a$ to $b$ when
+\[
+                z^*(p_a-p_i)(p_b-p_i)\ \in\ zWW^* .
+\]
+If this graph contains no complete rectangle with both sides containing $i,j$ and both of defect at least $K$, include $e$ in $F$ in (4).
+\end{cor}
+\begin{proof}
+The two sources of any successful comparison would give such a rectangle by (5). The test is a necessary condition for them, with no claim of sufficiency.
+\end{proof}
+
+\sub{Polynomial specialization.} Suppose that a common change of frame gives polynomial trajectories in a real parameter, so $f^*$ conjugates coefficients. For a complex number $q$ write $\nu_q$ for vanishing order, with $\nu_q(0)=\infty$. Define
+\[
+ h_q=\max(0,\nu_q(z)-\nu_q(z^*)),\qquad
+ B_q=\{a:\nu_q(p_a-p_i)\ge\lceil h_q/2\rceil\}\quad (h_q>0).
+\]
+Only nonreal roots can contribute. Equation (5) forces $\nu_q(f)+\nu_q(g)\ge h_q$. Taking the minimum on each side separately shows that for each such $q$ either $A\subseteq B_q$ or $D\subseteq B_q$. This is a statement about entire sources, stronger than requiring a pair to collide. The same proof works with a valuation trivial on constants whenever all differences are integral there.
+
+\begin{cor}[Odd cycles of collision blocks]
+Include $e$ in $F$ if some $B_q$ has defect less than $K$, or if the following graph is nonbipartite. Take one vertex for each $q$ with $h_q>0$, and join $q,r$ when $\delta(B_q\cap B_r)<K$. In particular three blocks with pairwise intersections in bodies suffice, however large each block is.
+\end{cor}
+\begin{proof}
+Colour each vertex by a source contained in its block, breaking ties arbitrarily. Two adjacent vertices cannot get the same colour since defect is monotone under inclusion. A single small-defect block also precludes two large sources.
+\end{proof}
+
+\next{7 \quad How much of the collision pattern is needed?}
+The pairwise test has a stronger version. For any choice of integers $0\le a_q\le h_q$, let
+\[
+ B(a)=\{l:\ \nu_q(p_l-p_i)\ge a_q\text{ for every }q\text{ with }h_q>0\}.
+\]
+If every choice gives $\min(\delta(B(a)),\delta(B(h-a)))<K$, (4) applies to this segment. Indeed we can take $a_q$ equal to the minimum order over $A$ truncated at $h_q$. Then $A\subseteq B(a)$ and $D\subseteq B(h-a)$. Equivalently one has only to try monic factorizations of $z/\gcd(z,z^*)$ up to scalars. Higher multiplicities are handled without replacing a multiple root by a simple root.
+
+\sub{Example with large individual blocks.} Let $H=\prod_{j=1}^3(t-ji)$, where $i=\sqrt{-1}$ in this example, and use trajectories
+\[
+               0,\quad H,\quad t-ji+cH\qquad (1\le j\le3,\ 1\le c\le k).
+\]
+On a generic real subinterval these are distinct and have fixed pattern. For the segment $0,H$, all three relevant blocks have size $k+2$. Each pair meets in just the two endpoints. Thus (5) rules out even two simultaneous non-body sources for this segment. The example illustrates the local test, not a density claim about the rest of the segments.
+
+\sub{An unbounded-rank application.} For any $n\ge4$, prescribe data at three distinct upper-half-plane nodes per unordered label pair, with all nodes different. For each pair split the other $n-2$ labels into three groups of sizes differing by at most one. At its $j$th node set the two endpoints and the $j$th group to zero, assigning the remaining labels distinct nonzero values. Prescribe distinct first derivatives at each upper node. At each conjugate node prescribe pairwise distinct values for all labels. At $n$ further distinct real nodes prescribe the rows of the identity matrix. Hermite-interpolate each trajectory over $\C$. Distinctness and fixed pattern hold on some real interval, and the real-node evaluations ensure $\dim W=n-1$. Each segment has the required triangle of blocks, of sizes about $n/3$, since the designated roots are simple and the conjugate nodes are not roots. Thus (4) applies to all segments with $K=2$. This construction illustrates that the test imposes no bound on rank. It is not meant as a near-extremal example.
+
+\sub{A useful shortcut for the next estimate.} At each root $q$ of $z$, write $L_q$ for the deepest order of coincidence with $p_i$ still leaving a block of defect at least $K$, truncated at the multiplicity of the root (zero if no such order exists). A large direct motion can only have a pole of order $\le L_q$ there, since every matched source difference must cancel it. Its zeros are the conjugates of its poles. Thus $\prod_q(1+L_q)$ bounds the number of possible multiplier classes for a large direct motion on this segment. A bounded product on weight $\gg n^2$ already gives a linear bound by (4). The next page uses both orientations to improve this test.
+ 
+\sub{Where the argument stops.} If $z^*/z$ is constant there is no unmatched root. More generally many segments could have their unmatched divisor covered by two large intersections as above. Nor does (5) force the matching maps to exist. To finish by (4) it would suffice to exclude simultaneous large sources on $\eta n^2$ weight for absolute $K,\eta>0$, allowing boundedly many exceptional multiplier classes. No estimate proving this density for arbitrary flexes is supplied by the valuation argument.
+
+\next{8 \quad Counting all admissible pole divisors}
+There is a quantitative version even when the collision tests pass. First take polynomial trajectories. For each conjugate pair of nonreal places $q,q^*$ choose one representative $q$. For the segment $z=p_j-p_i$ put $a=\nu_q(z)$, $b=\nu_{q^*}(z)$. Define $L_q$ as the greatest $l\in[0,a]\cap\Z$ for which
+\[
+               \delta\{x:\nu_q(p_x-p_i)\ge l\}\ge K ,
+\]
+taking $0$ if none exists. Define $L_{q^*}$ similarly with $b$. Put
+\[
+ r_q=\max\{0,1+\min(2L_q-a+b,\ 2L_{q^*}+a-b)\},
+ \qquad R_e=\prod_{\{q,q^*\}}r_q .
+\]
+Ignore places with $a=b=0$, and use the empty product $1$. Only finitely many factors matter.
+
+\begin{thm}[Averaged bound]
+For $K\ge2$ an integer, write $B_K=8C(\lceil\log_2 K\rceil+3)$. Then
+\[
+             d\ \ge\ \frac1{2n^3}
+               \left(\sum_e\frac{w_e}{\sqrt{B_K+R_e}}\right)^2.    \tag{6}
+\]
+In particular, for $d\le n/3$ one has $d\ge n/[18(B_K+\overline R)]$, where $\overline R=M^{-1}\sum_e w_eR_e$.
+\end{thm}
+\begin{proof}
+Let $c=\nu_q(w)$ for a target with both sources large. Then $\nu_{q^*}(w)=a+b-c$. The pole orders, when positive, of $u=w/z$ and $v^*=w^*/z$ at $q$ are $a-c$ and $c-b$. Each pole forces every corresponding source difference to vanish to that order, since $uf$ and $v^*g$ are polynomial. At $q^*$ the two numbers change signs. Hence
+\[
+        \max(a-L_q,b-L_{q^*})\le c\le\min(b+L_q,a+L_{q^*}).
+\]
+There are $r_q$ integral options in this interval. Real places and infinity admit no variation since $uu^*=1$. The divisor determines $u$ up to a constant. There are at most $R_e$ target directions, of total weight at most $nR_e$.
+
+Use modified weights $w_e/\sqrt{B_K+R_e}$. Comparisons with a small-defect source cost at most $n^3$ by the proof of (4). For the others apply the arithmetic-geometric mean inequality to the two reciprocal factors $1/(B_K+R_e)$ and $1/(B_K+R_{e'})$. The condition is symmetric by inversion, since matched source and target have the same defect. Their total cost is at most $\sum_e w_e nR_e/(B_K+R_e)\le n^3$. Cauchy--Schwarz proves (6), then Jensen and (1) give the last claim.
+\end{proof}
+
+\sub{General analytic flexes.} Take the projective closure of the joint tuple of translated coordinates and their conjugates in affine space, then normalize. It is irreducible by the analytic identity theorem. Conjugation with the two halves exchanged lifts to an involution. At each prime divisor subtract the minimum order of all nonzero differences from every difference order there, using these normalized orders throughout. Write $m_q$ for the subtracted order. For $uf$ the minima cancel at $q$. For $v^*g$ the output is a conjugated difference and its minimum is $m_{q^*}$. Indeed its raw order is
+$ m_{q^*}+(a+b-c)-a+\nu_q^{\rm norm}(g)$,
+so the required lower bound on the normalized order of $g$ is again $c-b$. The norm equation pairs the normalized orders, and fixed divisors have zero direct multiplier order. Only finitely many divisors matter. A rational function with zero divisor on a normal projective variety is constant. Thus (6) holds without a polynomial parametrization.
+\next{9 \quad A second criterion from quadratic relations}
+The following independent test uses just the direct orientation. Let $\mu:\operatorname{Sym}^2 W\to W^2$ denote multiplication of functions, with $W^2$ the span of products. Write $f\odot g$ for a formal product. A quadric's support means the image of its contraction map $W^\vee\to W$, and its rank is the dimension of that image. Let $H$ be the span of the supports of all quadrics of rank at most four in $\ker\mu$.
+
+\begin{prop}[Localizing non-body turns]
+If a turn matches a source not in a body, all source and target differences lie in $H$. Moreover if the source has affine dimension $r$, then $\ker\mu$ contains at least $r-1$ independent quadrics of rank at most four.
+\end{prop}
+\begin{proof}
+Take a nonzero source difference $z$ and another independent difference $f$. The functions $uz,uf$ are target differences. Then
+\[
+                 z\odot(uf)-f\odot(uz)\in\ker\mu .                \tag{7}
+\]
+This is nonzero by unique factorization in the symmetric algebra, since $uz$ is not proportional to $z$ and $f$ is independent of $z$. Its support is the span of the four indicated factors. To see this, if the span has dimension four the displayed form has rank four. In dimension three it cannot have rank at most two, since over $\C$ a quadric of rank at most two factors, whereas no product of two nonzero linear forms maps to zero. The same argument excludes dimension two. Thus $z$ and $uz$ are in $H$. Vary $z$. For fixed $z$ the construction is linear in $f$ on the source difference span with kernel exactly $\C z$, proving the dimension claim.
+\end{proof}
+
+\begin{cor}[A linear bound without a rank cutoff]
+Let $M_0=\sum_{e:\ z_e\notin H}w_e$. Then
+\[
+                  d\ge \frac{M_0^2}{nM+2\GK n^3}.                \tag{8}
+\]
+In particular if the multiplication kernel has no nonzero quadric of rank at most four, every such flex has $d\ge n/[9(1+2\GK)]$.
+\end{cor}
+\begin{proof}
+Restrict to the indicated edges. Constant direct comparisons cost at most $nM$. By (7) every remaining source lies on a body, hence costs at most $s$ in weight. Sum by (2) with $K=2$ in the direct orientation and apply Cauchy--Schwarz. Use (1) if $d\le n/3$, and the conclusion is immediate otherwise.
+\end{proof}
+
+For example a space spanned by $t^{3^j}$ has independent unordered products by base-three expansion, with arbitrarily many basis functions. More generally the same estimate applies when $M_0\gg n^2$ even if the global kernel is large. A common time-dependent direct similarity multiplies all differences by the same function, preserving these relations. Full spaces of consecutive powers have many relations of type (7), so this criterion alone is insufficient.
+
+\next{10 \quad Limits of the proposed strategy and reproducibility}
+\sub{The first alternative in Problem 2 is false as written.} Two relatively turning regular $m$-gons already have a turn with $m$ matches and $d/n\le3/4$. No universal $f(K)\to\infty$ works. This example does not test a version restricted to $d\le c_0n$ for sufficiently small $c_0$.
+
+\sub{The second alternative needs its small-distance qualification.} Let $G=\{1,\ldots,m\}^2\subset\C$, $N=m^2$, and use $G\cup e^{it}G$ on a generic interval. There are $n=2N$ points, and the shape varies, since one copy stays fixed and a cross distance varies. Every ordered pair of equal-length directed segments of $G$ gives a comparison from the first copy to the second whose multiplier is $e^{it}$ times a nonzero constant. Thus
+\[
+       \sum_{g\ {\rm turning}}s_g(s_g-1)
+         \ \ge\ \frac{N^2(N-1)^2}{d(G)}
+         \ \gg\ n^3\sqrt{\log n}.
+\]
+The last inequality uses the classical Landau--Ramanujan upper bound for sums of two squares. Even the density-zero sieve on page 3, now for primes $3\bmod 4$, disproves a uniform cubic bound. There is no contradiction with the restricted conjecture. For a fixed nonzero $x\in G$, the $N$ functions $|x-e^{it}y|^2$ have distinct first harmonic coefficients as $y$ varies, so $d\ge n/2$. Weighting by bodies removes this source of large counts.
+
+\sub{Reproducing the checks.} Run \texttt{python3 verify\_flexible.py} with Python 3.9 or later. The script uses only the standard library. It computes $U+U=\Delta$ by merging integer intervals on each lattice row, and cross-checks the polynomials by direct enumeration for $1\le R^2\le21$ integral. For a graph triangle $x=a+bv$ let $m_b$ count admissible $a$. Congruence between triangles requires $b'=b$ or $\bar b$ by the side polynomial. Each conjugate nonreal slope gives three cyclic identifications, so the number of turning three-match motions is $3\sum_{b\notin\R}m_bm_{\bar b}$. The result is $15{,}888$ at $R^2=7$. The script also checks the five nine-point colours, the three-block example, the integer interval for $r_q$ at small orders, and finite grid energies. The proofs do not depend on numerical sampling.
+
+\sub{Sources and scope.} The two manuscript links on page 1 fix the versions. The external counting inputs used in the new bounds are [GK] and [L]. No claim about the classification of 897 families is needed or independently certified here.
+
+{\small
+[GK] L. Guth and N. H. Katz, \href{https://arxiv.org/pdf/1011.4105}{\emph{On the Erd\H os distinct distance problem in the plane}}, Prop.~2.5, Ann. Math. 181 (2015), 155--190.\par
+[L] F. de Zeeuw, \href{https://arxiv.org/pdf/1802.08015}{\emph{Spanned lines and Langer's inequality}}, Thm.~1.1, giving the complex incidence form of A. Langer's Prop.~11.3.1.\par
+[PA] A. Amit and Claude, \href{\repo 18b7744bdc190814eed0a2395833f8ff55cc7fd6/arithmetic-rigidity/paper/price-algebraicity.tex}{\emph{Understanding Price's algebraicity theorem}}, \S4. For bodies and pinning see also their \href{https://github.com/alonamit1729/erdos-fishburn-research/blob/main/rigidity-few-distances/paper/rigidity-few-distances.tex}{\emph{Rigidity of point sets with few distances}}, Thm.~1.\par}
+\end{document}

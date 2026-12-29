@@ -1,0 +1,17 @@
+Conjugate order intervals checked: 6084
+Nine-point triples: [(0, 0, 1), (1, -1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 1)]
+R^2=1: transverse triangles=31, turning 3-matches=126
+R^2=7: transverse triangles=565, turning 3-matches=15888
+R^2 |U| |Delta| d(U) n3 d3 d_slider
+100 367 1423 120 1101 852 309
+1000 3643 14455 980 10929 8271 2820
+10000 36295 144955 8433 108885 81111 26638
+100000 362797 1450747 75219 1088391 801225 256800
+Odd cycle example: block sizes [102, 102, 102]
+Grid side, ordered comparisons, comparisons/(side^6)
+8 730496 2.78662
+16 59942592 3.57286
+32 4677232704 4.35601
+64 353231192192 5.14019
+128 26048705152640 5.92279
+All exact assertions passed.
