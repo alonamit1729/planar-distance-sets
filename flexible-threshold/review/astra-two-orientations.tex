@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,51,79}
+\definecolor{accent}{RGB}{0,102,103}
+\usepackage[colorlinks,allcolors=accent,pdftitle={Two orientations and short relations}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} FLEXIBLE DISTANCE SETS}
+\fancyhead[R]{\small\sffamily\color{accent} Two orientations and short relations}
+\fancyfoot[L]{\small\color{ink} Companion to Section 4.4 of the December 29 working note}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\color{accent}\bfseries #1}\enspace}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newtheoremstyle{compact}{4pt}{4pt}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{compact}
+\newtheorem{thm}{Theorem}\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\next}[1]{\clearpage\head{#1}}
+\newcommand{\vord}{\operatorname{ord}}
+\begin{document}
+{\sffamily\color{accent} RESEARCH NOTE \quad / \quad 29 DECEMBER 2026\par}
+{\huge\color{ink}\bfseries Two orientations and short relations\\[2pt] among directions in a planar flex\par}
+{\large On the large-source question in \S4.4 of Amit and Claude\par}
+\smallskip
+\textbf{Result and limitation.} For a fixed pair of initial points, put direct motions on the left and opposite motions on the right. Every comparison of two equal-length segments gives an edge. A cycle forces a short multiplicative relation among directions at one of the two initial points. The key is a parity argument that still works when labels repeat around the cycle.
+
+This gives a cubic comparison bound, with a further factor $1/K$ when both motions match at least $K$ labels, on any selection of segments avoiding short relations at each initial point. Consequently a hypothetical family with $d=o(n)$ must satisfy two restrictions.
+\begin{itemize}
+\item At almost every point the differences to all other points have multiplicative rank $o(n)$ modulo constant functions. This conclusion concerns the full complex differences, including their lengths.
+\item At almost every point a set of $o(n)$ directions generates every other direction by a multiplicative identity of total integer weight $O(\log n)$, allowing a power of the direction being expressed and a constant factor.
+\end{itemize}
+I do not prove that these restrictions are impossible. In particular, the argument controls the number of comparisons on selected segments. It does not bound the weight of all segments having even one exceptional target, as asked in \S4.4.
+
+\sub{Setup.} Let $p_1,\ldots,p_n$ be distinct complex-valued real-analytic trajectories on a connected open real interval with a fixed pattern of $d$ distances, $n\ge3$. Write $z_{ij}=p_j-p_i$, $f^*(t)=\overline{f(t)}$, and
+\[
+               a_{ij}=z_{ij}/z_{ij}^* .
+\]
+The \emph{star} at $i$ consists of the outgoing segments $(i,j)$, $j\ne i$. Thus $a_{ij}$ is the unit complex number encoding twice the segment angle. Use additive brackets $[f]$ for the multiplicative class modulo nonzero complex constants in the fraction field of complex-valued real-analytic functions on the interval. This group is torsion-free, since $f^m$ constant forces $f$ constant. We may tensor with $\Q$. All motions and identities below are persistent, meaning that they hold on the interval.
+
+\sub{Relation to the manuscript.} Page 2 repairs the loss $O(s+d)$ in the geometric reduction. Pages 3--5 prove the graph estimate and its rank consequences. Pages 6--8 give practical tests, a quantitative refinement, and the open step. The argument uses the rich-motion estimate of Guth and Katz. It uses neither Price nor Goel.
+
+\next{1 \quad What the two mirror lines really exclude}
+For a comparison $e=(x,y)\to e'=(x',y')$ let $g,h$ be the direct and opposite maps, $P$ the configuration at a common generic time, and
+\[
+      A=P\cap g^{-1}P,\qquad D=P\cap h^{-1}P.
+\]
+At such a time all additional nonpersistent matches are absent. This choice is possible since two prescribed matches determine each map, there are finitely many choices, and nonidentical analytic equations have discrete zero sets. Let $\sigma,\sigma'$ be the reflections in the lines of $e,e'$. Then $h=g\sigma=\sigma'g$. Define $b(\ell)$ to be the number of unordered distinct-point pairs bisected perpendicularly by $\ell$ and $r(\ell)=|P\cap\ell|$. Put $m(\ell)=2b(\ell)+r(\ell)=|P\cap\sigma_\ell P|$.
+
+\begin{prop}[Two-sided separation]
+Except for $O(n^2s^{-1/3}+nd)$ directed segments, the line of a segment satisfies $m(\ell)\le 2s+\lceil s^{1/3}\rceil$ for each $s\ge 8$. If both segments are retained, then
+\[
+  |gA\cap hD|\le m(\ell_e),\qquad
+  |A\cap D|\le m(\ell_{e'}).
+\]
+Hence both pairs of matched sets, at the source and at the target, have bounded overlap. For $K$ large compared to $s$, each set of size at least $K$ has at least $K-O(s)$ labels outside its partner.
+\end{prop}
+\begin{proof}
+By Lemma 11 of the manuscript, remove axes with $b(\ell)\ge s$. Also remove lines with $r(\ell)>\lceil s^{1/3}\rceil$. Indeed, for any cutoff $R\ge2$ the Szemer\'edi--Trotter rich-line bound, summed over dyadic $r\ge R$ up to $d+1$, gives
+\[
+  \sum_{\ell:\ r(\ell)\ge R} r(\ell)(r(\ell)-1)
+   \ll \sum_{\substack{j\ge0\\2^jR\le d+1}}
+    \left(\frac{n^2}{2^jR}+n\,2^jR\right)
+   \ll n^2/R+nd .
+\]
+If $g(a)=h(b)$ then $a=\sigma b$, so the common image count is at most $m(\ell_e)$. If $a\in A\cap D$, then $g(a),h(a)$ are related by $\sigma'$, proving the second estimate.
+\end{proof}
+
+In particular $|\sigma(D)\setminus P|=|D|-|gA\cap hD|$. The term $d$ in the manuscript's loss per comparison could exceed any fixed $K$. It now occurs only in the number of discarded segments. Since segment weights are at most one, the discarded weight can be made a small fraction of $M$ by taking $s$ large and $d/n$ small. We can apply Cauchy--Schwarz after restriction to retained segments at both ends. Bounded overlap by itself is compatible with two large sets. The next argument uses the actual angular identities.
+
+\next{2 \quad The graph for a pair of starting points}
+Choose some directed segments $F_i$ starting at each $p_i$. We impose a condition only within each $F_i$. For a positive integer $L$, call a relation short if
+\[
+ \sum_{e\in F_i} m_e[a_e]=0,\qquad
+ \sum_e m_e=0,\qquad 0<\sum_e |m_e|\le L,\qquad m_e\in\Z.          \tag{1}
+\]
+All coefficients in (1) are collected by segment label. The zero-sum requirement makes (1) invariant under a rotating frame. Affine independence over $\Q$ suffices to rule out such relations at every length.
+
+Fix $i,i'$. For every ordered pair $e\in F_i$, $e'\in F_{i'}$ of equal colour, make an edge between the corresponding direct motion $g$ and opposite motion $h$. Both carry $p_i$ to $p_{i'}$. If $z,w$ are the two segment differences, their multipliers are $u=w/z$ and $v=w/z^*$. Write $U_g=[u]$, $V_h=[v]$. The edge equations are
+\[
+            V_h-U_g=[a_e],\qquad V_h+U_g=[a_{e'}].               \tag{2}
+\]
+The vertices are actual motions with their translations, not their classes modulo constants. In particular the two sides are kept disjoint.
+
+\begin{lem}[Cycle obstruction]
+If both stars avoid (1) with $L\ge 2k+2$, the graph has no cycle of length $2k$, including a parallel pair when $k=1$.
+\end{lem}
+\begin{proof}
+Parallel edges have the same class on each side of (2). The absence of a two-term relation forces the same ordered pair of labels, which gives only one edge.
+
+For $k\ge2$, write the successive edges of a simple cycle as
+\[
+      E_i=(g_i,h_i),\qquad B_i=(g_{i+1},h_i)
+       \quad (i\bmod k),
+\]
+using local indices. Denote their source labels by $s(E)$ and target labels by $t(E)$, and write $S(E)=[a_{s(E)}]$, $T(E)=[a_{t(E)}]$. By (2),
+\[
+ \sum_i(S(E_i)-S(B_i))=0,\qquad
+ U_{g_i}-U_{g_{i+1}}=T(E_i)-T(B_i).
+\]
+The first relation must cancel label by label. Choose $E_i,B_j$ with the same source label. Their target labels must differ since a comparison determines its two motions. Subtract (2) to get
+\[
+ T(E_i)-T(B_j)=2(U_{g_i}-U_{g_{j+1}}).
+\]
+Telescope the right-hand difference along the shorter path on the cyclic list of direct vertices. It uses at most $\lfloor k/2\rfloor$ differences $T(E_l)-T(B_l)$, with signs. Transposition gives a zero-sum target relation of weight at most $2+4\lfloor k/2\rfloor\le2k+2$. Its two displayed target coefficients are odd after collection. Thus it is nonzero, a contradiction.
+\end{proof}
+
+\next{3 \quad A cubic count with a richness saving}
+For a motion $g$, let $s_g$ count its matched source labels. Set $C=8C_{\rm GK}$, with $C_{\rm GK}\ge1$ a constant in the direct rich-motion bound [GK]. For each orientation separately and $K\ge2$ integral,
+\[
+ \#\{g:s_g\ge K\}\le Cn^3/K^2,\qquad
+             \sum_{g:s_g\ge K}s_g\le 4Cn^3/K.                     \tag{3}
+\]
+For opposite maps apply the direct estimate to $P\cup\bar P$. Summing over the ranges $[2^jK,2^{j+1}K)$ yields the second estimate. This is the only incidence input to the graph argument.
+
+\begin{thm}[Counting both orientations]
+Let $r=\lceil\log_2(2n^2)\rceil$ and $L=2r+2$. Suppose no $F_i$ admits (1). Put $N=\sum_i|F_i|$. The number $Q_K$ of ordered comparisons in this selection with \emph{both} $s_g,s_h\ge K$ satisfies
+\[
+                   Q_K\le 24Cn^3/K .                            \tag{4}
+\]
+In particular $d\ge N^2/(12Cn^3)$. If the classes in each star are affinely independent, replace $24$ and $12$ by $8$ and $4$, respectively.
+\end{thm}
+\begin{proof}
+For a fixed pair of starting points retain only the edges counted by $Q_K$. Discard isolated vertices. There are at most $2(n-1)^2$ vertices since there are at most $(n-1)^2$ edges before any deletion. The cycle lemma excludes all cycles of length at most $2r$.
+
+A nonempty graph with these properties has fewer than three times as many edges as vertices. Otherwise deleting vertices of degree at most three leaves a nonempty subgraph of minimum degree at least four. Indeed the last deletion would remove no edges. Breadth-first search to radius $r$ would produce at least $1+4\sum_{j=0}^{r-1}3^j>2n^2$ vertices, since two distinct paths in this tree meeting prematurely would give a cycle of length at most $2r$.
+
+On summing over the ordered starting pairs, each motion occurs as a vertex at most $s_g$ times, once for each possible matched initial point. Equations (3) thus give (4). For $K=2$ all comparisons survive, so $Q_2=\sum_c N_c^2\ge N^2/d$, where $N_c$ counts selected segments of colour $c$. In the independent case the graphs are forests, so the factor three can be omitted.
+\end{proof}
+
+\sub{Comparison with \S4.4.} A defect of at least $K$ implies at least $K$ matches. Thus (4) also bounds the weighted count of those simultaneous comparisons, including the separated ones from page 2. This argument need not discard any axes. To deduce a linear distance bound one needs only $N\ge\eta n^2$ for an absolute $\eta>0$. The selection need not retain a constant fraction of every colour or every star.
+
+\sub{Asymmetric version.} The selected source and target families may differ. It suffices that the source stars avoid (1) and the target stars avoid balanced relations of weight at most $L$ having exactly two odd coefficients. Indeed it is only the last step of the cycle argument, or a two-label equality for parallel edges, that uses the target hypothesis. Thus (4) still holds for the count between the two families. In particular the target condition follows if the target classes in each star have distinct images modulo $2\Gamma$, where $\Gamma$ is the subgroup generated by the target classes at that star. Reduce the relation modulo $2\Gamma$ to see this. For distinct families the Cauchy--Schwarz conclusion requires a separate lower bound on shared colours.
+
+\next{4 \quad Two necessary conditions for a sublinear sequence}
+Let $r_i$ be the affine dimension over $\Q$ of the classes $[a_{ij}]$ for $j\ne i$. Let $b_i$ be the affine dimension of the full difference classes $[z_{ij}]$ in the same group. These are multiplicative dimensions modulo constants. They are different from the dimension of the complex vector space of trajectories.
+
+\begin{cor}[Full difference rank]
+Every such configuration satisfies
+\[
+ \sum_i(r_i+1)\le 2\sqrt{C n^3d},\qquad
+ \sum_i(b_i+1)\le 2\sqrt{C n^3d}+n(d-1).                        \tag{5}
+\]
+Consequently if $\sum_i(b_i+1)\ge\eta n^2$ with $0<\eta\le1$, then $d\ge\eta^2n/(16C)$.
+\end{cor}
+\begin{proof}
+Choose an affine basis at every star and use the forest version of (4). For the second inequality use $2[z]=[z/z^*]+[zz^*]$. The last term lies in a set of at most $d$ classes, so the affine dimension increases by at most $d-1$. If $d<\eta n/2$, the square-root term is at least $\eta n^2/2$, giving the claimed bound. Otherwise it is immediate.
+\end{proof}
+
+\begin{cor}[Short product representations]
+With $L$ as on page 4 there are sets of neighbours $J_i$ with $\sum_i|J_i|\le\sqrt{12Cn^3d}$ such that for every $j\ne i$ outside $J_i$,
+\[
+            a_{ij}^{m}=\lambda\prod_{k\in J_i}a_{ik}^{m_k},
+ \qquad m=\sum_k m_k>0,\qquad m+\sum_k|m_k|\le L ,              \tag{6}
+\]
+where $\lambda$ is constant of modulus one and the exponents are integers.
+\end{cor}
+\begin{proof}
+Choose an inclusion-maximal set avoiding (1) at each star. Adjoining any omitted label gives a relation using that label with a nonzero coefficient. Reverse signs if necessary and isolate its factor. Apply (4) at $K=2$ to the selected segments.
+\end{proof}
+
+For $d/n\to0$ the average of $(b_i+1)/n$ and of $|J_i|/n$ tends to zero. Markov's inequality gives the assertions on page 1 outside $o(n)$ exceptional anchors. In particular, even one sequence of flexes disproving the linear bound would produce simultaneous low multiplicative rank and short identities at almost every anchor. A relation of arbitrarily high integer weight would not give (6).
+
+\sub{An equivalent differential check.} For a proposed integer relation in (1), take logarithmic derivatives. Since $a_{ij}'/a_{ij}=2i\,\mathrm{Im}(z_{ij}'/z_{ij})$, the test is exactly vanishing of the same integer combination of angular velocities as functions. Comparison at one sampled time cannot certify vanishing. The zero coefficient sum removes a common frame rotation.
+
+\next{5 \quad Tests from divisors and partial independence}
+\sub{A rank test with no conjugation.} In a polynomial presentation take the matrix with columns indexed by $j\ne i$ and entries $\vord_q(z_{ij})$ at all finite roots $q$ of the differences. Its affine column dimension over $\Q$ is $b_i$ by unique factorization. More generally any collection of discrete valuations trivial on constants gives a lower bound for $b_i$. Subtracting the row minimum does not affect affine dimension.
+
+If $t_i$ columns are covered by positive entries in rows with at most $B$ nonzero entries after this subtraction, then $b_i+1\ge t_i/B$. Indeed choose a row basis of these sparse rows. Every covered column is nonzero on some basis row, so at least $t_i/B$ basis rows are required. Hence if $\sum t_i\ge\eta n^2$, equation (5) gives
+\[
+                       d\ge\eta^2 n/(16CB^2).
+\]
+This also handles roots shared with the conjugate difference. A bounded support condition is sufficient but unnecessary. Large collision blocks can have large incidence rank.
+
+\sub{A test allowing large blocks.} Write $D_e$ for the signed divisor vector of $a_e$ in a polynomial presentation. At a fixed anchor suppose each selected $D_e$ has a nonempty set $T_e$ of nonzero positions such that
+\[
+             |T_e\cap\operatorname{supp}D_f|<|T_e|/(L-1)
+                       \qquad(f\ne e\text{ in this star}).
+\]
+Any at most $L$ selected columns have a coordinate private to each one by a union bound. Thus (1) is impossible. This criterion restricts pairwise overlaps, regardless of how many columns a single row meets.
+
+\sub{Shorter windows.} Suppose only relations of weight at most $2h+2$ are excluded, for some integer $h\ge2$. Put $K=\lceil(2n^2)^{1/h}\rceil+1$. The cycle lemma excludes cycles up to length $2h$. The same breadth-first argument bounds the edges in each graph by $K$ times its vertices, since minimum degree $K+1$ would give more than $2n^2$ vertices. Equation (3) bounds the comparisons with both sizes at least $K$ by $8Cn^3$. For the others sum $s_g^2$ over sizes $2\le s_g<K$, in dyadic ranges and in both orientations. The result is
+\[
+                 d\ge\frac{N^2}{8Cn^3(1+\lceil\log_2 K\rceil)}.
+\]
+In particular, for $N\gg n^2$ the lower bound is $\gg n/(1+(\log n)/h)$. The proof interpolates between a logarithmic loss at fixed $h$ and a linear result at a logarithmic window.
+
+\sub{A useful distinction.} The tests on this page involve differences between labels, without finding any persistent motions. In contrast the graph bound itself works for any subsets of the motion pairs. It is therefore compatible with the valuation and common-source filters in the earlier review.
+
+\next{6 \quad A local obstruction robust under deletion}
+For an outgoing segment $e$ at a fixed point, let $t_e$ be the least number of \emph{other} outgoing segments whose deletion removes every relation (1) using $e$ with nonzero coefficient. Use $L$ from page 4. Take $t_e=0$ when no such relation exists.
+
+\begin{cor}[Deletion estimate]
+The whole configuration satisfies
+\[
+           \sum_e\frac{1}{1+t_e}\le \sqrt{12Cn^3d}.                \tag{7}
+\]
+In particular at most $(T+1)\sqrt{12Cn^3d}$ directed segments have $t_e\le T$. If $d=o(n)$, then for every fixed $T$, all but $o(n^2)$ directed segments still participate in a short relation after any $T$ other spokes at their own starting point are removed.
+\end{cor}
+\begin{proof}
+Fix one optimal deletion set for each $e$. Randomly order the outgoing segments at each point. Retain $e$ exactly when it precedes every member of its deletion set. The probability of selection is $1/(1+t_e)$. A relation entirely among retained segments is impossible. Its last segment in this ordering would have to precede a different segment of the same relation, because the deletion set must meet the rest of the support. Apply (4) with $K=2$ to each outcome and take expectations of the selection size.
+\end{proof}
+
+\sub{Consequence for the question in \S4.4.} If $t_e\le T$ on $\eta n^2$ segments, inequality (7) gives $d\ge \eta^2n/(12C(T+1)^2)$. Conversely a putative sublinear sequence has few exceptions even for $T$ tending to infinity with $T=o(\sqrt{n/d})$. These are statements about the number of directed segments. Since a segment carries weight at most one and $M\ge n(n+3)/3$ for $d\le n/3$, a negligible exceptional number also has negligible body weight.
+
+\sub{Why the support condition matters.} For one direction at one anchor, a valuation at which it is the only nonzero column in its star certifies $t_e=0$. More generally, if it is among $b$ nonzero columns there, deleting the other $b-1$ suffices. One can also subtract a common value from a row because (1) is balanced. Multiple witnessing valuations may overlap in arbitrary ways. On the other hand, large $t_e$ does not say that many short relations give real geometric cycles. The implication proved on page 3 goes from cycles to relations only.
+
+\sub{A concrete cycle.} At one centre take three unit spokes $1,e^{it},e^{2it}$. With exponents $s,t'$ in $\{0,1,2\}$, the two motion exponents are $t'-s$ and $t'+s$. The pairs $(1,0),(0,1),(1,2),(2,1)$ form a four-cycle on direct exponents $-1,1$ and opposite exponents $1,3$. The middle direction squared is the product of the extreme directions. This example illustrates the role of (1) without claiming the configuration has few distances.
+
+\next{7 \quad The remaining question and verification}
+\sub{A sufficient rank statement.} The following purely multiplicative assertion would finish Problem 1 using (5). It remains a question here.
+
+\begin{quote}
+For a nonconstant normalized analytic flex with no body larger than $2n/3$, must $\sum_i(b_i+1)\ge c n^2$ for an absolute $c>0$?
+\end{quote}
+
+Indeed, for $d\le n/3$ the pinning lemma ensures the body hypothesis. The question avoids counting reflected overlaps and does not mention the number of colours. It cannot simply omit the body hypothesis. For $n-1$ stationary points and one mover, at each stationary point all but one of the difference classes are zero. Even including the moving anchor gives total rank only $O(n)$.
+
+\sub{A check on the distinction between the two ranks.} For $p_j=t^j$, $0\le j<n$ and $t>1$ in a generic interval, every direction is constant. Yet at $p_i$ the differences have factors $t^k-1$ for $1\le k\le m_i=\max(i,n-1-i)$, up to signs and powers of $t$. Pick one column per $k$ and evaluate orders at one primitive $l$th root for each $1\le l\le m_i$. The resulting square matrix $[l\mid k]$ is triangular with diagonal one. Thus $b_i+1\ge m_i$, although $r_i=0$. Collinearity gives an easier distance bound in this example. Its purpose is to check why the full differences in (5) provide a separate test.
+
+\sub{Status.} The two-sided separation is unconditional. The graph proof gives (4)--(7) without any assumption on the rank of a flex or the degree of a parametrization. To turn them into a universal $d\gg n$ one would still need an absolute lower bound on, for example, the total rank in the question above or the left side of (7) divided by $n^2$. Neither follows from the present argument. In particular a bound on the \emph{number} of simultaneous comparisons does not imply the proposed bound on the \emph{projection} to their source segments.
+
+\sub{Reproducibility.} Run \texttt{python3 verify\_cycles.py} using only the standard library. The script checks the parity calculation with arbitrary three-label identifications through cycle length 12, the phase equations, forest and cycle examples, and ranks using rational elimination. These are finite checks of the argument, not assumptions in the proof.
+
+{\small
+\textbf{Manuscript.} A. Amit and Claude, \emph{How few distances can a flexible planar set have?}, working note dated 29 December 2026, supplied eleven-page PDF, \S\S4.3--4.4, pp.~6--9. The separation argument uses its Lemma 11 and the Szemer\'edi--Trotter estimate stated in its proof.\par
+\textbf{[GK]} L. Guth and N. H. Katz, \href{https://arxiv.org/pdf/1011.4105}{\emph{On the Erd\H os distinct distance problem in the plane}}, Proposition 2.5, Ann. Math. 181 (2015), 155--190.\par}
+\end{document}
+

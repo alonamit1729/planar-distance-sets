@@ -1,0 +1,14 @@
+Parity tests by half-length
+1 6
+2 108
+3 1458
+4 17496
+5 196830
+6 2125764
+Phase identities checked on 256 comparisons
+A separated example is a forest; a 3-term progression has a cycle.
+Monomial star rank sum including affine row: 5 19
+Monomial star rank sum including affine row: 12 112
+Monomial star rank sum including affine row: 24 442
+Monomial star rank sum including affine row: 40 1218
+All exact checks passed.
