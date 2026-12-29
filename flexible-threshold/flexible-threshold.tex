@@ -294,6 +294,36 @@ the sliding point of Section~\ref{sec:examples} (checked for small members).
 In the table, then, every one-parameter family with $n>\frac54 d$ is a linear flex whose congruences are all persistent symmetries in one frame, and these are covered by
 Corollary~\ref{cor:refl}. The sets the corollary misses have many genuinely moving congruences, and the table has them only when $n\le\frac54d$.
 
+\paragraph{Angular speeds.} Theorem~\ref{thm:sym} can be read as a statement about speeds. Let $\omega_e(t)$ be the angular velocity of the segment
+$e=(i,j)$, that is, $\omega_e=\im\bigl((p_j-p_i)'/(p_j-p_i)\bigr)$, and $\sigma_e=\re\bigl((p_j-p_i)'/(p_j-p_i)\bigr)=\frac12(\log|p_j-p_i|^2)'$, which depends only on the
+colour of $e$. For a comparison $(e,e')$, $u'/u=i(\omega_{e'}-\omega_e)$, so it is direct iff $\omega_{e'}=\omega_e$; and in a frame turning at angular velocity $\psi$,
+$\mu'/\mu=i(\omega_e+\omega_{e'}+2\psi)$, so it is mirror there iff $\omega_e+\psi=-(\omega_{e'}+\psi)$. For a colour $c$ and a frame $\psi$ let $k_c(\psi)$ be the number of distinct
+functions $|\omega_e+\psi|$, $e$ of colour $c$: the number of different speeds, up to sense, at which the segments of length $c$ turn in that frame.
+
+\begin{corollary}\label{cor:speeds}
+For a flex of an $n$-point set with $d\le c_0n$ distances and every frame, $\sum_c k_c(\psi)\ge n/(32J_0)$. So if, in some frame, the segments of each length turn at
+no more than $A$ speeds on average ($\sum_ck_c(\psi)\le Ad$), then $d\ge\min\bigl(c_0,1/(32J_0A)\bigr)\,n$.
+\end{corollary}
+
+\begin{proof}
+Restrict each colour class $c$ to its good segments $c_g$ (at a $t$ as in Theorem~\ref{thm:sym} with $m=1$). Two segments of $c_g$ with the same speed $|\omega+\psi|$
+form a symmetric comparison, so by the Cauchy--Schwarz inequality, twice, there are at least $\sum_c|c_g|^2/k_c(\psi)\ge(\sum_c|c_g|)^2/\sum_ck_c(\psi)\ge n^4/(16\sum_ck_c(\psi))$
+symmetric comparisons, and Theorem~\ref{thm:sym} bounds them by $2J_0n^3$.
+\end{proof}
+
+Corollary~\ref{cor:refl} with $m=1$ is the case $A=1$. In the classified families the best frame found gives $\sum_ck_c(\psi)=d$ exactly for the 326 families of rank 2
+(one speed per length, in the linear frame) and at most $2d$ for all 897 (\gfile{flexible-threshold/speeds.py}{speeds.py}, log
+\gfile{flexible-threshold/speeds.log}{speeds.log}); counted with their sense, $\omega_e$ rather than $|\omega_e+\psi|$, which needs no frame, the speeds number at most $\frac72d$.
+
+\paragraph{Where the general case is stuck.} Every comparison comes from a rigid motion of the plane, direct or opposite, that maps two points of $P$ into $P$.
+The Guth--Katz bound counts such motions by richness and gives, for all comparisons together, $O(n^3\log n)$, with lattices showing that the logarithm is needed.
+Compared with the $n^4/(16d)$ comparisons that $d$ distances force, it gives only $d\ge cn/\log n$. Theorem~\ref{thm:sym} removes the logarithm for the motions that
+persist with a constant angle, or a constant mirror in a fixed frame, because their multipliers lie in a fixed countable field and the $E$-line structure applies. For the other
+motions the multipliers move with $t$, the field changes, and nothing replaces that structure. So what Problems 1--3 need is a \emph{log-free Guth--Katz bound for
+moving motions}: the comparisons of a flex that come from motions whose angle changes along it, in every frame, number $O(n^3)$. The extremal examples for the
+logarithm, lattice discs, are rigid, and their rich rotations come from the units and the arithmetic of a fixed imaginary quadratic field; a turning motion
+has a transcendental multiplier at a generic time. This suggests the bound is true, but we have no proof.
+
 \subsection{Special classes}
 
 The draft \cite{R} proves $n\le2d$, or a linear bound, for many classes of flexes: two rigid pieces in any relative motion
@@ -311,7 +341,8 @@ $g(d)\ge c'd\sqrt{\log d}$.\end{problem}
 for flexes with $d\le c_0n$. With Theorem~\ref{thm:turn} this would solve Problem 1.\end{problem}
 
 \begin{problem}\label{prob:genuine} Bound the comparisons that are not persistent symmetries: show that a flex has at most $O(n^3)$ comparisons that are neither direct nor mirror in one of
-$O(1)$ frames, or that such comparisons cost distances. With Theorem~\ref{thm:sym} either would solve Problem 1. The smallest test cases are the families of rank 3 to 6 in $\X(6,6)$ that need
+$O(1)$ frames (a log-free Guth--Katz bound for moving motions), or that such comparisons cost distances, or that in some frame the segments of each length turn at $O(1)$ speeds on average
+(Corollary~\ref{cor:speeds}). With Theorem~\ref{thm:sym} either would solve Problem 1. The smallest test cases are the families of rank 3 to 6 in $\X(6,6)$ that need
 13 or more frames.\end{problem}
 
 \begin{problem}[stability] Is a flexible set with $d\le(\frac12+\varepsilon)\,n$ a rigid set with few distances plus $o(n)$ points? If the largest rigid subset has at most $\beta n$
