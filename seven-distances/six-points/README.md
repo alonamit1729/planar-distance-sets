@@ -6,9 +6,9 @@ only for this cell.
 
 **Result** (`result.json`):
 
-* **1,653,764 rigid sets** (isolated up to similarity), listed in `rigid6_7.txt.gz` (see "Files" below). The file on the
-  release `g7-six-points-v1` lists 1,653,788: it also holds the 24 sets in `data/removed-from-v1.txt`, which lie on
-  families (step 7). A corrected file will replace it.
+* **1,653,764 rigid sets** (isolated up to similarity), listed in `rigid6_7.txt.gz` (see "Files" below). Until 29 December 2026 the
+  file on the release `g7-six-points-v1` listed 1,653,788: it also held the 24 sets in `data/removed-from-v1.txt`,
+  which lie on families (step 7). The release now holds the corrected file (checksum in `SHA256SUMS`).
 * **9,093 patterns carrying continuous families**: 8,933 with curves only, 160 with 2-parameter families. `families6_7.txt.gz`
   gives one real configuration of the largest family of each.
 * 67 further patterns have positive-dimensional complex solutions but no real configuration on them. Eight of them
@@ -109,7 +109,7 @@ distinct and non-zero.
 | `recount.py`, `collate.py` | similarity classes; the final counts and the list |
 | `acnode.py`, `surfaces.py` | hidden isolated points on curves and surfaces |
 | `rigid7.py`, `data/rigid7.jsonl.gz` | the rigid sets of the positive-dimensional patterns, values in class order |
-| `data/removed-from-v1.txt` | the 24 sets that the release's `rigid6_7.txt.gz` lists but that lie on families |
+| `data/removed-from-v1.txt` | the 24 sets that the release's first `rigid6_7.txt.gz` listed but that lie on families |
 | `degenerate.py`, `realcheck.py` | components with no sampled real point |
 | `extension/` | the exact extension of the (5,≤4) lists, with its own README |
 | `data/rerun-zero-minors.jsonl.gz` | `solve6.py` (fixed) on the 2,681 patterns with a zero minor |
