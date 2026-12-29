@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+\emergencystretch=2em
+
+% macros of the three source notes
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\qr}{\mathfrak q}
+\newcommand{\Prm}{\mathfrak P}
+\newcommand{\dc}{\operatorname{disc}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\weak}{\mathcal W}
+\newcommand{\strong}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\llr}{\ll_r}
+\newcommand{\Zp}{\mathbb Z_p}\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\lin}{\operatorname{span}}
+% a section of a part: \phead{A}{3}{Title}; link target secA3
+\newcommand{\phead}[3]{\subsection*{\hypertarget{sec#1#2}{#1.#2}\quad #3}\addcontentsline{toc}{subsection}{#1.#2\quad #3}}
+\newcommand{\lab}[1]{\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\gh}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/#1}{\texttt{#2}}}
+\newcommand{\ght}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/#1}{\texttt{#2}}}
+\newcommand{\seclink}[2]{\hyperlink{sec#1#2}{#1.#2}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+
+\title{Few distances in a progression of bounded rank:\\ a number field and a box of integers\\[4pt]
+\large A proposed proof, assembled for independent review}
+\author{\parbox{0.92\textwidth}{\centering Parts A, B and C: ChatGPT (the session called ``Astra''), 28 and 29 December 2026.\\
+Introduction and assembly: Claude, for Alon Amit, 29 December 2026. Not refereed.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{What this document is}
+\addcontentsline{toc}{section}{What this document is}
+
+This is a text to be refereed. It states three theorems about finite planar sets with few distinct distances
+that have many points in a generalized arithmetic progression, and gives the proposed proofs in full, in the
+author's words. The reader is asked to decide, for each part, whether the proof is correct and complete, and
+to say exactly where it is not. No opinion on that question is given here, and none should be assumed from the
+fact that the text has been assembled.
+
+Parts A, B and C are three research notes written by ChatGPT in one long session. They were written at speed,
+as notes, and their style is terse: definitions are introduced in running text, and many estimates are stated
+with the reason in a clause. The notes are reproduced without change to the mathematics. What was changed in
+putting them together is listed in \hyperlink{sec0edits}{``How the text was assembled''} below, so that nothing
+is hidden behind the editing. The complete original notes are in the folder
+\ght{displacements/rank-to-field/sources}{sources/} next to this paper.
+
+The document is meant to be read without any other note of the project. Whatever the proofs take from outside
+is listed under \hyperlink{sec0inputs}{``What is taken from the literature''}.
+
+\tableofcontents
+
+\section*{0\quad Introduction}
+\addcontentsline{toc}{section}{0\quad Introduction}
+
+\subsection*{\hypertarget{sec01}{0.1}\quad Setting and statements}
+
+Throughout, $X\subset\C$ is a finite set of $n$ points and $d$ is the number of distinct positive distances
+between its points. A \emph{progression of rank $r$} with steps $v_1,\dots,v_r\in\C$ and sides
+$N_1,\dots,N_r\in\Z_{>0}$ is a translate of
+\[
+  \Bigl\{\sum_{i=1}^r t_i v_i:\ t_i\in\Z,\ 0\le t_i<N_i\Bigr\},\qquad V=\prod_i N_i .
+\]
+$V$ is its \emph{volume}; the map $(t_i)\mapsto\sum t_iv_i$ need not be injective. The steps are
+\emph{independent} if they are linearly independent over $\Q$. A number field $L\subset\C$ is
+\emph{conjugation-stable} if $\bar L=L$; if it is not real, then $F=L\cap\R$ has index $2$ in $L$ and
+$L=F(\sqrt{-\Delta})$ with $0<\Delta\in F$. Such a field need not be a CM field: $\Q(i\sqrt[4]{2})$ has
+$F=\Q(\sqrt2)$ and two real embeddings.
+
+\medskip
+\noindent\hypertarget{thmA}{\textbf{Theorem A}} (Part A; any rank, the field only).
+\emph{Let a finite planar set $X$ determine $d\ge1$ positive distances. Suppose $m$ of its points are in a
+progression of rank $r$ and volume $V$. Write $h=\dim_\Q\langle v_i\rangle_\Q$. Either
+\[
+                          m\le C_r \sqrt{Vd},                       \tag{A.1}\label{eq:A1}
+\]
+or after one similarity all of $X$ lies in $F(\sqrt{-\Delta})$ for a real subfield $F\subset\R$ with
+$2[F:\Q]\le h$ and some $\Delta>0$ in $F$. In particular every squared-distance ratio then belongs to $F$. No
+independence, properness, or comparability of sides is required.}
+
+\medskip
+\noindent\hypertarget{thmB}{\textbf{Theorem B}} (Part B; independent steps).
+\emph{Fix $r,C,C',\alpha>0$ with $r$ integral. Let $X\subset\C$, $|X|=n\to\infty$, determine
+$d\le C n/\sqrt{\log n}$ positive distances. Suppose a progression of rank $r$ with independent steps and
+volume $V\le C'n$ contains at least $\alpha n$ points of $X$. Then up to similarity all points of $X$ lie in
+a nonreal conjugation-stable number field $L$ of even degree $s\le r$ from a fixed finite list. For every
+fixed $\epsilon>0$, a further multiplication in $L^\times$ puts at least $(1-\epsilon)n$ points in
+\[
+            \{x\in\OO_L: |\sigma x|\le C_\epsilon n^{1/s}
+                       \text{ for all embeddings }\sigma\}.
+\]
+If $\min_j N_j\to\infty$ then $s=r$, the rational step span itself is similar to $L$, and
+$N_j\asymp n^{1/r}$ for every $j$.}
+
+\medskip
+\noindent\hypertarget{thmC}{\textbf{Theorem C}} (Part C; steps with rational relations).
+\emph{Let $|X|=n\to\infty$ in the plane with $d\le Cn/\sqrt{\log n}$. Suppose at least $\alpha n$ points lie
+in a progression of rank $r$ and volume $V\le C'n$, where $C,C',r,\alpha>0$ are fixed. No rational
+independence or properness is required. Then a positive fraction of $X$ lies in a progression with
+independent steps, rank at most $r$ and volume $O(n)$. Consequently the conclusion of Theorem~B holds with a
+field of degree at most $r$.}
+
+\medskip
+The statements are asymptotic: ``$n\to\infty$'' means that for fixed parameters the conclusion holds for all
+large $n$, and the proofs of Theorems B and C argue by contradiction along sequences, passing to subsequences
+freely. The constant $C_r$ in Theorem~A depends on $r$ only.
+
+Two consequences are stated in the notes and are not part of what is to be refereed here. First, by a
+theorem of Shao~\cite{S} (applied to $X,X,-X,-X$), a lower bound $\sum_v|X\cap(X+v)|^2\ge cn^3$ together with
+$d=o(n)$ puts $\gg_c n$ points of $X$ in a progression of rank $O_c(1)$ and volume $O_c(n)$, so Theorem~C
+applies to every set with few distances and large additive energy. Second, at the sharp constant
+$d\le(c+o(1))n/\sqrt{\log n}$, where $c$ is the constant of the triangular lattice, unrefereed results of
+\cite{A} would leave only $L=\Q(\sqrt{-3})$.
+
+\subsection*{\hypertarget{sec02}{0.2}\quad How the three parts depend on each other}
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Part A} is self-contained apart from Minkowski's second theorem. Its main tool is a count:
+for a lattice $\Lambda$ of rank $r$ with $r$ independent vectors in the unit ball, a rational linear map $P$
+whose kernel has no short lattice vector, and a family of rational subspaces $D_i$ meeting pairwise in $0$,
+the numbers $w_i$ of lattice points of the unit ball mapped into $D_i\setminus\{0\}$ satisfy
+$w_j^*\ll\sqrt{V/j}$ after a bounded number of exceptions (the \emph{weak lemma}), and a stronger summed
+bound outside families coming from a field (\seclink A6 to \seclink A9). Pairing each line with its
+perpendicular gives the estimate~\eqref{eq:A10} of Section \seclink A{10}, from which Theorem~A follows in
+\seclink A{11}.
+\item \textbf{Part B} proves Theorem~B. Sections \seclink B1 to \seclink B3 treat a model question:
+\emph{if the steps are independent and the sides are comparable, is the number of pairs of nonzero
+perpendicular vectors $\sum t_iv_i$ in the box $O(V)$ unless $\sum\Q v_i$ is a complex multiple of a
+conjugation-stable field of degree $r$?} Sections \seclink B4 to \seclink B6 remove the condition on the
+sides. Sections \seclink B7 to \seclink B{11} bound the discriminant of the field, the index of the lattice
+and the shape of the box by powers of $\log n$. Sections \seclink B{12} to \seclink B{17} are a sieve over
+the primes of $F$ that split in $L$, which makes these bounds absolute. Sections \seclink B{18} to
+\seclink B{21} treat the points outside the progression. Part B does not cite Part A: the
+arguments it needs are given again in the setting of independent steps.
+\item \textbf{Part C} proves Theorem~C by contradiction, and uses Part A (Sections \seclink A1 to
+\seclink A{11}, in particular the induction behind the weak and strong lemmas and the estimate
+\eqref{eq:A10}) and Part B (Sections \seclink B2, \seclink B7 to \seclink B{12}, and \seclink B{13} to
+\seclink B{17} as the model for its sieve). It is the version of the note that the author expanded for
+audit: most of the paragraphs with a bold heading in Sections \seclink C2 to \seclink C4, \seclink C9 to
+\seclink C{16}, \seclink C{18} and \seclink C{19} are derivations added in that expansion.
+\end{itemize}
+
+\subsection*{\hypertarget{sec0inputs}{0.3}\quad What is taken from the literature}
+
+The proofs cite the following and nothing else from outside. The exact form used is the author's reading of
+each source; checking that the cited statement supports the use made of it is part of the review.
+
+\begin{itemize}[leftmargin=1.5em]
+\item Standard tools, used without reference: Minkowski's second theorem on successive minima, Hadamard's
+inequality, the Cauchy--Schwarz and rearrangement inequalities, Bonferroni's inequalities, the Chinese
+remainder theorem, Mertens' theorem for rational primes, Dirichlet's unit theorem, finiteness of the class
+group, Hermite's finiteness theorem for number fields of bounded discriminant, elementary divisors over local
+rings.
+\item Sheffer, Zahl and de Zeeuw \cite{Z}: a set of $n$ points with $o(n)$ distinct distances has
+$O(n^{7/8})$ points on any line (Part C, Section \seclink C6). Elsewhere only the trivial bound of $d+1$
+points on a line is used.
+\item Binyamini and Novikov \cite{Y}, the Yomdin--Gromov algebraic lemma in families, with derivatives up to
+order two: a semialgebraic family of bounded complexity is covered by boundedly many charts with bounded
+derivatives (Part B, Sections \seclink B2 and \seclink B7; an elementary substitute for the use in
+\seclink B2 is in Section 25 of the original note, in \texttt{sources/}).
+\item Lee \cite{I}: the number of integral ideals of norm at most $x$ in a number field of degree $r$ is
+$\rho_Lx+O_r(|\dc L|^{O_r(1)}x^{1-2/(r+1)})$ (Part B, Section \seclink B{12}).
+\end{itemize}
+
+No theorem of Price or of Goel on planar sets with few distances is used. The author notes that the
+one-sided sieve follows the strategy of Goel's manuscript.
+
+\subsection*{\hypertarget{sec0edits}{0.4}\quad How the text was assembled}
+
+The three source notes are \emph{Fields from progressions of arbitrary rank} (Part~A, Sections 1 to 11 and
+the first paragraph of Section 12), \emph{Independent generators in every rank} (Part~B, Sections 1 to 21)
+and \emph{Long relations and repeated rotations}, expanded version (Part~C, Sections 1 to 22). The script
+\gh{displacements/rank-to-field/assemble.py}{assemble.py} produces the three parts from them. It makes these
+changes and no others.
+
+\begin{itemize}[leftmargin=1.5em]
+\item Section $k$ of a note is Section A.$k$, B.$k$ or C.$k$, and equation $(k)$ is (A.$k$), (B.$k$) or
+(C.$k$). A citation of one note in another (``[7, Section 3]'', ``[10, (7)]'') has become a reference inside
+this document.
+\item The title blocks of the notes (status, statement, method) are replaced by this introduction; the
+statements of the theorems above are the authors' own, with ``a translate of [the displayed set]'' shortened
+to ``a progression''.
+\item Left out: in Part~A, the applications in Sections 12 to 14 (additive energy, near-full overlap, the
+six-dimensional threshold) and Section 15; in Part~B, a paragraph at the end of Section 3 commenting on
+another note, one sentence in Section 11 comparing with an earlier note, the two closing paragraphs of
+Section 21 (conditional consequence at the sharp constant; open questions), and Sections 22 to 26 (numerical
+examples, sharpness, an elementary variant, references); in Part~C, Sections 23 to 26 (consequences, a
+triangle criterion, audit guide).
+\item Two section titles were shortened (B.1, B.3), the title of A.12 was changed to fit what is kept of it,
+and in B.1 ``This proves Problem 7'' reads ``This answers the question stated in the introduction''.
+\item The authors' own lists of points to check are collected, unchanged, in the
+\hyperlink{secchecks}{last section}.
+\end{itemize}
+
+The bold run-in headings inside the parts are the author's. Symbols are local to each part and sometimes to a section: for instance $B$ is the unit ball in
+Part~A and a determinant in Part~C, $D$ and $T$ change meaning inside Part~C, and Part~C redefines
+``long'', ``short'' and ``small'' in Section \seclink C9. The notes say so where it happens.
+
+\subsection*{0.5\quad What a review should answer}
+
+For each of Theorems A, B and C: is the proof correct; if not, where is the first step that fails or that
+cannot be reconstructed from the text; and are the cited outside results used as they are stated? For
+Theorems B and C the order of the limiting arguments (which parameters are fixed before which) is part of
+the proof and should be checked as such. Finite computer checks accompany the original notes; they test
+identities on examples and are no evidence for the asymptotic estimates.
+
+\clearpage
+\section*{Part A\quad Fields from progressions of arbitrary rank}
+\addcontentsline{toc}{section}{Part A\quad Fields from progressions of arbitrary rank}
+{\renewcommand{\strong}{\mathcal L}\input{body-A.tex}}
+
+\clearpage
+\section*{Part B\quad Independent generators in every rank}
+\addcontentsline{toc}{section}{Part B\quad Independent generators in every rank}
+\input{body-B.tex}
+
+\clearpage
+\section*{Part C\quad Long relations and repeated rotations}
+\addcontentsline{toc}{section}{Part C\quad Long relations and repeated rotations}
+
+\lab{The author's summary of the two devices} A direction carrying an extra short coordinate must share a
+coset with many other directions. Nearby planes control a denominator, separated planes control a norm.
+Later, instead of extending each individual rotation on the short coordinates, impose all the observed
+matches as linear relations over a field of coefficients. If these relations leave room, a generic
+realization contradicts the perpendicular count.
+
+\input{body-C.tex}
+
+\clearpage
+\section*{\hypertarget{secchecks}{The author's own lists of points to check}}
+\addcontentsline{toc}{section}{The author's own lists of points to check}
+These are the closing remarks of the three notes addressed to a reviewer, unchanged.
+
+\input{checks.tex}
+
+\begin{thebibliography}{9}
+\bibitem{A} A.~Amit, Arithmetic rigidity of planar sets with few distinct distances,
+\href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}. Not used in the proofs.
+\bibitem{Y} G.~Binyamini and D.~Novikov, The Yomdin--Gromov algebraic lemma revisited,
+\href{https://arxiv.org/abs/2009.02082}{arXiv:2009.02082}.
+\bibitem{I} E.~S.~Lee, On the number of integral ideals in a number field,
+\href{https://arxiv.org/abs/2203.00389}{arXiv:2203.00389}.
+\bibitem{S} X.~Shao, Large values of the additive energy in $\R^d$ and $\Z^d$,
+\href{https://arxiv.org/abs/1308.2247}{arXiv:1308.2247}. Not used in the proofs.
+\bibitem{Z} A.~Sheffer, J.~Zahl and F.~de Zeeuw, Few distinct distances implies no heavy lines or circles,
+\href{https://arxiv.org/abs/1308.5620}{arXiv:1308.5620}.
+\end{thebibliography}
+\end{document}

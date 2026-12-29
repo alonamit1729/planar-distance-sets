@@ -1,0 +1,441 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in,top=0.90in,bottom=0.89in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{RGB}{20,52,79}\definecolor{sea}{RGB}{0,102,102}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={Independent generators in every rank}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} PLANAR DISTANCE SETS\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{sea}28 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Displacements\quad $\cdot$\quad Independent generators}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\head}[1]{{\color{ink}\sffamily\Large\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lab}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\qr}{\mathfrak q}
+\newcommand{\Prm}{\mathfrak P}
+\newcommand{\dc}{\operatorname{disc}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\linespread{1.02}\selectfont\raggedbottom
+\newcommand{\weak}{\mathcal W}\newcommand{\strong}{\mathcal S}\newcommand{\Zp}{\mathbb Z_p}\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F}\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+{\color{ink}\sffamily\LARGE Independent generators in every rank\par}
+{\large\color{sea}Perpendicular pairs, field lines and the shape of a progression\par}
+\medskip
+\lab{Status} Proposed proof for independent review, in response to Alon Amit and Claude, \emph{Any number of generators}, 28 December 2026. Sections 1--3 answer Problem 7 separately. The rest addresses the two further questions there, retaining rational independence. No forward structure theorem of Price or Goel or unrefereed gap estimate is used in the theorem.
+
+\lab{Theorem} Fix $r,C,C',\alpha>0$ with $r$ integral. Let $X\subset\mathbb C$, $|X|=n\to\infty$, determine $d\le C n/\sqrt{\log n}$ positive distances. Suppose a translate of
+\[
+ \left\{\sum_{j=1}^r t_jv_j: t_j\in\Z,\quad 0\le t_j<N_j\right\},
+ \qquad V=\prod N_j\le C'n
+\]
+contains at least $\alpha n$ points of $X$, where the $v_j$ are independent over $\Q$ and $N_j$ are positive integers. Then up to similarity all points of $X$ lie in a nonreal conjugation-stable number field $L$ of even degree $s\le r$ from a fixed finite list. For every fixed $\epsilon>0$, a further multiplication in $L^\times$ puts at least $(1-\epsilon)n$ points in
+\[
+            \{x\in\OO_L: |\sigma x|\le C_\epsilon n^{1/s}
+                       \text{ for all embeddings }\sigma\}.
+\]
+If $\min_j N_j\to\infty$ then $s=r$, the rational step span itself is similar to $L$, and $N_j\asymp n^{1/r}$ for every $j$.
+
+\lab{Method} A large collection of field lines with short lattice bases yields a small cluster simultaneously for lines and perpendiculars. A cross ratio bounds the scalar order. Two derivatives of a parametrization of the paired planes control the archimedean distortion even for fields of mixed signature. A one-sided sieve then makes the bounds absolute.
+
+\lab{Limit} A proper progression need not have rationally independent steps. This distinction prevents an inference from arbitrary constant doubling. Existence of any such piece in general extremizers remains open here.
+\clearpage
+\head{1\quad Problem 7 and the balanced count}
+Use $W=\sum\Q v_j$ in the physical plane, not contained in a real line. For a real line $\ell$ through zero let $W_\ell=W\cap\ell$. Identify $W$ with $\Q^r$ by the steps. In the symmetric parameter box $|t_j|\le 4N_j$, let $w_\ell$ count nonzero integer vectors in $W_\ell$. We claim that if $N_r\ge\eta N_1$ for $N_1\ge\cdots\ge N_r$, then
+\[
+                  \sum_\ell w_\ell w_{\ell^\perp}\ll_{r,\eta} V      \tag{1}
+\]
+unless $W$ is a complex multiple of a nonreal degree-$r$ field stable under conjugation. This proves Problem 7 since in that exceptional case every nonzero vector has a perpendicular subspace of dimension $r/2$.
+
+Put $N=N_1$. Each single perpendicular pair of lines costs $O_r(V)$ since the sum of two vectors determines both by orthogonal projection. Distinct $W_\ell$ meet only at zero, so discard the at most one line of dimension $>r/2$ and its partner.
+
+For lines of dimension $k<r/2$ group shortest nonzero parameter lengths into dyadic intervals $[D,2D)$, $1\le D\ll_r N$. There are $O_r(D^r)$ lines by counting shortest vectors, each with $w_\ell\ll_r(N/D)^k$ by packing at separation $D$ in its $k$-space. Hence
+\[
+         \sum_{\dim W_\ell=k} w_\ell^2
+                      \ll_r N^{2k}\sum_D D^{r-2k}\ll_r N^r .
+\]
+For odd rank this finishes by Cauchy--Schwarz. For $r=2m$ it remains to examine lines of dimension $m$. If there are fewer than three, the single-pair bound finishes. In general, the issue is that this last dyadic sum would lose a logarithm. Its resolution needs only polynomial packing, not a determinant estimate for a generic kernel.
+\clearpage
+\head{2\quad Three lines and a packing bound}
+Make three of the half-dimensional lines the axes and diagonal in real linear coordinates. The axes exhaust $W$ by dimension, and the diagonal forces
+\[
+ W=A\times A,\quad \dim_\Q A=m,\qquad F=\{s\in\R:sA\subset A\}.
+\]
+The scalars form a field, since nonzero scalars act bijectively. Its degree $f$ divides $m$. Exactly the slopes in $\mathbb P^1(F)$ give half-dimensional lines. All statements about perpendicularity in these coordinates use the transformed positive definite Gram matrix $G$.
+
+We give a bound valid even in an arbitrary Euclidean metric on the parameter space with lattice determinant $1/V$. Write $P$ for a half-dimensional rational subspace on the list and
+\[
+       H(P)=\sqrt V\,\det(\Lambda\cap P).
+\]
+Determinants in a subspace use induced volume. For distinct $P,Q$ the index of the sum of the two section lattices is
+\[
+      i(P,Q)=H(P)H(Q)|u_P\wedge u_Q|\ge1,                         \tag{2}
+\]
+where $u_P$ is a unit exterior vector of $P$. The wedge magnitude is the product of sines of principal angles, hence at most the $m$th power of the operator distance between orthogonal projectors. For $H\le R$ the projectors are separated by $R^{-2/m}$.
+
+The resulting count is $O_r(1+R^{2f/m})$. Indeed the planes of slope $s$ are spanned by $(a_j,sa_j)$ for a rational basis of $A$, with $s$ expressed in a rational basis of $F$. Their orthogonal projectors are rational functions in $f$ real parameters of bounded degree (use the matrix of the spanning columns). Thus they lie in a bounded semialgebraic family of dimension at most $f$ and complexity bounded in terms of $r$, uniformly in coefficients. The vertical line adds one. Here and below one can use the family version of the Yomdin--Gromov lemma [Y] on this image, after rescaling entries to $[0,1]$. It covers the set by boundedly many maps of unit $f$-cubes with bounded derivatives through order two. Subdividing into cubes of side $c_r R^{-2/m}$ proves the count for $R\ge1$. Smaller heights allow at most one by (2).
+\clearpage
+\head{3\quad Completing the count and checking the note}
+For balanced sides scale parameter lengths by $1/N_j$ on each axis, so $\det\Lambda=1/V$ and the box lies in a fixed ball. If the counted vectors span $P$, then $w_P\ll_r\sqrt V/H(P)$ by the lattice count. If they do not span, Section 1 applies with $k$ the dimension of their span, still packing at the shortest length. This suffices since the shortest vector can be taken among the counted vectors in the box norm, equivalent to the scaled Euclidean norm.
+
+When $f<m$, after removing the largest weight among spanning lines, Section 2 bounds the decreasing weights by $O_r(\sqrt V\,j^{-m/(2f)})$ at position $j$. The exponent is at least one. Their squares therefore sum to $O_r(V)$, completing (1) by Cauchy--Schwarz and the single-pair bound.
+
+When $f=m$, $A$ is a multiple of $F$. Every occupied line now has slope in $\mathbb P^1(F)$. If three have perpendiculars in this list, the perpendicular projectivity is defined over $F$ by its action on the three slopes. Its matrix is the standard quarter turn times $G$. Thus after scaling the metric we have
+\[
+ G=\begin{pmatrix}a&b\\ b&c\end{pmatrix}\ \text{over }F,\qquad
+ \Delta=ac-b^2>0 .
+\]
+In the resulting $F^2$ coordinates, $(x,y)\mapsto ax+(b+i\sqrt\Delta)y$ is a similarity onto $L=F(i\sqrt\Delta)$, up to an allowed reflection. This is the exceptional case. Otherwise at most two ordered line pairs contribute. This proves (1).
+
+\lab{Audit} Lemmas 1--2 of the question work for $|Y|\ge2$, and the longest-axis separation and tail sum in Theorem 3 work as written. The common scalar argument in Theorem 4 and the rank minors in Corollary 5 also work. Remark 6 needs a correction. For $\theta=i\sqrt[4]2$, $x^4-2$ is Eisenstein at $2$, $\bar\theta=-\theta$, and $\Q(\theta)\cap\R=\Q(\sqrt2)$. There are two real embeddings. This is already a non-CM example in degree four. A real fixed field at the chosen embedding need not make the extension totally imaginary.
+\clearpage
+\head{4\quad Unequal sides and disjoint subspaces}
+We now prove the theorem. Put $N_1\ge\cdots\ge N_r$. We first assume $N_r\to\infty$. Use fixed dilates of the symmetric box and scale coordinates by $1/N_i$. For any collection of pairwise trivially intersecting rational subspaces $D$ of $\Q^r$ write $w_D$ for the counts of nonzero lattice points in the box. Outside at most $r$ exceptions,
+\[
+                     w_j^*\ll_r\sqrt{V/j}                         \tag{3}
+\]
+in decreasing order. We give details to handle thin sides.
+
+Let $E_k$ be the first $k$ coordinates and $j_k$ the dimension of the span of the points in $D\cap E_k$ in the doubled box, $j_0=0$. Discard the at most one subspace per prefix with $\dim(D\cap E_k)>k/2$. Thus $j_k\le k/2$. Group by shortest nonzero scaled sup length in $(1/(2t),1/t]$ for dyadic $t$, normalizing the original box to radius one by a common constant factor on the $N_i$. Put $k=\#\{i:N_i\ge t\}$. A shortest vector uses only that prefix. The number of spaces in this group or with still shorter vectors is $O_r(V/\prod_i\min(t,N_i))$ by counting integer vectors.
+
+Fixing suffix coordinates in descending order, branching at $l$ requires a difference in the doubled box with last nonzero coordinate $l$, so $j_l>j_{l-1}$. With suffix fixed the count is $O_r(t^{j_k})$ by separation. Thus
+\[
+       w_D\ll_r t^{j_k}\prod_{l>k}N_l^{j_l-j_{l-1}}
+                 \le \Big(\prod_i\min(t,N_i)\Big)^{1/2}
+\]
+with an implicit constant in the combined estimate. The last comparison follows by summing exponents against the decreasing logarithms of $\min(t,N_i)$. Taking the first dyadic scale whose upper bound reaches a given weight proves (3).
+
+If every $j_l<l/2$, the bound gains $t^{-1/2}$ by the same summation. Hence these weights satisfy $\sum_j w_j^*/\sqrt j\ll_r\sqrt V$ by summing the bound times twice the square root of each group size. Call this the strong estimate. It pairs with (3) in any order at cost $O_r(V)$.
+\clearpage
+\head{5\quad The last prefix attaining half dimension}
+Apply Section 4 to the physical line sections. Bounded exceptions and their partners always cost $O_r(V)$. For a line outside the strict case take the last $k$ with $j_k=k/2$. Write $V_k=\prod_{l\le k} N_l$ and let $a_\ell$ be its nonzero count in the doubled prefix box. Then
+\[
+                   w_\ell\ll_r a_\ell\sqrt{V/V_k}.                \tag{4}
+\]
+Indeed the suffix branching exponents on every initial segment sum to at most half its length. In a fibre subtract one representative, noting that $a_\ell\ge1$.
+
+For each $k$ with at least three such lines Section 2 applies to the physical image of $E_k$ with $m=k/2$. Each $a_\ell$ has full span $m$ in its section, by the prefix exclusions. Thus if $f<m$ the sorted bound of Section 3 gives the strong estimate by (4), after one exception. Lists of at most two are harmless. Otherwise the prefix is $F^2$ after a real coordinate change, with every occupied prefix slope in $\mathbb P^1(F)$.
+
+Suppose $k<r$. For each of these slopes the corresponding full rational line section projects onto a rational subspace in suffix coordinates. The projected spaces have pairwise zero intersection. Indeed if $(x,sx)-(y,ty)\in F^2$ for distinct $s,t\in F$, then $(s-t)x\in F$, so $x,y\in F$. The vertical case is immediate. Apply (3) to the nonzero suffix counts $c_\ell$ in these subspaces. On the lines having any outside point,
+\[
+        w_\ell\ll_r a_\ell c_\ell,\qquad
+        w_j^*\ll_r \sqrt V/j
+\]
+outside bounded exceptions, using (3) also on the prefix and splitting the sorted index in half. This is strong again.
+
+Consequently the only lists still to pair have a prefix $F^2$ with all their counted points inside it, or have $k=r$ and span half the rank in the doubled box. The conclusion for proper prefixes uses actual support in the input box. A dimension bound on the whole rational section alone would not suffice.
+\clearpage
+\head{6\quad Which pairs can carry a logarithm?}
+Fix a remaining proper prefix family. For partners outside the prefix slopes each suffix determines at most one partner point, by subtraction. This costs $O_r(V)$ since the first weights sum to $O_r(V_k)$. For partners among prefix slopes, consider pairs using a nonzero suffix in the partner. Each such suffix determines the partner slope by disjointness of the projections, hence also the first slope. For that suffix the sum of the two vectors determines both and has only $O_r(V_k)$ possible prefixes. Total cost is again $O_r(V)$. The other pairs have their sum in $E_k$.
+
+For $k=r$, the same projectivity argument as in Section 3 shows that only the field alternative can give more than $O_r(V)$ pairs. In that case only pairs with both line sections spanned to dimension $r/2$ in the doubled box need be kept, apart from sums in proper prefixes and $O_r(V)$ exceptions.
+
+Center the given piece at one of its points. Proper prefixes contain $O_r(V/N_r)=o(n)$ centered lifts. On the remaining points Cauchy--Schwarz produces $\gg n^2/d$ ordered equal-norm pairs $x,y$. Remove $x=\pm y$ at cost $O(n)$. The injective change $(x,y)\mapsto(x-y,x+y)$ gives nonzero perpendicular pairs with sum $2x$ outside all proper prefixes. Apply the count to the symmetric box of radii $2N_i$. The field alternative follows, with $r=2m$, $[F:\Q]=m$, $L=F(J)$, $J=i\sqrt\Delta$, $J^2=-\Delta\in F$. Every further point of $X$ sees three distinct points in the field at one distance since the piece exceeds $2d+1$. They are noncollinear. Subtract the equal-distance equations in the $F$-metric to place that point in $L$ as well.
+
+Write $M=\sum\Z v_j$ in these field coordinates. Physical directions are $F$-lines of $L$ and perpendicularity multiplies by $J$. In scaled step coordinates the determinant of $M$ is $1/V$. For the full sections just obtained,
+\[
+              \sum_{P,JP\ {\rm full}} w_P w_{JP}\gg V\sqrt{\log n},
+            \qquad w_P\ll_r\sqrt V/H(P).                         \tag{5}
+\]
+Here full means spanning in the doubled box, so one uses that box for the upper bound.
+\clearpage
+\head{7\quad A cluster of lines and perpendiculars}
+In the following a small quantity is bounded above by a fixed power of $\ell=\log n$ times a fixed constant. This convention applies to operator norms in scaled step coordinates. Heights $H$ in (5) are at most $O_r(\sqrt V)$ by spanning. Remove one line below height one and its partner. Orient each pair with smaller height first. For dyadic heights $R\le T$ of the two lines, the contribution is $O_r(VR/T)$ by Section 2. Thus the total for $T/R>\ell^2$ is $O_r(V/\ell)$, and for $R\le\ell^B$ it is $O_{r,B}(V\log\ell)$ for any fixed $B$. Some remaining shell has $\gg R^2/\ell^2$ distinct sources, since only $O(\ell\log\ell)$ shells remain and each pair costs $O_r(V/(RT))$.
+
+Parametrize simultaneously the orthogonal projectors of $P$ and $JP$ as in Section 2. Indeed take columns for $(a_i,sa_i)$ with $a_i$ a rational basis of $F$ in $F^2$, and their images under $J$. In scaled coordinates these depend affinely on the $m$ real parameters for $s$. Retain the full-rank locus. All these real planes are invariant under $F\otimes\R$ by the multiplication table, and the target is the $J$-image. The family has bounded semialgebraic complexity with all metric and field coefficients treated as parameters. Use [Y] with two derivatives. One chart contains $\gg R^2/\ell^2$ sources after ignoring a vertical line.
+
+Put $W=\ell^{10}$, $\rho=W R^{-2/m}$. Choose $B=100(r+1)^3$, so $\rho$ is tiny compared with the inverse powers needed below. Dividing the parameter cube into cubes of side at most $\rho$ yields a cluster of $\gg W^m/\ell^2$ sources. All projector distances within it, in either list, are $O_r(\rho)$. Thus each pair index in (2) is small, in both lists. Furthermore the least principal sine between any two different members of either list is
+\[
+                 \gg_r \frac{1}{T^2\rho^{m-1}}
+                         \gg_r \rho\,\ell^{-4}W^{-m} .             \tag{6}
+\]
+This uses the product lower bound in (2) and the upper bound on each sine separately.
+\clearpage
+\head{8\quad A primitive scalar on one plane}
+Fix three sources $P_0,P_\infty,P_1$ and normalize them to the indicated slopes by a projectivity over $F$. A fourth can be chosen with slope $\lambda$ generating $F$ over $\Q$. Indeed each proper subfield has dimension $f\le m/2$ and their number is bounded in terms of $m$ by the normal closure. Its normalized slopes yield a family as in Section 2 with $f$ parameters, even after undoing the projectivity. Restrict its projectors to the cluster ball and subtract the center and divide by $C_r\rho$. This still has uniform semialgebraic complexity, and separation $\gg_r 1/W$ by (2) on the source list. Hence at most $O_r(W^f)$ of the cluster lie in that subfield. This proves the assertion, including the vacuous subfield restriction for $m=1$.
+
+Projection onto one rational plane along another has denominator dividing their index on $M$. Its restriction to any cluster plane has small norm. In fact subtract the orthogonal projection of a unit input onto the plane being killed, leaving length $O_r(\rho)$, and use (6) for the oblique projection norm.
+
+In the normalized two coordinates the following successive projections between lines give multiplication by $\lambda$ on $P_0$:
+\[
+ (x,0)\mapsto(x,\lambda x)\mapsto(0,\lambda x)
+             \mapsto(\lambda x,\lambda x)\mapsto(\lambda x,0).
+\]
+The kernels in order are $P_\infty,P_0,P_0,P_\infty$. Thus some small positive integer $b$ makes $\beta=b\lambda$ preserve $M\cap P_0$ and act there with small norm. This restriction is the regular representation of $F$ over $\Q$. In particular $\beta$ is integral, all conjugates have small magnitude, and the discriminant of $\Z[\beta]$ is small. The field discriminant and order index are small too. The order index sends $\OO_F(M\cap P_0)$ into $M\cap P_0$. For $P_\infty$ the same conclusion up to small denominators follows by identifying the axes via $P_1$ in both directions by projections. Since the two section lattices sum to small index in $M$, we obtain
+\[
+                           [M':M]\text{ small},\qquad M'=\OO_F M .
+\]
+\clearpage
+\head{9\quad Two derivatives recover the ambient action}
+Use chart parameters for $P_0$ and another cluster member. Move at unit speed along the segment joining them, starting at $P_0$. In orthogonal decompositions about $P_0$ and $JP_0$ the two planes are graphs $X(t),Y(t)$ vanishing at zero. Their first two derivatives are bounded uniformly: a graph matrix is the lower-left projector block times the inverse upper-left block, which stays near identity. At the other end the minimum singular values of both graphs satisfy (6) by principal angles. Dividing by segment length $\ll_r\rho$ and Taylor expanding with error $O_r(\rho)$ shows
+\[
+                  X'(0),Y'(0)\text{ have small inverse norms}.
+\]
+The choice of $B$ in Section 7 ensures $\rho=o(\ell^{-4}W^{-m})$.
+
+Multiplication by $\beta$ preserves all source planes. In the source decomposition write its blocks as $\left(\begin{smallmatrix}A&B_1\\0&D\end{smallmatrix}\right)$, with $A$ small by Section 8. Differentiating $DX=X(A+B_1X)$ gives at zero
+\[
+                  DX'=X'A,\qquad 2X'B_1 X'=DX''-X''A.
+\]
+Thus the whole operator is small. By interpolation on the conjugates of $\beta$ every multiplier of $F\otimes\R$ with conjugate magnitudes at most one is small uniformly. Indeed all pairwise eigenvalue gaps have small reciprocals since the discriminant is a nonzero integer and the conjugates are small. The spectral projectors are products of boundedly many linear factors divided by those gaps. The same bounds apply to projections onto the archimedean components and to multiplication by $i$ on a complex component.
+
+This argument addresses a conditioning issue. The two nearby lines used to construct $\beta$ may be extremely close. Simply extending the bounds on the two restrictions by projecting onto those lines could introduce a factor comparable to $1/\rho$. The second derivative controls precisely the missing off-diagonal block.
+\clearpage
+\head{10\quad The perpendicular operator and the orders}
+Normalize $J$ by a scalar in $(F\otimes\R)^\times$ so that its restriction from $P_0$ to $JP_0$ and the inverse restriction are small. Indeed both are free rank-one spaces over $F\otimes\R$. In each real or complex component choose a unit vector on either side and send the first to the second. In a complex component the coordinate map $z\mapsto zv$ for a unit vector $v$ and its inverse have small norms by Section 9 applied to all unit phases and their inverses. The component projections are small. The normalized map still sends all source graphs to their targets.
+
+Write its blocks between the two orthogonal decompositions as $\left(\begin{smallmatrix}A&B_1\\0&D\end{smallmatrix}\right)$. We now have
+\[
+ DX=Y(A+B_1X),\quad DX'=Y'A,\quad
+                      2Y'B_1 X'=DX''-Y''A
+\]
+at zero for the differentiated identities. Thus the normalized map and its inverse are small. In every component its square is a scalar of small magnitude and small reciprocal, since $J^2=-\Delta$. Every multiplier of $L\otimes\R$ of embedding magnitudes at most one is a combination of identity and this normalized map over $F\otimes\R$ with small coefficients. Indeed at the two extensions of each embedding the eigenvalues are opposite with small reciprocals, so solve by sum and difference. This covers split real and complex places too.
+
+At finite primes of $F$, work on $M'$ of Section 8. The three source lines and their images still have small pair indices: their section lattices only increase and $[M':M]$ is small. Locally rescale $J$ so the elementary divisor valuations on $M'$ are $0,s$. Let $u_i$ be the content valuation of the image of a primitive source vector, and $e_{ij},e'_{ij}$ the determinant valuations for primitive vectors on the source and target lines. In Smith coordinates,
+\[
+ e'_{ij}=e_{ij}+s-u_i-u_j,\qquad 0\le u_i\le s,\quad
+                    e_{ij}\ge\min(u_i,u_j).
+\]
+Ordering $u_1\le u_2\le u_3$ gives $s\le e'_{12}+2e_{23}$. The order may change locally. Multiplying all six index bounds with fixed powers shows $\prod_\pr(\Nm\pr)^{s_\pr}$ is small.
+\clearpage
+\head{11\quad Measuring the box}
+The locally rescaled $J$ preserves $M'$ locally and generates a quadratic order of relative discriminant valuation $s_\pr+v_\pr(4)$, by trace zero. Its index exponent in the maximal order is at most half this valuation. That uniformizer power therefore takes the maximal order into the generated order and sends $I=\OO_L M=\OO_L M'$ into $M'$ locally. The rank over $\OO_F$ is two. The index bounds and the discriminant tower formula now show that
+\[
+       U=\max(2,|\dc L|,[I:M],A_L)
+\]
+is small, where $A_L$ is the maximum scaled operator norm of multiplication with all embedding magnitudes at most one. This last bound was proved in Section 10.
+
+Write $R_\sigma$ for the maximum absolute value of embedding $\sigma$ on the scaled unit ball. The ball lies in their product box and contains the product box of radii $R_\sigma/(rU)$: use a separate maximizer for each archimedean component, multiply by a scalar supported there and add. Comparing embedding covolumes of $M$ with scaled covolume $1/V$ gives
+\[
+                \prod_\sigma R_\sigma \asymp_U V\Nm I,
+\]
+counting both conjugates, with comparison factors polynomial in $U$. Minkowski gives $0\ne z_0\in M$ of scaled length $\ll_r V^{-1/r}$. Its absolute norm is at least $\Nm I$ and at most $U^{O_r(1)}\Nm I$ up to constants. Thus each $|\sigma z_0|\asymp_U R_\sigma V^{-1/r}$. Multiplication by $[I:z_0\OO_L]/z_0$ puts $M$ in $\OO_L$ and bounds each embedding of the centered piece by $O_r(U^{O_r(1)}V^{1/r})$. Each transformed step satisfies the same bound divided by $N_j$. Taking its nonzero integral norm and using the product of all lengths gives
+\[
+                     N_j\asymp_U n^{1/r}.
+\]
+In particular each side exceeds $n^{1/(2r)}$ eventually.
+
+It remains to bound $U$ absolutely. Assume on a subsequence that $U\to\infty$. Work before the last multiplication, with the original $M,I$. The argument below generalizes the quartic sieve [Q] to every fixed degree.
+\clearpage
+\head{12\quad A uniform survival product}
+Fix a small $\delta>0$ and take $y=n^\xi$ for a sufficiently small fixed $\xi>0$. For rational primes $U^\delta<p\le y$ omitting divisors of $[I:M]\dc L$ and optionally a further positive integer $\ll U^{O(1)}$, take each prime $\pr\mid p$ of $F$ splitting in $L$ and choose one factor $\Prm$ above it. Require the difference $v$ to be nonzero in $I/\Prm I$. The tests at $p$ are independent for uniform residues modulo $pM$ by CRT. With $q=\Nm\pr$, the product of survival fractions satisfies
+\[
+             \Omega=\prod_{\rm tests}(1-1/q)
+                         \gg_{r,\delta}\sqrt{\log U/\log n}.       \tag{7}
+\]
+
+For completeness let $P(T)$ be the product of $(1-1/\Nm\Prm)^{-1}$ over primes of $L$ of norm at most $T$. The ideal count [I, Theorem 1.2] in fixed degree is $\rho_L x+O_r(|\dc L|^{O_r(1)}x^{1-2/(r+1)})$, $\rho_L$ the zeta residue. At $W=U^{C_r}$ for large enough $C_r$, partial summation on $(W,W^2]$ gives $\rho_L\log W+O_r(1)$ for the sum of reciprocal ideal norms. This sum is at most $P(W^2)$.
+
+In the expansion of $P(y)$ normalized to probability, the expected log ideal norm is $O_r(\log y)$ by comparison to rational primes. Thus at least half the weight is on norms $\le y^{B_r}$ for fixed large $B_r$. Norms through $W^2$ contribute at most $P(W^2)$ before normalization, and larger ones in this range at most $O_r(1+\rho_L\log y)$ by partial summation. Hence $P(y)/P(W^2)\ll_r\log y/\log W$. A degree-one test contributes two degree-one factors there, and all tests of higher residue degree cost only a bounded factor. Primes between $U^\delta$ and $W^2$ cost $O_{r,\delta}(1)$ by rational Mertens. Taking the inverse square root proves (7).
+\clearpage
+\head{13\quad The sieve on dense subsets}
+This argument will also be used with a fixed field, a different polylogarithmic $U\to\infty$ and $M=I=\OO_L$. Take full target and pin boxes in lattice coordinates, side lengths at least $n^{1/(2r)}$. The targets occupy a fixed fraction $\theta>0$ of their box. The pins may occupy as little as $\gg U^{-B_0}$ of theirs and may be divided locally by a fixed common integer invertible at every test. We claim the mean number of surviving targets per selected pin is at least $\theta\Omega/2$ times the full target volume.
+
+\lab{Box estimate} For one or two prescribed pin shifts, the survival fraction on a full box is the product of the local fractions within arbitrary fixed relative tolerance $e>0$, choosing $\xi$ small depending on $e,r$. An extra congruence restriction modulo a polylogarithmic integer prime to the tests multiplies the estimate by its density. This holds for subboxes with lengths at least $n^{1/(3r)}$ too.
+
+Indeed the forbidden fraction at $p$ is $O_r(1/p)$. Group primes into blocks $y^{2^{-j-1}}<p\le y^{2^{-j}}$, $j\ge0$. Forbidden fractions sum to at most a constant $C_r$ per block and each block survival product is bounded below. Use upper Bonferroni truncations at $2(A+j)$ tests and lower ones at the preceding odd integer. The product of uppers bounds survival above. Subtract the sum of each gap times the other uppers to bound it below, by telescoping. Under independence the gaps are at most $C_r^{2(A+j)}/(2(A+j))!$. Hence choose $A$ large for the prescribed tolerance. Every term has modulus at most $y^{4A+4}$ times the auxiliary modulus, by summing $2(A+j)2^{-j}$. For small enough $\xi$ the relative CRT counting error per nonempty term is $O_r(n^{-1/(6r)})$ by ordinary interval counts. Absolute independent weights sum to at most $(1+\#\text{blocks})\prod_{p\le y}(1+C'_r/p)=n^{o(1)}$ for the nonempty blocks, negligible after this saving even relative to the product. The auxiliary density factors out by independence.
+\clearpage
+\head{14\quad Transferring the average and trimming}
+On the full target box let $f$ be the surviving fraction of selected pins. Its mean is $(1\pm e)\Omega$. For two pin shifts the joint survival factor at each test is at most $(1-1/q)^2\exp(2I/q)$ where $I$ records coincidence there. The exponential of the sum of the exponents has mean $1+o(1)$ on pairs of selected pins.
+
+To verify this, raise it to $s=(\log U)^2$ and average first on full pin pairs. It is bounded by $\prod_p(1+a_p I_p)$ with $I_p$ any coincidence at $p$ and $a_p=\exp(2rs/p)-1\ll_r s/p$. For squarefree products $b\le D_0=n^{1/(8r)}$ of tested primes the probability of simultaneous coincidences is at most $2r^{\omega(b)}/b$ by CRT. The contribution of nonempty products through $D_0$ is $o(1)$ by $\sum_{p>U^\delta}s/p^2=o(1)$. Every larger product has a divisor between $\sqrt{D_0}$ and $D_0$ since $\xi<1/(16r)$. Retaining the probability bound on this divisor only, their contribution is at most
+\[
+   2D_0^{-1/4}\prod_p(1+a_p)\prod_p(1+r a_p/\sqrt p)=o(1).
+\]
+Here $\omega(b)$ counts prime factors. The tail tends to zero by rational Mertens and $s=O((\log\log n)^2)$. The factor from H\"older on the restricted pin pairs is
+\[
+                        (O(U^{2B_0}))^{1/s}=1+o(1).
+\] Thus $\E(f-\Omega)^2\le(3e+o(1))\Omega^2$. Take $e<\theta/16$ and use Cauchy--Schwarz to prove the claim of Section 13.
+
+Now take the original piece as both pins and targets, $v=x-z$. Require $|\sigma v|\gg R_\sigma$ at every embedding, discarding a small fixed fraction of the lower bound. Indeed in normalized coordinates some real component of the embedding has a coefficient $\gg_r R_\sigma$. The excluded slab of width $\epsilon R_\sigma$ is covered by fixed relative mesh $\epsilon$ cells with total relative volume $O_r(\epsilon)$, uniformly in the pin. Use Section 13 in each cell. The reverse upper bounds are automatic.
+\clearpage
+\head{15\quad Poles in proper subfields}
+Call $p\le U^\delta$ and primes dividing $[I:M]\dc L$ bad. For a small fixed $\kappa>0$ require the part of $(v)I^{-1}$ over bad primes to have norm $\le U^\kappa$. For each $\Prm\mid p$, some step attains the minimum valuation of $I$. Varying its coefficient gives local probability at most $p^{-\lceil j/e_\Prm\rceil}$ for valuation at least $j$, with absolute ramification index $e_\Prm\le r$. Cap valuations at $\lceil\kappa\log U/\log p\rceil$. The events use only polylogarithmic auxiliary moduli. By Section 13 the mean capped logarithmic cost on the full target box with survival imposed is
+\[
+ \ll_r\Omega\Big(\sum_{p\le U^\delta}\frac{\log p}p+
+        \sum_{\substack{p>U^\delta\\p\ {\rm bad}}}\frac{\log p}p\Big)
+              \ll_r\Omega(\delta\log U+1+U^{-\delta}\log U).
+\]
+A failed test costs at least $\kappa\log U$ even after capping. Choose $\kappa$ first, $\delta$ sufficiently small next and $\xi$ last. Markov gives an arbitrarily small relative loss.
+
+If $w$ is another retained difference at the same pin with equal norm then $v\bar v=w\bar w$ in $F$. Prescribe the valuations of $(v)I^{-1}$ above $p>y$ as well. For each norm there are $O_{r,\xi}(1)$ prescriptions since the product with the conjugate ideal is fixed and $\Nm((v)I^{-1})\ll U^{O_r(1)}n$ by Section 11. For a common prescription $\lambda=w/v$ satisfies $\lambda\bar\lambda=1$, has all conjugate magnitudes bounded by Section 14, and has denominator ideal of norm $\le U^\kappa$ supported over bad primes. Indeed at a tested split prime one valuation vanishes and the other is determined, and at nonsplit primes the valuation is forced.
+
+Suppose $\lambda\in E\subsetneq L$, $h=[L:E]\ge2$. For a place $\qr\mid p$ of $E$ consider the $\OO_{E,\qr}$-lattice generated by the steps in $L\otimes_E E_\qr$, using completed rings and fields. It has rank $h$. Some $h$ steps form a basis by reduction modulo $\qr$.
+\clearpage
+\head{16\quad Eliminating all but boundedly many partners}
+If $\lambda$ has pole depth $\ge j$ at $\qr$, then $v$ belongs to $\qr^j$ times this lattice, since $w$ belongs to it. For uniform coefficients the probability is at most
+\[
+                           p^{-h\lceil j/e_\qr\rceil}.
+\]
+Indeed fixing all other coefficients imposes a separate residue condition on each of the $h$ basis coefficients. This uses the enlarged local lattice, so no stability of $M$ under the subfield is needed. The test is independent of which multiplier has that pole.
+
+Sum $\log\Nm\qr$ times these indicators for all proper subfields and all places over bad primes, through depth $\lceil\kappa\log U/\log p\rceil$. By Section 13 the mean with survival imposed is $O_r(\Omega\sum_p\log p/(p^2-1))=O_r(\Omega)$, since the number of subfields is bounded by the degree. Discard inputs with this cost above a large fixed constant. The denominator norm bound in $L$ ensures no actual depth in $E$ exceeds the cap. Each remaining input has only boundedly many proper-subfield partners with the same prescription. Indeed their denominator norms in $E$ are bounded absolutely and the archimedean sizes are bounded. Clear by the integer norm of the denominator, then use separation of distinct algebraic integers in embedding sup norm by at least one.
+
+For a generating multiplier let $A_\lambda$ be its real action in scaled coordinates and put
+\[
+   h_\lambda=[M:M\cap\lambda^{-1}M],\qquad
+   T_\lambda=\max(1,\|A_\lambda\|).
+\]
+Then for a constant $C_r$,
+\[
+                       U\ll_r(h_\lambda T_\lambda)^{C_r}.          \tag{8}
+\]
+Indeed $h_\lambda\lambda$ preserves $M$ and is integral with conjugate magnitudes $\le h_\lambda T_\lambda$. Its power-order discriminant is nonzero and bounded by $(2h_\lambda T_\lambda)^{r(r-1)}$. This controls the field discriminant and the order index, which sends $I$ into $M$. Spectral interpolation as in Section 9 bounds $A_L$ by a fixed power as well.
+\clearpage
+\head{17\quad The sieve on the graph of a multiplier}
+For a generating multiplier abbreviate $h=h_\lambda,T=T_\lambda$. Count $v$ in the full difference box with $w=\lambda v$ also in it. Without imposing survival the count is $O_r(V/\min N_j)$ if inputs fail to span, by dropping a coordinate. Otherwise it is $O_r(V/(hT))$. In scaled coordinates the input lattice has determinant $h/V$ and the intersection of the two boxes has volume $O_r(1/T)$ by one singular direction. Use the spanning lattice count. Throughout, this count is the consequence of Minkowski II that in a symmetric convex body containing independent lattice vectors of full rank, the count is comparable to volume divided by determinant. It follows by normalizing the body to a bounded eccentricity ellipsoid and counting in successive-minimum coordinates.
+
+Set $c_0=1/(2C_r)$ in (8), increasing $C_r$ if necessary. The preceding estimate is already $O(V\Omega U^{-c_0})$ in the nonspanning case or if $hT>\ell^{B_1}$ for sufficiently large fixed $B_1$, by (7) and Section 11. Otherwise cover the strip of admissible inputs by cells of relative mesh comparable to $1/T$, total volume $O_r(V/T)$. This follows by thickening the strip by the cell diameter in scaled space. The cell side lengths exceed $n^{1/(3r)}$. Membership in the input lattice is a congruence modulo $h$ of density $1/h$. Omit tests at primes dividing $h$, increasing the survival product by at most
+\[
+             \exp(O_r(U^{-\delta}\log h))\le\sqrt h
+\]
+eventually. Section 13 applied on every cell bounds the surviving count by $O_r(V\Omega/(T\sqrt h))\ll V\Omega U^{-c_0}$.
+
+There are $O(U^{(r+1)\kappa})$ possible multipliers by clearing the denominator norm and packing algebraic integers as in Section 16. Choose $(r+1)\kappa<c_0$. Even allowing $O(V)$ pins per input, deleting all pairs having a generating partner costs $o(V^2\Omega)$. Thus some pin has $\gg n\Omega$ targets with bounded multiplicity per distance. This contradicts (7) and $d\ll n/\sqrt{\log n}$ as $U\to\infty$. Hence $U$ is bounded.
+\clearpage
+\head{18\quad The outlying pins}
+By Hermite's theorem pass to one of finitely many $L$. Section 11 gives balanced sides and places a core of $\gg n$ points among integers of $L$ with all embedding magnitudes $\ll B=n^{1/r}$. Keep the entire set in $L$. Use a fixed $F$-basis $1,J$ with $J$ integral, clearing a fixed common denominator on the core so its coefficients are in $\OO_F$. Write $G$ for the integral symmetric nonsingular matrix of the relative norm in that basis.
+
+For an arbitrary pin $z\in X$ put
+\[
+ \qr=\{a\in\OO_F:az\in\OO_F^2\},\quad Q=\Nm\qr,\qquad
+ H=\prod_{\nu\mid\infty} H_\nu^{d_\nu},\quad
+ H_\nu=\max(1,|z|_\nu/B).
+\]
+Here $|\cdot|_\nu$ is Euclidean coefficient norm on $F_\nu^2$ and $d_\nu=1,2$ for a real or complex place. We claim $QH\ll\sqrt{\log n}$.
+
+There are $\gg n\sqrt{\log n}$ ordered distinct core pairs $x,y$ at equal distance from $z$. Group $x-y$ by $F$-line. Choose an integral direction vector $u$ with coordinate ideal in a fixed list of integral ideal class representatives. Using a unit of $F$, arrange $|u|_\nu\asymp D$ for all places and some dyadic $D$, by the logarithmic unit lattice theorem. The multiplier in $x-y=a u$ belongs to a fixed fractional ideal, so its nonzero absolute norm is bounded below and $1\ll D\ll B$. Counting such coefficients in the embedding box gives $O((B/D)^m)$ choices.
+
+The sums lie on $u^tG(x+y)=2u^tGz$. Differences of sums are multiples of the quarter turn of $Gu$ in coefficient coordinates. This latter vector has length comparable to $D$ at every place and coordinate ideal containing $\det G$ times the coordinate ideal of $u$, by the adjugate. So these multipliers also range in fixed fractional ideals with embedding bounds $O(B/D)$. Hence the total per direction is $O(n/D^{2m})$. The forms at complex places are bilinear, without conjugating the coefficients.
+\clearpage
+\head{19\quad Counting constrained directions}
+Every contributing $u$ satisfies $2u^tGz\in\OO_F$. These vectors lie in an $\OO_F$-module of index $\gg Q$ in $\OO_F^2$, since the image of pairing with $2Gz$ modulo $\OO_F$ has local length the maximum pole depth of its coordinates, and the adjugate loses only a fixed factor. Thus distinct directions satisfy
+\[
+                  \prod_\nu|\det(u,u')|_\nu^{d_\nu}\gg Q,         \tag{9}
+\]
+using ordinary modulus on the determinants. Indeed the product is the index of their span over $\OO_F$.
+
+At each place $|u^tGz|_\nu\ll DB$, so the projective directions lie in a ball of radius $O(1/H_\nu)$ about the kernel line of pairing with $Gz$, or the full space when $H_\nu=1$. Use the distance given by absolute determinant divided by the two vector lengths. This works also over $\mathbb C$ by the Hermitian norm and the bilinear determinant. At the distinguished real place (9) and the upper bounds at every other place imply separation $\gg QH/(D^{2m}H_{\rm phys})$. The containing interval there thus gives $O(1+D^{2m}/(QH))$ directions. Summation yields
+\[
+ n\sqrt{\log n}\ll n(1+\log n/(QH)),
+\]
+proving the claim.
+
+It suffices to prove that each dyadic shell $U\le QH<2U$ has fewer than $n/U^2$ pins for all sufficiently large $U$. Suppose otherwise along a sequence with $U\to\infty$, necessarily polylogarithmic. This $U$ replaces the earlier complexity parameter. There are $O(U^2)$ possible denominator ideals by fixed-field ideal counting. Fix one shared by $\gg n/U^4$ pins. Their numerators $Qz$ are integral in $L$ and have all embeddings $O(U B)$ since $Q\in\qr$ and $Q H_\nu\le QH$. Their density in an integral basis box of side comparable to $UB$ is $\gg U^{-4-r}$. The targets have fixed positive density in a box of side comparable to $B$.
+\clearpage
+\head{20\quad The gain at a denominator}
+Use Sections 12--14 on the core targets and selected pins, with $M=I=\OO_L$, omitting primes dividing $Q$ and the discriminant. The pin shift divides its numerator by $Q$ at the tested primes. For $v=x-z$ retain
+\[
+                  |\sigma v|\asymp\max(B,|\sigma z|)
+\]
+at all embeddings. This is automatic when the pin component exceeds twice the core bound, and otherwise follows by the shifted slab estimate in an integral basis box.
+
+At base primes $\pr$ where $z$ is locally integral in $L$ and the rational prime below is small or omitted, require the positive part of $(v)$ there over all these primes to have norm at most $U^\kappa$, for fixed $0<\kappa<1$. Use Section 15 on the target variable with local integral shifts. The additional sum over $p\mid Q$ above $U^\delta$ costs $O(U^{-\delta}\log U)$. We still have $\gg n\Omega$ retained targets on average per selected pin.
+
+At the remaining base primes where $z$ is not locally integral, let $e_\pr$ be the least positive exponent such that multiplying by a base uniformizer to this power makes $z$ integral above $\pr$. Then $\prod(\Nm\pr)^{e_\pr}\gg Q$ by commensurability of the fixed coefficient and integer lattices. Some $\Prm\mid\pr$ has pole depth $j$ of $z$ with $\lceil j/e(\Prm|\pr)\rceil=e_\pr$. For $w=y-z$ another retained vector at the same norm, $\lambda=w/v$ has relative norm one. Since $w-v$ is integral, $\lambda$ is a local unit and $v_\Prm(\lambda-1)\ge j$. The same holds at the conjugate place since $\bar\lambda=\lambda^{-1}$. Thus for $\lambda\ne1$ the contribution of this base prime to the absolute norm of $\lambda-1$ is at least $(\Nm\pr)^{e_\pr}$, even using just one place.
+
+Prescribe valuations above $p>n^\xi$ as before. The number of prescriptions at a fixed norm is bounded since $Qv$ is integral of absolute norm $O(n U^r)$ up to a fixed constant. At a common prescription the denominator norm of $\lambda$ and hence of $\lambda-1$ is at most $U^\kappa$, by the tests and the integral-place discard.
+\clearpage
+\head{21\quad Conclusion and dependencies}
+For a distinct partner the product formula gives
+\[
+ Q U^{-\kappa}\ll |\Nm_{L/\Q}(\lambda-1)|
+    =\prod_\sigma\frac{|\sigma(y-x)|}{|\sigma(x-z)|}
+    \ll \prod_\sigma\frac{B}{\max(B,|\sigma z|)}\ll H^{-1}.
+\]
+Above each place of $F$ some extension has magnitude comparable to the coefficient norm by fixed invertibility, counting the conjugate extension at the conjugate base embedding as well. The other factors are bounded. This contradicts $QH\ge U$. The resulting bounded multiplicity at a pin contradicts (7) as in Section 17. Summing the shell tail and clearing the bounded denominators of the remaining pins proves the asserted almost-all conclusion.
+
+If some sides do not diverge, pass to a subsequence with each side bounded or tending to infinity. Freeze the bounded coordinates in a most populated slice. At least one coordinate remains, and one alone is impossible since a line has at most $d+1$ points. Apply the diverging-side proof at the remaining rank. Uniform constants follow by contradiction on subsequences. More explicitly, first get a uniform bound for the field discriminant and the normalized core radius and reciprocal density by this argument, then use the outlier proof with those bounds for each $\epsilon$. This proves the theorem. \hfill$\square$
+
+\lab{Sharp consequence, conditional} Using the unrefereed dense-subset lower bound and gap of Amit [A] in the relevant fields, applying them to the almost-all sets and then letting $\epsilon\downarrow0$ leaves only the triangular field at $d\le(c_\triangle+o(1))n/\sqrt{\log n}$. The support argument of [D, Section 14] using [A, Section 5.9] then gives a positive fraction of ratio $\le4+\eta$ for any fixed $\eta>0$. Both exact and at-most maximizers use the construction side of [A, Lemma 6.13] for entry. These applications assume the initial independent progression. No equality between maxima is needed.
+
+\lab{Open} Constant doubling or positive energy alone supplies a progression potentially with long rational relations among its steps. This proof has no step removing those relations in arbitrary rank. Nor does it give an independent lower bound for near-full partial motions of general extremizers. The broad distance bound alone allows the examples of [R, Sections 12--17].
+\clearpage
+\head{22\quad The two numerical examples}
+For the examples in the question, let $K$ denote the actual coordinate radius, $M=(2K+1)^4$. Count ordered nonzero perpendicular pairs in that box. If the question uses $B^*$ with equal sides $N$, take $K=4N$. The quoted numerical ratios for the field match $K=N$.
+\[
+\begin{array}{r|r|rr|rr}
+ K&M&P_{\rm mixed}&P_{\rm field}&P_{\rm mixed}/M&P_{\rm field}/M\\ \hline
+2&625&1728&5696&2.7648&9.1136\\
+4&6561&17312&83200&2.6386&12.6810\\
+6&28561&70896&429088&2.4823&15.0236\\
+8&83521&195216&1339904&2.3373&16.0427\\
+10&194481&440144&3357056&2.2632&17.2616\\
+40&43046721&88588384&1065387936&2.0580&24.7496
+\end{array}
+\]
+\lab{Mixed example} For $x+z\sqrt2+i(y+w\sqrt3)$ we have
+\[
+                     P_{\rm mixed}=2M+O_\epsilon(K^{2+\epsilon}).
+\]
+Indeed let $f_d(c,t)$ count products
+$(x+z\sqrt d)(X+Z\sqrt d)=c+t\sqrt d$ with all coefficients in the box. The count including zeros is $\sum_c f_2(c,0) f_3(-c,0)$ by rational independence. For $c=0$ each factor is $2(2K+1)^2-1$ and we must subtract $2M-1$ globally for the zero vectors.
+
+For $0<|c|\le 3K^2$, $f_d(c,0)\ll_\epsilon K^\epsilon$. The principal ideal of the first factor divides $(c)$, giving $O_\epsilon(K^{\epsilon/2})$ choices by the divisor bound in degree two. Each generator in the box has both absolute conjugates between $\gg1/K$ and $O(K)$ by its nonzero integer norm. Thus there are only $O(\log(2K))$ unit multiples per ideal by the real quadratic unit theorem. The second factor is determined. Summing, with a smaller exponent for each bound, proves the formula. In the field example replace $\sqrt3$ by $\sqrt2$ and sum $f_2(c,t)^2$ over both indices before the same zero correction.
+\clearpage
+\head{23\quad Sharpness of the exception}
+For any \emph{fixed} rational basis of a field as in the exception to (1), in an equal-side box of radius $N$,
+\[
+                             P\asymp N^{2m}\log(2N).
+\]
+The constants here can depend on the basis. The upper bound follows by (3) and Cauchy--Schwarz, using the single-pair bound at exceptions. For the lower bound count directions containing an integer vector of coordinate sup length $\le D$, for integer $1\le D\le N$. Each occupied rational line section has dimension $m$. The number of those vectors on lines with shortest length below $\delta D$ is at most
+\[
+             \ll \sum_{t\ {\rm dyadic},\ 1\le t\le\delta D}
+                      t^{2m}(D/t)^m\ll \delta^m D^{2m},
+\]
+counting shortest vectors in $[t,2t)$ and packing. Choose $\delta$ sufficiently small. There remain $\gg D^{2m}$ directions with shortest length between $\delta D$ and $D$, since each contributes only $O_\delta(1)$ vectors.
+
+Choose a fixed rational basis $b_1,\ldots,b_m$ of $F$. Multiplication by $b_i$ and by $Jb_i$ has rational matrices in our fixed coordinates. Clear all their denominators by a common integer. Applying these maps with denominators cleared to a shortest vector provides $m$ independent integral vectors of length $O(D)$ on the line and another $m$ on its perpendicular. Taking short integer combinations gives $\gg(N/D)^m$ points on each for $D\le cN$ with $c$ sufficiently small. Hence each scale contributes $\gg N^{2m}$ ordered pairs. Choose $D$ in a geometric sequence with integer ratio greater than $1/\delta$ to keep source lines disjoint. This proves the assertion for large $N$.
+
+\lab{Interpretation} The two growth rates are genuine. A generic small-kernel condition need not be estimated by following the heights of the kernels individually. The borderline case is governed by the scalar field and the action of perpendicularity on its projective line. The logarithmic lower bound for a fixed field does not itself control the shape or arithmetic complexity when the field or the basis varies. That is why Sections 7--17 use the density of paired planes.
+\clearpage
+\head{24\quad Distance counts in the exceptional fields}
+For a fixed basis as in Section 23, let $B_N$ be the whole box, $n=|B_N|$. Then
+\[
+                  D(B_N)\asymp \frac{n}{\sqrt{\log n}} .
+\]
+This includes the mixed-signature quartic example in Section 3. Here is the missing upper sieve of Remark 6 and a matching order lower bound. Neither uses the sharp arithmetic gap.
+
+After a fixed scaling take integral basis elements, not necessarily an integral basis of the maximal order. The relative norms of differences are integers of $F$ in a fixed integral basis box of sides $O(N^2)$ since every embedding of a difference is $O(N)$. At any inert prime $\pr$ of $F$ in $L$ they cannot have valuation one. For $q=\Nm\pr$ this forbids the fraction $1/q-1/q^2$ modulo $\pr^2$. Run the upper box sieve of Section 13 on this enclosing box over unramified rational primes up to $n^\xi$, omitting finitely many small primes. Now use $p^2$ in place of $p$ for the local modulus, decreasing $\xi$ by a factor two. The different prime ideals above $p$ impose independent conditions by CRT.
+
+For any fixed field $K$, the product $P_K(T)$ of Section 12 satisfies $P_K(T)\asymp_K\log T$ by the ideal asymptotic, bounding above as in that section and below by summing all reciprocal ideal norms through $T$. This also holds for $\Q$. The split base primes give two factors in $P_L$, the inert ones there cost a bounded factor because their norms are squared, and only finitely many ramify. Thus the product of $(1-1/q)^{-1}$ over inert primes of $F$ with $q\le T$ is comparable to $P_F(T)/\sqrt{P_L(T)}\asymp\sqrt{\log T}$. The quadratic corrections cost a bounded factor. This proves the upper bound.
+
+For the lower bound retain differences in the whole box about zero, testing one factor at every split base prime up to $n^\xi$ as in Section 12, outside finitely many rational primes including all index and ramification divisors. The box count gives $\gg n/\sqrt{\log n}$ survivors by the same products. Discard small embedding slabs and impose a sufficiently large constant bound on the valuation cost at the fixed omitted primes as in Sections 14--15. The remaining vectors of one norm have boundedly many prescriptions and ratios by Section 16's integer packing argument, since both denominator and conjugate bounds are now constant. This proves the lower bound.
+\clearpage
+\head{25\quad An elementary substitute for the first packing step}
+For readers interested only in Problem 7, the use of [Y] in Section 2 can be avoided. The following argument from [S] also works for the subfield count of Section 8. The two-derivative argument of Section 9 still uses [Y].
+
+Let $p$ be a polynomial vector in $f$ variables of bounded degree with values in $\R^b$. For its nonzero values take the projective points $p/\|p\|$ up to sign, with separation the smaller of the two signed Euclidean distances. Any $\delta$-separated list, $0<\delta\le1$, has size $O(\delta^{-f})$ with coefficient-independent constants. For integer $D$ put
+\[
+ H_D(\cos t)=\left(\frac{\sin(Dt/2)}{D\sin(t/2)}\right)^{2b+4},
+                 \qquad K(x)=H_D(x)+H_D(-x).
+\]
+The squared ratio is the squared magnitude of a normalized geometric sum and is polynomial of degree $D-1$ in $\cos t$. Thus $K$ is an even polynomial of degree $2h=O_b(D)$. For the unit vectors $u_i$ in the list form the matrix $K(\langle u_i,u_j\rangle)$. The diagonal is at least one. In each row, the shell of projective distances $[l\delta,(l+1)\delta)$ has $O_b((l+2)^b)$ entries by Euclidean packing about the two signs. Each off-diagonal entry there is $O_b((Dl\delta)^{-2b-4})$ for $l\ge1$. Hence $D=\lceil C_b/\delta\rceil$ gives strict diagonal dominance.
+
+Multiply each column $j$ by $\|p_j\|^{2h}$. Every row now evaluates a polynomial in the $f$ parameters of degree $O(D)$, so the rank is $O(D^f)$ by counting monomials. Since the matrix is invertible, this proves the bound.
+
+For Section 2 take the exterior product of the $m$ columns defining the plane. Its coordinates are polynomial of degree at most $m$. The projective distance of two unit exterior vectors dominates the largest principal sine, since the absolute inner product is the product of principal cosines. This gives the required packing. For a bounded family of rational-function projector coordinates as in the rescaled cell of Section 8, append a final coordinate one and clear the common denominator. The resulting projective distance is comparable to Euclidean distance on the bounded chart.
+\clearpage
+\head{26\quad Reading guide and references}
+Sections 1--3 stand alone for Problem 7, with an elementary option in Section 25. Sections 4--6 adapt the disjoint-subspace argument of [S] to independent generators. Sections 7--11 replace a two-real-place angular computation in [Q] by a simultaneous parametrization and differentiation argument. Sections 12--21 give the sieve and the extension to outliers including complex places of $F$. The one-sided sieve is inspired by Goel's method. No forward theorem from that manuscript is required.
+
+\lab{Checks for review} In Section 5 the doubled box for prefix differences is essential. In Section 8 the small projection norm is only a restriction between nearby planes. In Sections 9--10 the paired parametrization must stay in the locus of actual $F\otimes\R$-planes with actual $J$-images. The chart need not be injective. The lower bound on derivatives comes from a secant between distinct sampled planes. In Section 15 the local lattice is enlarged separately for each proper subfield. In Section 20 the small-prime test at an integral component above $p\mid Q$ is applied to targets alone. The finite examples accompanying this note do not verify the asymptotic estimates.
+
+\lab{External inputs}
+[Y] G.~Binyamini and D.~Novikov, \href{https://arxiv.org/pdf/2009.02082}{\emph{The Yomdin--Gromov algebraic lemma revisited}}, Section 1, Theorem 1 and the family formulation of Pila--Wilkie there. We use fixed complexity, derivative order two. Rational images with boundedly many variables and degrees are semialgebraic families by real quantifier elimination.
+
+[I] E.~Simpson Lee, \href{https://arxiv.org/pdf/2203.00389}{\emph{On the number of integral ideals in a number field}}, Theorem 1.2. Standard tools include Minkowski's second theorem, the unit theorem, finiteness of the class group, Hermite finiteness, local elementary divisors and rational Mertens estimates.
+
+[A] A.~Amit, \href{https://hexagonmath.org/pdf/2612.04304v3}{\emph{Arithmetic rigidity of planar sets with few distances}}, v3. Only the conditional application invokes this manuscript and its companion results.
+
+\lab{Campaign notes} [D] \emph{Displacement-16}. [Q] \emph{Controlling the quartic alternative}. [S] \emph{Fields from progressions of arbitrary rank}. [R] \emph{Residue dispersion and repeated displacements}. The question addressed here is Problem 7 and the subsequent discussion in A.~Amit and Claude, \emph{Any number of generators}, 28 December 2026.
+\end{document}
