@@ -34,6 +34,7 @@ Question (Alon, 28 December 2026): two regular m-gons on one circle, one turning
 | `speeds.py` -> `speeds.log` | counts, per family, the speeds of the segments of each length (with sense, and up to sense in the best frame found) (6 s) |
 | (note, Section 4.4) | Astra's Theorems B and C checked line by line; Lemma 10 (a both-orientations comparison has h = g∘σ_e), Lemma 11 (Szemerédi–Trotter: segments on rich mirror lines are few), and the residual step that Problem 1 needs |
 | `review/` | Astra's review of the 28–29 December versions (`astra-review.pdf`, source, its exact checker `verify_flexible.py` and output `checks.txt`, standard library only); the corrections it asked for are in the note |
+| `review/astra-two-orientations.*`, `verify_cycles.py`, `cycles.txt` | Astra's second note (29 Dec): a girth argument gives d ≥ N²/(12Cn³) for any selection of N segments with no short multiplicative relation among directions at each point; checked by Claude (note, end of Section 4.4) |
 | `turning.py` -> `turning.log` | lists the direct motions with at least 3 matches in small members and tests whether they turn (10 s) |
 
 All need `numpy`. The computations illustrate the note; no proof uses them.
