@@ -15,7 +15,7 @@
 \newcommand{\Qbar}{\overline{\mathbb Q}}\newcommand{\X}{\mathcal X}
 \DeclareMathOperator{\re}{Re}\DeclareMathOperator{\im}{Im}
 \title{How few distances can a flexible planar set have?}
-\author{Alon Amit and Claude}\date{28 December 2026 (working note)}
+\author{Alon Amit and Claude}\date{29 December 2026 (working note)}
 \begin{document}\maketitle
 
 \begin{abstract}
@@ -26,7 +26,9 @@ threshold is conjecturally $\frac12$: only the upper side is proved. This is the
 general. Every rigid set is algebraic up to similarity, every flexible set flexes through non-algebraic sets, and $\X(n,d)$ is finite exactly when all $n$-point sets with $d$ distances are algebraic (flexible sets can have algebraic members, such as two turning squares at an algebraic angle); so the threshold for rigidity is the threshold
 for algebraicity; on the manuscripts of Price and of Goel this gives $d\ge C\,n/\sqrt{\log n}$ for flexible sets, for every $C$ and large $n$. Unconditionally we prove
 a structure theorem: a flexible set with at most $c_0\,n/\log(2K)$ distances contains two congruent copies of a $K$-point set that turn against each other
-along the flex. In the examples below $\frac34$, computed for small members, turning congruences have at most 3 points.
+along the flex. In the examples below $\frac34$, computed for small members, turning congruences have at most 3 points. Symmetry is not forced: in a flexible set with $d\le c_0n$ distances,
+persistent rotations and reflections, in any $m$ fixed frames, explain at most $O(mn^3)$ of the at least $n^4/(16d)$ congruent pairs of segments, so flexes whose congruences are all persistent symmetries
+have $d\ge c\,n$, whatever their rank. Among the 897 classified one-parameter families these are exactly the 326 of rank 2.
 \end{abstract}
 
 \section{The question and the answer}
@@ -231,6 +233,67 @@ rotation that carries one polygon onto the other), but they have $\frac34n$ dist
 $\varepsilon$, would need turning congruences with $e^{c/\varepsilon}$ points. By the Guth--Katz bound, at most $C_{GK}n^3/k^2$ isometries have $k$ matches or more, so the sum in
 Theorem~\ref{thm:turn} must be spread over about $1/\varepsilon$ dyadic ranges of $|S|$: turning congruences of very many different sizes.
 
+\subsection{Persistent symmetries are rare}\label{sec:sym}
+
+One might hope that few distances force symmetry: that most of the many pairs of congruent segments of a flexible set are explained by a rotation or a
+reflection that persists along the flex. The opposite is true. Persistent symmetries, in any fixed number of frames, account for only $O(n^3)$ of the
+at least $n^4/(16d)$ pairs, so a flexible set with $d\le cn$ must have many congruences that are not persistent symmetries of any kind. Where the hope fails is therefore
+exactly where a proof of Problem~1 has to work.
+
+A \emph{frame} of the flex is a family of similarities $\varphi_t(z)=a(t)z+b(t)$, analytic in $t$ with $a\ne0$; in the frame the points are
+$q_j(t)=\varphi_t(p_j(t))$. Fix the open interval $J$ on which the pattern of $p(t)$ is constant. A \emph{comparison} is an ordered pair of ordered index pairs
+$((i,j),(i',j'))$ with $|p_j-p_i|=|p_{j'}-p_{i'}|$ on $J$. It is \emph{direct} if the multiplier
+$u=(p_{j'}-p_{i'})/(p_j-p_i)$ is constant on $J$ (this does not depend on the frame), and \emph{mirror in the frame} $\varphi$ if
+$\mu=(q_{j'}-q_{i'})/\overline{(q_j-q_i)}$ is constant on $J$. Direct comparisons are the pairs moved by a persistent rotation or translation; mirror comparisons
+in one frame are those moved by reflections that are fixed in that frame.
+
+\begin{theorem}\label{thm:sym}
+Let $c_0$ and $J_0=64C_1$ be as in Theorem~\ref{thm:turn}, and let $\varphi^1,\dots,\varphi^m$ be frames of a flex of an $n$-point set with $d\le c_0n$ distances.
+For all $t\in J$ outside a countable set, the number of comparisons that are neither direct nor mirror in any of $\varphi^1,\dots,\varphi^m$ is at least
+\[\frac{n^4}{16\,d}-(m+1)\,J_0\,n^3.\]
+\end{theorem}
+
+\begin{proof}
+Let $E$ be the field generated over $\Q$ by the constant values $u$ of the direct comparisons, the constant values $\mu$ of the comparisons that are mirror in one
+of the frames, and their complex conjugates. It is finitely generated, hence countable, so as in the proof of Theorem~\ref{thm:turn} the field
+$F_t=\Q(p_1(t),\dots,p_n(t))$ (with $p_1=0$, $p_2=1$) is not contained in $E$ for all but countably many $t$; fix such a $t$. Then \cite[Corollary 4.6, Lemma 4.7]{PA} give, as there,
+at least $n^2/4$ good segments of $P=p(t)$, hence at least $n^4/(16d)$ ordered pairs of good segments of equal length; at our $t$ these are comparisons. A similarity
+$z\mapsto az+b$ maps every affine $E$-line $\alpha+\beta E$ onto the affine $E$-line $a\alpha+b+a\beta E$, so the number of points of $P$ on an affine $E$-line, and
+hence goodness, is the same in every frame.
+
+If the comparison $((x,y),(x',y'))$ is direct, $y'\in x'+(y-x)E$, and if it is mirror in $\varphi=\varphi^k$, then $\varphi_t(y')\in\varphi_t(x')+\overline{(\varphi_t(y)-\varphi_t(x))}\,E$.
+In both cases $y'$ lies on an affine $E$-line through $x'$ that is determined by $x,y,x'$ and the kind of the comparison, and that line has at most $J_0$ points of
+$P$ because $(x',y')$ is good. So at most $J_0n^3$ comparisons among good segments are direct, and at most $J_0n^3$ are mirror in each frame.
+\end{proof}
+
+Theorem~\ref{thm:sym} needs neither the Guth--Katz bound on rich rotations nor a lower bound on the size of the motions: it uses only the
+structure of $E$-lines \cite[Section 4]{PA}, so its constants are those of the Szemer\'edi--Trotter theorem in $\C^2$. Call a flex \emph{$m$-reflective} if some $m$ frames make every comparison direct or
+mirror in one of them.
+
+\begin{corollary}\label{cor:refl}
+An $m$-reflective flexible set has $d\ge\min\bigl(c_0,\,1/(16(m+1)J_0)\bigr)\,n$ distances.
+\end{corollary}
+
+A linear flex $p_j=x_j+tw_j$ is 1-reflective in its own frame: if two differences $\alpha+t\beta$ and $\alpha'+t\beta'$ have the same length for all $t$, the
+real Gram matrices of $(\alpha,\beta)$ and $(\alpha',\beta')$ agree, so a fixed orthogonal map of $\R^2$ carries one to the other (if $\alpha,\beta$ are dependent over $\R$,
+both differences keep a fixed direction and $u=\pm1$ times a constant). So
+flexes of rank 2, which are the linear flexes \cite[Theorem 9]{R}, are 1-reflective, and the corollary gives them $d\ge cn$; this is weaker than the bound $n\le 4d-3$ of \cite{R}. The content of
+Corollary~\ref{cor:refl} is that it holds for every rank.
+
+\paragraph{The classified families.} We traced all $897$ one-parameter families of the Fixed Distances table (\gfile{flexible-threshold/symmetric.py}{symmetric.py},
+14 seconds, log in \gfile{flexible-threshold/symmetric.log}{symmetric.log}) and sorted their comparisons. A set of comparisons is mirror in one common frame exactly when
+their functions $\mu(t)/\mu(t_0)$ coincide, since a change of frame multiplies every $\mu$ by the same function $a/\bar a$; so the least $m$ for which a family is $m$-reflective
+is the number of distinct such functions. Numerically:
+\begin{itemize}
+\item the 1-reflective families are exactly the $326$ families of rank 2 (the rank computed separately, as the numerical rank of the sampled positions);
+\item the $571$ families of rank 3 to 6 need from 2 to 17 frames, and in some of them, all in $\X(6,6)$, more than $\frac45$ of the comparisons are neither direct nor
+mirror in the best single frame;
+\item every family with $n>\frac54d$, that is, in the cells $(6,4)$, $(7,5)$, $(8,5)$, $(8,6)$, $(9,5)$, $(9,6)$, is 1-reflective, and so are the 9-point family, two 9-gons, the three translating discs and
+the sliding point of Section~\ref{sec:examples} (checked for small members).
+\end{itemize}
+In the table, then, every one-parameter family with $n>\frac54 d$ is a linear flex whose congruences are all persistent symmetries in one frame, and these are covered by
+Corollary~\ref{cor:refl}. The sets the corollary misses have many genuinely moving congruences, and the table has them only when $n\le\frac54d$.
+
 \subsection{Special classes}
 
 The draft \cite{R} proves $n\le2d$, or a linear bound, for many classes of flexes: two rigid pieces in any relative motion
@@ -247,12 +310,16 @@ $g(d)\ge c'd\sqrt{\log d}$.\end{problem}
 \begin{problem} Show that turning congruences are expensive: if a persistent motion with $K$ matches turns, then $d\ge f(K)\,n$ with $f(K)\to\infty$, or at least that $\sum_{S\text{ turns}}|S|^2=O(n^3)$
 for flexes with $d\le c_0n$. With Theorem~\ref{thm:turn} this would solve Problem 1.\end{problem}
 
+\begin{problem}\label{prob:genuine} Bound the comparisons that are not persistent symmetries: show that a flex has at most $O(n^3)$ comparisons that are neither direct nor mirror in one of
+$O(1)$ frames, or that such comparisons cost distances. With Theorem~\ref{thm:sym} either would solve Problem 1. The smallest test cases are the families of rank 3 to 6 in $\X(6,6)$ that need
+13 or more frames.\end{problem}
+
 \begin{problem}[stability] Is a flexible set with $d\le(\frac12+\varepsilon)\,n$ a rigid set with few distances plus $o(n)$ points? If the largest rigid subset has at most $\beta n$
 points, how small can $d/n$ be? Three discs give $\frac23$ with $\beta=\frac13$; $k$ polygons on one circle give $1-\frac1{2k}$ with $\beta=\frac1k$.\end{problem}
 
 \section*{Provenance}
 The question is Alon Amit's. The examples of Section~\ref{sec:examples} come from \cite{R} (Proposition~\ref{prop:three} as stated, with its limit $\frac23$, is new here), Theorem~\ref{thm:alg} is
-\cite[Proposition 2.10]{QR} in pointwise form, and Theorem~\ref{thm:turn} is new; this note was written by Claude (Anthropic) on 28 December 2026 and has not been checked by
+\cite[Proposition 2.10]{QR} in pointwise form, and Theorems~\ref{thm:turn} and~\ref{thm:sym} are new (Theorem~\ref{thm:sym} was prompted by Alon Amit's question whether some symmetry is forced); this note was written by Claude (Anthropic) on 28 and 29 December 2026 and has not been checked by
 anyone else. The computations are in the folder \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/flexible-threshold}{\texttt{flexible-threshold/}}.
 
 \begin{thebibliography}{9}

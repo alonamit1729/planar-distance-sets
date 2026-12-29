@@ -1,0 +1,35 @@
+9 points, T + t iT: n = 9, d = 5, comparisons 117, direct 90, best mirror 27, other 0, frames 1
+two 9-gons: n = 18, d = 13, comparisons 936, direct 612, best mirror 324, other 0, frames 1
+three discs, R^2 = 7: n = 93, d = 73, comparisons 217929, direct 169896, best mirror 48033, other 0, frames 1
+three discs, R^2 = 13: n = 165, d = 128, comparisons 1329591, direct 1041447, best mirror 288144, other 0, frames 1
+disc + sliding point, R^2 = 7: n = 32, d = 30, comparisons 12017, direct 12003, best mirror 14, other 0, frames 1
+897 one-parameter families, 897 traced, 0 not traced
+cell   fams  reflective  comparisons  direct  best-mirror  other  max other/comparisons
+(5,4)    25        14         251      99         92      60   0.667
+(6,4)     4         4          95      61         34       0   0.000
+(6,5)    38        29         760     441        247      72   0.700
+(6,6)   754       207       11983    4112       4076    3795   0.818
+(7,5)     9         9         352     253         99       0   0.000
+(7,6)    51        47        1833    1246        533      54   0.743
+(8,5)     2         2         138     106         32       0   0.000
+(8,6)    12        12         824     572        252       0   0.000
+(9,5)     1         1         117      90         27       0   0.000
+(9,6)     1         1         108      90         18       0   0.000
+non-reflective families: 571 ; flex ranks: {3: 244, 4: 201, 5: 125, 6: 1} ; reflective flex ranks: {2: 326}
+frames needed (mirror groups) among non-direct comparisons, all families: {1: 326, 2: 28, 3: 168, 4: 29, 5: 107, 6: 15, 7: 93, 8: 9, 9: 70, 10: 4, 11: 28, 12: 3, 13: 13, 14: 1, 15: 2, 17: 1}
+min n/d over non-reflective families: 1.000 ; max n/d: 1.250
+   (6, 6, 9025, 5) comparisons 22 direct 0 mirror 4 other 18 (13 mirror groups)
+   (6, 6, 370, 5) comparisons 21 direct 0 mirror 4 other 17 (12 mirror groups)
+   (6, 6, 19591, 5) comparisons 21 direct 0 mirror 4 other 17 (12 mirror groups)
+   (6, 6, 18089, 5) comparisons 20 direct 0 mirror 4 other 16 (14 mirror groups)
+   (6, 6, 19940, 5) comparisons 20 direct 0 mirror 4 other 16 (13 mirror groups)
+   (6, 6, 4591, 5) comparisons 19 direct 0 mirror 4 other 15 (11 mirror groups)
+   (6, 6, 15249, 5) comparisons 14 direct 0 mirror 3 other 11 (9 mirror groups)
+   (6, 6, 17975, 5) comparisons 14 direct 0 mirror 3 other 11 (9 mirror groups)
+   (6, 6, 9620, 5) comparisons 18 direct 0 mirror 4 other 14 (11 mirror groups)
+   (6, 6, 12973, 5) comparisons 18 direct 0 mirror 4 other 14 (11 mirror groups)
+   (6, 6, 18720, 5) comparisons 18 direct 0 mirror 4 other 14 (11 mirror groups)
+   (6, 6, 18763, 5) comparisons 18 direct 0 mirror 4 other 14 (12 mirror groups)
+   (6, 6, 2072, 5) comparisons 17 direct 0 mirror 4 other 13 (11 mirror groups)
+   (6, 6, 2269, 5) comparisons 17 direct 0 mirror 4 other 13 (11 mirror groups)
+   (6, 6, 4481, 5) comparisons 17 direct 0 mirror 4 other 13 (8 mirror groups)
