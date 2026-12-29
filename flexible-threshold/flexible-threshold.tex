@@ -24,11 +24,11 @@ $3n/4$. We show that this is not the best a flexible set can do: a disc of the t
 has $(\frac12+o(1))\,n$ distances, three translating lattice discs have $(\frac23+o(1))\,n$, and already 9 points with 5 distances flex. So the
 threshold is conjecturally $\frac12$: only the upper side is proved. This is the asymptotic form of the conjecture $n\le2d$ for flexible sets of \cite{R}. We then record what is known in
 general. Every rigid set is algebraic up to similarity, every flexible set flexes through non-algebraic sets, and $\X(n,d)$ is finite exactly when all $n$-point sets with $d$ distances are algebraic (flexible sets can have algebraic members, such as two turning squares at an algebraic angle); so the threshold for rigidity is the threshold
-for algebraicity; on the manuscripts of Price and of Goel this gives $d\ge C\,n/\sqrt{\log n}$ for flexible sets, for every $C$ and large $n$. Unconditionally we prove
+for algebraicity. Under Price's Assertion A, flexible sets with $n$ large have $d>n/\sqrt{\log 2n}$; under Goel's Theorems 4.10 and 5.2, $d>C\,n/\sqrt{\log 2n}$ for every $C$ and $n\ge n_0(C)$. Unconditionally we prove
 a structure theorem: a flexible set with at most $c_0\,n/\log(2K)$ distances contains two congruent copies of a $K$-point set that turn against each other
-along the flex. In the examples below $\frac34$, computed for small members, turning congruences have at most 3 points. Symmetry is not forced: in a flexible set with $d\le c_0n$ distances,
-persistent rotations and reflections, in any $m$ fixed frames, explain at most $O(mn^3)$ of the at least $n^4/(16d)$ congruent pairs of segments, so flexes whose congruences are all persistent symmetries
-have $d\ge c\,n$, whatever their rank. Among the 897 classified one-parameter families these are exactly the 326 of rank 2.
+along the flex. In the examples below $\frac34$, computed for small members, turning congruences have at most 3 points. Symmetry is not forced: weighting each pair of congruent segments by the bodies the segments lie in,
+persistent rotations and reflections, in any $m$ fixed frames, carry weight at most $(m+1)nM$ out of at least $M^2/d$, where $M\ge n(n+3)/3$ when $d\le n/3$; so flexes whose congruences are all persistent symmetries
+in $m$ frames have $d\ge(n+3)/(3(m+1))$, whatever their rank. Among the 897 classified one-parameter families these are exactly the 326 of rank 2.
 \end{abstract}
 
 \section{The question and the answer}
@@ -90,7 +90,7 @@ triangles. Its ratio $5/9=0.556$ is below $\frac34$; the two turning squares hav
 \begin{proposition}\label{prop:three}
 Let $P_t=U_R+tT$, with real $t$. For all but finitely many $t$ it has $n=3|U_R|$ points and
 \[d(P_t)=\#\{|a|^2:\ 0\ne a\in\Delta\}+\#\bigl(\Delta/\text{conjugation}\bigr),\qquad \Delta=U_R-U_R .\]
-Consequently $d(P_t)=(\frac23+o(1))\,n$ as $R\to\infty$. The sets $P_t$ are pairwise non-similar for generic $t$, and their largest rigid subsets
+Consequently $d(P_t)=(\frac23+o(1))\,n$ as $R\to\infty$. For generic $t,s>0$ the sets $P_t$ and $P_s$ are not similar ($P_{-t}=-P_t$), and the largest subsets that keep their shape
 have $n/3$ points.
 \end{proposition}
 
@@ -101,9 +101,9 @@ $\Z[\omega]$, $|b|=1$, and the triple is $(|c|^2,\re c,1)$ with $c=a\bar b$; as 
 $\Delta$, and $(|c|^2,\re c)$ determines $c$ up to complex conjugation. This gives the formula. Since $U_{2R-2}\subseteq\Delta\subseteq U_{2R}$
 (round $c/2$ to the nearest lattice point, at distance at most $1/\sqrt3$), $|\Delta|=4|U_R|+O(R)$, and $\Delta/$conjugation has
 $|\Delta|/2+O(R)=\frac23n+O(R)$ elements. The norms $|a|^2$ are integers of the form $u^2-uv+v^2$ up to $4R^2$, of which there are $O(R^2/\sqrt{\log R})=o(n)$
-by Bernays's theorem \cite{Bernays}. The pairs $(x,v)$, $x\in U_R$, $v\in T$, do not lie on one complex line of $\C^2$, so the sets are not all similar
-\cite[Theorem 7]{R}; a subset is rigid along the family iff its pairs lie on one complex line \cite[Theorem 7]{R}, that is, iff it lies in one of the three
-translates of $U_R$.
+by Bernays's theorem \cite{Bernays}. A subset keeps its shape along the family iff its labels $(x,v)$ lie on one complex line of $\C^2$, that is, iff it lies in one layer
+$U_R+tv$ or on a graph $x=a+bv$ ($v\in T$), which has at most 3 points (an equilateral triangle, such as $x+tT$); so the largest such subsets are the layers. That $P_s$ and $P_t$
+are not similar for generic $s\ne t$ in $(0,\infty)$ is proved in \cite[Section 2]{AstraRev}: a similarity must map layers onto layers, and the distances of the layer centroids recover $t$.
 \end{proof}
 
 The convergence is slow, because the internal distances of the discs contribute about $0.7\,|U_R|/\sqrt{\log|U_R|}$
@@ -126,7 +126,7 @@ search; not exhaustive).
 
 \begin{proposition}[{\cite[Theorem 5(2)]{R}}]\label{prop:half}
 Let $Q_t=U_R\cup\{it\}$, with real $t$; the imaginary axis is a mirror line of $U_R$. For all but finitely many $t$, $Q_t$ has $n=|U_R|+1$ points and
-$d(U_R)+\#\{(|\re x|,\im x):x\in U_R\}=(\frac12+o(1))\,n$ distances, and the sets are pairwise non-similar.
+$d(U_R)+\#\{(|\re x|,\im x):x\in U_R\}=(\frac12+o(1))\,n$ distances, and for generic $s\ne t$ in $(0,\infty)$ the sets $Q_s$, $Q_t$ are not similar ($Q_{-t}=-Q_t$; \cite[Section 2]{AstraRev}).
 \end{proposition}
 
 \begin{proof}
@@ -135,8 +135,8 @@ $\frac12|U_R|+O(R)$ classes, and $d(U_R)=O(R^2/\sqrt{\log R})$ by Bernays's theo
 \end{proof}
 
 Again the convergence is slow: $d/n=0.774$, $0.734$, $0.708$ for $R^2=10^3,10^4,10^5$ (\gfile{flexible-threshold/counts.py}{counts.py}). By
-\cite[Theorem 1]{R} (the pinning lemma) a flexible set whose largest rigid subset is $B$ has $d\ge d(B)+|B|/2$; so a flexible set with $d$ close to $n/2$ needs
-a rigid subset with few distances and almost all the points, which is exactly what this example has. The arithmetic papers of this project reach the same
+\cite[Theorem 1]{R} (the pinning lemma) a flexible set with a largest body $B$ has $d\ge d(B)+|B|/2$; this bounds $|B|\le2d$ from above, and does not show that a
+flexible set with $d$ close to $n/2$ must have a body with almost all the points (Problem~4 asks whether it must). The arithmetic papers of this project reach the same
 number from the other side: a disc of $\Z[i]$ with one transcendental point added has $(\frac12+o(1))\,n$ distances and is not algebraic
 \cite[Remark 9.3]{PA}. By Theorem~\ref{thm:alg} below these are two views of one phenomenon.
 
@@ -176,7 +176,8 @@ Section~\ref{sec:examples} show $\psi(n)\le(\frac12+o(1))\,n$ from both sides. T
 \item If Assertion A of Price \cite{Price} holds, there is $n_0$ such that $\X(n,d)$ is finite whenever $n\ge n_0$ and $d\le n/\sqrt{\log 2n}$.
 \item If Theorems 4.10 and 5.2 of Goel \cite{Goel} hold, then for every $C$ there is $n_0(C)$ such that $\X(n,d)$ is finite whenever $n\ge n_0(C)$ and $d\le C\,n/\sqrt{\log 2n}$.
 \end{enumerate}
-So, on either manuscript, flexible sets have $d/(n/\sqrt{\log n})\to\infty$.
+So under Assertion A every flexible set with $n\ge n_0$ points has $d>n/\sqrt{\log 2n}$, and under Goel's theorems $d\sqrt{\log n}/n\to\infty$ for flexible sets. (The first
+statement alone does not give the divergence \cite{AstraRev}.)
 \end{corollary}
 
 \begin{proof}
@@ -231,54 +232,64 @@ were listed for small members (\gfile{flexible-threshold/turning.py}{turning.py}
 family none either, the three discs (93 points) have turning motions with exactly 3 matches, and the two $m$-gons have turning motions with $m$ matches (the
 rotation that carries one polygon onto the other), but they have $\frac34n$ distances. A counterexample to Conjecture~\ref{conj:half} with $d\le\varepsilon n$, for small
 $\varepsilon$, would need turning congruences with $e^{c/\varepsilon}$ points. By the Guth--Katz bound, at most $C_{GK}n^3/k^2$ isometries have $k$ matches or more, so the sum in
-Theorem~\ref{thm:turn} must be spread over about $1/\varepsilon$ dyadic ranges of $|S|$: turning congruences of very many different sizes.
+Theorem~\ref{thm:turn} must be spread over at least about $1/\varepsilon$ dyadic ranges of $|S|$: turning congruences of very many different sizes. The review \cite[Theorem B]{AstraRev} gives a weighted form with explicit dependence on the Guth--Katz constant
+alone: with the body weights of Section~\ref{sec:sym}, $\sum s_g(s_g-1)\ge M^2/d-nM-4C_{GK}n^3\lceil\log_2K\rceil$, the sum over direct turning motions with $s_g\ge K$ matches.
 
 \subsection{Persistent symmetries are rare}\label{sec:sym}
 
 One might hope that few distances force symmetry: that most of the many pairs of congruent segments of a flexible set are explained by a rotation or a
-reflection that persists along the flex. The opposite is true. Persistent symmetries, in any fixed number of frames, account for only $O(n^3)$ of the
-at least $n^4/(16d)$ pairs, so a flexible set with $d\le cn$ must have many congruences that are not persistent symmetries of any kind. Where the hope fails is therefore
-exactly where a proof of Problem~1 has to work.
+reflection that persists along the flex. The opposite is true, once the pairs are weighted by the bodies they lie in. Persistent symmetries, in any fixed number of frames,
+carry only $O(n^3)$ of the weight, against at least $n^4/(9d)$ in all, so a flexible set with $d\le cn$ must have many congruences that are not persistent symmetries of any kind.
+Where the hope fails is therefore exactly where a proof of Problem~1 has to work. (Without weights the statement is false: for a square grid $G$ of $N$ points, the flex
+$G\cup e^{it}G$ has $\gg n^3\sqrt{\log n}$ pairs explained by persistent rotations, inside each copy \cite{AstraRev}.)
 
 A \emph{frame} of the flex is a family of similarities $\varphi_t(z)=a(t)z+b(t)$, analytic in $t$ with $a\ne0$; in the frame the points are
-$q_j(t)=\varphi_t(p_j(t))$. Fix the open interval $J$ on which the pattern of $p(t)$ is constant. A \emph{comparison} is an ordered pair of ordered index pairs
+$q_j(t)=\varphi_t(p_j(t))$. Fix an open interval $J$ on which the pattern of $p(t)$ is constant. A \emph{comparison} is an ordered pair of ordered index pairs
 $((i,j),(i',j'))$ with $|p_j-p_i|=|p_{j'}-p_{i'}|$ on $J$. It is \emph{direct} if the multiplier
 $u=(p_{j'}-p_{i'})/(p_j-p_i)$ is constant on $J$ (this does not depend on the frame), and \emph{mirror in the frame} $\varphi$ if
 $\mu=(q_{j'}-q_{i'})/\overline{(q_j-q_i)}$ is constant on $J$. Direct comparisons are the pairs moved by a persistent rotation or translation; mirror comparisons
 in one frame are those moved by reflections that are fixed in that frame.
 
+\emph{Bodies and weights.} Translate so that $p_1=0$; the trajectories $p_j$ are then vectors of the finite-dimensional complex space $W$ of functions they span. A subset keeps its
+shape along the flex iff its differences have constant ratios, that is, iff its points lie on one complex affine line of $W$; the \emph{bodies} are the intersections of $P$
+with the lines spanned by its points. For an ordered segment $e$ let $b_e\ge2$ be the size of its body and put $w_e=1/(b_e-1)$, $M=\sum_ew_e$, and $M_c=\sum_{e\text{ of colour }c}w_e$.
+For each point the weights of the segments starting there and lying in one body add up to $1$, so $M$ is the number of incidences between $P$ and the lines it spans in $W$.
+By the pinning lemma \cite[Theorem 1]{R} every body has at most $2d$ points. A generic projection $W\to\C^2$ keeps all collinear and all non-collinear triples, so
+Langer's inequality in the form of de Zeeuw \cite[Theorem 1.1]{dZ} applies: if $d\le n/3$, no line has more than $\frac23n$ points and
+\[M\ \ge\ n(n+3)/3.\]
+
 \begin{theorem}\label{thm:sym}
-Let $c_0$ and $J_0=64C_1$ be as in Theorem~\ref{thm:turn}, and let $\varphi^1,\dots,\varphi^m$ be frames of a flex of an $n$-point set with $d\le c_0n$ distances.
-For all $t\in J$ outside a countable set, the number of comparisons that are neither direct nor mirror in any of $\varphi^1,\dots,\varphi^m$ is at least
-\[\frac{n^4}{16\,d}-(m+1)\,J_0\,n^3.\]
+Let $\varphi^1,\dots,\varphi^m$ be frames of a flex of an $n$-point set with $d$ distances. The comparisons $(e,e')$ that are neither direct nor mirror in any of
+$\varphi^1,\dots,\varphi^m$ have total weight
+\[\sum w_ew_{e'}\ \ge\ \frac{M^2}{d}-(m+1)\,n\,M .\]
 \end{theorem}
 
 \begin{proof}
-Let $E$ be the field generated over $\Q$ by the constant values $u$ of the direct comparisons, the constant values $\mu$ of the comparisons that are mirror in one
-of the frames, and their complex conjugates. It is finitely generated, hence countable, so as in the proof of Theorem~\ref{thm:turn} the field
-$F_t=\Q(p_1(t),\dots,p_n(t))$ (with $p_1=0$, $p_2=1$) is not contained in $E$ for all but countably many $t$; fix such a $t$. Then \cite[Corollary 4.6, Lemma 4.7]{PA} give, as there,
-at least $n^2/4$ good segments of $P=p(t)$, hence at least $n^4/(16d)$ ordered pairs of good segments of equal length; at our $t$ these are comparisons. A similarity
-$z\mapsto az+b$ maps every affine $E$-line $\alpha+\beta E$ onto the affine $E$-line $a\alpha+b+a\beta E$, so the number of points of $P$ on an affine $E$-line, and
-hence goodness, is the same in every frame.
-
-If the comparison $((x,y),(x',y'))$ is direct, $y'\in x'+(y-x)E$, and if it is mirror in $\varphi=\varphi^k$, then $\varphi_t(y')\in\varphi_t(x')+\overline{(\varphi_t(y)-\varphi_t(x))}\,E$.
-In both cases $y'$ lies on an affine $E$-line through $x'$ that is determined by $x,y,x'$ and the kind of the comparison, and that line has at most $J_0$ points of
-$P$ because $(x',y')$ is good. So at most $J_0n^3$ comparisons among good segments are direct, and at most $J_0n^3$ are mirror in each frame.
+All comparisons together weigh $\sum_cM_c^2\ge M^2/d$ by the Cauchy--Schwarz inequality. Fix $e=(x,y)$ and the starting point $x'$ of $e'=(x',y')$. If the comparison
+is direct, $p_{y'}-p_{x'}=u\,(p_y-p_x)$ with a constant $u$, so $p_{y'}$ lies on the line $p_{x'}+\C(p_y-p_x)$; all such $y'$ lie in one body with $x'$, and their weights
+$w_{e'}$ add up to at most $1$. If it is mirror in $\varphi$, then $p_{y'}-p_{x'}=\mu\,\overline{a(p_y-p_x)}/a$, again a constant times a function fixed by $e$, and the same
+holds. So each kind costs at most $\sum_ew_e\cdot n=nM$.
 \end{proof}
 
-Theorem~\ref{thm:sym} needs neither the Guth--Katz bound on rich rotations nor a lower bound on the size of the motions: it uses only the
-structure of $E$-lines \cite[Section 4]{PA}, so its constants are those of the Szemer\'edi--Trotter theorem in $\C^2$. Call a flex \emph{$m$-reflective} if some $m$ frames make every comparison direct or
-mirror in one of them.
+Call a flex \emph{$m$-reflective} if some $m\ge1$ frames make every comparison direct or mirror in one of them.
 
 \begin{corollary}\label{cor:refl}
-An $m$-reflective flexible set has $d\ge\min\bigl(c_0,\,1/(16(m+1)J_0)\bigr)\,n$ distances.
+An $m$-reflective flexible set with $n\ge3$ points has $d\ge(n+3)/(3(m+1))$ distances.
 \end{corollary}
+
+\begin{proof}
+If $d\le n/3$, Theorem~\ref{thm:sym} gives $M^2/d\le(m+1)nM$, so $d\ge M/((m+1)n)\ge(n+3)/(3(m+1))$; otherwise $d>n/3\ge(n+3)/(3(m+1))$.
+\end{proof}
 
 A linear flex $p_j=x_j+tw_j$ is 1-reflective in its own frame: if two differences $\alpha+t\beta$ and $\alpha'+t\beta'$ have the same length for all $t$, the
 real Gram matrices of $(\alpha,\beta)$ and $(\alpha',\beta')$ agree, so a fixed orthogonal map of $\R^2$ carries one to the other (if $\alpha,\beta$ are dependent over $\R$,
 both differences keep a fixed direction and $u=\pm1$ times a constant). So
-flexes of rank 2, which are the linear flexes \cite[Theorem 9]{R}, are 1-reflective, and the corollary gives them $d\ge cn$; this is weaker than the bound $n\le 4d-3$ of \cite{R}. The content of
+flexes of rank 2, which are the linear flexes \cite[Theorem 9]{R}, are 1-reflective, and the corollary gives them $d\ge(n+3)/6$; this is weaker than the bound $n\le 4d-3$ of \cite{R}. The content of
 Corollary~\ref{cor:refl} is that it holds for every rank.
+
+The first version of this section (29 December, morning) counted comparisons without weights, among the good segments of \cite[Section 4]{PA}, and had inexplicit constants;
+the weights, Langer's inequality and the explicit bounds are from the review \cite{AstraRev}. Its abstract also said that persistent symmetries explain only $O(n^3)$ pairs in all,
+which the grid example above refutes; that version's theorem (a lower bound for the unexplained pairs among good segments) was correct.
 
 \paragraph{The classified families.} We traced all $897$ one-parameter families of the Fixed Distances table (\gfile{flexible-threshold/symmetric.py}{symmetric.py},
 14 seconds, log in \gfile{flexible-threshold/symmetric.log}{symmetric.log}) and sorted their comparisons. A set of comparisons is mirror in one common frame exactly when
@@ -301,14 +312,14 @@ $\mu'/\mu=i(\omega_e+\omega_{e'}+2\psi)$, so it is mirror there iff $\omega_e+\p
 functions $|\omega_e+\psi|$, $e$ of colour $c$: the number of different speeds, up to sense, at which the segments of length $c$ turn in that frame.
 
 \begin{corollary}\label{cor:speeds}
-For a flex of an $n$-point set with $d\le c_0n$ distances and every frame, $\sum_c k_c(\psi)\ge n/(32J_0)$. So if, in some frame, the segments of each length turn at
-no more than $A$ speeds on average ($\sum_ck_c(\psi)\le Ad$), then $d\ge\min\bigl(c_0,1/(32J_0A)\bigr)\,n$.
+For a flex and every frame, $\sum_c k_c(\psi)\ge M/(2n)$, which is at least $(n+3)/6$ if $d\le n/3$. So if, in some frame, the segments of each length turn at
+no more than $A$ speeds on average ($\sum_ck_c(\psi)\le Ad$), then $d\ge\min\bigl(n/3,\,(n+3)/(6A)\bigr)$.
 \end{corollary}
 
 \begin{proof}
-Restrict each colour class $c$ to its good segments $c_g$ (at a $t$ as in Theorem~\ref{thm:sym} with $m=1$). Two segments of $c_g$ with the same speed $|\omega+\psi|$
-form a symmetric comparison, so by the Cauchy--Schwarz inequality, twice, there are at least $\sum_c|c_g|^2/k_c(\psi)\ge(\sum_c|c_g|)^2/\sum_ck_c(\psi)\ge n^4/(16\sum_ck_c(\psi))$
-symmetric comparisons, and Theorem~\ref{thm:sym} bounds them by $2J_0n^3$.
+Two segments of colour $c$ with the same speed $|\omega+\psi|$ (as functions; $|f|=|g|$ forces $f=\pm g$ for analytic $f,g$)
+form a comparison that is direct or mirror in the frame. By the Cauchy--Schwarz inequality, twice, these comparisons weigh at least $\sum_cM_c^2/k_c(\psi)\ge M^2/\sum_ck_c(\psi)$,
+and Theorem~\ref{thm:sym} with $m=1$ bounds them by $2nM$.
 \end{proof}
 
 Corollary~\ref{cor:refl} with $m=1$ is the case $A=1$. In the classified families the best frame found gives $\sum_ck_c(\psi)=d$ exactly for the 326 families of rank 2
@@ -316,13 +327,18 @@ Corollary~\ref{cor:refl} with $m=1$ is the case $A=1$. In the classified familie
 \gfile{flexible-threshold/speeds.log}{speeds.log}); counted with their sense, $\omega_e$ rather than $|\omega_e+\psi|$, which needs no frame, the speeds number at most $\frac72d$.
 
 \paragraph{Where the general case is stuck.} Every comparison comes from a rigid motion of the plane, direct or opposite, that maps two points of $P$ into $P$.
-The Guth--Katz bound counts such motions by richness and gives, for all comparisons together, $O(n^3\log n)$, with lattices showing that the logarithm is needed.
-Compared with the $n^4/(16d)$ comparisons that $d$ distances force, it gives only $d\ge cn/\log n$. Theorem~\ref{thm:sym} removes the logarithm for the motions that
-persist with a constant angle, or a constant mirror in a fixed frame, because their multipliers lie in a fixed countable field and the $E$-line structure applies. For the other
-motions the multipliers move with $t$, the field changes, and nothing replaces that structure. So what Problems 1--3 need is a \emph{log-free Guth--Katz bound for
-moving motions}: the comparisons of a flex that come from motions whose angle changes along it, in every frame, number $O(n^3)$. The extremal examples for the
-logarithm, lattice discs, are rigid, and their rich rotations come from the units and the arithmetic of a fixed imaginary quadratic field; a turning motion
-has a transcendental multiplier at a generic time. This suggests the bound is true, but we have no proof.
+The Guth--Katz bound counts such motions by richness and gives, for all comparisons together, $O(n^3\log n)$, with lattices showing that the logarithm is needed;
+against the $n^4/(16d)$ comparisons that $d$ distances force, it gives only $d\ge cn/\log n$. Theorem~\ref{thm:sym} removes the logarithm for the motions that
+persist with a constant angle, or a constant mirror in a fixed frame, because their targets from a fixed source lie on one line of $W$. For the other motions nothing
+replaces that structure. The review \cite{AstraRev} sharpens what is missing. Weighting by bodies, a motion whose matched source lies in a body costs only $O(s)$ instead of
+$s^2$; so, with $C$ the Guth--Katz constant, if the segments $e$ for which some equal-length target admits, from $e$, matched sources of defect at least $K$ (at least
+$K$ points outside every body) in \emph{both} orientations at once are left out, the remaining weight $M_F$ satisfies
+$d\ge M_F^2/(8Cn^3(\lceil\log_2K\rceil+3))$ \cite[Theorem C]{AstraRev}. So Problem~1 would follow from: for absolute $K$ and $\eta>0$, the segments with two such simultaneous
+large sources, one direct and one opposite, have weight at most $(1-\eta)M$, up to boundedly many exceptional multiplier classes. The review gives tests that exclude
+such pairs of sources from the trajectories alone (collision blocks, counting admissible pole divisors, quadratic relations in $\operatorname{Sym}^2W$), each
+giving a linear bound for classes of flexes of unbounded rank, but no estimate for all flexes. The extremal examples for the logarithm, lattice discs, are rigid, and
+their rich rotations come from the arithmetic of a fixed imaginary quadratic field, while a turning motion has a transcendental multiplier at a generic time; this
+suggests the missing estimate is true, but neither we nor the review have a proof.
 
 \subsection{Special classes}
 
@@ -337,12 +353,13 @@ $n\le Cd$, with any constant, for flexes of unbounded rank with large blocks; se
 similar to a set of algebraic points. It would give the finiteness of $\X(g(d),d)$ for all large $d$ without the manuscripts of Price and Goel, since
 $g(d)\ge c'd\sqrt{\log d}$.\end{problem}
 
-\begin{problem} Show that turning congruences are expensive: if a persistent motion with $K$ matches turns, then $d\ge f(K)\,n$ with $f(K)\to\infty$, or at least that $\sum_{S\text{ turns}}|S|^2=O(n^3)$
-for flexes with $d\le c_0n$. With Theorem~\ref{thm:turn} this would solve Problem 1.\end{problem}
+\begin{problem} Show that turning congruences are expensive: $\sum_{S\text{ turns}}|S|^2=O(n^3)$
+for flexes with $d\le c_0n$. (Both qualifications are needed: two turning $m$-gons have a turning motion with $m$ matches and $d<\frac34n$, and $G\cup e^{it}G$, $G$ a square grid, has
+$\sum_{S\text{ turns}}|S|^2\gg n^3\sqrt{\log n}$ with $d\ge n/2$ \cite[Section 10]{AstraRev}.) With Theorem~\ref{thm:turn} this would solve Problem 1.\end{problem}
 
-\begin{problem}\label{prob:genuine} Bound the comparisons that are not persistent symmetries: show that a flex has at most $O(n^3)$ comparisons that are neither direct nor mirror in one of
-$O(1)$ frames (a log-free Guth--Katz bound for moving motions), or that such comparisons cost distances, or that in some frame the segments of each length turn at $O(1)$ speeds on average
-(Corollary~\ref{cor:speeds}). With Theorem~\ref{thm:sym} either would solve Problem 1. The smallest test cases are the families of rank 3 to 6 in $\X(6,6)$ that need
+\begin{problem}\label{prob:genuine} Bound the comparisons that are not persistent symmetries: show that in a flex with $d\le c_0n$ the comparisons that are neither direct nor mirror in one of
+$O(1)$ frames weigh $O(n^3)$ (a log-free Guth--Katz bound for moving motions), or the weaker statement after Theorem C of \cite{AstraRev} described above, or that in some frame the segments of each length turn at $O(1)$ speeds on average
+(Corollary~\ref{cor:speeds}). With Theorem~\ref{thm:sym} or \cite[Theorem C]{AstraRev} each would solve Problem 1. The smallest test cases are the families of rank 3 to 6 in $\X(6,6)$ that need
 13 or more frames.\end{problem}
 
 \begin{problem}[stability] Is a flexible set with $d\le(\frac12+\varepsilon)\,n$ a rigid set with few distances plus $o(n)$ points? If the largest rigid subset has at most $\beta n$
@@ -350,8 +367,9 @@ points, how small can $d/n$ be? Three discs give $\frac23$ with $\beta=\frac13$;
 
 \section*{Provenance}
 The question is Alon Amit's. The examples of Section~\ref{sec:examples} come from \cite{R} (Proposition~\ref{prop:three} as stated, with its limit $\frac23$, is new here), Theorem~\ref{thm:alg} is
-\cite[Proposition 2.10]{QR} in pointwise form, and Theorems~\ref{thm:turn} and~\ref{thm:sym} are new (Theorem~\ref{thm:sym} was prompted by Alon Amit's question whether some symmetry is forced); this note was written by Claude (Anthropic) on 28 and 29 December 2026 and has not been checked by
-anyone else. The computations are in the folder \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/flexible-threshold}{\texttt{flexible-threshold/}}.
+\cite[Proposition 2.10]{QR} in pointwise form, and Theorems~\ref{thm:turn} and~\ref{thm:sym} are new (Theorem~\ref{thm:sym} in the weighted form of the review \cite{AstraRev}) (Theorem~\ref{thm:sym} was prompted by Alon Amit's question whether some symmetry is forced); this note was written by Claude (Anthropic) on 28 and 29 December 2026. The version of 29 December (commits 18b7744 and 19ee73e) was reviewed by Astra (GPT-6.3) \cite{AstraRev}, which
+found Theorem~\ref{thm:turn} and the counts of Section~\ref{sec:examples} correct, and asked for the corrections made here (rigid subsets of the three discs, the parameter
+range, the pinning remark, the conditional statements, the unweighted claim in the abstract); its own Theorems B and C and its tests are quoted, read but not checked line by line. The computations are in the folder \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/flexible-threshold}{\texttt{flexible-threshold/}}.
 
 \begin{thebibliography}{9}
 \bibitem{R} A.~Amit and Claude, \emph{Rigidity of point sets with few distances}, working draft v0.37, 14 December 2026,
@@ -360,12 +378,15 @@ anyone else. The computations are in the folder \href{https://github.com/alonami
 \gfile{arithmetic-rigidity/paper/price-algebraicity.pdf}{arithmetic-rigidity/paper/price-algebraicity.pdf}. Numbering as in that PDF.
 \bibitem{QR} A.~Amit and Claude, \emph{Toward quadratic arithmetic rigidity of extremal planar distance sets}, 19 December 2026,
 \gfile{arithmetic-rigidity/paper/quadratic-rigidity.pdf}{arithmetic-rigidity/paper/quadratic-rigidity.pdf}.
+\bibitem{AstraRev} Astra (GPT-6.3), \emph{Turning congruences and flexible planar distance sets: independent review of ``How few distances can a flexible planar set have?''},
+28--29 December 2026, \gfile{flexible-threshold/review/astra-review.pdf}{flexible-threshold/review/astra-review.pdf}.
 \bibitem{Bernays} P.~Bernays, \emph{\"Uber die Darstellung von positiven, ganzen Zahlen durch die primitiven, bin\"aren quadratischen Formen einer nicht-quadratischen Diskriminante}, Dissertation, G\"ottingen, 1912.
 \bibitem{BCR} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real Algebraic Geometry}, Springer, 1998.
 \bibitem{Goel} D.~Goel, \emph{Planar sets with few distinct distances have number-field structure, rich lines and sharp line covers}, \href{https://hexagonmath.org/2612.04101}{Hexagon 2612.04101}, December 2026. Unrefereed.
 \bibitem{GK} L.~Guth and N.~H.~Katz, \emph{On the Erd\H{o}s distinct distances problem in the plane}, Ann.\ of Math.\ 181 (2015), 155--190.
 \bibitem{Price} L.~Price (GPT-6.3 Astra), \emph{A proof of the planar Erd\H{o}s distinct distances conjecture}, \href{https://hexagonmath.org/2612.03581}{Hexagon 2612.03581}, December 2026. Unrefereed.
 \bibitem{Toth} C.~D.~T\'oth, \emph{The Szemer\'edi--Trotter theorem in the complex plane}, Combinatorica 35 (2015), 95--126.
+\bibitem{dZ} F.~de Zeeuw, \emph{Spanned lines and Langer's inequality}, \href{https://arxiv.org/abs/1802.08015}{arXiv:1802.08015}, 2018 (Theorem 1.1 is Langer's Proposition 11.3.1).
 \bibitem{Zahl} J.~Zahl, \emph{A Szemer\'edi--Trotter type theorem in $\R^4$}, Discrete Comput.\ Geom.\ 54 (2015), 513--572.
 \end{thebibliography}
 \end{document}
