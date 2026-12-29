@@ -1,0 +1,157 @@
+\phead{A}{1}{The counting problem}
+We use rational vector spaces throughout. A lattice $\Lambda$ of rank $r$ in Euclidean space gives the rational space $\Lambda_\Q$ of its rational combinations. Span and intersection of rational subspaces agree with taking real spans in the parameter space and then rational points. The map $P:\Lambda_\Q\to W$ is a surjective rational linear map. In the main application $W$ is a rational subspace of the physical plane. In particular physical linear dependence over $\R$ and rational dependence are different conditions.
+
+Assume the unit ball contains $r$ independent lattice vectors. Write $V_\Lambda=1/\det\Lambda$ and usually abbreviate it to $V$. Suppose every nonzero lattice vector in $\ker P$ has length $\ge c>0$. All constants below may depend on $r,c$ and on any specified fixed changes of radius. Write $B$ for the unit ball. For any family of rational subspaces $D_i\subset W$ with pairwise zero intersection let
+\[
+        w_i=\#\{u\in B\cap\Lambda:0\ne Pu\in D_i\}.
+\]
+Only finite families are needed. For a nonnegative list with decreasing rearrangement $a_j^*$ write
+\[
+ \weak(a)=\sup_{j\ge1}\sqrt j\,a_j^*,\qquad
+ \strong(a)=\sum_{j\ge1}a_j^*/\sqrt j.
+\]
+A strong bound implies the weak bound. Pairing two lists in any order costs at most $\strong(a)\weak(b)$ by rearrangement. The strong functional is subadditive as the maximum over permutations of linear functionals. A bounded number of weak bounds combine by a union bound. An exceptional list of bounded cardinality is always specified separately.
+
+\lab{Weak lemma} Apart from a bounded number of indices,
+$\weak(w)\ll\sqrt V$.
+
+\lab{Physical problem} When $D_\ell=W\cap\ell$ for real lines through zero, we need to pair $\ell$ with its perpendicular. Two weak bounds alone lose a logarithm. We will get the strong bound outside structured families of directions, and analyze those families separately.
+\phead{A}{2}{Lattice conventions and projections}
+Here are details of the uniform estimates used below. With successive minima $\lambda_1\le\cdots\le\lambda_r\le1$ choose independent vectors $b_i$ attaining them in order. Their determinant is comparable to $\prod\lambda_i\asymp1/V$ by Minkowski's second theorem. Their lattice has bounded index. The matrix with columns $b_i/\lambda_i$ has bounded inverse in orthonormal coordinates by its determinant. Thus in $b_i$ coordinates lattice points have bounded common denominator and a vector of length $s$ has coordinates $O(s/\lambda_i)$. These arguments apply in any lattice section, using its own minima. In particular a section spanned by points of a fixed ball has count comparable to reciprocal covolume there, by the coordinate estimate and small integer combinations of the minimum vectors. Without the spanning condition use $\prod(1+O(s/\lambda_i))$ for an upper bound.
+
+If $U$ is rational, put $D(U)=\det(\Lambda\cap U)$ in its real span, with $D(0)=1$. Orthogonal projection $\pi$ off $U$ gives a lattice of determinant $\det\Lambda/D(U)$, by extending a basis of the saturated section. For another rational space $A$,
+\[
+   \det\big(\pi(\Lambda\cap A)\big)\le D(A)/D(A\cap U).              \tag{A.2}\label{eq:A2}
+\]
+Indeed in the volume calculation first remove $A\cap U$ orthogonally inside $A$. The further orthogonal projection can only decrease the remaining volume. In particular if $A$ is spanned by unit vectors or shorter, then the full projected lattice in $\pi A$ has at least $\gg D(A\cap U)/D(A)$ points in its unit ball. If $\pi A\ne0$ and the projected kernel has minimum bounded below, this many up to constants have nonzero image under the descended map, provided $\pi A$ is spanned by projected lifts with nonzero images. This follows by subtracting a bounded count, and using at least one such lift if the count is bounded.
+
+All these assertions hold with a bounded change of scale. A lattice of rank zero, when encountered, has unit covolume and no nonzero images.
+\phead{A}{3}{Projecting relations at the right cost}
+In a lattice problem of rank $k$ with kernel $K$ of dimension $h>0$, form its flag $K_i$ spanned by the first $i$ independent minimum vectors of $\Lambda\cap K$. Their lengths $\beta_l$ are nondecreasing. Projection off $K_i$ leaves kernel minimum $\gg c$, by the bounded inverse estimate of Section~\hyperlink{secA2}{A.2} in the kernel lattice. Indeed the coordinates in the remaining normalized columns have Euclidean norm $\gg\beta_{i+1}$ for a vector not in $K_i$, even after adding arbitrary real combinations of the first columns.
+
+Let $A$ be a space spanned by the short lifts of one direction, with $\dim(A\cap K)\ge h/2$. Put $q_i=\dim(A\cap K_i)$, and take the first $i>0$ with $q_i\ge i/2$. Then
+\[
+       D(A\cap K_i)\gg\prod_{l\le i}\beta_l^{q_l-q_{l-1}}
+                             \gg\sqrt{D(K_i)}.                    \tag{A.3}\label{eq:A3}
+\]
+For the first inequality use the nonzero coordinate minor on the jump positions of the flag. Its absolute value before length scaling is bounded below because the minimum vectors generate a sublattice of bounded index in the kernel lattice. For the second, the excesses $q_l-q_{l-1}-1/2$ have nonnegative sums on every suffix through $i$, by first crossing. Sum against nondecreasing $\log(\beta_l/\min(c,1))$ and use $D(K_i)\asymp\prod_{l\le i}\beta_l$.
+
+Writing $w'$ for the weight after this projection, \eqref{eq:A2} and \eqref{eq:A3} yield
+\[
+              w\ll w'/\sqrt{D(K_i)},\qquad V'=V D(K_i).            \tag{A.4}\label{eq:A4}
+\]
+Here $A$ is the span of all contributing lifts at the radius in use. The projections still span the ambient projected space at that radius when the original ball spans. The choices of $i$ form a bounded list independent of the number of directions. Thus either normalized estimate transfers from lower rank. This step avoids summing over all possible rational relations in individual directions.
+\phead{A}{4}{Prefixes and the last large span}
+We prove the weak lemma by induction and simultaneously prepare the stronger physical statement. The induction starts at rank zero. We may assume that no nonzero kernel vector has length $\le2$. Otherwise project off the shortest kernel vector. It has length between $c$ and $2$, so the new volume is comparable, the new kernel minimum is bounded below, and fibres in the original ball are bounded. Nonzero images are unchanged. The same operation works in the physical induction below.
+
+For each prefix $E_k=\langle b_1,\ldots,b_k\rangle_\Q$ put $W_k=P E_k$ and $N_l=1/\lambda_l$. Let $j_k$ be the dimension of the span of the lifts of $D_i$ in $E_k$ of length $\le2$ with nonzero image. Suppress $i$ in this notation and put $j_0=0$. Discard at most one index per prefix for which
+\[
+                     \dim(D_i\cap W_k)>\tfrac12\dim W_k .
+\]
+This uses pairwise zero intersection. The jumps of $j_k$ need not be of size one.
+
+If some $j_k\ge k/2$ with $k>0$, take the largest such $k$. For this fixed class of indices we have
+\[
+             w_i \ll \Big(\prod_{l>k}N_l\Big)^{1/2} w_{i,k},         \tag{A.5}\label{eq:A5}
+\]
+where $w_{i,k}$ counts the prefix lifts at radius two. To count suffix choices, fix coordinates from the last downwards. Branching at $l$ requires a difference supported on $E_l$ with nonzero last coordinate, of length $\le2$. Its image cannot vanish. Thus branching requires $j_l>j_{l-1}$ and then costs $O(N_l)$. Through each $k+t$ there are at most $j_{k+t}-j_k\le t/2$ such positions. Monotonicity of the $N_l$ gives the square root bound. Within a fixed suffix subtract one representative, using $1+w_{i,k}\le2w_{i,k}$.
+
+For $k<r$ apply the weak lemma in $E_k$ at radius two, with volume comparable to $\prod_{l\le k}N_l$. For $k=r$ and nonzero kernel use \eqref{eq:A4} at radius two since $j_r-\dim(D_i\cap W)\ge\dim K/2$.
+\phead{A}{5}{The strict case and the weak lemma}
+For weights still under consideration let $s$ be the shortest length of a contributing lift. Group by $1/(2t)<s\le1/t$ with $t=1,2,4,\ldots$. Put $k=\#\{l:N_l\ge t\}$. A shortest lift lies in $E_k$ by the definition of the next minimum. There are at most
+\[
+                           O\Big(t^{-k}\prod_{l\le k} N_l\Big)        \tag{A.6}\label{eq:A6}
+\]
+directions in this group by the lattice count, since each nonzero image specifies at most one direction. Fixing the suffix, the points are separated by $s$ and their differences span at most $j_k$ dimensions. The branching argument gives
+\[
+                   w_i\ll t^{j_k}\prod_{l>k}N_l^{j_l-j_{l-1}}.
+\]
+On dividing this by $(t^k\prod_{l>k}N_l)^{1/2}$ the ratio is bounded up to constants by
+\[
+             \prod_{l=1}^r (u_l/u_{l+1})^{j_l-l/2},
+      \qquad u_l=\min(t,N_l),\quad u_{r+1}=1.                     \tag{A.7}\label{eq:A7}
+\]
+If all $j_l<l/2$, \eqref{eq:A7} is $\le t^{-1/2}$, since $k\ge1$. Multiplying the weight bound by twice the square root of \eqref{eq:A6} and summing the geometric series gives $\strong(w)\ll\sqrt V$.
+
+The only remaining weak case in Section~\hyperlink{secA4}{A.4} is $k=r$ with zero kernel there. Discarding the exceptional indices already specified ensures $j_l\le l/2$ for every prefix by injectivity. Now \eqref{eq:A7} is $\le1$. For a weight threshold $u$, take the smallest dyadic $t$ for which the upper bound $C(\prod_l\min(t,N_l))^{1/2}$ reaches $u$. All counted directions then have a lift of length $\le1/t$, giving $O(V/u^2)$ by \eqref{eq:A6}. If no such group exists there is nothing to count. This proves the weak lemma.
+\phead{A}{6}{Families of directions from scalar fields}
+From now on take physical lines. Call a family of lines a family for $W_0$ if in some real linear coordinates
+\[
+       0\ne W_0=A\times A\subseteq W,\qquad
+       F=\{s\in\R:sA\subset A\},
+\]
+and the lines have slopes in $F\cup\{\infty\}$. Here $A$ is a finite-dimensional rational space in $\R$. The scalars form a field since multiplication by a nonzero member is an automorphism of $A$. Its degree $f$ divides $a=\dim_\Q A$. The family will be called full when $f=a$, in which case $A$ is a scalar multiple of $F$.
+
+Two facts will be useful.
+\begin{enumerate}
+\item Modulo $W_0$ the images of the different line spaces $W\cap\ell$ have pairwise zero intersection. Indeed if $(x,sx)-(y,ty)\in A^2$ for distinct $s,t\in F$, then $(s-t)x\in A$, giving $x,y\in A$. The vertical case follows from the first coordinate.
+\item If three different lines of the family have perpendiculars with slopes in $F\cup\{\infty\}$, perpendicularity permutes the entire set of such slopes. In these coordinates let $G$ be the positive definite Gram matrix. The perpendicular map is projectively $JG$, where $J$ is the standard quarter turn. A projectivity is determined by the images of three distinct points and one taking three $F$-points to three $F$-points is defined over $F$, by mapping the triples to $0,1,\infty$. Hence $G$ is proportional to a matrix over $F$.
+\end{enumerate}
+
+\lab{Strong lemma} After omitting boundedly many lines, the weights split into a list with $\strong(w)\ll\sqrt V$ and boundedly many families as above, each with \emph{all} its contributing unit-ball images in $W_0$. Every family must be full, even for proper $W_0$. The families can be subfamilies of the indicated slope sets. No uniform bound on the heights of their fields is claimed.
+\phead{A}{7}{Controlling the images outside a subspace}
+Suppose a family for $W_0\subsetneq W$ has for each of its lines at least one nonzero image in $W_0$ of length-$\le2$ lifts. We claim that its lines also having some contributing unit-ball image outside $W_0$ satisfy the strong bound, up to bounded exceptions.
+
+Let $L$ be the rational span of all lifts of length $\le2$ mapping into $W_0$, $V_0=1/D(L)$. Let $a_\ell$ count nonzero images with multiplicity on $\ell$ from those lifts. By the weak lemma on $L$, $a_j^*\ll\sqrt{V_0/j}$ outside bounded exceptions. After projection off $L$, use the induced map into $W/W_0$ and the subspaces in Section~\hyperlink{secA6}{A.6}. We count \emph{distinct quotient images}, since the projected kernel can have short vectors.
+
+More precisely, let $c_\ell$ count distinct nonzero quotient images arising from the original contributing lifts on $\ell$. Then
+\[
+                          c_j^*\ll\sqrt{V/(V_0 j)}                 \tag{A.8}\label{eq:A8}
+\]
+apart from bounded exceptions. The projected lattice has volume parameter $V/V_0$. If its kernel has minimum $<1$, project off a shortest kernel vector, repeating until the kernel minimum is at least one. Each step preserves all the images at hand and does not increase the volume parameter. The projected unit vectors or shorter still span. Apply the weak lemma to the resulting weights, which majorize the distinct counts. There is no need to estimate multiplicities after projecting.
+
+For each fixed quotient image, subtract one lift. The differences have length at most two and map to $W_0\cap\ell$, with zero possible only from identical lifts by the short-kernel convention in Section~\hyperlink{secA4}{A.4}. In case the kernel minimum is merely $\ge c$, the multiplicity at zero is $O_c(1)$ by packing. Thus $w_\ell\ll(1+a_\ell)(1+c_\ell)$. On the lines in the claim both counts are positive, so $w_j^*\ll\sqrt V/j$ by the two weak bounds (split the rank at $\lceil j/2\rceil$). This proves the claim.
+\phead{A}{8}{The injective borderline}
+We prove the strong lemma by induction on parameter rank. Short kernels are removed as in Section~\hyperlink{secA4}{A.4}. The strict case is Section~\hyperlink{secA5}{A.5}. For the last large prefix $k<r$, apply the strong lemma there at radius two and use \eqref{eq:A5} for its strong list. Each family delivered in the prefix has a nonzero contributing image in its $W_0$ for each listed direction, because $j_k>0$. Each family is full by induction, a property of its own $W_0$ independent of the ambient space. If $W_0=W$ keep it. Otherwise Section~\hyperlink{secA7}{A.7} disposes of every line having a contributing image outside $W_0$. Only the required families remain. For $k=r$ with kernel, \eqref{eq:A4} transfers the induction conclusion directly. Every original image still occurs in the projected ball, which is why the support condition passes back. All subdivisions and exceptional sets have bounded total number.
+
+It remains to deal with $k=r$ and injective $P$. In this case $r=2a$ and the lifts through radius two span an $a$-dimensional space on each listed line, after the Section~\hyperlink{secA4}{A.4} exceptions. With at most two such lines discard them. Otherwise take three, making them the axes and the diagonal by a real linear coordinate change. The two axis intersections exhaust $W$ by dimension. The diagonal forces their factors to be equal, so $W=A\times A$. Every listed line now has slope in $F\cup\{\infty\}$ as in Section~\hyperlink{secA6}{A.6}, since its intersection has dimension $a$. This proves the assertion if $f=a$.
+
+Suppose $f<a$. The following argument gives
+\[
+                        w_j^*\ll\sqrt V\,j^{-a/(2f)}
+                                   \qquad(j\ge 2),                 \tag{A.9}\label{eq:A9}
+\]
+which suffices after removing the largest weight, since $a/f\ge2$. For each line let $p$ be the exterior product of a lattice basis in its $a$-dimensional parameter plane. By spanning at radius two, $\norm p\ll 1/w_\ell$. Two different planes are complementary, so $\norm{p\wedge p'}\ge 1/V$ by the lattice determinant. For unit exterior vectors $u,u'$ of two $a$-planes,
+\[
+                 \norm{u\wedge u'}\le (1-\langle u,u'\rangle^2)^{a/2}.
+\]
+Indeed in principal angles the left side is the product of the sines and the absolute inner product is the product of the cosines. Each sine is at most the displayed square root.
+\phead{A}{9}{Packing projective points uniformly}
+For weight at least $w$, projective separation of the unit vectors in Section~\hyperlink{secA8}{A.8}, measured by the smaller of the two signed Euclidean distances, is $\gg(w^2/V)^{1/a}$ if there are at least two. On the other hand their projective coordinates are polynomial in $f$ rational parameters, of degree at most $a$. In fact expand the slope in a rational basis of $F$, take a basis $e_i$ of $A$, and wedge the parameter preimages of $(e_i,se_i)$. The coordinates are polynomial because multiplication by $s$ on $A$ is linear in its field coordinates. The vertical line contributes at most one more point.
+
+Here is a uniform packing proof avoiding dependence on the coefficients. For a polynomial map $p$ of bounded degree in $f$ variables into a fixed Euclidean dimension $b$, a projectively $\delta$-separated list of $p/\norm p$ has size $O(\delta^{-f})$ for $0<\delta\le1$. With integer $L$ form
+\[
+   H_L(\cos\theta)=
+     \left(\frac{\sin(L\theta/2)}{L\sin(\theta/2)}\right)^{2b+4},
+     \qquad K(t)=H_L(t)+H_L(-t).
+\]
+The squared ratio is a normalized squared geometric sum, a polynomial of degree $L-1$ in $\cos\theta$, so $K$ is even of degree $O_b(L)$. On the unit vectors form the matrix $K(\langle u_i,u_j\rangle)$. The diagonal is at least one. In projective distance shells $[l\delta,(l+1)\delta)$ each row has $O_b((l+2)^b)$ entries by Euclidean packing about the two signs. Each entry there is $O_b((L l\delta)^{-2b-4})$ for $l\ge1$. Taking $L=\lceil C_b/\delta\rceil$ gives strict diagonal dominance.
+
+Multiply each column by $\norm{p_j}^{2D}$ where $2D$ is the even degree. Each row now evaluates a polynomial in the $f$ parameters of degree $O(L)$, so the rank is $O(L^f)$ by counting monomials. This proves the packing assertion. Applied to the nonvertical slopes it gives \eqref{eq:A9}, including bounded initial indices by the two-plane determinant inequality. This completes the strong lemma.
+\phead{A}{10}{Pairing with perpendicular directions}
+Assume $W$ physically spans the plane. Unless $W$ is a scalar-field plane with metric defined up to scale over its field as in Section~\hyperlink{secA6}{A.6} with $W_0=W$, $f=a$, we obtain the following. Outside a bounded list of proper rational subspaces of $W$, there are only $O(V)$ ordered pairs of unit-ball lattice points $u,v$ satisfying
+\[
+           0\ne Pu\perp Pv\ne0,\qquad Pu+Pv
+                 \text{ outside the listed subspaces}.           \tag{A.10}\label{eq:A10}
+\]
+Any one line pair costs $O(V)$ since the sum determines the images by physical orthogonal projection and there are bounded fibres and $O(V)$ possible sums. Thus all bounded exceptions are harmless, including those of the weak lemma on partners. A strong list pairs with the weak bound at cost $O(V)$.
+
+For a remaining family in Section~\hyperlink{secA6}{A.6} take the full set of slopes over its $F$. If at least three slopes have perpendiculars in that set, perpendicularity preserves it. Otherwise at most two such pairs occur. Since the family is full, the lines meeting $W_0$ nontrivially are precisely those slopes. For a partner outside that set, each coset of $W_0$ contributes only boundedly many lifts. With $L,V_0$ from Section~\hyperlink{secA7}{A.7} the projected ball contains $O(V/V_0)$ points, so the partner weight is $O(V/V_0)$. There are $O(V_0)$ original lines of positive weight, and their weights have sum $O(V_0)$ by support. This gives $O(V)$ directly.
+
+In the preserving case, $W_0=W$ gives exactly the excluded field and metric. Otherwise list $W_0$ among the proper subspaces. Only partners with some contributing image outside $W_0$ can occur in \eqref{eq:A10}. Use $a_\ell,c_\ell$ as in Section~\hyperlink{secA7}{A.7} for this family of slopes, also allowing its perpendiculars. The first weight is bounded by $a_\ell$, and the second by $O((1+a_{\ell^\perp})c_{\ell^\perp})$ since $c_{\ell^\perp}\ge1$. By rearrangement the sum of the three-factor terms is
+\[
+                  \ll V_0\sqrt{V/V_0}\sum_{j\ge1}j^{-3/2}\ll V,
+\]
+since $V_0\ll V$ by the lattice count. The two-factor terms cost $O(\sqrt V\log(2+V))=O(V)$, with $O(V)$ active indices. Alternatively sum $a_\ell$ against the cap $O(V/V_0)$ for $c_{\ell^\perp}$. This proves \eqref{eq:A10}.
+\phead{A}{11}{From collisions to a field}
+We prove the theorem with $V_\Lambda$ in place of $V$ for $m$ points with unit-ball representatives up to translation, by induction on lattice rank. Require no kernel lower bound initially. Project off any shortest kernel vector of length $<1$, reducing the rank and not increasing $V_\Lambda$. The represented points persist. If $W$ lies on a physical line, $m\le d+1$ and $m\ll V_\Lambda$, giving \eqref{eq:A1}. This includes rank zero. We may therefore use \eqref{eq:A10} with $c=1$ and a fixed enlargement of the ball.
+
+In the excluded field case, rescale the two basis vectors together to make the coordinate space $F^2$ and the metric proportional to a positive matrix
+$G=\left(\begin{smallmatrix}a&b\\ b&c'\end{smallmatrix}\right)$ over $F$. Its determinant $\Delta>0$ belongs to $F$. Unless \eqref{eq:A1} holds with a sufficiently large constant, $m>2d+1$ since $m\ll V_\Lambda$. Every further point sees three of the $m$ points at equal positive distance by pigeonholing. They are noncollinear. Subtracting the squared equations in pairs gives two invertible linear equations over $F$ for its coordinates. Thus all of $X$ belongs to the same chart. The complex map $(x,y)\mapsto ax+(b+i\sqrt\Delta)y$ is a similarity in this metric and gives the degree assertion.
+
+Otherwise center the representatives at one of the $m$ points by subtracting its representative. They now lie in $2B$. If at least half the centered points lie in the bounded union from \eqref{eq:A10} for $4B$, one proper subspace captures a fixed fraction. Restrict to the rational span of their chosen lifts. Its rank drops by surjectivity, its ball of radius two spans, and its rescaled volume is $O(V_\Lambda)$ by the count in the original ball of radius two. Apply induction. The new physical rank cannot increase.
+
+With at least half outside, Cauchy--Schwarz gives $\ge m^2/(4(d+1))$ equal-norm ordered pairs of those centered images. Discard equal or opposite images at cost $\le 2m$. From representatives $x,y$ form $u=x-y,v=x+y$. Their images are perpendicular and nonzero and their sum is $2Px$, outside the listed subspaces. This injective count is $O(V_\Lambda)$ by \eqref{eq:A10}, proving \eqref{eq:A1}.
+\phead{A}{12}{The original box}
+For the original box use the lattice with coordinate spacings $1/N_i$ scaled down by $\sqrt r$ so a unit ball contains the chosen representatives, and rescale the map accordingly. This finishes the proof.
+
