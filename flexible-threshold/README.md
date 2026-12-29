@@ -32,6 +32,7 @@ Question (Alon, 28 December 2026): two regular m-gons on one circle, one turning
 | `search.py` -> `search.log` | beam search over the translation vectors V of products U_R + tV (heuristic, 1 min) |
 | `symmetric.py` -> `symmetric.log` | traces all one-parameter families of the Fixed Distances table (needs a checkout of `affinemess-website` next to this repo, or `$AFFINEMESS_WEBSITE`) and the note's examples, and sorts congruent pairs into direct, mirror (best frames) and other; also the rank of each flex (14 s) |
 | `speeds.py` -> `speeds.log` | counts, per family, the speeds of the segments of each length (with sense, and up to sense in the best frame found) (6 s) |
+| (note, Section 4.4) | Astra's Theorems B and C checked line by line; Lemma 10 (a both-orientations comparison has h = g∘σ_e), Lemma 11 (Szemerédi–Trotter: segments on rich mirror lines are few), and the residual step that Problem 1 needs |
 | `review/` | Astra's review of the 28–29 December versions (`astra-review.pdf`, source, its exact checker `verify_flexible.py` and output `checks.txt`, standard library only); the corrections it asked for are in the note |
 | `turning.py` -> `turning.log` | lists the direct motions with at least 3 matches in small members and tests whether they turn (10 s) |
 

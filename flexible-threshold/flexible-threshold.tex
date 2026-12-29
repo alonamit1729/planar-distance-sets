@@ -340,6 +340,48 @@ giving a linear bound for classes of flexes of unbounded rank, but no estimate f
 their rich rotations come from the arithmetic of a fixed imaginary quadratic field, while a turning motion has a transcendental multiplier at a generic time; this
 suggests the missing estimate is true, but neither we nor the review have a proof.
 
+\subsection{Large sources in both orientations}\label{sec:both}
+
+We checked Theorems B and C of \cite{AstraRev} line by line and found them correct. Two remarks on the proofs: the dyadic bound $\sum_{s\ge K}s\le4Cn^3/K$ over motions
+with $s$ matches follows by grouping $s\in[2^iK,2^{i+1}K)$; and in Theorem C a comparison is charged to whichever of its two motions (the direct one or the opposite one)
+has a source of defect less than $K$, a motion of size $s\ge K$ and defect $a<K$ costing at most $s+2as\le(1+2K)s$ in weight, so with $C=8C_{GK}$ (opposite motions of $P$ are
+direct motions of $P\cup\bar P$) each orientation costs at most $4Cn^3(\lceil\log_2K\rceil+3)$. Here is what can be said about the step Theorem C leaves: the segments $e$
+for which a target $e'$ has large sources in both orientations at once.
+
+\begin{lemma}\label{lem:mirror}
+Let $e=(x,y)$ and $e'=(x',y')$ be segments of $P$ of equal length, $g$ the direct and $h$ the opposite isometry mapping $x\mapsto x'$, $y\mapsto y'$, and $\sigma_e$ the reflection
+in the line $\ell_e$ through $x,y$. Then $h=g\circ\sigma_e$. The matched sources are $A=P\cap g^{-1}P$ and $D=P\cap\sigma_e(g^{-1}P)$, and $\ell_e$ is the perpendicular bisector of
+at least $\frac12(|D\cap\sigma_e(A)|-r_e)$ pairs of distinct points of $P$, where $r_e=|P\cap\ell_e|$.
+\end{lemma}
+
+\begin{proof}
+$g\circ\sigma_e$ is opposite and maps $x\mapsto x'$, $y\mapsto y'$; an opposite isometry is determined by the images of two points. A point $z\in P$ is matched by $h$ iff
+$g(\sigma_ez)\in P$, iff $\sigma_ez\in g^{-1}P$. If moreover $\sigma_ez\in A\subseteq P$, then $\{z,\sigma_ez\}$ is a pair of points of $P$ symmetric in $\ell_e$, distinct unless $z\in\ell_e$.
+\end{proof}
+
+\begin{lemma}\label{lem:richmirror}
+For $s\ge1$, at most $C_{ST}(n^2s^{-1/3}+nd)$ ordered segments of $P$ lie on lines that are perpendicular bisectors of at least $s$ pairs of points of $P$.
+\end{lemma}
+
+\begin{proof}
+Each pair has one perpendicular bisector, so there are $L\le n^2/(2s)$ such lines. A line with $r$ points of $P$ carries $r(r-1)$ ordered segments, and $r\le d+1$ since $r$ collinear
+points have at least $r-1$ distances. By the Szemer\'edi--Trotter theorem \cite{ST} at most $C(n^2/r^3+n/r)$ lines have $r$ points or more; summing $r^2\min(L,C(n^2/r^3+n/r))$
+over dyadic $r\le d+1$ and splitting at $r_0=(n^2/L)^{1/3}$ gives $O(n^{4/3}L^{1/3}+nd)=O(n^2s^{-1/3}+nd)$.
+\end{proof}
+
+So, at the cost of weight $O(n^2s^{-1/3}+nd)$, which is a small part of $M\ge n^2/3$ when $s$ is a large constant and $d\le\varepsilon n$, the segments that Theorem C has to exclude
+can be assumed to satisfy, for their target, $|D\cap\sigma_e(A)|\le2s+d+1$. In words, the residual configuration is this. The turned copy $P'=g^{-1}P$ meets $P$ in a set $A$ of at
+least $K$ points that is not, up to $K$ points, inside one body; $e$ joins two points of $A$; and the mirror in the line of $e$ carries at least $K-O(s+d)$ points of $P$ onto points of $P'$ that
+are \emph{not} in $P$. To finish Problem 1 through Theorem C one has to show that, when $d\le\varepsilon n$, such segments carry at most $(1-\eta)M$ of the weight (after the boundedly
+many exceptional multiplier classes per segment that Theorem C allows).
+
+\paragraph{Why this resists.} The same configuration, without the condition on bodies (which needs a flex), is common in lattice discs: if $g$ is a lattice rotation about a
+lattice point away from the centre, $P\setminus P'$ and $P'\setminus P$ are crescents of lattice points, and a reflection in a lattice line through two points of $P\cap P'$
+can carry many points of $P$ into $P'\setminus P$. So the step cannot follow from incidence bounds at one time, which hold for lattice discs; it must use the flex. Along the
+flex, $g=g_t$ is a turning persistent motion and $\ell_e$ moves with $e$: two families of congruences, $P\cap P'_t$ (direct) and the $\ell_{e(t)}$-mirror images (opposite), stay
+large at every time while the relative angle of $P$ and $P'_t$ changes. The only tools we know that use this are the valuation tests of \cite[Sections 6--8]{AstraRev}, which
+look at zeros and poles of the two multipliers as functions of $t$ and settle the step for classes of trajectories, but give no estimate for arbitrary flexes.
+
 \subsection{Special classes}
 
 The draft \cite{R} proves $n\le2d$, or a linear bound, for many classes of flexes: two rigid pieces in any relative motion
@@ -358,7 +400,7 @@ for flexes with $d\le c_0n$. (Both qualifications are needed: two turning $m$-go
 $\sum_{S\text{ turns}}|S|^2\gg n^3\sqrt{\log n}$ with $d\ge n/2$ \cite[Section 10]{AstraRev}.) With Theorem~\ref{thm:turn} this would solve Problem 1.\end{problem}
 
 \begin{problem}\label{prob:genuine} Bound the comparisons that are not persistent symmetries: show that in a flex with $d\le c_0n$ the comparisons that are neither direct nor mirror in one of
-$O(1)$ frames weigh $O(n^3)$ (a log-free Guth--Katz bound for moving motions), or the weaker statement after Theorem C of \cite{AstraRev} described above, or that in some frame the segments of each length turn at $O(1)$ speeds on average
+$O(1)$ frames weigh $O(n^3)$ (a log-free Guth--Katz bound for moving motions), or the weaker statement after Theorem C of \cite{AstraRev} in the reduced form of Section~\ref{sec:both}, or that in some frame the segments of each length turn at $O(1)$ speeds on average
 (Corollary~\ref{cor:speeds}). With Theorem~\ref{thm:sym} or \cite[Theorem C]{AstraRev} each would solve Problem 1. The smallest test cases are the families of rank 3 to 6 in $\X(6,6)$ that need
 13 or more frames.\end{problem}
 
@@ -369,7 +411,7 @@ points, how small can $d/n$ be? Three discs give $\frac23$ with $\beta=\frac13$;
 The question is Alon Amit's. The examples of Section~\ref{sec:examples} come from \cite{R} (Proposition~\ref{prop:three} as stated, with its limit $\frac23$, is new here), Theorem~\ref{thm:alg} is
 \cite[Proposition 2.10]{QR} in pointwise form, and Theorems~\ref{thm:turn} and~\ref{thm:sym} are new (Theorem~\ref{thm:sym} in the weighted form of the review \cite{AstraRev}) (Theorem~\ref{thm:sym} was prompted by Alon Amit's question whether some symmetry is forced); this note was written by Claude (Anthropic) on 28 and 29 December 2026. The version of 29 December (commits 18b7744 and 19ee73e) was reviewed by Astra (GPT-6.3) \cite{AstraRev}, which
 found Theorem~\ref{thm:turn} and the counts of Section~\ref{sec:examples} correct, and asked for the corrections made here (rigid subsets of the three discs, the parameter
-range, the pinning remark, the conditional statements, the unweighted claim in the abstract); its own Theorems B and C and its tests are quoted, read but not checked line by line. The computations are in the folder \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/flexible-threshold}{\texttt{flexible-threshold/}}.
+range, the pinning remark, the conditional statements, the unweighted claim in the abstract); its Theorems B and C were then checked line by line (Section~\ref{sec:both}); its valuation and quadratic-relation tests are quoted, read but not checked line by line. The computations are in the folder \href{https://github.com/alonamit1729/planar-distance-sets/tree/main/flexible-threshold}{\texttt{flexible-threshold/}}.
 
 \begin{thebibliography}{9}
 \bibitem{R} A.~Amit and Claude, \emph{Rigidity of point sets with few distances}, working draft v0.37, 14 December 2026,
@@ -385,6 +427,7 @@ range, the pinning remark, the conditional statements, the unweighted claim in t
 \bibitem{Goel} D.~Goel, \emph{Planar sets with few distinct distances have number-field structure, rich lines and sharp line covers}, \href{https://hexagonmath.org/2612.04101}{Hexagon 2612.04101}, December 2026. Unrefereed.
 \bibitem{GK} L.~Guth and N.~H.~Katz, \emph{On the Erd\H{o}s distinct distances problem in the plane}, Ann.\ of Math.\ 181 (2015), 155--190.
 \bibitem{Price} L.~Price (GPT-6.3 Astra), \emph{A proof of the planar Erd\H{o}s distinct distances conjecture}, \href{https://hexagonmath.org/2612.03581}{Hexagon 2612.03581}, December 2026. Unrefereed.
+\bibitem{ST} E.~Szemer\'edi and W.~T.~Trotter, \emph{Extremal problems in discrete geometry}, Combinatorica 3 (1983), 381--392.
 \bibitem{Toth} C.~D.~T\'oth, \emph{The Szemer\'edi--Trotter theorem in the complex plane}, Combinatorica 35 (2015), 95--126.
 \bibitem{dZ} F.~de Zeeuw, \emph{Spanned lines and Langer's inequality}, \href{https://arxiv.org/abs/1802.08015}{arXiv:1802.08015}, 2018 (Theorem 1.1 is Langer's Proposition 11.3.1).
 \bibitem{Zahl} J.~Zahl, \emph{A Szemer\'edi--Trotter type theorem in $\R^4$}, Discrete Comput.\ Geom.\ 54 (2015), 513--572.
