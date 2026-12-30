@@ -37,11 +37,35 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   (`fewDistances_iff_distBound`, `mem_intBox_iff_boxPt`, `CField.ofGoel`).
 - `PriceB.lean` (30 December 2026): the statement `PriceB c` that a formal proof of Price's Assertion B
   should target (every fixed constant in the bound on distances, every proportion below `c`), as read
-  from the proof in [`../assertion-b/`](../assertion-b). `PriceB` is a definition; nothing of the proof
-  of Assertion B is formalized. Proved from it: `priceP2_of_priceB` (`PriceB (9/10)` gives (P2) of the
+  from the proof in [`../assertion-b/`](../assertion-b). `PriceB` is a definition and is not proved; the
+  parts of the proof of Assertion B that are formalized are in `AssertionB/` (next item). Proved from it: `priceP2_of_priceB` (`PriceB (9/10)` gives (P2) of the
   Price hypothesis for every `δ₀ > 0`) and `prop39_of_priceB` ((P1) and `PriceB c`, `c > 1/5`, give
   Goel's `Prop39 1 δ` for every `δ > 0`), with `priceBoxIn_of_admitsBoxWithField` (our boxes are Goel's
   `PriceBoxIn`).
+- `AssertionB/` (30 December 2026): the passages of the proof of Price's Assertion B that decide the
+  proportion of points, proved with explicit constants and no `sorry`. They are finite counts and
+  inequalities between real numbers; the estimates of the manuscript that they take as hypotheses are
+  not formalized. Report: [`../assertion-b/`](../assertion-b), Section 9.
+  - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
+    (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
+    `outside_le` (Cauchy-Schwarz for colours; the only place where the constant of the bound on
+    distances enters), `exists_card_rel_le` (a point with many partners), `pairs_to_points_explicit`
+    (the whole count with the parameters of the manuscript, for all `R` above an explicit bound; the
+    errors are `√(c₂ C R^(-0.15)) + e^{-R} + 2 e^{-R^0.01}`), `tendsto_error`.
+  - `Cut.lean`: Section 25.6. `card_kept_ge` (Markov's inequality at the level `A η W`),
+    `card_colours_le_rpow` (at most `D R^0.04` colours when `A η log 2 ≤ 0.04 a`),
+    `two_rpow_le_rpow_iff`, `colour_condition_5770`, `colour_condition_5771`,
+    `colour_condition_retuned`, and `pairs_to_points_after_cut` (the proportion is
+    `(1 - 1/A - errors) / C₁`).
+  - `Box.lean`: the last paragraph of the proof. `PriceBCore c` is what Sections 9 to 25 produce (a box
+    counted with `n`, of parameter `L^{δ/5}`); `priceB_of_core` gives `PriceB c` from it for `c > 1/2`.
+  - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
+    for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
+    `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the
+    route of Theorem C still has to supply. Of the 5, `PriceP1` has a formal proof in another
+    toolchain (see `price_P1` below), so what is lacking for it is a port.
+  - `AssertionBAudit.lean` (beside `GoelAudit.lean`, not part of the library) checks the axioms of all
+    of these; its output is `AssertionBAudit.log`.
 
 - `GoelEveryPoint.lean`, `goel_input_52`: Goel's Theorem 5.2 (every point of `P` lies in `K`, with
   denominator times height at most `J √(log 2n)`), proved in full; and the reduction of the projection
