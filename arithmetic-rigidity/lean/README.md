@@ -48,8 +48,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean`,
   `SmallMatches.lean` and `RichMotions.lean` prove Section 22.2, the first step towards those estimates
   (apart from one count, and with the theorem of Guth and Katz on rich motions as a hypothesis).
-  `RotatedSums.lean` proves the additive estimate of Section 22.3. The other estimates are not
-  formalized. Report: [`../assertion-b/`](../assertion-b), Section 9.
+  `RotatedSums.lean` and `ModuleOverE.lean` prove the first half of Section 22.3, and `Lifting.lean`
+  proves Section 22.4. The other estimates are not formalized. Report:
+  [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
     `outside_le` (Cauchy-Schwarz for colours; the only place where the constant of the bound on
@@ -121,6 +122,42 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `Γ = K₀ (K₀² e^ρ)^D`); `card_sum_image_le_explicit` (the parameters of the manuscript:
     `K₀ = e^κ`, `κ ≤ R⁴`, `ρ = R⁴`, `D = d²`, at most `d` multipliers: at most `|P| exp(40 d³ R⁴)`,
     where the manuscript has `n e^{O((d+2)⁴ R⁴)}`).
+  - `ModuleOverE.lean`: the algebra of Section 22.3. `exists_eq_succ_of_monotone` (a growing chain
+    `W 0 ≤ W 1 ≤ ⋯` of subspaces of a space `T` of finite dimension has `W j = W (j + 1)` for some
+    `j ≤ dim T − dim W 0`); `monomials S D` (the products of at most `D` elements of `S`);
+    `span_monomials_eq_adjoin` (if the algebra `F[S]` has dimension `m` over the field `F`, the
+    monomials of degree at most `m − 1` span it; the manuscript chooses at most `d` generators and
+    allows degree `d²`); `exists_monomial_basis`, `exists_monomial_basis_adjoin` (a basis of such
+    monomials that contains 1, for `F[S]` and for the field `F(S)`); `exists_basis_card_sum_image_le`
+    (the first two paragraphs of Section 22.3 together: for a set `S` of nonzero elements of a number
+    field, each with a motion that maps `n e^{-R⁴}` points of `P` into `P`, with `[ℚ(S) : ℚ] ≤ d`, the
+    field `ℚ(S)` has a rational basis `v_j` of products of at most `d − 1` elements of `S`, including
+    1, with `|∑_j v_j B| ≤ n exp(40 d³ R⁴)`); `ClearedBy u Q` (an integer `1 ≤ D ≤ Q` makes `D u`
+    integral, and the conjugates of `u` are at most `Q`), which holds with `Q = e^q` for an element of
+    height at most `q`, the height taken in `E` or in a number field containing `E`
+    (`clearedBy_of_rotHeight`, `clearedBy_of_rotHeight_algebraMap`);
+    `exists_integral_multiple_of_mem_monomials` (the integral elements `γ_j`: a product `v` of at most
+    `D` rotations cleared at `e^{R²}` has a multiple `m v`, `1 ≤ m ≤ e^{DR²}`, that is integral with
+    conjugates at most `e^{2DR²}`); `IntBounded x b` (entries in `𝒪_E`, conjugates of `x_i` at most
+    `b_i`); `shortRelations α M H` and `relSpan α M H` (the integral relations `αx = 0` of size `H`
+    for a linear map `α : E^r → K`, and their span `N_H`); `exists_stable_level` (for `2r ≤ R²` there
+    is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`). Not formalized of Section 22.3: the index
+    and the discriminant, the rounding, the count (22.5) and the long indices.
+  - `Lifting.lean`: Section 22.4, the lifted motion equation. `card_filter_mul_mem_le_of_progression`
+    (one rotation: if `|U| ≤ e^κ n`, `κ ≥ 1`, the progression `B` of (22.1) lies in `2U`,
+    `log X ≥ r F₀` for some `X ≤ ∏ (2M_i + 1)`, and `h(u) ≥ F₀`, then at most
+    `n exp(11κ − F₀ / (14d))` elements `v ∈ U` have `uv ∈ U`); `liftC`, `liftC'` (the vectors `c`,
+    `c′`); `offsets_eq_of_witnesses` (`s = αc`, `t = αc′`, for any linear map over a field);
+    `exists_cofactor` (a nonzero integer `δ` of `E` with conjugates at most `B` divides a positive
+    integer `n₀ ≤ B^d`, and the conjugates of `n₀ / δ` are at most `B^{d−1}`); `exists_clearing`
+    (the common integer: `m₀ ≤ Q (2Q³)^d`, and `m₀c`, `m₀c′` have entries in `𝒪_E` with conjugates at
+    most `16 Q² (2Q³)^d M_i`, when `u₁ ≠ u₂` are cleared at `Q`); `exists_clearing_explicit` (for
+    `4d + 3 ≤ R` and `Q = e^{R²}`: `m₀ ≤ e^{R³}` and entries at most `e^{R³} M_i`, as in the
+    manuscript); `lift_mem_relSpan` and `lifted_motion_equation` (equation (22.7): for every further
+    solution of (22.6) with the same offsets, `c′ + y − u(c + x) ∈ N_H` for every `H ≥ e^{R⁵}`);
+    `lifted_motion_equation_quotient` (the same as `[c′ + y] = u[c + x]` in `E^r / N_H`);
+    `lifted_motion_equation_of_height` (the case of the manuscript: integer vectors with
+    `|x_i|, |y_i| ≤ 4M_i` and rotations of height at most `R²` in a number field containing `E`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

@@ -71,7 +71,7 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, apart
 from one count and on the theorem of Guth and Katz on rich motions, which another Lean
-project proves, and one estimate of Section~22.3. The last
+project proves, the first half of Section~22.3, and Section~22.4. The last
 sections describe them, state what a formal proof still has to supply, and list what remains
 to be done.
 \end{abstract}
@@ -156,11 +156,14 @@ from this count, the last of them on the theorem of Guth and Katz on rich motion
 theorem is a hypothesis in our project. ChatGPT's formal proof of Assertion~A contains a
 proof of it, and that proof gives our hypothesis word for word. A sixth passage is the
 additive estimate of Section~22.3: the sum of the copies of the progression rotated by a
-basis of the field of rotations has at most $n\,e^{40d^3R^4}$ elements.
+basis of the field of rotations has at most $n\,e^{40d^3R^4}$ elements. The seventh and
+the eighth are the algebra around it: the basis itself, made of products of at most $d-1$
+significant rotations, with the choice of the level $H$ of Section~22.3, and all of
+Section~22.4, which lifts the motion equation to the module of that section.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 6
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 8
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -926,11 +929,12 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Six passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Eight passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The fourth and the fifth are Section~22.2, the first step in the proof of Proposition~22.1
-of \cite{P}, and the sixth is the additive estimate of Section~22.3; their proofs use
-additive combinatorics and the arithmetic of the number field.
+The other 5 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+are Section~22.2, its first step, the sixth and the seventh are the first half of
+Section~22.3, and the eighth is Section~22.4. Their proofs use additive combinatorics, linear
+algebra and the arithmetic of the number field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
 project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
@@ -1126,9 +1130,11 @@ derives from that project the statement
 \]
 with the definition of \texttt{RichMotionTail} copied from our project line for line. Lean's
 kernel and a second kernel, written independently, each accepted this theorem from an empty
-environment, with the 34,133 declarations beneath it. PriceEntropy24 is private and uses
-another version of Lean, so the two projects cannot yet be joined. The checks and their
-limits are described in
+environment, with the 34,133 declarations beneath it. PriceEntropy24 was written for
+another version of Lean. On 30 December 2026 a port of it to our version arrived, and the
+two files of the bridge compile against the port unchanged, with the same results. The
+port is private, as PriceEntropy24 is, so in the public project the theorem stays a
+hypothesis. The checks and their limits are described in
 \gfile{arithmetic-rigidity/assertion-b/guth-katz-bridge/README.md}{guth-katz-bridge/README.md}.
 
 Not formalized of Section~22.2: the count of the rotations with a given denominator ideal,
@@ -1169,16 +1175,130 @@ $2mS-2mS$, and the inequality of Pl\"unnecke and Ruzsa bounds that set by
 $(m^2\Gamma^2)^{4m}\,|S|$.
 \end{itemize}
 Both tools are theorems of Mathlib.
+\item \emph{The module over $E$ in Section~22.3: the basis, its integral multiples, and the
+level $H$}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ModuleOverE.lean}{ModuleOverE.lean}.
+Section~22.3 of \cite{P} begins: ``Choose at most $d$ significant rotations generating $E$.
+There is a rational basis $v_j$ of monomials in them of degrees at most $d^2$, including 1,
+by successive simple extensions.'' The theorem \texttt{span\_monomials\_eq\_adjoin} proves
+more from less. Let $F$ be a field and $S$ a subset of an $F$-algebra such that the algebra
+$F[S]$ generated by $S$ has finite dimension $m$ over $F$. Then the products of at most
+$m-1$ elements of $S$ span $F[S]$ over $F$. So no choice of generators is needed, and the
+degree of the monomials is at most $d-1$ where the manuscript allows $d^2$. The proof does
+not use simple extensions. Let $W_D$ be the span of the products of at most $D$ elements of
+$S$. These spaces grow with $D$, and if $W_D=W_{D+1}$ then $W_D$ contains 1 and is closed
+under multiplication by $S$, so it is $F[S]$. A growing chain $W_0\subseteq W_1\subseteq\cdots$ of subspaces of a
+space of dimension $m$ with $\dim W_0=1$ has $W_j=W_{j+1}$ for some $j\le m-1$
+(\texttt{exists\_eq\_succ\_of\_monotone}). The theorem
+\texttt{exists\_monomial\_basis\_adjoin} extracts a basis that contains 1, for the field
+$F(S)$ when the elements of $S$ are algebraic, and
+\texttt{exists\_basis\_card\_sum\_image\_le} joins it to item~6. It states the first 2
+paragraphs of Section~22.3 together: let $S$ be a set of nonzero elements of the number
+field $K$, each with a motion $z\mapsto uz+t$ that maps at least $n\,e^{-R^4}$ points of $P$
+into $P$, and let $E=\Q(S)$ have degree at most $d$; then $E$ has a rational basis
+$v_1,\dots,v_m$ of products of at most $d-1$ elements of $S$, with 1 among them, and
+\[
+   \Big|\sum_{j=1}^mv_jB\Big|\ \le\ n\,\exp\big(40\,d^3R^4\big)
+   \qquad\text{for every } B\subseteq2(P-P),
+\]
+under the hypotheses $R\ge1$ and $|P-P|\le e^\kappa n$ with $\kappa\le R^4$ of item~6.
 
-Not formalized of Section~22.3: the choice of the basis of monomials with the bounds for
-the index and the discriminant, the count (22.5) of lattice points that the section draws
-from this estimate, the choice of the level $H$, and the two consequences for the long
-indices.
+The manuscript continues: ``Clear to integral elements $\gamma_j$ by rational integers of
+log at most $d^2R^2$, giving bounds $2d^2R^2$ for all log magnitudes.'' The theorem
+\texttt{exists\_integral\_multiple\_of\_mem\_monomials} proves it for a product $v$ of at
+most $D$ rotations: there is an integer $1\le m\le e^{DR^2}$ such that $\gamma=mv$ is an
+algebraic integer whose conjugates are at most $e^{2DR^2}$ in absolute value. It assumes of
+each rotation $u$ that some integer $1\le D_u\le e^{R^2}$ makes $D_uu$ integral and that the
+conjugates of $u$ are at most $e^{R^2}$ in absolute value (the predicate
+\texttt{ClearedBy}). A rotation of height at most $R^2$ has both properties, with $D_u$ the
+norm of its denominator, and this holds when the height is taken in a number field that
+contains $E$, as in the manuscript (\texttt{clearedBy\_of\_rotHeight\_algebraMap}).
+
+For the third paragraph the file defines, for a linear map $\alpha\colon E^r\to K$ and
+numbers $M_i\ge0$, the integral relations of size $H$, which are the vectors
+$x\in\mathcal O_E^{\,r}$ with $\alpha x=0$ and $\max_\sigma|\sigma x_i|\le HM_i$ for every
+$i$ (\texttt{shortRelations}), and the space $N_H$ that they span over $E$
+(\texttt{relSpan}). The manuscript says: ``Select $e^{R^5}\le H\le e^{2R^5}$ with
+$N_H=N_{He^{2R^3}}$. At most $r+1$ successive trials are needed by dimension.'' The theorem
+\texttt{exists\_stable\_level} proves that such an $H$ exists when $2r\le R^2$. The proof is
+the one indicated: among the $r+1$ levels $e^{R^5}e^{2jR^3}$, $0\le j\le r$, the fact about
+chains gives $N_H=N_{He^{2R^3}}$ for one of them. The condition $2r\le R^2$ keeps the last
+level below $e^{2R^5}$; the manuscript does not state it, and it holds there because
+$r\le R^{0.01}$.
+
+Not formalized of Section~22.3: the bounds for the index of the span of the $\gamma_j$ and
+for the discriminant, the rounding in this basis, the count of evaluations with the count
+(22.5) of lattice points, and the 2 consequences for the long indices.
+\item \emph{Section~22.4, the lifted motion equation}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Lifting.lean}{Lifting.lean}.
+For fixed offsets $s$ and $t$, Section~22.4 of \cite{P} considers the solutions of the
+motion equation
+\[
+   w=t+\alpha y=u\,(s+\alpha x)=uv,\qquad v,w\in U\setminus\{0\},
+\]
+which is (22.6), with integer vectors $|x_i|,|y_i|\le4M_i$ and rotations $u$ of $E$ of
+height at most $R^2$. It has 2 cases.
+
+\emph{One rotation.} The manuscript bounds the number of possible $v$ by
+$n\exp(O(R^{0.01})-cF_0/d)$. The theorem
+\texttt{card\_filter\_mul\_mem\_le\_of\_progression} proves: if $|U|\le e^\kappa n$ with
+$\kappa\ge1$, the progression $B=\{\sum_ix_i\beta_i:|x_i|\le M_i\}$ with $r\ge1$ nonzero
+directions lies in $2U$, some $X\le\prod_i(2M_i+1)$ has $\log X\ge rF_0$, and $u\ne0$ has
+height at least $F_0$, then at most
+\[
+   n\,\exp\Big(11\kappa-\frac{F_0}{14\,d}\Big)
+\]
+elements $v$ of $U$ have $uv\in U$. One may take $X=|B|$. In the manuscript
+$\log|B|\ge\log n-R^{0.01}$ and $r\le R^{0.01}$ by (22.1), and $F_0=R^{0.2}$, so the
+condition $\log X\ge rF_0$ holds with room, since $R\le L^{0.01}$. The proof applies
+item~4 to $U$ with the longest direction of $B$ (\texttt{exists\_long\_direction}), as
+the manuscript indicates.
+
+\emph{Two rotations.} For witnesses $(x^{(1)},y^{(1)})$ and $(x^{(2)},y^{(2)})$ with
+distinct rotations $u_1$ and $u_2$ the manuscript sets
+\[
+   c=\frac{y^{(1)}-y^{(2)}-u_1x^{(1)}+u_2x^{(2)}}{u_1-u_2},\qquad
+   c'=u_1\big(c+x^{(1)}\big)-y^{(1)} .
+\]
+The theorem \texttt{offsets\_eq\_of\_witnesses} proves $s=\alpha c$ and $t=\alpha c'$; it
+holds for every linear map between vector spaces over a field. The theorem
+\texttt{exists\_clearing\_explicit} proves the next sentence of the manuscript: if
+$4\,[E:\Q]+3\le R$ there is an integer $1\le m_0\le e^{R^3}$ such that $m_0c$ and $m_0c'$
+have entries in $\mathcal O_E$ whose conjugates are at most $e^{R^3}M_i$ in absolute value
+in coordinate $i$. The proof is the one indicated. Let $D_j\le e^{R^2}$ clear $u_j$, and put
+$\delta=D_1D_2(u_1-u_2)$, a nonzero integer of $E$. Then $m_0=D_1\,|\Nm\delta|$ works,
+because $\Nm\delta/\delta$ is an integer of $E$ whose conjugates are the products of the
+other conjugates of $\delta$ (\texttt{exists\_cofactor}). With $Q=e^{R^2}$ and
+$d_E=[E:\Q]$ the general statement (\texttt{exists\_clearing}) gives
+$m_0\le Q\,(2Q^3)^{d_E}$ and entries at most $16\,Q^2(2Q^3)^{d_E}M_i$. So
+$\log m_0\le(3d_E+1)R^2+d_E\log2$, less than the $O((d+2)^3(R^2+1))$ that the manuscript
+allows.
+
+\emph{Equation (22.7).} The theorem \texttt{lifted\_motion\_equation} proves: for every
+further solution $(u,x,y)$ of (22.6) with the same offsets, and every $H\ge e^{R^5}$,
+\[
+   c'+y-u\,(c+x)\ \in\ N_H ,
+\]
+again for $4\,[E:\Q]+3\le R$. This is (22.7), the equality $[c'+y]=u\,[c+x]$ in
+$W_*=E^r/N_H$, and \texttt{lifted\_motion\_equation\_quotient} states it in that form. The
+vector vanishes under $\alpha$ by the identities for $s$ and $t$. Multiplied by $m_0D$,
+where $D$ clears $u$, it has entries in $\mathcal O_E$ with conjugates at most
+$10\,e^{2R^2+R^3}M_i\le e^{R^5}M_i$, so it is one of the relations that span $N_H$
+(\texttt{lift\_mem\_relSpan}). These theorems allow vectors $x$ and $y$ with entries in
+$\mathcal O_E$ whose conjugates are at most $4M_i$. The theorem
+\texttt{lifted\_motion\_equation\_of\_height} is the case of the manuscript: integer vectors
+with $|x_i|,|y_i|\le4M_i$, and rotations of $E$ whose height, taken in a number field $K$
+that contains $E$, is at most $R^2$.
+
+With this, every statement of Section~22.4 has a formal proof, the first one under the
+condition on $|B|$ just stated. The section is used in Section~22.5, which is not
+formalized.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2 and item~6 one estimate of
-Section~22.3), the estimate (25.6), and the construction of the box in Section~22.7. So the formal target
+to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6 and~7 the first
+half of Section~22.3, and item~8 Section~22.4), the estimate (25.6), and the construction of
+the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
 moved.
 
@@ -1201,15 +1321,16 @@ $a^2+ab+b^2$;
 \item \texttt{PriceP1}, which is Assertion~A as printed. Since 30 December 2026 this
 statement has a formal proof outside the project: ChatGPT's proof of Assertion~A in Lean was
 rebuilt in full, and it gives \texttt{PriceP1} word for word
-(\gfile{requests-for-astra/2026-12-30-reply/replay/REPLAY.md}{REPLAY.md}). That proof uses
-another version of Lean and of its library, so it cannot yet be imported, and the hypothesis
-stays until one of the two projects is ported to the other's version;
+(\gfile{requests-for-astra/2026-12-30-reply/replay/REPLAY.md}{REPLAY.md}). That proof was written for
+another version of Lean and of its library. A port of it to our version arrived on the same
+day. The proof and its port are private, so in the public project the hypothesis stays;
 \item \texttt{PriceBCore (9/10)};
 \item \texttt{PriceP3 δ₀} for some $\delta_0>0$, which is Assertion~C for every constant
 below~1, part (P3) of the hypothesis of \cite{AR}.
 \end{itemize}
 So on this route a machine-checked proof now lacks 4 things: the classical statements of the
-first 2 items, a port of the proof of Assertion~A, Assertion~B in the form
+first 2 items, the proof of Assertion~A in a place from which the project can import it,
+Assertion~B in the form
 \texttt{PriceBCore (9/10)}, and Assertion~C.
 This is the route of Theorem~C of \cite{AR}, through Price's manuscript alone. The route of
 Theorem~D, through Goel's structure theorem, needs Assertion~C at the constant 10 instead
@@ -1228,14 +1349,16 @@ that decides the proportion is done (item~1 above), in the form of Lemma~\ref{le
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
 draw their proportion from it. Section~22.2 is done as well (items 4 and~5), apart from one
 count and on the theorem of Guth and Katz, which has a formal proof outside the project. Of
-Section~22.3 the additive estimate is done (item~6). What is left of that proposition is the
-rest of Section~22.3, Sections 22.4 and~22.5, and Section~22.7.
+Section~22.3 the basis of monomials, the additive estimate and the choice of the level $H$
+are done (items 6 and~7), and Section~22.4 is done (item~8). What is left of that
+proposition is the second half of Section~22.3, which counts the lattice points (22.5) and
+treats the long indices, then Section~22.5 and Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 6 passages of
+assistant. So far a proof assistant has checked the 8 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

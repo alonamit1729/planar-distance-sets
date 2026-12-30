@@ -1,0 +1,46 @@
+def ArithmeticRigidity.AssertionB.matchSet.{u_1} : {K : Type u_1} →
+  [Field K] → [DecidableEq K] → Finset K → K → K → Finset K :=
+fun {K} [inst : Field K] [DecidableEq K] P u t =>
+  {z ∈ P |
+    @Membership.mem K (Finset K) (@SetLike.instMembership (Finset K) K (@Finset.instSetLike K)) P
+      (@HAdd.hAdd K K K
+        (@instHAdd K
+          (@Distrib.toAdd K
+            (@instDistribOfSemiring K
+              (@CommSemiring.toSemiring K (@Semifield.toCommSemiring K (@Field.toSemifield K inst))))))
+        (@HMul.hMul K K K
+          (@instHMul K
+            (@Distrib.toMul K
+              (@instDistribOfSemiring K
+                (@CommSemiring.toSemiring K (@Semifield.toCommSemiring K (@Field.toSemifield K inst))))))
+          u z)
+        t)}
+def ArithmeticRigidity.AssertionB.RichMotionTail : Finset Complex → Real → Prop :=
+fun Q C =>
+  ∀ (S : Finset (Prod Complex Complex)) (r : Real),
+    @LE.le Real Real.instLE
+        (@OfNat.ofNat Real (nat_lit 2)
+          (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast
+            ArithmeticRigidity.AssertionB.RichMotionTail._proof_1))
+        r →
+      (∀ (m : Prod Complex Complex),
+          @Membership.mem (Prod Complex Complex) (Finset (Prod Complex Complex))
+              (@SetLike.instMembership (Finset (Prod Complex Complex)) (Prod Complex Complex)
+                (@Finset.instSetLike (Prod Complex Complex)))
+              S m →
+            And
+              (@Eq Real (@norm Complex Complex.instNorm (@Prod.fst Complex Complex m))
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+              (@LE.le Real Real.instLE r
+                (@Nat.cast Real Real.instNatCast
+                  (@Finset.card Complex
+                    (@ArithmeticRigidity.AssertionB.matchSet Complex Complex.instField Complex.instDecidableEq Q
+                      (@Prod.fst Complex Complex m) (@Prod.snd Complex Complex m)))))) →
+        @LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast (@Finset.card (Prod Complex Complex) S))
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) C
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Nat.cast Real Real.instNatCast (@Finset.card Complex Q))
+                (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) r
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))

@@ -125,12 +125,38 @@ permit those 3 axioms and to stop at any other
 That these checkers reject a false theorem which passes the build was tested in the replay (its
 section 9), with the same tools.
 
+## The same check on the port to Lean 4.37.1
+
+Later on 30 December 2026 Astra sent a port of PriceEntropy24 to Lean 4.37.1, the version of our project.
+The port is private. The session of this project that checks the port (the thread "Take stock and plan
+next steps") built it from scratch, all 902 modules, and compiled `Statement.lean` and `Bridge.lean`
+against it, unchanged. I compared its outputs, which are in
+[`logs/port-4.37.1/`](logs/port-4.37.1), with the files of this folder.
+
+| Row above | Result on the port |
+|---|---|
+| 2 | The two definitions printed with `pp.explicit` ([`logs/port-4.37.1/PrintStatement.lean`](logs/port-4.37.1/PrintStatement.lean)): the 46 lines of [`explicit/statement-explicit.txt`](explicit/statement-explicit.txt), byte for byte (SHA-256 `59dc5a9b…7409c`) |
+| 3, 4 | Both files compile. The output is [`GuthKatzBridge/Bridge.txt`](GuthKatzBridge/Bridge.txt) byte for byte (SHA-256 `2f728abe…5d249`): the same statement, and the same 3 axioms for the same 4 theorems |
+| 6 | The export of `guthKatz_richMotions` with everything beneath it: 211,524,193 bytes, SHA-256 `e3f3989b…be1e9`, 34,689 declarations. `leanchecker --from-export`: `Lean default kernel accepts the solution`. nanoda, with the same 3 axioms permitted: `Checked 34689 declarations with no errors` ([`logs/port-4.37.1/kernels.txt`](logs/port-4.37.1/kernels.txt)) |
+
+That session also reports exit code 0 of `leanchecker` for the two modules (row 5); no log of it is stored
+here. The statements that nanoda printed
+([`logs/port-4.37.1/nanoda-statements.txt`](logs/port-4.37.1/nanoda-statements.txt)) are those of
+[`logs/nanoda-statements.txt`](logs/nanoda-statements.txt), with one axiom printed two lines earlier.
+There are 556 more declarations than on Lean 4.36.0 because Lean's library and Mathlib differ between the
+two versions.
+
+Versions: Lean 4.37.1, commit `6be762c4573d467cf3159beda61a8e74cc269a36`; Mathlib at commit
+`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`, which is the commit that our Lean project uses. So a private
+build of our project can import the port and use the theorem. The account of the port itself, and of
+its checks, belongs to that session.
+
 ## What this does not show
 
-- **Our project still assumes the theorem.** PriceEntropy24 is private and uses Lean 4.36.0; our project
-  is public and uses Lean 4.37.1. So `RichMotionTail` stays a hypothesis of `small_height_cost_of_tail`
-  in our project. What is shown is that the hypothesis is a theorem with a machine-checked proof. Joining
-  the two needs a port of PriceEntropy24 and a decision on where it lives.
+- **Our public project still assumes the theorem.** PriceEntropy24 and its port to Lean 4.37.1 are
+  private; our project is public. So `RichMotionTail` stays a hypothesis of `small_height_cost_of_tail`
+  in our project. What is shown is that the hypothesis is a theorem with a machine-checked proof, in
+  our version of Lean as well. Joining the two in public needs a decision on where Astra's files live.
 - **The proof was not read.** The theorem of Guth and Katz is deep, and its proof in PriceEntropy24 is
   spread over many of the 126 files. No one here has read that proof. The claim rests on the kernels,
   and on the statement, which is short and is shown above in full.
@@ -163,5 +189,5 @@ It needs the private archive.
 
 ## Privacy
 
-`erdos-fishburn-research` is private. This folder holds only files written here: the names of modules and
-declarations of PriceEntropy24, digests and counts, and none of its source.
+`erdos-fishburn-research` is private, and so is the port. This folder holds only files written here: the
+names of modules and declarations of PriceEntropy24, digests and counts, and none of its source.
