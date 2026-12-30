@@ -74,6 +74,14 @@ Theorems whose proof is `sorry` in the files of Part I, with a tag:
 
 `goel_structure_theorem` (GoelEveryPoint.lean) uses the remaining placeholder `goel_inputs_a`.
 
+`price_P1`, state on 30 December 2026. ChatGPT's Lean project PriceEntropy24 (Lean 4.36.0) contains a
+theorem, `PriceEntropy.normalized_degree`, that is `PriceP1` in another vocabulary: `Subfield.closure
+(Set.range z)` for the field and `segmentLengths` for the distances. Its archived copy does not rebuild
+yet: 863 of its 901 files build, and one file, `Application/RestoreStage.lean`, is missing. The report is
+[`requests-for-astra/2026-12-30/1-missing-file/REBUILD.md`](../../requests-for-astra/2026-12-30/1-missing-file/REBUILD.md).
+Once the file is supplied and the proof replays, a bridge from that theorem to `PriceP1` removes this
+`sorry`.
+
 `theoremD`, `erdos_fishburn_strong_large_k` and `theoremC` are the final statements; they depend
 on the `sorry`s above and on nothing else. The numerical facts `0 < c_△ < c_□ < 1.066` are proved in
 Lean (`Constants.lean`); they are no longer part of the `Gap` input.
