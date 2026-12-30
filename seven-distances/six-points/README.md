@@ -112,6 +112,7 @@ distinct and non-zero.
 | `data/removed-from-v1.txt` | the 24 sets that the release's first `rigid6_7.txt.gz` listed but that lie on families |
 | `degenerate.py`, `realcheck.py` | components with no sampled real point |
 | `extension/` | the exact extension of the (5,≤4) lists, with its own README |
+| `exact/` | a second, exact computation of all patterns outside the 9,160 (not run in full yet), with its own README |
 | `data/rerun-zero-minors.jsonl.gz` | `solve6.py` (fixed) on the 2,681 patterns with a zero minor |
 | `data/recount.jsonl.gz` | `recount.py` output |
 | `data/six-points-curves.jsonl.gz`, `data/curves-zero-minors.jsonl.gz`, `data/hard.jsonl.gz` | curve and surface components |
