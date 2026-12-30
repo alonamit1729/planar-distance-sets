@@ -68,9 +68,10 @@ listed with the inequality each one needs. The 14 statements quoted from other w
 compared with their sources and agree. The proportion $\frac9{10}$ comes from one cut in
 Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameters of the
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
-proposed before, and this reading confirms them. Three passages of the proof, the finite
-counts that decide the proportion, are proved in Lean. The last sections describe them, state
-what a formal proof still has to supply, and list what remains to be done.
+proposed before, and this reading confirms them. Four passages of the proof are proved in
+Lean: the 3 finite counts that decide the proportion, and the bound of Section~22.2 for the
+overlap of a set with a rotated copy, with explicit constants. The last sections describe
+them, state what a formal proof still has to supply, and list what remains to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -144,11 +145,14 @@ are finite counts and inequalities between real numbers, and they are now proved
 into points, with every constant explicit; the cut and the count of colours of Section~25.6,
 for a cut at any level; and the last paragraph of the proof. One more theorem lists what a
 machine-checked proof of the Erd\H{o}s--Fishburn conjecture for large $k$ still has to
-supply.
+supply. A fourth passage is of another kind: estimate (22.4) of Section~22.2, which bounds
+the overlap of a set of small doubling with a rotated copy of itself, is proved with the
+explicit constants $C=4$ and $c=\frac1{14}$, together with the step of Section~25.2 that
+rests on it.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the three
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 4
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -913,8 +917,10 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Three passages of the proof are formalized.} They are finite counts and
+\textbf{Four passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
+The fourth is the first estimate in the proof of Proposition~22.1 of \cite{P}; its proof uses
+additive combinatorics and the arithmetic of the number field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
 project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
@@ -972,10 +978,70 @@ reaches before its last paragraph: a subset of at least $c_0n$ points with a box
 $L^{\delta/5}$ in which the product of the radii is bounded with $n$, not with the size of
 the subset. The theorem \texttt{priceB\_of\_core} shows that \texttt{PriceBCore c} implies
 \texttt{PriceB c} for every $c>\frac12$.
+\item \emph{Estimate (22.4) of Section~22.2, and the step of Section~25.2 that rests on it},
+in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Overlap.lean}{Overlap.lean}.
+Let $K$ be a number field of degree $d$. For $u\in K$ let $\mathrm{den}(u)$ be the ideal of
+the integers $x$ of $K$ for which $xu$ is an integer of $K$, and let
+\[
+   h(u)=\log\Nm\,\mathrm{den}(u)+\sum_{\sigma:K\to\C}\log^+|\sigma u|
+\]
+be the height of Section~22.1 of \cite{P}. The estimate says: if $V\subset K$ is finite with
+$|V-V|\le e^b\,|V|$ and $b\ge1$, and the set $2(V-V)$ contains an arithmetic progression of
+length $N$ with nonzero step, then
+$|V\cap(uV+t)|\le|V|\exp\big(Cb-c\min(\log N,h(u))/d\big)$ for every rotation $u$ and
+every $t$, with absolute constants $C$ and $c$. The theorem
+\texttt{overlap\_le\_of\_height} proves, for every $u$ and $t$ in $K$ and every real $b$,
+\[
+   |V\cap(uV+t)|\ \le\ |V|\,
+   \exp\Big(2b+\tfrac{15}{7}\log2-\frac{\min(\log N,\,h(u))}{14\,d}\Big).
+\]
+So (22.4) holds with $C=4$ and $c=\frac1{14}$ (\texttt{overlap\_le\_of\_height'}), and $u$
+need not be a rotation. The proof is the one of the manuscript, with the constants worked
+out. Write $\eta=|V\cap(uV+t)|/|V|$ and $A=V-V$. Ruzsa's triangle inequality through the
+overlap bounds $|V-uV|$ by $e^{2b}|V|/\eta$. The inequality of Pl\"unnecke and Ruzsa for
+the set $V\cup uV$ and Ruzsa's covering lemma then cover $2A+uA$ by $Q=(4e^{2b}/\eta)^7$
+translates of $A$, and by iteration $\sum_{i<j}u^i(2A)$ lies in $Q^j$ translates of $A$.
+These 3 tools are theorems of Mathlib. Let $T\le N$ be a positive integer such that no
+relation $\sum_ie_iu^i=0$ holds with integers $e_i$, not all $0$, of absolute value below
+$T$. Then $T$ consecutive terms of the progression in each summand give $T^j$ distinct
+sums, so $T\le Q$; this is the theorem \texttt{overlap\_pow\_le}, in the form
+$T\,|V\cap(uV+t)|^7\le4^7e^{14b}\,|V|^7$. An integer $T_0\ge\frac12e^{h(u)/(2d)}$ with
+the same property exists (\texttt{exists\_smallFree\_of\_height}), and one takes
+$T=\min(T_0,N)$. For the property it suffices that $T_0\le|\sigma u|$ for some embedding
+$\sigma$ (\texttt{smallFree\_of\_le\_norm}), or that $T_0^d\le\Nm\,\mathrm{den}(u)$
+(\texttt{smallFree\_of\_pow\_le\_absNorm}). The second case differs from the manuscript in
+one step. Where the manuscript uses the constant coefficient of the minimal polynomial of $u$
+and Gauss's lemma, the formal proof uses the leading coefficient $e_j$ of the relation
+itself: the element $e_ju$ is an algebraic integer, so $e_j$ lies in $\mathrm{den}(u)$ and
+$\Nm\,\mathrm{den}(u)\le|e_j|^d$ (\texttt{absNorm\_denIdeal\_le}).
+
+Section~25.2 of \cite{P} applies the estimate to the set $U=P-P$. That application is the
+theorem \texttt{card\_ratioPairs\_le\_of\_kappa}. If $|U|\le e^\kappa|P|$ with
+$\kappa\ge1$, and $2U$ contains a progression of length $N$ with nonzero step, then for
+every $u\ne0$ the ordered pairs of segments $(p,q)$, $(p',q')$ of $P$ with $p'-q'=u\,(p-q)$
+number at most
+\[
+   |P|^3\exp\Big(11\kappa-\frac{\min(\log N,\,h(u))}{14\,d}\Big).
+\]
+The theorem \texttt{sum\_card\_ratioPairs\_le\_explicit} sums this over a list, in the
+ranges of the manuscript. Suppose that $\kappa\le R^{0.005}$, $d\le R^{0.1}$ and
+$N\ge e^{R^2}$, and that the list has at most $e^{R^{1.1}}$ elements, each of them nonzero
+and of height at least $R^2$. Then for $R\ge182^{10}$ the pairs of segments of $P$ whose
+ratio is in the list number at most $|P|^3e^{-R^{1.8}}$. This is the final step common to the
+two cases of Section~25.2, where the bound is stated as $o(\omega n^3R^{-100})$ whenever
+$1/\omega$ is at most a fixed power of $R$.
+
+Two things are not in this file. The ideal $\mathrm{den}(u)$ is defined as above; that it
+equals the denominator ideal of the manuscript, the product of the prime ideals at which $u$
+has negative order, is a standard fact and is not proved there. And the rest of
+Section~22.2, which counts the rotations of bounded height and makes two omissions by
+means of \eqref{eq:22-2}, is not formalized.
 \end{enumerate}
-What these theorems take as hypotheses is not formalized: the bound \eqref{eq:22-2}, the
-count of comparisons and the structure of the labels (Sections 22.1 to~22.5 of \cite{P}),
-the estimate (25.6), and the construction of the box in Section~22.7. So the formal target
+What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
+\eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
+to~22.5 of \cite{P}, of which item~4 covers one estimate), the estimate (25.6), and the
+construction of the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
 moved.
 
@@ -1023,14 +1089,15 @@ Section~23 (number fields, 2 quoted statements) borrows only a count of units fr
 Section~18.2 and the covolume of an ideal from Section~22.7. Of Proposition~22.1 the count
 that decides the proportion is done (item~1 above), in the form of Lemma~\ref{lem:pairs}
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
-draw their proportion from it. What is left of that proposition is Sections 22.2 to~22.5
-and~22.7.
+draw their proportion from it. Its first estimate, (22.4), is done as well (item~4). What is
+left of that proposition is the rest of Section~22.2, Sections 22.3 to~22.5, and
+Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the three passages of
+assistant. So far a proof assistant has checked the 4 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

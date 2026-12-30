@@ -53,6 +53,32 @@ standard_only colour_condition_5771
 standard_only colour_condition_retuned
 standard_only pairs_to_points_after_cut
 
+-- Estimate (22.4) of Section 22.2 with explicit constants, and the final step of
+-- Section 25.2 (`AssertionB/Overlap.lean`).
+standard_only SmallFree.mono
+standard_only smallFree_one
+standard_only smallFree_of_le_norm
+standard_only rotSum_card_le
+standard_only rotPt_succ
+standard_only rotPt_mem
+standard_only pow_le_card_rotSum
+standard_only le_of_forall_pow_le_pow_mul
+standard_only overlap_pow_le
+standard_only mem_denIdeal
+standard_only denIdeal_ne_bot
+standard_only absNorm_denIdeal_le
+standard_only smallFree_of_pow_le_absNorm
+standard_only rotHeight_nonneg
+standard_only exists_smallFree_of_height
+standard_only overlap_le_of_height
+standard_only overlap_le_of_height'
+standard_only card_ratioPairs_le
+standard_only card_ratioPairs_le_of_height
+standard_only card_sub_sub_sub_le
+standard_only card_ratioPairs_le_of_kappa
+standard_only sum_card_ratioPairs_le
+standard_only sum_card_ratioPairs_le_explicit
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -75,5 +101,15 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @colour_condition_5770
 #check @colour_condition_5771
 #check @colour_condition_retuned
+#print SmallFree
+#print denIdeal
+#print rotHeight
+#print ratioPairs
+#check @overlap_pow_le
+#check @exists_smallFree_of_height
+#check @overlap_le_of_height
+#check @overlap_le_of_height'
+#check @card_ratioPairs_le_of_kappa
+#check @sum_card_ratioPairs_le_explicit
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
