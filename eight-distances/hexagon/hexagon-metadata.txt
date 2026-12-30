@@ -1,0 +1,66 @@
+HEXAGON SUBMISSION DATA
+Paper: The largest planar eight-distance set
+NEW PAPER (not a new version of an existing one)
+Upload: eight-distances-g8-v1-hexagon.zip (eight-distances.tex only; pdfLaTeX, 3 passes, 11 pages, no undefined references)
+Before uploading: create the GitHub release "g8-v1" (see INSTRUCTIONS.md); the paper's links to its programs point to that name.
+
+=== 01 THE WORK ===
+
+TITLE
+The largest planar eight-distance set
+
+ABSTRACT (paste as one line)
+We prove that a set of points in the plane with at most $8$ distinct distances has at most $19$ points, and that the only such set with $19$ points, up to similarity, is the hexagon of side $2$ in the triangular lattice. This confirms for $k=8$ the conjecture of Erdős and Fishburn that the maximum $k$-distance sets are pieces of the triangular lattice. The proof is computer-assisted. Points that meet all pairs at the largest distance can be removed so that at least $12$ points with at most $7$ distances remain. We determine all $972$ sets of that kind and extend each of them in exact arithmetic. One diameter graph, the $15$-cycle, needs a separate argument, which is elementary. The same method gives the $5$ sets of $18$ points with $8$ distances. The proof and its programs were produced by an AI model (Claude) and reviewed by another (ChatGPT); the computations have not been checked by a human (Section 8).
+
+AUTHOR COMMENTS
+11 pages, 2 figures. Sequel to Hexagon 2610.00534 (The largest planar seven-distance sets), on which it relies for the lists of distance patterns of 5, 6 and 7 points and for the sets with at most 6 distances. Computer-assisted: the main computation is the list of all 972 sets of 12 points with at most 7 distances (Singular, PARI, FLINT, SAT solvers), followed by an exact extension search. That list was found a second time by separately written programs with other methods. The classification of the 18-point sets uses in addition the list of 11-point sets with at most 7 distances, which has been computed once. ChatGPT (OpenAI) refereed the paper twice; several proofs in the text are from its second report and are credited there. An earlier, different proof of the bound g(8) <= 19 is kept in the repository as an independent check. Programs, data and logs, as cited in the paper: https://github.com/alonamit1729/planar-distance-sets/tree/g8-v1/eight-distances and https://github.com/alonamit1729/planar-distance-sets/tree/g8-v1/seven-distances
+
+PRIMARY SUBJECT
+math.CO — Combinatorics
+
+TAGS (Hexagon limit 64 characters)
+distinct distances, Erdős–Fishburn, triangular lattice
+
+CROSS-LIST SUBJECTS
+math.MG — Metric Geometry
+
+MSC2020 CLASSIFICATIONS (code 1 is primary)
+1. 52C10  Erdős problems and related topics of discrete geometry
+2. 52C05  Lattices and convex bodies in two dimensions (aspects of discrete geometry)
+3. 51K05  General theory of distance geometry
+4. 68V05  Computer assisted proofs of proofs-by-exhaustion type
+
+ARXIV IDENTIFIER
+(leave empty)
+
+=== 02 CONTRIBUTORS ===
+
+Contributor 1: Alon Amit (submitting contributor); Affiliation: (leave empty)
+
+Text of the contribution: Primarily AI-generated
+
+Human understanding: YOUR CHOICE, see INSTRUCTIONS.md. Suggested: the option that says the statements and the outline of the proof have been read by a human, but the proofs and computations have not been verified by a human. If you have not read the proofs, choose "None of this contribution has been checked and understood by any human."
+
+PROVENANCE STATEMENT
+The proof, all programs and computations, and the text were produced by Claude Opus 5.6 (Anthropic) in December 2026; the submission package was prepared by Claude Fable 5.2 (Anthropic), which reread the hand proofs. Alon Amit posed the problem, directed the work, asked for the combined paper and the independent checks, commented on the draft, and takes responsibility for posting; he did not write or verify the proofs or the programs. The claim g(8) = 19 and the plan of a first proof were put forward by Dot, an agent built on ChatGPT (OpenAI); that first proof, written and computed by Claude, is kept in the repository and is not used here. Astra, an agent built on ChatGPT, refereed the paper twice. Its second report supplied the proofs given in the paper of Theorem 1(2) from (1), of Lemma 5, of Steps 4-7 of Lemma 10, of the collinearity statement in Proposition 9 and of the end of Proposition 7; it asked for Lemma 8 and for exact comparisons in the extension program, and it reran the extension program, the SAT search and the checks on the families of solutions. Checks by AI: the list of 12-point sets was recomputed by separately written programs with other methods (same 972 sets); the extension step was repeated in floating point by a separate program and its counts were confirmed by an integer count inside the final sets; the second bound g(8) <= 19 from the first proof does not use these lists. Not independently repeated: the list of 11-point sets used for the 18-point classification. The paper relies on Hexagon 2610.00534v3 for the certified lists of distance patterns and the sets with at most 6 distances, and on published results of Altman, Fishburn, Erdős-Fishburn and Wei. No part is formalized. No human has verified the proofs or the computations.
+
+=== 03 TOOLS USED ===
+Anthropic: Claude Opus 5.6
+Anthropic: Claude Fable 5.2
+OpenAI: ChatGPT (agents Dot and Astra: referee reports, audits, several proofs)
+Singular (primary decomposition)
+PARI/GP via cypari2, FLINT via python-flint, SymPy (exact arithmetic)
+SAT solvers CaDiCaL and Glucose via python-sat
+msolve, Macaulay2, OR-Tools CP-SAT (independent check)
+Python
+
+=== 04 FORMALIZATION ===
+(none; leave empty)
+
+=== 05 FILES AND LICENSE ===
+Source ZIP: eight-distances-g8-v1-hexagon.zip
+AI provenance files: none
+License: CC BY 4.0 — Creative Commons Attribution 4.0
+
+RELATED PAPERS
+Hexagon 2610.00534 (The largest planar seven-distance sets): the case of 7 distances; this paper uses its lists.
