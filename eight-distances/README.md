@@ -4,8 +4,8 @@ Software and data for the paper *The largest planar eight-distance set* by Alon 
 eight distinct distances has at most 19 points, and the only one with 19, up to similarity, is the hexagon H₂ of side 2 in the
 triangular lattice. There are exactly five such sets with 18 points.
 
-- Paper: [`paper/eight-distances.pdf`](paper/eight-distances.pdf) (source `paper/eight-distances.tex`).
-- Posting on Hexagon: [`hexagon/`](hexagon) has the upload file, the text for the form and the steps (`INSTRUCTIONS.md`). The posted version cites the code at the tag `g8-v1`.
+- Paper: [Hexagon 2612.12529](https://hexagonmath.org/2612.12529), posted on 30 December 2026. The same text is here as [`paper/eight-distances.pdf`](paper/eight-distances.pdf) (source `paper/eight-distances.tex`).
+- The posted version cites the code at the tag [`g8-v1`](https://github.com/alonamit1729/planar-distance-sets/tree/g8-v1). [`hexagon/`](hexagon) has the file that was uploaded and the text of the submission form.
 - It extends the complete lists of 12-point and 11-point sets with at most seven distances in
   [`../seven-distances/twelve`](../seven-distances/twelve) and [`../seven-distances/eleven`](../seven-distances/eleven). Keep the two folders side by side.
 
