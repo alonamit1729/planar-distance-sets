@@ -1,7 +1,9 @@
 import ArithmeticRigidity.AssertionB.Box
 import ArithmeticRigidity.AssertionB.Chain
 import ArithmeticRigidity.AssertionB.Cut
+import ArithmeticRigidity.AssertionB.Evaluations
 import ArithmeticRigidity.AssertionB.HeightCount
+import ArithmeticRigidity.AssertionB.IntegralBasis
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.ModuleOverE
 import ArithmeticRigidity.AssertionB.Overlap

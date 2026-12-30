@@ -71,7 +71,7 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, apart
 from one count and on the theorem of Guth and Katz on rich motions, which another Lean
-project proves, the first half of Section~22.3, and Section~22.4. The last
+project proves, Section~22.3 as far as the count of evaluations, and Section~22.4. The last
 sections describe them, state what a formal proof still has to supply, and list what remains
 to be done.
 \end{abstract}
@@ -159,11 +159,14 @@ additive estimate of Section~22.3: the sum of the copies of the progression rota
 basis of the field of rotations has at most $n\,e^{40d^3R^4}$ elements. The seventh and
 the eighth are the algebra around it: the basis itself, made of products of at most $d-1$
 significant rotations, with the choice of the level $H$ of Section~22.3, and all of
-Section~22.4, which lifts the motion equation to the module of that section.
+Section~22.4, which lifts the motion equation to the module of that section. The ninth is
+the count of evaluations of Section~22.3, with the bound for the discriminant of the basis
+on which it rests: the sums $\sum_ix_i\beta_i$ over the vectors $x$ of integers of the field
+of rotations whose conjugates are at most $e^{R^6}M_i$ take at most $n\,e^{R^7}$ values.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 8
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 9
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -929,12 +932,12 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Eight passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Nine passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 5 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
-are Section~22.2, its first step, the sixth and the seventh are the first half of
-Section~22.3, and the eighth is Section~22.4. Their proofs use additive combinatorics, linear
-algebra and the arithmetic of the number field.
+The other 6 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+are Section~22.2, its first step, the sixth, the seventh and the ninth are Section~22.3 as
+far as the count of evaluations, and the eighth is Section~22.4. Their proofs use additive
+combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
 project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
@@ -1226,9 +1229,9 @@ chains gives $N_H=N_{He^{2R^3}}$ for one of them. The condition $2r\le R^2$ keep
 level below $e^{2R^5}$; the manuscript does not state it, and it holds there because
 $r\le R^{0.01}$.
 
-Not formalized of Section~22.3: the bounds for the index of the span of the $\gamma_j$ and
-for the discriminant, the rounding in this basis, the count of evaluations with the count
-(22.5) of lattice points, and the 2 consequences for the long indices.
+The bounds for the index of the span of the $\gamma_j$ and for the discriminant, and the
+count of evaluations, are item~9. Not formalized of Section~22.3: the rounding in this
+basis, the count (22.5) of lattice points, and the 2 consequences for the long indices.
 \item \emph{Section~22.4, the lifted motion equation}, in
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Lifting.lean}{Lifting.lean}.
 For fixed offsets $s$ and $t$, Section~22.4 of \cite{P} considers the solutions of the
@@ -1293,11 +1296,80 @@ that contains $E$, is at most $R^2$.
 With this, every statement of Section~22.4 has a formal proof, the first one under the
 condition on $|B|$ just stated. The section is used in Section~22.5, which is not
 formalized.
+\item \emph{Section~22.3: the discriminant of the basis and the count of evaluations.} The
+files are
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/IntegralBasis.lean}{IntegralBasis.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Evaluations.lean}{Evaluations.lean}.
+After the integral elements $\gamma_j$ of item~7 the manuscript says: ``By the basis
+determinant, the integer span of these elements has index in $\mathcal O_E$ of log at most
+$O((d+2)^5(R^2+1))$, also a bound for $\log|\disc E|$.'' Let
+$\gamma_1,\dots,\gamma_m$ be a basis over $\Q$ of a number field $E$ of degree $m$ that
+consists of algebraic integers whose conjugates are at most $G$ in absolute value, and let
+$\Delta=\det\big(\operatorname{Tr}(\gamma_i\gamma_j)\big)$ be its discriminant. The theorem
+\texttt{exists\_discr\_int} proves that $\Delta$ is a nonzero integer with
+\[
+   |\Delta|\ \le\ m!\,\big(m\,G^2\big)^m ,
+\]
+since each entry of the matrix is a trace of a product of 2 basis elements, at most $mG^2$
+in absolute value. The theorem \texttt{discr\_eq\_index\_sq\_mul} proves
+$\Delta=I^2\disc E$, where $I$ is the index of the integer span of the
+$\gamma_j$ in $\mathcal O_E$. So $|\disc E|\le|\Delta|$ and $I^2\le|\Delta|$
+(\texttt{abs\_numberField\_discr\_le}, \texttt{index\_span\_sq\_le}). For the $\gamma_j$
+of item~7, where $G=e^{2(d-1)R^2}$ and $m\le d$, this gives
+$\log|\Delta|\le2d\log d+4d^2R^2$, within the bound of the manuscript.
+
+The second paragraph of Section~22.3 ends: ``Consequently there are $\le ne^{R^7}$ different
+evaluations $\alpha x$ for $x\in\mathcal O_E^{\,r}$ with
+$\max_\sigma|\sigma x_i|\le e^{R^6}M_i$ for every $i$. Indeed each $x_i$ in the rational basis
+$\gamma_j$ has fixed common denominator given by the lattice index and coefficients of
+absolute value at most $e^{2R^6}M_i$ by cofactors. After clearing this denominator and
+absorbing the integers in $\gamma_j/v_j$, the resulting integer boxes are covered by
+$\exp(O(drR^6))$ translates of the boxes in $\sum_jv_jB$, within the stated bound.'' Here
+$\alpha x=\sum_ix_i\beta_i$, and $B=\{\alpha x:x\in\Z^r,\ |x_i|\le M_i\}$ is the progression
+of (22.1). The formal proof takes these steps, with the discriminant $\Delta$ as common
+denominator in place of the index; $\Delta$ serves as well, because
+$\Delta\,\mathcal O_E\subseteq\sum_j\Z\gamma_j$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exists\_int\_coords}: every algebraic integer $z$ of $E$ whose conjugates are
+at most $X$ in absolute value has $\Delta z=\sum_ja_j\gamma_j$ with integers
+$|a_j|\le m^2\,m!\,(mG^2)^m\,G\,X$. The proof is Cramer's rule for the matrix of traces,
+which is the ``cofactors'' of the manuscript.
+\item \texttt{prog\_mul\_subset}: for an integer $T\ge0$ the box of widths $TM_i$ is covered
+by at most $(2T+1)^r$ translates of the box of widths $M_i$. Each coordinate $n$ with
+$|n|\le TM_i$ is $q\,(2M_i+1)+\rho$ with $|q|\le T$ and $|\rho|\le M_i$
+(\texttt{exists\_centred\_div}).
+\item \texttt{exists\_finset\_evaluations}: write $\gamma_j=m_jv_j$ with natural numbers
+$m_j$, and let $T\ge m_j\,m^2\,m!\,(mG^2)^m\,G\,X$ for every $j$. For $x\in\mathcal O_E^{\,r}$
+with $\max_\sigma|\sigma x_i|\le XM_i$ one gets
+$\Delta\cdot\alpha x=\sum_jv_j\,\alpha\big(a^{(j)}\big)$ with integer vectors
+$|a^{(j)}_i|\le TM_i$. So all these evaluations lie in one set of at most
+$(2T+1)^{rm}\,\big|\sum_jv_jB\big|$ elements.
+\item \texttt{card\_evaluations\_le}: the statement of the manuscript. Let $S$ be a set of
+significant rotations, that is of nonzero elements of height at most $R^2$, each with a
+motion $z\mapsto uz+t$ that maps at least $n\,e^{-R^4}$ points of $P$ into $P$; let
+$E=\Q(S)$ have degree at most $d$; and let $|P-P|\le e^\kappa n$ with $\kappa\le R^4$ and
+$B\subseteq2(P-P)$. If $2rd\le R$ and $8d\le R$, then at most $n\,e^{R^7}$ elements of $K$
+are evaluations $\alpha x$ with $x\in\mathcal O_E^{\,r}$ and
+$\max_\sigma|\sigma x_i|\le e^{R^6}M_i$ for every $i$.
+\end{itemize}
+In the last theorem $T$ is the least integer that is at least
+$e^{(d-1)R^2}\,m^2\,m!\,(mG^2)^m\,G\,e^{R^6}$, so that
+$2T+1\le\exp\big(R^6+4d^2R^2+2d^2\big)$, and with item~6 the logarithm of the count is at
+most
+\[
+   \log n+rd\,\big(R^6+4d^2R^2+2d^2\big)+40\,d^3R^4\ \le\ \log n+R^7 .
+\]
+The 2 conditions $2rd\le R$ and $8d\le R$ are not stated in the manuscript. They hold there
+for large $R$, because $r\le R^{0.01}$ by (22.1) and $d=R^{o(1)}$. The coefficients are at
+most $TM_i$, less than the $e^{2R^6}M_i$ of the manuscript. The count is used for (22.5),
+which is not formalized.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6 and~7 the first
-half of Section~22.3, and item~8 Section~22.4), the estimate (25.6), and the construction of
+to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6, 7 and~9
+Section~22.3 as far as the count of evaluations, and item~8 Section~22.4), the estimate
+(25.6), and the construction of
 the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
 moved.
@@ -1349,16 +1421,17 @@ that decides the proportion is done (item~1 above), in the form of Lemma~\ref{le
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
 draw their proportion from it. Section~22.2 is done as well (items 4 and~5), apart from one
 count and on the theorem of Guth and Katz, which has a formal proof outside the project. Of
-Section~22.3 the basis of monomials, the additive estimate and the choice of the level $H$
-are done (items 6 and~7), and Section~22.4 is done (item~8). What is left of that
-proposition is the second half of Section~22.3, which counts the lattice points (22.5) and
-treats the long indices, then Section~22.5 and Section~22.7.
+Section~22.3 the basis of monomials, the additive estimate, the choice of the level $H$, the
+discriminant of the basis and the count of evaluations are done (items 6, 7 and~9), and
+Section~22.4 is done (item~8). What is left of that proposition is the rest of
+Section~22.3, which rounds in the basis, counts the lattice points (22.5) and treats the
+long indices, then Section~22.5 and Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 8 passages of
+assistant. So far a proof assistant has checked the 9 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
