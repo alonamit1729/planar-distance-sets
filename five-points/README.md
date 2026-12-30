@@ -6,7 +6,7 @@ ways to split the ten pairs of five points into seven distance classes, all 76 o
 a 3-parameter family (up to similarity), and there are no rigid, 1- or 2-parameter configurations.
 That cell was computed with msolve and Singular in `tools/fixed-distances` of `alonamit1729/affinemess-website`.
 The code here is new, shares nothing with it, and uses only Python, NumPy, SymPy and mpmath (interval
-arithmetic). It confirms the cell in full. Total running time is about 10 seconds.
+arithmetic). It confirms the cell in full. The optional regression suite is separate from the three main steps.
 
 | step | claim | file | how it is proved |
 |---|---|---|---|
@@ -14,7 +14,7 @@ arithmetic). It confirms the cell in full. Total running time is about 10 second
 | 2 | All 76 types are realizable, each with a 3-parameter family. | `realize.py` → `realizations_5_7.json` | For each type a configuration with exactly the seven prescribed distance classes is found numerically, three coordinates are fixed at dyadic rationals, and the Krawczyk interval test certifies a unique exact solution of the remaining 3×3 system in a tiny box. On that box, interval arithmetic shows that the seven class distances are pairwise different and nonzero, and Krawczyk's success implies the 3×3 Jacobian block is invertible. By the implicit function theorem the type's realization space contains a smooth 3-dimensional manifold there. |
 | 3 | No type has hidden rigid, 1- or 2-parameter configurations. | `degenerate.py` → `degenerate_5_7.json` | See below. |
 
-Coordinates are taken in the slice p₀ = (0, 0), p₁ = (1, 0), which meets every similarity class once, so a
+Coordinates are taken in the slice p₀ = (0, 0), p₁ = (1, 0), which fixes direct similarities of labelled points. Reflection in the x-axis remains if indirect similarities are allowed. Thus a
 type is three equations (one per extra coincidence) in six unknowns.
 
 ## Step 3 in detail
@@ -28,17 +28,19 @@ drops.
   squared distances and the 21 differences of class distances (a Gröbner basis computation in SymPy, exact
   over ℚ). For **70 types** this gives the unit ideal: the rank never drops at a nondegenerate point, even
   over ℂ.
-- For the other **6 types** the rank does drop, always on a 2-dimensional set of configurations in which
-  four of the points are collinear (the printed bases show it; for type 71 one also uses that a real
-  cross product (p₃ − p₄) × (p₄ − p₁) = 0 with p₂ ≠ p₁ makes p₁, p₂, p₃, p₄ collinear). Geometrically, a
-  quadrilateral with two pairs of equal opposite sides (or the analogous condition) has two real branches,
-  parallelogram and isosceles trapezoid, which cross exactly at the collinear position. For each of these
-  types `degenerate.py` writes down an explicit 3-parameter family that solves the equations identically
-  (checked symbolically), whose boundary is the whole rank-deficient set (checked symbolically), and on
-  which a 3×3 minor of the Jacobian is not identically zero (certified by interval evaluation). So every
-  rank-deficient configuration is a limit of smooth points of a 3-parameter family of the same type: none
-  is isolated, and none lies on a lower-dimensional piece. The real dimension is never more than 3 either,
-  since a 4-dimensional piece would consist of rank-deficient points, and those form only 2-dimensional sets.
+- For the other **6 types** the valid rank-deficient set is a smooth surface of rank exactly 2.
+  Types 20, 57, 63, 71 and 73 have four collinear points there. **Type 60** has two distinct
+  lines through p₀, containing the triples 013 and 024. In that row p₂ = p₁ is a collision and
+  p₂ = −p₁ would force D₃₄ = D₀₁, an extra equality (D denotes squared distance).
+- In the labelled slice, each exceptional germ is two smooth 3-dimensional branches meeting
+  transversely inside a smooth 4-dimensional manifold. See [the local proof](SINGULAR.md).
+  The tabulated family is one branch. Its indicated parameter slice is the intersection with
+  the other branch. All rows are restricted to distinct points and exactly the prescribed
+  seven classes. Each branch contains smooth valid configurations arbitrarily close to the
+  crossing, so local dimension is always 3.
+- `degenerate.py` checks both inclusions. It substitutes the special slice into the saturated
+  basis and reconstructs the six coordinates from recovered parameters modulo that basis,
+  inverting only D₁₂ for 71 and D₂₃ for 73. The interval minor is an additional witness.
 
 | type | classes of size > 1 (points 0–4) | rank-deficient configurations | family through them |
 |---|---|---|---|
@@ -52,11 +54,20 @@ drops.
 The old computation also reported full Jacobian rank everywhere for 70 types and six types needing a closer
 look; the two counts agree. Type numbers are positions in `orbit_reps(7)` from `patterns.py`.
 
+## Audit
+
+ChatGPT audited Step 3 on 26 December 2026. It corrected the description of the six exceptional types: an
+earlier version of this page said that all six have four collinear points, which is false for type 60
+(the points (0, 0), (1, 0), (0, 1), (−2, 0), (0, 3) have rank 2 and only the collinear triples 013 and 024).
+The local proof in [`SINGULAR.md`](SINGULAR.md), the check of the reverse inclusion in `degenerate.py` and the
+tests in `test_singular.py` are from that audit. The statement of the cell is unchanged.
+
 ## Run
 
     pip install sympy mpmath numpy
     python3 patterns.py 7     # 76 types (Burnside and canonical forms)
     python3 realize.py        # 76 of 76 certified realizable, smooth 3-dimensional families
-    python3 degenerate.py     # 70 full rank + 6 checked; asserts 76
+    python3 degenerate.py     # 70 full rank + 6 checked in both directions
+    python3 -m unittest -v test_singular
 
 `patterns.py d` works for any d; `realize.py` and `degenerate.py` are written for d = 7 (three equations).
