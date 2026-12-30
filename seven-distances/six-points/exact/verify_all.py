@@ -3,7 +3,7 @@
 usage: python verify_all.py RELEASE OUTDIR [-j WORKERS] [--limit N] [--hard] [--replay FRACTION]
   RELEASE   rigid6_7.txt.gz of release g7-six-points-v1 (its SHA-256 is pinned below)
   OUTDIR    proofs go to OUTDIR/chunks/<sha256>.gz; run the same command again to resume
-  --hard    ten times longer time limits, for patterns that failed before
+  --hard    more relabellings and longer time limits, for patterns that failed before
   --limit   stop after N new patterns (testing)
   --replay  solve nothing: check the saved proofs again, a random FRACTION of them (1 = all)
 
@@ -59,7 +59,7 @@ def load_rows(release, cohort, G):
 
 def hard(g, p):
     signal.signal(signal.SIGALRM, generate.alarm); t = generate.cpu(); trials = []
-    for seed, sec in [(0, 300), (42, 300), (517, 300), (67, 600), (9876, 600), (2026, 600), (77, 1200), (31337, 1200)]:
+    for seed, sec in [(s, 30) for s in range(1000, 1008)] + [(s, 150) for s in range(2000, 2006)] + [(s, 900) for s in range(3000, 3004)]:
         q, _ = generate.chart(p, seed); signal.alarm(sec)
         try:
             proof, r, f, W = eliminate(q, timeout=sec)
