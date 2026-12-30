@@ -23,7 +23,19 @@ def relation(h, rule, x, cap=60):
         u = A.reduce_poly(A.times(u, {x: 1}), rule)
     raise ValueError('no relation within cap: positive-dimensional?')
 
-def solve(p, rows, seed=0, timeout=60, k=1):
+def solve(p, rows):
+    """the engine alone if it can, else the enlarged equations, over several relabellings"""
+    pr = generate.job((0, p))
+    if pr[4]:
+        q, _ = generate.chart(p, pr[2][-1][0]); _, r, f, W = A.eliminate(q, *pr[4])
+        counts, items, _ = catalog.fast(q, r[1], f, W); require(counts[4] == 0, 'collinear')
+        return 'engine', counts, len(items), agree(items, rows)
+    for seed in (0, 1000, 1001, 1002, 1003):
+        try: return enlarged(p, rows, seed)
+        except (A.subprocess.SubprocessError, ValueError) as e: last = e
+    raise last
+
+def enlarged(p, rows, seed=0, timeout=20, k=1):
     """-> degrees of the g_i, engine counts, classes, agreement with the published rows"""
     q, _ = generate.chart(p, seed); F = A.build(q)
     rule = A.replay(F, A.search(F, timeout)); h = {0: 1}
@@ -50,7 +62,7 @@ def solve(p, rows, seed=0, timeout=60, k=1):
 
 def agree(items, rows):
     """'exact': one set to one row at 14 digits. 'rounding': the same, once the half-unit cell is widened by one part in 10^4.
-    That is needed for values whose digits after the 14th are 50000..., which mpmath's nstr rounded down in the published list."""
+    That is needed for values whose digits after the 14th are 50000..., where the published list rounded the wrong way."""
     if catalog.compare_fast(items, rows)[0]: return 'exact'
     old = catalog.decimal_cell
     def wide(s):
