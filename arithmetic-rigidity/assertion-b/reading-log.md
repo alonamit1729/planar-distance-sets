@@ -449,3 +449,58 @@ Verdict: re-derived, every step. No error, no gap. Pure algebra: no use of `D(P)
   (`12 eps = 12 xi/10^4 < delta = 62.5 xi/10^4`); the bilinear map `M` is well defined
   and symmetric; Lemma 19.1 (no zero divisors) by the trace from `K k'` to `K`.
 - 19.4: finite fibres of the projected Segre map, at most `e^{O(m^2)}` points.
+
+## Section 20: factorizations of a moving product (lines 5786 to 5996)
+
+Verdict: re-derived, every step. No error, no gap. Pure algebra: no use of `D(P)`.
+
+- `Q(T) = M(Te + a, Te + b)` never vanishes; the set `C` of projective factors of
+  `[M(e, e)]` has at most `e^{O(m^2)}` elements, each with `ev(C) != 0`.
+- 20.1: rational coordinates (`O(m')` variables, `O((m')^3)` equations of degree 2);
+  the embedding matrix splits each complex fibre into the product of the embedded
+  systems, all finite, so every solution is isolated; (19.1) over `Q`; Kronecker
+  substitution `Y = X^{1+D}` for the factors; the monic form
+  `A_0^{l-1} F_0(T, Y/A_0)`; rational root gives integral root; candidate tuples
+  `e^{O((m')^2)}`; residual equations.
+- 20.2: primitive representatives; `M(f, g)` primitive of degree `deg f + deg g`;
+  (20.5); a constant factor gives the first alternative; finiteness of the normalized
+  linear solutions through the values at `T = 0, 1, 2`; unique factorization of
+  `(T + ev a)(T + ev b)` in `K[T]`; the relation has log size below `Gh`, so it holds in
+  `F`.
+- 20.3 (integral roots, a determinant argument in the style of Bombieri–Pila and
+  Heath-Brown): root bound `U = exp(R^3)`; `R^6` primes in `[2 sqrt B, R^{10} sqrt B]`
+  with product `> exp(R^5)`; power-series lift modulo `p^{M^2}`; Vandermonde divisibility
+  `p^{M(M-1)/2}`; size bound `< p^{M(M-1)/2}` because `(k-1)/(M-1) <= 1/2`; the resultant
+  with `F` bounds each class by `lk + D_1 l`; total `<< R^{24} sqrt B`. Self-contained:
+  the reference to Dèbes and Walkowiak is only for comparison.
+
+## Section 21: compressing the heights (lines 5998 to 6258)
+
+Verdict: re-derived, every step. No error, no gap. Retention is `(1 - o(1)) n`.
+
+- 21.1 (content of affine forms): hits above `Z = exp(L^{tau/2})` through a two-row
+  minor, in the two cases (variable coefficients of rank one, or two independent ones),
+  fraction `o(exp(-L^{tau/8}))`; at least `l = ceil(L^{tau/8})` hit primes below `Z`:
+  `2 (d sum 1/p)^l / l!`; log count of contents
+  `O(l L^{tau/2} + d l (L^gamma + log 2d)) <= L^{2 tau}`; scalars `lambda` with
+  `F_1(x) = lambda F_2(y)`: ideal from the two contents, then unit intervals and units.
+- 21.2: `log M_1 >= L^{0.9}`; boxes of total size `n exp(O(L^eps))`; a bad segment has
+  rank at least two for its form and for the conjugate form (rank one would give log
+  size `(m')^{O(1)}(h + L) < exp(L^gamma)` by (19.5)).
+- 21.3: lines `ke`, `kC`; the product relation has coefficients below `e^{h_0}`;
+  Lemma 20.1 with `B = 2 M_1`, exceptional fraction
+  `exp(O(L^gamma) - L^{0.9}/2)`; (21.5); injectivity of `M(e, .)` and `M(C, .)`;
+  exclusions cost `n exp(O(L^eps + m^2) - L^{tau/8}/2) n = o(n^2)` segments;
+  list of multipliers of size `exp(O(L^{2 tau}))`.
+  **D enters**: `B_0^2 << D(P) n^3 (1 + L^{3 tau})`. This is `o(n^4)` for every fixed
+  `C*` (it only needs `D(P) <= n L^{-3 tau - c}`).
+- Clearing: `log Pi <= exp(O(L^{tau + eps}) + L^gamma) <= exp(L^xi)`.
+- 21.4: Section 18 with `theta < eps/100`, then (5.3) gives (21.3); the field of the
+  normalized configuration is conjugation stable by Lemma 2.1 (**D enters**); (21.1).
+- 21.5: `log M_1 >= L^{1 - 2 rho}`; at most `exp(O(L^{rho + 0.4 a}))` cosets of
+  `beta_1 K_1`; a motion with `exp(L^{0.2})` matches has its multiplier in `K_1`;
+  Lemma 2.1 (**D enters**).
+- Remark for the strong form: the proposition is printed for sequences with
+  `D(P) = o(n / sqrt L)`. The proof uses only `D(P) <= C* n / sqrt L` on the current set;
+  the "o" serves only to keep the hypothesis `D(P) <= n / sqrt L` after passing to
+  `(1 - o(1)) n` points, where a fixed constant changes by a factor `1 + o(1)`.
