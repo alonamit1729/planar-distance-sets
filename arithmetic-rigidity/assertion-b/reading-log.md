@@ -541,3 +541,40 @@ retained points, so it matters most for the strong forms.
   parameters are far below `R^{20}`.
 - The hypothesis `D(P) <= n / sqrt L` of 22.1 is used only in the Cauchy–Schwarz step
   above (and through the number of colors `D(P) R^{0.04}`).
+
+## Section 23: two number field estimates (lines 6731 to 6920)
+
+Verdict: re-derived, every step, with three classical facts quoted (the explicit formula
+for the Dedekind zeta function, the tower formula for discriminants, the convex body
+theorem). No error, no gap. No use of `D(P)`.
+
+- Lemma 23.1: `-zeta_K'/zeta_K(s) <= 1/(s-1) + (1/2) log D_K + O(d)` for `1 < s <= 2`
+  (zero terms have positive real part; the gamma terms are in fact negative there);
+  `sum_{log Np <= V} log Np / Np <<_c V`; integration from `1 + 1/B` to `1 + 1/A`; the
+  two error sums are `O_c(1)`.
+- Lemma 23.2: `u = z / tau z` (Hilbert 90 by `z = 1 + u`); `(z) = b (a O_K) c` with
+  `N c = Q(u)`; Minkowski on `a^{-1}`; `prod B_rho = N a (N b Q)^{1/2}`; at most
+  `exp((1/2) log D_F + O(d log(2 + H + d)))` ideals `a` by Rankin's trick; unit bins
+  (each `q_rho <= U_0`, sum `>= 0`); lattice points of the scaled lattice in the box:
+  packing in lower dimension (uses `x >= 10 d (H + d^2 + 1)`), Voronoi cells in full
+  dimension. (23.2) follows.
+- 23.3: `l = o(H)`; saving `H/5`. Lemma 23.3: reciprocal sum over denominators involving
+  `p` is `<= p^{-1} exp(R^{0.01})`; products of `k` rotations with distinct large primes;
+  at least `exp(kx - k R^{0.68})` distinct products; `log Q` of a product in
+  `[kx - k R^{0.67}, kx + k]`; `d k R^{0.68} = o(H)`; contradiction with (23.2).
+
+## Section 24: congruence sums up to nearly the size of the set (lines 6922 to 7106)
+
+Verdict: re-derived, every step. No error, no gap. No use of `D(P)`.
+
+- 24.1: `|B_j| >= |B| (3 M^j)^{-r}`; `M_1 >= M^3`; `beta_1` generates each quotient;
+  class size `<= n e^kappa / r_b`; `|2U mod b| <= e^{5 kappa} r_b`; good moduli:
+  `q_b <= e^{5 kappa} r_b`, `|U ∩ b| <= n e^{8 kappa} / q_b`; bad moduli: shortest path
+  argument (24.3); divisor bound `(1 + O(d(H_* + 1)))^{b+1} = e^{o(lambda)}`.
+- 24.2: (24.4) by disjoint translates in `C + B_2`; closeness forces
+  `|chi(v) - psi(v)| <= e^{-3 lambda/2 + o(lambda)}` on `B_1`; at most one close
+  character per modulus; (24.5).
+- 24.3: Gram matrix `|F_B(chi psi-bar)|^4 / sqrt(q_a q_b)`; Schur test; Parseval with
+  `q_b c_b(B) <= 1 + O(r/M)`; `sum 1/q_b <= (1 + d)^b (1 + log Y)`; translation
+  argument with `|P - 8U| / |V| <= e^{17 kappa + s}`; duality; expansion of
+  `c_b(V, W) - 1/q_b` by exact support.
