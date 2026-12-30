@@ -5,8 +5,9 @@ Hexagon 2612.03581v1 (113 pages), TeX source `89-proof.tex` from
 https://hexagonmath.org/src/2612.03581v1. Line numbers are lines of that file; equation and
 section numbers are those of the PDF. Reader: Claude (Fable 5.2), one session, from
 30 December 2026, no helpers. The earlier notes `../journal/P-audit-*.md` and
-`P2-audit-*.md` (fast readings of 18 and 19 December) were opened only after each section had
-been read here.
+`P2-audit-*.md` (two readings of each section, made on 19 December in four segments by
+separate sessions) were opened only after the whole reading and its first write-up were
+complete. The comparison with them is the last section of this log.
 
 Verdict words, per step:
 
@@ -693,9 +694,11 @@ number at most `a / 10^5`. In detail: `L^rho <= R^{10^{-9}}` holds for every
 `b X = o(L)` and `X W^5 = o(L)` for `b` near `W^3`; `log((log Y) / X) = eta W + o(1)`.
 
 This changes one constant of the manuscript (and, for `epsilon < 1/5770`, one
-parameter). It is my observation, not a statement of the manuscript. Second look on
-30 December 2026: confirmed. Our paper (`v3/paper/s3-boxes.tex`, Remark "Retention closer
-to one") says that the constant 10 cannot simply be enlarged; on this reading it can.
+parameter). It is not a statement of the manuscript. Second look on 30 December 2026:
+confirmed. Our paper (`v3/paper/s3-boxes.tex`, Remark "Retention closer to one") says that
+the constant 10 cannot simply be enlarged; on this reading it can. Both observations had
+been made on 19 December, as I found when I opened the earlier notes (last section of
+this log): I reached them here without those notes.
 
 ## Quoted outside theorems, compared with their sources
 
@@ -722,7 +725,9 @@ hypotheses. None of these theorems was re-proved here.
 | 6774 | Sutherland, Theorem 12.19 and Proposition 12.27 | not reachable from this network | tower formula `D_K = D_F^2 N_F(d_{K/F})` for `[K : F] = 2`; a prime of `F` ramifies in `K` exactly when it divides `d_{K/F}` | both facts checked against Lang, *Algebraic Number Theory*, 2nd ed., Chapter III: Proposition 5 with the rule after it (differents multiply in towers), Proposition 8 (a prime divides the different exactly when it is ramified) and Proposition 14 (the discriminant is the norm of the different) |
 
 Line 5931 cites Dèbes and Walkowiak for comparison only; nothing is taken from it, and
-it was not read (the host is not reachable from this network).
+it was not read (the host is not reachable from this network). The first reader of
+19 December read it (`../journal/P-audit-sec18-22.md`, section 8) and found the citation
+accurate.
 
 Used without a citation, and proved or standard: the Ruzsa triangle and covering
 inequalities and Plünnecke's inequality (Section 5), the Balog–Szemerédi–Gowers argument
@@ -746,3 +751,90 @@ segments, colors). Every row of Goel's table for these sections is in this log, 
 every "D enters" of this log falls under a row of his table (this log is finer inside
 Section 10). Goel's rows for Sections 7 and 8, and for (2.4) and (2.5), concern
 Assertion A.
+
+## Comparison with the readings of 19 December
+
+Opened on 30 December, after everything above was written and the report was drafted.
+
+**What they are.** During the campaign of 18 to 20 December, Sections 9 to 25 were cut
+into four segments (9 to 11, 12 to 17, 18 to 22, 23 to 25). Each segment was read line by
+line by one session (`../journal/P-audit-sec*.md`), and then again by a second session
+that wrote its verdicts before opening the first reader's notes
+(`../journal/P2-audit-sec*.md`). Each reader marks the steps of the segment as verified,
+meaning re-derived from the text, with one exception: the first reader of Sections 18 to
+22 marked the heights of the factors after the Kronecker substitution (lines 5844 to 5851,
+Section 20.1) as plausible; the second reader derived the bound, and it is re-derived
+above.
+Each reader took the other segments and Part I as given. They also tried to build
+counterexamples to intermediate statements and ran small numerical tests
+(`../code/R/phase11`, `phase20a`, `phase20b`, `phase20c`), which I did not.
+
+**Verdicts.** All eight notes: no error, no gap. Their own estimates that a segment is
+correct as written: 0.75 and 0.85 (Sections 9 to 11), 0.80 and 0.83 (12 to 17), 0.65 and
+0.80 (18 to 22), 0.85 and 0.85 (23 to 25). My verdict above is the same for every section.
+
+**Constants.** The same on every point:
+
+- The distance hypothesis is used only for the current set, with a power of `L` or `R` to
+  spare, never as `D sqrt(L) / n -> 0`. Their lists of places (by line number: 3235, 3309,
+  3320 to 3324, 3367, 3474, 3490 to 3491, 3503, 3591, 3715, 3776, 3800; 4251, 5087, 5186 to
+  5189; 5541 to 5544, 5551 to 5563, 5583, 6001, 6089, 6200 to 6202, 6224, 6237, 6257, 6278,
+  6305, 6662 to 6668; 7111, 7120, 7121, 7364, 7451) are the "D enters" entries of this log
+  for Sections 9 to 25. The entries of this log for Sections 2, 5 and 6 are outside their
+  segments.
+- Proposition 22.1 with its constants: retained `c_ret omega n^2` and first line of (22.2)
+  with constant `C_0` give `(c_ret / C_0 - o(1)) n` points (`P-audit-sec18-22.md`,
+  headline and section 5; confirmed in `P2-audit-sec18-22.md`, section 4). This is the
+  lemma of the report.
+- The proportion `0.9 - o(1)` in the small-discriminant case, `1 - o(1)` in the other.
+- "10 may be replaced by any K <= 5770 with the same eta" (`P-audit-sec23-25.md`, 3.6 and
+  claim (b)), and "eta itself is a free small parameter of Section 25 ... c_0 can be any
+  constant below 1" (`P2-audit-part4.md`, 3.3). The referee report of ChatGPT
+  (`../sources/chatgpt-referee-report-2026-12-19.txt`, "A proposed refinement of the Price
+  input") proposes `eta = a / (10^5 A)` with the cut at `A eta W` and lists the conditions
+  to check; they are the ones checked in "The strong forms" above.
+
+**Small points recorded there and not above.** I looked at each place afterwards; they
+are as recorded, and none affects a proof.
+
+- Section 9.5: the ball condition is assumed for `u <= 1` and used for squares of side
+  `O(u)` with `u <= 2` (lines 3187, 3202). The quantifier on the centre `x` is not stated.
+- Lemma 9.1: the large range uses (2.11), valid for `j >= 12`, so `b >= 24`; the bounded
+  range covers `2 <= b < 24`.
+- Section 14.2, line 4577: the approximate group of Tao's theorem is said to contain the
+  identity; Tao's definition does not say so; `H` can be replaced by `H` with the identity
+  added.
+- Lemma 14.1: the hypothesis `r >= P^{0.8}` (line 4444) is not used.
+- Section 15.2, line 4953: "for sufficiently large A and then sufficiently large S" is
+  used through a sequence with `A -> infinity`, so `A(b)` is not effective.
+- Section 18.2, line 5564: "all orders in the first coordinate"; both coordinates are
+  covered because the applications run over all places.
+- Section 21.5, line 6247: `rho < a/100` suffices there, while (22.1) needs
+  `rho <= a/200`; Section 25 takes `rho < a / 10^9`.
+- Lemma 23.3 holds in the regime stated in the paragraph before it (line 6860), which the
+  statement does not repeat.
+- Section 25.6, lines 7446 to 7456: off `S_0`, a prime ideal of degree one is not fixed by
+  `tau` (a fixed unramified prime lies over an inert prime of the fixed field, so its
+  degree is even); this is used silently.
+
+**Small points above and not there.** The factor `1/2` in Section 10.2; the reference
+"Yu, §4.3" for Yu's Section 3.3; `S^{4D}` against `S^{6D}` in Section 11.2; the sign of
+the gamma terms in Lemma 23.1; `O(1)` against `o(W)` in (25.6). The remark on the norm in
+(14.3) is in both. The diagonal term at line 7411 (it needs `Y/n <= e^{-19 R^{0.07}}`, not
+only `Y < n`) is in the second reader's notes and above.
+
+**Sources.** The earlier readers read at the source: Guth and Katz (Proposition 2.5,
+Theorems 2.10 and 4.5), Guth (Theorem 0.3), Yu (Theorem 3.1), Sanders (Theorem 1.1),
+Stevens and de Zeeuw (Theorem 4), Murphy et al. (Theorem 4), Tao (Theorem 5.4), Kadiri
+(Section 2.1.2), Sutherland (Theorem 12.19, Proposition 12.27) and Dèbes and Walkowiak.
+The last two are the ones that could not be reached this time. Not read by them and read
+here: Zahl, Sharir and Solomon, Elekes and Sharir, and the form of Szemerédi and Trotter's
+theorem in Guth and Katz.
+
+**What this reading adds to those two.** One reader for the whole chain, with the
+constants carried across the segments; the tools from Part I (Sections 2, 5, 6, 8.5 and
+8.6) re-derived by the same reader; all 14 quoted statements compared; a uniform statement
+with its quantifiers, and the Lean statement for it
+(`../lean/ArithmeticRigidity/PriceB.lean`: the definition `PriceB` and two deductions from
+it, compiled; the statement itself is not proved in Lean). It adds no new kind of evidence:
+all three readings are by sessions of Claude.
