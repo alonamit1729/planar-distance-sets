@@ -192,3 +192,118 @@ Verdict: re-derived, every step. One cosmetic constant (below). No error, no gap
 
 Every use of D in Section 10 survives a fixed constant `C*`: the tightest are
 `D n^3 L^{0.10} << n^4 L^{-0.2}` and `n^4 / (D W^{20}) >> n^3 L^{0.10}`.
+
+## Section 11: local coordinates and addition (lines 3779 to 4079)
+
+Verdict: re-derived, every step. No error, no gap. In this section the letter `D` is
+the constant `1000(C + 10)`; the number of distances enters only through the rectangle
+bound.
+
+- 11.1, the rectangle bound for `S = L`, `H = L^{0.005}` (**D enters**): a set of segments
+  of area `S^{-0.02}` has at least `S^{-0.04} n^4 / D(P) >= n^3 L^{0.46}` comparisons,
+  against `n^3 L S^{-0.60} = n^3 L^{0.40}`. True for every fixed `C*`. Ends of the range
+  cost `O(n^3 L^{0.15}) <= O(n^3 L S^{-0.85})` because `S <= L`. Motions act on the local
+  coordinates by diagonal units (`u` on `Z`, `u^{-1}` on `Y`, since `|u| = 1` and `K` is
+  stable under conjugation); the swapped order has linear part `-G_g` and translation
+  `tau_g + G_g (zeta(x) + zeta(y))`.
+- 11.2, (11.2): bad segments are at most `2 S^{C + 3D} e^{H^2}` label rectangles; in a
+  comparison of bad segments one of the two matches to the same first target point has
+  mass ratio outside `[S^{-D}, S^D]` with larger mass `>= v S^{-4D}`; costs
+  `O(n^3 L S^{-D/4})` and `O(n^3 e^{H^2} S^{4D} / K_0)` by (5.4), (5.5) with degree 1.
+  The two-step comparison of halves gives masses within `S^{4D}` of the median for all
+  but `O(S^{-0.005})` of each side (the text allows `S^{6D}`).
+- 11.3, (11.3) from (2.9): one part per parent pair, part fraction `<= lambda` by fixing
+  the target point; `R <= K_0^{0.1}` and `L <= K_0^{0.01}` hold. Choice of depths: a
+  positive last depth exists in both settings; (11.4) in setting 1 by the alphabet bound,
+  in setting 2 by (11.3) with `lambda = e^{-2H}` and `S^{O_C(1)}` first-residue
+  multipliers, against the rectangle bound. Joint median `>= e^{-10bH}`; projections of
+  log size `>= 3H`.
+- 11.4, popular sums: (11.5) `sum v_i^2 <= S^{7.5D} / r`; at least `r S^{-10D}` label
+  pairs; at most `r S^{23D}` candidate sums per in-order motion; unpopular candidates cost
+  `k_g^2 S^{-30.5 D}`; the unpopular segments have area `< S^{-0.02}` by the rectangle
+  bound; at most `r S^{112D}` popular sums; `|X - X|, |Y - Y|, |X + Y|, |X - Y|
+  <= S^{O_C(1)} r`.
+- 11.5: fibre bound (11.6) and comparability of projections; (11.7) by the expected
+  intersection `>= r S^{-27D}` of two target label sets and the triangle inequality
+  through the intersection.
+
+## Section 12: tests at the first residues (lines 4081 to 4242)
+
+Verdict: re-derived, every step. No error, no gap. No use of D beyond the rectangle bound
+of Section 11.
+
+- 12.1: rank and cover of the progression `<<_C (1 + w)^7`; in each coordinate a long
+  generator or a subgroup element is nonzero (else the projection has log size `o(H)`).
+  (12.2) `|pi_+ X| / |pi_- X| >= N S^{-O_C(1)}` by adding the `N` children to one
+  representative per parent. Child fractions `<= S^{O_C(1)} / N` after omitting light
+  parents. (12.3) from (11.3) on both sides. First test: `min(M, p)` children by varying
+  one long coefficient; at most `S^{O_C(1)}` first-residue multipliers per rectangle pair;
+  the rectangle bound forces `min(M, p) <= S^{O_C(1)}`, and `M = exp(sqrt H)` is larger
+  than any fixed power of `S`.
+- 12.2: the product of the spans `V_i` is attained at zero parents (Chinese remainder
+  theorem on the long coefficients, `M_j >= M = prod p_i`). The relative unit
+  `s = G_{g_0}^{-1} G_g` has first residues `(v_i, v_i^{-1})` because both coordinates use
+  the same place. A one-dimensional `V_i` is preserved only if `v_i = ±1`; atoms
+  `<= S^{O_C(1)} q_I^{-1/2}`; so some `s` preserves one-dimensional spaces of total prime
+  product `<= S^{O_C(1)}`; with `B + sB`, `N >= S^{-O_C(1)} q_I^2` and (12.4).
+- 12.3: support of `s_I` at most `S^{O_C(1)} r_I^2`, hence (12.5). Collision count: lower
+  bound `S^{-O_C(1)} / r_{J_0}` from the support of `a - s z`; upper bound by the exact
+  zero set of `z - z'`. Maximality of `q_{J_0} / r_{J_0}` gives `r_I <= S^{O_C(1)}`, then
+  `q_{J_0} / r_{J_0} <= S^{O_C(1)}` and `r_J >= q_J S^{-O_C(1)}`; (11.6) gives (12.1).
+- To check where the joint test is used: setting 1 needs `f log p <= sqrt H` in every
+  coordinate.
+
+## Section 13: common integral coordinates with small first classes (lines 4244 to 4426)
+
+Verdict: re-derived, every step. No error, no gap. **D enters** once: the first of the two
+alternative conditions ("the rectangle bound holds with no restriction on the set of
+segments") is the Cauchy–Schwarz bound for `S = L`, true for every fixed `C*`.
+
+- (13.1) from (2.8) and Cauchy–Schwarz against `k_g`.
+- 13.1: light shells: the difference of shell orders of the first match is the order of
+  the multiplier, parts of area `<= S^{-100}`. Heavy exterior or heavy children would give
+  at most `S^{100}` (or `S^{D_*}`) rectangles with a constant first residue on one side,
+  unit cross-differences and area `>= S^{-0.002}`, against the first test of Section 12
+  (`p > S^A`). The rest of the ball has mass `>= 0.8` because the exterior is already
+  small.
+- 13.2: the product of the two normalized differences is `a_1 a_2 |x - y|^2`; negative
+  order for the group removed at place `i`, nonnegative for later groups, so the groups
+  have disjoint lengths (the order of removal matters). Three cases inside a group:
+  multiplier of negative order (one source residue forced), unit multipliers with a light
+  coset (the coset of `x` is prescribed by the swapped motion), heavy cosets (at most
+  `S^{2000}` pairs, each fixes the multiplier residue). Total `O(n^3 L S^{-2})` in the
+  middle range.
+- 13.3: a removed class has mass `> S^{-B} >= S^{-D_*}`, so it is a heavy child and lies
+  outside `V_i`; this is why no removal exceeds `4 n S^{-0.001}`. Target differences are
+  units at the source place because the product of the two differences is the same unit.
+  Costs `S^{-D'/4}` and `S^{-(D_* - D')/4}` per group, both below `S^{-B-10}`.
+
+## Section 14: affine correlations on products of finite fields (lines 4428 to 4763)
+
+A self-contained lemma (Lemma 14.1), no distances. Verdict: re-derived, every step, with
+one quoted theorem (Tao's noncommutative Balog–Szemerédi–Gowers theorem). No error, no
+gap. Two remarks on wording, neither affects the proof.
+
+- 14.1: the selected directions number at most `2 P^{epsilon + o(epsilon)}` (diagonal
+  `r P^{-1+o(1)}`, off-diagonal sum over all directions `<= p_i^{-1} |a_{[m]\i}|_2^2`).
+  (14.3): on a character the operator `1 - sum E_V` is `1 - N`, with `N` the number of
+  selected directions on which the character is trivial; it has modulus at most 1 for
+  `N <= 2`. The text excludes `N >= 2`, which is more than needed and is what the bound
+  `|E_V E_W a|_2^2 <= p_i^{-2} |a_{[m]\i}|_2^2` controls. Unselected directions:
+  `sqrt r (P^{-epsilon/2} + P^{-1/2+o(1)}) <= sqrt r P^{-epsilon/3}`.
+  (14.4): the expansion over `I` and the inequality set `D` gives exactly the displayed
+  bound; summed over the `2^m - 1` sets `I` it is `(2^m 10^{-2m} + o(1)) M(g) < M(g)/2`.
+- 14.2: proportions `P^{-o(epsilon)}`, sizes `<= r^2 P^{o(1)}` (two matches that differ in
+  every coordinate determine the map), diagonal choice of the number of steps, a step with
+  ratio `P^{o(1)}`, then Tao's theorem with `A = S_j^{-1} = S_j`. The energy hypothesis
+  follows from the selected pairs by Cauchy–Schwarz.
+  Quoted: Tao, Theorem 5.4 (to compare with the source).
+- 14.3: commutator translation `(u-1)d - (v-1)c`; (14.6); the growth step
+  `(|A|^{-2} + |E_i|^{-1})^{-1}`; no ring homomorphism between fields of different
+  characteristics, so an expression vanishes at `j` and not at `i`; `|D_i| <= p_i P^{o(1)}`
+  from the fibre bound, hence `E_i = F_{p_i}`.
+- 14.4: `f - f_*` costs `m sqrt r P^{-epsilon/3}` in norm by telescoping; (14.8) by
+  Parseval on each coset (checked with normalized coefficients; the factor `v` is as
+  stated); `R <= a_X b_Y`, `R <= b_X a_Y`, `R <= b_X b_Y`; free action on frequencies of
+  full support; triple count `D (r/v) P^{-o(1)} <= (r/v)^2 P^{o(1)}`, valid as
+  inequalities between real numbers even when `r/v < 1`.
