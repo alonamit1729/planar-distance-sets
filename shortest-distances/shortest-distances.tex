@@ -10,6 +10,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{corestheorem}{Theorem~\ref*{thm:planar}$'$}
+\newcommand{\thmcores}{\hyperref[thm:cores]{Theorem~\ref*{thm:planar}$'$}}
 \theoremstyle{definition}
 \newtheorem{observation}[theorem]{Observation}
 \newtheorem{example}[theorem]{Example}
@@ -26,7 +28,7 @@
 
 \title{The graph of shortest distances of planar sets with few distances}
 \author{Alon Amit and Claude (Anthropic)}
-\date{27 December 2026, ninth version \quad (working note, not refereed)}
+\date{30 December 2026, tenth version \quad (working note; Section~\ref{sec:stab} read by one referee)}
 
 \begin{document}
 \maketitle
@@ -52,9 +54,11 @@ $g(d)$ we give the sharp thresholds $\frac23$, $\frac34$, $\frac67$ for triangle
 and $6$, conditionally on a density conjecture, and a law in the data: each point missing from $g(d)$ costs at
 most $6$ triangles and $6$ edges. An exact search gives the best lattice sets for $d\le48$: filled hexagon-like
 patches that attain or nearly attain Harborth's bound. From the hexagon of side $11$ on, discs are better, and sets
-with nearly the fewest distances then never attain Harborth's bound. On the theorems of Goel's paper on planar sets
+with nearly the fewest distances then never attain Harborth's bound. On Goel's structure theorem for planar sets
 with few distances, the stability statement extends to all planar sets with $n\ge(1-\eta)g(d)$ points; an earlier
-version claimed this with a circular argument, and the proof given here goes through the finite adeles. An exchange
+version claimed this with a circular argument, and the proof given here goes through the finite adeles. Its analytic
+part needs no hypothesis: sets with asymptotically the fewest distances are almost discs as soon as they have
+lattice cores of every proportion below $1$. An exchange
 argument then shows that a set with exactly $g(d)$ points has at most as many holes, away from its boundary, as it
 has stray points; a point off the lattice costs such a set at least $n^{1-\delta}$ distances of its own, and
 because a point can be added next to any finite set at a cost of at most as many new distances as the set has runs
@@ -658,18 +662,53 @@ $3f(\nu)\,n$ times). So $G$ and $G^*$ are not the unit-distance graph of the mos
 small $d$.
 \end{remark}
 
-\subsection{Stability: almost optimal subsets of the triangular lattice are almost discs}
+\subsection{Stability: almost optimal subsets of the triangular lattice are almost discs}\label{sec:stab}
 
-The question at the end of the previous version of this note has a positive answer. We use the notation and two
-results of \cite{AR3}: with $\cO=\Z[\omega]$, $\widehat\cO=\prod_q\cO_q$ and $\mathsf G=\mathbb C\times\widehat\cO$
-with the measure $m=$ Lebesgue $\times$ Haar, the norm map is $\mathsf N(w,y)=(|w|^2,N(y))$, and the target
-carries the measure $\mathrm{Leb}\times\sigma$, where $\sigma$ is the product over the primes $q$ of the
-normalised restrictions of Haar measure to the local norms. For measurable $P,Q$ in a group of this kind put
+Sets with almost the fewest distances are almost discs. This subsection proves it for subsets of the triangular
+lattice (Theorem~\ref{thm:stab}) and, on Goel's structure theorem, for all planar sets (Theorem~\ref{thm:planar});
+the analytic part of the second proof is a statement without any hypothesis (\thmcores).
+
+\emph{Status.} The ninth version of this subsection was read by one referee, ChatGPT (Astra). The report
+\cite{Report} accepts Theorems~\ref{thm:stab} and~\ref{thm:planar} after local repairs, and this version makes all
+of them. The equality argument is now written for measurable sets of finite measure, with its null sets (the
+conventions below, Tools~1 to~3, Lemma~\ref{lem:fibres}, Steps~A and~B). The proof of Theorem~\ref{thm:stab}
+identifies the set of norms of the limit exactly. Lemma~\ref{lem:adelic} has corrected proofs of the tools and of
+the passage to bounded denominators, and the proof of Theorem~\ref{thm:planar} has its change of variables written
+out. One change is more than a repair: the report observes that any two placements of a set in the lattice can be
+compared, so that one system of coordinates serves all of them. With this, Theorem~\ref{thm:planar} needs only
+Goel's Theorem~6.1, where the ninth version assumed three of his theorems. The text of this version has been read
+by its authors only, and no human has refereed any version.
+
+We use the notation and two results of \cite{AR3}. Let $\cO=\Z[\omega]$, $\cO_q=\cO\otimes\Z_q$ for a prime $q$,
+$\widehat\cO=\prod_q\cO_q$, and $\mathsf G=\mathbb C\times\widehat\cO$ with the measure $m=$ Lebesgue $\times$ Haar.
+The norm map is $\mathsf N(w,y)=(|w|^2,N(y))$, and its target carries the measure $\mathrm{Leb}\times\sigma$, where
+$\sigma=\prod_q\sigma_q$ and $\sigma_q$ is the Haar measure of $\Z_q$ restricted to the set $N(\cO_q)$ of local
+norms and normalised to mass $1$. A prime is \emph{split} if $q\equiv1\pmod 3$ (then $\cO_q=\Z_q\times\Z_q$ and
+$N(x,y)=xy$) and \emph{nonsplit} otherwise.
+
+\emph{Conventions.} The groups $\Gamma$ of this subsection are $\mathbb C$, the products $\prod_{q\in T}\cO_q$ over
+a set $T$ of primes, later the corresponding products of the algebras $\cO_q\otimes\mathbb Q$, and products of two
+of these; $|\cdot|$ is Haar measure. Sets are measurable, and we take Borel representatives. A set \emph{is} a
+coset, a disc or a product if it differs from one by a null set, and fibres are used for almost every base point,
+as Fubini's theorem allows. For $P,Q\subseteq\Gamma$ of positive finite measure put
 \[
-   \cD(P,Q)=\{u:\ |P\cap(Q+u)|>0\},\qquad \cD_P=\cD(P,P).
+   \cD(P,Q)=\{u:\ |P\cap(Q+u)|>0\},\qquad \cD_P=\cD(P,P),
 \]
-These sets are open, $\cD(P,Q)\subseteq P'-Q'$ for all subsets $P'\subseteq P$, $Q'\subseteq Q$ of full measure,
-and $\cD(P,Q)=P^*-Q^*$ for the sets of density points.
+and let $\cD(P,Q)$ be empty if $P$ or $Q$ is a null set. The function $u\mapsto|P\cap(Q+u)|$ is continuous, because
+translation is continuous in $L^1$. So $\cD(P,Q)$ is open, and it depends only on the classes of $P$ and $Q$ modulo
+null sets. If $P'\subseteq P$ and $Q'\subseteq Q$ have full measure, then $\cD(P,Q)\subseteq P'-Q'$. Call $x$ a
+\emph{density point} of $P$ if the proportion of $x+V_k$ that lies in $P$ tends to $1$ as $k\to\infty$, where $V_k$
+is the disc of radius $1/k$ about $0$ if $\Gamma=\mathbb C$, and the subgroup $k!\,\Gamma'$ if $\Gamma$ is a product
+of local factors and $\Gamma'$ the product of the rings $\cO_q$. The set $P^*$ of the density points of $P$
+satisfies $|P\,\triangle\,P^*|=0$ (Lebesgue's theorem in $\mathbb C$; the martingale convergence theorem for the
+partitions into cosets of $k!\,\Gamma'$ otherwise), and
+\[
+   \cD(P,Q)=P^*-Q^* .
+\]
+Indeed, if $x\in P^*$ and $y\in Q^*$, then for large $k$ more than half of $x+V_k$ lies in $P$ and more than half
+of it lies in $Q+(x-y)$, so $x-y\in\cD(P,Q)$; the other inclusion is the previous remark for $P\cap P^*$ and
+$Q\cap Q^*$. Finally, every open subset of these groups is a countable union of compact sets. So the image of
+$\cD(P,Q)$ under a norm map is a countable union of compact sets, and in particular a Borel set.
 
 \begin{theorem}[Stability]\label{thm:stab}
 For every $C\ge1$ and $\varepsilon>0$ there are $\eta>0$ and $n_0$ with the following property. Let
@@ -688,181 +727,315 @@ together with a classification of the limit objects that attain the constant, wh
 (see the end of its Section~5).
 
 \begin{lemma}[The limit objects that attain the constant]\label{lem:equality}
-Let $A\subset\mathsf G$ be measurable, bounded in the first coordinate, with $m(A)>0$. Then
+Let $A\subset\mathsf G$ be measurable with $0<m(A)<\infty$. Then
 $(\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_A)\bigr)\ge\frac4\pi\,m(A)$, and equality holds if and only if $A$
 coincides, up to a null set, with $\Delta\times(a+\beta\widehat\cO)$ for a closed disc $\Delta$ and some
 $a,\beta\in\cO$, $\beta\ne0$.
 \end{lemma}
 
 \begin{proof}[Proof of Theorem~\ref{thm:stab} from Lemma~\ref{lem:equality}]
-Suppose the theorem fails for some $C$ and $\varepsilon$. Then there are sets $S_i\subset\cO$, $|S_i|\to\infty$,
-in discs $|z-c_i|\le R_i$ with at most $C|S_i|$ lattice points, with
-$D(S_i)\le(1+\eta_i)c_\triangle|S_i|/\sqrt{\log|S_i|}$, $\eta_i\to0$, and without the conclusion. Translating by
-lattice points we may take $|c_i|\le1$, so that $S_i$ lies in the model set $M(\cO,R_i+1)$ of \cite{AR3} and has
-density at least $1/2C$ in it for large $i$. Let $\lambda_i$ be the measures of \cite[Proposition~5.10]{AR3};
-along a subsequence they converge weakly to $F\,dm$ with $0\le F\le1$ and $\int F>0$. By
-\cite[Propositions~5.10 and~5.7]{AR3} and the computation that ends the proof of \cite[Theorem~5.1]{AR3},
+\emph{The inequality for a limit.} Let $R^{(i)}\to\infty$, let $S_i$ be sets of points of $\cO$ with
+$|z|\le R^{(i)}$, that is, subsets of the model sets $M(\cO,R^{(i)})$ of \cite{AR3}, and put
+$W_i=\frac{2}{\sqrt3}(R^{(i)})^2$. Suppose that the measures
 \[
+   \lambda_i=\frac1{W_i}\sum_{z\in S_i}\delta_{(z/R^{(i)},\,z)}
+\]
+on the compact set $\{|w|\le1\}\times\widehat\cO$ converge weakly to a measure $\lambda\ne0$. By
+\cite[Proposition~5.10]{AR3}, $\lambda=F\,dm$ with $0\le F\le1$ and $|S_i|/W_i\to\int F\,dm$; and by the same
+proposition and the computation that ends the proof of \cite[Theorem~5.1]{AR3}, which uses the sizes of the sets
+only through $|S_i|/W_i\to\int F\,dm>0$,
+\begin{equation}\label{eq:ratio}
   \liminf_i\frac{D(S_i)\sqrt{\log|S_i|}}{|S_i|}\ \ge\ c_\triangle\,
   \frac{(\mathrm{Leb}\times\sigma)\{\Psi_{F\star\tilde F}>0\}}{\frac4\pi\int F\,dm}
-  \ \ge\ c_\triangle\,\frac{m(\{F>0\})}{\int F\,dm}\ \ge\ c_\triangle .
+  \ =\ c_\triangle\,\frac{(\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_A)\bigr)}{\frac4\pi\int F\,dm},
+  \qquad A=\{F>0\}.
+\end{equation}
+Here $\Psi_H(t,\delta)$ is the integral of $H$ over the fibre $\mathsf N^{-1}(t,\delta)$ with respect to the measure
+$\sigma_{t,\delta}$ of \cite[Definition~5.5]{AR3}; it is defined for $(t,\delta)$ in a set $\cD_\Psi$ whose
+complement is null for $\mathrm{Leb}\times\sigma$. The equality in \eqref{eq:ratio} holds for the following reason.
+The function $H=F\star\tilde F$, $H(u)=\int F(x)F(x-u)\,dm(x)$, is continuous and nonnegative, and $H(u)>0$ exactly
+when $m(A\cap(A+u))>0$; so $\{H>0\}=\cD_A$. The support of $\sigma_{t,\delta}$ is the whole fibre
+\cite[Lemma~5.6(a)]{AR3}. Hence $\Psi_H(t,\delta)>0$ if and only if $H$ is positive at some point of the fibre:
+$\{\Psi_H>0\}=\mathsf N(\cD_A)\cap\cD_\Psi$. (The ninth version took this from the proof of
+\cite[Proposition~5.7]{AR3}, which gives an inequality only; the argument with the support is the referee's.)
+
+\emph{The theorem.} Suppose it fails for some $C$ and $\varepsilon$. Then there are sets $S_i\subset\cO$ with
+$n_i=|S_i|\to\infty$, in discs $|z-c_i|\le R_i$ that contain at most $Cn_i$ lattice points, with
+$D(S_i)\le(1+\eta_i)c_\triangle n_i/\sqrt{\log n_i}$, $\eta_i\to0$, and without the conclusion. Translating by
+lattice points we may take $|c_i|\le1$, so that $S_i\subseteq M(\cO,R^{(i)})$ with $R^{(i)}=R_i+1$. A disc of radius
+$\varrho$ contains $(2\pi/\sqrt3)\varrho^2+O(\varrho)$ lattice points, uniformly in its centre, and
+$R_i\to\infty$; so $M(\cO,R^{(i)})$ has $\pi W_i(1+o(1))$ points, at most $2Cn_i$ for large $i$. The masses
+$n_i/W_i$ of the measures $\lambda_i$ therefore lie between $\pi/2C$ and $\pi+o(1)$, and along a subsequence
+$\lambda_i$ converges weakly to a measure $F\,dm$ with $\int F\,dm>0$. Let $A=\{F>0\}$; then
+$\int F\,dm\le m(A)\le\pi$. By \eqref{eq:ratio} and the inequality of Lemma~\ref{lem:equality},
+\[
+  c_\triangle\ \ge\ \liminf_i\frac{D(S_i)\sqrt{\log n_i}}{n_i}\ \ge\ c_\triangle\,
+  \frac{(\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_A)\bigr)}{\frac4\pi\int F\,dm}
+  \ \ge\ c_\triangle\,\frac{m(A)}{\int F\,dm}\ \ge\ c_\triangle .
 \]
-The left side is at most $c_\triangle$, so both inequalities are equalities. The last one gives $F=1_A$ almost
-everywhere, with $A=\{F>0\}$. Then $F\star\tilde F(u)=m(A\cap(A+u))$, and $\{\Psi_{F\star\tilde F}>0\}$ is, up
-to a null set, $\mathsf N(\cD_A)$ (it is contained in it by definition, and it contains it by the last step of
-the proof of \cite[Proposition~5.7]{AR3}). So $A$ attains equality in Lemma~\ref{lem:equality}, and
-$A=\Delta\times(a+\beta\widehat\cO)=:E$ up to a null set. The boundary of $E$ is null, so
-$\lambda_i(E)\to m(E)=\lim_i\lambda_i(\mathsf G)$. In words: all but $o(|S_i|)$ points of $S_i$ lie in
-$a+\beta\cO$ and in the disc $R_i'\Delta$ (with $R_i'=R_i+1$), and $S_i$ contains all but $o(|S_i|)$ of the points of
-$a+\beta\cO$ in that disc. This contradicts the choice of $S_i$.
+So equality holds throughout: $\int F\,dm=m(A)$, that is, $F=1_A$ almost everywhere, and $A$ attains equality in
+Lemma~\ref{lem:equality}. Hence $A=\Delta\times(a+\beta\widehat\cO)=:E$ up to a null set. The boundary of $E$ is
+$\partial\Delta\times(a+\beta\widehat\cO)$, a null set, so
+$\lambda_i(E)\to m(E)=\lim_i\lambda_i(\mathsf G)$. Now $W_i\lambda_i(E)$ is the number of points of $S_i$ in the
+set $L_i$ of the points of $a+\beta\cO$ in the disc $R^{(i)}\Delta$, and
+$|L_i|=(1+o(1))\,W_i\,|\Delta|/N(\beta)=(1+o(1))\,W_i\,m(E)$, because $a+\beta\cO$ has $2/(\sqrt3N(\beta))$ points
+per unit area and $|\beta\widehat\cO|=1/N(\beta)$. So $|S_i\cap L_i|$, $|S_i|$ and $|L_i|$ are all
+$(1+o(1))\,W_im(E)$, and $|S_i\,\triangle\,L_i|=o(W_i)=o(n_i)$. This contradicts the choice of the $S_i$.
 \end{proof}
 
-The proof of Lemma~\ref{lem:equality} takes the rest of this subsection. The inequality is
-\cite[Proposition~5.7]{AR3}; we need its proof in a form that keeps track of equality, for measurable sets. The
-compact open case in the profinite factor is \cite[Theorem~3.6]{norms} (after ChatGPT-Astra), and for sets of
-finite level with compact windows the statement is announced in \cite[Remark~4.9]{norms} without proof. Three
+The proof of Lemma~\ref{lem:equality} takes the rest of this subsection, up to Corollary~\ref{cor:top}. The
+inequality is \cite[Proposition~5.7]{AR3}; we need its proof in a form that keeps track of equality, for measurable
+sets. The compact open case in the profinite factor is \cite[Theorem~3.6]{norms} (after ChatGPT-Astra), and for sets
+of finite level with compact windows the statement is announced in \cite[Remark~4.9]{norms} without proof. Three
 tools are used throughout.
 
-\emph{Tool 1: the two-set inequality for measurable sets.} For a product $\Gamma$ of local factors $\cO_q$
-(finitely or infinitely many primes) with its norm map $N$ and measure $\sigma$, and measurable $P,Q\subseteq\Gamma$
-of positive measure, $\sigma(N(\cD(P,Q)))\ge\sqrt{|P|\,|Q|}$. This follows from the compact open case
-\cite[Theorem~3.4]{norms} by the exhaustion in the proof of \cite[Proposition~5.7]{AR3}: take compact sets
-$Z\subseteq P^*$, $Z'\subseteq Q^*$ of almost full measure, thicken them to compact open sets $Z_j,Z'_j$ of level
-$j!$, and let $j\to\infty$; the compact sets $N(Z_j-Z'_j)$ decrease to $N(Z-Z')\subseteq N(\cD(P,Q))$. For
-measurable $P,Q\subset\mathbb C$ of positive measure, $\cD(P,Q)$ is open,
-$|\cD(P,Q)|\ge(\sqrt{|P|}+\sqrt{|Q|})^2$ by the Brunn--Minkowski inequality, and the set of the numbers $|v|^2$,
-$v\in\cD(P,Q)$, has Lebesgue measure at least $|\cD(P,Q)|/\pi\ge\frac4\pi\sqrt{|P||Q|}$.
+\emph{Tool 1: the two-set inequality for measurable sets.} Let $\Gamma=\prod_{q\in T}\cO_q$ for a set $T$ of primes,
+finite or infinite, with its norm map $N$ and the measure $\sigma=\prod_{q\in T}\sigma_q$. For measurable
+$P,Q\subseteq\Gamma$ of positive measure,
+\[
+   \sigma\bigl(N(\cD(P,Q))\bigr)\ \ge\ \sqrt{|P|\,|Q|} .
+\]
+For compact open sets $X,Y$ this is \cite[Theorem~3.4]{norms}, which reads $\sigma(N(X-Y))\ge\sqrt{|X||Y|}$: such
+sets are unions of cosets of $j!\,\Gamma$ for some $j$, so they are products of subsets of $\prod_{q\le j}\cO_q$
+with the full factors $\cO_q$, $q>j$, and the theorem applies in the finite product. In general let $Z\subseteq P^*$
+and $Z'\subseteq Q^*$ be compact, and $Z_j=Z+j!\,\Gamma$, $Z'_j=Z'+j!\,\Gamma$. These sets are compact open, so
+$\sigma(N(Z_j-Z'_j))\ge\sqrt{|Z||Z'|}$. The compact sets $N(Z_j-Z'_j)$ decrease, and their intersection is
+$N(Z-Z')$: if $t=N(z_j-z'_j)$ with $z_j\in Z_j$ and $z'_j\in Z'_j$ for every $j$, then along a subsequence
+$z_j\to z\in Z$ and $z'_j\to z'\in Z'$, and $t=N(z-z')$. Hence $\sigma(N(Z-Z'))\ge\sqrt{|Z||Z'|}$, and
+$Z-Z'\subseteq P^*-Q^*=\cD(P,Q)$. Now let $|Z|\to|P|$ and $|Z'|\to|Q|$.
 
-\emph{Tool 2: good points.} Let $A\subseteq\Gamma_1\times\Gamma_2$ be measurable of finite measure, where
-$\Gamma_1$ is a product of local factors, and let $A_x\subseteq\Gamma_2$ be the fibre over $x\in\Gamma_1$. The map
-$x\mapsto1_{A_x}\in L^1(\Gamma_2)$ is Bochner integrable, so almost every $x_0$ is a Lebesgue point: the average of
-$\|1_{A_x}-1_{A_{x_0}}\|_1$ over $x\in x_0+k!\,\Gamma_1$ tends to $0$ as $k\to\infty$. Call these points
-\emph{good}. If $x_0,x_0'$ are good, then
+In the plane, let $P,Q\subset\mathbb C$ have positive finite measure. For compact $Z\subseteq P^*$ and
+$Z'\subseteq Q^*$ the Brunn--Minkowski inequality gives $|Z-Z'|\ge(\sqrt{|Z|}+\sqrt{|Z'|})^2$, so
+$|\cD(P,Q)|\ge(\sqrt{|P|}+\sqrt{|Q|})^2\ge4\sqrt{|P||Q|}$. And every open $V\subseteq\mathbb C$ satisfies
+$|V|\le\pi\,\mathrm{Leb}\{|v|^2:\ v\in V\}$, by integration in polar coordinates. So
+$\mathrm{Leb}\{|v|^2:\ v\in\cD(P,Q)\}\ge\frac4\pi\sqrt{|P||Q|}$: the two-set inequality holds in $\mathbb C$ with
+the constant $\frac4\pi$.
+
+\emph{Tool 2: good points.} Let $\Gamma_1$ be a product of local factors and $\Gamma_1'$ its compact open subgroup
+as above, let $\Gamma_2$ be any of our groups, and let $A\subseteq\Gamma_1\times\Gamma_2$ be measurable of finite
+measure, with the fibres $A_x\subseteq\Gamma_2$ over $x\in\Gamma_1$ and $a(x)=|A_x|$, which is finite for almost
+every $x$. Call $x_0$ \emph{good} if $a(x_0)<\infty$ and the average of $\|1_{A_x}-1_{A_{x_0}}\|_1$ over
+$x\in x_0+k!\,\Gamma_1'$ tends to $0$ as $k\to\infty$.
+
+\emph{Almost every point is good.} Let $g_1,g_2,\dots$ be dense in $L^1(\Gamma_2)$. The functions
+$f_j(x)=\|1_{A_x}-g_j\|_1$ are measurable by Tonelli's theorem, and integrable on every coset of $\Gamma_1'$, since
+$f_j\le a+\|g_j\|_1$. By the martingale convergence theorem on each of the countably many cosets of $\Gamma_1'$,
+for almost every $x_0$ the averages of $f_j$ over $x_0+k!\,\Gamma_1'$ tend to $f_j(x_0)$, for every $j$. For such an
+$x_0$ with $a(x_0)<\infty$ the inequality $\|1_{A_x}-1_{A_{x_0}}\|_1\le f_j(x)+f_j(x_0)$ shows that the upper limit
+of the averages in the definition is at most $2f_j(x_0)$ for every $j$, hence $0$. (The ninth version appealed to
+the Lebesgue points of a Bochner integrable map. The referee pointed out that the term $\|g_j\|_1$ is not
+integrable when $\Gamma_1$ is not compact, as in Lemma~\ref{lem:adelic}, so that the argument has to be local.)
+Since $|a(x)-a(x_0)|\le\|1_{A_x}-1_{A_{x_0}}\|_1$, a good point is a Lebesgue point of the function $a$, in the
+same sense.
+
+If $x_0,x_0'$ are good, then
 \begin{equation}\label{eq:transfer}
    \{x_0-x_0'\}\times\cD(A_{x_0},A_{x_0'})\ \subseteq\ \cD_A .
 \end{equation}
-Indeed $\varphi_{x,x'}=1_{A_x}\star\tilde1_{A_{x'}}$ depends continuously on the two fibres,
-$\|\varphi_{x,x'}-\varphi_{x_0,x_0'}\|_\infty\le\|1_{A_x}-1_{A_{x_0}}\|_1+\|1_{A_{x'}}-1_{A_{x_0'}}\|_1$; if
-$\varphi_{x_0,x_0'}(v)>0$, then $\varphi_{x,x-u}(v)>0$ with $u=x_0-x_0'$ for a set of $x$ of positive measure near
-$x_0$, and $m(A\cap(A+(u,v)))=\int\varphi_{x,x-u}(v)\,dx>0$.
+Indeed, let $u=x_0-x_0'$ and let $v$ be such that $\alpha=|A_{x_0}\cap(A_{x_0'}+v)|>0$. Put
+$\varphi(x)=|A_x\cap(A_{x-u}+v)|$. Then
+$|\varphi(x)-\alpha|\le\|1_{A_x}-1_{A_{x_0}}\|_1+\|1_{A_{x-u}}-1_{A_{x_0'}}\|_1$. Average over
+$x\in x_0+k!\,\Gamma_1'$: then $x-u$ runs over $x_0'+k!\,\Gamma_1'$, so both terms have averages that tend to $0$,
+and for large $k$ the average of $\varphi$ is at least $\alpha/2$. Hence
+$m(A\cap(A+(u,v)))=\int\varphi(x)\,dx>0$. No exceptional set that depends on $u$ or $v$ occurs.
 
-\emph{Tool 3: the layer cake.} In the same situation let $N=(N_1,N_2)$, $\sigma=\sigma_1\times\sigma_2$, and suppose
-the two-set inequality holds in $\Gamma_1$ with constant $1$ and in $\Gamma_2$ with a constant $\kappa$
-($\kappa=1$ for a product of local factors, $\kappa=\frac4\pi$ for $\mathbb C$). Put $a(x)=|A_x|$,
-$E_t=\{a>t\}$, and let $h(z)$ be the $\sigma_2$-measure of the section of $N(\cD_A)$ over $z$. For good
-$x,x'\in E_t$, by \eqref{eq:transfer} and the inequality in $\Gamma_2$, $h(N_1(x-x'))\ge\kappa\sqrt{a(x)a(x')}>\kappa t$; and the
-good points of $E_t$ have full measure in $E_t$, so their difference set contains $\cD_{E_t}$. Hence
+\emph{Tool 3: the layer cake.} In the same situation let $N=(N_1,N_2)$ and $\sigma=\sigma_1\times\sigma_2$ be the
+norm map and the measure for $\Gamma_1\times\Gamma_2$, and suppose that the two-set inequality holds in $\Gamma_1$
+with the constant $1$ and in $\Gamma_2$ with a constant $\kappa$ ($\kappa=1$ for a product of local factors,
+$\kappa=\frac4\pi$ for $\mathbb C$). Let $E_t=\{a>t\}$ for $t\ge0$, and let $h(z)$ be the $\sigma_2$-measure of the
+section of the Borel set $N(\cD_A)$ over $z$. If $x,x'$ are good, then by \eqref{eq:transfer} and the inequality in
+$\Gamma_2$
+\begin{equation}\label{eq:pair}
+   h\bigl(N_1(x-x')\bigr)\ \ge\ \sigma_2\bigl(N_2(\cD(A_x,A_{x'}))\bigr)\ \ge\ \kappa\sqrt{a(x)\,a(x')} .
+\end{equation}
+The good points of $E_t$ have full measure in $E_t$, so their differences cover $\cD_{E_t}$, and $h>\kappa t$ on
+$N_1(\cD_{E_t})$. Hence
 \begin{equation}\label{eq:layer}
   \sigma(N(\cD_A))=\int h\,d\sigma_1=\kappa\int_0^\infty\sigma_1\{h>\kappa t\}\,dt\ \ge\
-  \kappa\int_0^\infty\sigma_1\bigl(N_1(\cD_{E_t})\bigr)\,dt\ \ge\ \kappa\int_0^\infty|E_t|\,dt=\kappa\,m(A).
+  \kappa\int_0^\infty\sigma_1\bigl(N_1(\cD_{E_t})\bigr)\,dt\ \ge\ \kappa\int_0^\infty|E_t|\,dt=\kappa\,m(A),
 \end{equation}
-Call $A$ an \emph{equality set} if $\sigma(N(\cD_A))=\kappa\,m(A)$ (with $\kappa=1$ when there is no factor
-$\mathbb C$). If $A$ is an equality set, then for almost every $t$
+the last inequality being the one in $\Gamma_1$ for $P=Q=E_t$; the function $t\mapsto\sigma_1(N_1(\cD_{E_t}))$ is
+non-increasing, hence measurable. Call $A$ an \emph{equality set} if $0<m(A)<\infty$ and
+$\sigma(N(\cD_A))=\kappa\,m(A)$ (with $\kappa=1$ when there is no factor $\mathbb C$). If $A$ is an equality set,
+the three integrals in \eqref{eq:layer} are finite and equal, so for almost every $t>0$
 \begin{equation}\label{eq:aet}
-   \sigma_1\{h>\kappa t\}=\sigma_1(N_1(\cD_{E_t}))=|E_t| ,
+   \sigma_1\{h>\kappa t\}=\sigma_1(N_1(\cD_{E_t}))=|E_t| .
 \end{equation}
-so $E_t$ is an equality set of $\Gamma_1$ or a null set.
+We call these $t$ \emph{admissible}. For an admissible $t$ the set $E_t$ is an equality set of $\Gamma_1$ or a null
+set.
 
 \begin{lemma}[Fibres of an equality set]\label{lem:fibres}
-In the situation of Tool~3 let $A$ be an equality set, and suppose that every equality set of $\Gamma_1$ is, up
-to a null set, a coset of an open subgroup. Then $E=\{a>0\}$ is such a coset, $a$ is constant almost everywhere on
-$E$, and for all good $x,x'\in E$ the pair of fibres attains equality:
-$\sigma_2(N_2(\cD(A_x,A_{x'})))=\kappa\sqrt{|A_x||A_{x'}|}$.
+In the situation of Tool~3 let $A$ be an equality set, and suppose that every equality set of $\Gamma_1$ is a coset
+of an open subgroup. Then there are a coset $E$ of an open subgroup $H$ of $\Gamma_1$ of finite measure and a number
+$b>0$ such that $a=b$ almost everywhere on $E$ and $a=0$ almost everywhere outside $E$. Every good point $x$ with
+$a(x)>0$ lies in $E$ and has $a(x)=b$, and for all good $x,x'$ with $a(x),a(x')>0$ the pair of fibres attains
+equality: $\sigma_2(N_2(\cD(A_x,A_{x'})))=\kappa\sqrt{|A_x||A_{x'}|}=\kappa b$.
 \end{lemma}
 
 \begin{proof}
-The sets $E_t$, $t>0$, have finite measure, because $a$ is integrable. By \eqref{eq:aet}, for almost every $t$
-with $|E_t|>0$ the set $E_t$ is, up to a null set, a coset of an open subgroup $H_t$; then $\cD_{E_t}=H_t$ and
-$\sigma_1(N_1(H_t))=|E_t|$. Let $B$ be the essential supremum of $a$, and take such levels $t<t_0<B$. For every
-$u\in H_t$ the set $E_{t_0}+u$ lies in $E_t$ up to a null set, so there are good points $x'\in E_{t_0}$ and
-$x=x'+u$ with $a(x)>t$; then $h(N_1(u))\ge\kappa\sqrt{a(x)a(x')}>\kappa\sqrt{t\,t_0}$. So
-$\sigma_1\{h>\kappa\sqrt{t\,t_0}\}\ge\sigma_1(N_1(H_t))=|E_t|$, and by \eqref{eq:aet} at the level $\sqrt{t\,t_0}>t$
-(for almost every $t$) $|E_{\sqrt{t t_0}}|\ge|E_t|$. The function $s\mapsto|E_s|$ is non-increasing, so it is
-constant on the interval $[t,\sqrt{t\,t_0}]$ for almost every $t<t_0$; these intervals cover $(0,t_0)$ with
-overlaps, so $|E_s|$ is constant on $(0,t_0)$, and $E=\{a>0\}=E_s$ up to a null set for every $s<t_0$. As $t_0$
-can be taken arbitrarily close to $B$, $a=B=:b$ almost everywhere on $E$; $E$ has finite measure $m(A)/b$ and is
-a coset of an open subgroup $H$ with $\sigma_1(N_1(H))=|H|$. (This argument does not use that $\Gamma_1$ is compact;
-we need it for $\Gamma_1$ a product of local algebras in Lemma~\ref{lem:adelic}.) The same computation with two
-good points of $E$ gives $h\ge\kappa b$ on $N_1(H)$, and by \eqref{eq:layer}, $\int h\,d\sigma_1=\kappa\,b\,|H|$,
-so $h=\kappa b$ almost everywhere on $N_1(H)$.
+Let $B\in(0,\infty]$ be the essential supremum of $a$. For an admissible $t<B$ the set $E_t$ has positive finite
+measure, so it is an equality set of $\Gamma_1$, hence a coset of an open subgroup $H_t$; then $\cD_{E_t}=H_t$, and
+$\sigma_1(N_1(H_t))=|E_t|$ by \eqref{eq:aet}.
 
-Now let $x_0,x_0'\in E$ be good and suppose
-$\sigma_2(N_2(\cD(A_{x_0},A_{x_0'})))>\kappa b+2\gamma$ with $\gamma>0$. The open sets
-$\{\varphi_{x_0,x_0'}>2\epsilon\}$ increase to $\cD(A_{x_0},A_{x_0'})$ as $\epsilon\to0$, so for some $\epsilon$
-the image of $\{\varphi_{x_0,x_0'}>2\epsilon\}$ under $N_2$ has measure more than $\kappa b+\gamma$. Let $Y$ and $Y'$
-be the sets of good $x\in E$ with $\|1_{A_x}-1_{A_{x_0}}\|_1<\epsilon$, respectively
-$\|1_{A_x}-1_{A_{x_0'}}\|_1<\epsilon$; they have positive measure because $x_0,x_0'$ are Lebesgue points. For
-$x\in Y$, $x'\in Y'$ the set $\cD(A_x,A_{x'})$ contains $\{\varphi_{x_0,x_0'}>2\epsilon\}$, so
-$h(N_1(x-x'))>\kappa b+\gamma$. The differences $x-x'$ cover $\cD(Y,Y')$, and
-$\sigma_1(N_1(\cD(Y,Y')))\ge\sqrt{|Y||Y'|}>0$ by Tool~1. This contradicts $h=\kappa b$ almost everywhere.
+\emph{The function $s\mapsto|E_s|$ is constant on $(0,B)$.} Fix an admissible $t_0<B$. For almost every
+$t\in(0,t_0)$ both $t$ and $\sqrt{t\,t_0}$ are admissible, because $s\mapsto s^2/t_0$ is Lipschitz on $(0,t_0)$ and
+so maps the null set of the levels that are not admissible to a null set. Take such a $t$, and let $u\in H_t$. The
+set $E_{t_0}+u$ lies in $E_t+u$, which agrees with $E_t$ up to a null set. So there is a good point $x'$ with
+$a(x')>t_0$ such that $x=x'+u$ is good and $a(x)>t$ (the choice depends on $u$), and $h(N_1(u))>\kappa\sqrt{t\,t_0}$
+by \eqref{eq:pair}. Hence $\sigma_1\{h>\kappa\sqrt{t\,t_0}\}\ge\sigma_1(N_1(H_t))=|E_t|$, and by \eqref{eq:aet} at
+the level $\sqrt{t\,t_0}$ the left side is $|E_{\sqrt{t t_0}}|$. As $s\mapsto|E_s|$ is non-increasing, it is
+constant on $[t,\sqrt{t\,t_0}]$. Now every $s\in(0,t_0)$ lies in the open interval $(t,\sqrt{t\,t_0})$ for all
+$t\in(s^2/t_0,s)$, and almost all of these $t$ are as above. So $s\mapsto|E_s|$ is locally constant on $(0,t_0)$,
+hence constant there; letting $t_0$ tend to $B$ through admissible levels, it is constant on $(0,B)$, with a value
+$e\in(0,\infty)$.
+
+\emph{The coset.} If $B$ were infinite, $m(A)=\int_0^\infty|E_s|\,ds$ would be infinite. So $B<\infty$. The sets
+$E_s$, $0<s<B$, increase as $s$ decreases and have one finite measure, so they all agree, up to null sets, with
+their union $\{a>0\}$ and with their intersection $\{a\ge B\}$. Hence $a=B=:b$ almost everywhere on $\{a>0\}$, and
+$\{a>0\}$ is, up to a null set, a coset $E$ of an open subgroup $H$ with $|H|=e=m(A)/b$ and
+$\sigma_1(N_1(H))=|H|$. Let $x$ be good with $a(x)>0$. For large $k$ the set $x+k!\,\Gamma_1'$ lies in the coset
+$x+H$, on which $a$ is almost everywhere equal to $b$ (if $x\in E$) or to $0$ (if not). As $x$ is a Lebesgue point
+of $a$, it follows that $x\in E$ and $a(x)=b$.
+
+\emph{The function $h$.} Let $u\in H$. For almost every $x'\in E$ the points $x'$ and $x'+u$ are good with $a=b$,
+so $h(N_1(u))\ge\kappa b$ by \eqref{eq:pair}. So $h\ge\kappa b$ on $N_1(H)$, and
+\[
+   \kappa\,m(A)=\int h\,d\sigma_1\ \ge\ \kappa b\,\sigma_1(N_1(H))=\kappa b\,|H|=\kappa\,m(A) .
+\]
+Therefore $h=\kappa b$ almost everywhere on $N_1(H)$ and $h=0$ almost everywhere outside it; in particular
+$h\le\kappa b$ almost everywhere.
+
+\emph{Pairs of fibres.} Let $x_0,x_0'$ be good with positive fibres, and suppose that
+$\sigma_2(N_2(\cD(A_{x_0},A_{x_0'})))>\kappa b$. The function $\varphi_0(v)=|A_{x_0}\cap(A_{x_0'}+v)|$ is
+continuous, and the open sets $\{\varphi_0>2\epsilon\}$ increase to $\cD(A_{x_0},A_{x_0'})$ as $\epsilon\to0$; so
+there are $\epsilon>0$ and $\gamma>0$ with $\sigma_2(N_2\{\varphi_0>2\epsilon\})>\kappa b+\gamma$. Let $Y$ be the
+set of the good points $x$ with $\|1_{A_x}-1_{A_{x_0}}\|_1<\epsilon$, and $Y'$ the same with $x_0'$; they have
+positive measure, because $x_0$ and $x_0'$ are good. For $x\in Y$ and $x'\in Y'$ we have
+$|A_x\cap(A_{x'}+v)|>\varphi_0(v)-2\epsilon$ for every $v$, so $\cD(A_x,A_{x'})\supseteq\{\varphi_0>2\epsilon\}$,
+and $h(N_1(x-x'))>\kappa b+\gamma$ by \eqref{eq:transfer}. The differences $x-x'$ cover $\cD(Y,Y')$. So
+$h>\kappa b+\gamma$ on $N_1(\cD(Y,Y'))$, a set of measure at least $\sqrt{|Y||Y'|}>0$ by the two-set inequality in
+$\Gamma_1$. This contradicts $h\le\kappa b$ almost everywhere. (The inequality in $\Gamma_1$ is essential here: that
+$\cD(Y,Y')$ has positive Haar measure would not suffice, because at the split primes $\sigma_1$ is not the image of
+Haar measure.)
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:equality}]
 \emph{Step A: an equality set of $\widehat\cO$ is a cylinder over finitely many primes.} Let
 $Y\subseteq\widehat\cO$ be an equality set. The open set $\cD_Y$ contains $0$, hence $L\widehat\cO$ for some
 integer $L\ge1$. Write $\widehat\cO=\Gamma_1\times\Gamma_2$ with $\Gamma_1=\prod_{q\mid L}\cO_q$ and
-$\Gamma_2=\prod_{q\nmid L}\cO_q$, and use Tool~3 with $A=Y$, $\kappa=1$; here $0\le a\le1$. For
-$z\in N_1(L\Gamma_1)$ the section of $N(\cD_Y)$ over $z$ is all of $N_2(\Gamma_2)$, so $h(z)=1$; and
-$c_0:=\sigma_1(N_1(L\Gamma_1))>0$. By \eqref{eq:aet}, $|E_t|=\sigma_1\{h>t\}\ge c_0$ for almost every $t<1$, so
-$E'=\{a=1\}=\bigcap_{t<1}E_t$ has measure at least $c_0$. For good $x\in E$ and good $x'\in E'$ the fibre $A_{x'}$ has
-full measure, so $\cD(A_x,A_{x'})=\Gamma_2$ and $h(N_1(x-x'))=1$. By Tool~1,
-$\sigma_1\{h\ge1\}\ge\sigma_1(N_1(\cD(E,E')))\ge\sqrt{|E||E'|}$, while
-$\sigma_1\{h\ge1\}\le\sigma_1\{h>t\}=|E_t|$ for almost every $t<1$, and $|E_t|\to|E'|$ as $t\to1$. So
-$|E|\le|E'|$, that is, $Y=E'\times\Gamma_2$ up to a null set; and then $E'$ is an equality set of the finite
-product $\Gamma_1$.
+$\Gamma_2=\prod_{q\nmid L}\cO_q$, so that $L\widehat\cO=L\Gamma_1\times\Gamma_2$, and use Tool~3 with $A=Y$ and
+$\kappa=1$; here $0\le a\le1$. For $z\in N_1(L\Gamma_1)$ the section of $N(\cD_Y)$ over $z$ contains
+$N_2(\Gamma_2)$, so $h(z)=1$; and $c_1:=\sigma_1(N_1(L\Gamma_1))\ge|L\Gamma_1|>0$ by Tool~1. By \eqref{eq:aet},
+$|E_t|=\sigma_1\{h>t\}\ge c_1$ for every admissible $t<1$, so the set $E'=\{a=1\}=\bigcap_{t<1}E_t$ has measure
+$\lim_{t\to1}|E_t|\ge c_1$. Let $E=\{a>0\}$. For good $x\in E$ and good $x'\in E'$ the fibre $A_{x'}$ has full
+measure in $\Gamma_2$, so $|A_x\cap(A_{x'}+v)|=a(x)>0$ for every $v$: thus $\cD(A_x,A_{x'})=\Gamma_2$, and
+$h(N_1(x-x'))=1$ by \eqref{eq:transfer}. Such differences cover $\cD(E,E')$. By Tool~1 and \eqref{eq:aet},
+\[
+   \sqrt{|E|\,|E'|}\ \le\ \sigma_1\bigl(N_1(\cD(E,E'))\bigr)\ \le\ \sigma_1\{h\ge1\}\ \le\ \lim_{t\to1}|E_t|=|E'| .
+\]
+So $|E|\le|E'|$, and since $E'\subseteq E$, $Y=E'\times\Gamma_2$ up to a null set. Then
+$\cD_Y=\cD_{E'}\times\Gamma_2$ and $\sigma_1(N_1(\cD_{E'}))=\sigma(N(\cD_Y))=|Y|=|E'|$: the set $E'$ is an equality
+set of the finite product $\Gamma_1$.
 
-\emph{Step B: equality sets of a finite product $\Gamma=\prod_{q\mid L}\cO_q$ are cosets of open ideals.} This is
-\cite[Theorem~3.6(a)]{norms} for measurable sets, and the proof there adapts as follows.
+\emph{Step B: the equality sets of a finite product $\Gamma=\prod_{q\in T}\cO_q$ are the cosets of open ideals.}
+For compact open sets this is \cite[Theorem~3.6]{norms}. The proof for measurable sets has the same steps.
 
-(B1) \emph{The nonsplit factors ($q=3$ and $q\equiv2\pmod 3$) alone.} There $\sigma$ is the image of Haar measure
-under $N$ \cite[Lemma~3.1]{norms}, so $\sigma(N(\cD_Y))=|N^{-1}N(\cD_Y)|\ge|\cD_Y|\ge|Y|$, because
-$\cD_Y\supseteq Y^*-y$ for $y\in Y^*$. In case of equality $Y^*-y$ has full measure in $\cD_Y$ for every
-$y\in Y^*$, so $Y^*-Y^*$ lies in the closed subgroup $J$ of the elements $u$ with $|Y\triangle(Y+u)|=0$; $J$
-contains the open set $\cD_Y$, so it is open, $Y\subseteq y+J$ and $Y$ is $J$-invariant up to null sets: $Y=y+J$
-almost everywhere, $\cD_Y=J$, and $|N^{-1}N(J)|=|J|$, so $J$ is saturated; for $\Z[\omega]$ the saturated open
-subgroups are the open ideals \cite[Theorem~3.6(b),(c)]{norms}.
+(B1) \emph{Nonsplit factors only ($q=3$ and $q\equiv2\pmod 3$).} There $\sigma$ is the image of Haar measure
+under $N$ \cite[Lemma~3.1(b)]{norms}. So for an equality set $Y$
+\[
+   |Y|=\sigma(N(\cD_Y))=|N^{-1}N(\cD_Y)|\ \ge\ |\cD_Y|\ \ge\ |Y| ,
+\]
+the last because $\cD_Y\supseteq Y^*-y$ for $y\in Y^*$. Hence $Y^*-y$ has full measure in $\cD_Y$ for every
+$y\in Y^*$, so that $Y^*-y$ and $Y^*-y'$ agree up to a null set for $y,y'\in Y^*$: the set $Y^*-Y^*=\cD_Y$ lies in
+the group $J$ of the elements $u$ with $|Y\,\triangle\,(Y+u)|=0$, the almost-periods of $Y$. Conversely
+$J\subseteq\cD_Y$. So $J=\cD_Y$ is an open subgroup with $|J|=|Y|$, and $Y^*\subseteq y+J$: the set $Y$ is the coset
+$y+J$. Moreover $|N^{-1}N(J)|=|J|$, and this gives $N^{-1}N(J)=J$. Indeed, if $\epsilon$ is a unit of $\Gamma$ of
+norm $1$, then $\epsilon J$ is a compact open subset of $N^{-1}N(J)$ with the measure of $J$, so the open set
+$\epsilon J\setminus J$ is null, hence empty, and $\epsilon J=J$; and two elements of $\Gamma$ with the same norm
+differ by such a unit, coordinate by coordinate \cite[Lemma~3.1(e)]{norms} (in a field, $N(x)=N(x')\ne0$ makes
+$x/x'$ a unit of norm $1$, and $N(x)=0$ only for $x=0$). So $J$ is saturated in the sense of \cite{norms}, and for
+$\Z[\omega]$ the saturated open subgroups are the open ideals \cite[Theorem~3.6(b),(c)]{norms}: the factors lie
+over distinct rational primes, the ramified prime $3$ is odd, and the other nonsplit primes are inert.
 
 (B2) \emph{One split factor $\cO_q=\Z_q\times\Z_q$, $N(x,y)=xy$, $\sigma=$ Haar measure of $\Z_q$.} Let $Y$ be an
-equality set, $A_1$ the set of good $x\in\Z_q$ that are density points of $\{a>0\}$, and $r$ the largest value of
-$|x-x'|_q$ for $x,x'\in A_1$; so $A_1$ lies in a ball $D$ of measure $r$, and every $x\in A_1$ has a set of
-positive measure of partners $x'\in A_1$ with $|x-x'|_q=r$. For such a pair, by \eqref{eq:transfer},
-$N(\cD_Y)\supseteq(x-x')\,\cD(Y_x,Y_{x'})$, of measure $r\,|\cD(Y_x,Y_{x'})|\ge r\max(a(x),a(x'))$. Hence
-$r\,a(x)\le|Y|$ on $A_1$, and $|Y|=\int_{A_1}a\le|A_1|\,|Y|/r\le|Y|$: so $A_1=D$ and $a=|Y|/r=:b$ almost
-everywhere on $D$. Now take $x,x'$ in the set $A_2$ of the points of $A_1$ with $a=b$, at distance $r$. Then
-$|\cD(Y_x,Y_{x'})|=b$ and $N(\cD_Y)=(x-x')\cD(Y_x,Y_{x'})$ up to a null set. Two sets $P,Q\subseteq\Z_q$ of measure
-$b$ with $|\cD(P,Q)|=b$ are, up to null sets, cosets of one open subgroup $J$ (as in (B1): $P^*-y$ has full
-measure in $\cD(P,Q)$ for each $y\in Q^*$, so $Q^*-Q^*$ lies in the closed group of almost-periods of $P$, which
-therefore has measure at least $b$ and is open; and $|P|=b$). So $\cD(Y_x,Y_{x'})$ is a coset $c+J$; it has $0$ in
-its closure, because $N(\cD_Y)$ contains a neighbourhood of $0$ in $\Z_q$; so $c\in J$ and $Y_x=Y_{x'}$. A point
-$x''\in A_2$ at distance less than $r$ from $x$ has a common partner $x'$ at distance $r$ from both. So all the
-fibres over $A_2$ are one coset $y_0+J$, and $Y=D\times(y_0+J)$ almost everywhere, a coset of an open ideal
-(every open subgroup of $\Z_q$ is an ideal).
+equality set, with the fibres $Y_x\subseteq\Z_q$ over the first coordinate, and let $A_1$ be the set of the good
+points $x$ with $a(x)>0$ that are density points of $\{a>0\}$; it has full measure in $\{a>0\}$. Let $r$ be the
+largest value of $|x-x'|_q$ for $x,x'\in A_1$, attained at $x_1,x_2$; so $A_1$ lies in a ball $D$ of measure $r$.
+Every $x\in A_1$ has a set of positive measure of partners $x'\in A_1$ with $|x-x'|_q=r$: one of $x_1,x_2$ is at
+distance $r$ from $x$, say $x_1$, and so is every point of a small ball about $x_1$, which meets $A_1$ in a set of
+positive measure. For $x,x'\in A_1$ at distance $r$, by \eqref{eq:transfer}, $N(\cD_Y)\supseteq(x-x')\,\cD(Y_x,Y_{x'})$,
+a set of measure $r\,|\cD(Y_x,Y_{x'})|\ge r\max(a(x),a(x'))$ (the set $\cD(P,Q)=P^*-Q^*$ contains a translate of
+$P^*$ and a translate of $-Q^*$). Hence $r\,a(x)\le|Y|$ for $x\in A_1$, and
+$|Y|=\int_{A_1}a\le|A_1|\,|Y|/r\le|Y|$. So $A_1$ has full measure in $D$, and $a=|Y|/r=:b$ almost everywhere on
+$D$. Let $A_2$ be the set of the $x\in A_1$ with $a(x)=b$, and let $x,x'\in A_2$ be at distance $r$. Then
+$|\cD(Y_x,Y_{x'})|=b$, and $N(\cD_Y)$ is $(x-x')\,\cD(Y_x,Y_{x'})$ up to a null set.
 
-(B3) \emph{Assembly.} For a product of split factors use Lemma~\ref{lem:fibres} with $\Gamma_1$ one split factor
-(its equality sets are known by (B2)) and $\Gamma_2$ the product of the others, by induction: the fibres over good
-points are equality sets of $\Gamma_2$, hence cosets of open ideals, and each pair of them attains equality in the
-two-set inequality, which for two cosets of open ideals of a product of split factors happens only if they
-coincide \cite[proof of Theorem~3.6, Step~3]{norms}. So the equality sets of a product of split factors are the
-cosets of open ideals. Then use Lemma~\ref{lem:fibres} with $\Gamma_1$ the product of the nonsplit factors (B1)
-and $\Gamma_2$ the product of the split ones. With Step~A: the equality sets of $\widehat\cO$ are, up to null
-sets, the cosets $a+\beta\widehat\cO$.
+\emph{Two sets $P,Q\subseteq\Z_q$ of measure $b$ with $|\cD(P,Q)|=b$ are cosets of one open subgroup.} For
+$y\in Q^*$ the set $P^*-y$ has full measure in $\cD(P,Q)$. So for $y,y'\in Q^*$ the sets $P^*-y$ and $P^*-y'$ agree
+up to a null set, and the group $J_P$ of the almost-periods of $P$ contains $Q^*-Q^*=\cD_Q$. Hence $J_P$ is open
+and $|J_P|\ge b$. A set that is invariant, up to null sets, under an open subgroup is a union of cosets of it, up to
+a null set (apply Fubini's theorem to $|1_P(x)-1_P(x+u)|$ on each coset). As $|P|=b$, the set $P$ is one coset of
+$J_P$ and $|J_P|=b$. In the same way $Q$ is a coset of the group $J_Q$ of its almost-periods, $|J_Q|=b$, and
+$J_Q\supseteq P^*-P^*=J_P$; so $J_Q=J_P$.
+
+So $Y_x$ and $Y_{x'}$ are cosets of one open subgroup $J$, and $\cD(Y_x,Y_{x'})$ is a coset $c+J$. Now $N(\cD_Y)$
+contains a neighbourhood of $0$ in $\Z_q$, because $\cD_Y$ contains $q^e\Z_q\times q^e\Z_q$ for some $e$. If
+$c\notin J$, the closed set $(x-x')(c+J)$ would miss a neighbourhood of $0$, and could not contain $N(\cD_Y)$ up to
+a null set. So $c\in J$, that is, $Y_x=Y_{x'}$. If $x''\in A_2$ is at distance less than $r$ from $x$, then a
+partner $x'\in A_2$ at distance $r$ from $x$ is at distance $r$ from $x''$ too, so $Y_{x''}=Y_{x'}=Y_x$. Hence all
+the fibres over $A_2$ are one coset $y_0+J$, and $Y=D\times(y_0+J)$, a coset of an open ideal (every open subgroup
+of $\Z_q$ is an ideal).
+
+(B3) \emph{Assembly.} First, \emph{two cosets $P=p+I$ and $Q=p'+I'$ of open ideals of a product of split factors
+attain equality in the two-set inequality only if $P=Q$.} In the $2|T|$ coordinates $I$ and $I'$ are products of
+balls about $0$, of radii $\rho_j$ and $\rho_j'$, and $\cD(P,Q)=P-Q$ is the product of the balls of radii
+$r_j=\max(\rho_j,\rho_j')$ about $p_j-p_j'$. For one split prime, with the coordinates $1$ and $2$: the set of the
+products $xy$ of the elements of two balls of radii $r_1,r_2$ in $\Z_q$ has measure at least $r_1r_2$ (fix $x$ of
+the largest absolute value in the first ball), and more than $r_1r_2$ if one of the balls does not contain $0$ (if
+it is the first, every $x$ in it has $|x|_q>r_1$). So
+$\sigma(N(P-Q))\ge\prod_jr_j\ge\prod_j\sqrt{\rho_j\rho_j'}=\sqrt{|P||Q|}$, and equality forces $\rho_j=\rho_j'$
+and $|p_j-p_j'|_q\le r_j$ for every $j$: then $I=I'$ and $P=Q$.
+
+Now let $\Gamma$ be a product of split factors and $Y$ an equality set of $\Gamma$. We use induction on the number
+of factors, with Lemma~\ref{lem:fibres} for $\Gamma_1$ one split factor, whose equality sets are cosets of open
+ideals by (B2), and $\Gamma_2$ the product of the others. The set $\{a>0\}$ is a coset $E$ of an open ideal of
+$\Gamma_1$, since it agrees up to a null set with an equality set $E_t$ of $\Gamma_1$. The fibres over the good
+points of $E$ are equality sets of $\Gamma_2$ (the lemma with $x'=x$), hence cosets of open ideals; and any two of
+them attain equality, so they coincide. So $Y=E\times(y_0+I)$: the equality sets of a product of split factors are
+the cosets of open ideals. For an arbitrary finite product use Lemma~\ref{lem:fibres} once more, with $\Gamma_1$
+the product of the nonsplit factors (B1) and $\Gamma_2$ the product of the split ones. With Step~A: the equality
+sets of $\widehat\cO$ are the cosets of open ideals, and these are the sets $a+\beta\widehat\cO$ with
+$a,\beta\in\cO$, $\beta\ne0$, because $\cO$ is a principal ideal domain and is dense in $\widehat\cO$.
 
 \emph{Step C: the factor $\mathbb C$.} Apply Tool~3 and Lemma~\ref{lem:fibres} to $A\subset\mathsf G$ with
-$\Gamma_1=\widehat\cO$, $\Gamma_2=\mathbb C$, $\kappa=\frac4\pi$ (the roles of the coordinates are exchanged; this
-changes nothing). The inequality of the lemma is \eqref{eq:layer}. If $A$ is an equality set, then
-$E=a+\beta\widehat\cO$ up to a null set, the fibres $A_y$ have one area $b$ for almost every $y\in E$, and for good
-$y,y'\in E$ the set $V=\cD(A_y,A_{y'})$ satisfies $\mathrm{Leb}\{|v|^2:v\in V\}=\frac4\pi b$. By Tool~1 this forces
-$|V|=4b=(\sqrt{|A_y|}+\sqrt{|A_{y'}|})^2$ and $V=\{v:|v|^2\in\mathcal E\}$ up to a null set, for a set
-$\mathcal E\subset[0,\infty)$. By the case of equality in the Brunn--Minkowski inequality for measurable sets
-\cite{HM,Gardner} (applied to the density points of $A_y$ and of $-A_{y'}$, whose sum is $V$), $A_y$ is a convex
-body $K_y$ up to a null set, and $-A_{y'}$ is a translate of it. First take $y'=y$: then $-K_y$ is a translate of
-$K_y$, so $K_y$ is centrally symmetric, and $V$ is the interior of $2K_y$ moved to the centre $0$; a convex body
-that agrees up to a null set with a set invariant under rotations about $0$ is a disc about $0$. So every $K_y$ is a
-disc of area $b$. For a pair $y,y'$ the set $V$ is then a disc about the difference of the two centres, and it is
-invariant under rotations about $0$: the centres agree. So all fibres over good points are one closed disc
-$\Delta$, up to null sets, and $A=\Delta\times(a+\beta\widehat\cO)$ up to a null set. Conversely, for such a set
-$\mathsf N(\cD_A)=[0,4r^2)\times N(\beta\widehat\cO)$ with $r$ the radius of $\Delta$, of measure
-$4r^2\,|\beta\widehat\cO|=\frac4\pi m(A)$, because $\sigma(N(\beta\widehat\cO))=|\beta\widehat\cO|$
+$\Gamma_1=\widehat\cO$, $\Gamma_2=\mathbb C$ and $\kappa=\frac4\pi$ (the order of the coordinates is exchanged,
+which changes nothing). The inequality of the lemma is \eqref{eq:layer}. Let $A$ be an equality set. By
+Lemma~\ref{lem:fibres} and Steps~A and~B, the set of the $y\in\widehat\cO$ with $|A_y|>0$ is a coset
+$a+\beta\widehat\cO$, the fibres $A_y$ over it have one area $b$, and for good $y,y'$ with positive fibres the set
+$V=\cD(A_y,A_{y'})$ satisfies $\mathrm{Leb}\{|v|^2:v\in V\}=\frac4\pi b$. By the two inequalities of Tool~1 for the
+plane this forces
+\[
+   |V|=4b=\bigl(\sqrt{|A_y|}+\sqrt{|A_{y'}|}\bigr)^2\qquad\text{and}\qquad
+   |V|=\pi\,\mathrm{Leb}\{|v|^2:\ v\in V\} .
+\]
+The second equation says that $V$ agrees up to a null set with a set that is invariant under the rotations about
+$0$. The first is equality in the Brunn--Minkowski inequality for the sets $A_y^*$ and $-A_{y'}^*$, whose sum is
+$V$. Two sets $X,Y\subset\mathbb C$ of positive finite measure with $|X+Y|=(\sqrt{|X|}+\sqrt{|Y|})^2$ are, up to
+null sets, homothetic convex bodies \cite{HM}, \cite[Section~4]{Gardner}, \cite[Section~1]{Christ}. (Where this is
+stated for bounded sets, note that equality forces sets of density points to be bounded. If $X=X^*$ is unbounded,
+let $Y_c\subseteq Y$ be compact, of diameter $\ell$, with $|Y_c|>|Y|-\epsilon$, let $X_1\subseteq X$ be compact
+with $|X_1|>|X|-\epsilon$, and $X_2\subseteq X$ compact of positive measure at distance more than $\ell$ from
+$X_1$. Then $X_1+Y_c$ and $X_2+Y_c$ are disjoint, and $|X+Y|\ge(\sqrt{|X_1|}+\sqrt{|Y_c|})^2+|Y_c|$, which exceeds
+$(\sqrt{|X|}+\sqrt{|Y|})^2$ for small $\epsilon$.) So $A_y$ is a convex body $K_y$, and $-A_{y'}$ is a translate of
+it, since the areas are equal. Two convex bodies that agree up to a null set are equal. Taking $y'=y$ we see that
+$K_y$ is centrally symmetric, $K_y=c_y+K^0_y$ with $K^0_y=-K^0_y$, and that $V$ is the interior of $2K^0_y$; this
+body agrees up to a null set with each of its rotations about $0$, so it is equal to them, and it is a disc about
+$0$. So every $K_y$ is a disc of area $b$, with a centre $c_y$. For a pair $y,y'$ the set $V$ is then the open disc
+of twice the radius about $c_y-c_{y'}$, and it is invariant under the rotations about $0$ up to a null set; so
+$c_y=c_{y'}$. Hence all the fibres over good points with positive fibre are one closed disc $\Delta$, and
+$A=\Delta\times(a+\beta\widehat\cO)$ up to a null set. Conversely, for such a set
+$\mathsf N(\cD_A)=[0,4\varrho^2)\times N(\beta\widehat\cO)$ with $\varrho$ the radius of $\Delta$, of measure
+$4\varrho^2\,|\beta\widehat\cO|=\frac4\pi m(A)$, because $\sigma(N(\beta\widehat\cO))=|\beta\widehat\cO|$
 \cite[Theorem~3.6]{norms}.
 \end{proof}
 
@@ -875,13 +1048,13 @@ least $1/\varepsilon$ vertices.
 \end{corollary}
 
 \begin{proof}
-Theorem~\ref{thm:stab} with $\varepsilon/100$ in place of $\varepsilon$, and Proposition~\ref{prop:holes}.
+Theorem~\ref{thm:stab} with $\min(\varepsilon,1)/100$ in place of $\varepsilon$, and Proposition~\ref{prop:holes}.
 \end{proof}
 
 \subsubsection*{Planar sets: what is and is not proved}
 
 The third version of this note said that, on Goel's theorem, Corollary~\ref{cor:top} describes all planar sets with
-$n\ge(1-\eta)\,g(d)$ points. \emph{That step was circular, and the statement is withdrawn.} On Goel's theorem
+$n\ge(1-\eta)\,g(d)$ points. \emph{That step was circular, and the statement was withdrawn.} On Goel's theorem
 \cite[Theorem D]{AR3}, for every $\varepsilon_0$ a similarity maps all but $\varepsilon_0n$ points of a planar set
 $P$ with $D(P)\le c\,n/\sqrt{\log 2n}$, $c<c_\square$, into a disc of $\Z[\omega]$ with at most $C(\varepsilon_0)\,n$
 lattice points. The part $S$ of $P$ in that disc has $D(S)\le D(P)$ and at least $(1-\varepsilon_0)n$ points, so
@@ -889,7 +1062,7 @@ if $P$ is within the factor $1+\eta$ of the best possible, $S$ is within the fac
 Theorem~\ref{thm:stab} applies to $S$ only if this factor is below $1+\eta_{\ref{thm:stab}}(C(\varepsilon_0),\varepsilon)$,
 and $C(\varepsilon_0)$ grows as $\varepsilon_0\to0$, at a rate that Goel's theorem does not specify; nothing excludes
 that $\eta_{\ref{thm:stab}}(C(\varepsilon_0),\varepsilon)<\varepsilon_0$ for every $\varepsilon_0$. One way to repair the step is
-conditional on one more statement; a second way, below, proves that statement from Goel's theorems.
+conditional on one more statement. A second way, below, needs no further statement.
 
 \begin{conjecture}[Uniform stability]\label{conj:uniform}
 In Theorem~\ref{thm:stab} the number $\eta$ can be chosen independently of $C$ (with $n_0$ depending on $C$).
@@ -897,23 +1070,24 @@ In Theorem~\ref{thm:stab} the number $\eta$ can be chosen independently of $C$ (
 
 \begin{proposition}\label{prop:planar}
 Assume Goel's structure theorem in the form of \cite[Hypothesis~3.12]{AR3} and Conjecture~\ref{conj:uniform}. For every
-$\varepsilon>0$ there are $\eta>0$ and $n_0$ such that every planar set $P$ with $n\ge n_0$ points and
+$\varepsilon>0$ there are $\eta\in(0,1)$ and $n_0$ such that every planar set $P$ with $n\ge n_0$ points and
 $D(P)\le(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$ is mapped by a similarity onto a set that differs from the lattice
 points of a disc of $\Z[\omega]$ in at most $\varepsilon n$ points. This applies to every set with at most $d$
 distances and at least $(1-\frac\eta3)\,g_\le(d)$ points, for $d\ge d_0(\eta)$; for these sets the conclusions of
-Corollary~\ref{cor:top} hold.
+Corollary~\ref{cor:top} hold with $100\,\varepsilon$ in place of $\varepsilon$.
 \end{proposition}
 
 \begin{proof}
-Let $\eta_u=\eta_u(\varepsilon/2)$ be the uniform constant, and put $\varepsilon_0=\min(\varepsilon/2,\eta_u/3)$,
+Let $\eta_u=\eta_u(\varepsilon/2)\le\frac12$ be the uniform constant, and put $\varepsilon_0=\min(\varepsilon/2,\eta_u/3)$,
 $\eta=\eta_u/3$. Theorem~D of \cite{AR3} with $c=0.9$ and $\varepsilon_0$ gives a similarity $\varphi$ and a set
 $S\subseteq\varphi(P)\cap\Z[\omega]$ with $n_1\ge(1-\varepsilon_0)n$ points in a disc with at most
 $C(\varepsilon_0)\,n\le2C(\varepsilon_0)\,n_1$ lattice points. Since $t\mapsto t/\sqrt{\log t}$ is increasing,
 $D(S)\le D(P)\le(1+\eta)c_\triangle n/\sqrt{\log n}\le\frac{1+\eta}{1-\varepsilon_0}\,c_\triangle n_1/\sqrt{\log n_1}
 \le(1+\eta_u)\,c_\triangle n_1/\sqrt{\log n_1}$. By uniform stability $S$ differs from
 $\Delta\cap(a+\beta\Z[\omega])$ in at most $\frac\varepsilon2n$ points, for large $n$; compose $\varphi$ with
-$z\mapsto(z-a)/\beta$. The second statement follows from \cite[Proposition~6.11(b)]{AR3}: such sets have
-$D(P)\le(c_\triangle/(1-\frac\eta3)+o(1))\,n/\sqrt{\log 2n}\le(1+\eta)c_\triangle n/\sqrt{\log n}$ for large $d$.
+$z\mapsto(z-a)/\beta$. The second statement follows from \cite[Proposition~6.11(b)]{AR3}, which is unconditional:
+such sets have $D(P)\le(c_\triangle/(1-\frac\eta3)+o(1))\,n/\sqrt{\log 2n}\le(1+\eta)c_\triangle n/\sqrt{\log n}$ for
+large $d$, because $(1-\frac\eta3)^{-1}<1+\eta$; then Proposition~\ref{prop:holes} applies to the image of $P$.
 \end{proof}
 
 We expect Conjecture~\ref{conj:uniform} to hold, because spreading a set out wastes distances: two parts of a set
@@ -921,24 +1095,39 @@ that are far apart, relative to their sizes, share no distances with their cross
 inequality (Tool~1) charges those cross-differences at the rate $\sqrt{|P||Q|}$, far more than the
 $\varepsilon_0n/\sqrt{\log n}$ that is available.
 
-\subsubsection*{The planar statement from Goel's theorems}
+\subsubsection*{The planar statement from Goel's structure theorem}
 
-There is a second route, which gives Proposition~\ref{prop:planar} and Conjecture~\ref{conj:uniform} together from
-the theorems of Goel's paper \cite{Goel}. It uses more of that paper than \cite[Hypothesis~3.12]{AR3} retains: the
-coordinates of his Theorem~4.10 and \S5.1, which do not depend on $\varepsilon_0$, and a bound for the points far
-from the lattice in these coordinates. The proof has the status of that of Theorem~\ref{thm:stab}: it was written
-on the day of this version and has not been checked by anyone else; in addition it rests on \cite{Goel}, which is
-not refereed.
+There is a second route. It gives the statement of Proposition~\ref{prop:planar} without
+Conjecture~\ref{conj:uniform}, and it proves the conjecture on the same hypothesis
+(Theorem~\ref{thm:planar}). Its analytic part, \thmcores{} below, has no unproved hypothesis: it says that a
+sequence of planar sets with asymptotically the fewest distances consists of almost discs as soon as the sets have
+lattice cores of every proportion below $1$. The ninth version obtained such cores, in one system of coordinates,
+from Theorems~4.10, 5.2 and~5.6 of \cite{Goel}. The referee observed that the coordinates need not be given in
+advance: two placements of a large part of a set in the lattice differ by a similarity with bounded data (Step~1 of
+the proof of \thmcores). So \cite[Theorem~D]{AR3} suffices, and with it Goel's structure theorem alone.
 
 Let $\mathbb A_f=\widehat\cO\otimes\mathbb Q$ be the ring of finite adeles of $K=\mathbb Q(\omega)$, the restricted
 product of the local algebras $K_q=\cO_q\otimes\mathbb Q$, with the Haar measure that gives $\widehat\cO$ measure $1$,
-and $\mathsf G^+=\mathbb C\times\mathbb A_f$ with $m=\mathrm{Leb}\times$Haar. The norm map and the measure $\sigma$
-extend to $\mathbb A_f$ (each $\sigma_q$ is a multiple of Haar measure of $\mathbb Q_q$ on the local norms). For a
-rational number $\varrho\ne0$ the map $(w,y)\mapsto(\varrho w,\varrho y)$ preserves $m$, and the induced map on
-norms preserves $\mathrm{Leb}\times\sigma$: the factors $\varrho^2$ at the infinite place and $\prod_q|\varrho|_q^2
-=\varrho^{-2}$ at the finite places cancel. We call this \emph{scaling}. A measurable set of $\mathsf G^+$ or of
-$\mathbb A_f$ is \emph{of bounded denominator} if it lies, up to a null set, in a coset of $\frac1M\widehat\cO$ in the
-adelic coordinate; scaling by $M$ and a translation move such a set into $\mathsf G$, respectively $\widehat\cO$.
+and $\mathsf G^+=\mathbb C\times\mathbb A_f$ with $m=\mathrm{Leb}\times$Haar. The field $K$ is embedded diagonally in
+$\mathbb A_f$; it is dense there, and $K\cap\widehat\cO=\cO$. The norm map extends to $\mathbb A_f$ and to
+$\mathsf G^+$. The measure $\sigma_q$ extends to $\mathbb Q_q$: it is the same multiple of Haar measure, restricted
+to the set $N(K_q)$ of local norms, and $N(K_q)\cap\Z_q=N(\cO_q)$. So $\sigma$ extends to the restricted product of
+the fields $\mathbb Q_q$. For a real number $\varrho>0$ and an integer $M\ge1$ the map
+\[
+   T(w,y)=(w/\varrho,\,My)
+\]
+is an automorphism of the group $\mathsf G^+$ that divides $m$ by $s^2$, where $s=M\varrho$: Lebesgue measure is
+divided by $\varrho^2$, and Haar measure of $\mathbb A_f$ by $\prod_q|M|_q^{-2}=M^2$. The norm map carries $T$ to
+$(t,\delta)\mapsto(t/\varrho^2,M^2\delta)$, which divides $\mathrm{Leb}\times\sigma$ by $s^2$ as well, because
+$\sigma_q$ is a multiple of Haar measure on a set that is invariant under multiplication by $M^2=N(M)$. Since
+$\cD_{T(A)}=T(\cD_A)$,
+\begin{equation}\label{eq:scaling}
+   m(T(A))=s^{-2}\,m(A),\qquad
+   (\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_{T(A)})\bigr)=s^{-2}\,(\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_A)\bigr)
+\end{equation}
+for every measurable $A\subseteq\mathsf G^+$ of finite measure. We call the maps $T$, and the maps $y\mapsto My$ of
+a product of local algebras, \emph{scalings}; a scaling of such a product divides Haar measure and the measure of
+the norms of a set by the same number. A scaling maps equality sets to equality sets.
 
 \begin{lemma}[Equality sets in the adelic space]\label{lem:adelic}
 Let $A\subset\mathsf G^+$ be measurable with $0<m(A)<\infty$. Then
@@ -948,129 +1137,261 @@ $\beta\in K^\times$.
 \end{lemma}
 
 \begin{proof}
-\emph{The tools.} Tool~1 holds for measurable sets of finite measure in any product of local algebras $K_q$
-(finitely many, or a restricted product): replace $P,Q$ by subsets of bounded denominator of almost full measure,
-scale them into a product of the rings $\cO_q$, and use that $\cD$ of the subsets lies in $\cD(P,Q)$. Tool~2 holds
-with the neighbourhoods $x_0+k!\,\prod\cO_q$. Tool~3 and Lemma~\ref{lem:fibres} use only Tools~1 and~2, the
-inequality in $\Gamma_1$, and the integrability of the fibre measure; so they hold in this setting, for sets of
-finite measure (Tool~2 by the martingale convergence theorem for the subgroups $k!\prod\cO_q$, applied to the
-functions $x\mapsto\|1_{A_x}-g\|_1$ for $g$ in a countable dense subset of $L^1(\Gamma_2)$). In particular
-\eqref{eq:layer} gives the inequality of the lemma, and the one-set inequality $\sigma(N(\cD_Y))\ge|Y|$ in every
-such product (start the induction from a single factor, where it follows from the case of $\cO_q$ by scaling
-subsets of bounded denominator).
+\emph{The tools.} Let $\Gamma$ be the restricted product of the algebras $K_q$ over a set $T$ of primes, and
+$\Gamma'=\prod_{q\in T}\cO_q$. Tool~1 holds in $\Gamma$ for sets $P,Q$ of positive finite measure. Indeed $\Gamma$
+is the increasing union of the open subgroups $\frac1{j!}\Gamma'$, so $P_j=P\cap\frac1{j!}\Gamma'$ and
+$Q_j=Q\cap\frac1{j!}\Gamma'$ have measures that tend to $|P|$ and $|Q|$. The scaling by $j!$ moves $P_j$ and $Q_j$
+into $\Gamma'$, where Tool~1 holds, and it divides $|P_j|$, $|Q_j|$ and $\sigma(N(\cD(P_j,Q_j)))$ by one number. So
+$\sigma(N(\cD(P_j,Q_j)))\ge\sqrt{|P_j||Q_j|}$, and $\cD(P_j,Q_j)\subseteq\cD(P,Q)$. (The ninth version applied
+Tool~1 to subsets ``of bounded denominator'' without saying this.) Tool~2 was proved above for these groups, for
+sets of finite measure, with the neighbourhoods $x_0+k!\,\Gamma'$. Tool~3 and Lemma~\ref{lem:fibres} use nothing
+else. In particular \eqref{eq:layer}, with $\Gamma_1=\mathbb A_f$, $\Gamma_2=\mathbb C$ and $\kappa=\frac4\pi$, is
+the inequality of the lemma.
 
-\emph{Finitely many factors.} Let $Y$ be an equality set of finite measure in $\Gamma_T=\prod_{q\in T}K_q$, $T$
-finite. If no prime of $T$ splits, the argument of (B1) applies word for word: $Y$ is a coset of the group $J$ of
-its almost-periods, $J$ is open of finite measure, hence compact, and saturated, hence a fractional ideal. If
-$T=\{q\}$ with $q$ split, $K_q=\mathbb Q_q\times\mathbb Q_q$; let $A_1$ be as in (B2). For good $x,x'\in A_1$ at
-distance $r=|x-x'|_q$ the set $N(\cD_Y)$ contains $(x-x')\cD(Y_x,Y_{x'})$, of measure at least $r\,a(x)$, so
-$r\,a(x)\le|Y|$. If $A_1$ were not contained in a ball, every $x\in A_1$ would have partners at arbitrarily large
-distances, and $a(x)=0$: impossible. So $A_1$ lies in a ball, the largest distance $r$ exists, and the rest of
-(B2) shows $Y=D\times(y_0+J)$ with $D$ a ball and $J$ an open subgroup of $\mathbb Q_q$ of finite measure: a coset
-of a fractional ideal. The general case follows as in (B3), by Lemma~\ref{lem:fibres}: first the products of split
-factors by induction, then the nonsplit factors against the split ones. (Step~3 of \cite[Theorem~3.6]{norms}, on
-two cosets of ideals that attain equality, is invariant under scaling.) So the equality sets of finite measure of
-$\Gamma_T$ are the cosets of fractional ideals.
+\emph{Finitely many factors.} Let $T$ be finite and $\Gamma_T=\prod_{q\in T}K_q$. A \emph{fractional ideal} of
+$\Gamma_T$ is a product of nonzero fractional ideals of the rings $\cO_q$; these are the compact open
+$\Gamma'$-submodules. We show that the equality sets of $\Gamma_T$ are the cosets of fractional ideals, by the
+steps (B1) to (B3) of the proof of Lemma~\ref{lem:equality}.
 
-\emph{All factors: bounded denominator.} Let $Y\subset\mathbb A_f$ be an equality set of finite measure. For a
-finite set $T$ of primes apply Lemma~\ref{lem:fibres} with $\Gamma_1=\Gamma_T$ and $\Gamma_2$ the restricted product
-over the other primes: the set $E_T$ of the $x\in\Gamma_T$ whose fibre $Y_x$ has positive measure is a coset
-$\prod_{q\in T}(a_q+I_q)$ of a fractional ideal, and $|Y_x|$ is constant on it. The cosets $a_q+I_q$ do not depend
-on $T$, because $E_T$ is the projection of $E_{T'}$ for $T\subseteq T'$. Call $q$ \emph{bad} if $a_q+I_q$ is not
-contained in $\cO_q$; then $(a_q+I_q)\cap\cO_q$ is empty or a coset of $I_q\cap\cO_q$, a proper subgroup of $I_q$,
-so it has at most half the measure of $a_q+I_q$. For bad primes $q_1,\dots,q_k$ the part of $Y$ that is integral at
-all of them therefore has measure at most $2^{-k}|Y|$. If there were infinitely many bad primes $q_1,q_2,\dots$,
-then for every $k_0$ the part of $Y$ that is integral at all $q_i$ with $i>k_0$ would be null; but every adele is
-integral at almost all primes, so these parts cover $Y$, and $|Y|=0$. So the bad primes are finitely many, each
-$a_q+I_q$ lies in some $q^{-e}\cO_q$, and $Y$ lies up to a null set in $\frac1M\widehat\cO$ for an integer $M$. Then
-$MY\subseteq\widehat\cO$ is an equality set, and by Steps~A and~B it is a coset $a'+\beta'\widehat\cO$ with
-$\beta'\in\cO$. So the equality sets of finite measure of $\mathbb A_f$ are the sets $a+\beta\widehat\cO$,
-$\beta\in K^\times$.
+If no prime of $T$ splits, $\sigma$ is the image of Haar measure of $\Gamma_T$ under $N$: this holds on $\Gamma'$
+\cite[Lemma~3.1(b)]{norms}, hence on every $\frac1{j!}\Gamma'$ by scaling, and
+$N^{-1}N(\frac1{j!}\Gamma')=\frac1{j!}\Gamma'$. The argument of (B1) applies word for word. It shows that an
+equality set $Y$ is a coset of the group $J$ of its almost-periods, that $J$ is open with $|J|=|Y|<\infty$, hence
+compact, and that $N^{-1}N(J)=J$. A compact set lies in some $\frac1M\Gamma'$. Then $MJ$ is a saturated open
+subgroup of $\Gamma'$, hence an ideal by \cite[Theorem~3.6(b),(c)]{norms}, and $J$ is a fractional ideal.
 
-\emph{The factor $\mathbb C$.} Step~C applies with $\Gamma_1=\mathbb A_f$: it uses Tool~3 and
-Lemma~\ref{lem:fibres}, the classification just obtained, and the case of equality in the Brunn--Minkowski
-inequality for sets of finite measure. Nowhere does it use that $A$ is bounded in $\mathbb C$.
+If $T=\{q\}$ with $q$ split, then $K_q=\mathbb Q_q\times\mathbb Q_q$, $N(x,y)=xy$, and $\sigma$ is Haar measure of
+$\mathbb Q_q$. Let $Y$ be an equality set and $A_1$ as in (B2). For $x,x'\in A_1$ the set $N(\cD_Y)$ contains
+$(x-x')\,\cD(Y_x,Y_{x'})$ by \eqref{eq:transfer}, a set of measure at least $|x-x'|_q\,a(x)$. So
+$|x-x'|_q\le|Y|/a(x)$: the set $A_1$ is bounded, and the distances between its points, which are powers of $q$,
+have a largest value $r$. From here the argument of (B2) applies, with balls and open subgroups of $\mathbb Q_q$ in
+place of those of $\Z_q$ (an open subgroup of finite measure of $\mathbb Q_q$ is some $q^k\Z_q$). It gives
+$Y=D\times(y_0+J)$ for a ball $D$ and an open subgroup $J$ of finite measure: a coset of a fractional ideal.
+
+The assembly (B3) uses only that the sets in question are cosets of products of balls and that the set of the
+products of the elements of two balls of radii $r_1,r_2$ has measure at least $r_1r_2$, and more if one of the
+balls does not contain $0$. Both hold in $\mathbb Q_q$. So two cosets of fractional ideals of a product of split
+factors attain equality in the two-set inequality only if they coincide, and the two applications of
+Lemma~\ref{lem:fibres} in (B3) show that every equality set of $\Gamma_T$ is a coset of a fractional ideal.
+
+\emph{All factors: bounded denominator.} Let $Y\subset\mathbb A_f$ be an equality set. For a finite set $T$ of
+primes write $\mathbb A_f=\Gamma_T\times\Gamma^T$, with $\Gamma^T$ the restricted product over the other primes, and
+apply Lemma~\ref{lem:fibres} with $\Gamma_1=\Gamma_T$. The fibres of $Y$ have one positive measure over a coset
+$E_T$ of a fractional ideal of $\Gamma_T$ and measure $0$ outside it. In other words, the projection to $\Gamma_T$
+of the probability measure $|Y|^{-1}1_Y\,dy$ is the uniform distribution on $E_T=\prod_{q\in T}(a_q+I_q)$. For
+$T\subseteq T'$ the first projection is the image of the second, and the image of the uniform distribution on a
+product is the uniform distribution on the partial product. So the cosets $a_q+I_q$ do not depend on $T$. Call
+$q$ \emph{bad} if $a_q+I_q$ is not contained in $\cO_q$. Then $(a_q+I_q)\cap\cO_q$ is empty or a coset of
+$I_q\cap\cO_q$, which is a proper subgroup of $I_q$; so it has at most half the measure of $a_q+I_q$. For bad
+primes $q_1,\dots,q_k$ take $T=\{q_1,\dots,q_k\}$: the part of $Y$ that is integral at all of them has measure at
+most $2^{-k}|Y|$. Suppose there were infinitely many bad primes $q_1,q_2,\dots$. For every $k_0$ the part of $Y$
+that is integral at all $q_i$ with $i>k_0$ would have measure at most $2^{-k}|Y|$ for every $k$, hence $0$. But
+every adele is integral at almost all primes, so $Y$ is the union of these countably many parts, and $|Y|=0$. So
+the bad primes are finitely many. Each coset $a_q+I_q$ is compact, so there is an integer $M\ge1$ with
+$a_q+I_q\subseteq\frac1M\cO_q$ for every $q$, and almost every $y\in Y$ has $y_q\in a_q+I_q$ for every $q$. Hence
+$Y\subseteq\frac1M\widehat\cO$ up to a null set. Then $MY$ is an equality set of $\widehat\cO$, and by Steps~A
+and~B of the proof of Lemma~\ref{lem:equality} it is a coset $a'+\beta'\widehat\cO$ with $\beta'\in\cO$,
+$\beta'\ne0$. So the equality sets of $\mathbb A_f$ are the sets $a+\beta\widehat\cO$ with $\beta\in K^\times$, and
+these are cosets of open subgroups.
+
+\emph{The factor $\mathbb C$.} Step~C of the proof of Lemma~\ref{lem:equality} applies with
+$\Gamma_1=\mathbb A_f$: it uses Tool~3, Lemma~\ref{lem:fibres}, the classification just obtained, and the case of
+equality in the Brunn--Minkowski inequality for sets of finite measure. For the converse,
+$\sigma(N(\beta\widehat\cO))=|\beta\widehat\cO|$ for $\beta\in K^\times$ follows from the case $\beta\in\cO$ by a
+scaling.
 \end{proof}
 
-\begin{theorem}[Planar sets, on Goel's theorems]\label{thm:planar}
-Assume Theorems~4.10, 5.2 and~5.6 of \cite{Goel}. For every $\varepsilon>0$ there are $\eta>0$ and $n_0$ such that
-every planar set $P$ with $n\ge n_0$ points and $D(P)\le(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$ is mapped by a
-similarity onto a set that differs from the lattice points of a disc of $\Z[\omega]$ in at most $\varepsilon n$
-points. Consequently, on these theorems:
+\begin{theorem}[Planar sets, on Goel's structure theorem]\label{thm:planar}
+Assume Goel's structure theorem in the form of \cite[Hypothesis~3.12]{AR3}. For every $\varepsilon>0$ there are
+$\eta\in(0,1)$ and $n_0$ such that every planar set $P$ with $n\ge n_0$ points and
+$D(P)\le(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$ is mapped by a similarity onto a set that differs from the lattice
+points of a disc of $\Z[\omega]$ in at most $\varepsilon n$ points. Consequently, on this hypothesis:
 \begin{enumerate}
 \item Conjecture~\ref{conj:uniform} holds.
-\item For $d\ge d_0(\varepsilon)$, every planar set with at most $d$ distances and at least $(1-\frac\eta3)\,g_\le(d)$
-points has this form, the conclusions of Corollary~\ref{cor:top} hold for it, and at most $\varepsilon n$ of its
-points lie off the lattice or outside the disc. In particular the sets of Theorem~\ref{thm:stray} cannot have more
-than $o(n)$ stray points.
+\item For every $\varepsilon>0$ there are $\eta\in(0,1)$ and $d_0$ such that, for $d\ge d_0$, every planar set
+with at most $d$ distances and at least $(1-\frac\eta3)\,g_\le(d)$ points is mapped by a similarity onto a set that
+differs from the lattice points of a disc of $\Z[\omega]$ in at most $\varepsilon n$ points, and the conclusions of
+Corollary~\ref{cor:top} hold for it. In particular, in a sequence of sets with
+$D(P_i)\le(1+o(1))\,c_\triangle\,n_i/\sqrt{\log n_i}$, such as the sets of Theorem~\ref{thm:stray}, or with at
+least $(1-o(1))\,g_\le(d_i)$ points, all but $o(n_i)$ points of $P_i$ lie on one lattice and in one disc.
 \end{enumerate}
 \end{theorem}
 
+The hypothesis enters only through \cite[Theorem~D]{AR3}, which provides the lattice cores of the following
+statement.
+
+\begin{corestheorem}[Stability from lattice cores]\phantomsection\label{thm:cores}
+Let $P_i\subset\mathbb C$ be finite sets with $n_i=|P_i|\to\infty$ such that
+\begin{enumerate}
+\item[(i)] $\limsup_i D(P_i)\sqrt{\log n_i}/n_i\le c_\triangle$, and
+\item[(ii)] for every $\delta\in(0,\frac12]$ there is a number $B_\delta$ such that, for all large $i$, some
+similarity maps at least $(1-\delta)\,n_i$ points of $P_i$ to points of $\Z[\omega]$ of absolute value at most
+$B_\delta\sqrt{n_i}$.
+\end{enumerate}
+Then for every $\varepsilon>0$ and all large $i$ a similarity maps $P_i$ onto a set that differs from the lattice
+points of a disc of $\Z[\omega]$ in at most $\varepsilon n_i$ points.
+\end{corestheorem}
+
+No hypothesis on the field of $P_i$ is made, and the similarity in (ii) may depend on $\delta$. Without (ii) the
+statement is the unconditional form of Theorem~\ref{thm:planar}, which is open.
+
 \begin{proof}
-Suppose not: there are $\varepsilon>0$ and sets $P_i$ with $n_i\to\infty$ points,
-$D(P_i)\le(1+\eta_i)c_\triangle n_i/\sqrt{\log n_i}$, $\eta_i\to0$, without the conclusion. By
-\cite[Theorem~D]{AR3} (whose hypothesis is \cite[Theorem~6.1]{Goel}, a consequence of the theorems assumed) the
-field of $P_i$ is $K=\mathbb Q(\omega)$ for large $i$, and it is the field of \cite[Theorem~4.10]{Goel}. Place
-$P_i$ by the similarity of that theorem and the homothety of \cite[\S5.1]{Goel}. Then every $z\in P_i$ lies in $K$
-\cite[Theorem~5.2]{Goel} and has a denominator $Q(z)$ and a height $H(z)\ge\max(1,c|z|/\sqrt{n_i})$, and for dyadic
-$X\ge X_0$ at most $n_i/X^4$ points of $P_i$ have $X\le Q(z)H(z)<2X$ \cite[Theorem~5.6 and Remark~6.2]{Goel}. So
-for every dyadic $X\ge X_0$ the set
+It suffices to find, in every subsequence, a further subsequence along which the sets $P_i$ differ from lattice
+discs in $o(n_i)$ points; the hypotheses pass to subsequences. A similarity that reverses the orientation can be
+composed with complex conjugation, which preserves $\cO$ and the discs about $0$; so the similarities in (ii) may
+be taken direct. We use two facts about $N\ge2$ points of the plane: if they lie in $\cO$, their diameter is at
+least $\frac13\sqrt N$, because a disc of radius $\varrho\ge1$ contains at most $9\varrho^2$ points of $\cO$; and
+if $N\ge26$ and they lie in a disc of radius $B\sqrt N$, two of them are at distance at most $4B$, because that
+disc is covered by fewer than $N$ squares of side $\frac52B$.
+
+\emph{Step 1: one system of coordinates.} By (ii) with $\delta=\frac1{10}$, after a similarity that depends on $i$
+we may assume, for large $i$, that a set $P_i^0\subseteq P_i$ of at least $\frac9{10}n_i$ points lies in $\cO$ and
+in the disc $|z|\le B_0\sqrt{n_i}$, where $B_0=B_{1/10}$. Hypotheses and conclusion are not affected. Now let
+$\delta\le\frac1{10}$, and for large $i$ let $\psi(z)=\alpha z+b$ be a similarity as in (ii): a set
+$P_i^\delta\subseteq P_i$ of at least $(1-\delta)n_i$ points is mapped by $\psi$ into $\cO$ and into the disc
+$|z|\le B_\delta\sqrt{n_i}$. The set $Q=P_i^0\cap P_i^\delta$ has $N\ge\frac45n_i$ points. Both $Q$ and $\psi(Q)$
+lie in $\cO$, with diameters at most $2B_0\sqrt{n_i}$ and $2B_\delta\sqrt{n_i}$ and at least $\frac13\sqrt N$; so
 \[
-   P_i^X=\bigl\{z\in P_i:\ z\in\tfrac1{M_X}\cO,\ |z|\le c'X\sqrt{n_i}\bigr\},\qquad M_X=\mathrm{lcm}(1,\dots,X),
+   |\alpha|\le8B_\delta\qquad\text{and}\qquad|\alpha|^{-1}\le8B_0 .
 \]
-with a constant $c'$ that depends only on the coordinates, has at least $(1-2X^{-4})n_i$ points (a point with
-$Q(z)H(z)<X$ has $Q(z)<X$, so $Q(z)$ divides $M_X$, and $H(z)<X$).
-
-Embed $K$ in $\mathbb A_f$ diagonally and let $\mu_i$ be the measure on $\mathsf G^+$ that gives each point
-$(z/\sqrt{n_i},z)$, $z\in P_i$, the mass $\frac{\sqrt3}{2n_i}$. The sets
-$R_X=\{|w|\le c'X\}\times\frac1{M_X}\widehat\cO$ are compact and $\mu_i(\mathsf G^+\setminus R_X)\le2X^{-4}$, so the
-sequence is tight; pass to a subsequence that converges weakly to a measure $\mu$ of total mass $\frac{\sqrt3}2$.
-At this normalisation the points of $\frac1{M_X}\cO$ are equidistributed in $R_X$ with respect to $m$ (the lattice
-$\frac1{M_X\sqrt{n_i}}\cO$ has $\frac2{\sqrt3}M_X^2n_i$ points per unit area, and $\frac1{M_X}\widehat\cO$ has measure
-$M_X^2$), so $\mu=F\,dm$ with $0\le F\le1$, and $\int F\,dm=\frac{\sqrt3}2$.
-
-Fix $X$. The set $M_XP_i^X$ lies in $\cO$, in a disc with at most $C_Xn_i$ lattice points, and has at least
-$n_i/2$ points; its measures in the sense of \cite[Proposition~5.10]{AR3} converge, after scaling back by $M_X$, to
-$F_X\,dm$ with $F_X=F\cdot1_{R_X}$ ($R_X$ is closed and open in the adelic coordinate, and its boundary in the
-coordinate $\mathbb C$ is null for $m$). As in the proof of Theorem~\ref{thm:stab}, and because $D(P_i)\ge D(P_i^X)$
-and $|P_i^X|\le n_i$,
+Two points $\psi(z_1)\ne\psi(z_2)$ of $\psi(Q)$ are at distance at most $5B_\delta$. Put
+$g=\psi(z_1)-\psi(z_2)$ and $p=z_1-z_2$; both are in $\cO$, $\alpha=g/p$, and $N(g)=|g|^2\le25B_\delta^2$. For
+$z\in P_i^\delta$ and a fixed $z_0\in Q$,
 \[
-   c_\triangle\ \ge\ \liminf_i\frac{D(P_i)\sqrt{\log n_i}}{n_i}\ \ge\
-   c_\triangle\,\frac{(\mathrm{Leb}\times\sigma)(U_X)}{\frac4\pi\cdot\frac{\sqrt3}{2}},\qquad
-   U_X=\{\Psi_{F_X\star\tilde F_X}>0\},
+   z-z_0=\frac{\psi(z)-\psi(z_0)}{\alpha}=\frac{p\,\bar g}{N(g)}\bigl(\psi(z)-\psi(z_0)\bigr)\in\frac1{N(g)}\,\cO,
+   \qquad |z-z_0|\le16B_0B_\delta\sqrt{n_i} .
 \]
-where we used that scaling preserves the measures on both sides, and
-$(\mathrm{Leb}\times\sigma)(U_X)\ge\frac4\pi m(\{F_X>0\})\ge\frac4\pi\int F_X\,dm$ by \cite[Proposition~5.7]{AR3}.
-The sets $U_X$ increase with $X$. Let $U$ be their union and $A=\{F>0\}$. Letting $X\to\infty$,
+So for every $\delta\le\frac1{10}$ and all large $i$
+\begin{equation}\label{eq:frame}
+   \Bigl|P_i\cap\tfrac1{M_\delta}\cO\cap\bigl\{|z|\le\varrho_\delta\sqrt{n_i}\bigr\}\Bigr|\ \ge\ (1-\delta)\,n_i,
+   \qquad M_\delta=\mathrm{lcm}\bigl(1,\dots,\lfloor25B_\delta^2\rfloor\bigr),\quad
+   \varrho_\delta=(1+16B_\delta)B_0 ,
+\end{equation}
+with $M_\delta$ and $\varrho_\delta$ independent of $i$. Choose integers $M_1\mid M_2\mid\cdots$ with
+$j!\mid M_j$ and $M_{1/(j+9)}\mid M_j$, and numbers $\varrho_1\le\varrho_2\le\cdots$ with
+$\varrho_j\ge\max(j,\varrho_{1/(j+9)})$. The sets
 \[
-   \tfrac4\pi\cdot\tfrac{\sqrt3}2\ \ge\ (\mathrm{Leb}\times\sigma)(U)\ \ge\ \tfrac4\pi\,m(A)\ \ge\ \tfrac4\pi\int F\,dm
-   =\tfrac4\pi\cdot\tfrac{\sqrt3}2,
+   R_j=\{|w|\le\varrho_j\}\times\tfrac1{M_j}\widehat\cO\ \subset\ \mathsf G^+
 \]
-so $F=1_A$ almost everywhere and $(\mathrm{Leb}\times\sigma)(U)=\frac4\pi m(A)$. As in the proof of
-Theorem~\ref{thm:stab}, $U_X$ contains $\mathsf N(\cD_{A\cap R_X})$ up to a null set, and
-$\cD_A=\bigcup_X\cD_{A\cap R_X}$ because $m(A\cap(A+u))=\lim_Xm(A\cap R_X\cap(A\cap R_X+u))$. Hence
-$(\mathrm{Leb}\times\sigma)(\mathsf N(\cD_A))\le\frac4\pi m(A)$: $A$ is an equality set of $\mathsf G^+$, and by
-Lemma~\ref{lem:adelic} $A=\Delta\times(a+\beta\widehat\cO)=:E$ up to a null set.
+are compact, they increase, and their union is $\mathsf G^+$.
 
-The boundary of $E$ is null, so $\mu_i(E)\to\mu(E)=\mu(\mathsf G^+)$: all but $o(n_i)$ points of $P_i$ lie in
-$\sqrt{n_i}\Delta$ and, in the adelic coordinate, in $a+\beta\widehat\cO$. The points of $K$ in $a+\beta\widehat\cO$
-form a coset $a_0+\beta\cO$ of a lattice ($K$ is dense in $\mathbb A_f$). The number of its points in
-$\sqrt{n_i}\Delta$ is $(1+o(1))\frac{2}{\sqrt3}\,|\Delta|\,|\beta\widehat\cO|\,n_i=(1+o(1))\frac{2}{\sqrt3}\,m(E)\,n_i
-=(1+o(1))n_i$. So $P_i$ differs from the points of $a_0+\beta\cO$ in the
-disc $\sqrt{n_i}\Delta$ in $o(n_i)$ points, and $z\mapsto(z-a_0)/\beta$ maps these onto the lattice points of a
-disc. This contradicts the choice of the $P_i$.
+\emph{Step 2: the limit measure.} Let $c_0=\frac{\sqrt3}2$, the area of a fundamental domain of $\cO$, and let
+$\mu_i$ be the measure on $\mathsf G^+$ that gives the mass $c_0/n_i$ to each point $(z/\sqrt{n_i},z)$,
+$z\in P_i\cap K$. Its total mass is at most $c_0$, and $\mu_i(R_j)\ge(1-\frac1{j+9})\,c_0$ for large $i$ by
+\eqref{eq:frame}. So the sequence is tight. Pass to a subsequence that converges weakly, to a measure $\mu$. Then
+$\mu(\mathsf G^+)\le c_0$ and $\mu(R_j)\ge(1-\frac1{j+9})\,c_0$ for every $j$, so $\mu(\mathsf G^+)=c_0$.
 
-For (1), let $S\subset\Z[\omega]$ be as in Theorem~\ref{thm:stab}, for any $C$, and apply the statement to $S$.
-It gives a triangular lattice $L=x+\gamma\Z[\omega]$ (the preimage of $\Z[\omega]$ under the similarity) and a disc
-$\Delta$ such that $S$ differs from $\Delta\cap L$ in at most $\varepsilon n$ points. So $L$ and $\Z[\omega]$ share
-non-collinear points, $\gamma\in K^\times$, and $L\cap\Z[\omega]$ is a coset of the lattice
-$\gamma\Z[\omega]\cap\Z[\omega]$, of some index $j$ in $\gamma\Z[\omega]$. The points of $\Delta\cap L$ that lie in
-$\Z[\omega]$ are a proportion $\frac1j+o(1)$ of all, and at least $1-2\varepsilon$; so $j=1$, that is,
-$\gamma\in\Z[\omega]$ and $x\in\Z[\omega]$, and this is the conclusion of Theorem~\ref{thm:stab} with $\eta$
-independent of $C$. For (2) use
-\cite[Proposition~6.11(b)]{AR3} as in the proof of Proposition~\ref{prop:planar}, and
-Proposition~\ref{prop:holes} for the image of $P$, which is filled with at most $\varepsilon n$ strays and holes.
+\emph{$\mu\le m$.} The sets $y_0+r\widehat\cO$ with $y_0\in\mathbb A_f$ and $r$ a positive rational number are a
+basis of compact open sets of $\mathbb A_f$, and $|r\widehat\cO|=r^{-2}$. The points of $K$ in $y_0+r\widehat\cO$
+are a coset $z_0+r\cO$ of a lattice with $1/(c_0r^2)$ points per unit area. So for an open square $U$ and
+$V=U\times(y_0+r\widehat\cO)$ the number of $z\in K$ with $(z/\sqrt{n_i},z)\in V$ is $(1+o(1))\,n_i|U|/(c_0r^2)$,
+and $\mu(V)\le\liminf_i\mu_i(V)\le|U|\,r^{-2}=m(V)$. A half-open square lies in open squares of area as close to its
+own as we wish, so the same bound holds for products of half-open squares and sets $y_0+r\widehat\cO$. Every open
+subset of $\mathsf G^+$ is a countable disjoint union of such products, and $m$ is outer regular. Hence
+$\mu(X)\le m(X)$ for every Borel set $X$, and by the Radon--Nikodym theorem
+\[
+   \mu=F\,dm,\qquad0\le F\le1,\qquad\int F\,dm=c_0 .
+\]
+Let $A=\{F>0\}$. Then $m(A)\ge c_0$.
+
+\emph{Step 3: one truncation.} Fix $j$ and write $R=R_j$, $\varrho=\varrho_j$, $M=M_j$, $s=M\varrho$, and let
+$T(w,y)=(w/\varrho,My)$ be the scaling of \eqref{eq:scaling}. The set
+$P_i^R=P_i\cap\frac1M\cO\cap\{|z|\le\varrho\sqrt{n_i}\}$ consists of the $z\in P_i\cap K$ with
+$(z/\sqrt{n_i},z)\in R$. Put $S_i=M\,P_i^R$. It is a set of points of $\cO$ of absolute value at most
+$R^{(i)}=s\sqrt{n_i}$, and with $W_i=\frac2{\sqrt3}(R^{(i)})^2=s^2n_i/c_0$ its measure in the sense of the proof of
+Theorem~\ref{thm:stab} is
+\[
+   \lambda_i=\frac1{W_i}\sum_{z\in S_i}\delta_{(z/R^{(i)},\,z)}=s^{-2}\,T_*\bigl(\mu_i|_R\bigr) .
+\]
+The boundary of $R$ is $\{|w|=\varrho\}\times\frac1M\widehat\cO$, a null set for $m$ and so for $\mu$. Hence
+$\mu_i|_R\to\mu|_R$ weakly, and $\lambda_i\to\lambda=s^{-2}T_*(F1_R\,dm)$. Since $T_*m=s^2m$, this is
+$\lambda=F_R\,dm$ with $F_R=(F1_R)\circ T^{-1}$, and
+\[
+   \int F_R\,dm=s^{-2}\mu(R)>0,\qquad\{F_R>0\}=T(A\cap R) .
+\]
+The inequality \eqref{eq:ratio} for the sets $S_i$ and the two formulas \eqref{eq:scaling} give
+\[
+   \liminf_i\frac{D(S_i)\sqrt{\log|S_i|}}{|S_i|}\ \ge\
+   c_\triangle\,\frac{(\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_{T(A\cap R)})\bigr)}{\frac4\pi\,s^{-2}\mu(R)}
+   =c_\triangle\,\frac{(\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_{A\cap R})\bigr)}{\frac4\pi\,\mu(R)} .
+\]
+(The ninth version left this change of variables implicit; the factor $s^{-2}$ occurs on both sides and cancels.)
+On the other hand $S_i$ is similar to a subset of $P_i$, so $D(S_i)\le D(P_i)$, and $|S_i|\le n_i$ with
+$|S_i|/n_i=\mu_i(R)/c_0\to\mu(R)/c_0$. By (i),
+\[
+   \limsup_i\frac{D(S_i)\sqrt{\log|S_i|}}{|S_i|}\ \le\
+   \limsup_i\frac{D(P_i)\sqrt{\log n_i}}{n_i}\cdot\frac{n_i}{|S_i|}\ \le\ c_\triangle\,\frac{c_0}{\mu(R)} .
+\]
+Comparing the two bounds,
+\begin{equation}\label{eq:trunc}
+   (\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_{A\cap R_j})\bigr)\ \le\ \tfrac4\pi\,c_0\qquad\text{for every }j .
+\end{equation}
+
+\emph{Step 4: the limit is an equality set.} By \eqref{eq:trunc} and the inequality of Lemma~\ref{lem:adelic},
+$m(A\cap R_j)\le c_0$ for every $j$, so $m(A)\le c_0$. With Step~2, $m(A)=c_0=\int F\,dm$, that is, $F=1_A$ almost
+everywhere. The open sets $\cD_{A\cap R_j}$ increase, and their union is $\cD_A$, because
+$m(A\cap(A+u))=\lim_jm(A\cap R_j\cap(A\cap R_j+u))$. So the sets $\mathsf N(\cD_{A\cap R_j})$ increase to
+$\mathsf N(\cD_A)$, and by \eqref{eq:trunc}
+\[
+   (\mathrm{Leb}\times\sigma)\bigl(\mathsf N(\cD_A)\bigr)\ \le\ \tfrac4\pi\,c_0=\tfrac4\pi\,m(A) .
+\]
+So $A$ is an equality set of $\mathsf G^+$, and by Lemma~\ref{lem:adelic} it is
+$E=\Delta\times(a+\beta\widehat\cO)$ up to a null set, with $m(E)=c_0$.
+
+\emph{Step 5: back to the sets.} The boundary of $E$ is a null set for $m$, hence for $\mu$, so
+$\mu_i(E)\to\mu(E)=c_0$: all but $o(n_i)$ points $z$ of $P_i$ lie in $K$, in the disc $\sqrt{n_i}\,\Delta$ and, as
+adeles, in $a+\beta\widehat\cO$. The points of $K$ in $a+\beta\widehat\cO$ are a coset $a_0+\beta\cO$, and
+$|\beta\widehat\cO|=1/N(\beta)$. Let $L_i$ be the set of the points of $a_0+\beta\cO$ in $\sqrt{n_i}\,\Delta$. Then
+\[
+   |L_i|=(1+o(1))\,\frac{n_i\,|\Delta|}{c_0\,N(\beta)}=(1+o(1))\,\frac{m(E)}{c_0}\,n_i=(1+o(1))\,n_i,
+   \qquad|P_i\cap L_i|=(1-o(1))\,n_i ,
+\]
+so $|P_i\,\triangle\,L_i|=o(n_i)$. The similarity $z\mapsto(z-a_0)/\beta$ maps $L_i$ onto the set of the lattice
+points of a disc.
 \end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:planar}]
+Suppose the first statement fails for some $\varepsilon$. Then there are sets $P_i$ with $n_i\to\infty$ points
+and $D(P_i)\le(1+\eta_i)\,c_\triangle\,n_i/\sqrt{\log n_i}$, $\eta_i\to0$, without the conclusion. They satisfy (i)
+of \thmcores. Fix $c$ with $c_\triangle<c<c_\square$, say $c=0.9$; then $D(P_i)\le c\,n_i/\sqrt{\log2n_i}$ for
+large $i$. By \cite[Theorem~D]{AR3}, whose only hypothesis is \cite[Hypothesis~3.12]{AR3}, for every
+$\delta\in(0,\frac12]$ and all large $i$ a direct similarity maps all but $\delta n_i$ points of $P_i$ into a disc
+of $\Z[\omega]$ that contains at most $C_\delta n_i$ lattice points. A disc of radius $\varrho$ contains
+$(2\pi/\sqrt3)\varrho^2+O(\varrho)$ lattice points, so such a disc has radius at most $\sqrt{C_\delta n_i}$ for
+large $i$, and after a translation by a lattice point it lies in the disc of radius $\sqrt{C_\delta n_i}+1$ about
+$0$. So (ii) holds, and \thmcores{} contradicts the choice of the $P_i$.
+
+(1) Let $\varepsilon>0$, put $\varepsilon'=\min(\varepsilon,\frac1{10})$, and let $\eta$ and $n_0$ be the numbers
+of the first statement for $\varepsilon'$. They do not depend on $C$. Let $S\subset\Z[\omega]$ have $n\ge n_0$
+points and $D(S)\le(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$. The first statement gives a triangular lattice
+$L=x+\gamma\Z[\omega]$, the preimage of $\Z[\omega]$ under the similarity, and a disc $\Delta$ such that $S$
+differs from $\Delta\cap L$ in at most $\varepsilon'n$ points. Let $N=|\Delta\cap L|\ge\frac9{10}n$. All but
+$O(\sqrt N)$ points $z$ of $\Delta\cap L$ have $z+\gamma\in\Delta$, and at most $2\varepsilon'n\le\frac15n$ of
+these have $z\notin S$ or $z+\gamma\notin S$. So for large $n$ there is $z$ with $z$ and $z+\gamma$ in
+$S\subset\Z[\omega]$. Hence $\gamma\in\Z[\omega]$, then $x\in\Z[\omega]$ because $L$ meets $S$, and
+$L=x+\gamma\Z[\omega]$ is a coset in $\Z[\omega]$ as Theorem~\ref{thm:stab} requires. This is the conclusion of
+Theorem~\ref{thm:stab} with $\eta$ independent of $C$; the disc that contains $S$ was not used.
+
+(2) Apply the first statement with $\varepsilon'=\min(\varepsilon,1)/100$ in place of $\varepsilon$, and let
+$\eta\in(0,1)$ be the number it gives. By \cite[Proposition~6.11(b)]{AR3}, which is unconditional, a set with at
+most $d$ distances and $n\ge(1-\frac\eta3)\,g_\le(d)$ points has
+$D(P)\le(c_\triangle/(1-\frac\eta3)+o(1))\,n/\sqrt{\log2n}$ as $d\to\infty$, and this is at most
+$(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$ for large $d$, because $(1-\frac\eta3)^{-1}<1+\eta$. So the image of $P$
+is filled with at most $\varepsilon'n$ strays, at most $\varepsilon'n$ holes and $b=O(\sqrt n)$, and
+Proposition~\ref{prop:holes} gives the conclusions of Corollary~\ref{cor:top}, which are invariant under
+similarities. The last sentence of (2) is the first statement and this argument for every $\varepsilon$.
+\end{proof}
+
+\begin{remark}[What the two halves use, and a case without hypothesis]
+Hypothesis (ii) of \thmcores{} is weaker than \cite[Theorem~D]{AR3}: it asks for lattice cores of every proportion,
+in any coordinates, and not for the field of the whole set. It can also come from another source. If a set has few
+distances and many equilateral triangles, the cores exist by \cite[Theorem~1 and Corollary~2]{Eq}. That result
+rests on a theorem of Shao on sets with many triples in a fixed linear pattern and on the three-generator theorem
+of this project, and on no unproved hypothesis. \cite[Corollary~9]{Eq} draws the conclusion: a set with at most
+$(1+\eta)\,c_\triangle\,n/\sqrt{\log n}$ distances and slightly more than $0.1266\,n^2$ equilateral triangles is
+almost a disc of the triangular lattice. For general sets, what is missing
+for an unconditional Theorem~\ref{thm:planar} is exactly (ii).
+\end{remark}
 
 \begin{corollary}[Other invariants]\label{cor:invariants}
 Let $X$ be filled with defect $(s,h,b)$ in a disc, and $G_0$ the graph on $X_0$ of the pairs at distance $\lambda$,
@@ -1099,8 +1420,11 @@ the lattice give the matching.
 \end{proof}
 
 \begin{remark}[The square lattice: girth $4$ with many squares]
-The proof of Lemma~\ref{lem:equality} uses of $\Z[\omega]$ only that the saturated open subgroups at the nonsplit
-primes are ideals, and this also holds for $\Z[i]$ \cite[Theorem~3.6(c)]{norms}. So Theorem~\ref{thm:stab} holds for
+The proof of Lemma~\ref{lem:equality} uses three properties of $\Z[\omega]$: it is a principal ideal domain, its
+nonsplit primes lie over distinct rational primes, and the saturated open subgroups at the nonsplit primes are
+ideals. All three hold for $\Z[i]$. Its nonsplit primes are $2$, where the local ring is $\Z_2[\sqrt{-1}]$ and
+$-1\equiv3\pmod 4$, and the inert primes $q\equiv3\pmod 4$; these are cases that \cite[Theorem~3.6(c)]{norms}
+covers. So Theorem~\ref{thm:stab} holds for
 subsets of $\Z[i]$ with $c_\square$ in place of $c_\triangle$: such a set is, up to $\varepsilon n$ points, a full
 disc of a lattice $a+\beta\Z[i]$, and its graph $G^*$ has girth $4$, at least $(2-\varepsilon)n$ edges and at least
 $(1-\varepsilon)n$ unit squares (a hole destroys at most $4$ edges and $4$ squares). This is the precise form of
@@ -1125,7 +1449,7 @@ triangles and $(6-3/\vartheta)\,n$ edges; at least $(3-2/\vartheta)\,n$ vertices
 $(4-3/\vartheta)\,n$ vertices of degree at least $5$, a positive number exactly when $\vartheta>\frac34$; at least
 $(7-6/\vartheta)\,n$ centres of hexagons, positive when $\vartheta>\frac67$; and a component with at least
 $\frac49(\vartheta/(1-\vartheta))^2$ vertices. All of these are sharp for the sets it allows, by the examples in
-Proposition~\ref{prop:holes}. For $\vartheta$ close to $1$ the conjecture holds on Goel's theorems, by Theorem~\ref{thm:planar}. The convex set of the definition cannot always be taken to be a disc: the lattice points in a Reuleaux triangle of
+Proposition~\ref{prop:holes}. For $\vartheta$ close to $1$ the conjecture holds on Goel's structure theorem, by Theorem~\ref{thm:planar}. The convex set of the definition cannot always be taken to be a disc: the lattice points in a Reuleaux triangle of
 width $w$ have all their distances at most $w$, and their number is $0.897$ times that of a disc of diameter $w$
 (the ratio of the areas $(\pi-\sqrt3)/2$ and $\pi/4$); so these sets have $\vartheta$ up to $0.897$ and no holes at
 all. The count of holes in the conjecture is what the isodiametric inequality allows:
@@ -1388,7 +1712,7 @@ $|S|+|H|\le g_\le(d)$, and $|S|=|P|-|P\setminus S|$.
 With Theorem~\ref{thm:planar} this says something about the sets that Erd\H{o}s and Fishburn ask about.
 
 \begin{corollary}\label{cor:core}
-Assume Theorems~4.10, 5.2 and~5.6 of \cite{Goel}. For every $\kappa\in(0,1)$ there are $\eta>0$ and $d_0$ such that
+Assume Goel's structure theorem in the form of \cite[Hypothesis~3.12]{AR3}. For every $\kappa\in(0,1)$ there are $\eta>0$ and $d_0$ such that
 for $d\ge d_0$ and every planar set $P$ with at most $d$ distances and $n=g_\le(d)-m$ points,
 $0\le m\le\eta\,g_\le(d)$, there are a similarity $\varphi$
 and a disc $\Delta$ of radius $\varrho$ such that $\varphi(P)$ misses at most $m+s$ of the points of $\Z[\omega]$ in
@@ -1399,7 +1723,7 @@ $G$ loses at most $6m$ edges and $6m$ triangles there.
 \end{corollary}
 
 \begin{proof}
-Let $\varepsilon=\kappa^2/200$ and let $\eta$ be a third of the number of Theorem~\ref{thm:planar} for this
+Let $\varepsilon=\kappa^2/200$ and let $\eta$ be a third of the number of Theorem~\ref{thm:planar}(2) for this
 $\varepsilon$. The theorem gives $\varphi$ and $\Delta$ with
 $|\varphi(P)\,\triangle\,(\Z[\omega]\cap\Delta)|\le\varepsilon n$. So $s\le\varepsilon n$, and
 $S=\varphi(P)\cap\Z[\omega]\cap\Delta$ misses at most $\varepsilon n\le2\varepsilon|\Z[\omega]\cap\Delta|
@@ -1407,7 +1731,7 @@ $S=\varphi(P)\cap\Z[\omega]\cap\Delta$ misses at most $\varepsilon n\le2\varepsi
 at most $m$ missing points spoils the hexagons about itself and about its $6$ neighbours.
 \end{proof}
 
-So, on Goel's theorems and for large $d$: \emph{a set with $g(d)$ points that has no stray point is completely filled
+So, on Goel's structure theorem and for large $d$: \emph{a set with $g(d)$ points that has no stray point is completely filled
 in the disc $(1-\kappa)\Delta$}; there its graph $G$ is the triangular lattice, and every vertex has degree
 $6$. And a set with $g(d)-m$ points and no stray point has at most $m$ holes there, which is
 Observation~\ref{obs:six}, the law of six, for the core of the set and for every $m$ up to a small proportion of $g(d)$.
@@ -1422,7 +1746,7 @@ What a stray point costs can be said exactly, and it is a statement about the gr
 \begin{proposition}[The price of a point off the lattice]\label{prop:price}
 For every $\delta>0$ there is $c_\delta>0$ with the following property.
 Let $P$ be a planar set with at most $d$ distances and $n=g_\le(d)$ points, of which at least $\frac{99}{100}n$ are
-lattice points of a disc of $\Z[\omega]$ that contains at most $2n$ lattice points (on the theorems of \cite{Goel}
+lattice points of a disc of $\Z[\omega]$ that contains at most $2n$ lattice points (on Goel's structure theorem
 this is the situation of every such $P$ for large $d$, after a similarity, by Theorem~\ref{thm:planar}). Let $Y_0$
 be the set of points of $P$ that are not in $\Z[\omega]$. If
 $Y_0\ne\emptyset$, then at least $k\ge c_\delta\,n^{1-\delta}$ distances of $P$ occur only at pairs that contain a
@@ -1654,9 +1978,9 @@ which is more than $2\varepsilon n$ for small $\varepsilon$.
 \end{proof}
 
 So the equality $e=h(n)$ seen for $d=3,4,5,8$ and through most of Table~\ref{tab:best} is a feature of small sizes.
-On Goel's theorems the corollary extends to all planar sets with $n\ge(1-\eta)g_\le(d)$ points
-(Theorem~\ref{thm:planar}), because the theorem of \cite{AFS} is about arbitrary planar sets. It shares the caveat
-that the proof of Theorem~\ref{thm:stab} has not been checked independently.
+On Goel's structure theorem the corollary extends to all planar sets with $n\ge(1-\eta)g_\le(d)$ points
+(Theorem~\ref{thm:planar}), because the theorem of \cite{AFS} is about arbitrary planar sets. It rests on
+Theorem~\ref{thm:stab}, whose proof has been read by one referee \cite{Report}.
 
 \begin{proposition}[Hexagons are not always best]\label{prop:hex}
 The regular hexagon $H_{11}$ has $397$ points and $129$ distances. The lattice points at distance at most
@@ -2285,23 +2609,27 @@ and proves its rigidity (Propositions~\ref{prop:patch}, \ref{prop:rigid}), and n
 for most sets.
 \item \emph{Question.} Does every set with $d$ distances and $g(d)$ points, for $d\ge7$, have a connected $G$? Does
 one patch cover it? Both hold for $d=7,8$, and the second implies the conjecture of Erd\H{o}s and Fishburn for that
-$d$. \emph{Partial answer for large $d$, on Goel's theorems} (Corollary~\ref{cor:core}): if the set has no stray
+$d$. \emph{Partial answer for large $d$, on Goel's structure theorem} (Corollary~\ref{cor:core}): if the set has no stray
 point, then one patch covers its core, which holds all but $O(\kappa n)$ of its points, and $G$ is connected there.
 Whether stray points can occur in sets with exactly $g(d)$ points is open; if they do, there are at least $n^{1/2-\delta}$ of them or the lattice part has at least $n^{1-\delta}$ holes (Propositions~\ref{prop:price} and~\ref{prop:cheap}).
 \item \emph{Question.} Is there $c>0$ such that every set with $d$ distances and $n\ge g(d)-c$ points has
 $e(G)\ge h(n)-O(1)$? Observation~\ref{obs:edges} suggests that few distances and many shortest edges go together near
 the top. \emph{Answer: not for large $d$.} Few distances and many shortest edges go together to first order
-($e=(3-o(1))n$), but the second-order terms disagree: on Goel's theorems a set with $n\ge(1-\eta)g(d)$ points never
+($e=(3-o(1))n$), but the second-order terms disagree: on Goel's structure theorem a set with $n\ge(1-\eta)g(d)$ points never
 has $h(n)$ edges (Corollary~\ref{cor:noharborth}), and a lattice disc misses $h(n)$ by $0.174\sqrt n$
 (Proposition~\ref{prop:boundary}).
 \item \emph{Cycles.} Under $n\ge Cd$ alone no girth, no number of triangles and no connectivity is forced
 (Theorem~\ref{thm:zoo}). Structure can only come from being close to $g(d)$.
 \item \emph{Near the maximum} (Section~\ref{sec:near}). The shortest distance itself is fragile
 (Theorem~\ref{thm:stray}); the typical nearest-neighbour distance is the right object. For it, almost optimal
-subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Corollary~\ref{cor:top}), and the same is proved for all planar sets with $n\ge(1-\eta)g(d)$ on the theorems of Goel's paper
+subsets of the triangular lattice are understood (Theorem~\ref{thm:stab}, Corollary~\ref{cor:top}), and the same is proved for all planar sets with $n\ge(1-\eta)g(d)$ on Goel's structure theorem
 (Theorem~\ref{thm:planar}); the third version of this note claimed that passage with a circular argument, and the
-proof given now goes through the finite adeles. The proofs of Theorems~\ref{thm:stab} and~\ref{thm:planar} are new and long, and
-they should be checked independently before they are relied on. Open: Conjecture~\ref{conj:density} for a fixed share
+proof given now goes through the finite adeles. The proofs of Theorems~\ref{thm:stab} and~\ref{thm:planar} are long.
+One referee, ChatGPT (Astra), read them in the ninth version and accepted both after local repairs \cite{Report}.
+This version makes the repairs and, following the report, assumes Goel's structure theorem where the ninth version
+assumed three theorems of his paper. The repaired text has been read by its authors only, and no human has refereed
+any version. Open: Theorem~\ref{thm:planar} without hypothesis, for which the lattice cores (ii) of \thmcores{} are
+exactly what is missing; Conjecture~\ref{conj:density} for a fixed share
 $\vartheta>0.724$, whose missing piece is a version of Proposition~\ref{prop:kneser} at the split primes, proved here only at level $q$ (Proposition~\ref{prop:splitq}); an
 effective version of Theorem~\ref{thm:stab}; and to show that a set with $g(d)$ points has no stray points (then, by Corollary~\ref{cor:core}, it is
 completely filled away from its boundary, and Observation~\ref{obs:six} holds in the core of every stray-free set).
@@ -2370,5 +2698,13 @@ potentials in two dimensions: crystallization in the Wulff shape, \emph{Calc. Va
 \href{https://arxiv.org/abs/2509.00880}{arXiv:2509.00880} (2025).
 \bibitem{HR} R.~C.~Heitmann and C.~Radin, The ground state for sticky disks, \emph{J. Statist. Phys.} 22 (1980),
 281--287.
+\bibitem{Christ} M.~Christ, Near equality in the Brunn--Minkowski inequality,
+\href{https://arxiv.org/abs/1207.5062}{arXiv:1207.5062} (2012).
+\bibitem{Eq} A.~Amit and Claude, Equilateral triangles and few distances: a geometric test for the triangular
+lattice, working note, second version,
+30 December 2026,
+\href{https://github.com/alonamit1729/planar-distance-sets/blob/main/displacements/equilateral/equilateral.pdf}{\texttt{displacements/equilateral/equilateral.pdf}}.
+\bibitem{Report} ChatGPT (Astra), Reader's report on Section~5.3 of the ninth version of this note,
+30 December 2026, private communication.
 \end{thebibliography}
 \end{document}
