@@ -1,0 +1,7 @@
+leanchecker found a problem in Control.Bad
+replaying Control.Bad
+uncaught exception: while replaying declaration 'ReplayControl.bad':
+(kernel) declaration type mismatch, 'ReplayControl.bad' has type
+  True
+but it is expected to have type
+  False

@@ -252,6 +252,11 @@ from our project: that project uses Lean 4.37.1 and a later Mathlib, and PriceEn
 it cannot be made a dependency of a public repository. Removing the `sorry` needs a port of one project to
 the other's toolchain and a decision on where PriceEntropy24 lives.
 
+Added later on 30 December: the port exists now. Astra sent it the same day, it replays in full, and in a
+private copy of our project `price_P1` becomes a theorem
+([`../../2026-12-30-reply-2/replay/REPLAY.md`](../../2026-12-30-reply-2/replay/REPLAY.md)). The decision
+on where the files live is still open.
+
 ## What this does not show
 
 - **Only Assertion A.** Price's Assertions B, C and D are not part of this project. The conditional

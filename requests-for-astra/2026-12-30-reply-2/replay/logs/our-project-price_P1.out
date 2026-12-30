@@ -1,0 +1,15 @@
+'ArithmeticRigidity.price_P1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithmeticRigidity.price_P1 : ArithmeticRigidity.PriceP1
+def ArithmeticRigidity.PriceP1 : Prop :=
+∃ nA,
+  ∀ (P : Finset ℂ),
+    nA ≤ P.card →
+      ArithmeticRigidity.FewDistances 1 P →
+        0 ∈ P →
+          1 ∈ P →
+            FiniteDimensional ℚ ↥(IntermediateField.adjoin ℚ ↑P) ∧
+              ArithmeticRigidity.ConjStable (IntermediateField.adjoin ℚ ↑P) ∧
+                ↑(Module.finrank ℚ ↥(IntermediateField.adjoin ℚ ↑P)) ≤ 100 * ArithmeticRigidity.Wof P ^ 2
+'ArithmeticRigidity.PriceP1Bridge.priceP1_of_normalized_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

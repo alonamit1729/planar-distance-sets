@@ -16,9 +16,9 @@ Price's Assertion A replays here in full. The report is [`replay/REPLAY.md`](rep
 | Request | Reply | State here |
 |---|---|---|
 | 1. The Lean file missing from the archived proof of Assertion A | `Application/RestoreStage.lean`, 3,725 bytes, SHA-256 `df6caa773fd611c5fe39344dd65c04cf98424b578571a817ec67f6b428bca542`, with the checksum list of the original project (1,278 files) | Done. The file matches that list, and so does every one of the 1,062 files of the project that are in the archive. With the file in place the proof replays: [`replay/REPLAY.md`](replay/REPLAY.md) |
-| 2. Whether the proof reaches beyond n/√log 2n distances | A note | Received. It is an argument on paper, with no new Lean check. Not yet verified by us |
+| 2. Whether the proof reaches beyond n/√log 2n distances | A note | Received. It is an argument on paper, with no new Lean check. Later the same day Astra sent the Lean proof, at the exponent 9/20 and so for every constant, and it replays here in full: [`../2026-12-30-reply-2/`](../2026-12-30-reply-2) |
 | 3. The strongest additive statement inside the proof | A note | Received. On paper as well. Not yet verified by us |
-| 4. A reading of the equilateral-triangle theorem and of Theorems 23 and 30 of the shortest-distances note | Two referee reports | Received. Their corrections will be applied in the two notes they concern, [`displacements/equilateral/`](../../displacements/equilateral) and [`shortest-distances/`](../../shortest-distances) |
+| 4. A reading of the equilateral-triangle theorem and of Theorems 23 and 30 of the shortest-distances note | Two referee reports | Received, and applied the same day: the second version of the note in [`displacements/equilateral/`](../../displacements/equilateral) and the tenth version of the note in [`shortest-distances/`](../../shortest-distances) carry the corrections |
 
 ## The replay, in one paragraph
 

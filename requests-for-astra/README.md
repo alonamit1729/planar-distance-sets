@@ -6,7 +6,7 @@ what we ask of it, one subfolder per round, so that a reply can be set against t
 
 | Round | What we asked | Status |
 |---|---|---|
-| [`2026-12-30/`](2026-12-30) | 1. The Lean file that is missing from the archived proof of Price's Assertion A. 2. Whether that proof reaches beyond n/√log 2n distances. 3. The strongest additive statement inside it. 4. A reading of the equilateral-triangle theorem and of Theorems 23 and 30 of the shortest-distances note | Passed on and answered on 30 December 2026: [`2026-12-30-reply/`](2026-12-30-reply). Request 1 is settled, the file arrived and the proof replays in full. The replies to 2, 3 and 4 are on paper and not yet verified by us |
+| [`2026-12-30/`](2026-12-30) | 1. The Lean file that is missing from the archived proof of Price's Assertion A. 2. Whether that proof reaches beyond n/√log 2n distances. 3. The strongest additive statement inside it. 4. A reading of the equilateral-triangle theorem and of Theorems 23 and 30 of the shortest-distances note | Passed on and answered on 30 December 2026, in two packages: [`2026-12-30-reply/`](2026-12-30-reply) and [`2026-12-30-reply-2/`](2026-12-30-reply-2). Request 1 is settled: the file arrived and the proof replays in full. Request 2 is settled: Astra extended the Lean proof to n/(log 2n)^(9/20) distances, so to every constant, and that replays in full too. Request 4 is done: the two reports came, and their corrections are in the two notes. The reply to request 3 is on paper and not yet verified by us |
 
 ## Round of 30 December 2026
 
@@ -26,8 +26,18 @@ It follows our reading of Astra's consolidation of 30 December: branch
   depends on the 3 standard axioms only, every file passes Lean's kernel a second time, and the final
   theorem with the 73,233 declarations beneath it passes a second, independent kernel. So Assertion A is
   now replayed outside the workspace where it was proved.
+- [`2026-12-30-reply-2/`](2026-12-30-reply-2) records Astra's second package of the same day, and
+  [`2026-12-30-reply-2/replay/REPLAY.md`](2026-12-30-reply-2/replay/REPLAY.md) is the report on it. The
+  proof is ported to Lean 4.37.1, the toolchain of our own Lean project, and an extension proves
+  Assertion A for sets with at most n/(log 2n)^(9/20) distances, and so with any constant in front of
+  n/√(log 2n). Both replay in full here: 902 files each, the 3 standard axioms, every file again through
+  Lean's kernel, and the final theorems, with 74,215 and 77,095 declarations beneath them, through a
+  second, independent kernel. The statements are written with Mathlib alone in
+  [`2026-12-30-reply-2/replay/Replay920/Statement.lean`](2026-12-30-reply-2/replay/Replay920/Statement.lean).
 - [`2026-12-30/4-to-read/READING-GUIDE.md`](2026-12-30/4-to-read/READING-GUIDE.md) is the guide to the two
-  results of ours that we ask Astra to referee.
+  results of ours that we ask Astra to referee. Both reports came with the first reply. Their corrections
+  are in the second version of the note in [`displacements/equilateral/`](../displacements/equilateral)
+  and in the tenth version of the note in [`shortest-distances/`](../shortest-distances).
 
 Three things came out of the Lean files of the archive. Each is checked by a file here, with the output of
 Lean next to it, and each depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
@@ -67,4 +77,5 @@ The check files compile against Astra's project, not against ours.
    next to it (some end with three lines of timings). Each takes between 30 seconds and 2 minutes.
 
 The steps of the full replay, with the missing file, are in the section "How to run it again" of the
-[replay report](2026-12-30-reply/replay/REPLAY.md).
+[replay report](2026-12-30-reply/replay/REPLAY.md). The steps for the port to Lean 4.37.1 and for the
+extension are in the same section of the [second report](2026-12-30-reply-2/replay/REPLAY.md).
