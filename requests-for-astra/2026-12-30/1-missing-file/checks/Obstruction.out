@@ -1,0 +1,51 @@
+@PriceEntropy.affine_graph_obstruction : ∀ {F : Type} [Fintype F] [Nonempty F] (K : F → Type)
+  [inst : (f : F) → RCLike (K f)] {C C₀ : ℝ} (C₁ : ℝ),
+  1 ≤ C →
+    0 ≤ C₀ →
+      PriceEntropy.SpatialBound C →
+        ∀ {ι : Type u_1} {l : Filter ι} {n r : ι → ℕ} {Q V J A : ι → ℝ},
+          Filter.Tendsto Q l Filter.atTop →
+            (∀ᶠ (i : ι) in l, 1 ≤ A i) →
+              (∀ᶠ (i : ι) in l, Q i ^ 30 ≤ V i) →
+                (∀ᶠ (i : ι) in l, V i ≤ Real.log (2 * ↑(n i)) ^ (2 / 25)) →
+                  (∀ᶠ (i : ι) in l, ↑(r i) ≤ 10 * Q i ^ 2) →
+                    (∀ᶠ (i : ι) in l, Q i ^ 12 ≤ J i) →
+                      ((fun i => A i + Real.log (V i)) =o[l] fun i => ↑(r i)) →
+                        ∀ {ε : ι → ℝ},
+                          (ε =o[l] fun i => ↑(r i)) →
+                            ∀ᶠ (i : ι) in l,
+                              ∀ [_inst : NeZero (r i)] (f : Fin (r i) → F) {Y Λ : Type} [inst_1 : Fintype Y]
+                                [inst_2 : DecidableEq Y] [Fintype Λ] [inst_4 : DecidableEq Λ] (x : Y → ℂ)
+                                (s : Finset ((Y × Y) × Y × Y)) (d : ↥s → ℝ) (S : Finset Y) (group : ↥s → Λ) (m : ℕ)
+                                (p :
+                                  (b : Fin (r i)) →
+                                    PriceEntropy.PointBlock (K (f b)) Y (↥(PriceEntropy.motionLabels x s)) (Q i)),
+                                let k := fun n => K (f (PriceEntropy.blockIndex (r i) n));
+                                ∀ (fine : ↥s → Fin (Module.finrank ℝ (PriceEntropy.Past k (r i))) → Fin (m ^ 2)),
+                                  Fintype.card Y = n i →
+                                    Function.Injective x →
+                                      (∀ q ∈ s, PriceEntropy.IsComparison x q) →
+                                        (∀ q ∈ s,
+                                            have g := PriceEntropy.directMotion x q;
+                                            have k := ↑(PriceEntropy.directMatches x g.1 g.2).card;
+                                            have k₀ := Real.exp (Real.log (2 * ↑(n i)) ^ (3 / 20));
+                                            k₀ ≤ k ∧ k ≤ ↑(n i) / k₀) →
+                                          (∀ (a : ↥s), (↑a).1 ∈ S ×ˢ S ∧ (↑a).2 ∈ S ×ˢ S) →
+                                            (∀ (a : ↥s), 0 < d a) →
+                                              ∑ a, d a = 1 →
+                                                ∑ a, d a ^ ⋯ ≤ Real.exp (A i) / (⋯ * Real.log (2 * ↑(n i))) →
+                                                  ∀
+                                                    (a :
+                                                      PriceEntropy.CubicalLayout
+                                                        (fun n => p (PriceEntropy.blockIndex (r i) n)) (r i) (J i) (V i)
+                                                        C₀ C₁ (PriceEntropy.labelOf x) (fun a => ⋯)
+                                                        (PriceEntropy.allMatches x) S group m fine),
+                                                    ε i < ⋯ - ⋯
+'PriceEntropy.affine_graph_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.finite_affine_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.whole_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.eventually_comparison_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m50.600s
+user	0m4.870s
+sys	0m7.620s
