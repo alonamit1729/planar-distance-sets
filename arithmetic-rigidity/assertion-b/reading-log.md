@@ -578,3 +578,102 @@ Verdict: re-derived, every step. No error, no gap. No use of `D(P)`.
   `q_b c_b(B) <= 1 + O(r/M)`; `sum 1/q_b <= (1 + d)^b (1 + log Y)`; translation
   argument with `|P - 8U| / |V| <= e^{17 kappa + s}`; duality; expansion of
   `c_b(V, W) - 1/q_b` by exact support.
+
+## Section 25: the first box, the proof of Assertion B (lines 7108 to 7469)
+
+Verdict: re-derived, every step. No error, no gap. The printed conclusion (a subset of
+size `>>_delta n`) follows; read with its constants the proof gives `(0.9 - o(1)) n`
+points (see "The strong forms" below).
+
+Parameters: `a = delta/100`, `R = L^a`, `eta = a/10^5`, `X = L^{1-eta}`,
+`rho < eta/10^4`, `H_* = exp(2 L^rho)`, so `L^rho <= R^{10^{-9}}`.
+
+- Opening: (21.1) gives (22.1); `d <= 200 W^2`; `K` nonreal; `log M_1 >= L^{1-2 rho}`.
+- 25.1: `log D_K <= H_*^2` (monomial basis of degree `< d`, Hadamard); `|S_0| <= H_*^3`;
+  outside `S_0` the `d` reduced embeddings are distinct, exhaust the homomorphisms to
+  the algebraic closure of `F_p`, and are separated by the wide ratios. Displacement
+  boxes of total size `n exp(O(L^rho))`; transfer to segments with that factor.
+  Item 1 (orders over `S_0`: cutoff `e^{R^{0.025}}`, at most `R^{0.015}` extra primes,
+  list of log size `O(R^{0.06})`); item 2 (fewer than `R^{0.01}` hit primes below `e^R`;
+  list sizes `R^{1.03}`, `R^{0.13}`, `o(R^{0.09})`); item 3 (no hit of degree `>= 2`, no
+  two hit ideals over one prime, above `e^{R^{0.1}}`; cost `d^2 e^{-R^{0.4}}` plus
+  `2 d H_*^3 e^{-R^{0.1}}`). Each exclusion costs at most `exp(-R^{0.01}/2) n^2`.
+- 25.2: Lemma 24.1 with `b_* = ceil(d W^5)`, `lambda = R^{0.07}`:
+  `n e^{-R^{0.09}} < Y < n`; (25.2); bad products, bad squares, good squares discarded
+  at cost `n^2 e^{-lambda/3}` and `n^2 d e^{8 kappa - R^{0.1}}`. (25.3): a denominator
+  product of norm above `Y` forces `k_g <= e^{2 R^{0.09}}`; such comparisons number
+  `O(n^3 R^{0.09})` by (2.1). Final step: a list of `exp(R^{1.1})` rotations, those of
+  height above `R^2` cost `n^3 exp(R^{1.1} + O(kappa) - c R^2/d)` by (22.4).
+- 25.3 (`log D_K >= R^{0.8}`, `omega = 1`): mean number of eligible hits `O(dW)`, Markov
+  at `b_*` loses `O(n^2 W^{-4})`; denominators off the small primes are good products of
+  at most `b_*` eligible ideals to exponent one with norm at most `Y`; for
+  `log Q(u) >= R` Lemma 23.3 and (25.2) give `n^3 exp(8 kappa + O(R^{0.13}) - R^{0.5})`;
+  the rest number at most `exp(R^{1.1})`. All hypotheses of Lemma 23.3 checked.
+- 25.4 (`log D_K < R^{0.8}`): (25.4) from Lemma 23.1 (`A = R >= d + log D_K`);
+  `omega sqrt L >> sqrt(R L^eta)`; Bonferroni to degree about `W^3`, truncation error
+  `L^{-W^2}`; Lemma 24.1 again with `lambda' = R^{0.5}`, `s = R^{0.32}`,
+  `b = ceil(W^3) + 3`, `Y' > e^{bX}`; repeated primes: model `O(d^2 e^{-R} e^{O(W)})`,
+  actual set `e^{2R^{0.32} - R^{0.4}/2}(1 + O(d H_*))^{b+1}`, diagonal
+  `n^{-1} e^{2R^{0.32}} (1 + d e^X)^{b+1}`. So the passing proportion on products of sets
+  of mass at least `e^{-R^{0.32}}` is `omega (1 + o(1))`: the first line of (22.2) holds
+  with constant `1 + o(1)`, and with a lower bound of the same form.
+- 25.5: incompatible comparisons `O(n^3 R^{0.09})`; **D enters**: marked segments
+  `<= sqrt(D(P) n^3 R^{0.09}) << sqrt(C*) n^2 L^{-1/4 + 0.045 a}`, fine for every fixed
+  `C*` (the Hoelder step needs only an exponent above `(1 - log 2)/2 = 0.1534`).
+  Passing probability `<= 2^{-J_0}`; Hoelder and (25.5); the function
+  `(1+t)/2 - 1 + 2^{-1-t}` has derivative `(1 - log 2)/2` at 0. (25.6): range
+  `t_p < L^{0.1}` costs `O(d L^{-0.9})`; `U_p` and its negative part (zero when more
+  than `3b` primes are hit; else at most `(1+d)^{3b}`, and
+  `(1+d)^{3b}(d H_* e^{-R^{0.4}/2} + dY/n) = o(omega)` because
+  `Y/n <= e^{-19 R^{0.07}}`); every monomial is a product over distinct primes of norm
+  at most `Y`, each occurring once; model value `p^{-1}(Omega(V_p) + O(L^{-10}))`;
+  `V_p = X` gives `omega (eta W + O(1))` by Lemma 23.1; the rest
+  `O(d omega X W^5 / L)`.
+- 25.6: kept segments: at least `(0.9 - o(1)) omega n^2` (Markov at `10 eta W`);
+  at most one hit ideal over each prime in `(e^X, Y]`; a prime of degree one over an
+  unramified `p` is never fixed by `tau`, so the squared length fixes the pair and the
+  order; `2^{10 eta W} = L^{6.93 eta} <= R^{0.04}`; within a color all ratios have zero
+  order off `S_0` above `e^R`; `exp(R^{1.1})` ratios; (22.3) holds.
+- End: parameter `R^{20} + O(1) = L^{delta/5} + O(1)`; the degree never increases.
+
+## The strong forms
+
+**What the proof gives.** Fix `C* > 0` and `0 < delta < 0.01`. For `n` large, every
+`n`-point set `P` with `D(P) <= C* n / sqrt L` that lies, after a similarity, in a
+conjugation-stable number field of degree at most `100 W^2` has a subset of at least
+`(0.9 - o(1)) n` points admitting a box of parameter `L^delta` and degree at most
+`100 W^2`. Where the `0.9` comes from:
+
+1. Sections 18 and 21 lose `o(n)` points.
+2. Large discriminant: `omega = 1` and the retained segments are `(1 - o(1)) n^2`.
+   Small discriminant: the retained passing segments are `(0.9 - o(1)) omega n^2`.
+3. Section 22.6: at most `O(sqrt(C*) R^{-0.075}) omega n^2` retained segments lie
+   outside the set `E` of (22.12). `E` is a disjoint union of products of parts; the
+   products with a small side carry `o(omega n^2)` passing pairs; on the others the
+   first line of (22.2) holds with constant `1 + o(1)`. Hence
+   `|E| >= (0.9 - o(1)) n^2`.
+4. Section 22.7: some `q` has at least `|E|/n` first partners, and they all lie in the
+   box.
+
+Every "o(1)" is uniform: the hypotheses are closed conditions on single sets, so a
+failure of uniformity would give a sequence contradicting the statement along sequences.
+
+**Our Hypothesis (P2)** (`PriceP2` in `lean/ArithmeticRigidity/Price.lean`: `c_1 < 1`,
+retention `c_0 < 0.9`, some `delta < delta_0/3`): confirmed, with readings (a), (b), (c)
+as in the paper. For `c_1 < 1` the literal hypothesis `D <= n / sqrt L` of Lemma 2.1 and
+of Section 22.1 survives the loss of `o(n)` points.
+
+**Goel's Proposition 3.9** (`Prop39 C delta`, every `C >= 1`, `0 < delta < 0.01`, subset
+of at least `n/5` points, no field hypothesis): the part that is Assertion B is confirmed
+for every `C`, with `0.9 - o(1)` in place of `1/5`. Proposition 3.9 also contains the
+field statement at constant `C` (Goel's Proposition 3.4). For `C = 1` that is Price's
+Assertion A as printed. For `C > 1` it is not part of Assertion B and was not read here.
+Theorems D and E of our paper use Goel's Theorem 6.1 at `C = 1` only
+(`theoremD_of_inputs` calls it with `max 1 c`, `c < c_sq < 1`).
+
+**The 0.9 is not forced.** In 25.6 the cut at `10 eta W` hits can be replaced by
+`A eta W` for any fixed `A` with `2^{A eta W} <= R^{0.04}`, that is
+`A <= 0.04 * 10^5 / log 2 = 5770`. Nothing else in the proof uses the number 10. The
+retention becomes `1 - 1/A - o(1)`; with a smaller `eta` it is `1 - epsilon` for every
+`epsilon > 0`. This changes one constant of the manuscript; it is my observation, not a
+statement of the manuscript.
