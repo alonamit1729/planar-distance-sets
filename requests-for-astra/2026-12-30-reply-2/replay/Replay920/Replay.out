@@ -1,0 +1,30 @@
+'Replay920.assertionA920' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay920.assertionAEveryConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.atNineTwentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.answer2b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.answer2a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.allConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.assertion_A_nine_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.normalized_degree_nine_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.assertion_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.normalized_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PriceEntropy.assertion_A_nine_twentieths : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∀ (P : Finset ℂ),
+    P.card = n →
+      ↑(Finset.image (fun s => dist s.1 s.2) P.offDiag).card ≤ ↑n / Real.log (2 * ↑n) ^ (9 / 20) →
+        ∃ a b F,
+          a ≠ 0 ∧
+            (∀ z ∈ P, a * z + b ∈ F) ∧
+              (∀ t ∈ F, (starRingEnd ℂ) t ∈ F) ∧
+                FiniteDimensional ℚ ↥F ∧ ↑(Module.finrank ℚ ↥F) ≤ 100 * Real.log (Real.log (2 * ↑n)) ^ 2
+PriceEntropy.normalized_degree_nine_twentieths : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∀ {Y : Type} [inst : Fintype Y] [DecidableEq Y] (z : Y → ℂ),
+    Fintype.card Y = n →
+      Function.Injective z →
+        0 ∈ Set.range z →
+          1 ∈ Set.range z →
+            ↑(PriceEntropy.segmentLengths z).card ≤ ↑n / Real.log (2 * ↑n) ^ (9 / 20) →
+              let F := Subfield.closure (Set.range z);
+              (∀ t ∈ F, (starRingEnd ℂ) t ∈ F) ∧
+                FiniteDimensional ℚ ↥F ∧ ↑(Module.finrank ℚ ↥F) ≤ 100 * Real.log (Real.log (2 * ↑n)) ^ 2

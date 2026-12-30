@@ -1,0 +1,11 @@
+TREE ext   MODULES ReplayA.Replay Replay920.Replay PriceC
+DECLARATIONS Replay920.assertionA920 Replay920.assertionAEveryConstant Requests.answer2a Requests.answer2b Requests.allConstants Requests.atNineTwentieths ReplayA.assertion_A ReplayA.priceP1 PriceC.ten PriceC.ten_log PriceC.log_degree
+EXPORT-START 2026-12-30T22:46:56Z
+EXPORT-EXIT=0 2026-12-30T22:51:21Z
+export bytes 903194911  sha256 e5de1e7d579f0da595e7e077577be05d102a6304eeca7b1b31cf96c5315a40f4
+LEANCHECKER-START 2026-12-30T22:51:22Z
+LEANCHECKER-EXIT=0 2026-12-30T22:56:23Z
+Lean default kernel accepts the solution
+NANODA-START 2026-12-30T22:56:23Z
+NANODA-EXIT=0 2026-12-30T22:59:56Z
+Checked 77095 declarations with no errors

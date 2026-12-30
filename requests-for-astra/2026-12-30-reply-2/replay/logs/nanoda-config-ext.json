@@ -1,0 +1,33 @@
+{
+  "export_file_path": "/home/user/lean-replay-4371/W/kernels-ext-A/cone.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Replay920.assertionA920",
+    "Replay920.assertionAEveryConstant",
+    "Replay920.AssertionA920",
+    "Replay920.AssertionAEveryConstant",
+    "PriceC.ten",
+    "PriceC.ten_log",
+    "PriceC.log_degree"
+  ],
+  "pp_options": {
+    "all": false,
+    "explicit": false,
+    "universes": false,
+    "notation": true,
+    "proofs": false,
+    "indent": 2,
+    "width": 100
+  },
+  "pp_to_stdout": false,
+  "pp_output_path": "/home/user/lean-replay-4371/W/kernels-ext-A/pp.txt",
+  "print_success_message": true
+}
