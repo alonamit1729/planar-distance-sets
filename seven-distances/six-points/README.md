@@ -123,7 +123,7 @@ distinct and non-zero.
 | `data/degenerate.jsonl`, `data/realcheck.jsonl` | the components with no sampled real point |
 | `result.json` | counts |
 | `families6_7.txt.gz`, `families.py` | one real configuration for each of the 9,093 patterns with a family (format at the top of the file) |
-| release `g7-six-points-v1` | `six-points-solutions.jsonl.gz` (AWS run, 86 MB) and `rigid6_7.txt.gz` (the list, 78 MB), with `SHA256SUMS` |
+| release `g7-six-points-v1` | `six-points-solutions.jsonl.gz` (AWS run, 86 MB) and `rigid6_7.txt.gz` (the list, 78 MB), with `SHA256SUMS`; `six67-check.tar` (the certificates of `exact/`, 63 MB, checksum in `exact/result/SHA256SUMS`) |
 
 `rigid6_7.txt.gz` has one rigid set per line, with three fields:
 * its pattern, as in `solve6.py`;
