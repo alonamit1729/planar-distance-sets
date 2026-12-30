@@ -1,0 +1,28 @@
+'ReplayA.assertion_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplayA.priceP1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.assertion_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.normalized_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.box_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.box_degree_of_prime_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.cubical_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.exists_spatial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.eventually_restore_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+PriceEntropy.assertion_A : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∀ (P : Finset ℂ),
+    P.card = n →
+      ↑(Finset.image (fun s => dist s.1 s.2) P.offDiag).card ≤ ↑n / √(Real.log (2 * ↑n)) →
+        ∃ a b F,
+          a ≠ 0 ∧
+            (∀ z ∈ P, a * z + b ∈ F) ∧
+              (∀ t ∈ F, (starRingEnd ℂ) t ∈ F) ∧
+                FiniteDimensional ℚ ↥F ∧ ↑(Module.finrank ℚ ↥F) ≤ 100 * Real.log (Real.log (2 * ↑n)) ^ 2
+PriceEntropy.normalized_degree : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∀ {Y : Type} [inst : Fintype Y] [DecidableEq Y] (z : Y → ℂ),
+    Fintype.card Y = n →
+      Function.Injective z →
+        0 ∈ Set.range z →
+          1 ∈ Set.range z →
+            ↑(PriceEntropy.segmentLengths z).card ≤ ↑n / √(Real.log (2 * ↑n)) →
+              let F := Subfield.closure (Set.range z);
+              (∀ t ∈ F, (starRingEnd ℂ) t ∈ F) ∧
+                FiniteDimensional ℚ ↥F ∧ ↑(Module.finrank ℚ ↥F) ≤ 100 * Real.log (Real.log (2 * ↑n)) ^ 2

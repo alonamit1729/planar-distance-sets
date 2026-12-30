@@ -1,0 +1,55 @@
+START 2026-12-30T20:03:06Z
+✖ [1/20] Running Reusable
+error: no such file or directory (error code: 2)
+  file: /home/user/lean-replay/proj/PriceEntropy24/Reusable.lean
+✖ [8230/8644] Running Application
+error: no such file or directory (error code: 2)
+  file: /home/user/lean-replay/proj/PriceEntropy24/Application.lean
+✖ [8309/9337] Running job computation
+error: Reusable: some modules have bad imports or could not be read
+error: Application: some modules have bad imports or could not be read
+✔ [9259/9337] Built Application.RestoreStage (79s)
+✔ [9261/9337] Built Application.WideIncrement (3.4s)
+✔ [9263/9337] Built Application.ChartInduction (3.3s)
+✔ [9265/9337] Built Application.SimultaneousNormalization (4.5s)
+✔ [9267/9337] Built Application.SelectedChart (7.0s)
+✔ [9269/9337] Built Application.SelectedRealChart (41s)
+✔ [9271/9337] Built Application.SelectedOrbitBlocks (74s)
+✔ [9273/9337] Built Application.SelectedScaledChart (68s)
+✔ [9275/9337] Built Application.AssertionA (78s)
+✔ [9277/9337] Built Application.AssertionFromRichPoints (1.7s)
+✔ [9279/9337] Built Application.PointConsequences (2.6s)
+✔ [9281/9337] Built Application.LineConsequences (2.6s)
+✔ [9283/9337] Built Application.JetConsequences (2.5s)
+✔ [9285/9337] Built Application.PriceDegree (2.2s)
+✔ [9287/9337] Built Application.PriceObstruction (2.0s)
+✔ [9289/9337] Built Application.TwoOrientations (2.1s)
+✔ [9291/9337] Built Application.OrientLogMoment (1.5s)
+✔ [9293/9337] Built Application.LocalMoment (1.6s)
+✔ [9295/9337] Built Application.RectangleComparison (2.1s)
+✔ [9297/9337] Built Application.PrimeWeights (2.0s)
+✔ [9299/9337] Built Application.BoxSieveDegree (2.2s)
+✔ [9301/9337] Built Application.DomainSieve (2.1s)
+✔ [9303/9337] Built Application.MotionVolume (2.5s)
+✔ [9305/9337] Built Application.MotionExceptional (2.5s)
+✔ [9307/9337] Built Application.MarkedFactors (2.6s)
+✔ [9309/9337] Built Application.VolumeIdentity (2.8s)
+✔ [9311/9337] Built Application.DomainProducts (2.8s)
+✔ [9313/9337] Built Application.SlopeHeight (2.6s)
+✔ [9315/9337] Built Application.DenominatorSize (2.8s)
+✔ [9317/9337] Built Application.EulerFactors (3.4s)
+✔ [9319/9337] Built Application.PrimeProducts (2.8s)
+✔ [9321/9337] Built Application.UnitMass (2.4s)
+✔ [9323/9337] Built Application.BoxPrimeProducts (2.3s)
+✔ [9325/9337] Built Application.EulerSum (2.6s)
+✔ [9327/9337] Built Application.EulerTail (2.2s)
+✔ [9329/9337] Built Application.PrimeBudget (2.3s)
+✔ [9331/9337] Built Application.EulerMultipliers (2.3s)
+✔ [9333/9337] Built Application.PrimeCover (2.5s)
+✔ [9335/9337] Built Application.BoxPrimeCover (2.3s)
+Some required targets logged failures:
+- Reusable
+- Application
+- job computation
+error: build failed
+BUILD-EXIT=1 2026-12-30T20:11:01Z
