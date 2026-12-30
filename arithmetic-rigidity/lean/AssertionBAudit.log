@@ -49,6 +49,21 @@ PASS ArithmeticRigidity.AssertionB.card_sub_sub_sub_le [propext, Classical.choic
 PASS ArithmeticRigidity.AssertionB.card_ratioPairs_le_of_kappa [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.sum_card_ratioPairs_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.sum_card_ratioPairs_le_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.boundedIntegers_finite [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncard_boundedIntegers_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.height_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.height_finite [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncard_height_le_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncard_height_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_matchSet_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fiber_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_rpow_le_of_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_smallComparisons_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_largeComparisons_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_passComparisons_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_smallComparisons_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.omission_small_matches [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.small_height_cost [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -264,6 +279,63 @@ fun {K} [Field K] [DecidableEq K] P u => {c ∈ (P ×ˢ P) ×ˢ P ×ˢ P | c.2.1
                 (∀ k < N, a + ↑k * s ∈ P - P + (P - P)) →
                   (∀ u ∈ Us, u ≠ 0 ∧ R ^ 2 ≤ rotHeight K u) →
                     ↑Us.card ≤ Real.exp (R ^ 1.1) → ∑ u ∈ Us, ↑(ratioPairs P u).card ≤ ↑P.card ^ 3 * Real.exp (-R ^ 1.8)
+def ArithmeticRigidity.AssertionB.boundedIntegers.{u_1} : (K : Type u_1) → [Field K] → ℝ → Set K :=
+fun K [Field K] B => {x | IsIntegral ℤ x ∧ ∀ (φ : K →+* ℂ), ‖φ x‖ ≤ B}
+def ArithmeticRigidity.AssertionB.matchSet.{u_1} : {K : Type u_1} →
+  [Field K] → [DecidableEq K] → Finset K → K → K → Finset K :=
+fun {K} [Field K] [DecidableEq K] P u t => {z ∈ P | u * z + t ∈ P}
+def ArithmeticRigidity.AssertionB.smallComparisons.{u_1} : {K : Type u_1} →
+  [Field K] → [DecidableEq K] → Finset K → Finset (K × K) → K → ℝ → Finset ((K × K) × K × K) :=
+fun {K} [Field K] [DecidableEq K] P pass u k₀ =>
+  {c ∈ ratioPairs P u | c.1 ∈ pass ∧ ↑(matchSet P u (c.2.1 - u * c.1.1)).card < k₀}
+def ArithmeticRigidity.AssertionB.largeComparisons.{u_1} : {K : Type u_1} →
+  [Field K] → [DecidableEq K] → Finset K → Finset (K × K) → K → ℝ → Finset ((K × K) × K × K) :=
+fun {K} [Field K] [DecidableEq K] P pass u l =>
+  {c ∈ ratioPairs P u | c.1 ∈ pass ∧ l ≤ ↑(matchSet P u (c.2.1 - u * c.1.1)).card}
+ncard_height_le : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] {q : ℝ},
+  0 ≤ q → ↑{u | rotHeight K u ≤ q}.ncard ≤ Real.exp (7 * ↑(Module.finrank ℚ K) ^ 2 * (q + 1))
+@card_smallComparisons_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {P : Finset K}
+  {pass : Finset (K × K)} {u : K} {B ω s k₀ : ℝ},
+  0 ≤ B →
+    0 ≤ ω →
+      1 / 2 ≤ s →
+        0 ≤ k₀ →
+          (∀ X ⊆ P, ↑(pass ∩ X ×ˢ X).card ≤ B * (↑X.card / ↑P.card * (↑X.card / ↑P.card)) ^ s * (ω * ↑P.card ^ 2)) →
+            ↑(smallComparisons P pass u k₀).card ≤ B * (k₀ / ↑P.card) ^ (2 * s - 1) * (ω * ↑P.card ^ 3)
+@omission_small_matches : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {P : Finset K} {pass : Finset (K × K)} {ω C₁ C₀ ε₁ ε₂ R : ℝ},
+  max 20 C₀ ≤ R →
+    0 ≤ C₀ →
+      0 ≤ ω →
+        ↑(Module.finrank ℚ K) ≤ R ^ 0.1 →
+          PassBound P pass ω C₁ (R ^ C₀) 0.95 ε₁ ε₂ →
+            ∀ {Us : Finset K},
+              (∀ u ∈ Us, rotHeight K u ≤ R ^ 2) →
+                ∑ u ∈ Us, ↑(smallComparisons P pass u (↑P.card * Real.exp (-R ^ 4))).card ≤
+                  ω * ↑P.card ^ 3 * Real.exp (-R ^ 3)
+@sum_card_largeComparisons_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {P : Finset K}
+  {pass : Finset (K × K)} {Us : Finset K} {C₁ ω ε₁ l M : ℝ},
+  0 ≤ C₁ →
+    0 ≤ ω →
+      ε₁ * ↑P.card ≤ l →
+        (∀ X ⊆ P,
+            ε₁ ≤ ↑X.card / ↑P.card →
+              ↑(pass ∩ X ×ˢ X).card ≤ C₁ * (↑X.card / ↑P.card * (↑X.card / ↑P.card)) * (ω * ↑P.card ^ 2)) →
+          (∀ (G : Finset (K × K)),
+              (∀ g ∈ G, g.1 ∈ Us ∧ l ≤ ↑(matchSet P g.1 g.2).card) → ∑ g ∈ G, ↑(matchSet P g.1 g.2).card ^ 2 ≤ M) →
+            ∑ u ∈ Us, ↑(largeComparisons P pass u l).card ≤ C₁ * ω * M
+@small_height_cost : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] {P : Finset K}
+  {pass : Finset (K × K)} {Us : Finset K} {ω C₁ C₀ ε₂ R c : ℝ},
+  1 ≤ R →
+    0 ≤ C₁ →
+      0 ≤ ω →
+        7 * ↑(Module.finrank ℚ K) ^ 2 * (R ^ 0.2 + 1) + C₀ * Real.log R ≤ 0.9 * R ^ 0.21 →
+          PassBound P pass ω C₁ (R ^ C₀) 0.95 (Real.exp (-R ^ 0.32)) ε₂ →
+            (∀ u ∈ Us, rotHeight K u ≤ R ^ 0.2) →
+              (∀ (G : Finset (K × K)),
+                  (∀ g ∈ G, g.1 ∈ Us ∧ ↑P.card * Real.exp (-R ^ 0.21) ≤ ↑(matchSet P g.1 g.2).card) →
+                    ∑ g ∈ G, ↑(matchSet P g.1 g.2).card ^ 2 ≤ c * ↑P.card ^ 3 * (R ^ 0.21 + 1)) →
+                ∑ u ∈ Us, ↑{c ∈ ratioPairs P u | c.1 ∈ pass}.card ≤ (1 + C₁ * c * (R ^ 0.21 + 1)) * (ω * ↑P.card ^ 3)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

@@ -45,8 +45,10 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
 - `AssertionB/` (from 30 December 2026): the passages of the proof of Price's Assertion B that are
   formalized, proved with explicit constants and no `sorry`. The first three files hold the passages
   that decide the proportion of points: finite counts and inequalities between real numbers, which take
-  the estimates of the manuscript as hypotheses. `Overlap.lean` proves one of those estimates, (22.4).
-  The other estimates are not formalized. Report: [`../assertion-b/`](../assertion-b), Section 9.
+  the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean` and
+  `SmallMatches.lean` prove Section 22.2, the first step towards those estimates (apart from one count,
+  and with the incidence bound of Guth and Katz as a hypothesis). The other estimates are not
+  formalized. Report: [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
     `outside_le` (Cauchy-Schwarz for colours; the only place where the constant of the bound on
@@ -77,6 +79,21 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `|P|³ exp(11κ - min(log N, h(u)) / (14 d))`) and `sum_card_ratioPairs_le_explicit` (a list of at
     most `exp(R^1.1)` ratios of height at least `R²` gives at most `|P|³ exp(-R^1.8)` such pairs, for
     `R ≥ 182^10`, `κ ≤ R^0.005`, `d ≤ R^0.1`, `N ≥ exp(R²)`).
+  - `HeightCount.lean`: the count of Section 22.2. `ncard_height_le`: at most `exp(7 d² (q + 1))`
+    elements `u` of `K` have `rotHeight K u ≤ q` (the manuscript: `exp(O(d²(q+1)))` rotations).
+    `height_subset`: such a `u` is `v / m` with `1 ≤ m ≤ e^q` an integer and `v` an algebraic integer
+    with conjugates at most `e^{2q}`; `ncard_boundedIntegers_le` counts those `v` by their minimal
+    polynomials. `height_finite` is the finiteness.
+  - `SmallMatches.lean`: the omissions of Section 22.2. `matchSet P u t` is the set of points of `P`
+    that `z ↦ u z + t` maps into `P` (its size is the manuscript's `k_g`). `card_smallComparisons_le`:
+    for one ratio `u`, the comparisons whose first segment passes and whose motion has `k_g < k₀`
+    number at most `B (k₀/n)^{2s-1} ω n³`, from the third line of (22.2) and `sum_card_matchSet_le`
+    (`∑_t k_g ≤ n²`). `omission_small_matches`: summed over ratios of height at most `R²`, with
+    `k₀ = n e^{-R⁴}`, `d ≤ R^0.1`, `R ≥ max(20, C₀)`, at most `ω n³ e^{-R³}`.
+    `sum_card_largeComparisons_le`: the motions with `k_g ≥ l` contribute at most `C₁ ω M`, where `M`
+    bounds the sum of the `k_g²`; that bound is a hypothesis (the manuscript's (2.1), from Guth and
+    Katz). `small_height_cost`: all comparisons with ratio of height at most `R^0.2` number at most
+    `(1 + C₁ c (R^0.21 + 1)) ω n³`.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

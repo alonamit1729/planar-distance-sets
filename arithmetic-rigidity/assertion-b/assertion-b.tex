@@ -68,10 +68,11 @@ listed with the inequality each one needs. The 14 statements quoted from other w
 compared with their sources and agree. The proportion $\frac9{10}$ comes from one cut in
 Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameters of the
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
-proposed before, and this reading confirms them. Four passages of the proof are proved in
-Lean: the 3 finite counts that decide the proportion, and the bound of Section~22.2 for the
-overlap of a set with a rotated copy, with explicit constants. The last sections describe
-them, state what a formal proof still has to supply, and list what remains to be done.
+proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
+3 finite counts that decide the proportion, and Section~22.2 with explicit constants, apart
+from one count and with the incidence bound of Guth and Katz as a hypothesis. The last
+sections describe them, state what a formal proof still has to supply, and list what remains
+to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -148,11 +149,14 @@ machine-checked proof of the Erd\H{o}s--Fishburn conjecture for large $k$ still 
 supply. A fourth passage is of another kind: estimate (22.4) of Section~22.2, which bounds
 the overlap of a set of small doubling with a rotated copy of itself, is proved with the
 explicit constants $C=4$ and $c=\frac1{14}$, together with the step of Section~25.2 that
-rests on it.
+rests on it. The rest of Section~22.2 followed: at most $e^{7d^2(q+1)}$ elements of a number
+field of degree $d$ have height at most $q$, and the omissions of that section are derived
+from this count, the last of them with the incidence bound of Guth and Katz as a
+hypothesis.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 4
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 5
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -917,10 +921,11 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Four passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Five passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The fourth is the first estimate in the proof of Proposition~22.1 of \cite{P}; its proof uses
-additive combinatorics and the arithmetic of the number field.
+The fourth and the fifth are Section~22.2, the first step in the proof of Proposition~22.1
+of \cite{P}; their proofs use additive combinatorics and the arithmetic of the number
+field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
 project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
@@ -1032,16 +1037,69 @@ ratio is in the list number at most $|P|^3e^{-R^{1.8}}$. This is the final step 
 two cases of Section~25.2, where the bound is stated as $o(\omega n^3R^{-100})$ whenever
 $1/\omega$ is at most a fixed power of $R$.
 
-Two things are not in this file. The ideal $\mathrm{den}(u)$ is defined as above; that it
+One thing is not in this file. The ideal $\mathrm{den}(u)$ is defined as above; that it
 equals the denominator ideal of the manuscript, the product of the prime ideals at which $u$
-has negative order, is a standard fact and is not proved there. And the rest of
-Section~22.2, which counts the rotations of bounded height and makes two omissions by
-means of \eqref{eq:22-2}, is not formalized.
+has negative order, is a standard fact and is not proved there.
+\item \emph{The rest of Section~22.2: the rotations of small height}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/HeightCount.lean}{HeightCount.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/SmallMatches.lean}{SmallMatches.lean}.
+The manuscript states that the number of rotations of height at most $q$ is
+$\exp(O(d^2(q+1)))$. The theorem \texttt{ncard\_height\_le} proves that for every $q\ge0$
+at most
+\[
+   \exp\big(7\,d^2\,(q+1)\big)
+\]
+elements $u$ of $K$ have $h(u)\le q$; the count does not use that $u$ is a rotation. The
+proof is the one of the manuscript. The norm $m$ of $\mathrm{den}(u)$ is a positive integer
+at most $e^q$, and $mu$ is an algebraic integer whose conjugates are at most $e^{2q}$ in
+absolute value (\texttt{height\_subset}). An algebraic integer of $K$ with conjugates
+bounded by $B\ge1$ is a root of one of at most $(2M+1)^{d+1}$ integer polynomials of degree
+at most $d$, where $M=\big\lceil B^d\binom{d}{\lfloor d/2\rfloor}\big\rceil$
+(\texttt{ncard\_boundedIntegers\_le}).
+
+For a motion $g(z)=uz+t$ let $k_g$ be the number of points of $P$ that $g$ maps into $P$.
+A comparison of two segments of $P$ with displacement ratio $u$ determines the motion with
+linear part $u$ that maps the first segment to the second, and both endpoints of the first
+segment are among the $k_g$ points. The theorem \texttt{card\_smallComparisons\_le} counts,
+for one $u$, the comparisons whose first segment passes and whose motion has $k_g<k_0$.
+If the passing pairs inside $X\times X$ number at most $B\,(|X|/n)^{2s}\,\omega n^2$ for
+every $X\subseteq P$, with $s\ge\frac12$, then these comparisons number at most
+$B\,(k_0/n)^{2s-1}\,\omega n^3$; the proof uses $\sum_tk_g\le n^2$ for fixed $u$
+(\texttt{sum\_card\_matchSet\_le}). The theorem \texttt{omission\_small\_matches} joins this
+to the count of heights and to the third line of \eqref{eq:22-2}, where $B=R^{C_0}$ and
+$s=0.95$. It is the first omission of Section~22.2: if $d\le R^{0.1}$ and
+$R\ge\max(20,C_0)$, then the comparisons whose ratio has height at most $R^2$, whose first
+segment passes, and whose motion has $k_g<n\,e^{-R^4}$ number at most
+\[
+   \omega\,n^3\,e^{-R^3},
+\]
+where the manuscript states $o(\omega n^3R^{-100})$.
+
+The last step of the section concerns the ratios of height at most $R^{0.2}$. The theorem
+\texttt{small\_height\_cost} bounds all comparisons with such a ratio whose first segment
+passes by
+\[
+   \big(1+C_1\,c\,(R^{0.21}+1)\big)\,\omega\,n^3,
+\]
+which is the $O(\omega n^3R^{0.21})$ of the manuscript. The motions with
+$k_g<n\,e^{-R^{0.21}}$ are treated as in the first omission, and the others by the first
+line of \eqref{eq:22-2} and a bound for the sum of the $k_g^2$
+(\texttt{sum\_card\_largeComparisons\_le}). This theorem has two hypotheses beyond
+\eqref{eq:22-2}. The first is that bound: over the motions with linear part in the given
+set of ratios and with $k_g\ge n\,e^{-R^{0.21}}$, the sum of the $k_g^2$ is at most
+$c\,n^3(R^{0.21}+1)$. The manuscript takes it from the incidence theorem of Guth and Katz, as
+its estimate (2.1), and it is not proved in the project. The second is the inequality
+$7d^2(R^{0.2}+1)+C_0\log R\le0.9\,R^{0.21}$, which holds for all large $R$ when
+$d=R^{o(1)}$.
+
+Not formalized of Section~22.2: the count of the rotations with a given denominator ideal,
+$\exp(O(d^2+d\log(2+q)))$, which Section~22.5 uses.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.5 of \cite{P}, of which item~4 covers one estimate), the estimate (25.6), and the
-construction of the box in Section~22.7. So the formal target
+to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2), the estimate (25.6), and
+the construction of the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
 moved.
 
@@ -1089,15 +1147,15 @@ Section~23 (number fields, 2 quoted statements) borrows only a count of units fr
 Section~18.2 and the covolume of an ideal from Section~22.7. Of Proposition~22.1 the count
 that decides the proportion is done (item~1 above), in the form of Lemma~\ref{lem:pairs}
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
-draw their proportion from it. Its first estimate, (22.4), is done as well (item~4). What is
-left of that proposition is the rest of Section~22.2, Sections 22.3 to~22.5, and
-Section~22.7.
+draw their proportion from it. Section~22.2 is done as well (items 4 and~5), apart from one
+count and with the incidence bound as a hypothesis. What is left of that proposition is
+Sections 22.3 to~22.5 and Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 4 passages of
+assistant. So far a proof assistant has checked the 5 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

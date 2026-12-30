@@ -79,6 +79,25 @@ standard_only card_ratioPairs_le_of_kappa
 standard_only sum_card_ratioPairs_le
 standard_only sum_card_ratioPairs_le_explicit
 
+-- The number of elements of bounded height, Section 22.2 (`AssertionB/HeightCount.lean`).
+standard_only boundedIntegers_finite
+standard_only ncard_boundedIntegers_le
+standard_only height_subset
+standard_only height_finite
+standard_only ncard_height_le_mul
+standard_only ncard_height_le
+
+-- The omissions of Section 22.2 (`AssertionB/SmallMatches.lean`).
+standard_only sum_card_matchSet_le
+standard_only card_fiber_le
+standard_only mul_rpow_le_of_le
+standard_only card_smallComparisons_le
+standard_only sum_card_largeComparisons_le
+standard_only card_passComparisons_le
+standard_only sum_card_smallComparisons_le
+standard_only omission_small_matches
+standard_only small_height_cost
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -111,5 +130,14 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @overlap_le_of_height'
 #check @card_ratioPairs_le_of_kappa
 #check @sum_card_ratioPairs_le_explicit
+#print boundedIntegers
+#print matchSet
+#print smallComparisons
+#print largeComparisons
+#check @ncard_height_le
+#check @card_smallComparisons_le
+#check @omission_small_matches
+#check @sum_card_largeComparisons_le
+#check @small_height_cost
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
