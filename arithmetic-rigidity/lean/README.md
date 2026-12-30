@@ -74,13 +74,18 @@ Theorems whose proof is `sorry` in the files of Part I, with a tag:
 
 `goel_structure_theorem` (GoelEveryPoint.lean) uses the remaining placeholder `goel_inputs_a`.
 
-`price_P1`, state on 30 December 2026. ChatGPT's Lean project PriceEntropy24 (Lean 4.36.0) contains a
-theorem, `PriceEntropy.normalized_degree`, that is `PriceP1` in another vocabulary: `Subfield.closure
-(Set.range z)` for the field and `segmentLengths` for the distances. Its archived copy does not rebuild
-yet: 863 of its 901 files build, and one file, `Application/RestoreStage.lean`, is missing. The report is
-[`requests-for-astra/2026-12-30/1-missing-file/REBUILD.md`](../../requests-for-astra/2026-12-30/1-missing-file/REBUILD.md).
-Once the file is supplied and the proof replays, a bridge from that theorem to `PriceP1` removes this
-`sorry`.
+`price_P1`, state on 30 December 2026. ChatGPT's Lean project PriceEntropy24 (Lean 4.36.0) proves Price's
+Assertion A, and its theorem `PriceEntropy.normalized_degree` is `PriceP1` in another vocabulary:
+`Subfield.closure (Set.range z)` for the field and `segmentLengths` for the distances. With the one file
+that its archived copy lacked, the project replays in full: all 902 files build, the final theorems depend
+on `propext`, `Classical.choice` and `Quot.sound` only, and two independent kernels accept them. The
+report is
+[`requests-for-astra/2026-12-30-reply/replay/REPLAY.md`](../../requests-for-astra/2026-12-30-reply/replay/REPLAY.md).
+Next to it, `ReplayA/Bridge.lean` proves `PriceP1`, with our definitions copied line for line, from the
+statement of that theorem, so `PriceP1` is a machine-checked theorem in that project's toolchain. The
+`sorry` stays here for now: this project uses Lean 4.37.1 and a later Mathlib, and PriceEntropy24 is not
+public, so it cannot yet be a dependency. Removing the `sorry` needs a port of one project to the other's
+toolchain.
 
 `theoremD`, `erdos_fishburn_strong_large_k` and `theoremC` are the final statements; they depend
 on the `sorry`s above and on nothing else. The numerical facts `0 < c_△ < c_□ < 1.066` are proved in
