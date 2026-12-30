@@ -117,6 +117,52 @@ standard_only card_sub_image_le_of_overlap
 standard_only card_sum_image_le_of_overlap
 standard_only card_sum_image_le_explicit
 
+-- The module over `E`, Section 22.3: the basis of monomials, the integral elements, the level
+-- `H` (`AssertionB/ModuleOverE.lean`).
+standard_only exists_eq_succ_of_monotone
+standard_only monomials_mono
+standard_only one_mem_monomials
+standard_only mul_mem_monomials
+standard_only monomials_subset_adjoin
+standard_only span_monomials_eq_of_eq_succ
+standard_only span_monomials_eq_adjoin
+standard_only exists_monomial_basis
+standard_only exists_monomial_basis_adjoin
+standard_only exists_basis_card_sum_image_le
+standard_only IntBounded.mono
+standard_only shortRelations_mono
+standard_only relSpan_mono
+standard_only relSpan_le_ker
+standard_only exists_stable_level_of_ratio
+standard_only exists_stable_level
+standard_only ClearedBy.mono
+standard_only clearedBy_one
+standard_only ClearedBy.mul
+standard_only clearedBy_list_prod
+standard_only clearedBy_of_mem_monomials
+standard_only exists_integral_multiple_of_mem_monomials
+standard_only clearedBy_of_rotHeight
+standard_only clearedBy_of_rotHeight_algebraMap
+
+-- Lifting the motion equation, Section 22.4 (`AssertionB/Lifting.lean`).
+standard_only card_filter_mul_mem_le
+standard_only card_filter_mul_mem_le_of_height
+standard_only exists_long_direction
+standard_only card_filter_mul_mem_le_of_progression
+standard_only offsets_eq_of_witnesses
+standard_only eval_lift_eq_zero
+standard_only liftC_apply
+standard_only liftC'_apply
+standard_only intBounded_intVec
+standard_only natCast_absNorm_span_singleton
+standard_only exists_cofactor
+standard_only exists_clearing
+standard_only exists_clearing_explicit
+standard_only lift_mem_relSpan
+standard_only lifted_motion_equation
+standard_only lifted_motion_equation_quotient
+standard_only lifted_motion_equation_of_height
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -165,5 +211,29 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @card_sum_image_le
 #check @card_sum_image_le_of_overlap
 #check @card_sum_image_le_explicit
+#print monomials
+#check @span_monomials_eq_adjoin
+#check @exists_monomial_basis_adjoin
+#check @exists_basis_card_sum_image_le
+#print IntBounded
+#print shortRelations
+#print relSpan
+#check @exists_stable_level
+#print ClearedBy
+#check @exists_integral_multiple_of_mem_monomials
+#check @clearedBy_of_rotHeight_algebraMap
+#check @card_filter_mul_mem_le_of_height
+#check @card_filter_mul_mem_le_of_progression
+#print liftC
+#print liftC'
+#print intVec
+#check @offsets_eq_of_witnesses
+#check @exists_cofactor
+#check @exists_clearing
+#check @exists_clearing_explicit
+#check @lift_mem_relSpan
+#check @lifted_motion_equation
+#check @lifted_motion_equation_quotient
+#check @lifted_motion_equation_of_height
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions

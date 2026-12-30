@@ -79,6 +79,47 @@ PASS ArithmeticRigidity.AssertionB.card_sum_image_le [propext, Classical.choice,
 PASS ArithmeticRigidity.AssertionB.card_sub_image_le_of_overlap [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_sum_image_le_of_overlap [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_sum_image_le_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_eq_succ_of_monotone [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.monomials_mono []
+PASS ArithmeticRigidity.AssertionB.one_mem_monomials [propext, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_mem_monomials [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.monomials_subset_adjoin [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.span_monomials_eq_of_eq_succ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.span_monomials_eq_adjoin [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_monomial_basis [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_monomial_basis_adjoin [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_basis_card_sum_image_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.IntBounded.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.shortRelations_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.relSpan_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.relSpan_le_ker [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_stable_level_of_ratio [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_stable_level [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ClearedBy.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clearedBy_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ClearedBy.mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clearedBy_list_prod [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clearedBy_of_mem_monomials [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_integral_multiple_of_mem_monomials [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clearedBy_of_rotHeight [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clearedBy_of_rotHeight_algebraMap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_mul_mem_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_mul_mem_le_of_height [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_long_direction [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_mul_mem_le_of_progression [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.offsets_eq_of_witnesses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eval_lift_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.liftC_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.liftC'_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intBounded_intVec [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natCast_absNorm_span_singleton [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_cofactor [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_clearing [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_clearing_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lift_mem_relSpan [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lifted_motion_equation [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lifted_motion_equation_quotient [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lifted_motion_equation_of_height [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -422,6 +463,240 @@ fun Q C =>
                           u ≠ 0 ∧ ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
                 B ⊆ P - P + (P - P) →
                   ↑(∑ v ∈ vs, Finset.image (fun x => v * x) B).card ≤ ↑P.card * Real.exp (40 * ↑d ^ 3 * R ^ 4)
+def ArithmeticRigidity.AssertionB.monomials.{u_2} : {A : Type u_2} → [Ring A] → Set A → ℕ → Set A :=
+fun {A} [Ring A] S D => {x | ∃ l, l.length ≤ D ∧ (∀ y ∈ l, y ∈ S) ∧ l.prod = x}
+@span_monomials_eq_adjoin : ∀ {F : Type u_1} {A : Type u_2} [inst : Field F] [inst_1 : Ring A] [inst_2 : Algebra F A]
+  (S : Set A) [FiniteDimensional F ↥(Algebra.adjoin F S)],
+  Submodule.span F (monomials S (Module.finrank F ↥(Algebra.adjoin F S) - 1)) =
+    Subalgebra.toSubmodule (Algebra.adjoin F S)
+@exists_monomial_basis_adjoin : ∀ {F : Type u_1} {K : Type u_2} [inst : Field F] [inst_1 : Field K]
+  [inst_2 : Algebra F K] (S : Set K),
+  (∀ x ∈ S, IsAlgebraic F x) →
+    ∀ [FiniteDimensional F ↥(IntermediateField.adjoin F S)],
+      ∃ vs,
+        1 ∈ vs ∧
+          (∀ v ∈ vs, v ∈ monomials S (Module.finrank F ↥(IntermediateField.adjoin F S) - 1)) ∧
+            LinearIndepOn F id ↑vs ∧
+              Submodule.span F ↑vs = Subalgebra.toSubmodule (IntermediateField.adjoin F S).toSubalgebra ∧
+                vs.card = Module.finrank F ↥(IntermediateField.adjoin F S)
+@exists_basis_card_sum_image_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {P B : Finset K} {S : Set K} {κ R : ℝ} {d : ℕ},
+  P.Nonempty →
+    Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ≤ d →
+      1 ≤ R →
+        κ ≤ R ^ 4 →
+          ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+            (∀ u ∈ S, u ≠ 0 ∧ ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
+              B ⊆ P - P + (P - P) →
+                ∃ vs,
+                  1 ∈ vs ∧
+                    (∀ v ∈ vs, v ∈ monomials S (d - 1)) ∧
+                      LinearIndepOn ℚ id ↑vs ∧
+                        Submodule.span ℚ ↑vs = Subalgebra.toSubmodule (IntermediateField.adjoin ℚ S).toSubalgebra ∧
+                          vs.card = Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ∧
+                            ↑(∑ v ∈ vs, Finset.image (fun x => v * x) B).card ≤ ↑P.card * Real.exp (40 * ↑d ^ 3 * R ^ 4)
+def ArithmeticRigidity.AssertionB.IntBounded.{u_1, u_3} : {E : Type u_1} →
+  {ι : Type u_3} → [Field E] → (ι → E) → (ι → ℝ) → Prop :=
+fun {E} {ι} [Field E] x b => ∀ (i : ι), IsIntegral ℤ (x i) ∧ ∀ (σ : E →+* ℂ), ‖σ (x i)‖ ≤ b i
+def ArithmeticRigidity.AssertionB.shortRelations.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] → [inst_2 : _root_.Module E K] → ((ι → E) →ₗ[E] K) → (ι → ℝ) → ℝ → Set (ι → E) :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] α M H => {x | α x = 0 ∧ IntBounded x fun i => H * M i}
+def ArithmeticRigidity.AssertionB.relSpan.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] → ((ι → E) →ₗ[E] K) → (ι → ℝ) → ℝ → Submodule E (ι → E) :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] α M H => Submodule.span E (shortRelations α M H)
+@exists_stable_level : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : Fintype ι] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ},
+  (∀ (i : ι), 0 ≤ M i) →
+    ∀ {R : ℝ},
+      0 ≤ R →
+        2 * ↑(Fintype.card ι) ≤ R ^ 2 →
+          ∃ H, Real.exp (R ^ 5) ≤ H ∧ H ≤ Real.exp (2 * R ^ 5) ∧ relSpan α M H = relSpan α M (H * Real.exp (2 * R ^ 3))
+def ArithmeticRigidity.AssertionB.ClearedBy.{u_1} : {E : Type u_1} → [Field E] → E → ℝ → Prop :=
+fun {E} [Field E] u Q => (∃ D, 1 ≤ D ∧ ↑D ≤ Q ∧ IsIntegral ℤ (↑D * u)) ∧ ∀ (σ : E →+* ℂ), ‖σ u‖ ≤ Q
+@exists_integral_multiple_of_mem_monomials : ∀ {E : Type u_1} [inst : Field E] {S : Set E} {R : ℝ} {D : ℕ},
+  (∀ u ∈ S, ClearedBy u (Real.exp (R ^ 2))) →
+    ∀ {v : E},
+      v ∈ monomials S D →
+        ∃ m,
+          1 ≤ m ∧
+            ↑m ≤ Real.exp (↑D * R ^ 2) ∧
+              IsIntegral ℤ (↑m * v) ∧ ∀ (σ : E →+* ℂ), ‖σ (↑m * v)‖ ≤ Real.exp (2 * ↑D * R ^ 2)
+@clearedBy_of_rotHeight_algebraMap : ∀ {E : Type u_1} [inst : Field E] [NumberField E] {K : Type u_2} [inst_2 : Field K]
+  [inst_3 : NumberField K] [inst_4 : Algebra E K] {u : E} {q : ℝ},
+  rotHeight K ((algebraMap E K) u) ≤ q → ClearedBy u (Real.exp q)
+@card_filter_mul_mem_le_of_height : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {P : Finset K} {u : K},
+  u ≠ 0 →
+    ∀ {a s : K} {N : ℕ} {κ F₀ : ℝ},
+      1 ≤ κ →
+        ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+          s ≠ 0 →
+            1 ≤ N →
+              (∀ k < N, a + ↑k * s ∈ P - P + (P - P)) →
+                F₀ ≤ rotHeight K u →
+                  F₀ ≤ Real.log ↑N →
+                    ↑{v ∈ P - P | u * v ∈ P - P}.card ≤ ↑P.card * Real.exp (11 * κ - F₀ / (14 * ↑(Module.finrank ℚ K)))
+@card_filter_mul_mem_le_of_progression : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K]
+  [inst_2 : DecidableEq K] {ι : Type u_2} [inst_3 : Fintype ι] [Nonempty ι] {P : Finset K} {u : K},
+  u ≠ 0 →
+    ∀ {β : ι → K} {M : ι → ℕ},
+      (∀ (i : ι), β i ≠ 0) →
+        (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ ↑(M i)) → ∑ i, ↑(x i) * β i ∈ P - P + (P - P)) →
+          ∀ {κ F₀ X : ℝ},
+            1 ≤ κ →
+              ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+                0 < X →
+                  X ≤ ∏ i, (2 * ↑(M i) + 1) →
+                    F₀ * ↑(Fintype.card ι) ≤ Real.log X →
+                      F₀ ≤ rotHeight K u →
+                        ↑{v ∈ P - P | u * v ∈ P - P}.card ≤
+                          ↑P.card * Real.exp (11 * κ - F₀ / (14 * ↑(Module.finrank ℚ K)))
+def ArithmeticRigidity.AssertionB.liftC.{u_1, u_2} : {E : Type u_1} →
+  {V : Type u_2} → [inst : Field E] → [inst_1 : AddCommGroup V] → [_root_.Module E V] → E → E → V → V → V → V → V :=
+fun {E} {V} [Field E] [AddCommGroup V] [_root_.Module E V] u₁ u₂ x₁ y₁ x₂ y₂ =>
+  (u₁ - u₂)⁻¹ • (y₁ - y₂ - u₁ • x₁ + u₂ • x₂)
+def ArithmeticRigidity.AssertionB.liftC'.{u_1, u_2} : {E : Type u_1} →
+  {V : Type u_2} → [inst : Field E] → [inst_1 : AddCommGroup V] → [_root_.Module E V] → E → E → V → V → V → V → V :=
+fun {E} {V} [Field E] [AddCommGroup V] [_root_.Module E V] u₁ u₂ x₁ y₁ x₂ y₂ => u₁ • (liftC u₁ u₂ x₁ y₁ x₂ y₂ + x₁) - y₁
+def ArithmeticRigidity.AssertionB.intVec.{u_2, u_3} : {ι : Type u_2} → (E : Type u_3) → [Field E] → (ι → ℤ) → ι → E :=
+fun {ι} E [Field E] x i => ↑(x i)
+@offsets_eq_of_witnesses : ∀ {E : Type u_1} {V : Type u_2} {W : Type u_3} [inst : Field E] [inst_1 : AddCommGroup V]
+  [inst_2 : _root_.Module E V] [inst_3 : AddCommGroup W] [inst_4 : _root_.Module E W] (α : V →ₗ[E] W) {u₁ u₂ : E},
+  u₁ ≠ u₂ →
+    ∀ {s t : W} {x₁ y₁ x₂ y₂ : V},
+      t + α y₁ = u₁ • (s + α x₁) →
+        t + α y₂ = u₂ • (s + α x₂) → s = α (liftC u₁ u₂ x₁ y₁ x₂ y₂) ∧ t = α (liftC' u₁ u₂ x₁ y₁ x₂ y₂)
+@exists_cofactor : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {δ : E},
+  IsIntegral ℤ δ →
+    δ ≠ 0 →
+      ∀ {B : ℝ},
+        (∀ (σ : E →+* ℂ), ‖σ δ‖ ≤ B) →
+          ∃ n₀ δ',
+            1 ≤ n₀ ∧
+              ↑n₀ ≤ B ^ Module.finrank ℚ E ∧
+                IsIntegral ℤ δ' ∧ ↑n₀ = δ * δ' ∧ ∀ (σ : E →+* ℂ), ‖σ δ'‖ ≤ B ^ (Module.finrank ℚ E - 1)
+@exists_clearing : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {ι : Type u_2} {u₁ u₂ : E},
+  u₁ ≠ u₂ →
+    ∀ {Q : ℝ},
+      1 ≤ Q →
+        ClearedBy u₁ Q →
+          ClearedBy u₂ Q →
+            ∀ {M : ι → ℝ} {x₁ y₁ x₂ y₂ : ι → E},
+              (IntBounded x₁ fun i => 4 * M i) →
+                (IntBounded y₁ fun i => 4 * M i) →
+                  (IntBounded x₂ fun i => 4 * M i) →
+                    (IntBounded y₂ fun i => 4 * M i) →
+                      ∃ m₀,
+                        1 ≤ m₀ ∧
+                          ↑m₀ ≤ Q * (2 * Q ^ 3) ^ Module.finrank ℚ E ∧
+                            (IntBounded (fun i => ↑m₀ * liftC u₁ u₂ x₁ y₁ x₂ y₂ i) fun i =>
+                                8 * Q * (2 * Q ^ 3) ^ Module.finrank ℚ E * M i) ∧
+                              IntBounded (fun i => ↑m₀ * liftC' u₁ u₂ x₁ y₁ x₂ y₂ i) fun i =>
+                                16 * Q ^ 2 * (2 * Q ^ 3) ^ Module.finrank ℚ E * M i
+@exists_clearing_explicit : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {ι : Type u_2} {u₁ u₂ : E},
+  u₁ ≠ u₂ →
+    ∀ {R : ℝ},
+      4 * ↑(Module.finrank ℚ E) + 3 ≤ R →
+        ClearedBy u₁ (Real.exp (R ^ 2)) →
+          ClearedBy u₂ (Real.exp (R ^ 2)) →
+            ∀ {M : ι → ℝ} {x₁ y₁ x₂ y₂ : ι → E},
+              (IntBounded x₁ fun i => 4 * M i) →
+                (IntBounded y₁ fun i => 4 * M i) →
+                  (IntBounded x₂ fun i => 4 * M i) →
+                    (IntBounded y₂ fun i => 4 * M i) →
+                      ∃ m₀,
+                        1 ≤ m₀ ∧
+                          ↑m₀ ≤ Real.exp (R ^ 3) ∧
+                            (IntBounded (fun i => ↑m₀ * liftC u₁ u₂ x₁ y₁ x₂ y₂ i) fun i => Real.exp (R ^ 3) * M i) ∧
+                              IntBounded (fun i => ↑m₀ * liftC' u₁ u₂ x₁ y₁ x₂ y₂ i) fun i => Real.exp (R ^ 3) * M i
+@lift_mem_relSpan : ∀ {E : Type u_1} [inst : Field E] [NumberField E] {K : Type u_2} {ι : Type u_3}
+  [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ} {R H : ℝ},
+  2 ≤ R →
+    Real.exp (R ^ 5) ≤ H →
+      ∀ {u : E},
+        ClearedBy u (Real.exp (R ^ 2)) →
+          ∀ {m₀ : ℕ},
+            1 ≤ m₀ →
+              ↑m₀ ≤ Real.exp (R ^ 3) →
+                ∀ {c c' x y : ι → E},
+                  (IntBounded (fun i => ↑m₀ * c i) fun i => Real.exp (R ^ 3) * M i) →
+                    (IntBounded (fun i => ↑m₀ * c' i) fun i => Real.exp (R ^ 3) * M i) →
+                      (IntBounded x fun i => 4 * M i) →
+                        (IntBounded y fun i => 4 * M i) →
+                          α (c' + y - u • (c + x)) = 0 → c' + y - u • (c + x) ∈ relSpan α M H
+@lifted_motion_equation : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {K : Type u_2} {ι : Type u_3}
+  [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ} {R H : ℝ},
+  4 * ↑(Module.finrank ℚ E) + 3 ≤ R →
+    Real.exp (R ^ 5) ≤ H →
+      ∀ {u₁ u₂ u : E},
+        u₁ ≠ u₂ →
+          ClearedBy u₁ (Real.exp (R ^ 2)) →
+            ClearedBy u₂ (Real.exp (R ^ 2)) →
+              ClearedBy u (Real.exp (R ^ 2)) →
+                ∀ {s t : K} {x₁ y₁ x₂ y₂ x y : ι → E},
+                  (IntBounded x₁ fun i => 4 * M i) →
+                    (IntBounded y₁ fun i => 4 * M i) →
+                      (IntBounded x₂ fun i => 4 * M i) →
+                        (IntBounded y₂ fun i => 4 * M i) →
+                          (IntBounded x fun i => 4 * M i) →
+                            (IntBounded y fun i => 4 * M i) →
+                              t + α y₁ = u₁ • (s + α x₁) →
+                                t + α y₂ = u₂ • (s + α x₂) →
+                                  t + α y = u • (s + α x) →
+                                    liftC' u₁ u₂ x₁ y₁ x₂ y₂ + y - u • (liftC u₁ u₂ x₁ y₁ x₂ y₂ + x) ∈ relSpan α M H
+@lifted_motion_equation_quotient : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {K : Type u_2}
+  {ι : Type u_3} [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ} {R H : ℝ},
+  4 * ↑(Module.finrank ℚ E) + 3 ≤ R →
+    Real.exp (R ^ 5) ≤ H →
+      ∀ {u₁ u₂ u : E},
+        u₁ ≠ u₂ →
+          ClearedBy u₁ (Real.exp (R ^ 2)) →
+            ClearedBy u₂ (Real.exp (R ^ 2)) →
+              ClearedBy u (Real.exp (R ^ 2)) →
+                ∀ {s t : K} {x₁ y₁ x₂ y₂ x y : ι → E},
+                  (IntBounded x₁ fun i => 4 * M i) →
+                    (IntBounded y₁ fun i => 4 * M i) →
+                      (IntBounded x₂ fun i => 4 * M i) →
+                        (IntBounded y₂ fun i => 4 * M i) →
+                          (IntBounded x fun i => 4 * M i) →
+                            (IntBounded y fun i => 4 * M i) →
+                              t + α y₁ = u₁ • (s + α x₁) →
+                                t + α y₂ = u₂ • (s + α x₂) →
+                                  t + α y = u • (s + α x) →
+                                    Submodule.Quotient.mk (liftC' u₁ u₂ x₁ y₁ x₂ y₂ + y) =
+                                      u • Submodule.Quotient.mk (liftC u₁ u₂ x₁ y₁ x₂ y₂ + x)
+@lifted_motion_equation_of_height : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {K : Type u_2}
+  {ι : Type u_3} [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ}
+  {R H : ℝ},
+  4 * ↑(Module.finrank ℚ E) + 3 ≤ R →
+    Real.exp (R ^ 5) ≤ H →
+      ∀ {u₁ u₂ u : E},
+        u₁ ≠ u₂ →
+          rotHeight K ((algebraMap E K) u₁) ≤ R ^ 2 →
+            rotHeight K ((algebraMap E K) u₂) ≤ R ^ 2 →
+              rotHeight K ((algebraMap E K) u) ≤ R ^ 2 →
+                ∀ {s t : K} {x₁ y₁ x₂ y₂ x y : ι → ℤ},
+                  (∀ (i : ι), |↑(x₁ i)| ≤ 4 * M i) →
+                    (∀ (i : ι), |↑(y₁ i)| ≤ 4 * M i) →
+                      (∀ (i : ι), |↑(x₂ i)| ≤ 4 * M i) →
+                        (∀ (i : ι), |↑(y₂ i)| ≤ 4 * M i) →
+                          (∀ (i : ι), |↑(x i)| ≤ 4 * M i) →
+                            (∀ (i : ι), |↑(y i)| ≤ 4 * M i) →
+                              t + α (intVec E y₁) = u₁ • (s + α (intVec E x₁)) →
+                                t + α (intVec E y₂) = u₂ • (s + α (intVec E x₂)) →
+                                  t + α (intVec E y) = u • (s + α (intVec E x)) →
+                                    liftC' u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂) (intVec E y₂) + intVec E y -
+                                        u •
+                                          (liftC u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂) (intVec E y₂) +
+                                            intVec E x) ∈
+                                      relSpan α M H
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
