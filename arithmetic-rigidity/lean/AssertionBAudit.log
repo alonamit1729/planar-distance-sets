@@ -1,0 +1,196 @@
+PASS ArithmeticRigidity.PriceB.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.priceP2_of_priceB [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.priceBoxIn_of_admitsBoxWithField [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.prop39_of_priceB [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_inter_rel [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rel [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_cls_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pass_inter_rel_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_card_le_card_image_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.outside_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_card_rel_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairs_to_points [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairs_to_points_coloured [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.PassBound.on_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.error_small_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.error_medium_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairs_to_points_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.tendsto_error [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_lt_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_kept_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_colours_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_rpow_le_rpow_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_pow_le_rpow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_colours_le_rpow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.colour_condition_5770 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.colour_condition_5771 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.colour_condition_retuned [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairs_to_points_after_cut [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.priceHypothesis_of_assertions [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.theoremC_of_assertions [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corollaryE_of_assertions [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.erdos_fishburn_strong_large_k_of_assertions [propext, Classical.choice, Quot.sound]
+def ArithmeticRigidity.PriceB : ℝ → Prop :=
+fun c =>
+  ∀ (C δ : ℝ),
+    0 < δ →
+      ∀ c₀ < c,
+        ∃ n₁,
+          ∀ (P : Finset ℂ),
+            n₁ ≤ P.card →
+              FewDistances C P →
+                LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                  ∃ S ⊆ P, c₀ * ↑P.card ≤ ↑S.card ∧ AdmitsBoxDegLE S (Lof P ^ δ) (100 * Wof P ^ 2)
+def ArithmeticRigidity.AssertionB.PriceBCore : ℝ → Prop :=
+fun c =>
+  ∀ (C δ : ℝ),
+    0 < δ →
+      ∀ c₀ < c,
+        ∃ n₁,
+          ∀ (P : Finset ℂ),
+            n₁ ≤ P.card →
+              FewDistances C P →
+                LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                  ∃ S ⊆ P,
+                    c₀ * ↑P.card ≤ ↑S.card ∧
+                      ∃ K₀,
+                        ∃ (hfin : FiniteDimensional ℚ ↥K₀),
+                          ↑(Module.finrank ℚ ↥K₀) ≤ 100 * Wof P ^ 2 ∧
+                            ConjStable K₀ ∧
+                              ∃ a b,
+                                a ≠ 0 ∧
+                                  ∃ 𝔞,
+                                    𝔞 ≠ 0 ∧
+                                      ∃ R,
+                                        IsRadii K₀ R ∧
+                                          Real.log |↑(NumberField.discr ↥K₀)| ≤ Lof P ^ (δ / 5) ∧
+                                            ∏ σ, R σ ≤
+                                                ↑P.card * Real.exp (Lof P ^ (δ / 5)) * ↑(FractionalIdeal.absNorm 𝔞) ∧
+                                              ∀ z ∈ S,
+                                                ∃ (h : a * z + b ∈ K₀),
+                                                  (∀ (σ : ↥K₀ →+* ℂ), ‖σ ⟨a * z + b, h⟩‖ ≤ R σ) ∧
+                                                    ∃ m,
+                                                      1 ≤ m ∧ ↑m ≤ Real.exp (Lof P ^ (δ / 5)) ∧ ↑m * ⟨a * z + b, h⟩ ∈ 𝔞
+@pairs_to_points_explicit : ∀ {α : Type u_1} {Λ : Type u_2} [inst : DecidableEq Λ] [inst_1 : DecidableEq α]
+  {γ : Type u_3} [inst_2 : DecidableEq γ] {P : Finset α} {lab : α → Λ} {E : Finset (Λ × Λ)} {pass S : Finset (α × α)}
+  {col : α × α → γ} {ω θ C₁ c C₀ D L R Cs c₂ : ℝ},
+  0 < P.card →
+    0 < ω →
+      0 ≤ C₁ →
+        0 ≤ c →
+          0 ≤ C₀ →
+            0 < L →
+              0 ≤ Cs →
+                0 ≤ c₂ →
+                  2 * (c + C₀ + 2) ≤ R →
+                    c + 100 * C₀ + 1 ≤ R ^ 1e-2 →
+                      ↑(Finset.image lab P).card ≤ Real.exp (R ^ 11) →
+                        (∀ (l : Λ), ↑{e ∈ E | e.1 = l}.card ≤ Real.exp (c * R ^ 1e-2)) →
+                          (∀ (m : Λ), ↑{e ∈ E | e.2 = m}.card ≤ Real.exp (c * R ^ 1e-2)) →
+                            (∀ e ∈ E,
+                                Real.exp (-R ^ 0.32) ≤ dens P lab e.1 →
+                                  Real.exp (-R ^ 0.32) ≤ dens P lab e.2 →
+                                    ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                      C₁ * (dens P lab e.1 * dens P lab e.2) * (ω * ↑P.card ^ 2)) →
+                              (∀ e ∈ E,
+                                  Real.exp (-R ^ 30) ≤ dens P lab e.1 →
+                                    Real.exp (-R ^ 30) ≤ dens P lab e.2 →
+                                      ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                        R ^ C₀ * (dens P lab e.1 * dens P lab e.2) * (ω * ↑P.card ^ 2)) →
+                                (∀ e ∈ E,
+                                    ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                      R ^ C₀ * (dens P lab e.1 * dens P lab e.2) ^ 0.95 * (ω * ↑P.card ^ 2)) →
+                                  S ⊆ pass →
+                                    θ * (ω * ↑P.card ^ 2) ≤ ↑S.card →
+                                      ↑(Finset.image col S).card ≤ D * R ^ 4e-2 →
+                                        D ≤ Cs * ↑P.card / √L →
+                                          ↑(monoPairs (S \ rel P lab E) col).card ≤ c₂ * (ω * ↑P.card ^ 3 * R ^ 0.21) →
+                                            R ^ 0.4 ≤ ω * √L →
+                                              ∃ q ∈ P,
+                                                (θ - √(c₂ * Cs * R ^ (-0.15)) - Real.exp (-R) -
+                                                      2 * Real.exp (-R ^ 1e-2)) *
+                                                    ↑P.card ≤
+                                                  C₁ * ↑{p ∈ P | (lab p, lab q) ∈ E}.card
+@pairs_to_points_after_cut : ∀ {α : Type u_1} {Λ : Type u_2} {γ : Type u_3} [inst : DecidableEq α]
+  [inst_1 : DecidableEq Λ] [inst_2 : DecidableEq γ] {P : Finset α} {lab : α → Λ} {E : Finset (Λ × Λ)}
+  {pass T : Finset (α × α)} {col : α × α → γ} {J : α × α → ℝ} {ω C₁ c C₀ D L R Cs c₂ A η W e₀ h : ℝ},
+  0 < P.card →
+    0 < ω →
+      0 ≤ C₁ →
+        0 ≤ c →
+          0 ≤ C₀ →
+            0 < L →
+              0 ≤ Cs →
+                0 ≤ c₂ →
+                  2 * (c + C₀ + 2) ≤ R →
+                    c + 100 * C₀ + 1 ≤ R ^ 1e-2 →
+                      ↑(Finset.image lab P).card ≤ Real.exp (R ^ 11) →
+                        (∀ (l : Λ), ↑{e ∈ E | e.1 = l}.card ≤ Real.exp (c * R ^ 1e-2)) →
+                          (∀ (m : Λ), ↑{e ∈ E | e.2 = m}.card ≤ Real.exp (c * R ^ 1e-2)) →
+                            (∀ e ∈ E,
+                                Real.exp (-R ^ 0.32) ≤ dens P lab e.1 →
+                                  Real.exp (-R ^ 0.32) ≤ dens P lab e.2 →
+                                    ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                      C₁ * (dens P lab e.1 * dens P lab e.2) * (ω * ↑P.card ^ 2)) →
+                              (∀ e ∈ E,
+                                  Real.exp (-R ^ 30) ≤ dens P lab e.1 →
+                                    Real.exp (-R ^ 30) ≤ dens P lab e.2 →
+                                      ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                        R ^ C₀ * (dens P lab e.1 * dens P lab e.2) * (ω * ↑P.card ^ 2)) →
+                                (∀ e ∈ E,
+                                    ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                      R ^ C₀ * (dens P lab e.1 * dens P lab e.2) ^ 0.95 * (ω * ↑P.card ^ 2)) →
+                                  T ⊆ pass →
+                                    (∀ t ∈ T, 0 ≤ J t) →
+                                      0 < A →
+                                        0 < η →
+                                          0 < W →
+                                            (1 - e₀) * (ω * ↑P.card ^ 2) ≤ ↑T.card →
+                                              ∑ t ∈ T, J t ≤ (η * W + h) * (ω * ↑P.card ^ 2) →
+                                                ↑(Finset.image col ({t ∈ T | J t ≤ A * η * W})).card ≤ D * R ^ 4e-2 →
+                                                  D ≤ Cs * ↑P.card / √L →
+                                                    ↑(monoPairs ({t ∈ T | J t ≤ A * η * W} \ rel P lab E) col).card ≤
+                                                        c₂ * (ω * ↑P.card ^ 3 * R ^ 0.21) →
+                                                      R ^ 0.4 ≤ ω * √L →
+                                                        ∃ q ∈ P,
+                                                          (1 - 1 / A - e₀ - h / (A * η * W) - √(c₂ * Cs * R ^ (-0.15)) -
+                                                                  Real.exp (-R) -
+                                                                2 * Real.exp (-R ^ 1e-2)) *
+                                                              ↑P.card ≤
+                                                            C₁ * ↑{p ∈ P | (lab p, lab q) ∈ E}.card
+@card_kept_ge : ∀ {β : Type u_1} (T : Finset β) (J : β → ℝ),
+  (∀ t ∈ T, 0 ≤ J t) →
+    ∀ {A η W U e₀ h : ℝ},
+      0 < A →
+        0 < η →
+          0 < W →
+            (1 - e₀) * U ≤ ↑T.card →
+              ∑ t ∈ T, J t ≤ (η * W + h) * U → (1 - 1 / A - e₀ - h / (A * η * W)) * U ≤ ↑{t ∈ T | J t ≤ A * η * W}.card
+@card_colours_le_rpow : ∀ {β : Type u_1} {ι : Type u_2} {ℓ : Type u_3} [inst : DecidableEq ℓ] [inst_1 : DecidableEq ι]
+  (T : Finset β) (len : β → ℓ) (hits : ℓ → Finset ι) (alloc : β → Finset ι) {A η a L : ℝ},
+  1 ≤ L →
+    (∀ t ∈ T, ↑(hits (len t)).card ≤ A * η * Real.log L) →
+      (∀ t ∈ T, alloc t ⊆ hits (len t)) →
+        A * η * Real.log 2 ≤ 4e-2 * a →
+          ↑(Finset.image (fun t => (len t, alloc t)) T).card ≤ ↑(Finset.image len T).card * (L ^ a) ^ 4e-2
+@two_rpow_le_rpow_iff : ∀ {A η a L : ℝ},
+  1 < L → (2 ^ (A * η * Real.log L) ≤ (L ^ a) ^ 4e-2 ↔ A * η * Real.log 2 ≤ 4e-2 * a)
+@colour_condition_5770 : ∀ {A a : ℝ}, 0 ≤ a → 0 ≤ A → A ≤ 5770 → A * (a / 10 ^ 5) * Real.log 2 ≤ 4e-2 * a
+@colour_condition_5771 : ∀ {a : ℝ}, 0 < a → ¬5771 * (a / 10 ^ 5) * Real.log 2 ≤ 4e-2 * a
+@colour_condition_retuned : ∀ {A a : ℝ}, 0 ≤ a → 0 < A → A * (a / (10 ^ 5 * A)) * Real.log 2 ≤ 4e-2 * a
+@priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
+erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
+  PartI.BernaysTheorem →
+    PriceP1 →
+      PriceBCore (9 / 10) →
+        ∀ {δ₀ : ℝ},
+          0 < δ₀ →
+            PriceP3 δ₀ →
+              ∃ k₀,
+                ∀ (k : ℕ),
+                  k₀ ≤ k →
+                    ∀ (P : Finset ℂ),
+                      D P = k → (∀ (Q : Finset ℂ), D Q = k → Q.card ≤ P.card) → SimilarToSubsetOfTriLattice P

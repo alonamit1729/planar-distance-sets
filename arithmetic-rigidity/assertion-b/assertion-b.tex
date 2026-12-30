@@ -44,6 +44,7 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlength{\LTcapwidth}{\textwidth}
 \setlength{\parskip}{3pt plus 1pt}
+\emergencystretch=2em
 \renewcommand{\arraystretch}{1.18}
 
 \title{The proof of Assertion B in Price's manuscript:\\ a reading with constants}
@@ -67,8 +68,9 @@ listed with the inequality each one needs. The 14 statements quoted from other w
 compared with their sources and agree. The proportion $\frac9{10}$ comes from one cut in
 Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameters of the
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
-proposed before, and this reading confirms them. The last sections state what a formal proof
-should target and what remains to be done.
+proposed before, and this reading confirms them. Three passages of the proof, the finite
+counts that decide the proportion, are proved in Lean. The last sections describe them, state
+what a formal proof still has to supply, and list what remains to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -136,14 +138,24 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
+\item \emph{A formal proof is begun.} The passages of the proof that decide the proportion
+are finite counts and inequalities between real numbers, and they are now proved in Lean
+(Section~\ref{sec:lean}): the count of Section~22.6 of \cite{P} that turns retained pairs
+into points, with every constant explicit; the cut and the count of colours of Section~25.6,
+for a cut at any level; and the last paragraph of the proof. One more theorem lists what a
+machine-checked proof of the Erd\H{o}s--Fishburn conjecture for large $k$ still has to
+supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no machine check and no human check. The two earlier
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the three
+passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
 with their sources, not re-proved. Assertion~A, which supplies the number field that
-Assertion~B starts from, was not read here; nor was Assertion~C. For a constant $\Cs>1$ the
+Assertion~B starts from, was not read here; a formal proof of it, written by ChatGPT, was
+replayed in full on the day of this note (Section~\ref{sec:lean}). Assertion~C was not read.
+For a constant $\Cs>1$ the
 field hypothesis of Statement~$\mathrm B(c)$ is not supplied by Assertion~A as printed; Goel
 proves that case as his Proposition~3.4, which was not read either.
 Section~\ref{sec:open} lists what remains.
@@ -543,7 +555,8 @@ $n$ in the bound for the product.
 
 The proof shows where a constant could have been lost and is not: the first line of
 \eqref{eq:22-2} is applied once to each product, the products are disjoint, and nothing is
-multiplied by the number of labels.
+multiplied by the number of labels. Steps 1 to~4 are a finite count, and this count is proved
+in Lean with every constant explicit (Section~\ref{sec:lean}).
 
 Lemma~\ref{lem:pairs} is not new. It is reading~(c) of Remark~3.8 of \cite{AR}, which both
 readers of Sections 18 to~22 derived from the proof of the proposition on 19 December
@@ -659,6 +672,11 @@ $\eta>0$;
 With the stated $\eta$ the colours are at most $D(P)R^{0.04}$, and the proportion is
 $1-\frac1A-o(1)=1-\frac\varepsilon2-o(1)$.
 \end{proof}
+
+Of this proposition and its proof, the following are proved in Lean
+(Section~\ref{sec:lean}): Markov's inequality at the level $A\,\eta W$, the count of colours,
+the equivalence displayed above, and the numerical statements about $A=5770$ and about
+$\eta=a/(10^5A)$. The 5 uses of $\eta$ listed in the proof of (ii) are not.
 
 \begin{remark}
 Remark~3.8 of \cite{AR} says that the cutoff $10\,\eta W$ is tied to other parameters of
@@ -844,7 +862,7 @@ One remark concerns \cite{AR} and not \cite{P}: Definition~3.1 of \cite{AR} cite
 definition of a box as Definition~1.1 of \cite{P}. In version~1 of \cite{P} it is
 Definition~1.2.
 
-\section{A target for a formal proof}\label{sec:lean}
+\section{A target for a formal proof, and the parts proved so far}\label{sec:lean}
 
 \textbf{The statement.} A formal proof of Assertion~B should prove
 $\mathrm B(\frac9{10})$, or $\mathrm B(1)$ if the cut of Section~\ref{sec:raise} is adopted,
@@ -872,8 +890,7 @@ The quantifier over all real $C$ costs nothing, since the statement for $C\le1$ 
 $C=1$. The definition is in the file
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/PriceB.lean}{PriceB.lean} of the project,
 which compiles with Lean 4.37.1 and the Mathlib of the project. The statement
-\texttt{PriceB} itself is not proved there: no part of the proof of Assertion~B is
-formalized.
+\texttt{PriceB} itself is not proved.
 
 \textbf{Two deductions} connect it to what the project assumes today. Both are proved in
 the same file, with no \texttt{sorry} and no axiom beyond the 3 standard ones of Lean.
@@ -896,6 +913,105 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
+\textbf{Three passages of the proof are formalized.} They are finite counts and
+inequalities between real numbers, and they are the passages that decide the proportion.
+The files are in the folder
+\gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
+project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
+3 standard ones. This is checked by the file
+\gfile{arithmetic-rigidity/lean/AssertionBAudit.lean}{AssertionBAudit.lean}, whose output is
+\gfile{arithmetic-rigidity/lean/AssertionBAudit.log}{AssertionBAudit.log}.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{The count of Section~22.6}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/PairsToPoints.lean}{PairsToPoints.lean}.
+Steps 1 to~4 of the proof of Lemma~\ref{lem:pairs} are the theorem
+\texttt{pairs\_to\_points\_explicit}. Its setting is a finite set $P$ of $n$ points with labels, a set of
+pairs of labels that defines the relation $\cE$, a set of passing pairs, and a coloured set
+of retained pairs. Its hypotheses are the facts that the proof of the lemma takes from the
+manuscript: the three lines of \eqref{eq:22-2} on the products of label classes; at most
+$e^{R^{11}}$ labels; every label in at most $e^{cR^{0.01}}$ products on either side; at least
+$\theta\,\omega n^2$ retained pairs, all of them passing; at most $D\,R^{0.04}$ colours, where
+$D\le\Cs\,n/\sqrt L$; at most $c_2\,\omega n^3R^{0.21}$ comparisons of one colour between
+retained pairs outside $\cE$; and $\omega\sqrt L\ge R^{0.4}$. Here $c$, $C_0$ and $c_2$ are the
+constants implied in the manuscript. The conclusion is that for every
+\[
+   R\ \ge\ \max\big(2\,(c+C_0+2),\ (c+100\,C_0+1)^{100}\big)
+\]
+some point $q$ of $P$ has
+\[
+   \Big(\theta-\sqrt{c_2\,\Cs\,R^{-0.15}}-e^{-R}-2\,e^{-R^{0.01}}\Big)\,n
+   \ \le\ C_1\cdot\#\{p\in P:(p,q)\in\cE\}.
+\]
+The three error terms tend to $0$ as $R\to\infty$ (\texttt{tendsto\_error}), and the constant
+$\Cs$ occurs under the square root and nowhere else. The steps are theorems of their own,
+with general parameters: \texttt{card\_pass\_inter\_rel\_le} (Step~3),
+\texttt{sq\_card\_le\_card\_image\_mul} and \texttt{outside\_le} (Step~1),
+\texttt{exists\_card\_rel\_le} (Step~4).
+\item \emph{The cut and the colours of Section~25.6}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Cut.lean}{Cut.lean}.
+\texttt{card\_kept\_ge}: if at least $(1-e_0)\,\omega n^2$ passing segments have at most
+$(\eta W+h)\,\omega n^2$ hits in all, then at least
+$\big(1-\frac1A-e_0-\frac{h}{A\eta W}\big)\,\omega n^2$ of them have at most $A\,\eta W$ hits.
+\texttt{card\_colours\_le\_rpow}: if the set of hit primes is determined by the length, every
+kept segment has at most $A\,\eta W$ hits, and $A\,\eta\log2\le0.04\,a$, then the kept segments
+have at most $D\,R^{0.04}$ colours, where $D$ is the number of their lengths.
+\texttt{two\_rpow\_le\_rpow\_iff} is the equivalence displayed in Section~\ref{sec:raise}.
+The theorems \texttt{colour\_condition\_5770}, \texttt{colour\_condition\_5771} and
+\texttt{colour\_condition\_retuned} are the numerical statements of
+Proposition~\ref{prop:raise}: with $\eta=a/10^5$ the condition holds for every $A\le5770$ and
+fails for $A=5771$, and with $\eta=a/(10^5A)$ it holds for every $A$.
+\texttt{pairs\_to\_points\_after\_cut} joins the cut to the count of item~1: some point $q$ has
+\[
+   \Big(1-\frac1A-e_0-\frac{h}{A\eta W}-\sqrt{c_2\,\Cs\,R^{-0.15}}-e^{-R}-2\,e^{-R^{0.01}}\Big)\,n
+   \ \le\ C_1\cdot\#\{p\in P:(p,q)\in\cE\}.
+\]
+\item \emph{The last paragraph of the proof}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Box.lean}{Box.lean}.
+\texttt{PriceBCore c} is the statement \texttt{PriceB c} with the conclusion that the proof
+reaches before its last paragraph: a subset of at least $c_0n$ points with a box of parameter
+$L^{\delta/5}$ in which the product of the radii is bounded with $n$, not with the size of
+the subset. The theorem \texttt{priceB\_of\_core} shows that \texttt{PriceBCore c} implies
+\texttt{PriceB c} for every $c>\frac12$.
+\end{enumerate}
+What these theorems take as hypotheses is not formalized: the bound \eqref{eq:22-2}, the
+count of comparisons and the structure of the labels (Sections 22.1 to~22.5 of \cite{P}),
+the estimate (25.6), and the construction of the box in Section~22.7. So the formal target
+for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
+moved.
+
+\textbf{What a machine-checked proof still has to supply.} The file
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Chain.lean}{Chain.lean} joins
+these results to the rest of the project. Its last theorem,
+\begin{center}
+\texttt{erdos\_fishburn\_strong\_large\_k\_of\_assertions},
+\end{center}
+concludes the strong conjecture of Erd\H{o}s and Fishburn for all large $k$: every planar set
+with exactly $k$ distinct distances and the largest possible number of points is similar to
+a subset of the triangular lattice.
+It has 5 hypotheses, none of them proved in the project, and everything between them and the
+conclusion is proved there:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{Asm5.Remaining5}, the classical statements from the literature that the proofs
+of Theorems A and~B of \cite{AR} use;
+\item \texttt{PartI.BernaysTheorem}, the theorem of Bernays on the integers of the form
+$a^2+ab+b^2$;
+\item \texttt{PriceP1}, which is Assertion~A as printed. Since 30 December 2026 this
+statement has a formal proof outside the project: ChatGPT's proof of Assertion~A in Lean was
+rebuilt in full, and it gives \texttt{PriceP1} word for word
+(\gfile{requests-for-astra/2026-12-30-reply/replay/REPLAY.md}{REPLAY.md}). That proof uses
+another version of Lean and of its library, so it cannot yet be imported, and the hypothesis
+stays until one of the two projects is ported to the other's version;
+\item \texttt{PriceBCore (9/10)};
+\item \texttt{PriceP3 δ₀} for some $\delta_0>0$, which is Assertion~C for every constant
+below~1, part (P3) of the hypothesis of \cite{AR}.
+\end{itemize}
+So on this route a machine-checked proof now lacks 4 things: the classical statements of the
+first 2 items, a port of the proof of Assertion~A, Assertion~B in the form
+\texttt{PriceBCore (9/10)}, and Assertion~C.
+This is the route of Theorem~C of \cite{AR}, through Price's manuscript alone. The route of
+Theorem~D, through Goel's structure theorem, needs Assertion~C at the constant 10 instead
+(Section~\ref{sec:consequences}).
+
 \textbf{The shape of the work.} The proof of Assertion~B is about twice as long as the proof
 of Assertion~A (57 pages for Sections 9 to 25, against 32 for Sections 2 to~8), and it uses
 more outside mathematics: besides the tools of Part~I it needs the 14 statements of
@@ -904,15 +1020,18 @@ Dedekind zeta function, and the geometry of numbers. Table~\ref{tab:route} gives
 of work. Three blocks can be formalized independently of the rest: Section~14 (finite
 fields, one quoted theorem) and Sections 19 and~20 (algebra) use no earlier section, and
 Section~23 (number fields, 2 quoted statements) borrows only a count of units from
-Section~18.2 and the covolume of an ideal from Section~22.7. Proposition~22.1 should be
-formalized in the form of Lemma~\ref{lem:pairs}, with the constants $\theta$ and $C_1$
-explicit, because both Assertion~B and Assertion~C draw their proportion from it.
+Section~18.2 and the covolume of an ideal from Section~22.7. Of Proposition~22.1 the count
+that decides the proportion is done (item~1 above), in the form of Lemma~\ref{lem:pairs}
+with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
+draw their proportion from it. What is left of that proposition is Sections 22.2 to~22.5
+and~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. Three readings by sessions of Claude agree, and a fourth of the same kind would
+assistant. So far a proof assistant has checked the three passages of
+Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would
@@ -927,8 +1046,9 @@ Lemma~19.1; the second count of Section~22.5 with Section~22.6; Lemma~23.3; the 
 \item \emph{A decision on Proposition~\ref{prop:raise}.} It has now been checked three
 times, by readers of the same kind. Whether \cite{AR} should rely on a proportion above
 $\frac9{10}$ on that basis is a decision for its author.
-\item \emph{The field hypothesis.} For $\Cs=1$ it is Assertion~A. For $\Cs>1$ it is
-Proposition~3.4 of \cite{G}. Neither was read here.
+\item \emph{The field hypothesis.} For $\Cs=1$ it is Assertion~A, which was not read here
+and now has a formal proof (Section~\ref{sec:lean}). For $\Cs>1$ it is Proposition~3.4 of
+\cite{G}, which was not read here; the formal proof covers the constant 1 only.
 \item \emph{Assertion~C} (Sections 26 to 32 of \cite{P}), which also uses Sections 11 to~17
 and Proposition~22.1 in a second range of parameters.
 \item \emph{The quoted statements} of Table~\ref{tab:lit} were compared with their sources
