@@ -48,8 +48,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean`,
   `SmallMatches.lean` and `RichMotions.lean` prove Section 22.2, the first step towards those estimates
   (apart from one count, and with the theorem of Guth and Katz on rich motions as a hypothesis).
-  `RotatedSums.lean` and `ModuleOverE.lean` prove the first half of Section 22.3, and `Lifting.lean`
-  proves Section 22.4. The other estimates are not formalized. Report:
+  `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean` and `Evaluations.lean` prove Section 22.3
+  as far as the count of evaluations, and `Lifting.lean` proves Section 22.4. The other estimates are
+  not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -141,8 +142,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     conjugates at most `e^{2DR²}`); `IntBounded x b` (entries in `𝒪_E`, conjugates of `x_i` at most
     `b_i`); `shortRelations α M H` and `relSpan α M H` (the integral relations `αx = 0` of size `H`
     for a linear map `α : E^r → K`, and their span `N_H`); `exists_stable_level` (for `2r ≤ R²` there
-    is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`). Not formalized of Section 22.3: the index
-    and the discriminant, the rounding, the count (22.5) and the long indices.
+    is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`). Not formalized of Section 22.3: the
+    rounding, the count (22.5) and the long indices.
   - `Lifting.lean`: Section 22.4, the lifted motion equation. `card_filter_mul_mem_le_of_progression`
     (one rotation: if `|U| ≤ e^κ n`, `κ ≥ 1`, the progression `B` of (22.1) lies in `2U`,
     `log X ≥ r F₀` for some `X ≤ ∏ (2M_i + 1)`, and `h(u) ≥ F₀`, then at most
@@ -158,6 +159,22 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `lifted_motion_equation_quotient` (the same as `[c′ + y] = u[c + x]` in `E^r / N_H`);
     `lifted_motion_equation_of_height` (the case of the manuscript: integer vectors with
     `|x_i|, |y_i| ≤ 4M_i` and rotations of height at most `R²` in a number field containing `E`).
+  - `IntegralBasis.lean`: Section 22.3, "by the basis determinant", for a basis `γ` of a number field
+    `E` of degree `d` that consists of algebraic integers with conjugates at most `G`.
+    `exists_discr_int` (the discriminant `Δ` of the basis is a nonzero integer with
+    `|Δ| ≤ d! (d G²)^d`); `exists_int_coords` (for every algebraic integer `z` of `E` with conjugates
+    at most `X`, `Δ z = ∑ a_j γ_j` with integers `|a_j| ≤ d² · d! (d G²)^d · G · X`, by Cramer's rule
+    for the matrix of traces); `discr_eq_index_sq_mul` (`Δ = I² · disc E` for the index `I` of the
+    integer span of the basis in `𝒪_E`), `abs_numberField_discr_le` (`|disc E| ≤ |Δ|`) and
+    `index_span_sq_le` (`I² ≤ d! (d G²)^d`).
+  - `Evaluations.lean`: Section 22.3, the count of evaluations. `intBox`, `prog` (the progression
+    `B` of (22.1)), `exists_centred_div` and `prog_mul_subset` (the box of widths `T M_i` is covered
+    by at most `(2T + 1)^r` translates of the box of widths `M_i`); `exists_finset_evaluations` (for
+    `γ_j = m_j v_j` and `T ≥ m_j · d² · d! (d G²)^d · G · X`, all `αx = ∑ x_i β_i` with `x ∈ 𝒪_E^r`
+    and conjugates of `x_i` at most `X M_i` lie in one set of at most `(2T + 1)^{rd} · |∑_j v_j B|`
+    elements); `card_evaluations_le` (the statement of the manuscript: for `E = ℚ(S)` of degree at
+    most `d`, `S` a set of significant rotations, `2rd ≤ R` and `8d ≤ R`, at most `n e^{R⁷}`
+    evaluations with conjugates at most `e^{R⁶} M_i`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

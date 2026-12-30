@@ -163,6 +163,34 @@ standard_only lifted_motion_equation
 standard_only lifted_motion_equation_quotient
 standard_only lifted_motion_equation_of_height
 
+-- The discriminant of the basis and integer coordinates, Section 22.3
+-- (`AssertionB/IntegralBasis.lean`).
+standard_only abs_trace_le
+standard_only exists_int_eq_trace
+standard_only abs_det_le_of_rat
+standard_only discrBound_nonneg
+standard_only abs_traceMatrix_le
+standard_only exists_discr_int
+standard_only exists_int_coords
+standard_only discr_eq_index_sq_mul
+standard_only abs_numberField_discr_le
+standard_only index_span_sq_le
+
+-- The count of evaluations, Section 22.3 (`AssertionB/Evaluations.lean`).
+standard_only exists_centred_div
+standard_only mem_intBox
+standard_only card_intBox
+standard_only mem_prog
+standard_only card_coverSet_le
+standard_only prog_mul_subset
+standard_only card_sum_le_prod_card
+standard_only exists_finset_evaluations
+standard_only evaluations_exponent_le
+standard_only discrBound_le_exp
+standard_only two_mul_ceil_add_one_le_exp
+standard_only norm_le_of_algebraMap
+standard_only card_evaluations_le
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -235,5 +263,18 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @lifted_motion_equation
 #check @lifted_motion_equation_quotient
 #check @lifted_motion_equation_of_height
+#print discrBound
+#check @exists_discr_int
+#check @exists_int_coords
+#check @discr_eq_index_sq_mul
+#check @abs_numberField_discr_le
+#check @index_span_sq_le
+#print intBox
+#print prog
+#print coverSet
+#check @card_coverSet_le
+#check @prog_mul_subset
+#check @exists_finset_evaluations
+#check @card_evaluations_le
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions

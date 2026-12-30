@@ -120,6 +120,29 @@ PASS ArithmeticRigidity.AssertionB.lift_mem_relSpan [propext, Classical.choice, 
 PASS ArithmeticRigidity.AssertionB.lifted_motion_equation [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.lifted_motion_equation_quotient [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.lifted_motion_equation_of_height [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_trace_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_int_eq_trace [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_det_le_of_rat [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.discrBound_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_traceMatrix_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_discr_int [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_int_coords [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.discr_eq_index_sq_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_numberField_discr_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.index_span_sq_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_centred_div [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_intBox [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_intBox [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_prog [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_coverSet_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prog_mul_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sum_le_prod_card [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_finset_evaluations [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.evaluations_exponent_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.discrBound_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_mul_ceil_add_one_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_le_of_algebraMap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_evaluations_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -697,6 +720,95 @@ fun {ι} E [Field E] x i => ↑(x i)
                                           (liftC u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂) (intVec E y₂) +
                                             intVec E x) ∈
                                       relSpan α M H
+def ArithmeticRigidity.AssertionB.discrBound : ℕ → ℝ → ℝ :=
+fun d G => ↑d.factorial * (↑d * G ^ 2) ^ d
+@exists_discr_int : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {J : Type u_2} [inst_2 : Fintype J]
+  [inst_3 : DecidableEq J] (γ : Module.Basis J ℚ E),
+  (∀ (j : J), IsIntegral ℤ (γ j)) →
+    ∀ {G : ℝ},
+      (∀ (j : J) (σ : E →+* ℂ), ‖σ (γ j)‖ ≤ G) →
+        ∃ Δ, Δ ≠ 0 ∧ ↑Δ = Algebra.discr ℚ ⇑γ ∧ |↑Δ| ≤ discrBound (Fintype.card J) G
+@exists_int_coords : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {J : Type u_2} [inst_2 : Fintype J]
+  [inst_3 : DecidableEq J] (γ : Module.Basis J ℚ E),
+  (∀ (j : J), IsIntegral ℤ (γ j)) →
+    ∀ {G : ℝ},
+      1 ≤ G →
+        (∀ (j : J) (σ : E →+* ℂ), ‖σ (γ j)‖ ≤ G) →
+          ∀ {Δ : ℤ},
+            ↑Δ = Algebra.discr ℚ ⇑γ →
+              ∀ {z : E},
+                IsIntegral ℤ z →
+                  ∀ {X : ℝ},
+                    (∀ (σ : E →+* ℂ), ‖σ z‖ ≤ X) →
+                      ∃ a,
+                        ↑Δ * z = ∑ j, ↑(a j) * γ j ∧
+                          ∀ (j : J), |↑(a j)| ≤ ↑(Fintype.card J) ^ 2 * discrBound (Fintype.card J) G * G * X
+@discr_eq_index_sq_mul : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {J : Type u_2} [inst_2 : Fintype J]
+  [inst_3 : DecidableEq J] (γ : Module.Basis J ℚ E) (γ₀ : J → NumberField.RingOfIntegers E),
+  (∀ (j : J), (algebraMap (NumberField.RingOfIntegers E) E) (γ₀ j) = γ j) →
+    ∀ {Δ : ℤ},
+      ↑Δ = Algebra.discr ℚ ⇑γ →
+        Δ = ↑(Nat.card (NumberField.RingOfIntegers E ⧸ Submodule.span ℤ (Set.range γ₀))) ^ 2 * NumberField.discr E
+@abs_numberField_discr_le : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {J : Type u_2}
+  [inst_2 : Fintype J] [inst_3 : DecidableEq J] (γ : Module.Basis J ℚ E),
+  (∀ (j : J), IsIntegral ℤ (γ j)) → ∀ {Δ : ℤ}, ↑Δ = Algebra.discr ℚ ⇑γ → |NumberField.discr E| ≤ |Δ|
+@index_span_sq_le : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {J : Type u_2} [inst_2 : Fintype J]
+  [DecidableEq J] (γ : Module.Basis J ℚ E) (γ₀ : J → NumberField.RingOfIntegers E),
+  (∀ (j : J), (algebraMap (NumberField.RingOfIntegers E) E) (γ₀ j) = γ j) →
+    ∀ {G : ℝ},
+      (∀ (j : J) (σ : E →+* ℂ), ‖σ (γ j)‖ ≤ G) →
+        ↑(Nat.card (NumberField.RingOfIntegers E ⧸ Submodule.span ℤ (Set.range γ₀))) ^ 2 ≤ discrBound (Fintype.card J) G
+def ArithmeticRigidity.intBox : IntermediateField ℚ ℂ → ℝ → Set ℂ :=
+fun K R => {z | ∃ (h : z ∈ K), IsIntegral ℤ z ∧ ∀ (σ : ↥K →+* ℂ), ‖σ ⟨z, h⟩‖ ≤ R}
+def ArithmeticRigidity.AssertionB.intBox.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → [DecidableEq ι] → (ι → ℕ) → Finset (ι → ℤ) :=
+fun {ι} [Fintype ι] [DecidableEq ι] M => Fintype.piFinset fun i => Finset.Icc (-↑(M i)) ↑(M i)
+def ArithmeticRigidity.AssertionB.prog.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] → [DecidableEq ι] → {K : Type u_2} → [CommRing K] → [DecidableEq K] → (ι → K) → (ι → ℕ) → Finset K :=
+fun {ι} [Fintype ι] [DecidableEq ι] {K} [CommRing K] [DecidableEq K] β M =>
+  Finset.image (fun x => ∑ i, ↑(x i) * β i) (AssertionB.intBox M)
+def ArithmeticRigidity.AssertionB.coverSet.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] → [DecidableEq ι] → {K : Type u_2} → [CommRing K] → [DecidableEq K] → (ι → K) → (ι → ℕ) → ℕ → Finset K :=
+fun {ι} [Fintype ι] [DecidableEq ι] {K} [CommRing K] [DecidableEq K] β M T =>
+  Finset.image (fun q => ∑ i, ↑(q i * (2 * ↑(M i) + 1)) * β i) (AssertionB.intBox fun x => T)
+@card_coverSet_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {K : Type u_2} [inst_2 : CommRing K]
+  [inst_3 : DecidableEq K] (β : ι → K) (M : ι → ℕ) (T : ℕ), (coverSet β M T).card ≤ (2 * T + 1) ^ Fintype.card ι
+@prog_mul_subset : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {K : Type u_2} [inst_2 : CommRing K]
+  [inst_3 : DecidableEq K] (β : ι → K) (M : ι → ℕ) (T : ℕ), (prog β fun i => T * M i) ⊆ prog β M + coverSet β M T
+@exists_finset_evaluations : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : Algebra E K] [inst_4 : DecidableEq K] {ι : Type u_3} [inst_5 : Fintype ι]
+  [inst_6 : DecidableEq ι] {J : Type u_4} [inst_7 : Fintype J] [DecidableEq J] (γ : Module.Basis J ℚ E),
+  (∀ (j : J), IsIntegral ℤ (γ j)) →
+    ∀ {G : ℝ},
+      1 ≤ G →
+        (∀ (j : J) (σ : E →+* ℂ), ‖σ (γ j)‖ ≤ G) →
+          ∀ (v : J → K) (m : J → ℕ),
+            (∀ (j : J), (algebraMap E K) (γ j) = ↑(m j) * v j) →
+              ∀ (β : ι → K) (M : ι → ℕ) {X : ℝ} {T : ℕ},
+                (∀ (j : J), ↑(m j) * (↑(Fintype.card J) ^ 2 * discrBound (Fintype.card J) G * G * X) ≤ ↑T) →
+                  ∃ F,
+                    F.card ≤
+                        (2 * T + 1) ^ (Fintype.card ι * Fintype.card J) *
+                          (∑ j, Finset.image (fun y => v j * y) (prog β M)).card ∧
+                      ∀ (x : ι → E), (IntBounded x fun i => X * ↑(M i)) → ∑ i, (algebraMap E K) (x i) * β i ∈ F
+@card_evaluations_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {ι : Type u_2} [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {P : Finset K} {S : Set K} {κ R : ℝ} {d : ℕ},
+  P.Nonempty →
+    Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ≤ d →
+      2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+        8 * ↑d ≤ R →
+          κ ≤ R ^ 4 →
+            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+              (∀ u ∈ S,
+                  u ≠ 0 ∧
+                    rotHeight K u ≤ R ^ 2 ∧
+                      ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
+                ∀ (β : ι → K) (M : ι → ℕ),
+                  prog β M ⊆ P - P + (P - P) →
+                    ∃ F,
+                      ↑F.card ≤ ↑P.card * Real.exp (R ^ 7) ∧
+                        ∀ (x : ι → ↥(IntermediateField.adjoin ℚ S)),
+                          (IntBounded x fun i => Real.exp (R ^ 6) * ↑(M i)) → ∑ i, ↑(x i) * β i ∈ F
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
