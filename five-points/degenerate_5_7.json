@@ -341,6 +341,7 @@
   ],
   "real_locus": "p2=(-1,0), p3=(2,0), p4 arbitrary: p2,p0,p1,p3 equally spaced on a line",
   "family_identically_solves": true,
+  "reverse_coverage": true,
   "minor_nonzero": true
  },
  {
@@ -941,6 +942,7 @@
   ],
   "real_locus": "|p2|=1, p3=(s,0), p4=(1-s,0)",
   "family_identically_solves": true,
+  "reverse_coverage": true,
   "minor_nonzero": true
  },
  {
@@ -1000,6 +1002,7 @@
   ],
   "real_locus": "|p2|=1, p3=(1-alpha,0), p4=alpha*p2",
   "family_identically_solves": true,
+  "reverse_coverage": true,
   "minor_nonzero": true
  },
  {
@@ -1056,6 +1059,7 @@
   ],
   "real_locus": "|p2|=1, p3=(s+1,0), p4=(s,0)",
   "family_identically_solves": true,
+  "reverse_coverage": true,
   "minor_nonzero": true
  },
  {
@@ -1193,6 +1197,7 @@
   ],
   "real_locus": "|p2|=1, p4 = p1 + lambda(p2-p1), p3 = p4 + (p2-p1): p1,p2,p3,p4 collinear",
   "family_identically_solves": true,
+  "reverse_coverage": true,
   "minor_nonzero": true
  },
  {
@@ -1233,6 +1238,7 @@
   ],
   "real_locus": "p2=(1-s,0), p3=(s,0), |p4|=|2s-1|",
   "family_identically_solves": true,
+  "reverse_coverage": true,
   "minor_nonzero": true
  },
  {
