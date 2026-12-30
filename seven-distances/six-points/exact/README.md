@@ -4,7 +4,18 @@ A second, exact computation of the cell (6,7), by a method and code that share n
 statement of the problem. It covers 570,369 of the 579,529 patterns: all except the 9,160 with positive-dimensional
 solution sets, which ChatGPT's audit of 27 December 2026 settled exactly (see `../README.md`, Checks).
 
-**Status: ready to run, not run yet.** Tested on a sample (below).
+**Result (30 December 2026): the published list is confirmed.** All 570,369 patterns pass, with 1,651,096 rigid sets, one to one with the
+rows of `rigid6_7.txt.gz`. With the 2,668 sets of the audited 9,160 patterns the total is 1,653,764.
+
+* The run on AWS (c7i.16xlarge, 32 cores, about 4 hours) proved 570,346 patterns with 1,651,049 sets (`result/summary.json`).
+* `multiple.py` settled the 23 it left open, with the other 47 sets (`result/open-patterns.txt`):
+  * In 18 patterns some solutions are multiple points, where the engine finds no certificate. `multiple.py` first adds, for each unknown, a
+    squarefree polynomial that vanishes at every solution. The engine then works, and the sets match exactly.
+  * In 5 patterns the sets match, but one value of the published list has its 14th digit rounded the wrong way. The exact values lie just above the
+    midpoint between two 14-digit numbers (`result/rounding.txt`). The list on the release is unchanged.
+* A random 11,309 of the saved certificates were checked again on AWS, and another 2,232 on a different machine: no disagreement.
+
+The certificates are in `six67-check.tar` (63 MB, checksum in `result/SHA256SUMS`), not yet published.
 
 ## What it proves
 
@@ -17,8 +28,7 @@ For each pattern it finds a certificate and checks it in exact rational arithmet
 4. sets that differ by relabelling the points are counted once.
 
 The count comes from these steps alone. Only then is it compared with the published list, one set to one row.
-If all patterns pass, the list is complete and free of duplicates on them: 1,651,096 rigid sets, and with the 2,668 of the audited
-9,160 patterns, 1,653,764. It also confirms that no other pattern has a family.
+So the list is complete and free of duplicates on these patterns, and no pattern outside the 9,160 has a family.
 
 It does not use msolve or floating point. It relies on python-flint, on the checker in `engine/`, and for the 9,160 patterns on
 the earlier audit, which is also ChatGPT's work.
@@ -37,7 +47,7 @@ the other 65,886 from its earlier work. `verify_all.py` runs those too:
 
 Before starting, `verify_all.py` compares the pattern list with our own enumeration (`../enum.c`).
 
-## Tests so far (30 December 2026)
+## Tests before the run
 
 * ChatGPT's sample of 1,280 patterns from groups 0 and 1, solved afresh: all 4,145 sets match.
 * All of group 3: 2,029 patterns, 2,084 sets, all match. A sample of 240 from group 2: all empty.
@@ -46,12 +56,13 @@ Before starting, `verify_all.py` compares the pattern list with our own enumerat
 
 ## Run it
 
-On Ubuntu 24.04, about 100 to 300 core-hours:
+On Ubuntu 24.04, about 130 core-hours:
 
     git clone https://github.com/alonamit1729/planar-distance-sets.git
     cd planar-distance-sets/seven-distances/six-points/exact
     bash run_aws.sh
 
 It runs in the background and writes `run.log`. Running it again continues an interrupted run. The result is `six67-check.tar`: the
-certificates, and `summary.json`, which says `ALL PROVED` if every pattern passed. **The script shuts the machine down** 4 hours after it finishes.
+certificates, and `summary.json`. Then settle the patterns in `out/open.json`:
+`venv/bin/python multiple.py release.gz out/open.json`. **The script shuts the machine down** 4 hours after it finishes.
 To check saved certificates again: `venv/bin/python verify_all.py release.gz out --replay 1`.

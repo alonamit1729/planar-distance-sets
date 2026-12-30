@@ -1,0 +1,32 @@
+{
+ "result": "INCOMPLETE",
+ "patterns": [
+  446786,
+  57674,
+  63857,
+  2029
+ ],
+ "of": [
+  446806,
+  57677,
+  63857,
+  2029
+ ],
+ "rigid_sets": [
+  1509415,
+  139550,
+  0,
+  2084
+ ],
+ "published": [
+  1509456,
+  139556,
+  0,
+  2084
+ ],
+ "total": 1651049,
+ "open": 23,
+ "release": "cbd7d48b042f8a8d0e2525c4c758ee8661bfd5b79d68775c8d732a56db6d598c",
+ "engine": "db6a09e5d5e0f8940433a0d9064c733f14b4ddd5fdc8e5a8f97f7de88c57508e",
+ "hours": 0.041
+}

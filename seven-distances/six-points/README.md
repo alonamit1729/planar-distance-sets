@@ -84,9 +84,12 @@ distinct and non-zero.
   that these patterns hold exactly 2,668 rigid sets (the same as step 7, set for set, edge labelling included), and
   that the 24 sets move. It also recounts the 579,529 patterns and solves the 2,681 patterns with an identically zero
   minor on its own: outside the 9,160 they hold 2,084 rigid sets in 927 patterns, the same counts as our list. It does
-  not check the other rigid sets or which patterns are positive-dimensional; there the total rests on our computation. It found one wrong count, now fixed in `collate.py`: 1,591 patterns (not
+  not check the other rigid sets or which patterns are positive-dimensional; the next item does. It found one wrong count, now fixed in `collate.py`: 1,591 patterns (not
   1,599) have both a real family and rigid sets, since eight of the 67 above have rigid sets but no real family.
   Rerunning `collate.py` gives the same list, line for line.
+* Exact check of all other patterns (30 December 2026, `exact/`). ChatGPT's certificate method, which uses neither msolve nor floating point, was
+  run on all 570,369 patterns outside the 9,160. It finds 1,651,096 rigid sets, one to one with our list, and proves that none of these patterns
+  has a family. Five printed values have their 14th digit rounded the wrong way (`exact/result/rounding.txt`); no set or count is affected.
 * All 98,615 rigid sets and all 5,488 family patterns of the table's earlier lower-bound list are found. The dimensions
   agree except for eight patterns. On five the list had a curve where there is also a 2-parameter family. On three
   (120113241460035, 111140431342065, 002332014541165 in the list's point order) it had a 2-parameter family measured
@@ -112,7 +115,7 @@ distinct and non-zero.
 | `data/removed-from-v1.txt` | the 24 sets that the release's first `rigid6_7.txt.gz` listed but that lie on families |
 | `degenerate.py`, `realcheck.py` | components with no sampled real point |
 | `extension/` | the exact extension of the (5,≤4) lists, with its own README |
-| `exact/` | a second, exact computation of all patterns outside the 9,160 (not run in full yet), with its own README |
+| `exact/` | a second, exact computation of all patterns outside the 9,160 (it confirms the list), with its own README |
 | `data/rerun-zero-minors.jsonl.gz` | `solve6.py` (fixed) on the 2,681 patterns with a zero minor |
 | `data/recount.jsonl.gz` | `recount.py` output |
 | `data/six-points-curves.jsonl.gz`, `data/curves-zero-minors.jsonl.gz`, `data/hard.jsonl.gz` | curve and surface components |
@@ -130,4 +133,5 @@ distinct and non-zero.
 
 To rebuild the counts: put the release files and `data/` in one folder and run `python3 collate.py <folder>`.
 
-Audited by ChatGPT (OpenAI) on the positive-dimensional patterns, see Checks; the rest is not checked by anyone else yet.
+Every rigid set and the split into finite and positive-dimensional patterns are now checked by exact computations written by ChatGPT (OpenAI): the
+audit of the 9,160 positive-dimensional patterns, and `exact/` for all others. See Checks.
