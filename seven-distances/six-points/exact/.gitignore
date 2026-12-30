@@ -1,0 +1,11 @@
+enum
+patterns.txt
+release.gz
+release.tmp
+run.log
+run.pid
+out/
+venv/
+engine/search
+__pycache__/
+*.tar

@@ -1,0 +1,27 @@
+group 0 population 446806 sample 1024
+attempt histogram [(1, 988), (2, 27), (3, 6), (4, 3)]
+empty complex, finite nonempty, occupied 175 849 826
+complex, real, negative, positive indefinite, collinear, accepted [8415, 4465, 905, 0, 0, 3560]
+orbits, matched rows, maximum support 3546 3546 32
+generate mean, median, p95, max CPU-sec, projected CPU-h 1.34286 0.76069 4.02391 32.27566 166.66588
+replay mean, median, p95, max CPU-sec, projected CPU-h 0.63592 0.45672 1.7078 7.11764 78.92636
+roots+keys mean, median, p95, max CPU-sec, projected CPU-h 0.06758 0.02956 0.28324 1.62175 8.38693
+compare mean, median, p95, max CPU-sec, projected CPU-h 0.02806 0.00816 0.12377 0.6648 3.48242
+end-to-end mean, median, p95, max CPU-sec, projected CPU-h 2.07442 1.44955 5.71889 32.98263 257.4616
+recipe mean bytes 491.7
+group 1 population 57677 sample 256
+attempt histogram [(1, 181), (2, 38), (3, 12), (4, 24), (5, 1)]
+empty complex, finite nonempty, occupied 57 199 182
+complex, real, negative, positive indefinite, collinear, accepted [1074, 720, 108, 0, 0, 612]
+orbits, matched rows, maximum support 599 599 16
+generate mean, median, p95, max CPU-sec, projected CPU-h 4.3417 1.34438 21.3003 44.39314 69.56011
+replay mean, median, p95, max CPU-sec, projected CPU-h 0.21745 0.1599 0.65269 1.44538 3.48382
+roots+keys mean, median, p95, max CPU-sec, projected CPU-h 0.01739 0.0087 0.05641 0.38208 0.27856
+compare mean, median, p95, max CPU-sec, projected CPU-h 0.00611 0.00153 0.01965 0.22469 0.09786
+end-to-end mean, median, p95, max CPU-sec, projected CPU-h 4.58265 1.6637 22.08679 44.95302 73.42035
+recipe mean bytes 459.7
+CPU hours by stage 236.226 82.41 8.665 3.58
+total CPU-h 330.882 sampling SE under fixed costs 12.093
+ideal 8/32/64 core hours elapsed 41.36 10.34 5.17
+portable patterns, classes, CPU sec additional 65 198 22.9246
+repeated spectra [('001123045420601', 2)]
