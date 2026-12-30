@@ -412,3 +412,40 @@ uses only the rectangle bound of Section 11.1 for lower bounds, as it says.
   heavy label (exponent `C_1/4 + (C_* - F_1)/4 = -3 C_1/4 - 25`); singletons
   `O(n^3 S^{Ab} / K_0)` per pair `(i, J)` by `sum_{k_g >= K_0} k_g << n^3 / K_0`.
 - 17.5: (17.6) and the consequence `N <= S^{gamma/3}` outside `O(n^2 S^{-3})` pairs.
+
+## Section 18: from orders to additive growth (lines 5471 to 5589)
+
+Verdict: re-derived, every step. No error, no gap. The retained set has size
+`(1 - o(1)) n`, as printed.
+
+- 18.1: the path ultrametric `d_*` at an embedding (`d_* <= |sigma(x - y)| <= n d_*`);
+  levels are well defined; target level minus source level is fixed by the multiplier up
+  to `O(L)` integers; unretained nodes lose `O(n^2 L^{A+1-T})` pairs; at most
+  `2 L^T + 1` chains; light shells; the two kinds of partition; parts of area
+  `<= L^{-T'}`; (2.6) with `J = L^{A+2T+10}`.
+  **D enters**: Cauchy–Schwarz on lengths, `rho^2 sqrt L / C* << log(2J) + 1`, so the
+  exceptional area is `O_A(L^{-1/4} sqrt W)` for every fixed `C*`.
+- 18.2: Proposition 16.1 with `theta = gamma`; Section 17 applied at most `d` times
+  (`f log p <= 100 A W^3 < sqrt H`; its rectangle bound is where **D enters**);
+  `3 eta < gamma/3`; at most `O(d L^{gamma/3})` exceptional positions; ideals
+  `<= exp(2 L^gamma)` per squared length; units with all conjugates `<= e` number
+  `exp(O(d^2))`; `|M| <= D(P) exp(3 L^gamma)` (**D enters**, only as `D(P) <= n`);
+  `|V - V| <= 2 |M|^2 / |U|`.
+
+## Section 19: algebraic models for short relations (lines 5591 to 5785)
+
+Verdict: re-derived, every step. No error, no gap. Pure algebra: no use of `D(P)`.
+
+- Log size calculus (sums, products, determinants, inverse through the norm).
+- 19.1, (19.1): Macaulay-type matrix in degree `3m + 1`, `binom(4m+1, m)` rows; the
+  coefficient of `s^{r_1} Y^{r_2}` is 1; generic combinations keep an isolated point
+  isolated; approach along `s != 0`; lowest coefficient in `s`.
+- (19.2): degree sum `<= 4^N`; integer hyperplanes avoiding at most `2 Delta` proper
+  subspaces on a grid of side `2 Delta + 1`; the part at infinity is empty after the
+  last cut; leading coefficient bounded below through its norm; Cauchy root bound.
+- 19.2: two successive fields agree (`2^J > d`); (19.3); basis of monomials of length
+  `<= d`; coordinates by Cramer and the index bound.
+- 19.3: (19.4) by counting dimensions; (19.5) from `(m')^{12} = o(L^delta)`
+  (`12 eps = 12 xi/10^4 < delta = 62.5 xi/10^4`); the bilinear map `M` is well defined
+  and symmetric; Lemma 19.1 (no zero divisors) by the trace from `K k'` to `K`.
+- 19.4: finite fibres of the projected Segre map, at most `e^{O(m^2)}` points.
