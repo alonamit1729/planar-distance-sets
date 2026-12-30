@@ -504,3 +504,40 @@ Verdict: re-derived, every step. No error, no gap. Retention is `(1 - o(1)) n`.
   `D(P) = o(n / sqrt L)`. The proof uses only `D(P) <= C* n / sqrt L` on the current set;
   the "o" serves only to keep the hypothesis `D(P) <= n / sqrt L` after passing to
   `(1 - o(1)) n` points, where a fixed constant changes by a factor `1 + o(1)`.
+
+## Section 22: from rotations to a box (lines 6260 to 6729)
+
+Verdict: re-derived, every step. No error, no gap. This section carries the count of
+retained points, so it matters most for the strong forms.
+
+- 22.1: `h(u^{-1}) = h(u)` on rotations; the box of Definition 1.2.
+- 22.2, (22.4): triangle inequality through the overlap, `|V - uV| <= m e^{2b} / eta`;
+  `Q <= (e^b / eta)^{O(1)}` translates; `T^j <= Q^j |A'|`; the two cases (denominator
+  norm, by Gauss's lemma and the self-reciprocal minimal polynomial; a large conjugate).
+  Count of rotations of height `<= q`: `exp(O(d^2 (q + 1)))`; at a fixed ideal
+  `exp(O(d^2 + d log(2 + q)))`. Omitted ranges cost `o(omega n^3 R^{-100})` and
+  `O(omega n^3 R^{0.21})`.
+- 22.3: basis of monomials (degree `<= d` is enough); index and discriminant
+  `exp(O((d+2)^4 R^2))`; rounding error `e^{R^3}`; `|sum v_j B| <= n e^{O((d+2)^4 R^4)}`;
+  at most `n e^{R^7}` evaluations; choice of `H`; (22.5) with injectivity of evaluation
+  on `Lambda ∩ K`; the two consequences for short indices (`D_0 <= e^{R^{10}}`).
+- 22.4: `s = alpha c`, `t = alpha c'`; `m_0 <= e^{R^3}`; (22.7) because the cleared
+  relation has entries `<= e^{R^5} M_i <= H M_i`.
+- 22.5, nonzero projection: `m_1 <= |Z| <= |Z - Z| <= 17^r m_1`; (22.9); the
+  denominator of `u` divides a nonzero integral coordinate with conjugates
+  `<= e^{R^{11}}`, so at most `R^{12}` primes; (22.10) is `1 + o(1)` by the choice of
+  `J`; total `n exp(O(R^{0.01}) + R^{0.1} - c_1 R^{0.2} / (2d))`.
+- 22.5, two long directions: local freeness of `Lambda_0`; two integers prescribed
+  modulo `p^{j_p}`; density `p^{-2 j_p}`; (22.11); the product of the bounds to the
+  powers `3/4` and `1/4`; `(1 + dj)^d <= p^{j/8}`.
+- 22.6: `(ab)^{0.95} <= eps_0^{0.4} (k_g / n)^{1.5}` (checked: `a^{0.95} = a^{0.4} a^{0.55}`);
+  `n^2` choices per pair `(u, v)`; the set `E` of pairs.
+  **D enters**: `M^2 << D(P) R^{0.04} omega n^3 R^{0.21}`, hence
+  `M / (omega n^2) << sqrt(C*) R^{-0.075}` for every fixed `C*`.
+  Under the two additional hypotheses, `|P^2 \ E| = O(n^2 R^{-0.04})`.
+- 22.7: `C` contains a product of intervals and discs of radii `T_sigma / d`; the
+  averaging argument; `prod T_sigma <= n exp(R^7 + O(d log 2d)) sqrt|disc E| N a`;
+  `z = (p - q) / gamma`, `m_0 z in a`, `|sigma z| <= e^{2 R^3} T_sigma`. All box
+  parameters are far below `R^{20}`.
+- The hypothesis `D(P) <= n / sqrt L` of 22.1 is used only in the Cauchy–Schwarz step
+  above (and through the number of colors `D(P) R^{0.04}`).
