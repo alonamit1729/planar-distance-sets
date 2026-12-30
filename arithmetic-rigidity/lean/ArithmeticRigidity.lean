@@ -315,5 +315,6 @@ import ArithmeticRigidity.PartIV.TwoSetSharp
 import ArithmeticRigidity.PartIV.WildApprox
 import ArithmeticRigidity.PartIV.WildMain
 import ArithmeticRigidity.Price
+import ArithmeticRigidity.PriceB
 import ArithmeticRigidity.PriceDeduction
 import ArithmeticRigidity.Summary
