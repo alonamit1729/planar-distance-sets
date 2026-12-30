@@ -307,3 +307,108 @@ gap. Two remarks on wording, neither affects the proof.
   stated); `R <= a_X b_Y`, `R <= b_X a_Y`, `R <= b_X b_Y`; free action on frequencies of
   full support; triple count `D (r/v) P^{-o(1)} <= (r/v)^2 P^{o(1)}`, valid as
   inequalities between real numbers even when `r/v < 1`.
+
+## Section 15: bounds for classes in large characteristics (lines 4765 to 5095)
+
+Verdict: re-derived, every step, with two quoted incidence theorems over finite fields
+and Lemma 14.1. No error, no gap. Constants here: `C = 10^7`, `B = 10^8`.
+
+- Setup: reciprocal multipliers for direct and reversing motions (product `u ubar = 1`);
+  a nonunit motion forces one input residue and one output residue on its matches.
+- 15.1: `sum k_g^2 A_g << n^3 L`; `J_* / K_*` is below every power of `S` in both ranges;
+  (15.4) from Cauchy–Schwarz (`m_rho >= S^{-3008} sqrt(r_1 r_2) / 2`); `M_rho <= 4 n^2 / r`;
+  (15.5) from the point-line bound with plane cap `n`.
+- 15.2, test 1: at most `2 r S^{40000}` reduced maps. The two side conditions of the
+  quoted theorem hold (`r N <= p^2`, `r^3 <= N^3`) because `r <= 2 p S^{1000 - C}`.
+  Quoted: Stevens and de Zeeuw, Theorem 4 (to compare with the source).
+- Test 3: the reduced maps preserve the form `XY` on differences; two distinct endpoints
+  at the same nonzero distance from an apex have nonisotropic difference;
+  `O(r^{10/3})` comparisons of equal nonzero distance; each map uses
+  `>= r^2 S^{-16000} / 2` ordered pairs. Quoted: Murphy, Petridis, Pham, Rudnev and
+  Stevens, Theorem 4, last assertion (to compare with the source), for sets of size
+  `< p^{4/3}`.
+- Test 2: the argument along sequences `A -> infinity`, `S -> infinity` is a correct use
+  of Lemma 14.1 (the negation of the claim yields such a sequence). Checked the
+  hypotheses (14.1) for `a = 1_D`, `a' = 1_E` when `I = [m]`, and for
+  `a_I / q_{I^c}`, `a'_I / q_{I^c}` with `r' = r / q_{I^c}` when `I` is proper
+  (`q R^{-o(1)} <= r <= q R^{o(1)}`); minimality of `I` gives the second line of (14.2)
+  with the constant `10^{-2m} <= 10^{-2|I|}`.
+- End of 15.2: (15.5) is `O(S^{-510})` in all three tests once `A` is large.
+- 15.3: at most `S^{100}` first-rule groups and at most `J_*` second-rule groups;
+  `(sum_j e_j)^2 <= 2 sum_j e_j f_j`; first-rule groups cost
+  `O_b(n^3 L S^{-200})` each; second-rule groups `O_b(n^3 L S^{-50} alpha)` each, with
+  `sum beta^{3/2} <= 2 sqrt(alpha) S^{-100}`; test 3 on nonunits uses
+  `(M^3 / alpha)^{1/4} <= S^{-50}`. This gives (15.7).
+- 15.4: box range, the rectangle bound on `U_0 x U_0`. Unrestricted range (**D enters**):
+  `>> n^2 L^{-0.04}` segments give `>> n^3 L^{0.42}` comparisons, against
+  `n^3 L^{-29} + O(n^3 W) + O(n^3 L^{0.1})`. True for every fixed `C*`.
+- Note for later sections: in the unrestricted range the groups `U_j` are not claimed to
+  be small; only (15.1a) is known for them, and property 2 holds on the suffix
+  `U_{>= j}` for the intervals before `j`.
+
+## Section 16: orders in large characteristics (lines 5097 to 5199)
+
+Verdict: re-derived, every step. No error, no gap.
+
+- Reciprocal prime sum: `sum_{p <= x} 1/p <= e log(1 + log x)` from the Euler product at
+  `1 + 1/log x`.
+- (16.1): fix `s` primes, one place and one agreeing coordinate each, and use property 2
+  of Proposition 15.1 with one endpoint fixed; the bound even holds with an extra `1/s!`.
+  Box range: products of `b` primes are at most `exp(b H^{10}) <= sqrt n`.
+- Proposition 16.1 (unrestricted range, `S = L`, `F = exp(W^{6100})`):
+  - double agreements cost `O(n^2 L^{-98})`; more than `L^{C+10}` hits cost
+    `O(n^2 L^{-9})` (Markov);
+  - intervals with `R <= n^{1/(2b)}`: products of `b/2` primes are at most `n^{0.275}`;
+    `J > L^{2 zeta}` costs `n^2 L^{C - zeta b/2} W^{O_b(1)}` per interval;
+  - comparisons at `g` number at most `k_g l_g`; the cases `l_g <= k_g / F^5`,
+    `K_* <= k_g <= n / R^{0.5}` (by (15.1a) and Cauchy–Schwarz) and
+    `l_g <= k_g / R^{0.1}` cost `O(n^3 L^{0.1})` in total;
+  - a selected motion is a unit at every inactive place: property 1 would give
+    `l_g <= sqrt n F^{20} L^C` or `l_g <= n L^C / R`, against `l_g > sqrt n F^{45}` and
+    `l_g > n / R^{0.6}` (needs `F^{25} > L^C` and `R^{0.4} >= L^C`, both true);
+  - in an interval starting above `n^{1/(2b)}`, fewer than `b` primes carry a nonunit
+    place (property 2 on `U_{>= j}` would give `l_g <= sqrt n L^C`);
+  - **D enters**: the reference segment per squared length loses
+    `sum sqrt(N_l) <= sqrt(D(P) N) = O(n^2 L^{-0.2})` segments, and the omission of rich
+    lines of Section 10.9 loses `O(n^2 L^{-0.1})`. Both hold for every fixed `C*`. So
+    `c_theta` is a little below `0.1`.
+  - count of order vectors per squared length and group: global order (2), positions
+    (`O_b(W L^{3 zeta})` among at most `L^{C+10}` hit places), two allocations each; log
+    of the number is `O_b(W^2 L^{3 zeta})`, and there are `O(W)` groups.
+- A reversing motion interchanges the two coordinates at the same place, so one global
+  interchange is right.
+
+## Section 17: small characteristics and exceptional coordinates (lines 5201 to 5466)
+
+Verdict: re-derived, every step. No error, no gap. No direct use of `D(P)`: the section
+uses only the rectangle bound of Section 11.1 for lower bounds, as it says.
+
+- 17.1, impossible rectangle: vectors of outside orders; first matches have a prescribed
+  vector difference; parts of area `<= S^{-20}`; (13.1) and the rectangle bound give
+  area `< S^{-0.02}` for the light part on each side; at most `S^{40}` refined rectangles
+  of total area `>= S^{-0.002}`; common ball by the ultrametric inequality; the first
+  side has one first residue in the designated coordinate at each of the `b_2` primes;
+  joint test (12.1) with `C = 40` gives `S^{-43}/2 <= S^{C_0(40) - eps b_2}`.
+- Quarter argument for the second coordinate: three cases, each keeps a quarter of both
+  sides; in all three the first side stays inside the ball of the designated coordinate.
+- At most `S^{3 eta}` primes with a ball of mass in `[alpha, 1 - alpha]`: mean number of
+  rectangles per pair `>= S^{eta}/16`, Jensen for the binomial coefficient, common area
+  `>>_{b_2} alpha^{2 b_2} > S^{-1/2000}`.
+- Heavy joint classes on `P_J`: two-colouring of residues, survival probability
+  `2^{-4|J|}`; one rectangle of area `>= S^{-1/1000}`; (12.1) with `C = 1` gives a
+  contradiction for `C_* = C_0(1) + 10`. (17.2) follows; `V_{J'} ⊆ V_J` for `J ⊆ J'`
+  because classes are measured on `P_I`.
+- 17.2: nonunit case (forced source residue of `y`, class of mass
+  `<= S^{C_* - eps a/2}`); unit case (cosets of `x` and `x'` modulo the valuation rings
+  are fixed by the swapped motion; at most `S^{2000}` heavy coset pairs; the residue of
+  the multiplier is fixed by the leading residues; translation residues partition the
+  matches `y -> y'`).
+- 17.3: Chebyshev (`0.08 / a`); at most `S^{50}` records; rectangles
+  `S^{O_a(A+1)} exp(O_a(sqrt H))`; area `>= S^{-4 beta}/2`; (17.4) from the negative
+  order of the normalized product; both cases contradict the rectangle bound.
+- 17.4: removed lists have more than `3 b_0` primes; (17.5) by the maximization;
+  `q / q_J <= S^{3 A b_0} <= S^{C_1}`; case of a light label of `x'`
+  (needs `alpha_i >= S^{F_1 + 100} / q_J`, true since `D = F_1 + C_1 + 100`); case of a
+  heavy label (exponent `C_1/4 + (C_* - F_1)/4 = -3 C_1/4 - 25`); singletons
+  `O(n^3 S^{Ab} / K_0)` per pair `(i, J)` by `sum_{k_g >= K_0} k_g << n^3 / K_0`.
+- 17.5: (17.6) and the consequence `N <= S^{gamma/3}` outside `O(n^2 S^{-3})` pairs.
