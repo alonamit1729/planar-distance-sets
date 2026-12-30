@@ -45,9 +45,10 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
 - `AssertionB/` (from 30 December 2026): the passages of the proof of Price's Assertion B that are
   formalized, proved with explicit constants and no `sorry`. The first three files hold the passages
   that decide the proportion of points: finite counts and inequalities between real numbers, which take
-  the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean` and
-  `SmallMatches.lean` prove Section 22.2, the first step towards those estimates (apart from one count,
-  and with the incidence bound of Guth and Katz as a hypothesis). The other estimates are not
+  the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean`,
+  `SmallMatches.lean` and `RichMotions.lean` prove Section 22.2, the first step towards those estimates
+  (apart from one count, and with the theorem of Guth and Katz on rich motions as a hypothesis).
+  `RotatedSums.lean` proves the additive estimate of Section 22.3. The other estimates are not
   formalized. Report: [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -94,6 +95,32 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     bounds the sum of the `k_g²`; that bound is a hypothesis (the manuscript's (2.1), from Guth and
     Katz). `small_height_cost`: all comparisons with ratio of height at most `R^0.2` number at most
     `(1 + C₁ c (R^0.21 + 1)) ω n³`.
+  - `RichMotions.lean`: the hypothesis of `small_height_cost` from the theorem of Guth and Katz in its
+    usual form. `RichMotionTail Q C`, for a finite set `Q` of complex numbers: for every real `r ≥ 2`,
+    at most `C |Q|³ / r²` motions `z ↦ u z + t` with `|u| = 1` map at least `r` points of `Q` into
+    `Q`. `sum_sq_le_of_tail`: a family of numbers in `[l, n]` of which at most `M / r²` are at least
+    `r`, for every `r ≥ l`, has sum of squares at most `M (4 + 6 log(n/l))` (summation over the
+    intervals `[2^j l, 2^(j+1) l)`, `sum_sq_le_of_tail_dyadic`). `sum_sq_matchSet_le_of_tail`: for `P`
+    in a field with an embedding `ι` into the complex numbers, `RichMotionTail (ι P) C` gives
+    `∑ k_g² ≤ C |P|³ (4 + 6 log(|P|/l))` over motions with `|ι u| = 1` and `k_g ≥ l ≥ 2`.
+    `small_height_cost_of_tail`: at most `(1 + 6 C₁ C (R^0.21 + 1)) ω n³` comparisons with ratio of
+    height at most `R^0.2`, when the ratios are rotations under `ι` and `|P| ≥ 2 e^{R^0.21}`. The
+    theorem of Guth and Katz is not proved in this project. PriceEntropy24, Astra's Lean proof of
+    Price's Assertion A (Lean 4.36.0, private), proves `∃ C, 0 ≤ C ∧ ∀ Q, RichMotionTail Q C` with our
+    definitions copied line for line; the check is in
+    [`../assertion-b/guth-katz-bridge/`](../assertion-b/guth-katz-bridge).
+  - `RotatedSums.lean`: the second paragraph of Section 22.3, for any field. Let `|P - P| ≤ K₀ |P|`.
+    `card_sub_image_mul_card_inter_le` (`|P - uP| · |P ∩ (uP + t)| ≤ |P - P|²`) and
+    `card_sub_image_mul_le` (`|P - uvP| · |P| ≤ |P - uP| · |P - vP|`) are Ruzsa's triangle inequality;
+    `card_sub_image_prod_le` (`|P - u₁⋯u_k P| ≤ K₀ Δ^k |P|` when `|P - u_i P| ≤ Δ |P|`);
+    `card_biUnion_sub_le` (the union `S` of the sets `vP`, `v ∈ vs`, has `|S - S| ≤ |vs|² Γ² |P|`
+    when `|P - vP| ≤ Γ |P|`); `card_sum_image_le` (for `B ⊆ 2(P - P)`,
+    `|∑_{v ∈ vs} vB| ≤ (|vs|² Γ²)^(4|vs|) |vs| |P|`, by Plünnecke-Ruzsa);
+    `card_sum_image_le_of_overlap` (the same when every `v` is a product of at most `D` multipliers
+    that each map at least `|P| e^{-ρ}` points of `P` into `P` by some motion, with
+    `Γ = K₀ (K₀² e^ρ)^D`); `card_sum_image_le_explicit` (the parameters of the manuscript:
+    `K₀ = e^κ`, `κ ≤ R⁴`, `ρ = R⁴`, `D = d²`, at most `d` multipliers: at most `|P| exp(40 d³ R⁴)`,
+    where the manuscript has `n e^{O((d+2)⁴ R⁴)}`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

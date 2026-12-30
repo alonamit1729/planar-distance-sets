@@ -1,0 +1,37 @@
+theorem GuthKatzBridge.guthKatz_richMotions :
+  Exists
+    (fun (C : Real) =>
+    And (LE.le (OfNat.ofNat 0) C)
+      (forall (Q : Finset Complex), ArithmeticRigidity.AssertionB.RichMotionTail Q C)) :=
+  _
+
+def ArithmeticRigidity.AssertionB.RichMotionTail (Q : Finset Complex)
+  (a._@._internal._hyg.0 : Real) :
+  Prop :=
+  forall (S : Finset (Prod Complex Complex)) (r : Real),
+  LE.le (OfNat.ofNat 2) r → (forall (m : Prod Complex Complex),
+    Membership.mem S m → And (Eq (Norm.norm (Prod.fst m)) (OfNat.ofNat 1))
+      (LE.le r
+        (Nat.cast
+          (Finset.card (ArithmeticRigidity.AssertionB.matchSet Q (Prod.fst m) (Prod.snd m)))))) →
+  LE.le (Nat.cast (Finset.card S))
+    (HDiv.hDiv
+      (HMul.hMul a._@._internal._hyg.0 (HPow.hPow (Nat.cast (Finset.card Q)) (OfNat.ofNat 3)))
+      (HPow.hPow r (OfNat.ofNat 2)))
+
+def ArithmeticRigidity.AssertionB.matchSet.{u_1} :
+  forall {K : Type u_1} [inst._@.GuthKatzBridge.Statement.1196475262._hygCtx._hyg.3 : Field K]
+    [inst._@.GuthKatzBridge.Statement.1196475262._hygCtx._hyg.6 : DecidableEq K],
+  Finset K → K → K → Finset K :=
+  fun {K : Type u_1} [inst._@.GuthKatzBridge.Statement.1196475262._hygCtx._hyg.3 : Field K]
+    [inst._@.GuthKatzBridge.Statement.1196475262._hygCtx._hyg.6 : DecidableEq K] (P : Finset K)
+    (u t : K) =>
+  Finset.filter (fun (z : K) => Membership.mem P (HAdd.hAdd (HMul.hMul u z) t)) P
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

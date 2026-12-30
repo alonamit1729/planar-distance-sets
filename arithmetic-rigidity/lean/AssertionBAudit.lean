@@ -98,6 +98,25 @@ standard_only sum_card_smallComparisons_le
 standard_only omission_small_matches
 standard_only small_height_cost
 
+-- The sum of squares from the bound of Guth and Katz (`AssertionB/RichMotions.lean`).
+standard_only sum_sq_le_of_tail_dyadic
+standard_only sum_sq_le_of_tail
+standard_only card_matchSet_image
+standard_only sum_sq_matchSet_le_of_tail
+standard_only small_height_cost_of_tail
+
+-- Sums of rotated copies of the progression, Section 22.3 (`AssertionB/RotatedSums.lean`).
+standard_only card_sub_image_mul_card_inter_le
+standard_only card_sub_image_mul_le
+standard_only card_image_sub_image_mul_le
+standard_only card_sub_image_prod_le
+standard_only card_biUnion_sub_le
+standard_only sum_image_subset
+standard_only card_sum_image_le
+standard_only card_sub_image_le_of_overlap
+standard_only card_sum_image_le_of_overlap
+standard_only card_sum_image_le_explicit
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -139,5 +158,12 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @omission_small_matches
 #check @sum_card_largeComparisons_le
 #check @small_height_cost
+#print RichMotionTail
+#check @sum_sq_le_of_tail
+#check @sum_sq_matchSet_le_of_tail
+#check @small_height_cost_of_tail
+#check @card_sum_image_le
+#check @card_sum_image_le_of_overlap
+#check @card_sum_image_le_explicit
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions

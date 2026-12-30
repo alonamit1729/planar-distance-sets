@@ -69,8 +69,9 @@ compared with their sources and agree. The proportion $\frac9{10}$ comes from on
 Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameters of the
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
-3 finite counts that decide the proportion, and Section~22.2 with explicit constants, apart
-from one count and with the incidence bound of Guth and Katz as a hypothesis. The last
+3 finite counts that decide the proportion, Section~22.2 with explicit constants, apart
+from one count and on the theorem of Guth and Katz on rich motions, which another Lean
+project proves, and one estimate of Section~22.3. The last
 sections describe them, state what a formal proof still has to supply, and list what remains
 to be done.
 \end{abstract}
@@ -151,12 +152,15 @@ the overlap of a set of small doubling with a rotated copy of itself, is proved 
 explicit constants $C=4$ and $c=\frac1{14}$, together with the step of Section~25.2 that
 rests on it. The rest of Section~22.2 followed: at most $e^{7d^2(q+1)}$ elements of a number
 field of degree $d$ have height at most $q$, and the omissions of that section are derived
-from this count, the last of them with the incidence bound of Guth and Katz as a
-hypothesis.
+from this count, the last of them on the theorem of Guth and Katz on rich motions. That
+theorem is a hypothesis in our project. ChatGPT's formal proof of Assertion~A contains a
+proof of it, and that proof gives our hypothesis word for word. A sixth passage is the
+additive estimate of Section~22.3: the sum of the copies of the progression rotated by a
+basis of the field of rotations has at most $n\,e^{40d^3R^4}$ elements.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 5
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 6
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -721,7 +725,8 @@ Used in & Quoted as & Statement in the source & Result\\
 \bottomrule
 \endfoot
 (2.1) & Guth and Katz \cite{GK}, Proposition~2.5 & For $N$ points and $2\le k\le N$, at most
-$O(N^3k^{-2})$ direct motions carry at least $k$ of the points to points. & agrees\\
+$O(N^3k^{-2})$ direct motions carry at least $k$ of the points to points. & agrees; it has
+a formal proof (Section~\ref{sec:lean}, item~5)\\
 (2.2) & Elekes and Sharir \cite{ES}, in the form of \cite[Section~2]{GK} & The motions
 taking $p$ to $q$ form a line in the coordinates (fixed point, $\cot\frac\theta2$). & agrees up
 to the sign of the last coordinate; the formula of \cite{P} was also checked directly\\
@@ -921,11 +926,11 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Five passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Six passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
 The fourth and the fifth are Section~22.2, the first step in the proof of Proposition~22.1
-of \cite{P}; their proofs use additive combinatorics and the arithmetic of the number
-field.
+of \cite{P}, and the sixth is the additive estimate of Section~22.3; their proofs use
+additive combinatorics and the arithmetic of the number field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
 project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
@@ -1040,10 +1045,11 @@ $1/\omega$ is at most a fixed power of $R$.
 One thing is not in this file. The ideal $\mathrm{den}(u)$ is defined as above; that it
 equals the denominator ideal of the manuscript, the product of the prime ideals at which $u$
 has negative order, is a standard fact and is not proved there.
-\item \emph{The rest of Section~22.2: the rotations of small height}, in
-\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/HeightCount.lean}{HeightCount.lean}
+\item \emph{The rest of Section~22.2: the rotations of small height.} The files are
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/HeightCount.lean}{HeightCount.lean},
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/SmallMatches.lean}{SmallMatches.lean}
 and
-\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/SmallMatches.lean}{SmallMatches.lean}.
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/RichMotions.lean}{RichMotions.lean}.
 The manuscript states that the number of rotations of height at most $q$ is
 $\exp(O(d^2(q+1)))$. The theorem \texttt{ncard\_height\_le} proves that for every $q\ge0$
 at most
@@ -1089,17 +1095,90 @@ line of \eqref{eq:22-2} and a bound for the sum of the $k_g^2$
 \eqref{eq:22-2}. The first is that bound: over the motions with linear part in the given
 set of ratios and with $k_g\ge n\,e^{-R^{0.21}}$, the sum of the $k_g^2$ is at most
 $c\,n^3(R^{0.21}+1)$. The manuscript takes it from the incidence theorem of Guth and Katz, as
-its estimate (2.1), and it is not proved in the project. The second is the inequality
+its estimate (2.1). The second is the inequality
 $7d^2(R^{0.2}+1)+C_0\log R\le0.9\,R^{0.21}$, which holds for all large $R$ when
 $d=R^{o(1)}$.
 
+The file \texttt{RichMotions.lean} replaces the first hypothesis by the theorem of Guth and
+Katz in its usual form (row (2.1) of Table~\ref{tab:lit}). For a finite set $Q\subset\C$ and
+a constant $C$, the statement \texttt{RichMotionTail Q C} says: for every real $r\ge2$, at
+most $C\,|Q|^3/r^2$ motions $z\mapsto uz+t$ with $|u|=1$ map at least $r$ points of $Q$ into
+$Q$. The step from there to the sum of the $k_g^2$ is the theorem
+\texttt{sum\_sq\_le\_of\_tail}: if at most $M/r^2$ members of a family of numbers in $[l,n]$
+are at least $r$, for every $r\ge l$, then the squares of the members add up to at most
+$M\,(4+6\log(n/l))$. Its proof splits the range into the intervals $[2^jl,2^{j+1}l)$, as the
+manuscript does. With it, \texttt{small\_height\_cost\_of\_tail} bounds the comparisons with a
+ratio of height at most $R^{0.2}$ whose first segment passes by
+\[
+   \big(1+6\,C_1\,C\,(R^{0.21}+1)\big)\,\omega\,n^3 .
+\]
+Its hypotheses, besides \eqref{eq:22-2} and the inequality above, are that the ratios are
+rotations under an embedding $\iota$ of $K$ into $\C$, that $n\ge2\,e^{R^{0.21}}$, and that
+\texttt{RichMotionTail} holds for the set $\iota(P)$ with the constant $C$.
+
+The theorem of Guth and Katz is not proved in the project, where it stays a hypothesis. It
+does have a formal proof. The Lean project PriceEntropy24, ChatGPT's proof of Assertion~A,
+proves it on the way, and the file
+\gfile{arithmetic-rigidity/assertion-b/guth-katz-bridge/GuthKatzBridge/Bridge.lean}{Bridge.lean}
+derives from that project the statement
+\[
+   \exists\,C\ge0\ \ \forall\,Q\subset\C\ \text{finite}:\quad \texttt{RichMotionTail Q C},
+\]
+with the definition of \texttt{RichMotionTail} copied from our project line for line. Lean's
+kernel and a second kernel, written independently, each accepted this theorem from an empty
+environment, with the 34,133 declarations beneath it. PriceEntropy24 is private and uses
+another version of Lean, so the two projects cannot yet be joined. The checks and their
+limits are described in
+\gfile{arithmetic-rigidity/assertion-b/guth-katz-bridge/README.md}{guth-katz-bridge/README.md}.
+
 Not formalized of Section~22.2: the count of the rotations with a given denominator ideal,
 $\exp(O(d^2+d\log(2+q)))$, which Section~22.5 uses.
+\item \emph{The sums of rotated copies in Section~22.3}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/RotatedSums.lean}{RotatedSums.lean}.
+Section~22.3 of \cite{P} takes a basis $v_1,\dots,v_m$ of the field $E$ generated by the
+significant rotations, $m\le d$, in which every $v_j$ is a product of at most $d^2$
+significant rotations, and bounds the size of $\sum_jv_jB$, where $B\subset2(P-P)$ is the
+progression of Section~22.1. A rotation $u$ is significant if $h(u)\le R^2$ and some motion
+$z\mapsto uz+t$ maps at least $n\,e^{-R^4}$ points of $P$ into $P$. The manuscript states
+$|\sum_jv_jB|\le n\,e^{O((d+2)^4R^4)}$. The theorem \texttt{card\_sum\_image\_le\_explicit}
+proves
+\[
+   \Big|\sum_{j=1}^mv_jB\Big|\ \le\ n\,\exp\big(40\,d^3R^4\big)
+\]
+under these hypotheses: $R\ge1$; $|P-P|\le e^\kappa n$ with $\kappa\le R^4$;
+$B\subseteq2(P-P)$; $1\le m\le d$; and every $v_j$ is a product of at most $d^2$ nonzero
+elements $u$ of the field, each with a motion $z\mapsto uz+t$ that maps at least
+$n\,e^{-R^4}$ points of $P$ into $P$. The height of $u$ is not used, $u$ need not be a
+rotation, and the field need not be a number field.
+
+The proof follows the 4 sentences of the manuscript. Write $K_0=e^\kappa$ and
+$\Delta=K_0^2e^{R^4}$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_sub\_image\_mul\_card\_inter\_le}: Ruzsa's triangle inequality through
+the overlap, $|P-uP|\cdot|P\cap(uP+t)|\le|P-P|^2$. So $|P-uP|\le\Delta\,n$ for each of the
+elements $u$.
+\item \texttt{card\_sub\_image\_mul\_le}: the same inequality for dilates,
+$|P-uvP|\cdot|P|\le|P-uP|\cdot|P-vP|$.
+\item \texttt{card\_sub\_image\_prod\_le}: along a product,
+$|P-u_1\cdots u_kP|\le K_0\Delta^kn$. So $|P-v_jP|\le\Gamma n$ with
+$\Gamma=K_0\Delta^{d^2}$.
+\item \texttt{card\_biUnion\_sub\_le}: by a third use of the triangle inequality, the union
+$S$ of the sets $v_jP$ has $|S-S|\le m^2\Gamma^2n$.
+\item \texttt{card\_sum\_image\_le}: since $B\subseteq2(P-P)$, the sum $\sum_jv_jB$ lies in
+$2mS-2mS$, and the inequality of Pl\"unnecke and Ruzsa bounds that set by
+$(m^2\Gamma^2)^{4m}\,|S|$.
+\end{itemize}
+Both tools are theorems of Mathlib.
+
+Not formalized of Section~22.3: the choice of the basis of monomials with the bounds for
+the index and the discriminant, the count (22.5) of lattice points that the section draws
+from this estimate, the choice of the level $H$, and the two consequences for the long
+indices.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2), the estimate (25.6), and
-the construction of the box in Section~22.7. So the formal target
+to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2 and item~6 one estimate of
+Section~22.3), the estimate (25.6), and the construction of the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
 moved.
 
@@ -1148,14 +1227,15 @@ Section~18.2 and the covolume of an ideal from Section~22.7. Of Proposition~22.1
 that decides the proportion is done (item~1 above), in the form of Lemma~\ref{lem:pairs}
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
 draw their proportion from it. Section~22.2 is done as well (items 4 and~5), apart from one
-count and with the incidence bound as a hypothesis. What is left of that proposition is
-Sections 22.3 to~22.5 and Section~22.7.
+count and on the theorem of Guth and Katz, which has a formal proof outside the project. Of
+Section~22.3 the additive estimate is done (item~6). What is left of that proposition is the
+rest of Section~22.3, Sections 22.4 and~22.5, and Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 5 passages of
+assistant. So far a proof assistant has checked the 6 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

@@ -1,0 +1,6 @@
+leanchecker -v GuthKatzBridge.Statement
+replaying GuthKatzBridge.Statement
+exit 0
+leanchecker -v GuthKatzBridge.Bridge
+replaying GuthKatzBridge.Bridge
+exit 0
