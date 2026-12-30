@@ -10,7 +10,7 @@
 % Links into the repository of code and data. \reporef is the git ref they point to: main while
 % drafting; set it to the tag of a posted version when that version is posted.
 \newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
-\newcommand{\reporef}{main}
+\newcommand{\reporef}{g8-v1}
 \newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gurl}[1]{\begingroup\edef\x{\repo/#1}\expandafter\url\expandafter{\x}\endgroup}
@@ -32,17 +32,19 @@
 \title{The largest planar eight-distance set}
 \author{Alon Amit}
 \author{Claude (Anthropic)}
-\date{25 December 2026}
+\date{30 December 2026}
 
 \begin{document}
 
 \begin{abstract}
 We prove that a set of points in the plane with at most $8$ distinct distances has at most $19$ points, and
-that the only such set with $19$ points, up to similarity, is the hexagon of side $2$ in the triangular lattice. The
+that the only such set with $19$ points, up to similarity, is the hexagon of side $2$ in the triangular lattice. This confirms for $k=8$ the conjecture of Erdős and Fishburn that
+the maximum $k$-distance sets are pieces of the triangular lattice. The
 proof is computer-assisted. Points that meet all pairs at the largest distance can be removed so that at least $12$ points with
 at most $7$ distances remain. We determine all $972$ sets of that kind and extend each of them in exact arithmetic. One
 diameter graph, the $15$-cycle, needs a separate argument, which is elementary. The same method gives the
-$5$ sets of $18$ points with $8$ distances.
+$5$ sets of $18$ points with $8$ distances. The proof and its programs were produced by an AI model (Claude) and reviewed by another (ChatGPT); the
+computations have not been checked by a human (Section~\ref{sec:uses}).
 \end{abstract}
 
 \maketitle
@@ -204,7 +206,7 @@ sides are, in cyclic order,
 and the rank of every pair is the smaller of the two sums of the ranks of the sides along the boundary arcs between its points. The program checks this too.
 
 It remains to show that such a set $Y$ is one of the two exceptional sets. Let $a,b,c,d$ be $4$ consecutive points separated by three sides of rank $1$. Then $|ab|=|cd|$ and $|ac|=|bd|$, so the
-reflection that exchanges $a$ and $d$ exchanges $b$ and $c$. Hence $a,b,c,d$ lie on a circle, and the arcs $ab$, $bc$, $cd$ of this circle have the same angle $\theta$. Two consecutive sides have ranks $1,1$ or $1,2$ or $2,1$. By the
+reflection that exchanges $a$ and $d$ exchanges $b$ and $c$, which are on the same side of the line $ad$. Hence $a,b,c,d$ lie on a circle, and the arcs $ab$, $bc$, $cd$ of this circle have the same angle $\theta$. Two consecutive sides have ranks $1,1$ or $1,2$ or $2,1$. By the
 rule for the ranks, their three end points have the same distances as $a,b,c$ or $a,b,d$ or $a,c,d$, respectively. So if two consecutive points of $Y$ are on the circle, separated by the arc $\theta$ or $2\theta$ according to
 the rank of their side, the next point is on the circle too, and its arc is again $\theta$ or $2\theta$ according to the rank. So $Y$ lies on the circle. The arcs add up to $2\pi$, which gives $14\theta=2\pi$ in the first case
 and $15\theta=2\pi$ in the second. The missing vertices of the regular polygon are two opposite ones, and the vertices of an equilateral triangle, respectively.

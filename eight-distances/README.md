@@ -5,6 +5,7 @@ eight distinct distances has at most 19 points, and the only one with 19, up to 
 triangular lattice. There are exactly five such sets with 18 points.
 
 - Paper: [`paper/eight-distances.pdf`](paper/eight-distances.pdf) (source `paper/eight-distances.tex`).
+- Posting on Hexagon: [`hexagon/`](hexagon) has the upload file, the text for the form and the steps (`INSTRUCTIONS.md`). The posted version cites the code at the tag `g8-v1`.
 - It extends the complete lists of 12-point and 11-point sets with at most seven distances in
   [`../seven-distances/twelve`](../seven-distances/twelve) and [`../seven-distances/eleven`](../seven-distances/eleven). Keep the two folders side by side.
 
