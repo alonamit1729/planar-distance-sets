@@ -1,0 +1,18 @@
+replay_rich_motions : ∃ C,
+  0 ≤ C ∧
+    ∀ {Y : Type} [inst : Fintype Y] [inst_1 : DecidableEq Y] (z : Y → ℂ), Function.Injective z → RichMotionBound z C
+replay_distinct_distances : ∃ c,
+  0 < c ∧
+    ∀ (P : Finset ℂ),
+      2 ≤ #P → c * ↑(#P) / (1 + 2 * Real.log (↑(#P) / 2)) ≤ ↑(#(image (fun s => dist s.1 s.2) P.offDiag))
+'replay_rich_motions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'replay_segment_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'replay_distinct_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.Wall.equal_cap_two_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.point_richCellCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.comparison_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.graph_incidence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m46.955s
+user	0m12.681s
+sys	0m6.885s

@@ -1,0 +1,15 @@
+# Files of the ZIP that are copies of files of this repository, taken at the commit named below.
+# Format: <path in the ZIP><TAB><path in this repository>
+commit	3d97703143d8ab384afedef7d01e24ef65592784
+2-threshold/price-algebraicity.pdf	arithmetic-rigidity/paper/price-algebraicity.pdf
+4-to-read/equilateral/equilateral.pdf	displacements/equilateral/equilateral.pdf
+4-to-read/equilateral/equilateral.tex	displacements/equilateral/equilateral.tex
+4-to-read/equilateral/table_sets.log	displacements/equilateral/table_sets.log
+4-to-read/equilateral/table_sets.py	displacements/equilateral/table_sets.py
+4-to-read/equilateral/triangles.log	displacements/equilateral/triangles.log
+4-to-read/equilateral/triangles.py	displacements/equilateral/triangles.py
+4-to-read/references/arithmetic-rigidity.pdf	arithmetic-rigidity/v3/paper/arithmetic-rigidity.pdf
+4-to-read/references/norms-in-number-fields.pdf	norms-in-number-fields/paper/norms-in-number-fields.pdf
+4-to-read/references/three-generators.pdf	displacements/three-generators/three-generators.pdf
+4-to-read/stability/shortest-distances.pdf	shortest-distances/shortest-distances.pdf
+4-to-read/stability/shortest-distances.tex	shortest-distances/shortest-distances.tex
