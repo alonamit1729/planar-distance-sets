@@ -57,8 +57,8 @@ Used by B: (2.1), (2.2) through its proof, (2.6) to (2.9), Lemma 2.1, (2.11).
 - (5.1), (5.2), lines 1775 to 1804: standard (Ruzsa triangle and covering, Petridis's proof
   of Plünnecke–Ruzsa); re-derived.
 - (5.3), lines 1806 to 1823: followed. Quoted: Sanders, Theorem 1.1 (Bogolyubov–Ruzsa),
-  with dimension `O(log^6 K)` and size loss `exp(-O(log^6 K log log K))`; this is the form
-  I remember, **not compared with the printed paper here**. The cover `U ⊆ A + 2B` and the
+  with dimension `O(log^6 K)` and size loss `exp(-O(log^6 K log log K))`; compared with
+  the source, see "Quoted outside theorems" below. The cover `U ⊆ A + 2B` and the
   bounds on `|B|`, `|A|` then follow from (5.1), (5.2): re-derived.
 - (5.4), (5.5) and the singleton bounds, lines 1827 to 1858: re-derived.
 - (5.6), lines 1862 to 1912: re-derived. The count of possible sums `b T^{3/2} / m`, the
@@ -162,8 +162,9 @@ Verdict: re-derived, every step. One cosmetic constant (below). No error, no gap
   `|P| >= n/W^5`); Wolff's circular means with exponent `s/2 - 0.001`; Riesz energy;
   `sup_v A(v) v^{2-s} < infinity` needs `3s/2 > 2`, that is `s > 4/3`; Plancherel in the
   translation. The bump gives the inner integral `>> M_xi R^2 / n^2`.
-  Quoted: Wolff 1999 in the form of Yu, Theorem 3.1 (compared with memory only:
-  `beta(alpha) = alpha/2` for `1 <= alpha <= 2` in the plane, with an epsilon loss).
+  Quoted: Wolff 1999 in the form of Yu, Theorem 3.1 (`beta(alpha) = alpha/2` for
+  `1 <= alpha <= 2` in the plane, with an epsilon loss); compared with the source, see
+  "Quoted outside theorems" below.
 - 10.4, intermediate multiplicities `R <= k_g <= n / R^{0.48}` cost `O(n^3)`: the lower
   bound `M_xi >> n^2 L^{-20} min(k_g / N^2, 1/N)` in both cases; the five terms come from
   the point-line bound with plane cap `n`; they are `R^{-0.04}`, `R^{-0.053}`, `1/R`,
@@ -297,7 +298,7 @@ gap. Two remarks on wording, neither affects the proof.
   every coordinate determine the map), diagonal choice of the number of steps, a step with
   ratio `P^{o(1)}`, then Tao's theorem with `A = S_j^{-1} = S_j`. The energy hypothesis
   follows from the selected pairs by Cauchy–Schwarz.
-  Quoted: Tao, Theorem 5.4 (to compare with the source).
+  Quoted: Tao, Theorem 5.4 (compared with the source, see below).
 - 14.3: commutator translation `(u-1)d - (v-1)c`; (14.6); the growth step
   `(|A|^{-2} + |E_i|^{-1})^{-1}`; no ring homomorphism between fields of different
   characteristics, so an expression vanishes at `j` and not at `i`; `|D_i| <= p_i P^{o(1)}`
@@ -320,12 +321,12 @@ and Lemma 14.1. No error, no gap. Constants here: `C = 10^7`, `B = 10^8`.
   (15.5) from the point-line bound with plane cap `n`.
 - 15.2, test 1: at most `2 r S^{40000}` reduced maps. The two side conditions of the
   quoted theorem hold (`r N <= p^2`, `r^3 <= N^3`) because `r <= 2 p S^{1000 - C}`.
-  Quoted: Stevens and de Zeeuw, Theorem 4 (to compare with the source).
+  Quoted: Stevens and de Zeeuw, Theorem 4 (compared with the source, see below).
 - Test 3: the reduced maps preserve the form `XY` on differences; two distinct endpoints
   at the same nonzero distance from an apex have nonisotropic difference;
   `O(r^{10/3})` comparisons of equal nonzero distance; each map uses
   `>= r^2 S^{-16000} / 2` ordered pairs. Quoted: Murphy, Petridis, Pham, Rudnev and
-  Stevens, Theorem 4, last assertion (to compare with the source), for sets of size
+  Stevens, Theorem 4, last assertion (compared with the source, see below), for sets of size
   `< p^{4/3}`.
 - Test 2: the argument along sequences `A -> infinity`, `S -> infinity` is a correct use
   of Lemma 14.1 (the negation of the claim yields such a sequence). Checked the
@@ -588,7 +589,9 @@ points (see "The strong forms" below).
 Parameters: `a = delta/100`, `R = L^a`, `eta = a/10^5`, `X = L^{1-eta}`,
 `rho < eta/10^4`, `H_* = exp(2 L^rho)`, so `L^rho <= R^{10^{-9}}`.
 
-- Opening: (21.1) gives (22.1); `d <= 200 W^2`; `K` nonreal; `log M_1 >= L^{1-2 rho}`.
+- Opening: (21.1) gives (22.1); `d <= 200 W^2`; `log M_1 >= L^{1-2 rho}`. `K` is nonreal
+  because a collinear set has at least `n - 1` distances (**D enters**:
+  `n - 1 > C* n / sqrt L`, true for every fixed `C*` and large `n`).
 - 25.1: `log D_K <= H_*^2` (monomial basis of degree `< d`, Hadamard); `|S_0| <= H_*^3`;
   outside `S_0` the `d` reduced embeddings are distinct, exhaust the homomorphisms to
   the algebraic closure of `F_p`, and are separated by the wide ratios. Displacement
@@ -672,8 +675,74 @@ Theorems D and E of our paper use Goel's Theorem 6.1 at `C = 1` only
 (`theoremD_of_inputs` calls it with `max 1 c`, `c < c_sq < 1`).
 
 **The 0.9 is not forced.** In 25.6 the cut at `10 eta W` hits can be replaced by
-`A eta W` for any fixed `A` with `2^{A eta W} <= R^{0.04}`, that is
-`A <= 0.04 * 10^5 / log 2 = 5770`. Nothing else in the proof uses the number 10. The
-retention becomes `1 - 1/A - o(1)`; with a smaller `eta` it is `1 - epsilon` for every
-`epsilon > 0`. This changes one constant of the manuscript; it is my observation, not a
-statement of the manuscript.
+`A eta W` for any fixed `A` with `2^{A eta W} <= R^{0.04}`. Since `W = log L`,
+`2^{A eta W} = L^{A eta log 2}` and `R^{0.04} = L^{0.04 a}`, so with `eta = a / 10^5` the
+condition is `A <= 0.04 * 10^5 / log 2 = 5770.7`. The number 10 occurs in the proof in
+two places only (lines 7442 and 7451): the cut, and the count of colors
+`D(P) 2^{10 eta W} <= D(P) R^{0.04}`. By (25.6) and Markov's inequality the passing
+segments with more than `A eta W` hits number at most `(1/A + o(1)) omega n^2`, so the
+retention becomes `1 - 1/A - o(1)`: at least `0.9998` with the parameters of the
+manuscript and `A = 5770`.
+
+For retention `1 - epsilon` with arbitrary `epsilon > 0`, take `A = 2/epsilon` and a
+smaller `eta`, namely `eta = min(a / 10^5, 0.04 a / (A log 2))`. I went through every use
+of `eta` in Section 25 (lines 7114 to 7117, 7386, 7429, 7442, 7451, and the uses through
+`X = L^{1 - eta}` and `rho < eta / 10^4`): each needs only that `eta` is a fixed positive
+number at most `a / 10^5`. In detail: `L^rho <= R^{10^{-9}}` holds for every
+`rho < eta / 10^4`; `omega sqrt L >> sqrt(R L / X) = sqrt(R) L^{eta/2} >= R^{1/2}`;
+`b X = o(L)` and `X W^5 = o(L)` for `b` near `W^3`; `log((log Y) / X) = eta W + o(1)`.
+
+This changes one constant of the manuscript (and, for `epsilon < 1/5770`, one
+parameter). It is my observation, not a statement of the manuscript. Second look on
+30 December 2026: confirmed. Our paper (`v3/paper/s3-boxes.tex`, Remark "Retention closer
+to one") says that the constant 10 cannot simply be enlarged; on this reading it can.
+
+## Quoted outside theorems, compared with their sources
+
+Sections 2, 5, 6, 8.5 to 8.6 and 9 to 25 quote 14 statements from outside. Each was
+compared with the text of its source (arXiv TeX sources unless stated). "Match" means that
+the statement in the source gives what the manuscript takes from it, with the same
+hypotheses. None of these theorems was re-proved here.
+
+| Line | Quoted as | Source read | Statement in the source | Result |
+|---|---|---|---|---|
+| 496 | Guth and Katz, Proposition 2.5 | arXiv 1011.4105v3 | `\|G_k(P)\| <~ N^3 k^{-2}` for `2 <= k <= N`, `G_k` the orientation-preserving rigid motions `g` with `\|P ∩ gP\| >= k` | match |
+| 512 | Elekes and Sharir, in the form of Guth and Katz, Section 2 | arXiv 1011.4105v3, Proposition 2.7 and its parametrization | the motions taking `p` to `q` form the line through `((p+q)/2, 0)` with direction `((q_y - p_y)/2, (p_x - q_x)/2, 1)`, coordinates (fixed point, `cot(theta/2)`) | match up to the sign of the last coordinate (the orientation of the angle); the manuscript's formula was also checked directly |
+| 528 | Sharir and Solomon, Theorem 1 | arXiv 1501.02544 | `m` points, `n` lines in `R^3`, at most `s` lines in a plane: `I = O(m^{1/2} n^{3/4} + m^{2/3} n^{1/3} s^{1/3} + m + n)` (there attributed to Guth and Katz) | match; the manuscript also derives the form it uses, in its Section 2.6 |
+| 712 | Zahl, Corollary 1.3 | arXiv 1203.4600v3 | `m` points and `n` complex lines in `C^2`: `O(m^{2/3} n^{2/3} + m + n)` incidences | match |
+| 742 | Szemerédi and Trotter | as stated by Guth and Katz, Theorem 1.4 | `L` lines in the plane: at most `C (L^2 k^{-3} + L k^{-1})` points on at least `k` lines | match (the 1983 paper itself was not consulted) |
+| 751, 3089 | Guth, Theorem 0.3 | arXiv 1410.8871v2 | `k`-dimensional varieties in `R^n` of bounded complexity: for `D >= 1` a nonzero polynomial of degree at most `D` with every component of the complement meeting at most `C D^{k-n} \|Gamma\|` of them | match (lines in space: `O(M / D^2)`) |
+| 1819 | Sanders, Theorem 1.1 | arXiv 1011.0107v2 | `\|A + S\| <= K min(\|A\|, \|S\|)`: `(A - A) + (S - S)` contains a proper symmetric coset progression of dimension `O(log^6 2K)` and size `exp(-O(log^6 2K log 2 log 2K)) \|A + S\|` | match; in a torsion-free group a coset progression is a progression |
+| 3053 | Guth and Katz, Theorem 2.10 | arXiv 1011.4105v3 | `N^2` lines in `R^3`, at most `N` in a plane and `O(N)` in a regulus: `O(N^3)` points of intersection | match (the manuscript pads to `N^2` lines) |
+| 3393 | Wolff, in the form of Yu, Theorem 3.1 | arXiv 1810.00987 | circular means `S(mu, R) <= C R^{eps - gamma_s} I_s(mu)`, `gamma_s = (n + 2s - 2)/4` on `[n/2, (n+2)/2]`; in the plane `gamma_s = s/2` on `[1, 2]` | match with `s = 1.34`. Yu's statement leaves the normalisation of the support implicit; the manuscript scales the support into the unit disk first. Wolff's paper itself was not consulted |
+| 4576 | Tao, Theorem 5.4 | arXiv math/0601431v3 | equivalence, with polynomial losses, of large multiplicative energy and large intersections with translates of a `K^{O(1)}`-approximate group | match, applied to `A = S_j^{-1}`, `B = S_j` with `S_j` symmetric |
+| 4928 | Stevens and de Zeeuw, Theorem 4 | arXiv 1609.06284v4 | `A x B` in `F^2`, `\|A\| = a <= \|B\| = b`, `n` lines, `a b^2 <= n^3`, `a n << p^2`: `I << a^{3/4} b^{1/2} n^{3/4} + n` | match; both side conditions hold in test 1 |
+| 4942 | Murphy, Petridis, Pham, Rudnev and Stevens, Theorem 4, last assertion | arXiv 2003.00510v2 | `A` in `F^2`, `\|A\| < p^{4/3}`: `O(\|A\|^{7/3})` nondegenerate isosceles triangles | match; the manuscript checks nonisotropy and adds the diagonal |
+| 6749 | Kadiri, Section 2.1.2 | arXiv 1106.1868 | `-Re zeta_K'/zeta_K(s) = -sum_rho Re 1/(s - rho) + (1/2) log d_K + Re 1/s + Re 1/(s-1) + Re gamma_K'/gamma_K(s)`, `gamma_K(s) = 2^{r_2} (pi^{n_K} 2^{2 r_2})^{-s/2} Gamma(s/2)^{r_1} Gamma(s)^{r_2}` | match (this is formula (8.3) of Lagarias and Odlyzko) |
+| 6774 | Sutherland, Theorem 12.19 and Proposition 12.27 | not reachable from this network | tower formula `D_K = D_F^2 N_F(d_{K/F})` for `[K : F] = 2`; a prime of `F` ramifies in `K` exactly when it divides `d_{K/F}` | both facts checked against Lang, *Algebraic Number Theory*, 2nd ed., Chapter III: Proposition 5 with the rule after it (differents multiply in towers), Proposition 8 (a prime divides the different exactly when it is ramified) and Proposition 14 (the discriminant is the norm of the different) |
+
+Line 5931 cites Dèbes and Walkowiak for comparison only; nothing is taken from it, and
+it was not read (the host is not reachable from this network).
+
+Used without a citation, and proved or standard: the Ruzsa triangle and covering
+inequalities and Plünnecke's inequality (Section 5), the Balog–Szemerédi–Gowers argument
+(Section 10.8, carried out in the text), Minkowski's convex body theorem (Section 23),
+Hadamard's inequality, the Bonferroni inequalities, Gauss's lemma, the Chinese remainder
+theorem, and `pi(u) << u / log u`.
+
+## The uses of D compared with Goel's list
+
+Goel's paper (Hexagon 2612.04101v2) has an appendix "Uses of the distance hypothesis in
+Price's proof" with a table for Sections 1 to 25. I compared it with the "D enters"
+entries of this log after the log was complete. For the sections that Assertion B uses,
+the two lists name the same places and the same estimates: Section 2.2 and Lemma 2.1,
+(5.6) to (5.7), Sections 6.1 to 6.2 and 6.4, Section 10 (line cap, initial scales,
+exclusions, reference choice), the rectangle bound of Section 11.1 and the stopping test
+(`n^3 L^{0.46}` against `n^3 L^{0.40}`, `n^3 L^{0.42}` against `n^3 L^{0.10}`),
+Proposition 18.1 (`rho^2 sqrt L << C W`), Proposition 21.1
+(`(B_0/n^2)^2 << C (1 + L^{3 tau}) L^{-1/2}`), Section 22.6
+(`M / (omega n^2) << sqrt C R^{-0.075}`), and Section 25 (noncollinearity, marked
+segments, colors). Every row of Goel's table for these sections is in this log, and
+every "D enters" of this log falls under a row of his table (this log is finer inside
+Section 10). Goel's rows for Sections 7 and 8, and for (2.4) and (2.5), concern
+Assertion A.
