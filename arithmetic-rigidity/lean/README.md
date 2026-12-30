@@ -35,6 +35,13 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   Remark 6.2 uses (`GoelInputB`), by his machine-checked `thm_4_10_of_props`,
   `thm_5_2_field_of_thmA1` and `rem_6_2`; with the dictionary between our definitions and his
   (`fewDistances_iff_distBound`, `mem_intBox_iff_boxPt`, `CField.ofGoel`).
+- `PriceB.lean` (30 December 2026): the statement `PriceB c` that a formal proof of Price's Assertion B
+  should target (every fixed constant in the bound on distances, every proportion below `c`), as read
+  from the proof in [`../assertion-b/`](../assertion-b). `PriceB` is a definition; nothing of the proof
+  of Assertion B is formalized. Proved from it: `priceP2_of_priceB` (`PriceB (9/10)` gives (P2) of the
+  Price hypothesis for every `δ₀ > 0`) and `prop39_of_priceB` ((P1) and `PriceB c`, `c > 1/5`, give
+  Goel's `Prop39 1 δ` for every `δ > 0`), with `priceBoxIn_of_admitsBoxWithField` (our boxes are Goel's
+  `PriceBoxIn`).
 
 - `GoelEveryPoint.lean`, `goel_input_52`: Goel's Theorem 5.2 (every point of `P` lies in `K`, with
   denominator times height at most `J √(log 2n)`), proved in full; and the reduction of the projection

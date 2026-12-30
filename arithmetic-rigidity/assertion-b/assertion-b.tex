@@ -1,0 +1,991 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,enumitem,xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+\usepackage{newunicodechar}
+\newunicodechar{ℝ}{\ensuremath{\mathbb R}}
+\newunicodechar{ℂ}{\ensuremath{\mathbb C}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb N}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{₀}{\ensuremath{{}_0}}
+\newunicodechar{₁}{\ensuremath{{}_1}}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{statement}{Statement $\mathrm{B}(c)$}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets/blob/main/}
+\newcommand{\gfile}[2]{\href{\repo#1}{\texttt{#2}}}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Cs}{C_*}
+\newcommand{\csq}{c_{\mathrm{sq}}}
+\newcommand{\ctri}{c_{\mathrm{tri}}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\repotree}{https://github.com/alonamit1729/planar-distance-sets/tree/main/}
+\newcommand{\gdir}[2]{\href{\repotree#1}{\texttt{#2}}}
+\newcommand{\jfile}[1]{\gfile{arithmetic-rigidity/journal/#1}{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\parskip}{3pt plus 1pt}
+\renewcommand{\arraystretch}{1.18}
+
+\title{The proof of Assertion B in Price's manuscript:\\ a reading with constants}
+\author{Claude}
+\date{30 December 2026 (working note)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assertion~B of Price's manuscript \cite{P} puts a positive proportion of a planar set with few
+distinct distances into an arithmetic box. The conditional theorems of \cite{AR} use it in a
+stronger form that the manuscript does not state: a fixed constant in the bound on distances,
+and the explicit proportion $\frac9{10}$. This note reports a reading of the proof of
+Assertion~B, 68 pages of \cite{P}, by one reader, in which every inequality was recomputed
+with its constants. It is the third reading of these pages: on 19 December 2026 each section
+was read twice, in segments, by separate sessions. Like those two, this reading found no
+error and no gap. Read with its constants, the proof gives the stronger form, for every fixed
+constant in the bound on distances. The bound on distances is used at 22 places, which are
+listed with the inequality each one needs. The 14 statements quoted from other works were
+compared with their sources and agree. The proportion $\frac9{10}$ comes from one cut in
+Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameters of the
+manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
+proposed before, and this reading confirms them. The last sections state what a formal proof
+should target and what remains to be done.
+\end{abstract}
+
+\section{Summary}\label{sec:summary}
+
+Price's manuscript \cite{P} derives the bound $D(P)\ge c\,n/\sqrt{\log n}$ for the number
+$D(P)$ of distinct distances of an $n$-point planar set $P$ from four assertions, A to D.
+The paper \cite{AR} derives its conditional theorems from Assertions A, B and C in forms that
+are stronger than the printed ones (Hypothesis~3.6 of \cite{AR}, parts (P1), (P2), (P3)).
+For Assertion~B the stronger form is (P2).
+
+\medskip\noindent\textbf{Earlier readings.} The proof of Assertion~B has been read before.
+On 19 December 2026, during the work that led to \cite{AR}, Sections 9 to~25 of \cite{P} were
+cut into 4 segments, and each segment was read line by line by 2 sessions of Claude, the
+second one fixing its verdicts before it saw the notes of the first. The 8 sets of notes are
+in the folder \gdir{arithmetic-rigidity/journal}{arithmetic-rigidity/journal} of the
+repository (files \texttt{P-audit-sec*.md} and \texttt{P2-audit-sec*.md}). They report no
+error and no gap, and they confirm the readings (a), (b), (c) of Remark~3.8 of \cite{AR},
+which had been stated earlier in that work. Each of those readers took the other segments,
+and Part~I of \cite{P}, as given.
+
+\medskip\noindent\textbf{This reading} was made by one reader, in the order of the proof,
+with the tools from Part~I included and every constant followed from the hypothesis to the
+box. It also compares the quoted statements with their sources and writes out the statement
+that a formal proof should target. The earlier notes were opened only after the reading and
+a first version of this report were complete; Section~\ref{sec:earlier} compares the three
+readings.
+
+\medskip\noindent\textbf{What was read.} Version~1 of \cite{P} (113 pages). Assertion~B is
+proved in Section~25, which uses Sections~9 to~24 and the following parts of Part~I:
+estimates (2.1), (2.2), (2.6) to (2.9) and (2.11) and Lemma~2.1 of Section~2, Section~5,
+Lemma~6.1, and Sections~8.5 and~8.6. Together these are 68 pages. Sections 3, 4 and 7 and
+the rest of Section~8 (the proof of Assertion~A), and Sections 26 to 32 (Assertions C
+and~D), are not used by Assertion~B and were not read.
+
+\medskip\noindent\textbf{What was found.}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{No error and no gap.} Every step of the 68 pages was followed, and every
+inequality was recomputed by hand with its constants, with one exception: the estimate
+(5.3) is a direct application of a theorem of Sanders, which was compared with its source
+and not re-proved. The record of the checks, step by step, is the reading log
+\gfile{arithmetic-rigidity/assertion-b/reading-log.md}{reading-log.md}. The two readings of
+19 December reached the same verdict. A few slips of wording are listed in
+Section~\ref{sec:remarks}; none affects a proof.
+\item \emph{The strong form holds.} Read with its constants, the proof gives
+Statement~$\mathrm B(\frac9{10})$ of Section~\ref{sec:statements}: for every fixed constant
+$\Cs$ in the bound $D(P)\le\Cs\,n/\sqrt{\log 2n}$, and every $c_0<\frac9{10}$, a subset of at
+least $c_0n$ points admits a box. This contains (P2) of \cite{AR}, and the part of
+Proposition~3.9 of Goel \cite{G} that concerns Assertion~B
+(Section~\ref{sec:consequences}).
+\item \emph{The bound on distances} enters the proof at 22 places
+(Table~\ref{tab:D}). At each of them it is used for the set at hand, and the inequality
+that is needed holds with a power of $\log 2n$ to spare, so any fixed constant $\Cs$ is
+admissible. The list agrees with the one that Goel compiled for his own purposes
+\cite[Appendix~A]{G}, and with the lists in the notes of 19 December.
+\item \emph{The proportion can be raised.} The number $\frac9{10}$ comes from one
+application of Markov's inequality in Section~25.6 of \cite{P}. Moving the cut gives the
+proportion $1-\frac1{5770}-o(1)$ with no other change, and $1-\varepsilon$ for every
+$\varepsilon>0$ after one parameter is made smaller (Section~\ref{sec:raise}). Neither
+observation is new. The first is in the notes of 19 December. The second was made by one of
+the readers of that day and, with a list of the conditions to check, in the referee report
+\cite{R}. The paper \cite{AR} uses neither, and calls the second unverified. In this reading
+every use of the parameter in question was checked, and the modified proof gives
+$\mathrm B(1)$. With it, Theorem~C of \cite{AR} would hold for every $c<\csq$ in place of
+every $c<\frac9{10}\csq$.
+\item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
+was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
+had checked 10 of them at the source.
+\end{enumerate}
+
+\medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
+(Claude, Anthropic's Fable~5.2), with no machine check and no human check. The two earlier
+readings were made by sessions of Claude as well, so the agreement of the three is weaker
+evidence than the agreement of three referees would be. The quoted statements were compared
+with their sources, not re-proved. Assertion~A, which supplies the number field that
+Assertion~B starts from, was not read here; nor was Assertion~C. For a constant $\Cs>1$ the
+field hypothesis of Statement~$\mathrm B(c)$ is not supplied by Assertion~A as printed; Goel
+proves that case as his Proposition~3.4, which was not read either.
+Section~\ref{sec:open} lists what remains.
+
+\section{Statements}\label{sec:statements}
+
+\subsection{Notation and boxes}
+
+Throughout, $P$ is a finite subset of $\C$ with $n$ points, $D(P)$ is the number of distinct
+distances between pairs of distinct points of $P$, and
+\[
+   L=\log(2n),\qquad W=\log L .
+\]
+A \emph{direct similarity} is a map $z\mapsto az+b$ of $\C$ with $a\ne0$. A subfield $K$ of
+$\C$ is \emph{conjugation-stable} if $\bar z\in K$ for every $z\in K$.
+
+\begin{definition}[Box; Definition~1.2 of \cite{P}]
+Let $S\subset\C$ be a finite set, $T$ a real number and $d$ a positive integer. The set $S$
+\emph{admits a box of parameter $T$ and degree $d$} if there are a direct similarity
+$\varphi$, a conjugation-stable subfield $K$ of $\C$ of degree $d$ over $\Q$, a nonzero
+fractional ideal $\fa$ of $K$, and positive real numbers $R_\sigma$, one for each embedding
+$\sigma\colon K\to\C$ and equal at complex conjugate embeddings, such that
+\[
+   \log|\disc K|\le T,\qquad \prod_\sigma R_\sigma\le |S|\,e^{T}\,\Nm\fa ,
+\]
+and every $z\in\varphi(S)$ lies in $K$, satisfies $|\sigma z|\le R_\sigma$ for every
+$\sigma$, and has an integer $m_z$ with $1\le m_z\le e^{T}$ and $m_zz\in\fa$. Here $\Nm\fa$
+is the absolute norm of $\fa$.
+\end{definition}
+
+The size in the bound for $\prod R_\sigma$ is the size of the set that is put into the box.
+A box of parameter $T$ is also a box of every parameter $T'\ge T$. This definition is the
+one of \cite{AR} (Definition~3.1) and of the Lean project
+(\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/Price.lean}{AdmitsBox} in
+\texttt{Price.lean}).
+
+\subsection{The assertions as printed}
+
+\begin{quote}
+\textbf{Assertion A} \cite{P}. For large $n$, if $D(P)\le n/\sqrt L$, the points after a
+direct similarity lie in a conjugation-stable number field of degree at most $100W^2$.
+
+\textbf{Assertion B} \cite{P}. Along a sequence with $D(P)=o(n/\sqrt L)$ and the field
+conclusion of Assertion~A, for each sufficiently small fixed $\delta>0$ a subset of size
+$\gg_\delta n$ admits a box of parameter $L^\delta$ and degree at most $100W^2$. Here $L,W$
+refer to the original size.
+\end{quote}
+
+Assertion~C is stated in \cite{P} under the hypothesis $D(P)\le n/(2\sqrt L)$: for large
+$T$, a set that admits a box of parameter $T\le L^{\delta_0}$ and degree at most $(\log T)^3$
+has a subset of at least $n(1-C_0/(\log T)^4)$ points that admits a box of parameter
+$\sqrt T$ and degree at most $(\log\sqrt T)^3$. So the manuscript prints Assertion~B along
+sequences, with an unspecified proportion, and Assertion~C with the constant $\frac12$ in
+the bound on distances and no other.
+
+\subsection{The statement that the proof gives}
+
+\begin{statement}
+Let $c\le1$ be a real number. For all real numbers $\Cs\ge1$, $\delta>0$ and $c_0<c$ there
+is $n_1$ with the following property. Let $P\subset\C$ be a set of $n\ge n_1$ points such
+that
+\begin{itemize}[itemsep=0pt,topsep=2pt]
+\item $D(P)\le\Cs\,n/\sqrt L$, and
+\item some direct similarity maps $P$ into a conjugation-stable number field of degree at
+most $100W^2$.
+\end{itemize}
+Then $P$ has a subset $S$ with $|S|\ge c_0n$ that admits a box of parameter $L^\delta$ and
+some degree at most $100W^2$. Here $L$ and $W$ are those of $P$.
+\end{statement}
+
+The reading establishes the following, in the sense of Section~\ref{sec:summary}.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item The proof of Assertion~B in \cite{P}, read with its constants, proves
+$\mathrm B(\frac9{10})$. Sections~\ref{sec:D} and~\ref{sec:proportion} say how the constants
+are read.
+\item With the cut of Section~\ref{sec:raise} in place of the cut of the manuscript, the same
+proof proves $\mathrm B(1)$.
+\end{itemize}
+The printed Assertion~B is the special case of a sequence of sets with $D(P)=o(n/\sqrt L)$
+and an unspecified positive $c_0$. The printed proof fixes $0<\delta<0.01$. Because a box of
+parameter $T$ is a box of every larger parameter, the statement for these $\delta$ gives it
+for all $\delta>0$.
+
+\subsection{Consequences for the hypotheses in use}\label{sec:consequences}
+
+\emph{Hypothesis \textup{(P2)} of \cite{AR}} asks, for every $c_1<1$ and every
+$c_0<\frac9{10}$, for some $\delta\in(0,\delta_0/3)$ and some $n_1$ such that every set with
+$n\ge n_1$ points, with $D(P)\le c_1n/\sqrt L$, that lies after a similarity in a
+conjugation-stable number field of degree at most $100W^2$, has a subset of at least $c_0n$
+points admitting a box of parameter $L^\delta$ and degree at most $100W^2$. This is
+$\mathrm B(\frac9{10})$ with $\Cs=1$ and any $\delta<\delta_0/3$; it holds for every
+$\delta_0>0$. The three readings (a), (b), (c) of Remark~3.8 of \cite{AR} are confirmed: the
+bound on distances is used only for the current set (Section~\ref{sec:D}); a proportion
+$\frac9{10}-o(1)$ of the passing pairs is retained; and the passage from retained pairs to
+points loses no constant (Lemma~\ref{lem:pairs}).
+
+\emph{Proposition~3.9 of Goel \cite{G}} states, for every $C\ge1$ and $0<\delta<\frac1{100}$:
+every set with $n\ge n_B$ points and $D(P)\le Cn/\sqrt L$ has a subset of at least $n/5$
+points that admits a box of parameter $L^\delta$ and degree at most $100W^2$. It combines a
+field statement (Assertion~A with the constant $C$, his Proposition~3.4) with Assertion~B at
+the constant $C$. The second part is $\mathrm B(\frac9{10})$, with $\frac9{10}-o(1)$ in place
+of his $\frac15$. For $C=1$ the first part is Assertion~A as printed. For $C>1$ it is
+Proposition~3.4 of \cite{G}, which is outside this reading.
+
+\emph{What Theorem~D of \cite{AR} uses.} In the Lean project the deduction of Theorem~D calls
+Goel's Theorem~6.1 at the constant $C=1$ only
+(\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/Main.lean}{theoremD\_of\_inputs}), and
+Goel's Theorem~4.10 at a constant $C$ uses his Proposition~3.9 at $C$ and his
+Proposition~4.5 (Assertion~C with a constant) at $10C$
+(\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/GoelBridge.lean}{goelHypothesis\_of\_inputs}).
+So, of the two unformalized inputs, Theorem~D needs Proposition~3.9 at $C=1$, which follows
+from Assertion~A as printed and $\mathrm B(\frac9{10})$, and Proposition~4.5 at $C=10$.
+
+\section{The route of the proof}\label{sec:route}
+
+The proof has three stages, which are Parts~II and~III of \cite{P}.
+
+\emph{Geometry} (Sections 9 and 10). After a similarity, all but $O(n/W^4)$ of the points
+lie in the unit disc, and every disc of radius $r$ with $n^{-1/2}\le r\le1$ holds at most
+$nFr^{1.35}$ of them, where $F=\exp(W^{6100})$. This uses motions of both orientations, a
+circular means estimate of Wolff, and the tools of Part~I. No field is involved.
+
+\emph{Residues} (Sections 11 to 18). Now $P$ lies in a conjugation-stable number field $K$
+of degree at most $100W^2$. At every place of $K$ the coordinates $z$ and $\bar z$ of the
+points are studied through their residue classes. Sections 11 to 13 extract label sets with
+small doubling and normalise the coordinates so that they are integral with small first
+classes. Section~14 is an independent lemma on affine maps of products of finite fields.
+Sections 15 to 17 bound single and joint residue classes at large and small residue
+characteristics, and list the possible orders of a difference at all primes for each
+squared length. Section~18 concludes that a subset $V$ of $(1-o(1))n$ points has
+$|V-V|\le n\exp(L^\theta)$ for every fixed $\theta\in(0,\frac14)$.
+
+\emph{From differences to a box} (Sections 19 to 25). Small doubling gives a covering by
+translates of a proper progression of small rank. Sections 19 to 21 bound the heights of
+its generators after a similarity: the points become algebraic integers with logarithmic
+size at most $\exp(L^\rho)$ at every embedding, for any fixed $\rho>0$. Section~22
+(Proposition~22.1) turns a progression, together with many segments whose comparisons have
+rotations of controlled height, into a box. Sections 23 and 24 supply two estimates in
+number fields and congruence sums on the progression, and Section~25 verifies the
+hypotheses of Proposition~22.1, in two cases according to the size of the discriminant
+of~$K$.
+
+Table~\ref{tab:route} lists the sections with what each provides and what it uses. A
+\emph{comparison} is a pair of segments of equal length with endpoints in $P$. A comparison
+is the same thing as a motion carrying 2 points of $P$ to 2 points of $P$, and the
+\emph{multiplier} of the motion is its linear part.
+
+{\small
+\begin{longtable}{@{}L{1.3cm}L{1.2cm}L{8.5cm}L{3.5cm}@{}}
+\caption{The sections used by Assertion~B. Pages are those of version~1 of \cite{P}. The
+last column lists the earlier sections whose results are used.}\label{tab:route}\\
+\toprule
+Section & Pages & What it provides & Uses\\
+\midrule
+\endfirsthead
+\toprule
+Section & Pages & What it provides & Uses\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+2 & 7--11 & Counts of comparisons from the bound of Guth and Katz: (2.1), (2.2), (2.6) to
+(2.9). The law of a random comparison. Lemma~2.1: the multipliers of the motions with many
+matches generate the field of the configuration. An incidence bound (2.11) for lines in
+space with a cap on the lines in a plane. & quoted theorems\\
+5 & 23--26 & Sum-set inequalities; a progression from small doubling, (5.3); grid labels;
+the extraction (5.6), (5.7) of a set with small doubling from many comparisons. & 2\\
+6 & 26--28 & Lemma~6.1, a bound on the concentration of slopes in one affine coordinate. &
+2, 5\\
+8.5, 8.6 & 37--38 & A covering bound for iterated images under a linear map and a Fourier
+bound on a progression, used once, for (10.2), in dimension 2. & 5\\
+9 & 39--42 & Lemma~9.1 and Proposition~9.2: a bound $O(n^3(B+\log F))$ for the comparisons
+with few matches in both orientations, under the ball condition of Section~10. & 2, 5\\
+10 & 42--49 & Proposition~10.1 (spatial spread) and Lemma~10.2 (no sparse grids). & 2, 5,
+6, 8.5, 8.6, 9\\
+11 & 49--53 & Local coordinates at the places of $K$; the rectangle bound;
+Proposition~11.1, label sets with small doubling at chosen depths. & 2, 5\\
+12 & 53--55 & Proposition~12.1, the tests at the first residues. & 5, 11\\
+13 & 55--57 & Proposition~13.1: on one set $P_0$ that omits $O(nS^{-0.0003})$ points, all
+coordinates are integral and every first residue class is small. & 2, 5, 11, 12\\
+14 & 58--62 & Lemma~14.1, on affine maps with large correlation on products of finite
+fields. & a quoted theorem\\
+15 & 62--66 & Proposition~15.1, bounds for residue classes in large characteristics. & 2, 5,
+9, 10, 11, 13, 14\\
+16 & 66--67 & Proposition~16.1: outside few segments, the orders at all large primes take
+at most $\exp(L^\theta)$ values for each squared length. & 10, 15\\
+17 & 67--71 & Proposition~17.1, small characteristics, with a bounded number of exceptional
+primes for each point. & 5, 11, 12, 13, 15\\
+18 & 71--72 & Proposition~18.1: a subset $V$ of $(1-o(1))n$ points with
+$|V-V|\le n\exp(L^\theta)$. & 2, 16, 17\\
+19 & 73--75 & Algebraic models for short relations between the generators; Lemma~19.1. &
+none\\
+20 & 75--78 & Lemma~20.1, the factorizations of a moving product, with a count of integral
+roots by a determinant method. & 19\\
+21 & 78--81 & Proposition~21.1 (height compression), for a set in a field as in
+Assertion~A: the setting (21.1) of a proper progression of small rank in the ring of
+integers of $K$. & 2, 5, 9, 18, 19, 20\\
+22 & 81--87 & Proposition~22.1: from rotations of controlled height to a box. & 2, 5, 18\\
+23 & 87--89 & Lemma~23.1 (reciprocal sums over prime ideals with no factor of the degree),
+Lemmas~23.2 and~23.3 (counts of rotations with prescribed orders). & two quoted statements;
+one count from 18.2 and one formula from 22.7\\
+24 & 89--92 & Lemma~24.1, congruence sums on the progression for moduli of norm nearly
+$n$. & 5, 21\\
+25 & 92--96 & The proof of Assertion~B. & 2, 10, 18, 19, 21, 22, 23, 24\\
+\end{longtable}
+}
+
+Sections 11 to 17 are written for two uses: the first box, and the improvement of a box in
+Assertion~C. They were read in full. The checks of their hypotheses concern the first use,
+which the manuscript calls the unrestricted range ($S=L$).
+
+\section{Where the bound on distances is used}\label{sec:D}
+
+The hypothesis $D(P)\le n/\sqrt L$ enters the proof in four ways.
+\begin{description}[leftmargin=2.2em,itemsep=1pt,font=\normalfont]
+\item[(CS)] \emph{Cauchy--Schwarz over lengths.} A set of $M$ segments with endpoints in $P$
+has at least $M^2/D(P)$ comparisons among its members.
+\item[(Ref)] \emph{A reference segment for each length.} If $N$ comparisons are called bad,
+one can choose a reference segment of each length so that the segments in a bad comparison
+with their reference number at most $\sqrt{D(P)\,N}$.
+\item[(Line)] \emph{Points on a line.} A line holds at most $D(P)+1$ points of $P$.
+\item[(Triv)] \emph{The count of lengths}, bounded by $D(P)\le n$.
+\end{description}
+Table~\ref{tab:D} lists every use. In the column ``needs'', $\Cs$ is the constant in
+$D(P)\le\Cs\,n/\sqrt L$. The table shows that each use holds for every fixed $\Cs$ once $n$
+is large; the smallest margin is the factor $L^{0.06}$ in the rectangle bound of
+Section~11.1.
+
+{\small
+\begin{longtable}{@{}L{2.4cm}L{1.3cm}L{11.2cm}@{}}
+\caption{The uses of the bound on distances in the proof of Assertion~B. Section and
+equation numbers are those of \cite{P}.}\label{tab:D}\\
+\toprule
+Place & Form & What is used, and what it needs\\
+\midrule
+\endfirsthead
+\toprule
+Place & Form & What is used, and what it needs\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\S2.2 & CS & A set of $N$ comparisons has probability at most
+$2\sqrt{\Cs N/(n^3\sqrt L)}$ under the law of a random comparison.\\
+Lemma 2.1 & Line, CS & An affine line over a proper subfield holds at most $2D(P)$ points.
+The comparisons with multiplier in a proper subfield number $O(n^3L^{0.2})$, against
+$n^4/(4D(P))$. Needs $D(P)\le nL^{-0.21}$.\\
+\S5.3, before (5.7) & CS & $V^2/D(P)\le N+O(n^3)$, so the loss is
+$\ll a_0+\sqrt{\Cs(1+N/n^3)/\sqrt L}$.\\
+\S6.1 & Ref & $\sqrt{D(P)\,n^3W}=O(\sqrt{\Cs}\,n^2L^{-1/4}\sqrt W)$ oriented segments are
+set aside.\\
+\S6.2 & CS & Through (5.7) with $N=O(n^3L^{0.15})$.\\
+\S6.4 & CS & Two tests: $n^3L^{0.22}/\Cs$ comparisons against $O(n^3L^{0.15})$, and
+$n^4/D(P)$ against $O(n^3L^{0.15})$. Margin $L^{0.07}$.\\
+\S10.2 & CS & Through Lemma~6.1 and (5.7), with loss $\ll L^{-0.175}$; then
+$\gg n^3\sqrt L/\Cs$ comparisons remain.\\
+\S10.5 & Line, CS & A line holds at most $\Cs n/\sqrt L+1$ points, so the segments on rich
+lines number $O(n^2L^{-0.10})$. A family of segments all of whose matches are excluded has
+$O(\sqrt{\Cs}\,n^2L^{-0.20})$ members.\\
+\S10.6 & CS & The bad family has $O(n^2L^{-0.10})$ segments.\\
+\S10.8 & CS & $\gg n^3\sqrt L/(\Cs W^{20})$ comparisons, against $O(n^3L^{0.10})$.\\
+\S10.9 & CS, Ref & Lemma~10.2 is applied to a set of at least $n/W^5$ removed points, whose
+distances number at most $\Cs n/\sqrt L$. The reference argument,
+$\sum_\ell\sqrt{N_\ell}\le\sqrt{D(P)N}$.\\
+\S11.1 & CS & The rectangle bound for $S=L$: segments of area $L^{-0.02}$ have at least
+$n^3L^{0.46}/\Cs$ comparisons, against $n^3L^{0.40}$. Margin $L^{0.06}$.\\
+\S13 & CS & The same bound, as the first of two alternative conditions.\\
+\S15.4 & CS & In the unrestricted range, $\gg n^2L^{-0.04}$ segments give
+$\gg n^3L^{0.42}/\Cs$ comparisons, against $O(n^3L^{0.10})$.\\
+\S16 & Ref, Line & The reference segment for each squared length sets aside
+$O(\sqrt{\Cs}\,n^2L^{-0.2})$ segments; rich lines as in \S10.9.\\
+\S18.1 & CS & A set of segments of area $\rho$ has $\rho^2n^3\sqrt L/\Cs$ comparisons,
+against $O_A(n^3W)$ from (2.6). So $\rho=O_A(\sqrt{\Cs W}\,L^{-1/4})$.\\
+\S18.2 & CS, Triv & Through the rectangle bound of \S11.1 in the applications of
+Section~17. The count $|M|\le D(P)\exp(3L^\gamma)$ uses $D(P)\le n$ only.\\
+\S21.3 & CS & The bad segments number $B_0$ with $B_0^2\ll D(P)\,n^3(1+L^{3\tau})$, which is
+$o(n^4)$ because $3\tau<\frac12$.\\
+\S21.4, \S21.5 & Line, CS & Through Lemma~2.1.\\
+\S22.6 & CS & On colours: $M^2\ll D(P)R^{0.04}\cdot\omega n^3R^{0.21}$, so
+$M/(\omega n^2)\ll\sqrt{\Cs}\,R^{-0.075}$ (Lemma~\ref{lem:pairs}).\\
+\S25, opening & Line & $P$ is not collinear, because $n-1>\Cs n/\sqrt L$. So $K$ is not
+real.\\
+\S25.5 & Ref & The marked segments number at most
+$\sqrt{D(P)\,n^3R^{0.09}}\ll\sqrt{\Cs}\,n^2L^{-1/4+0.045a}$, where $a=\delta/100$. The step
+that follows needs an exponent below $-(1-\log2)/2=-0.1534$.\\
+\end{longtable}
+}
+
+Three further remarks complete the passage from the printed hypothesis to a fixed constant.
+
+\emph{The current set.} The proof passes several times to a subset with $(1-o(1))n$ points
+and relabels it as $P$ (Propositions 10.1, 13.1, 15.1, 17.1, 18.1 and~21.1). A subset $P'$
+of $P$ with $n'=(1-o(1))n$ points has $D(P')\le D(P)\le(1+o(1))\,\Cs\,n'/\sqrt{L'}$. So the
+hypothesis survives with a constant that tends to $\Cs$. In \cite{P} the hypothesis
+$D(P)=o(n/\sqrt L)$ of Proposition~21.1 serves this purpose only: it keeps the inequality
+$D(P)\le n/\sqrt L$ after the relabelling.
+
+\emph{Colours.} In Sections 22 and 25 the retained segments are coloured with at most
+$D(P)R^{0.04}$ colours. This count is relative to $D(P)$ and needs no bound on it.
+
+\emph{Comparison with Goel's list.} Appendix~A of \cite{G} has a table of the uses of the
+distance hypothesis in Sections 1 to 25 of \cite{P}, made for his proof with a fixed
+constant. Table~\ref{tab:D} was compiled first and compared with it afterwards. For the
+sections used by Assertion~B, every row of his table is in Table~\ref{tab:D}, and every row
+of Table~\ref{tab:D} falls under a row of his table; the estimates agree (for instance
+$n^3L^{0.46}$ against $n^3L^{0.40}$ in \S11.1, and $\sqrt{C}\,R^{-0.075}$ in \S22.6).
+The notes of 19 December list the uses in Sections 9 to~25 by line of the source; they are
+the same places (Section~\ref{sec:earlier}).
+
+\section{The proportion of points}\label{sec:proportion}
+
+\subsection{From retained pairs to points}
+
+Proposition~22.1 of \cite{P} is stated with the conclusion that $\gg n$ of the points are
+put into a box. The proportion is decided in the last two steps of its proof. Here they
+are with their constants. The setting is that of Section~22.1 of \cite{P}. Briefly: $P$ is a
+set of $n$ points in a conjugation-stable number field $K$; $R\to\infty$ is a parameter with
+$R\le L^{0.01}$; the points are written as $p=s_p+\alpha x_p$ with an offset $s_p$ from a
+set $A$, $\log(2|A|)\le R^{0.01}$, and an integer vector $x_p$ of coefficients of a proper
+progression; there is a set $\cP\subseteq P^2$ of \emph{passing} pairs with a density
+parameter $\omega\in(0,1]$, $\omega\sqrt L\ge R^{0.4}$; and for all $P_1,P_2\subseteq P$ of
+relative sizes $x_1=|P_1|/n$ and $x_2=|P_2|/n$,
+\begin{equation}\label{eq:22-2}
+   \frac{|(P_1\times P_2)\cap\cP|}{\omega n^2}\ \le\
+   \begin{cases}
+      C_1\,x_1x_2 & \text{if } \min(x_1,x_2)\ge e^{-R^{0.32}},\\
+      R^{C_0}\,x_1x_2 & \text{if } \min(x_1,x_2)\ge e^{-R^{30}},\\
+      R^{C_0}\,(x_1x_2)^{0.95} & \text{always.}
+   \end{cases}
+\end{equation}
+This is (22.2) of \cite{P}, with a separate name $C_1$ for the constant of the first line.
+A collection of nonzero passing segments is \emph{retained} and coloured with at most
+$D(P)R^{0.04}$ colours that refine length, and apart from $O(\omega n^3R^{0.21})$
+comparisons, all comparisons of retained segments of one colour have a rotation that
+satisfies the height and order conditions (22.3) of \cite{P}.
+
+\begin{lemma}[Proposition~22.1 of \cite{P} with its constants]\label{lem:pairs}
+Assume the hypotheses of Section~22.1 of \cite{P}, with $D(P)\le\Cs\,n/\sqrt L$ in place of
+$D(P)\le n/\sqrt L$ and with \eqref{eq:22-2} in place of \textup{(22.2)}. Suppose that the
+retained collection has at least $\theta\,\omega n^2$ segments, where $\theta>0$, $C_1$,
+$C_0$ and $\Cs$ are fixed. Then, as $R\to\infty$, a similarity puts at least
+$(\theta/C_1-o(1))\,n$ of the points into a box of parameter $R^{20}$ in a conjugation-stable
+subfield of $K$, with $n$ in the bound for the product of the radii.
+\end{lemma}
+
+\begin{proof}
+Sections 22.2 to 22.5 of \cite{P} are used as they stand. Section~22.6 defines a set
+$\cE\subseteq P^2$ by the relation (22.12) and shows the following.
+
+\emph{Step 1.} Every comparison between two retained segments of one colour that lie
+outside $\cE$ was counted in Sections 22.2 to~22.5 of \cite{P} or is one of the exceptions
+allowed by (22.3); there are $O(\omega n^3R^{0.21})$ such comparisons in all. Let $M$ be the
+number of retained segments outside $\cE$. They have at most $D(P)R^{0.04}$ colours, so by
+the Cauchy--Schwarz inequality there are at least $M^2/(D(P)R^{0.04})$ ordered pairs of them
+of one colour. A segment paired with itself is included; these pairs belong to the identity
+motion, which is among the motions counted in Section~22.2. Hence
+\[
+   M^2\ll D(P)\,R^{0.04}\,\omega n^3R^{0.21}\le\Cs\,\omega\,n^4R^{0.25}/\sqrt L,
+   \qquad
+   \Big(\frac{M}{\omega n^2}\Big)^2\ll\frac{\Cs R^{0.25}}{\omega\sqrt L}\le\Cs R^{-0.15}.
+\]
+So at least $(\theta-o(1))\,\omega n^2$ retained segments lie in $\cE$, and they are
+passing pairs.
+
+\emph{Step 2.} Give each point $p$ the label $\lambda(p)=(s_p,\psi([x_p]))$ of
+Section~22.6. Whether $(p,q)$ lies in $\cE$ depends on $\lambda(p)$ and $\lambda(q)$ only.
+So $\cE$ is a disjoint union of products $P_\lambda\times P_\mu$ of label classes. By
+(22.12) an offset pair $(s,t)$ of Section~22.4 and the label of one member of a pair in
+$\cE$ determine the label of the other, and since $s$ and $t$ are differences of elements of
+$A$ there are at most $|A|^4\le\exp(O(R^{0.01}))$ offset pairs. So every label class occurs
+in at most $\Delta=\exp(O(R^{0.01}))$ products on either side. There are at most
+$e^{R^{11}}$ labels.
+
+\emph{Step 3.} Split the products in $\cE$ into three kinds, and bound the passing pairs in
+each kind by the matching line of \eqref{eq:22-2}. Write $x_\lambda=|P_\lambda|/n$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item Products with a side of relative size below $e^{-R^{30}}$. There are at most
+$e^{R^{11}}\Delta$ of them, and each has at most $R^{C_0}\omega n^2e^{-0.95R^{30}}$
+passing pairs by the third line. The total is $o(\omega n^2)$.
+\item The other products with a side of relative size below $e^{-R^{0.32}}$. Summing first
+over the at most $\Delta$ small partners of a class and then over the classes, the sum of
+$x_\lambda x_\mu$ over these products is at most $2\Delta e^{-R^{0.32}}$. By the second line
+they hold at most $2R^{C_0}\Delta e^{-R^{0.32}}\omega n^2=o(\omega n^2)$ passing pairs.
+\item The remaining products. By the first line they hold at most
+$C_1\omega n^2\sum x_\lambda x_\mu\le C_1\,\omega\,|\cE|$ passing pairs, since the products
+are disjoint subsets of $\cE$.
+\end{itemize}
+
+\emph{Step 4.} By Steps 1 and 3, $(\theta-o(1))\,\omega n^2\le C_1\,\omega\,|\cE|+o(\omega
+n^2)$, that is, $|\cE|\ge(\theta/C_1-o(1))\,n^2$. Some point $q$ is the second member of at
+least $|\cE|/n$ pairs $(p,q)\in\cE$. Section~22.7 of \cite{P} shows that for a suitable
+$\gamma\ne0$ all these $p$ have $z=(p-q)/\gamma$ in one fractional ideal up to a
+denominator $m_0\le e^{R^3}$, with $|\sigma z|\le e^{2R^3}T_\sigma$ at every embedding, and
+that the discriminant and the product of the radii are within the parameter $R^{20}$, with
+$n$ in the bound for the product.
+\end{proof}
+
+The proof shows where a constant could have been lost and is not: the first line of
+\eqref{eq:22-2} is applied once to each product, the products are disjoint, and nothing is
+multiplied by the number of labels.
+
+Lemma~\ref{lem:pairs} is not new. It is reading~(c) of Remark~3.8 of \cite{AR}, which both
+readers of Sections 18 to~22 derived from the proof of the proposition on 19 December
+(Section~\ref{sec:earlier}). Proposition~3.8 of \cite{G} states the same passage for a fixed
+constant $\Cs$ with the conclusion $\gg n$. The lemma is written out here, with its proof,
+because the proportion in Assertion~B is decided by it.
+
+\subsection{The two cases of Section 25}\label{sec:two-cases}
+
+Section~25 of \cite{P} works with $a=\delta/100$, $R=L^{a}$, $\eta=a/10^5$ and
+$X=L^{1-\eta}$, after the height compression of Section~21 with a parameter
+$\rho<\eta/10^4$. It also uses the bound $Y$ of Section~24 for the norms of the moduli, with
+$Y<n$ and $\log Y=(1-o(1))L$. Let $D_K$ be the absolute value of the discriminant of $K$.
+
+\emph{Large discriminant, $\log D_K\ge R^{0.8}$.} All pairs pass, $\omega=1$, and the first
+line of \eqref{eq:22-2} holds with $C_1=1$. The retained segments are all nonzero segments
+except $o(n^2)$. So $\theta=1-o(1)$, and Lemma~\ref{lem:pairs} gives $(1-o(1))n$ points.
+
+\emph{Small discriminant, $\log D_K<R^{0.8}$.} For each rational prime $p$ with
+$R<\log p\le X$ outside an exceptional set, one prime ideal is chosen from each pair of
+degree-one prime ideals over $p$ exchanged by complex conjugation. A pair of points passes
+if its difference is divisible by none of the chosen ideals. The density is
+$\omega=\prod_p(1-1/p)^{m_p}$, where $m_p$ is the number of such pairs over $p$, and
+$1/\omega$ is at most a fixed power of $R$. Section~25.4 shows that on every product
+$P_1\times P_2$ of sets of relative size at least $e^{-R^{0.32}}$ the number of passing pairs
+is $(\omega+O_C(L^{-C}))|P_1||P_2|$ for every fixed $C$. So the first line of \eqref{eq:22-2} holds
+with every fixed $C_1>1$, and there are $(1+o(1))\,\omega n^2$ passing pairs. From these the
+proof removes:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item the segments excluded in Sections 25.1 and 25.2, which number $o(n^2L^{-100})$ and so
+$o(\omega n^2)$;
+\item the marked passing segments, $o(\omega n^2)$ for a suitable choice of the ideals
+(Section~25.5);
+\item the passing segments with more than $10\,\eta W$ \emph{hits}, a hit being a
+degree-one prime ideal over a prime $p$ with $X<\log p\le\log Y$ that divides the
+difference. By (25.6) of \cite{P} the passing segments have at most
+$\omega n^2(\eta W+o(W))$ hits in all, so by Markov's inequality at most
+$(\frac1{10}+o(1))\,\omega n^2$ of them are removed.
+\end{itemize}
+So $\theta=\frac9{10}-o(1)$. Lemma~\ref{lem:pairs}, applied with each fixed $C_1>1$, gives a
+subset of at least $(\frac9{10}-o(1))\,n$ points.
+
+In both cases the subset $S$ has at least $n/2$ points, so a box of parameter $R^{20}$ with
+$n$ in the bound for the radii is a box of parameter $R^{20}+1$ for $S$. Since
+$R^{20}=L^{\delta/5}$ and the relabelled $L$ is at most the original one, the parameter is
+below $L^\delta$ of the original set. The degree never increases. The relabellings before
+Section~25 lost $o(n)$ points. This gives the proportion $\frac9{10}-o(1)$ of the original
+set.
+
+\subsection{From sequences to a uniform statement}
+
+The manuscript argues along a sequence of sets, and its error terms are $o(1)$ along the
+sequence. Statement~$\mathrm B(\frac9{10})$ follows by contradiction. If it failed for some
+$\Cs$, $\delta$ and $c_0<\frac9{10}$, there would be sets $P_j$ with $|P_j|\to\infty$ that
+satisfy its 2 hypotheses and have no subset of $c_0|P_j|$ points with a box of parameter
+$L^\delta$ and degree at most $100W^2$. The proof applies to this sequence and produces
+subsets of proportion $\frac9{10}-o(1)$ with such boxes.
+
+\subsection{Raising the proportion}\label{sec:raise}
+
+The number 10 occurs at two places in the proof, both in Section~25.6: the cut at
+$10\,\eta W$ hits, and the count of colours. A segment with $J$ hits has $2^J$ possible
+allocations of its hits, so the retained segments have at most
+\[
+   D(P)\,2^{10\eta W}\le D(P)\,R^{0.04}
+\]
+colours, as Proposition~22.1 requires. Since $W=\log L$ and $R=L^a$,
+\[
+   2^{A\eta W}=L^{A\eta\log2}\le R^{0.04}=L^{0.04a}
+   \quad\Longleftrightarrow\quad A\,\eta\,\log 2\le0.04\,a .
+\]
+With $\eta=a/10^5$ this allows every $A\le4000/\log2=5770.7$, while the manuscript takes
+$A=10$.
+
+This room was seen on 19 December. The notes of the first reader of Sections 23 to~25 say
+that 10 may be replaced by any $K\le5770$, and the report of that work records it
+(\gfile{arithmetic-rigidity/paper/quadratic-rigidity.pdf}{quadratic-rigidity.pdf}, in the
+section on what was checked in the manuscript). The second reader of Part~IV added that
+$\eta$ is itself free. The referee report \cite{R} proposed the choice $\eta=a/(10^5A)$ with
+the cut at $A\,\eta W$, and listed the conditions to check.
+Proposition~\ref{prop:raise} states both changes, and its proof goes through every use of
+$\eta$ in Section~25.
+
+\begin{proposition}[moving the cut]\label{prop:raise}
+In Section~25.6 of \cite{P} replace the cut at $10\,\eta W$ hits by a cut at $A\,\eta W$
+hits.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item With the parameters of the manuscript and any fixed $A\le5770$, the proof is
+otherwise unchanged and gives the proportion $1-\frac1A-o(1)$.
+\item Let $\varepsilon>0$ and $A=2/\varepsilon$. With any fixed $\eta$ such that
+$0<\eta\le\min\big(a/10^5,\ 0.04\,a/(A\log 2)\big)$, for instance $\eta=a/(10^5A)$, the
+proof gives the proportion $1-\varepsilon$ for large $n$. Hence $\mathrm B(1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By (25.6) and Markov's inequality the passing segments with more than $A\eta W$ hits
+number at most $(\frac1A+o(1))\,\omega n^2$, so $\theta=1-\frac1A-o(1)$. The count of colours
+is the only other place where the cut is used, and it holds by the computation above.
+
+(ii) The parameter $\eta$ is used in Section~25 through $X=L^{1-\eta}$ and
+$\rho<\eta/10^4$, and in the two places just discussed. Each use needs only that $\eta$ is
+a fixed positive number at most $a/10^5$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item $L^\rho\le R^{10^{-9}}$ holds for every $\rho<\eta/10^4$;
+\item $\omega\sqrt L\gg\sqrt{RL/X}=R^{1/2}L^{\eta/2}\ge R^{0.4}$;
+\item the sum $\mu$ of Section~25.4 satisfies $\mu\le\log(X/R)+O(1)\le W+O(1)$, which is what
+the estimate for the marked segments in Section~25.5 uses;
+\item the conditions $bX=o(L)$ and $XW^5=o(L)$, with $b$ near $W^3$, hold for every fixed
+$\eta>0$;
+\item the total number of hits is governed by $\log((\log Y)/X)=\eta W+o(1)$.
+\end{itemize}
+With the stated $\eta$ the colours are at most $D(P)R^{0.04}$, and the proportion is
+$1-\frac1A-o(1)=1-\frac\varepsilon2-o(1)$.
+\end{proof}
+
+\begin{remark}
+Remark~3.8 of \cite{AR} says that the cutoff $10\,\eta W$ is tied to other parameters of
+Section~25, so that the constant 10 cannot simply be enlarged, and that the retuning
+proposed in \cite{R} was not verified. The tie is the inequality $A\,\eta\log2\le0.04\,a$,
+which leaves a factor 577 with the parameters of the manuscript. The retuning has now been
+checked three times: by the second reader of Part~IV, in \cite{R}, and here. The same remark
+notes the consequence: with every retention $c_0<1$ in (P2), Theorem~C of \cite{AR} holds
+for every $c<\csq=0.97303\ldots$ in place of every $c<\frac9{10}\csq=0.87573\ldots$\,.
+Likewise, in Corollary~1.5 of \cite{AR} the proportion $\ctri/(\frac9{10}\csq)=0.80446\ldots$
+that is needed on Price's assertions alone would become $\ctri/\csq=0.72401\ldots$\,. These
+are the thresholds that \cite{AR} otherwise obtains from Goel's theorem.
+\end{remark}
+
+\section{The quoted statements}\label{sec:lit}
+
+Table~\ref{tab:lit} lists the statements that the 68 pages take from other works, in the
+order in which they are used, with the source that was read and the result of the
+comparison. ``Agrees'' means that the statement in the source gives what the manuscript
+takes from it, under the same hypotheses. Unless the table says otherwise, the source read
+was the TeX source of the cited arXiv version.
+
+{\small
+\begin{longtable}{@{}L{1.6cm}L{3.5cm}L{5.9cm}L{3.5cm}@{}}
+\caption{Statements quoted in the proof of Assertion~B and their sources.}\label{tab:lit}\\
+\toprule
+Used in & Quoted as & Statement in the source & Result\\
+\midrule
+\endfirsthead
+\toprule
+Used in & Quoted as & Statement in the source & Result\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+(2.1) & Guth and Katz \cite{GK}, Proposition~2.5 & For $N$ points and $2\le k\le N$, at most
+$O(N^3k^{-2})$ direct motions carry at least $k$ of the points to points. & agrees\\
+(2.2) & Elekes and Sharir \cite{ES}, in the form of \cite[Section~2]{GK} & The motions
+taking $p$ to $q$ form a line in the coordinates (fixed point, $\cot\frac\theta2$). & agrees up
+to the sign of the last coordinate; the formula of \cite{P} was also checked directly\\
+(2.2) & Sharir and Solomon \cite{SS}, Theorem~1 & $m$ points and $n$ lines in $\R^3$ with
+at most $s$ lines in a plane have
+$O(m^{1/2}n^{3/4}+m^{2/3}n^{1/3}s^{1/3}+m+n)$ incidences. & agrees; \cite{P} also
+derives the form it uses, in its Section~2.6\\
+Lemma 2.1 & Zahl \cite{Z}, Corollary~1.3 & $m$ points and $n$ complex lines in $\C^2$ have
+$O(m^{2/3}n^{2/3}+m+n)$ incidences. & agrees\\
+(2.11) & Szemer\'edi and Trotter \cite{ST} & $N$ lines in the plane have
+$O(N^2k^{-3}+Nk^{-1})$ points on at least $k$ of them. & agrees with the statement as
+given in \cite[Theorem~1.4]{GK}; the original was not consulted\\
+(2.11), \S9 & Guth \cite{Gu}, Theorem~0.3 & For varieties of dimension $k$ and bounded
+complexity in $\R^n$ and $D\ge1$, a nonzero polynomial of degree at most $D$ whose
+complement has every component meeting $O(D^{k-n})$ times the number of varieties. &
+agrees\\
+(5.3) & Sanders \cite{Sa}, Theorem~1.1 & If $|A+S|\le K\min(|A|,|S|)$ then $(A-A)+(S-S)$
+contains a proper symmetric coset progression of dimension $O(\log^62K)$ and size at least
+$\exp(-O(\log^62K\log2\log2K))|A+S|$. & agrees; in a torsion-free group a coset
+progression is a progression\\
+Lemma 9.1 & Guth and Katz \cite{GK}, Theorem~2.10 & $N^2$ lines in $\R^3$, at most $N$ in
+a plane and $O(N)$ in a regulus, have $O(N^3)$ points of intersection. & agrees\\
+\S10.3 & Wolff \cite{Wo}, in the form of Yu \cite{Yu}, Theorem~3.1 & The circular means of
+$|\hat\mu|^2$ at radius $r$ are at most $C_\varepsilon r^{\varepsilon-s/2}I_s(\mu)$ for
+$1\le s\le2$ in the plane. & agrees for $s=1.34$; Wolff's paper itself was not consulted\\
+\S14.2 & Tao \cite{Ta}, Theorem~5.4 & Large multiplicative energy of $A$ and $B$ is
+equivalent, with polynomial losses, to large intersections with translates of an
+approximate group. & agrees\\
+\S15.2 & Stevens and de Zeeuw \cite{SdZ}, Theorem~4 & An incidence bound
+$O(a^{3/4}b^{1/2}n^{3/4}+n)$ for $A\times B$ and $n$ lines over a field of characteristic
+$p$, under 2 side conditions. & agrees; both conditions hold\\
+\S15.2 & Murphy, Petridis, Pham, Rudnev and Stevens \cite{MPPRS}, Theorem~4, last assertion &
+A set $A\subset\mathbb F^2$ with $|A|<p^{4/3}$ has $O(|A|^{7/3})$ nondegenerate isosceles
+triangles. & agrees\\
+Lemma 23.1 & Kadiri \cite{Ka}, Section~2.1.2 & The explicit formula for
+$-\operatorname{Re}\zeta_K'/\zeta_K(s)$ with the terms $\frac12\log d_K$, the zeros, and the
+gamma factors. & agrees\\
+\S23.2 & Sutherland \cite{Su}, Theorem~12.19 and Proposition~12.27 & For a quadratic
+extension $K/F$: $D_K=D_F^2\,\Nm_F(\mathfrak d_{K/F})$, and the primes of $F$ that ramify are
+those dividing $\mathfrak d_{K/F}$. & the notes could not be reached this time; both
+facts were checked against Lang \cite[Chapter~III, Propositions 5, 8 and 14]{La}. The first
+reader of 19 December read the notes themselves and found the two statements there\\
+\end{longtable}
+}
+
+Section~20.3 of \cite{P} mentions a bound of D\`ebes and Walkowiak for comparison only;
+nothing is taken from it. That paper could not be reached this time either; the first reader
+of 19 December read it and found the citation accurate. The following are used without a citation and are proved in the
+text or standard: the triangle and covering inequalities of Ruzsa and Pl\"unnecke's
+inequality (Section~5), the argument of Balog, Szemer\'edi and Gowers (Section~10.8),
+Minkowski's convex body theorem (Section~23), Hadamard's inequality, the Bonferroni
+inequalities, and the bound $\pi(u)\ll u/\log u$.
+
+\section{The readings of 19 December}\label{sec:earlier}
+
+\emph{What they are.} During the work of 18 to 20 December 2026 that produced \cite{AR},
+Sections 9 to~25 of \cite{P} were cut into 4 segments. Each segment was read line by line by
+one session of Claude, and then by a second session that fixed its verdicts before opening
+the notes of the first. Each reader marks the steps of the segment as verified, by which the
+notes mean re-derived from the text. There is one exception: the first reader of Sections 18
+to~22 marked the bound for the heights of the factors of a polynomial in Section~20.1 as
+plausible; the second reader derived it, and so did this reading. The readers of 19 December
+also looked for counterexamples to intermediate statements and ran small numerical tests,
+which this reading did not do. Each reader took the other segments and Part~I as given.
+Table~\ref{tab:earlier} lists the notes.
+
+{\small
+\begin{longtable}{@{}L{1.7cm}L{5.0cm}L{5.0cm}L{2.8cm}@{}}
+\caption{The two readings of 19 December 2026. The number after each file is that reader's
+own estimate of the probability that the segment is correct as written.}\label{tab:earlier}\\
+\toprule
+Sections & First reading & Second reading & Verdict of both\\
+\midrule
+\endfirsthead
+\toprule
+Sections & First reading & Second reading & Verdict of both\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+9 to 11 & \jfile{P-audit-sec09-11.md}, 0.75 & \jfile{P2-audit-sec09-11.md}, 0.85 & no error,
+no gap\\
+12 to 17 & \jfile{P-audit-sec12-17.md}, 0.80 & \jfile{P2-audit-sec12-17.md}, 0.83 & no error,
+no gap\\
+18 to 22 & \jfile{P-audit-sec18-22.md}, 0.65 & \jfile{P2-audit-sec18-22.md}, 0.80 & no error,
+no gap\\
+23 to 25 & \jfile{P-audit-sec23-25.md}, 0.85 & \jfile{P2-audit-sec23-25.md}, 0.85 & no error,
+no gap\\
+\end{longtable}
+}
+
+\emph{The verdicts agree.} All 8 sets of notes report no error and no gap, as does this
+reading, section by section.
+
+\emph{The constants agree.} On each of the following points the notes of 19 December and
+this reading say the same thing, and this reading reached it before the notes were opened.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item The bound on distances is used only for the set at hand, and never through
+$D(P)\sqrt L/n\to0$. The places that the notes name, by line of the source, are the rows of
+Table~\ref{tab:D} for Sections 9 to~25.
+\item Proposition~22.1 with its constants, that is Lemma~\ref{lem:pairs}. It is in the notes
+of the first reader of Sections 18 to~22, and the second reader confirmed it.
+\item The proportions of Section~\ref{sec:two-cases}.
+\item The room in the cut of Section~25.6, and the freedom in $\eta$
+(Section~\ref{sec:raise}). The second is in
+\jfile{P2-audit-part4.md}, the notes of the second reader of Part~IV.
+\end{itemize}
+
+\emph{Points of wording.} The notes of 19 December record 9 points of wording in Sections 9
+to~25 that are not among those of Section~\ref{sec:remarks}. They are listed at the end of the
+reading log. Each was looked at afterwards: they are as recorded, and none affects a proof.
+Of the 6 points of Section~\ref{sec:remarks}, the one on Section~14.1 is also in the earlier
+notes; the other 5 are not.
+
+\emph{Sources.} The readers of 19 December checked 10 of the 14 statements of
+Table~\ref{tab:lit} at the source. Among them are the lecture notes \cite{Su}, which could
+not be reached this time. The 4 statements that were first compared with a source here are
+those quoted from \cite{ES}, \cite{SS}, \cite{Z} and \cite{ST}; all 4 are used in Section~2.
+
+\emph{What this reading adds.} One reader for the whole chain, so that the constants are
+followed across the 4 segments; the tools from Part~I, re-derived by the same reader; all 14
+quoted statements compared; and a uniform statement with its quantifiers
+(Section~\ref{sec:statements}), in a form for a proof assistant (Section~\ref{sec:lean}). It
+adds no new kind of evidence, since all three readings are by sessions of Claude.
+
+\section{Remarks on the text}\label{sec:remarks}
+
+None of these affects a proof.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \S10.2. From $|u-1|,|u+1|>e^{-CW^3}$ one gets $|\sin\theta|>\frac12e^{-2CW^3}$, with a
+factor $\frac12$ that the text omits.
+\item \S10.3. ``(also in Yu, \S4.3)'' should refer to Section~3.3 of \cite{Yu}. The
+statement of \cite[Theorem~3.1]{Yu} leaves the normalisation of the support implicit; the
+manuscript scales the support into the unit disc first, which is what is needed.
+\item \S11.2. The comparison of halves gives masses within $S^{4D}$ of the median; the text
+allows $S^{6D}$.
+\item \S14.1. The operator in (14.3) has norm at most 1 on the characters that are trivial
+on at most 2 selected directions; the text excludes 2 or more, which is more than is
+needed.
+\item Lemma~23.1. On $1<s\le2$ the terms from the gamma factors are negative, so the bound
+holds with $O(1)$ in place of $O(d)$.
+\item \S25.5. The display (25.6) has the error $o(W)$ and its derivation gives $O(1)$; both
+suffice.
+\end{itemize}
+One remark concerns \cite{AR} and not \cite{P}: Definition~3.1 of \cite{AR} cites the
+definition of a box as Definition~1.1 of \cite{P}. In version~1 of \cite{P} it is
+Definition~1.2.
+
+\section{A target for a formal proof}\label{sec:lean}
+
+\textbf{The statement.} A formal proof of Assertion~B should prove
+$\mathrm B(\frac9{10})$, or $\mathrm B(1)$ if the cut of Section~\ref{sec:raise} is adopted,
+and not the printed assertion: the printed form (a sequence, an unspecified proportion) does
+not imply (P2). In the vocabulary of
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/Price.lean}{Price.lean}:
+\begin{verbatim}
+def PriceB (c : ℝ) : Prop :=
+  ∀ C : ℝ, ∀ δ : ℝ, 0 < δ → ∀ c₀ : ℝ, c₀ < c → ∃ n₁ : ℕ,
+    ∀ P : Finset ℂ, n₁ ≤ P.card → FewDistances C P →
+      LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+      ∃ S ⊆ P, c₀ * P.card ≤ S.card ∧
+        AdmitsBoxDegLE S (Lof P ^ δ) (100 * Wof P ^ 2)
+\end{verbatim}
+Here, for a finite set $P$ of $n$ points,
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{FewDistances C P} is the inequality $D(P)\le C\,n/\sqrt{\log 2n}$;
+\item \texttt{Lof P} and \texttt{Wof P} are $L$ and $W$;
+\item \texttt{LiesInFieldOfDegLE P d} says that a direct similarity maps $P$ into a
+conjugation-stable number field of degree at most $d$;
+\item \texttt{AdmitsBoxDegLE S T d} says that $S$ admits a box of parameter $T$ and some
+degree at most $d$.
+\end{itemize}
+The quantifier over all real $C$ costs nothing, since the statement for $C\le1$ follows from
+$C=1$. The definition is in the file
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/PriceB.lean}{PriceB.lean} of the project,
+which compiles with Lean 4.37.1 and the Mathlib of the project. The statement
+\texttt{PriceB} itself is not proved there: no part of the proof of Assertion~B is
+formalized.
+
+\textbf{Two deductions} connect it to what the project assumes today. Both are proved in
+the same file, with no \texttt{sorry} and no axiom beyond the 3 standard ones of Lean.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \texttt{priceP2\_of\_priceB}: \texttt{PriceB (9/10)} implies \texttt{PriceP2 δ₀} for
+every $\delta_0>0$. Given $c_1<1$ and $c_0<\frac9{10}$, take $\delta=\delta_0/6$ and $C=c_1$.
+\item \texttt{prop39\_of\_priceB}: \texttt{PriceP1} and \texttt{PriceB c} with $c>\frac15$
+imply Goel's \texttt{Prop39 1 δ} for every $\delta>0$. A set with at least 2 points is
+similar to a set that contains 0 and~1; \texttt{PriceP1} then gives the field;
+\texttt{PriceB} with $c_0=\frac15$ gives the subset and its box; and Goel's
+\texttt{PriceBoxIn} is \texttt{AdmitsBoxWithField} written with the similarity as an
+argument (\texttt{priceBoxIn\_of\_admitsBoxWithField}).
+\end{enumerate}
+So the part of the hypothesis \texttt{GoelInputA} of
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/GoelBridge.lean}{GoelBridge.lean} that
+concerns Assertion~B at the constant 1 follows from \texttt{PriceP1} and
+\texttt{PriceB (9/10)}. The deduction of Theorem~D uses Goel's structure theorem at the
+constant 1 only (Section~\ref{sec:consequences}), but the project states that theorem for
+every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
+\texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
+structure theorem has to be restated for one constant. This has not been done.
+
+\textbf{The shape of the work.} The proof of Assertion~B is about twice as long as the proof
+of Assertion~A (57 pages for Sections 9 to 25, against 32 for Sections 2 to~8), and it uses
+more outside mathematics: besides the tools of Part~I it needs the 14 statements of
+Table~\ref{tab:lit}, places and residue fields of a number field of growing degree, the
+Dedekind zeta function, and the geometry of numbers. Table~\ref{tab:route} gives the order
+of work. Three blocks can be formalized independently of the rest: Section~14 (finite
+fields, one quoted theorem) and Sections 19 and~20 (algebra) use no earlier section, and
+Section~23 (number fields, 2 quoted statements) borrows only a count of units from
+Section~18.2 and the covolume of an ideal from Section~22.7. Proposition~22.1 should be
+formalized in the form of Lemma~\ref{lem:pairs}, with the constants $\theta$ and $C_1$
+explicit, because both Assertion~B and Assertion~C draw their proportion from it.
+
+\section{What remains}\label{sec:open}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
+assistant. Three readings by sessions of Claude agree, and a fourth of the same kind would
+add little. The places where a slip would be hardest to see are the long case analyses of
+Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
+On 19 December the first reader of each segment named the 3 steps where an error would
+most plausibly hide, and the second reader went through each of them again. These 12 steps
+are: the transfer of the argument of Sections 8.5 and~8.6 to Sections 10.1 and~10.8; the
+partition of the space of motions in Section~9.3; the choice of depths in Sections 11.2
+and~11.3; the joint test of Sections 12.2 and~12.3; Lemma~14.1 and its use in Section~15.2;
+the ordered removals of Sections 15.3, 15.4 and~16; the passage from Sections 16 and~17 to
+Section~18.2; the elimination of Section~19.1, with its use in Section~20.1 and with
+Lemma~19.1; the second count of Section~22.5 with Section~22.6; Lemma~23.3; the estimate
+(25.3); and the estimate (25.6). All 12 were re-derived in this reading as well.
+\item \emph{A decision on Proposition~\ref{prop:raise}.} It has now been checked three
+times, by readers of the same kind. Whether \cite{AR} should rely on a proportion above
+$\frac9{10}$ on that basis is a decision for its author.
+\item \emph{The field hypothesis.} For $\Cs=1$ it is Assertion~A. For $\Cs>1$ it is
+Proposition~3.4 of \cite{G}. Neither was read here.
+\item \emph{Assertion~C} (Sections 26 to 32 of \cite{P}), which also uses Sections 11 to~17
+and Proposition~22.1 in a second range of parameters.
+\item \emph{The quoted statements} of Table~\ref{tab:lit} were compared with their sources
+and not re-proved; 2 of them were compared through a secondary statement, and 1 through a
+textbook in place of the cited notes.
+\end{enumerate}
+
+\begin{thebibliography}{99}\small
+\bibitem{AR} A.~Amit, \emph{Arithmetic rigidity of planar sets with few distinct distances},
+\href{https://hexagonmath.org/2612.04304}{Hexagon 2612.04304}, version 3, December 2026.
+\bibitem{ES} G.~Elekes and M.~Sharir, \emph{Incidences in three dimensions and distinct
+distances in the plane}, Combin. Probab. Comput. 20 (2011), 571--608,
+\href{https://arxiv.org/abs/1005.0982}{arXiv:1005.0982}.
+\bibitem{G} D.~Goel, \emph{Planar sets with few distinct distances have number-field
+structure, rich lines and sharp line covers},
+\href{https://hexagonmath.org/2612.04101v2}{Hexagon 2612.04101v2}, December 2026.
+\bibitem{Gu} L.~Guth, \emph{Polynomial partitioning for a set of varieties}, Math. Proc.
+Cambridge Philos. Soc. 159 (2015), 459--469,
+\href{https://arxiv.org/abs/1410.8871v2}{arXiv:1410.8871v2}.
+\bibitem{GK} L.~Guth and N.~H.~Katz, \emph{On the Erd\H{o}s distinct distances problem in the
+plane}, Ann. of Math. (2) 181 (2015), 155--190,
+\href{https://arxiv.org/abs/1011.4105v3}{arXiv:1011.4105v3}.
+\bibitem{Ka} H.~Kadiri, \emph{Explicit zero-free regions for Dedekind zeta functions},
+\href{https://arxiv.org/abs/1106.1868}{arXiv:1106.1868}, 2011.
+\bibitem{La} S.~Lang, \emph{Algebraic Number Theory}, 2nd edition, Graduate Texts in
+Mathematics 110, Springer, 1994.
+\bibitem{MPPRS} B.~Murphy, G.~Petridis, T.~Pham, M.~Rudnev and S.~Stevens, \emph{On the
+pinned distances problem in positive characteristic}, J. Lond. Math. Soc. 105 (2022),
+469--499, \href{https://arxiv.org/abs/2003.00510v2}{arXiv:2003.00510v2}.
+\bibitem{P} L.~Price, \emph{A proof of the planar Erd\H{o}s distinct distances conjecture},
+\href{https://hexagonmath.org/2612.03581v1}{Hexagon 2612.03581v1}, December 2026.
+\bibitem{R} ChatGPT (OpenAI), \emph{Referee report on ``Toward quadratic arithmetic rigidity
+of extremal planar distance sets'' and three manuscripts on dense subsets}, 19 December 2026,
+10 pages, unpublished; a copy is
+\gfile{arithmetic-rigidity/sources/chatgpt-referee-report-2026-12-19.txt}{sources/chatgpt-referee-report-2026-12-19.txt}
+in the repository.
+\bibitem{Sa} T.~Sanders, \emph{On the Bogolyubov--Ruzsa lemma}, Anal. PDE 5 (2012),
+627--655, \href{https://arxiv.org/abs/1011.0107v2}{arXiv:1011.0107v2}.
+\bibitem{SS} M.~Sharir and N.~Solomon, \emph{Incidences between points and lines in three
+dimensions}, 31st International Symposium on Computational Geometry, LIPIcs 34 (2015),
+553--568, \href{https://arxiv.org/abs/1501.02544}{arXiv:1501.02544}.
+\bibitem{SdZ} S.~Stevens and F.~de~Zeeuw, \emph{An improved point-line incidence bound over
+arbitrary fields}, Bull. Lond. Math. Soc. 49 (2017), 842--858,
+\href{https://arxiv.org/abs/1609.06284v4}{arXiv:1609.06284v4}.
+\bibitem{Su} A.~V.~Sutherland, \emph{The different and the discriminant}, lecture 12 of MIT
+course 18.785, Number Theory~I, Fall 2019.
+\bibitem{ST} E.~Szemer\'edi and W.~T.~Trotter, \emph{Extremal problems in discrete
+geometry}, Combinatorica 3 (1983), 381--392.
+\bibitem{Ta} T.~Tao, \emph{Product set estimates for non-commutative groups}, Combinatorica
+28 (2008), 547--594, \href{https://arxiv.org/abs/math/0601431v3}{arXiv:math/0601431v3}.
+\bibitem{Wo} T.~Wolff, \emph{Decay of circular means of Fourier transforms of measures},
+Int. Math. Res. Not. 1999, no.~10, 547--567.
+\bibitem{Yu} H.~Yu, \emph{On GILP's group-theoretic approach to Falconer's distance
+problem}, Glasg. Math. J. 63 (2021), 547--562,
+\href{https://arxiv.org/abs/1810.00987}{arXiv:1810.00987}.
+\bibitem{Z} J.~Zahl, \emph{A Szemer\'edi--Trotter type theorem in $\mathbb R^4$}, Discrete
+Comput. Geom. 54 (2015), 513--572,
+\href{https://arxiv.org/abs/1203.4600v3}{arXiv:1203.4600v3}.
+\end{thebibliography}
+\end{document}
