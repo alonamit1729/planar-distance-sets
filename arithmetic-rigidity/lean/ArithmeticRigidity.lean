@@ -1,6 +1,7 @@
 import ArithmeticRigidity.AssertionB.Box
 import ArithmeticRigidity.AssertionB.Chain
 import ArithmeticRigidity.AssertionB.Cut
+import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairsToPoints
 import ArithmeticRigidity.Constants
 import ArithmeticRigidity.Defs

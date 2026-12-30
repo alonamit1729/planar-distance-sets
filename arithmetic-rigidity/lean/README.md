@@ -42,10 +42,11 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   Price hypothesis for every `δ₀ > 0`) and `prop39_of_priceB` ((P1) and `PriceB c`, `c > 1/5`, give
   Goel's `Prop39 1 δ` for every `δ > 0`), with `priceBoxIn_of_admitsBoxWithField` (our boxes are Goel's
   `PriceBoxIn`).
-- `AssertionB/` (30 December 2026): the passages of the proof of Price's Assertion B that decide the
-  proportion of points, proved with explicit constants and no `sorry`. They are finite counts and
-  inequalities between real numbers; the estimates of the manuscript that they take as hypotheses are
-  not formalized. Report: [`../assertion-b/`](../assertion-b), Section 9.
+- `AssertionB/` (from 30 December 2026): the passages of the proof of Price's Assertion B that are
+  formalized, proved with explicit constants and no `sorry`. The first three files hold the passages
+  that decide the proportion of points: finite counts and inequalities between real numbers, which take
+  the estimates of the manuscript as hypotheses. `Overlap.lean` proves one of those estimates, (22.4).
+  The other estimates are not formalized. Report: [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
     `outside_le` (Cauchy-Schwarz for colours; the only place where the constant of the bound on
@@ -59,6 +60,23 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `(1 - 1/A - errors) / C₁`).
   - `Box.lean`: the last paragraph of the proof. `PriceBCore c` is what Sections 9 to 25 produce (a box
     counted with `n`, of parameter `L^{δ/5}`); `priceB_of_core` gives `PriceB c` from it for `c > 1/2`.
+  - `Overlap.lean`: estimate (22.4) of Section 22.2, for a number field `K` of degree `d`, a finite
+    `V ⊆ K` with `|V - V| ≤ e^b |V|` and a progression of length `N` in `2(V - V)`:
+    `overlap_le_of_height` gives
+    `|V ∩ (uV + t)| ≤ |V| exp(2b + (15/7) log 2 - min(log N, h(u)) / (14 d))` for every `u`, `t` in `K`
+    (so `C = 4`, `c = 1/14` in the manuscript's form, `overlap_le_of_height'`). Its two halves:
+    `overlap_pow_le` (additive: Ruzsa's triangle inequality, Plünnecke-Ruzsa and Ruzsa's covering lemma,
+    all from Mathlib, give `T |V ∩ (uV + t)|^7 ≤ 4^7 K₀^14 |V|^7` when `u` satisfies no integer
+    relation with coefficients below `T`, `SmallFree u T`), and `exists_smallFree_of_height`
+    (arithmetic: such a `T ≥ e^{h(u)/(2d)} / 2` exists, by `smallFree_of_le_norm` for a large conjugate
+    and `smallFree_of_pow_le_absNorm`, `absNorm_denIdeal_le` for a large denominator). `rotHeight` is
+    the height `h` of Section 22.1, with the denominator ideal defined as `{x ∈ 𝓞 K | x u ∈ 𝓞 K}`
+    (`denIdeal`; its equality with the product of the primes of negative order is not proved here).
+    For Section 25.2: `card_ratioPairs_le_of_kappa` (with `U = P - P`, `|U| ≤ e^κ |P|`, the pairs of
+    segments of `P` with displacement ratio `u` number at most
+    `|P|³ exp(11κ - min(log N, h(u)) / (14 d))`) and `sum_card_ratioPairs_le_explicit` (a list of at
+    most `exp(R^1.1)` ratios of height at least `R²` gives at most `|P|³ exp(-R^1.8)` such pairs, for
+    `R ≥ 182^10`, `κ ≤ R^0.005`, `d ≤ R^0.1`, `N ≥ exp(R²)`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

@@ -26,6 +26,29 @@ PASS ArithmeticRigidity.AssertionB.colour_condition_5770 [propext, Classical.cho
 PASS ArithmeticRigidity.AssertionB.colour_condition_5771 [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.colour_condition_retuned [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.pairs_to_points_after_cut [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.SmallFree.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallFree_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallFree_of_le_norm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotSum_card_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotPt_succ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotPt_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pow_le_card_rotSum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_of_forall_pow_le_pow_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.overlap_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_denIdeal [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.denIdeal_ne_bot [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.absNorm_denIdeal_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallFree_of_pow_le_absNorm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotHeight_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_smallFree_of_height [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.overlap_le_of_height [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.overlap_le_of_height' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_ratioPairs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_ratioPairs_le_of_height [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_sub_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_ratioPairs_le_of_kappa [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_ratioPairs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_ratioPairs_le_explicit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -181,6 +204,66 @@ fun c =>
 @colour_condition_5770 : ∀ {A a : ℝ}, 0 ≤ a → 0 ≤ A → A ≤ 5770 → A * (a / 10 ^ 5) * Real.log 2 ≤ 4e-2 * a
 @colour_condition_5771 : ∀ {a : ℝ}, 0 < a → ¬5771 * (a / 10 ^ 5) * Real.log 2 ≤ 4e-2 * a
 @colour_condition_retuned : ∀ {A a : ℝ}, 0 ≤ a → 0 < A → A * (a / (10 ^ 5 * A)) * Real.log 2 ≤ 4e-2 * a
+def ArithmeticRigidity.AssertionB.SmallFree.{u_1} : {K : Type u_1} → [Field K] → K → ℕ → Prop :=
+fun {K} [Field K] u T =>
+  ∀ (j : ℕ) (e : ℕ → ℤ), (∀ (i : ℕ), |e i| < ↑T) → ∑ i ∈ Finset.range j, ↑(e i) * u ^ i = 0 → ∀ i < j, e i = 0
+def ArithmeticRigidity.AssertionB.denIdeal.{u_1} : (K : Type u_1) →
+  [inst : Field K] → K → Ideal (NumberField.RingOfIntegers K) :=
+fun K [Field K] u => { carrier := {x | IsIntegral ℤ (↑x * u)}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def ArithmeticRigidity.AssertionB.rotHeight.{u_1} : (K : Type u_1) → [inst : Field K] → [NumberField K] → K → ℝ :=
+fun K [Field K] [NumberField K] u => Real.log ↑(Ideal.absNorm (denIdeal K u)) + ∑ σ, ‖σ u‖.posLog
+def ArithmeticRigidity.AssertionB.ratioPairs.{u_1} : {K : Type u_1} →
+  [Field K] → [DecidableEq K] → Finset K → K → Finset ((K × K) × K × K) :=
+fun {K} [Field K] [DecidableEq K] P u => {c ∈ (P ×ˢ P) ×ˢ P ×ˢ P | c.2.1 - c.2.2 = u * (c.1.1 - c.1.2)}
+@overlap_pow_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {V : Finset K} {u t a s : K} {T : ℕ}
+  {K₀ : ℝ},
+  ↑(V - V).card ≤ K₀ * ↑V.card →
+    s ≠ 0 →
+      (∀ k < T, a + ↑k * s ∈ V - V + (V - V)) →
+        SmallFree u T → ↑T * ↑(V ∩ Finset.image (fun x => u * x + t) V).card ^ 7 ≤ 4 ^ 7 * K₀ ^ 14 * ↑V.card ^ 7
+@exists_smallFree_of_height : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] (u : K),
+  ∃ T, 1 ≤ T ∧ Real.exp (rotHeight K u / (2 * ↑(Module.finrank ℚ K))) / 2 ≤ ↑T ∧ SmallFree u T
+@overlap_le_of_height : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {V : Finset K} (u t : K) {a s : K} {N : ℕ} {b : ℝ},
+  ↑(V - V).card ≤ Real.exp b * ↑V.card →
+    s ≠ 0 →
+      1 ≤ N →
+        (∀ k < N, a + ↑k * s ∈ V - V + (V - V)) →
+          ↑(V ∩ Finset.image (fun x => u * x + t) V).card ≤
+            ↑V.card *
+              Real.exp (2 * b + 15 / 7 * Real.log 2 - min (Real.log ↑N) (rotHeight K u) / (14 * ↑(Module.finrank ℚ K)))
+@overlap_le_of_height' : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {V : Finset K} (u t : K) {a s : K} {N : ℕ} {b : ℝ},
+  1 ≤ b →
+    ↑(V - V).card ≤ Real.exp b * ↑V.card →
+      s ≠ 0 →
+        1 ≤ N →
+          (∀ k < N, a + ↑k * s ∈ V - V + (V - V)) →
+            ↑(V ∩ Finset.image (fun x => u * x + t) V).card ≤
+              ↑V.card * Real.exp (4 * b - min (Real.log ↑N) (rotHeight K u) / (14 * ↑(Module.finrank ℚ K)))
+@card_ratioPairs_le_of_kappa : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {P : Finset K} {u : K},
+  u ≠ 0 →
+    ∀ {a s : K} {N : ℕ} {κ : ℝ},
+      1 ≤ κ →
+        ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+          s ≠ 0 →
+            1 ≤ N →
+              (∀ k < N, a + ↑k * s ∈ P - P + (P - P)) →
+                ↑(ratioPairs P u).card ≤
+                  ↑P.card ^ 3 * Real.exp (11 * κ - min (Real.log ↑N) (rotHeight K u) / (14 * ↑(Module.finrank ℚ K)))
+@sum_card_ratioPairs_le_explicit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {P Us : Finset K} {a s : K} {N : ℕ} {κ R : ℝ},
+  182 ^ 10 ≤ R →
+    1 ≤ κ →
+      κ ≤ R ^ 5e-3 →
+        ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+          ↑(Module.finrank ℚ K) ≤ R ^ 0.1 →
+            s ≠ 0 →
+              Real.exp (R ^ 2) ≤ ↑N →
+                (∀ k < N, a + ↑k * s ∈ P - P + (P - P)) →
+                  (∀ u ∈ Us, u ≠ 0 ∧ R ^ 2 ≤ rotHeight K u) →
+                    ↑Us.card ≤ Real.exp (R ^ 1.1) → ∑ u ∈ Us, ↑(ratioPairs P u).card ≤ ↑P.card ^ 3 * Real.exp (-R ^ 1.8)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

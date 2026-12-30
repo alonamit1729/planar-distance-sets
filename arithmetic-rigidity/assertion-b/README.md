@@ -7,10 +7,10 @@ Price, *A proof of the planar Erdős distinct distances conjecture*
 
 | file | what it is |
 |---|---|
-| [`assertion-b.pdf`](assertion-b.pdf) ([`.tex`](assertion-b.tex)) | The report, 18 pages: what was read, the statement that the proof gives, every use of the bound on distances, where the proportion comes from, the 14 quoted statements against their sources, the comparison with the earlier readings, the target for a formal proof and the parts proved in Lean, what remains. |
+| [`assertion-b.pdf`](assertion-b.pdf) ([`.tex`](assertion-b.tex)) | The report, 19 pages: what was read, the statement that the proof gives, every use of the bound on distances, where the proportion comes from, the 14 quoted statements against their sources, the comparison with the earlier readings, the target for a formal proof and the parts proved in Lean, what remains. |
 | [`reading-log.md`](reading-log.md) | The record of the reading, section by section, in the order in which it was made: every step with its verdict and the constants. Its last section compares it with the notes of 19 December. |
 | [`../lean/ArithmeticRigidity/PriceB.lean`](../lean/ArithmeticRigidity/PriceB.lean) | The statement `PriceB c` that a formal proof of Assertion B should target, and two deductions from it, compiled (no `sorry`): `PriceB (9/10)` gives (P2) of the paper, and (P1) with `PriceB (9/10)` gives Goel's Proposition 3.9 at the constant 1. The statement itself is not proved in Lean. |
-| [`../lean/ArithmeticRigidity/AssertionB/`](../lean/ArithmeticRigidity/AssertionB) | The parts of the proof that are proved in Lean (no `sorry`, standard axioms only), in 4 files. `PairsToPoints.lean`: the count of Section 22.6 that turns retained pairs into points, with every constant explicit (Lemma 1 of the report, Steps 1 to 4). `Cut.lean`: the cut and the count of colours of Section 25.6, for a cut at any level (the arithmetic of Proposition 2). `Box.lean`: the last paragraph of the proof; it reduces `PriceB c` to the statement `PriceBCore c` that Sections 9 to 25 produce. `Chain.lean`: one theorem with the strong Erdős–Fishburn conjecture for large `k` as conclusion and, as hypotheses, the 5 statements that a machine-checked proof still has to supply: the classical list, Bernays's theorem, Assertion A (which has a formal proof in another version of Lean since 30 December, see [`requests-for-astra/2026-12-30-reply/`](../../requests-for-astra/2026-12-30-reply)), the core of Assertion B, and Assertion C below the constant 1. |
+| [`../lean/ArithmeticRigidity/AssertionB/`](../lean/ArithmeticRigidity/AssertionB) | The parts of the proof that are proved in Lean (no `sorry`, standard axioms only), in 5 files. `PairsToPoints.lean`: the count of Section 22.6 that turns retained pairs into points, with every constant explicit (Lemma 1 of the report, Steps 1 to 4). `Cut.lean`: the cut and the count of colours of Section 25.6, for a cut at any level (the arithmetic of Proposition 2). `Box.lean`: the last paragraph of the proof; it reduces `PriceB c` to the statement `PriceBCore c` that Sections 9 to 25 produce. `Overlap.lean`: estimate (22.4) of Section 22.2, the bound for the overlap of a set of small doubling with a rotated copy, with the explicit constants `C = 4` and `c = 1/14`, and the step of Section 25.2 that rests on it. `Chain.lean`: one theorem with the strong Erdős–Fishburn conjecture for large `k` as conclusion and, as hypotheses, the 5 statements that a machine-checked proof still has to supply: the classical list, Bernays's theorem, Assertion A (which has a formal proof in another version of Lean since 30 December, see [`requests-for-astra/2026-12-30-reply/`](../../requests-for-astra/2026-12-30-reply)), the core of Assertion B, and Assertion C below the constant 1. |
 | [`../lean/AssertionBAudit.lean`](../lean/AssertionBAudit.lean), [`.log`](../lean/AssertionBAudit.log) | The check that these theorems use no `sorry` and no axiom beyond the 3 standard ones, and its output. |
 
 ## What was read
@@ -38,7 +38,9 @@ with its constants, except the estimate (5.3), which is a direct application of 
 - The passages that decide the proportion are finite counts and inequalities, and they are now proved in Lean:
   the count of Section 22.6 (the constant `C` enters one term only, and that term tends to 0), the cut and the
   colours of Section 25.6 (with `eta = a / 10^5` the cut may be at any level up to 5770, and not at 5771), and the
-  last paragraph. The estimates that these counts take as hypotheses are not formalized.
+  last paragraph. Of the estimates that these counts take as hypotheses, one is proved in Lean as well:
+  (22.4) of Section 22.2, with the constants `C = 4` and `c = 1/14`, for every element of the field and not
+  only for rotations. The other estimates are not formalized.
 
 ## What this is, and what it is not
 
@@ -50,7 +52,7 @@ readings report no error, and they agree on every constant; the observations on 
 and a uniform statement with its Lean form.
 
 All three readings are by sessions of Claude. No human has checked the proof of Assertion B. A proof assistant
-has checked the three passages named above and nothing else of the 68 pages. Not read here: Assertion A (the field that Assertion B starts from), Assertion C, and Goel's
+has checked the 4 passages named above and nothing else of the 68 pages. Not read here: Assertion A (the field that Assertion B starts from), Assertion C, and Goel's
 Proposition 3.4 (the field for a constant above 1).
 
 ## Checking
