@@ -15,7 +15,8 @@ rows of `rigid6_7.txt.gz`. With the 2,668 sets of the audited 9,160 patterns the
     midpoint between two 14-digit numbers (`result/rounding.txt`). The list on the release is unchanged.
 * A random 11,309 of the saved certificates were checked again on AWS, and another 2,232 on a different machine: no disagreement.
 
-The certificates are in `six67-check.tar` (63 MB, checksum in `result/SHA256SUMS`), not yet published.
+The certificates are in [`six67-check.tar`](https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-six-points-v1/six67-check.tar)
+on the release `g7-six-points-v1` (63 MB, checksum in `result/SHA256SUMS`).
 
 ## What it proves
 
