@@ -64,6 +64,21 @@ PASS ArithmeticRigidity.AssertionB.card_passComparisons_le [propext, Classical.c
 PASS ArithmeticRigidity.AssertionB.sum_card_smallComparisons_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.omission_small_matches [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.small_height_cost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_le_of_tail_dyadic [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_le_of_tail [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_matchSet_image [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_matchSet_le_of_tail [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.small_height_cost_of_tail [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_image_mul_card_inter_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_image_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_sub_image_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_image_prod_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_biUnion_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_image_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sum_image_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_image_le_of_overlap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sum_image_le_of_overlap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sum_image_le_explicit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -336,6 +351,77 @@ ncard_height_le : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] {
                   (∀ g ∈ G, g.1 ∈ Us ∧ ↑P.card * Real.exp (-R ^ 0.21) ≤ ↑(matchSet P g.1 g.2).card) →
                     ∑ g ∈ G, ↑(matchSet P g.1 g.2).card ^ 2 ≤ c * ↑P.card ^ 3 * (R ^ 0.21 + 1)) →
                 ∑ u ∈ Us, ↑{c ∈ ratioPairs P u | c.1 ∈ pass}.card ≤ (1 + C₁ * c * (R ^ 0.21 + 1)) * (ω * ↑P.card ^ 3)
+def ArithmeticRigidity.AssertionB.RichMotionTail : Finset ℂ → ℝ → Prop :=
+fun Q C =>
+  ∀ (S : Finset (ℂ × ℂ)) (r : ℝ),
+    2 ≤ r → (∀ m ∈ S, ‖m.1‖ = 1 ∧ r ≤ ↑(matchSet Q m.1 m.2).card) → ↑S.card ≤ C * ↑Q.card ^ 3 / r ^ 2
+@sum_sq_le_of_tail : ∀ {α : Type u_1} (k : α → ℝ) {l n M : ℝ},
+  0 < l →
+    0 ≤ M →
+      ∀ (G : Finset α),
+        (∀ S ⊆ G, ∀ (r : ℝ), l ≤ r → (∀ g ∈ S, r ≤ k g) → ↑S.card ≤ M / r ^ 2) →
+          (∀ g ∈ G, l ≤ k g ∧ k g ≤ n) → l ≤ n → ∑ g ∈ G, k g ^ 2 ≤ M * (4 + 6 * Real.log (n / l))
+@sum_sq_matchSet_le_of_tail : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] (ι : K →+* ℂ) {P : Finset K}
+  {C l : ℝ},
+  0 ≤ C →
+    RichMotionTail (Finset.image (⇑ι) P) C →
+      2 ≤ l →
+        l ≤ ↑P.card →
+          ∀ (G : Finset (K × K)),
+            (∀ g ∈ G, ‖ι g.1‖ = 1 ∧ l ≤ ↑(matchSet P g.1 g.2).card) →
+              ∑ g ∈ G, ↑(matchSet P g.1 g.2).card ^ 2 ≤ C * ↑P.card ^ 3 * (4 + 6 * Real.log (↑P.card / l))
+@small_height_cost_of_tail : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  (ι : K →+* ℂ) {P : Finset K} {pass : Finset (K × K)} {Us : Finset K} {ω C₁ C₀ ε₂ R C : ℝ},
+  1 ≤ R →
+    0 ≤ C₁ →
+      0 ≤ ω →
+        0 ≤ C →
+          7 * ↑(Module.finrank ℚ K) ^ 2 * (R ^ 0.2 + 1) + C₀ * Real.log R ≤ 0.9 * R ^ 0.21 →
+            PassBound P pass ω C₁ (R ^ C₀) 0.95 (Real.exp (-R ^ 0.32)) ε₂ →
+              (∀ u ∈ Us, rotHeight K u ≤ R ^ 0.2) →
+                (∀ u ∈ Us, ‖ι u‖ = 1) →
+                  2 * Real.exp (R ^ 0.21) ≤ ↑P.card →
+                    RichMotionTail (Finset.image (⇑ι) P) C →
+                      ∑ u ∈ Us, ↑{c ∈ ratioPairs P u | c.1 ∈ pass}.card ≤
+                        (1 + C₁ * (6 * C) * (R ^ 0.21 + 1)) * (ω * ↑P.card ^ 3)
+@card_sum_image_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {P B vs : Finset K} {Γ : ℝ},
+  P.Nonempty →
+    vs.Nonempty →
+      (∀ v ∈ vs, v ≠ 0) →
+        (∀ v ∈ vs, ↑(P - Finset.image (fun x => v * x) P).card ≤ Γ * ↑P.card) →
+          B ⊆ P - P + (P - P) →
+            ↑(∑ v ∈ vs, Finset.image (fun x => v * x) B).card ≤
+              (↑vs.card ^ 2 * Γ ^ 2) ^ (4 * vs.card) * (↑vs.card * ↑P.card)
+@card_sum_image_le_of_overlap : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {P B vs : Finset K}
+  {K₀ ρ : ℝ} {D : ℕ},
+  P.Nonempty →
+    vs.Nonempty →
+      0 ≤ ρ →
+        ↑(P - P).card ≤ K₀ * ↑P.card →
+          (∀ v ∈ vs,
+              ∃ us,
+                us.length ≤ D ∧
+                  us.prod = v ∧
+                    ∀ u ∈ us, u ≠ 0 ∧ ∃ t, ↑P.card * Real.exp (-ρ) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
+            B ⊆ P - P + (P - P) →
+              ↑(∑ v ∈ vs, Finset.image (fun x => v * x) B).card ≤
+                (↑vs.card ^ 2 * (K₀ * (K₀ ^ 2 * Real.exp ρ) ^ D) ^ 2) ^ (4 * vs.card) * (↑vs.card * ↑P.card)
+@card_sum_image_le_explicit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {P B vs : Finset K} {κ R : ℝ}
+  {d : ℕ},
+  P.Nonempty →
+    vs.Nonempty →
+      vs.card ≤ d →
+        1 ≤ R →
+          κ ≤ R ^ 4 →
+            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+              (∀ v ∈ vs,
+                  ∃ us,
+                    us.length ≤ d ^ 2 ∧
+                      us.prod = v ∧
+                        ∀ u ∈ us,
+                          u ≠ 0 ∧ ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
+                B ⊆ P - P + (P - P) →
+                  ↑(∑ v ∈ vs, Finset.image (fun x => v * x) B).card ≤ ↑P.card * Real.exp (40 * ↑d ^ 3 * R ^ 4)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

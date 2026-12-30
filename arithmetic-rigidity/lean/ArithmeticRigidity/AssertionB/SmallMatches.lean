@@ -34,6 +34,9 @@ rotations together cost `O(ω n³ R^0.21)`."
   the incidence theorem of Guth and Katz, in the form (2.1).
 * `small_height_cost`: both parts together, at most `(1 + C₁ c (R^0.21 + 1)) ω n³`
   comparisons with ratio of height at most `R^0.2`, where `c` is the constant of (2.1).
+
+`RichMotions.lean` derives the bound on the sum of `k_g²` from the theorem of Guth and Katz
+in its usual form, and restates `small_height_cost` on that hypothesis.
 -/
 import ArithmeticRigidity.AssertionB.HeightCount
 import ArithmeticRigidity.AssertionB.PairsToPoints

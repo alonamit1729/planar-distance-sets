@@ -1,0 +1,10 @@
+EXPORT-START 2026-12-30T21:59:58Z
+EXPORT-EXIT=0 2026-12-30T22:00:10Z
+-rw-r--r-- 1 root root 205959462 Dec 30 22:00 export/cone.ndjson
+adf6d0b82cc943c771cbb6aeaa1fcea96e46f3d580b03eeb40849317b5e46613  export/cone.ndjson
+LEANCHECKER-START 2026-12-30T22:00:10Z
+LEANCHECKER-EXIT=0 2026-12-30T22:00:39Z
+Lean default kernel accepts the solution
+NANODA-START 2026-12-30T22:00:39Z
+NANODA-EXIT=0 2026-12-30T22:00:58Z
+Checked 34133 declarations with no errors

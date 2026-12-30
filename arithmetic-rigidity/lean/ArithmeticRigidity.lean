@@ -4,6 +4,8 @@ import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.HeightCount
 import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairsToPoints
+import ArithmeticRigidity.AssertionB.RichMotions
+import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.Constants
 import ArithmeticRigidity.Defs

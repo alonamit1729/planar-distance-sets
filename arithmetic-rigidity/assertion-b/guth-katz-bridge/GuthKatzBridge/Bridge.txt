@@ -1,0 +1,5 @@
+GuthKatzBridge.guthKatz_richMotions : ∃ C, 0 ≤ C ∧ ∀ (Q : Finset ℂ), ArithmeticRigidity.AssertionB.RichMotionTail Q C
+'GuthKatzBridge.rich_motions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GuthKatzBridge.guthKatz_richMotions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceEntropy.Wall.equal_cap_two_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.graph_incidence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
