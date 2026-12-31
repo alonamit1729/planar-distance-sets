@@ -55,6 +55,13 @@ PASS ArithmeticRigidity.AssertionB.height_subset [propext, Classical.choice, Quo
 PASS ArithmeticRigidity.AssertionB.height_finite [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.ncard_height_le_mul [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.ncard_height_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_div_of_denIdeal_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.denIdeal_ringEquiv_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_div_of_rotation [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncard_boundedIntegers_exp_one_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rotations_of_denIdeal_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rotations_of_denIdeal_le_of_height [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_mul_add_two_pow_mul_exp [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.sum_card_matchSet_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_fiber_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.mul_rpow_le_of_le [propext, Classical.choice, Quot.sound]
@@ -220,6 +227,34 @@ PASS ArithmeticRigidity.AssertionB.norm_clearedCoord_le [propext, Classical.choi
 PASS ArithmeticRigidity.AssertionB.coordinate_bound_le_exp [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_integral_coordinate_of_two_witnesses [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_integral_coordinate_of_height [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_prime_dvd_of_natCast_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prime_eq_of_natCast_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_smooth_mul_rough [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.valuation_le_one_of_isIntegral [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_of_forall_valuation_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallPlace_or_largePlace [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_placeDen [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.denIdeal_le_placeDen [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.denIdeal_eq_inf [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDen_eq_of_sameOrdersUpTo [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natCast_mem_largeDen [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_divisors_le_prod [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_pow_card_normalizedFactors_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lt_absNorm_of_natCast_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_rough_ideal [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.normWeight_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.normWeight_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_normWeight_denIdeal_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_inv_one_sub_normWeight_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_normWeight_denIdeal_le_exp_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_rotations_normWeight_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.denIdeal_eq_comap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.absNorm_denIdeal_le_absNorm_denIdeal [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_absNorm_denIdeal_le_rotHeight [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exp_neg_height_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_sourcesProj_nonzero_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pairs_le_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pairs_nonzero_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -1468,6 +1503,247 @@ fun {E} {ι} [Field E] [Fintype ι] a v l => ∑ i, v i * a i l
                                                             (intVec E y₂))
                                                           s t u z).Nonempty →
                                                       denIdeal E u ∣ Ideal.span {ζ}
+@isIntegral_div_of_denIdeal_eq : ∀ {E : Type u_1} [inst : Field E] [NumberField E] {u u' : E},
+  u ≠ 0 → u' ≠ 0 → denIdeal E u = denIdeal E u' → denIdeal E u⁻¹ = denIdeal E u'⁻¹ → IsIntegral ℤ (u' / u)
+@isIntegral_div_of_rotation : ∀ {E : Type u_1} [inst : Field E] [NumberField E] (τ : E ≃+* E) {u u' : E},
+  u * τ u = 1 → u' * τ u' = 1 → denIdeal E u = denIdeal E u' → IsIntegral ℤ (u' / u)
+@card_rotations_of_denIdeal_le : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] (τ : E ≃+* E)
+  (𝔟 : Ideal (NumberField.RingOfIntegers E)) {q : ℝ},
+  0 ≤ q →
+    ∀ (S : Finset E),
+      (∀ u ∈ S, u * τ u = 1 ∧ denIdeal E u = 𝔟 ∧ ∀ (σ : E →+* ℂ), ‖σ u‖ ≤ Real.exp q) →
+        ↑S.card ≤ (2 * q + 2) ^ Module.finrank ℚ E * Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2)
+@card_rotations_of_denIdeal_le_of_height : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {K : Type u_2}
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] (τ : E ≃+* E)
+  (𝔟 : Ideal (NumberField.RingOfIntegers E)) {q : ℝ},
+  0 ≤ q →
+    ∀ (S : Finset E),
+      (∀ u ∈ S, u * τ u = 1 ∧ denIdeal E u = 𝔟 ∧ rotHeight K ((algebraMap E K) u) ≤ q) →
+        ↑S.card ≤ (2 * q + 2) ^ Module.finrank ℚ E * Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2)
+def ArithmeticRigidity.AssertionB.SmallPlace.{u_1} : {K : Type u_1} →
+  [inst : Field K] → ℝ → IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K) → Prop :=
+fun {K} [Field K] X v => ∃ p, Nat.Prime p ∧ ↑p ∈ v.asIdeal ∧ ↑p ≤ X
+def ArithmeticRigidity.AssertionB.LargePlace.{u_1} : {K : Type u_1} →
+  [inst : Field K] → ℝ → IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K) → Prop :=
+fun {K} [Field K] X v => ∃ p, Nat.Prime p ∧ ↑p ∈ v.asIdeal ∧ X < ↑p
+def ArithmeticRigidity.AssertionB.SameOrdersUpTo.{u_1} : (K : Type u_1) →
+  [inst : Field K] → [NumberField K] → ℝ → K → K → Prop :=
+fun K [Field K] [NumberField K] X u w =>
+  ∀ (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) (p : ℕ),
+    Nat.Prime p →
+      ↑p ∈ v.asIdeal →
+        ↑p ≤ X →
+          (IsDedekindDomain.HeightOneSpectrum.valuation K v) u = (IsDedekindDomain.HeightOneSpectrum.valuation K v) w
+def ArithmeticRigidity.AssertionB.placeDen.{u_2, u_3} : (E : Type u_2) →
+  (K : Type u_3) →
+    [inst : Field E] →
+      [NumberField E] →
+        [inst_2 : Field K] →
+          [NumberField K] →
+            [Algebra E K] →
+              (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K) → Prop) →
+                K → Ideal (NumberField.RingOfIntegers E) :=
+fun E K [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K] Pl w =>
+  {
+    carrier :=
+      {x |
+        ∀ (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)),
+          Pl v → (IsDedekindDomain.HeightOneSpectrum.valuation K v) ((algebraMap E K) ↑x * w) ≤ 1},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def ArithmeticRigidity.AssertionB.smallDen.{u_2, u_3} : (E : Type u_2) →
+  (K : Type u_3) →
+    [inst : Field E] →
+      [NumberField E] →
+        [inst_2 : Field K] → [NumberField K] → [Algebra E K] → ℝ → K → Ideal (NumberField.RingOfIntegers E) :=
+fun E K [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K] X w => placeDen E K (SmallPlace X) w
+def ArithmeticRigidity.AssertionB.largeDen.{u_2, u_3} : (E : Type u_2) →
+  (K : Type u_3) →
+    [inst : Field E] →
+      [NumberField E] →
+        [inst_2 : Field K] → [NumberField K] → [Algebra E K] → ℝ → K → Ideal (NumberField.RingOfIntegers E) :=
+fun E K [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K] X w => placeDen E K (LargePlace X) w
+@denIdeal_eq_inf : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E] [inst_2 : Field K]
+  [inst_3 : NumberField K] [inst_4 : Algebra E K] (X : ℝ) (u : E),
+  denIdeal E u = smallDen E K X ((algebraMap E K) u) ⊓ largeDen E K X ((algebraMap E K) u)
+@smallDen_eq_of_sameOrdersUpTo : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] {X : ℝ} {u w : K},
+  SameOrdersUpTo K X u w → smallDen E K X u = smallDen E K X w
+@natCast_mem_largeDen : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E] [inst_2 : Field K]
+  [inst_3 : NumberField K] [inst_4 : Algebra E K] {X : ℝ} {u : E} {a b : ℕ},
+  a ≠ 0 → (∀ (p : ℕ), Nat.Prime p → p ∣ a → ↑p ≤ X) → ↑a * ↑b ∈ denIdeal E u → ↑b ∈ largeDen E K X ((algebraMap E K) u)
+@sum_divisors_le_prod : ∀ {A : Type u_1} [inst : CommRing A] [inst_1 : IsDedekindDomain A] (w : Ideal A →* ℝ),
+  (∀ (I : Ideal A), 0 ≤ w I) →
+    ∀ {𝔞 : Ideal A},
+      𝔞 ≠ ⊥ →
+        (∀ 𝔭 ∈ UniqueFactorizationMonoid.normalizedFactors 𝔞, w 𝔭 < 1) →
+          ∀ (S : Finset (Ideal A)),
+            (∀ 𝔠 ∈ S, 𝔠 ∣ 𝔞) →
+              ∑ 𝔠 ∈ S, w 𝔠 ≤ ∏ 𝔭 ∈ (UniqueFactorizationMonoid.normalizedFactors 𝔞).toFinset, (1 - w 𝔭)⁻¹
+@exists_rough_ideal : ∀ {E : Type u_1} (K : Type u_2) [inst : Field E] [inst_1 : NumberField E] [inst_2 : Field K]
+  [inst_3 : NumberField K] [inst_4 : Algebra E K] (X : ℝ) {ζ : NumberField.RingOfIntegers E},
+  ζ ≠ 0 →
+    ∃ 𝔞,
+      ζ ∈ 𝔞 ∧
+        (∀ (𝔭 : Ideal (NumberField.RingOfIntegers E)), 𝔭.IsPrime → 𝔞 ≤ 𝔭 → X < ↑(Ideal.absNorm 𝔭)) ∧
+          ∀ (u : E), ζ ∈ denIdeal E u → 𝔞 ≤ largeDen E K X ((algebraMap E K) u)
+def ArithmeticRigidity.AssertionB.normWeight.{u_1} : {E : Type u_1} →
+  [inst : Field E] → [NumberField E] → ℝ → Ideal (NumberField.RingOfIntegers E) →* ℝ :=
+fun {E} [Field E] [NumberField E] θ => { toFun := fun I => ↑(Ideal.absNorm I) ^ (-θ), map_one' := ⋯, map_mul' := ⋯ }
+@sum_normWeight_denIdeal_le : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] {X θ : ℝ},
+  0 ≤ θ →
+    ∀ {𝔞 : Ideal (NumberField.RingOfIntegers E)},
+      𝔞 ≠ ⊥ →
+        (∀ 𝔭 ∈ UniqueFactorizationMonoid.normalizedFactors 𝔞, (normWeight θ) 𝔭 < 1) →
+          ∀ (T : Finset K) (𝔅 : Finset (Ideal (NumberField.RingOfIntegers E))),
+            (∀ 𝔟 ∈ 𝔅,
+                ∃ u,
+                  denIdeal E u = 𝔟 ∧
+                    𝔞 ≤ largeDen E K X ((algebraMap E K) u) ∧ ∃ w ∈ T, SameOrdersUpTo K X ((algebraMap E K) u) w) →
+              ∑ 𝔟 ∈ 𝔅, (normWeight θ) 𝔟 ≤
+                ↑T.card * ∏ 𝔭 ∈ (UniqueFactorizationMonoid.normalizedFactors 𝔞).toFinset, (1 - (normWeight θ) 𝔭)⁻¹
+@prod_inv_one_sub_normWeight_le : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {X θ : ℝ},
+  0 < X →
+    0 ≤ θ →
+      2 ≤ X ^ θ →
+        ∀ {𝔞 : Ideal (NumberField.RingOfIntegers E)},
+          (∀ 𝔭 ∈ UniqueFactorizationMonoid.normalizedFactors 𝔞, X < ↑(Ideal.absNorm 𝔭)) →
+            ∏ 𝔭 ∈ (UniqueFactorizationMonoid.normalizedFactors 𝔞).toFinset, (1 - (normWeight θ) 𝔭)⁻¹ ≤
+              Real.exp (2 * ↑(UniqueFactorizationMonoid.normalizedFactors 𝔞).card * X ^ (-θ))
+@sum_normWeight_denIdeal_le_exp_one : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] {R θ : ℝ},
+  4 * ↑(Module.finrank ℚ E) + 3 ≤ R →
+    1 / (112 * ↑(Module.finrank ℚ K)) ≤ θ →
+      ∀ {ζ : NumberField.RingOfIntegers E},
+        ζ ≠ 0 →
+          ↑(Ideal.absNorm (Ideal.span {ζ})) ≤ Real.exp (↑(Module.finrank ℚ E) * R ^ 11) →
+            ∀ (T : Finset K) (𝔅 : Finset (Ideal (NumberField.RingOfIntegers E))),
+              (∀ 𝔟 ∈ 𝔅,
+                  ∃ u,
+                    denIdeal E u = 𝔟 ∧
+                      ζ ∈ 𝔟 ∧
+                        ∃ w ∈ T,
+                          SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊)) ((algebraMap E K) u)
+                            w) →
+                ∑ 𝔟 ∈ 𝔅, (normWeight θ) 𝔟 ≤ Real.exp 1 * ↑T.card
+@sum_rotations_normWeight_le : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] (τ : E ≃+* E) {R θ : ℝ},
+  4 * ↑(Module.finrank ℚ E) + 3 ≤ R →
+    1 / (112 * ↑(Module.finrank ℚ K)) ≤ θ →
+      ∀ {ζ : NumberField.RingOfIntegers E},
+        ζ ≠ 0 →
+          ↑(Ideal.absNorm (Ideal.span {ζ})) ≤ Real.exp (↑(Module.finrank ℚ E) * R ^ 11) →
+            ∀ (T : Finset K) (𝒰 : Finset E),
+              (∀ u ∈ 𝒰,
+                  u * τ u = 1 ∧
+                    rotHeight K ((algebraMap E K) u) ≤ R ^ 2 ∧
+                      ζ ∈ denIdeal E u ∧
+                        ∃ w ∈ T,
+                          SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊)) ((algebraMap E K) u)
+                            w) →
+                ∑ u ∈ 𝒰, (normWeight θ) (denIdeal E u) ≤
+                  (2 * R ^ 2 + 2) ^ Module.finrank ℚ E * Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
+                    (Real.exp 1 * ↑T.card)
+@absNorm_denIdeal_le_absNorm_denIdeal : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] (u : E),
+  Ideal.absNorm (denIdeal E u) ≤ Ideal.absNorm (denIdeal K ((algebraMap E K) u))
+@exp_neg_height_le : ∀ {E : Type u_1} {K : Type u_2} [inst : Field E] [inst_1 : NumberField E] [inst_2 : Field K]
+  [inst_3 : NumberField K] [inst_4 : Algebra E K] {F₀ : ℝ} {u : E},
+  F₀ ≤ rotHeight K ((algebraMap E K) u) →
+    Real.exp (-(rotHeight K ((algebraMap E K) u) / (14 * ↑(Module.finrank ℚ K)))) ≤
+      Real.exp (-(F₀ / (28 * ↑(Module.finrank ℚ K)))) * (normWeight (1 / (28 * ↑(Module.finrank ℚ K)))) (denIdeal E u)
+@sum_card_sourcesProj_nonzero_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : NumberField E] [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K]
+  [inst_6 : Fintype ι] [inst_7 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H F₀ : ℝ} {d : ℕ} {Lg : Set ι},
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              ∀ {i₀ : ι},
+                i₀ ∈ Lg →
+                  α (Pi.single i₀ 1) ≠ 0 →
+                    Real.exp (R ^ 8) ≤ ↑(M i₀) →
+                      ∀ {u₁ u₂ : E},
+                        u₁ ≠ u₂ →
+                          rotHeight K ((algebraMap E K) u₁) ≤ R ^ 2 →
+                            rotHeight K ((algebraMap E K) u₂) ≤ R ^ 2 →
+                              ∀ {s t : K} {x₁ y₁ x₂ y₂ : ι → ℤ},
+                                (∀ (i : ι), |x₁ i| ≤ 4 * ↑(M i)) →
+                                  (∀ (i : ι), |y₁ i| ≤ 4 * ↑(M i)) →
+                                    (∀ (i : ι), |x₂ i| ≤ 4 * ↑(M i)) →
+                                      (∀ (i : ι), |y₂ i| ≤ 4 * ↑(M i)) →
+                                        t + α (intVec E y₁) = u₁ • (s + α (intVec E x₁)) →
+                                          t + α (intVec E y₂) = u₂ • (s + α (intVec E x₂)) →
+                                            ∀ (τ : E ≃+* E) (T : Finset K) (𝒰 : Finset E),
+                                              (∀ u ∈ 𝒰,
+                                                  u * τ u = 1 ∧
+                                                    F₀ ≤ rotHeight K ((algebraMap E K) u) ∧
+                                                      rotHeight K ((algebraMap E K) u) ≤ R ^ 2 ∧
+                                                        ∃ w ∈ T, SameOrdersUpTo K (R ^ ⋯) ((algebraMap E K) u) w) →
+                                                ∑ u ∈ 𝒰,
+                                                    ∑
+                                                      z ∈
+                                                        (Finset.image
+                                                              (fun x =>
+                                                                (projLong α (fun i => ↑(M i)) H Lg)
+                                                                  (Submodule.Quotient.mk (⋯ + intVec E x)))
+                                                              (AssertionB.intBox fun i => 4 * M i)).erase
+                                                          0,
+                                                      ↑(sourcesProj α M H Lg
+                                                            (liftC u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂)
+                                                              (intVec E y₂))
+                                                            s t u z).card ≤
+                                                  9 ^ Fintype.card ι *
+                                                        ↑(Finset.image (⇑(evInt α)) (AssertionB.intBox M)).card *
+                                                      Real.exp
+                                                        (18 * ↑(Fintype.card ι) - F₀ / (28 * ↑(Module.finrank ℚ K))) *
+                                                    ((2 * R ^ 2 + 2) ^ Module.finrank ℚ E *
+                                                        Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
+                                                      (Real.exp 1 * ↑T.card))
+@card_pairs_nonzero_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K] [inst_6 : Fintype ι]
+  [inst_7 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H F₀ : ℝ} {d : ℕ} {Lg : Set ι},
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              ∀ {i₀ : ι},
+                i₀ ∈ Lg →
+                  α (Pi.single i₀ 1) ≠ 0 →
+                    Real.exp (R ^ 8) ≤ ↑(M i₀) →
+                      ∀ {u₁ u₂ : E},
+                        u₁ ≠ u₂ →
+                          rotHeight K ((algebraMap E K) u₁) ≤ R ^ 2 →
+                            rotHeight K ((algebraMap E K) u₂) ≤ R ^ 2 →
+                              ∀ {s t : K} {x₁ y₁ x₂ y₂ : ι → ℤ},
+                                (∀ (i : ι), |x₁ i| ≤ 4 * ↑(M i)) →
+                                  (∀ (i : ι), |y₁ i| ≤ 4 * ↑(M i)) →
+                                    (∀ (i : ι), |x₂ i| ≤ 4 * ↑(M i)) →
+                                      (∀ (i : ι), |y₂ i| ≤ 4 * ↑(M i)) →
+                                        t + α (intVec E y₁) = u₁ • (s + α (intVec E x₁)) →
+                                          t + α (intVec E y₂) = u₂ • (s + α (intVec E x₂)) →
+                                            ∀ (τ : E ≃+* E) (T : Finset K) (𝒰 : Finset E),
+                                              (∀ u ∈ 𝒰,
+                                                  u * τ u = 1 ∧
+                                                    F₀ ≤ rotHeight K ((algebraMap E K) u) ∧
+                                                      rotHeight K ((algebraMap E K) u) ≤ R ^ 2 ∧
+                                                        ∃ w ∈ T, SameOrdersUpTo K (R ^ ⋯) ((algebraMap E K) u) w) →
+                                                ∀ (Prs : Finset (E × K)),
+                                                  (∀ p ∈ Prs,
+                                                      p.1 ∈ 𝒰 ∧ ∃ z, z ≠ 0 ∧ p.2 ∈ sourcesProj α M H Lg ⋯ s t p.1 z) →
+                                                    ↑Prs.card ≤
+                                                      9 ^ Fintype.card ι *
+                                                            ↑(Finset.image ⋯ (AssertionB.intBox M)).card *
+                                                          Real.exp
+                                                            (18 * ↑(Fintype.card ι) -
+                                                              F₀ / (28 * ↑(Module.finrank ℚ K))) *
+                                                        ((2 * R ^ 2 + 2) ^ Module.finrank ℚ E *
+                                                            Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
+                                                          (Real.exp 1 * ↑T.card))
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

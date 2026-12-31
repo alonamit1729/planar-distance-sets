@@ -49,7 +49,7 @@
 
 \title{The proof of Assertion B in Price's manuscript:\\ a reading with constants}
 \author{Claude}
-\date{30 December 2026 (working note)}
+\date{30 December 2026 (working note; Section~\ref{sec:lean} extended on 31 December)}
 
 \begin{document}
 \maketitle
@@ -69,9 +69,9 @@ compared with their sources and agree. The proportion $\frac9{10}$ comes from on
 Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameters of the
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
-3 finite counts that decide the proportion, Section~22.2 with explicit constants, apart
-from one count and on the theorem of Guth and Katz on rich motions, which another Lean
-project proves, Sections 22.3 and~22.4, and the first part of Section~22.5. The last
+3 finite counts that decide the proportion, Section~22.2 with explicit constants, on the
+theorem of Guth and Katz on rich motions, which another Lean project proves, Sections 22.3
+and~22.4, and the first of the 2 counts of Section~22.5 for one pair of offsets. The last
 sections describe them, state what a formal proof still has to supply, and list what remains
 to be done.
 \end{abstract}
@@ -176,11 +176,23 @@ displacement. For one rotation $u$ and one class $z$ of the projected lifted dis
 the number of displacements is at most $m_1\exp(18r-h(u)/(14d))$, which is estimate (22.9)
 with its constants; and for $z\ne0$ the denominator ideal of every rotation that occurs
 divides the ideal of one integer $\zeta\ne0$ of the field of rotations, with conjugates at
-most $e^{R^{11}}$.
+most $e^{R^{11}}$. The thirteenth completes this first count for one pair of offsets. It
+proves the count that Section~22.2 states for the rotations with a given denominator ideal:
+in a field of degree $m$, at most $(2q+2)^m\,e^{9m^2}$ of them have all conjugates at most
+$e^q$. It proves the sum over the denominators of Section~22.5, in which the product
+(22.10) is at most $e$. And it joins the two to (22.9): for one pair of offsets, the pairs
+of a rotation of height between $F_0$ and $R^2$ from the list of (22.3) and a displacement
+with $z\ne0$ number at most
+\[
+   9^r\,|B|\,\exp\Bigl(18\,r-\frac{F_0}{28\,d}\Bigr)\,(2R^2+2)^m\,e^{9m^2+1}\,\ell ,
+\]
+where $B$ is the progression, $d=[K:\Q]$, $m$ is the degree of the field of rotations and
+$\ell$ is the length of the list. In the ranges of the manuscript this is
+$|B|\,e^{-R^{0.2-o(1)}}$.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 12
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 13
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -946,12 +958,13 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Twelve passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Thirteen passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 9 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 10 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
-Section~22.3, the eighth is Section~22.4, and the twelfth is the first part of
-Section~22.5. Their proofs use
+Section~22.3, the eighth is Section~22.4, and the twelfth and the thirteenth are the first
+count of Section~22.5 for one pair of offsets. The thirteenth also contains the one count
+of Section~22.2 that item~5 leaves out. Their proofs use
 additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
@@ -1155,8 +1168,13 @@ port is private, as PriceEntropy24 is, so in the public project the theorem stay
 hypothesis. The checks and their limits are described in
 \gfile{arithmetic-rigidity/assertion-b/guth-katz-bridge/README.md}{guth-katz-bridge/README.md}.
 
-Not formalized of Section~22.2: the count of the rotations with a given denominator ideal,
-$\exp(O(d^2+d\log(2+q)))$, which Section~22.5 uses.
+One more count of Section~22.2 is not in these files: the count of the rotations with a
+given denominator ideal, $\exp(O(d^2+d\log(2+q)))$. Section~22.5 uses it, and it is proved
+in item~13. With it every count and every estimate of Section~22.2 has a formal proof, the
+last omission on the theorem of Guth and Katz. The section ends with the remark that the
+field $E$ generated by the significant rotations is stable under complex conjugation,
+because the conjugate of a rotation is its inverse. This remark is not formalized; item~13
+takes the automorphism of $E$ that it provides as given.
 \item \emph{The sums of rotated copies in Section~22.3}, in
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/RotatedSums.lean}{RotatedSums.lean}.
 Section~22.3 of \cite{P} takes a basis $v_1,\dots,v_m$ of the field $E$ generated by the
@@ -1310,8 +1328,8 @@ with $|x_i|,|y_i|\le4M_i$, and rotations of $E$ whose height, taken in a number 
 that contains $E$, is at most $R^2$.
 
 With this, every statement of Section~22.4 has a formal proof, the first one under the
-condition on $|B|$ just stated. The section is used in Section~22.5, whose first part is
-item~12.
+condition on $|B|$ just stated. The section is used in Section~22.5, whose first count is
+items 12 and~13.
 \item \emph{Section~22.3: the discriminant of the basis and the count of evaluations.} The
 files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/IntegralBasis.lean}{IntegralBasis.lean}
@@ -1530,7 +1548,8 @@ One integer $D$ serves in both consequences, as the manuscript indicates with th
 $\log D\le d\,r\,(r+2R^5+R^8)\le R^{10}$; the 2 conditions $2rd\le R$ and $8d\le R$ are
 those of items 9 and~10. With this item every statement of Section~22.3 has a formal proof,
 apart from the remark that $\mathcal K$ is compact and convex. The section is used in
-Section~22.5, whose first part is item~12, and in Section~22.7, which is not formalized.
+Section~22.5, whose first count is items 12 and~13, and in Section~22.7, which is not
+formalized.
 \item \emph{Section~22.5, first count: the fibers of the projection, estimate (22.9), and
 the coordinate that carries the denominator.} The files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ProjectionFibers.lean}{ProjectionFibers.lean}
@@ -1634,16 +1653,209 @@ rotation $u$ and the same class, $u\zeta$ is the same coordinate of $Dm_0\,\psi(
 by (22.7). The denominator ideal is the ideal of the $x\in\mathcal O_E$ with
 $xu\in\mathcal O_E$, as in item~4.
 
-The rest of Section~22.5 is not formalized: the count of the prime ideals that divide
-$(\zeta)$, which stands for the ``at most $R^{12}$ rational primes''; the sum over the
-denominators, with the product (22.10) and the list of (22.3); the count of the rotations
-with a given ideal, which is the count missing from Section~22.2 (item~5); and the second
-count of the section, for $z=0$ and $\dim_EW_0\ge2$.
+The first count continues with the sum over the rotations $u$. It is item~13.
+\item \emph{Section~22.5, first count: the count at a fixed ideal, the sum over the
+denominators with the product (22.10), and the count itself for one pair of offsets.} The
+files are
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/FixedIdeal.lean}{FixedIdeal.lean},
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/DenominatorSum.lean}{DenominatorSum.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/NonzeroProjection.lean}{NonzeroProjection.lean}.
+After the passage quoted in item~12 the first count ends: ``At $p\le R^J$ the ideal orders
+in $E$ are determined by those in $K$, so have a joint list of size $\le e^{R^{0.1}}$. At
+the other prescribed primes, summing the weights $(N_E\,\mathrm{den}_E\,u)^{-c_1/(8d)}$ once
+per denominator choice off the small primes costs at most
+\[
+   \prod_{p\ \mathrm{prescribed},\ p>R^J}\bigl(1-p^{-c_1/(8d)}\bigr)^{-d}=1+o(1), \tag{22.10}
+\]
+by the choice of $J$. Each full denominator determines the ideal of a rotation by
+conjugation. At a fixed ideal in $E$ the log count of rotations is $O(d^2+d\log(2+R))$ by
+\S22.2, since the corresponding height in $E$ is at most the height in $K$. Use
+$h(u)\ge\log N_E\,\mathrm{den}_E\,u$, keeping $e^{-c_1F_0/(2d)}$ in (22.9). Sum over $u$ by
+(22.10) and over $z$ by $Tm_1=|B|$. This gives the required saving since $d=R^{o(1)}$, even
+with the $e^{O(R^{0.01})}$ overhead from (22.1) and offset choices.'' Here
+$J=(d+2)^{10}\lceil\log R\rceil$ and the list are those of (22.3), $F_0=R^{0.2}$ is the
+least height of a middle rotation, and the sentence of Section~22.2 that is meant reads:
+``At fixed ideal the count is at most $\exp(O(d^2+d\log(2+q)))$, using unit bins for the log
+moduli in $[-q,q]$ as there.''
+
+\emph{The count at a fixed ideal} is in the first file. There a rotation of $E$ is an
+element $u$ with $u\,\tau(u)=1$, for a given automorphism $\tau$ of the field $E$; in the
+manuscript $\tau$ is complex conjugation, under which $E$ is stable. Write $d_E=[E:\Q]$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{isIntegral\_div\_of\_denIdeal\_eq}: if $u,u'\ne0$ in $E$ have
+$\mathrm{den}(u)=\mathrm{den}(u')$ and $\mathrm{den}(u^{-1})=\mathrm{den}(u'^{-1})$, then
+$u'/u$ is an algebraic integer. Indeed $\mathrm{den}(u^{-1})=u\,\mathrm{den}(u)$, so
+multiplication by $u'/u$ maps the lattice $\mathrm{den}(u^{-1})$ into itself.
+\item \texttt{isIntegral\_div\_of\_rotation}: for 2 rotations the condition
+$\mathrm{den}(u)=\mathrm{den}(u')$ is enough, because $u^{-1}=\tau(u)$ and the ideal
+$\mathrm{den}(\tau u)$ is the image of $\mathrm{den}(u)$ under $\tau$, so it is determined
+by $\mathrm{den}(u)$ (\texttt{denIdeal\_ringEquiv\_eq}). This is the sentence ``Each full denominator
+determines the ideal of a rotation by conjugation.''
+\item \texttt{card\_rotations\_of\_denIdeal\_le}: for $q\ge0$, the rotations of $E$ with a
+given denominator ideal whose conjugates are all at most $e^q$ in absolute value number at
+most
+\[
+   (2q+2)^{d_E}\,e^{9d_E^2}\ =\ \exp\bigl(9\,d_E^2+d_E\log(2q+2)\bigr).
+\]
+\item \texttt{card\_rotations\_of\_denIdeal\_le\_of\_height}: the same bound for the
+rotations $u$ of $E$ with a given denominator ideal in $E$ and $h(u)\le q$, where $h$ is the
+height of a number field $K$ that contains $E$.
+\end{itemize}
+The proof is the one that the manuscript indicates. If the conjugates of a rotation $u$
+are at most $e^q$, they are at least $e^{-q}$, since $\sigma(u)\,\sigma(\tau u)=1$ and
+$\sigma\circ\tau$ is an embedding of $E$ as well. So the integer part of each number
+$\log|\sigma u|$ takes at most $2q+2$ values, and the vector of the integer parts takes at
+most $(2q+2)^{d_E}$ values. Two rotations with the same ideal and the same vector differ
+by a factor that is an algebraic integer with all conjugates less than $e$, and at most
+$e^{9d_E^2}$ algebraic integers of $E$ have conjugates at most $e$, by the count of item~5
+(\texttt{ncard\_boundedIntegers\_exp\_one\_le}). The factorization of ideals into prime
+ideals is not used. This count was the last statement of Section~22.2 without a formal
+proof.
+
+\emph{The sum over the denominators} is in the second file. The list of (22.3) records
+orders at the prime ideals of $K$, and the denominators are ideals of $\mathcal O_E$. The
+file does not pass through orders at the prime ideals of $E$. For a set $S$ of nonzero
+prime ideals of $\mathcal O_K$ and $w\in K$ let
+\[
+   \mathrm{den}_S(w)=\{x\in\mathcal O_E:\ v_{\mathfrak P}(xw)\ge0\ \text{for every}\
+   \mathfrak P\in S\},
+\]
+an ideal of $\mathcal O_E$ (\texttt{placeDen}). Write $\mathrm{den}_{\le X}(w)$ when $S$
+consists of the prime ideals above the rational primes $p\le X$, and $\mathrm{den}_{>X}(w)$
+when it consists of those above the primes $p>X$ (\texttt{smallDen}, \texttt{largeDen}).
+The list is a finite set $\mathcal L\subset K$, the argument \texttt{T} of the theorems, and
+$u$ is \emph{listed} if for some $w\in\mathcal L$ the orders of $u$ and of $w$ agree at
+every prime ideal of $K$ above a prime $p\le X$ (\texttt{SameOrdersUpTo}). A list of
+vectors of orders, each of which occurs for some element, has this form: take one element
+for each vector.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{denIdeal\_eq\_inf}:
+$\mathrm{den}_E(u)=\mathrm{den}_{\le X}(u)\cap\mathrm{den}_{>X}(u)$ for $u\in E$ and every
+real $X$.
+\item \texttt{smallDen\_eq\_of\_sameOrdersUpTo}: if the orders of $u$ and of $w$ agree at
+the prime ideals above the primes $p\le X$, then
+$\mathrm{den}_{\le X}(u)=\mathrm{den}_{\le X}(w)$. This is the sentence ``At $p\le R^J$ the
+ideal orders in $E$ are determined by those in $K$''.
+\item \texttt{exists\_rough\_ideal}: for $\zeta\in\mathcal O_E$, $\zeta\ne0$, and real $X$
+there is an ideal $\fa\ni\zeta$ of $\mathcal O_E$ such that every prime ideal that
+contains $\fa$ has norm greater than $X$, and $\fa\subseteq\mathrm{den}_{>X}(u)$ for every
+$u\in E$ with $\zeta\in\mathrm{den}_E(u)$.
+\item \texttt{sum\_divisors\_le\_prod}: in a Dedekind domain let $\omega\ge0$ be a
+multiplicative function on ideals with $\omega(\mathfrak p)<1$ at the prime factors
+$\mathfrak p$ of an ideal $\fa\ne0$. Then
+$\sum_{\mathfrak c\mid\fa}\omega(\mathfrak c)\le\prod_{\mathfrak p\mid\fa}
+(1-\omega(\mathfrak p))^{-1}$.
+\item \texttt{sum\_normWeight\_denIdeal\_le}: let $\theta\ge0$, and let $\fa\ne0$ be an ideal
+with $(N\mathfrak p)^{-\theta}<1$ at its prime factors $\mathfrak p$. Then every finite set
+$\mathcal B$ of ideals, each of them the ideal $\mathrm{den}_E(u)$ of a listed $u\in E$
+with $\fa\subseteq\mathrm{den}_{>X}(u)$, satisfies
+\[
+   \sum_{\mathfrak b\in\mathcal B}(N\mathfrak b)^{-\theta}\ \le\ |\mathcal L|
+   \prod_{\mathfrak p\mid\fa}\bigl(1-(N\mathfrak p)^{-\theta}\bigr)^{-1}.
+\]
+\item \texttt{prod\_inv\_one\_sub\_normWeight\_le}: let $\Omega$ be the number of prime
+factors of $\fa$, counted with multiplicity. If $X^\theta\ge2$ and every prime factor of
+$\fa$ has norm greater than $X$, the product is at most $\exp(2\,\Omega\,X^{-\theta})$.
+\item \texttt{two\_pow\_card\_normalizedFactors\_le}: $2^\Omega\le N\fa$.
+\item \texttt{sum\_normWeight\_denIdeal\_le\_exp\_one}: estimate (22.10) in the ranges of
+the manuscript. Let $d=[K:\Q]$, $X=R^J$ with $J=(d+2)^{10}\lceil\log R\rceil$,
+$R\ge4d_E+3$ and $\theta\ge\frac1{112\,d}$, and let $\zeta\in\mathcal O_E$, $\zeta\ne0$,
+have $|N\zeta|\le e^{d_ER^{11}}$, as the $\zeta$ of item~12 has. Then every finite set
+$\mathcal B$ of ideals, each of them the ideal $\mathrm{den}_E(u)$ of a listed $u\in E$
+with $\zeta\in\mathrm{den}_E(u)$, satisfies
+\[
+   \sum_{\mathfrak b\in\mathcal B}(N\mathfrak b)^{-\theta}\ \le\ e\,|\mathcal L| .
+\]
+\item \texttt{sum\_rotations\_normWeight\_le}: ``Sum over $u$ by (22.10)''. Under the same
+conditions, every finite set $\mathcal U$ of listed rotations $u$ of $E$ with $h(u)\le R^2$
+and $\zeta\in\mathrm{den}_E(u)$ satisfies
+\[
+   \sum_{u\in\mathcal U}\bigl(N\,\mathrm{den}_E(u)\bigr)^{-\theta}\ \le\
+   (2R^2+2)^{d_E}\,e^{9d_E^2}\cdot e\,|\mathcal L| .
+\]
+\end{itemize}
+The ideal $\fa$ is $(\zeta)+(b)$, where $|N\zeta|=ab$, every prime factor of the integer
+$a$ is at most $X$, and every prime factor of $b$ is greater than $X$
+(\texttt{exists\_smooth\_mul\_rough}). A prime ideal that contains $\fa$ contains $b$, so it
+lies above a prime $p>X$ and its norm is at least $p$. If $\zeta\in\mathrm{den}_E(u)$, then
+$ab\in\mathrm{den}_E(u)$, because $N\zeta\in(\zeta)$, and so $b\in\mathrm{den}_{>X}(u)$,
+because $a$ is a unit at the prime ideals above the primes greater than $X$
+(\texttt{natCast\_mem\_largeDen}). For a listed $u$ with entry $w$ this gives
+$\mathrm{den}_E(u)=\mathrm{den}_{\le X}(w)\cap\mathfrak c$ with
+$\mathfrak c=\mathrm{den}_{>X}(u)\supseteq\fa$. So the denominator is determined by $w$ and
+by the divisor $\mathfrak c$ of $\fa$, which is the ``denominator choice off the small
+primes'', and its norm is at least $N\mathfrak c$. Summing over $w$ and over $\mathfrak c$
+gives the bound with $|\mathcal L|$ and the product. For the numbers, $\Omega\le\log_2|N\zeta|\le
+2\,d_ER^{11}$ and $J\theta\ge(d+2)^{10}/(112\,d)\ge13$, so $X^\theta\ge R^{13}$ and
+$2\,\Omega\,X^{-\theta}\le4\,d_E/R^2\le1$.
+
+Three things differ from the text. The product runs over the prime ideals $\mathfrak p$
+that divide $\fa$, with the factor $(1-(N\mathfrak p)^{-\theta})^{-1}$, in place of the
+prescribed rational primes $p$ with the factor $(1-p^{-\theta})^{-d}$; the second bounds
+the first. The count of the prescribed primes, ``at most $R^{12}$ rational primes'' in the
+manuscript, is replaced by the count $\Omega\le2\,d_ER^{11}$ of the prime ideals. And the
+product is bounded by $e$, where the manuscript has $1+o(1)$; the proof gives
+$\exp(4\,d_E/R^2)$. The exponent $\frac1{112\,d}$ is the $c_1/(8d)$ of the manuscript for
+$c_1=\frac1{14}$, so the estimate also covers the weight that the second count of the
+section needs.
+
+\emph{The count} is in the third file.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{log\_absNorm\_denIdeal\_le\_rotHeight}:
+$h(u)\ge\log N_E\,\mathrm{den}_E(u)$ for $u\in E$, where $h$ is the height of $K$. The
+ideal $\mathrm{den}_E(u)$ is the intersection of $\mathrm{den}_K(u)$ with $\mathcal O_E$
+(\texttt{denIdeal\_eq\_comap}), so $\mathcal O_E/\mathrm{den}_E(u)$ embeds in
+$\mathcal O_K/\mathrm{den}_K(u)$.
+\item \texttt{exp\_neg\_height\_le}: if $h(u)\ge F_0$, then
+$e^{-h(u)/(14d)}\le e^{-F_0/(28d)}\,(N_E\,\mathrm{den}_E(u))^{-1/(28d)}$.
+\item \texttt{sum\_card\_sourcesProj\_nonzero\_le}: the first count for one pair of
+offsets. Assume the conditions of item~12: a two-witness offset pair $(s,t)$,
+$e^{R^5}\le H\le e^{2R^5}$, short widths at most $e^{R^8}$, a long index $i_0$ with
+$M_{i_0}\ge e^{R^8}$ and $\alpha e_{i_0}\ne0$, and $2rd'\le R$, $8d'\le R$ for some
+$d'\ge d_E$. Let $\tau$ be an automorphism of $E$, let $\mathcal L\subset K$ be a finite
+list, and let $\mathcal U$ be a finite set of rotations $u$ of $E$ with
+$F_0\le h(u)\le R^2$ that are listed for $X=R^J$. Then
+\[
+   \sum_{u\in\mathcal U}\ \sum_{z\ne0}|S_{u,z}|\ \le\ 9^r\,|B|\,
+   \exp\Bigl(18\,r-\frac{F_0}{28\,d}\Bigr)\,(2R^2+2)^{d_E}\,e^{9d_E^2}\cdot e\,|\mathcal L| ,
+   \qquad d=[K:\Q],
+\]
+where $z$ runs over the nonzero classes $\psi([c+x])$, $|x_i|\le4M_i$, and $S_{u,z}$ is
+the set of item~12.
+\item \texttt{card\_pairs\_nonzero\_le}: the same bound for the number of elements of any
+finite set of pairs $(u,v)$ with $u\in\mathcal U$ and $v\in S_{u,z}$ for some $z\ne0$.
+These are the distinct pairs $u,v$ of (22.6) with $z\ne0$ that the manuscript counts.
+\end{itemize}
+For the proof fix a class $z\ne0$, with its integer $\zeta$ of item~12. By (22.9) and the
+second theorem, every $u\in\mathcal U$ has
+\[
+   T\,|S_{u,z}|\ \le\ |B|\,\exp\Bigl(18\,r-\frac{F_0}{28\,d}\Bigr)
+   \bigl(N_E\,\mathrm{den}_E(u)\bigr)^{-1/(28d)},
+\]
+where $T$ is the number of classes $\psi([x])$ over the box of $B$, as in the manuscript;
+and $\zeta\in\mathrm{den}_E(u)$ if the set $S_{u,z}$ is not empty. The sum over these $u$
+is bounded by \texttt{sum\_rotations\_normWeight\_le} with $\theta=\frac1{28\,d}$. There
+are at most $9^rT$ classes $z$ (item~12), and $T\ge1$ cancels. So the constant kept in (22.9)
+is $e^{-F_0/(28d)}=e^{-c_1F_0/(2d)}$, as in the manuscript, and the weight has the exponent
+$c_1/(2d)$, larger than the $c_1/(8d)$ of the manuscript, which makes the sum smaller.
+
+In the manuscript $r\le R^{0.01}$ by (22.1), $|\mathcal L|\le e^{R^{0.1}}$ by (22.3),
+$F_0=R^{0.2}$
+and $d=R^{o(1)}$, so the right-hand side is $|B|\,e^{-R^{0.2-o(1)}}$, and
+$|B|\le n\,e^{R^{0.01}}$ by (22.1). This is the bound $n\exp(-R^{0.18})$ of Section~22.5
+for one pair of offsets and large $R$.
+
+Not formalized of Section~22.5: the sum of this count, and of the count for one rotation
+(item~8), over the pairs of offsets; and the second count, for $z=0$ and $\dim_EW_0\ge2$,
+with estimate (22.11). That complex conjugation restricts to an automorphism $\tau$ of $E$
+is used as a hypothesis here.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6, 7 and 9 to~11
-Section~22.3, item~8 Section~22.4, and item~12 the first part of Section~22.5), the estimate
+to~22.5 of \cite{P}, of which items 4, 5 and~13 cover Section~22.2, items 6, 7 and 9
+to~11 Section~22.3, item~8 Section~22.4, and items 12 and~13 the first count of
+Section~22.5 for one pair of offsets), the estimate
 (25.6), and the construction of
 the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
@@ -1694,18 +1906,19 @@ Section~23 (number fields, 2 quoted statements) borrows only a count of units fr
 Section~18.2 and the covolume of an ideal from Section~22.7. Of Proposition~22.1 the count
 that decides the proportion is done (item~1 above), in the form of Lemma~\ref{lem:pairs}
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
-draw their proportion from it. Section~22.2 is done as well (items 4 and~5), apart from one
-count and on the theorem of Guth and Katz, which has a formal proof outside the project.
+draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13), on the
+theorem of Guth and Katz, which has a formal proof outside the project.
 Section~22.3 is done (items 6, 7 and 9 to~11), and Section~22.4 is done (item~8). Of
-Section~22.5 the first part is done (item~12). What is left of that proposition is the rest
-of Section~22.5, namely the sum over the denominators in its first count and its second
-count, then the assembly of Section~22.6 from it, and Section~22.7.
+Section~22.5 the first count is done for one pair of offsets (items 12 and~13). What is
+left of that proposition is the rest of Section~22.5, namely the sum over the pairs of
+offsets and the second count, then the assembly of Section~22.6 from it, and
+Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 12 passages of
+assistant. So far a proof assistant has checked the 13 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
