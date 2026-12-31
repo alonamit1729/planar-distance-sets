@@ -142,7 +142,33 @@ PASS ArithmeticRigidity.AssertionB.evaluations_exponent_le [propext, Classical.c
 PASS ArithmeticRigidity.AssertionB.discrBound_le_exp [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.two_mul_ceil_add_one_le_exp [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.norm_le_of_algebraMap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_integral_basis [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_evaluations_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mixedEmbedding_mem_span [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.span_mixedEmbedding_basis [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.normAtPlace_mixedEmbedding_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_le_of_normAtPlace_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_round [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_round_of_heights [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toMixed_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toMixed_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toMixed_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toMixed_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toMixed_smul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toMixed_mem_span_image [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_coeffs_of_mem_span_image [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toMixed_mem_relSpanReal [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.relSpanReal_eq_span_image_relSpan [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.InBody.of_sub_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.evalQ_mk [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mk_mem_latticeInterBody [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_finset_span_eq_relSpan [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_intBounded_lift [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.evalQ_injOn [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.evalQ_mapsTo [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncard_latticeInterBody_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncard_latticeInterBody_le_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_level_ncard_latticeInterBody_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -791,6 +817,18 @@ fun {ι} [Fintype ι] [DecidableEq ι] {K} [CommRing K] [DecidableEq K] β M T =
                         (2 * T + 1) ^ (Fintype.card ι * Fintype.card J) *
                           (∑ j, Finset.image (fun y => v j * y) (prog β M)).card ∧
                       ∀ (x : ι → E), (IntBounded x fun i => X * ↑(M i)) → ∑ i, (algebraMap E K) (x i) * β i ∈ F
+@exists_integral_basis : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] {S : Set K} {R : ℝ} {D : ℕ},
+  (∀ u ∈ S, rotHeight K u ≤ R ^ 2) →
+    ∀ {vs : Finset K},
+      (∀ v ∈ vs, v ∈ monomials S D) →
+        LinearIndepOn ℚ id ↑vs →
+          Submodule.span ℚ ↑vs = Subalgebra.toSubmodule (IntermediateField.adjoin ℚ S).toSubalgebra →
+            vs.card = Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) →
+              ∃ γ m,
+                (∀ (j : ↥vs), IsIntegral ℤ (γ j)) ∧
+                  (∀ (j : ↥vs) (σ : ↥(IntermediateField.adjoin ℚ S) →+* ℂ), ‖σ (γ j)‖ ≤ Real.exp (2 * ↑D * R ^ 2)) ∧
+                    (∀ (j : ↥vs), (algebraMap (↥(IntermediateField.adjoin ℚ S)) K) (γ j) = ↑(m j) * ↑j) ∧
+                      ∀ (j : ↥vs), ↑(m j) ≤ Real.exp (↑D * R ^ 2)
 @card_evaluations_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
   {ι : Type u_2} [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {P : Finset K} {S : Set K} {κ R : ℝ} {d : ℕ},
   P.Nonempty →
@@ -809,6 +847,164 @@ fun {ι} [Fintype ι] [DecidableEq ι] {K} [CommRing K] [DecidableEq K] β M T =
                       ↑F.card ≤ ↑P.card * Real.exp (R ^ 7) ∧
                         ∀ (x : ι → ↥(IntermediateField.adjoin ℚ S)),
                           (IntBounded x fun i => Real.exp (R ^ 6) * ↑(M i)) → ∑ i, ↑(x i) * β i ∈ F
+@exists_round : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {J : Type u_2} [inst_2 : Fintype J]
+  (γ : Module.Basis J ℚ E),
+  (∀ (j : J), IsIntegral ℤ (γ j)) →
+    ∀ {G : ℝ},
+      (∀ (j : J) (σ : E →+* ℂ), ‖σ (γ j)‖ ≤ G) →
+        ∀ (c : NumberField.mixedEmbedding.mixedSpace E),
+          ∃ a,
+            IsIntegral ℤ a ∧
+              ∀ (w : NumberField.InfinitePlace E),
+                (NumberField.mixedEmbedding.normAtPlace w) (c - (NumberField.mixedEmbedding E) a) ≤
+                  ↑(Fintype.card J) * G / 2
+@exists_round_of_heights : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] {S : Set K} {R : ℝ} {d : ℕ},
+  Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ≤ d →
+    8 * ↑d ≤ R →
+      (∀ u ∈ S, rotHeight K u ≤ R ^ 2) →
+        ∀ (c : NumberField.mixedEmbedding.mixedSpace ↥(IntermediateField.adjoin ℚ S)),
+          ∃ a,
+            IsIntegral ℤ a ∧
+              ∀ (w : NumberField.InfinitePlace ↥(IntermediateField.adjoin ℚ S)),
+                (NumberField.mixedEmbedding.normAtPlace w)
+                    (c - (NumberField.mixedEmbedding ↥(IntermediateField.adjoin ℚ S)) a) ≤
+                  Real.exp (R ^ 3)
+def ArithmeticRigidity.AssertionB.toMixed.{u_1, u_3} : {E : Type u_1} →
+  {ι : Type u_3} → [inst : Field E] → (ι → E) → ι → NumberField.mixedEmbedding.mixedSpace E :=
+fun {E} {ι} [Field E] x i => (NumberField.mixedEmbedding E) (x i)
+def ArithmeticRigidity.AssertionB.relSpanReal.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            ((ι → E) →ₗ[E] K) →
+              (ι → ℝ) →
+                ℝ → Submodule (NumberField.mixedEmbedding.mixedSpace E) (ι → NumberField.mixedEmbedding.mixedSpace E) :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] α M H =>
+  Submodule.span (NumberField.mixedEmbedding.mixedSpace E) (toMixed '' shortRelations α M H)
+def ArithmeticRigidity.AssertionB.InBody.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] → [inst_2 : _root_.Module E K] → ((ι → E) →ₗ[E] K) → (ι → ℝ) → ℝ → (ι → E) → Prop :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] α M H x =>
+  ∃ y,
+    (∀ (i : ι) (w : NumberField.InfinitePlace E), (NumberField.mixedEmbedding.normAtPlace w) (y i) ≤ M i) ∧
+      toMixed x - y ∈ relSpanReal α M H
+def ArithmeticRigidity.AssertionB.latticeInterBody.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            (α : (ι → E) →ₗ[E] K) → (M : ι → ℝ) → (H : ℝ) → Set ((ι → E) ⧸ relSpan α M H) :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] α M H =>
+  {l | ∃ x, (∀ (i : ι), IsIntegral ℤ (x i)) ∧ InBody α M H x ∧ Submodule.Quotient.mk x = l}
+def ArithmeticRigidity.AssertionB.evalQ.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            (α : (ι → E) →ₗ[E] K) → (M : ι → ℝ) → (H : ℝ) → (ι → E) ⧸ relSpan α M H →ₗ[E] K :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] α M H => (relSpan α M H).liftQ α ⋯
+@mk_mem_latticeInterBody : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ} (H : ℝ) {x : ι → E},
+  IntBounded x M → Submodule.Quotient.mk x ∈ latticeInterBody α M H
+@exists_intBounded_lift : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : Fintype ι] [NumberField E] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ},
+  (∀ (i : ι), 0 ≤ M i) →
+    ∀ {H ρ₀ : ℝ},
+      0 ≤ H →
+        (∀ (c : NumberField.mixedEmbedding.mixedSpace E),
+            ∃ a,
+              IsIntegral ℤ a ∧
+                ∀ (w : NumberField.InfinitePlace E),
+                  (NumberField.mixedEmbedding.normAtPlace w) (c - (NumberField.mixedEmbedding E) a) ≤ ρ₀) →
+          ∀ {x : ι → E},
+            (∀ (i : ι), IsIntegral ℤ (x i)) →
+              InBody α M H x →
+                ∃ x', x - x' ∈ relSpan α M H ∧ IntBounded x' fun i => (1 + ↑(Fintype.card ι) * ρ₀ * H) * M i
+@evalQ_injOn : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : Fintype ι] [NumberField E] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ},
+  (∀ (i : ι), 0 ≤ M i) →
+    ∀ {H H' ρ₀ : ℝ},
+      0 ≤ H →
+        (∀ (c : NumberField.mixedEmbedding.mixedSpace E),
+            ∃ a,
+              IsIntegral ℤ a ∧
+                ∀ (w : NumberField.InfinitePlace E),
+                  (NumberField.mixedEmbedding.normAtPlace w) (c - (NumberField.mixedEmbedding E) a) ≤ ρ₀) →
+          2 * (1 + ↑(Fintype.card ι) * ρ₀ * H) ≤ H' →
+            relSpan α M H = relSpan α M H' → Set.InjOn (⇑(evalQ α M H)) (latticeInterBody α M H)
+@ncard_latticeInterBody_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : Fintype ι] [NumberField E] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ},
+  (∀ (i : ι), 0 ≤ M i) →
+    ∀ {H H' ρ₀ : ℝ},
+      0 ≤ H →
+        (∀ (c : NumberField.mixedEmbedding.mixedSpace E),
+            ∃ a,
+              IsIntegral ℤ a ∧
+                ∀ (w : NumberField.InfinitePlace E),
+                  (NumberField.mixedEmbedding.normAtPlace w) (c - (NumberField.mixedEmbedding E) a) ≤ ρ₀) →
+          2 * (1 + ↑(Fintype.card ι) * ρ₀ * H) ≤ H' →
+            relSpan α M H = relSpan α M H' →
+              ∀ (F : Finset K),
+                (∀ (x : ι → E), (IntBounded x fun i => (1 + ↑(Fintype.card ι) * ρ₀ * H) * M i) → α x ∈ F) →
+                  (latticeInterBody α M H).Finite ∧ (latticeInterBody α M H).ncard ≤ F.card
+@ncard_latticeInterBody_le_explicit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K]
+  [inst_2 : DecidableEq K] {ι : Type u_2} [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {P : Finset K} {S : Set K}
+  {κ R : ℝ} {d : ℕ},
+  P.Nonempty →
+    Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ≤ d →
+      2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+        8 * ↑d ≤ R →
+          κ ≤ R ^ 4 →
+            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+              (∀ u ∈ S,
+                  u ≠ 0 ∧
+                    rotHeight K u ≤ R ^ 2 ∧
+                      ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
+                ∀ (β : ι → K) (M : ι → ℕ),
+                  prog β M ⊆ P - P + (P - P) →
+                    ∀ {H : ℝ},
+                      Real.exp (R ^ 5) ≤ H →
+                        H ≤ Real.exp (2 * R ^ 5) →
+                          relSpan (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β) (fun i => ↑(M i)) H =
+                              relSpan (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β) (fun i => ↑(M i))
+                                (H * Real.exp (2 * R ^ 3)) →
+                            (latticeInterBody (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
+                                  (fun i => ↑(M i)) H).Finite ∧
+                              ↑(latticeInterBody (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
+                                      (fun i => ↑(M i)) H).ncard ≤
+                                ↑P.card * Real.exp (R ^ 7)
+@exists_level_ncard_latticeInterBody_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K]
+  [inst_2 : DecidableEq K] {ι : Type u_2} [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {P : Finset K} {S : Set K}
+  {κ R : ℝ} {d : ℕ},
+  P.Nonempty →
+    Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ≤ d →
+      2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+        8 * ↑d ≤ R →
+          κ ≤ R ^ 4 →
+            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+              (∀ u ∈ S,
+                  u ≠ 0 ∧
+                    rotHeight K u ≤ R ^ 2 ∧
+                      ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
+                ∀ (β : ι → K) (M : ι → ℕ),
+                  prog β M ⊆ P - P + (P - P) →
+                    ∃ H,
+                      Real.exp (R ^ 5) ≤ H ∧
+                        H ≤ Real.exp (2 * R ^ 5) ∧
+                          relSpan (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β) (fun i => ↑(M i)) H =
+                              relSpan (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β) (fun i => ↑(M i))
+                                (H * Real.exp (2 * R ^ 3)) ∧
+                            (latticeInterBody (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
+                                  (fun i => ↑(M i)) H).Finite ∧
+                              ↑(latticeInterBody (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
+                                      (fun i => ↑(M i)) H).ncard ≤
+                                ↑P.card * Real.exp (R ^ 7)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

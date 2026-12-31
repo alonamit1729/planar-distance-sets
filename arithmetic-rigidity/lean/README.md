@@ -48,8 +48,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean`,
   `SmallMatches.lean` and `RichMotions.lean` prove Section 22.2, the first step towards those estimates
   (apart from one count, and with the theorem of Guth and Katz on rich motions as a hypothesis).
-  `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean` and `Evaluations.lean` prove Section 22.3
-  as far as the count of evaluations, and `Lifting.lean` proves Section 22.4. The other estimates are
+  `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean`, `Evaluations.lean`, `Rounding.lean` and
+  `LatticeCount.lean` prove Section 22.3 as far as estimate (22.5), that is apart from its last
+  paragraph on the long indices, and `Lifting.lean` proves Section 22.4. The other estimates are
   not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
@@ -142,8 +143,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     conjugates at most `e^{2DR²}`); `IntBounded x b` (entries in `𝒪_E`, conjugates of `x_i` at most
     `b_i`); `shortRelations α M H` and `relSpan α M H` (the integral relations `αx = 0` of size `H`
     for a linear map `α : E^r → K`, and their span `N_H`); `exists_stable_level` (for `2r ≤ R²` there
-    is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`). Not formalized of Section 22.3: the
-    rounding, the count (22.5) and the long indices.
+    is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`). Not formalized of Section 22.3: its last
+    paragraph, on the long indices and their 2 consequences.
   - `Lifting.lean`: Section 22.4, the lifted motion equation. `card_filter_mul_mem_le_of_progression`
     (one rotation: if `|U| ≤ e^κ n`, `κ ≥ 1`, the progression `B` of (22.1) lies in `2U`,
     `log X ≥ r F₀` for some `X ≤ ∏ (2M_i + 1)`, and `h(u) ≥ F₀`, then at most
@@ -172,9 +173,32 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     by at most `(2T + 1)^r` translates of the box of widths `M_i`); `exists_finset_evaluations` (for
     `γ_j = m_j v_j` and `T ≥ m_j · d² · d! (d G²)^d · G · X`, all `αx = ∑ x_i β_i` with `x ∈ 𝒪_E^r`
     and conjugates of `x_i` at most `X M_i` lie in one set of at most `(2T + 1)^{rd} · |∑_j v_j B|`
-    elements); `card_evaluations_le` (the statement of the manuscript: for `E = ℚ(S)` of degree at
-    most `d`, `S` a set of significant rotations, `2rd ≤ R` and `8d ≤ R`, at most `n e^{R⁷}`
-    evaluations with conjugates at most `e^{R⁶} M_i`).
+    elements); `exists_integral_basis` (the basis `γ_j` of `ℚ(S)` with its integers `m_j`, used here
+    and in `Rounding.lean`); `card_evaluations_le` (the statement of the manuscript: for `E = ℚ(S)`
+    of degree at most `d`, `S` a set of significant rotations, `2rd ≤ R` and `8d ≤ R`, at most
+    `n e^{R⁷}` evaluations with conjugates at most `e^{R⁶} M_i`).
+  - `Rounding.lean`: Section 22.3, "by rounding in this basis". `E_∞ = E ⊗ ℝ` is Mathlib's mixed space
+    of `E`, with `normAtPlace w` for the absolute value at the place `w`.
+    `span_mixedEmbedding_basis` (the images of a basis of `E` over `ℚ` span `E_∞` over `ℝ`);
+    `normAtPlace_mixedEmbedding_le` and `norm_le_of_normAtPlace_le` (a bound for all conjugates of
+    `x ∈ E` is the same as a bound at every place); `exists_round` (for a basis of `d` algebraic
+    integers with conjugates at most `G`, every element of `E_∞` is within `d G / 2`, at every place,
+    of an element of `𝒪_E`); `exists_round_of_heights` (the statement of the manuscript: within
+    `e^{R³}` for `E = ℚ(S)` of degree at most `d`, heights at most `R²` and `8d ≤ R`).
+  - `LatticeCount.lean`: Section 22.3, estimate (22.5). `toMixed` (the map `E^r → E_∞^r`),
+    `relSpanReal α M H` (the extended `N_H`: the `E_∞`-span of the images of the integral relations
+    of size `H`), `InBody α M H x` (the class of `x ∈ E^r` lies in the convex body `𝒦`: some
+    `y ∈ E_∞^r` with `|y_i| ≤ M_i` at every place has `x − y` in the extended `N_H`),
+    `latticeInterBody α M H` (the set `Λ ∩ 𝒦` of classes in `W_* = E^r / N_H`) and `evalQ α M H` (the
+    map `φ : W_* → K`); `exists_finset_span_eq_relSpan` (at most `r` integral relations of size `H`
+    span `N_H`); `exists_intBounded_lift` (if every element of `E_∞` is within `ρ₀` of `𝒪_E`, every
+    element of `Λ ∩ 𝒦` has a lift in `𝒪_E^r` with conjugates at most `(1 + r ρ₀ H) M_i`);
+    `evalQ_injOn` (for `2 (1 + r ρ₀ H) ≤ H'` and `N_H = N_{H'}`, `φ` is injective on `Λ ∩ 𝒦`);
+    `ncard_latticeInterBody_le` (then `Λ ∩ 𝒦` is finite, with at most as many elements as there are
+    evaluations of those lifts); `ncard_latticeInterBody_le_explicit` and
+    `exists_level_ncard_latticeInterBody_le` (estimate (22.5): under the hypotheses of
+    `card_evaluations_le` there is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`, and for every
+    such `H` the set `Λ ∩ 𝒦` is finite with at most `n e^{R⁷}` elements).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

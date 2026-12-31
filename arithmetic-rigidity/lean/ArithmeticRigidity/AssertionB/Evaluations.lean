@@ -27,6 +27,9 @@ This file proves the passage.
   `αx` with `x ∈ 𝒪_E^r`, `max_σ |σ x_i| ≤ X M_i`, lie in one set of at most
   `(2T + 1)^{r d} · |∑_j v_j B|` elements. The common denominator is the discriminant of the
   basis (file `IntegralBasis.lean`), a multiple of the lattice index of the manuscript.
+* `exists_integral_basis`: the basis `γ_v = m_v v` of `E = ℚ(S)` itself, for a set `S` of
+  elements of height at most `R²` and a rational basis `vs` of products of at most `D` of
+  them: algebraic integers with conjugates at most `e^{2DR²}`, and `1 ≤ m_v ≤ e^{DR²}`.
 * `card_evaluations_le`: with the parameters of the manuscript, `E = ℚ(S)` for a set `S` of
   significant rotations, `[E : ℚ] ≤ d`, `X = e^{R⁶}`, and `2 r d ≤ R`, `8 d ≤ R`: at most
   `n e^{R⁷}` evaluations.
@@ -360,6 +363,64 @@ theorem norm_le_of_algebraMap {E K : Type*} [Field E] [NumberField E] [Field K] 
 variable {K : Type*} [Field K] [NumberField K] [DecidableEq K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+omit [DecidableEq K] in
+/-- **Section 22.3 of the manuscript, the integral basis of `E`.** Let `S` be a set of
+elements of height at most `R²` of the number field `K`, and let `vs` be a rational basis of
+`E = ℚ(S)` that consists of products of at most `D` elements of `S`. Then the multiples
+`γ_v = m_v v`, with suitable integers `1 ≤ m_v ≤ e^{DR²}`, form a basis of `E` over `ℚ` of
+algebraic integers whose conjugates are at most `e^{2DR²}` in absolute value. -/
+theorem exists_integral_basis {S : Set K} {R : ℝ} {D : ℕ}
+    (hS : ∀ u ∈ S, rotHeight K u ≤ R ^ 2) {vs : Finset K}
+    (hmon : ∀ v ∈ vs, v ∈ monomials S D) (hli : LinearIndepOn ℚ id (vs : Set K))
+    (hspan : Submodule.span ℚ (vs : Set K) =
+      Subalgebra.toSubmodule (IntermediateField.adjoin ℚ S).toSubalgebra)
+    (hcard : #vs = finrank ℚ (IntermediateField.adjoin ℚ S)) :
+    ∃ (γ : Basis vs ℚ (IntermediateField.adjoin ℚ S)) (m : vs → ℕ),
+      (∀ j, IsIntegral ℤ (γ j)) ∧
+      (∀ j (σ : IntermediateField.adjoin ℚ S →+* ℂ),
+        ‖σ (γ j)‖ ≤ Real.exp (2 * D * R ^ 2)) ∧
+      (∀ j, algebraMap (IntermediateField.adjoin ℚ S) K (γ j) = (m j : K) * (j : K)) ∧
+      ∀ j, (m j : ℝ) ≤ Real.exp (D * R ^ 2) := by
+  set E := IntermediateField.adjoin ℚ S with hE
+  have hvE : ∀ v ∈ vs, v ∈ E := by
+    intro v hv
+    have h : v ∈ Submodule.span ℚ (vs : Set K) := Submodule.subset_span hv
+    rw [hspan] at h
+    exact h
+  -- clear the monomials to integral elements, in `K`
+  have hSK : ∀ u ∈ S, ClearedBy u (Real.exp (R ^ 2)) := fun u hu =>
+    clearedBy_of_rotHeight (hS u hu)
+  have hclear : ∀ v ∈ vs, ∃ m : ℕ, 1 ≤ m ∧ (m : ℝ) ≤ Real.exp (D * R ^ 2) ∧
+      IsIntegral ℤ ((m : K) * v) ∧
+      ∀ σ : K →+* ℂ, ‖σ ((m : K) * v)‖ ≤ Real.exp (2 * D * R ^ 2) := fun v hv =>
+    exists_integral_multiple_of_mem_monomials hSK (hmon v hv)
+  choose! m hm1 hmle hmint hmσ using hclear
+  -- the basis of `E`
+  let w : vs → E := fun j => ⟨(j : K), hvE j j.2⟩
+  have hw : LinearIndependent ℚ w := by
+    have h : LinearIndependent ℚ ((E.val.toLinearMap : E →ₗ[ℚ] K) ∘ w) := hli
+    exact LinearIndependent.of_comp _ h
+  have hg : LinearIndependent ℚ (fun j : vs => (m j : E) * w j) := by
+    have h := hw.units_smul (fun j : vs => Units.mk0 ((m j : ℕ) : ℚ)
+      (Nat.cast_ne_zero.2 (by have := hm1 j j.2; omega)))
+    convert h using 1
+    funext j
+    simp [Units.smul_def, Algebra.smul_def]
+  have hJ : Fintype.card vs = finrank ℚ E := by
+    rw [Fintype.card_coe]
+    exact hcard
+  let γ : Basis vs ℚ E := basisOfLinearIndependentOfCardEqFinrank' _ hg hJ
+  have hγ : ∀ j, γ j = (m j : E) * w j := fun j => by
+    simp [γ]
+  have hγK : ∀ j : vs, algebraMap E K (γ j) = (m j : K) * (j : K) := fun j => by
+    rw [hγ j, map_mul, map_natCast]
+    rfl
+  refine ⟨γ, fun j => m j, fun j => ?_, fun j σ => ?_, hγK, fun j => hmle j j.2⟩
+  · have h := hmint j j.2
+    rw [← hγK j] at h
+    exact isIntegral_algebraMap_iff.1 h
+  · exact norm_le_of_algebraMap (fun τ => by rw [hγK j]; exact hmσ j j.2 τ) σ
+
 /-- **Section 22.3 of the manuscript, the count of evaluations.** Let `|P − P| ≤ e^κ |P|`
 with `κ ≤ R⁴`, let `S` be a set of significant rotations (nonzero elements `u` of height at
 most `R²` for which some motion `z ↦ u z + t` maps at least `n e^{-R⁴}` points of `P` into
@@ -384,43 +445,11 @@ theorem card_evaluations_le {P : Finset K} {S : Set K} {κ R : ℝ} {d : ℕ} (h
   have hR0 : (0 : ℝ) ≤ R := by linarith
   obtain ⟨vs, -, hmon, hli, hspan, hcard, hsum⟩ := exists_basis_card_sum_image_le hP hd hR1 hκ
     hK₀ (fun u hu => ⟨(hS u hu).1, (hS u hu).2.2⟩) hB
-  have hvE : ∀ v ∈ vs, v ∈ E := by
-    intro v hv
-    have h : v ∈ Submodule.span ℚ (vs : Set K) := Submodule.subset_span hv
-    rw [hspan] at h
-    exact h
-  -- clear the monomials to integral elements, in `K`
-  have hSK : ∀ u ∈ S, ClearedBy u (Real.exp (R ^ 2)) := fun u hu =>
-    clearedBy_of_rotHeight (hS u hu).2.1
-  have hclear : ∀ v ∈ vs, ∃ m : ℕ, 1 ≤ m ∧ (m : ℝ) ≤ Real.exp ((d - 1 : ℕ) * R ^ 2) ∧
-      IsIntegral ℤ ((m : K) * v) ∧
-      ∀ σ : K →+* ℂ, ‖σ ((m : K) * v)‖ ≤ Real.exp (2 * (d - 1 : ℕ) * R ^ 2) := fun v hv =>
-    exists_integral_multiple_of_mem_monomials hSK (hmon v hv)
-  choose! m hm1 hmle hmint hmσ using hclear
-  -- the basis of `E`
-  let w : vs → E := fun j => ⟨(j : K), hvE j j.2⟩
-  have hw : LinearIndependent ℚ w := by
-    have h : LinearIndependent ℚ ((E.val.toLinearMap : E →ₗ[ℚ] K) ∘ w) := hli
-    exact LinearIndependent.of_comp _ h
-  have hg : LinearIndependent ℚ (fun j : vs => (m j : E) * w j) := by
-    have h := hw.units_smul (fun j : vs => Units.mk0 ((m j : ℕ) : ℚ)
-      (Nat.cast_ne_zero.2 (by have := hm1 j j.2; omega)))
-    convert h using 1
-    funext j
-    simp [Units.smul_def, Algebra.smul_def]
+  obtain ⟨γ, m, hint, hG', hγK, hmle⟩ := exists_integral_basis (D := d - 1)
+    (fun u hu => (hS u hu).2.1) hmon hli hspan hcard
   have hJ : Fintype.card vs = finrank ℚ E := by
     rw [Fintype.card_coe]
     exact hcard
-  let γ : Basis vs ℚ E := basisOfLinearIndependentOfCardEqFinrank' _ hg hJ
-  have hγ : ∀ j, γ j = (m j : E) * w j := fun j => by
-    simp [γ]
-  have hγK : ∀ j : vs, algebraMap E K (γ j) = (m j : K) * (j : K) := fun j => by
-    rw [hγ j, map_mul, map_natCast]
-    rfl
-  have hint : ∀ j, IsIntegral ℤ (γ j) := fun j => by
-    have h := hmint j j.2
-    rw [← hγK j] at h
-    exact isIntegral_algebraMap_iff.1 h
   set D1 : ℝ := ((d - 1 : ℕ) : ℝ) with hD1def
   have hD1 : D1 = (d : ℝ) - 1 := by
     rw [hD1def, Nat.cast_sub hd1, Nat.cast_one]
@@ -428,8 +457,7 @@ theorem card_evaluations_le {P : Finset K} {S : Set K} {κ R : ℝ} {d : ℕ} (h
   set g : ℝ := 2 * D1 * R ^ 2 with hgdef
   have hg0 : 0 ≤ g := by positivity
   have hG1 : 1 ≤ Real.exp g := Real.one_le_exp hg0
-  have hG : ∀ j (σ : E →+* ℂ), ‖σ (γ j)‖ ≤ Real.exp g := fun j σ =>
-    norm_le_of_algebraMap (fun τ => by rw [hγK j]; exact hmσ j j.2 τ) σ
+  have hG : ∀ j (σ : E →+* ℂ), ‖σ (γ j)‖ ≤ Real.exp g := hG'
   -- the numbers
   set n : ℕ := Fintype.card vs with hn
   have hnd : n ≤ d := by rw [hJ]; exact hd
@@ -440,9 +468,9 @@ theorem card_evaluations_le {P : Finset K} {S : Set K} {κ R : ℝ} {d : ℕ} (h
   set Y : ℝ := Real.exp (D1 * R ^ 2) * c with hY
   set T : ℕ := ⌈Y⌉₊ with hTdef
   have hT : ∀ j : vs, (m j : ℝ) * c ≤ T := fun j =>
-    (mul_le_mul_of_nonneg_right (hmle j j.2) hc0).trans (Nat.le_ceil Y)
+    (mul_le_mul_of_nonneg_right (hmle j) hc0).trans (Nat.le_ceil Y)
   obtain ⟨F, hFcard, hF⟩ := exists_finset_evaluations γ hint hG1 hG (fun j : vs => (j : K))
-    (fun j : vs => m j) hγK β M (X := Real.exp (R ^ 6)) (T := T) hT
+    m hγK β M (X := Real.exp (R ^ 6)) (T := T) hT
   refine ⟨F, ?_, fun x hx => hF x hx⟩
   -- the size
   set A : ℝ := R ^ 6 + 4 * (d : ℝ) ^ 2 * R ^ 2 + 2 * (d : ℝ) ^ 2 with hAdef

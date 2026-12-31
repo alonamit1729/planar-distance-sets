@@ -71,7 +71,7 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, apart
 from one count and on the theorem of Guth and Katz on rich motions, which another Lean
-project proves, Section~22.3 as far as the count of evaluations, and Section~22.4. The last
+project proves, Section~22.3 as far as estimate (22.5), and Section~22.4. The last
 sections describe them, state what a formal proof still has to supply, and list what remains
 to be done.
 \end{abstract}
@@ -163,10 +163,14 @@ Section~22.4, which lifts the motion equation to the module of that section. The
 the count of evaluations of Section~22.3, with the bound for the discriminant of the basis
 on which it rests: the sums $\sum_ix_i\beta_i$ over the vectors $x$ of integers of the field
 of rotations whose conjugates are at most $e^{R^6}M_i$ take at most $n\,e^{R^7}$ values.
+The tenth completes that part of Section~22.3: every element of $E\otimes_\Q\R$, for $E$
+the field of rotations, is within $e^{R^3}$ at every embedding of an integer of $E$, and
+estimate (22.5) follows, by which the lattice of Section~22.3 has at most $n\,e^{R^7}$
+points in the convex body of that section.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 9
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 10
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -932,12 +936,12 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Nine passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Ten passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 6 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
-are Section~22.2, its first step, the sixth, the seventh and the ninth are Section~22.3 as
-far as the count of evaluations, and the eighth is Section~22.4. Their proofs use additive
-combinatorics, linear algebra and the arithmetic of the number field.
+The other 7 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+are Section~22.2, its first step, the sixth, the seventh, the ninth and the tenth are
+Section~22.3 as far as estimate (22.5), and the eighth is Section~22.4. Their proofs use
+additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
 project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
@@ -1230,8 +1234,9 @@ level below $e^{2R^5}$; the manuscript does not state it, and it holds there bec
 $r\le R^{0.01}$.
 
 The bounds for the index of the span of the $\gamma_j$ and for the discriminant, and the
-count of evaluations, are item~9. Not formalized of Section~22.3: the rounding in this
-basis, the count (22.5) of lattice points, and the 2 consequences for the long indices.
+count of evaluations, are item~9. The rounding in this basis and the count (22.5) of
+lattice points are item~10. Not formalized of Section~22.3: its last paragraph, on the long
+indices and their 2 consequences.
 \item \emph{Section~22.4, the lifted motion equation}, in
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Lifting.lean}{Lifting.lean}.
 For fixed offsets $s$ and $t$, Section~22.4 of \cite{P} considers the solutions of the
@@ -1363,12 +1368,97 @@ most
 The 2 conditions $2rd\le R$ and $8d\le R$ are not stated in the manuscript. They hold there
 for large $R$, because $r\le R^{0.01}$ by (22.1) and $d=R^{o(1)}$. The coefficients are at
 most $TM_i$, less than the $e^{2R^6}M_i$ of the manuscript. The count is used for (22.5),
-which is not formalized.
+which is item~10.
+\item \emph{Section~22.3: rounding in the basis and the count (22.5) of lattice points.}
+The files are
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Rounding.lean}{Rounding.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/LatticeCount.lean}{LatticeCount.lean}.
+The first paragraph of Section~22.3 ends: ``In $E_\infty=E\otimes_\Q\R$, with conjugate
+values at conjugate embeddings, every element is within $e^{R^3}$ in each embedding of an
+element of $\mathcal O_E$, by rounding in this basis.'' In Lean $E_\infty$ is the mixed
+space of the number field $E$ of Mathlib, the product of one copy of $\R$ for each real
+place of $E$ and one copy of $\C$ for each complex place. Write $|c|_w$ for the absolute
+value of the coordinate of $c\in E_\infty$ at the place $w$. For $x\in E$ a bound
+$|\sigma x|\le X$ for every embedding $\sigma$ of $E$ into $\C$ is the same as
+$|x|_w\le X$ for every place $w$ (\texttt{normAtPlace\_mixedEmbedding\_le},
+\texttt{norm\_le\_of\_normAtPlace\_le}).
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{span\_mixedEmbedding\_basis}: the images of a basis of $E$ over $\Q$ span
+$E_\infty$ over $\R$.
+\item \texttt{exists\_round}: let $\gamma_1,\dots,\gamma_m$ be a basis of $E$ over $\Q$
+of algebraic integers whose conjugates are at most $G$ in absolute value. Every
+$c\in E_\infty$ has an $a\in\mathcal O_E$ with $|c-a|_w\le mG/2$ at every place $w$. The
+proof writes $c=\sum_jt_j\gamma_j$ with real $t_j$ and rounds each $t_j$ to a nearest
+integer.
+\item \texttt{exists\_round\_of\_heights}: for $E=\Q(S)$ of degree at most $d$, with $S$ a
+set of elements of height at most $R^2$ and $8d\le R$, the error is at most $e^{R^3}$. This
+is the sentence of the manuscript; the basis is the one of item~9, where
+$G=e^{2(d-1)R^2}$.
+\end{itemize}
+
+The third paragraph of Section~22.3 reads, after the choice of the level $H$ (item~7):
+``Write $W_*=E^r/N_H$, $w_i=[e_i]$, $[x]=\sum_ix_iw_i$, $\Lambda=\sum_i\mathcal O_Ew_i$.
+Evaluation induces $\varphi:W_*\to K$ by $\varphi([x])=\alpha x$. In $W_*\otimes_\Q\R$ take
+the compact convex body
+$\mathcal K=\{[x]:x_i\in E_\infty,\ \max_\sigma|\sigma x_i|\le M_i\}$. We have
+\[
+   |\Lambda\cap\mathcal K|\ \le\ n\,e^{R^7}. \tag{22.5}
+\]
+Indeed an element of the intersection has an integral lift and a lift bounded by the $M_i$.
+Their difference lies in the extended $N_H$, with an $E_\infty$-basis from the defining
+short relations. Round the coefficients of this difference to $\mathcal O_E$ with the error
+above, and subtract the rounded combination from the integral lift. This gives an integral
+lift with bounds $(1+rHe^{R^3})M_i$ on all embeddings. Two such lifts having the same
+evaluation differ by a relation in $N_{He^{2R^3}}=N_H$, so evaluation is injective on the
+intersection. The preceding evaluation count proves (22.5).''
+
+In Lean these objects are the following. The space $W_*\otimes_\Q\R$ is the quotient of
+$E_\infty^{\,r}$ by the extended $N_H$, and the extended $N_H$ is the span over $E_\infty$
+of the images of the integral relations of size $H$ (\texttt{relSpanReal}); it is also the
+span of the image of $N_H$ (\texttt{relSpanReal\_eq\_span\_image\_relSpan}). So the class
+of $x\in E^r$ lies in $\mathcal K$ when there is $y\in E_\infty^{\,r}$ with $|y_i|_w\le M_i$
+for every $i$ and every place $w$ such that $x-y$ lies in the extended $N_H$
+(\texttt{InBody}). This depends only on the class of $x$ in $W_*$
+(\texttt{InBody.of\_sub\_mem}). The set $\Lambda\cap\mathcal K$ consists of the classes in
+$W_*$ of the vectors $x\in\mathcal O_E^{\,r}$ whose class lies in $\mathcal K$
+(\texttt{latticeInterBody}), and $\varphi$ is \texttt{evalQ}. The class of every
+$x\in\mathcal O_E^{\,r}$ with $\max_\sigma|\sigma x_i|\le M_i$ belongs to
+$\Lambda\cap\mathcal K$ (\texttt{mk\_mem\_latticeInterBody}).
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exists\_finset\_span\_eq\_relSpan}: at most $r$ integral relations of size
+$H$ span $N_H$ over $E$. Their images span the extended $N_H$ over $E_\infty$. The proof of
+(22.5) needs no more of the ``$E_\infty$-basis'' of the manuscript than this.
+\item \texttt{exists\_intBounded\_lift}: suppose that every element of $E_\infty$ is
+within $\rho_0$, at every place, of an element of $\mathcal O_E$. Then every element of
+$\Lambda\cap\mathcal K$ is the class of some $x'\in\mathcal O_E^{\,r}$ with
+$\max_\sigma|\sigma x'_i|\le(1+r\rho_0H)M_i$ for every $i$.
+\item \texttt{evalQ\_injOn}: if moreover $2\,(1+r\rho_0H)\le H'$ and $N_H=N_{H'}$, then
+$\varphi$ is injective on $\Lambda\cap\mathcal K$. The difference of 2 such lifts with the
+same evaluation is an integral relation of size $2\,(1+r\rho_0H)$.
+\item \texttt{ncard\_latticeInterBody\_le}: then $\Lambda\cap\mathcal K$ is finite, and it
+has at most as many elements as there are evaluations $\alpha x$ of the vectors
+$x\in\mathcal O_E^{\,r}$ with $\max_\sigma|\sigma x_i|\le(1+r\rho_0H)M_i$.
+\item \texttt{exists\_level\_ncard\_latticeInterBody\_le}: estimate (22.5). Under the
+hypotheses of \texttt{card\_evaluations\_le} in item~9, among them $2rd\le R$ and
+$8d\le R$, there is a level $e^{R^5}\le H\le e^{2R^5}$ with $N_H=N_{He^{2R^3}}$, and for
+this $H$ the set $\Lambda\cap\mathcal K$ is finite and has at most $n\,e^{R^7}$ elements.
+The theorem \texttt{ncard\_latticeInterBody\_le\_explicit} gives the same conclusion for
+every level $H$ in that range with $N_H=N_{He^{2R^3}}$.
+\end{itemize}
+Two inequalities join the steps, with $\rho_0=e^{R^3}$. The first is
+$2\,(1+rHe^{R^3})\le He^{2R^3}$, which holds because $2+2r\le e^{R^3}$ and $H\ge1$; the
+factor 2 comes from the difference of 2 lifts, and the stability of the level up to the
+factor $e^{2R^3}$ absorbs it. The second is $1+rHe^{R^3}\le e^{R^6}$ for
+$H\le e^{2R^5}$, which holds because $1+r\le e^R$ and $R+R^3+2R^5\le R^6$ for $R\ge8$;
+it places the lifts within the range of the count of evaluations. The count in Lean is of
+classes in $W_*$. That the body $\mathcal K$ is compact and convex is not used for (22.5)
+and is not formalized; Section~22.7 uses it.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6, 7 and~9
-Section~22.3 as far as the count of evaluations, and item~8 Section~22.4), the estimate
+to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6, 7, 9 and~10
+Section~22.3 apart from its last paragraph, and item~8 Section~22.4), the estimate
 (25.6), and the construction of
 the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
@@ -1422,16 +1512,16 @@ with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Ass
 draw their proportion from it. Section~22.2 is done as well (items 4 and~5), apart from one
 count and on the theorem of Guth and Katz, which has a formal proof outside the project. Of
 Section~22.3 the basis of monomials, the additive estimate, the choice of the level $H$, the
-discriminant of the basis and the count of evaluations are done (items 6, 7 and~9), and
-Section~22.4 is done (item~8). What is left of that proposition is the rest of
-Section~22.3, which rounds in the basis, counts the lattice points (22.5) and treats the
-long indices, then Section~22.5 and Section~22.7.
+discriminant of the basis, the count of evaluations, the rounding in the basis and the
+count (22.5) of lattice points are done (items 6, 7, 9 and~10), and Section~22.4 is done
+(item~8). What is left of that proposition is the last paragraph of Section~22.3, which
+treats the long indices, then Section~22.5 and Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 9 passages of
+assistant. So far a proof assistant has checked the 10 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
