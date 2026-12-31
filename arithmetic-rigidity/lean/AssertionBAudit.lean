@@ -1296,6 +1296,59 @@ standard_only classesStart_of_good
 standard_only residueClasses_of_good
 standard_only smallDifferenceSets_of_good
 
+-- Section 17.2, estimate (17.3) (`ListComparisons`, now a theorem): poles force residues, joint
+-- cosets, few heavy cosets, the residue of the multiplier for a pair of cosets and translation
+-- residues (`AssertionB/CosetClasses.lean`); the numerics, Case A, the three parts of Case B from
+-- (13.1), the cover by the two cases and the count (`AssertionB/PrescribedLists.lean`)
+standard_only sameRes_of_pole
+standard_only sameCos_refl
+standard_only sameCos_symm
+standard_only sameCos_trans
+standard_only nInt_of_sameCos
+standard_only sameCos_of_unit
+standard_only sameCos_image_of_unit
+standard_only mem_jcos
+standard_only mem_jcos_self
+standard_only jcos_eq_of_mem
+standard_only card_heavy_le
+standard_only val_sub_lt_one_core
+standard_only val_sub_lt_one_of_cosets
+standard_only tRes_refl
+standard_only tRes_symm
+standard_only tRes_trans
+standard_only tRes_of_match
+standard_only sameRes_of_tRes
+standard_only mem_trcls
+standard_only mem_trcls_self
+standard_only trcls_eq_of_rel
+standard_only card_trcls_le
+standard_only midBnd_eq
+standard_only midBnd_nonneg
+standard_only midBnd_mono
+standard_only midBnd_le
+standard_only eventually_rpow_mul_exp_lt
+standard_only listBound_eventually
+standard_only card_le_of_forall_mem
+standard_only motK_swap_fst
+standard_only val_coord_mul_eq_one
+standard_only one_lt_val_coord_zero
+standard_only unitOn_of_val_zero
+standard_only unitOn_neg
+standard_only card_caseA_le
+standard_only card_light_src_le
+standard_only card_light_tgt_le
+standard_only card_heavy_pair_le
+standard_only mem_poleCmp
+standard_only mem_unitCmp
+standard_only listCmp_subset_cover
+standard_only card_heavyCase_le
+standard_only card_unitCase_le
+standard_only card_listCmp_le
+standard_only listComparisons
+standard_only classesStart_of_goodStart
+standard_only residueClasses_of_goodStart
+standard_only smallDifferenceSets_of_goodStart
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1904,6 +1957,10 @@ set_option pp.maxSteps 1000000 in
 #check @classesStart_of_good
 #check @residueClasses_of_good
 #check @smallDifferenceSets_of_good
+#check @listComparisons
+#check @classesStart_of_goodStart
+#check @residueClasses_of_goodStart
+#check @smallDifferenceSets_of_goodStart
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

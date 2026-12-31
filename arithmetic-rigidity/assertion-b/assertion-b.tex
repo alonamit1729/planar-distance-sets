@@ -114,9 +114,9 @@ hypotheses, estimate (5.3), from a theorem of Sanders, and Proposition~21.1 with
 the end product of Sections 9 to~21, from that theorem, from Proposition~18.1 and from the
 height assertion of Section~21.2. The height assertion is proved in full, Sections 19.2
 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as
-hypotheses. Proposition~18.1 is proved from all of Section~18, Sections 17.3 to~17.5 and the
-estimate (2.6) of Section~2.3 for marked parts, from 3 statements, which are stated as
-hypotheses: Proposition~16.1 and the outputs of Sections 17.1 and~17.2. The estimate (2.6)
+hypotheses. Proposition~18.1 is proved from all of Section~18, Sections 17.2 to~17.5 and the
+estimate (2.6) of Section~2.3 for marked parts, from 2 statements, which are stated as
+hypotheses: Proposition~16.1 and the output of Section~17.1. The estimate (2.6)
 is proved from the
 point-line theorem of Section~2.1 and the bound (2.1) of Guth and Katz, both proved in ChatGPT's
 formal proof of Assertion~A. The last sections describe these proofs, state what a formal
@@ -205,13 +205,13 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~36). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~37). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
-result of Sections 19 to~21.3. The first is proved from all of Section~18, Sections 17.3
-to~17.5 and the estimate (2.6) of Section~2.3 for marked parts (items 30 to~36), from 3
-statements: Proposition~16.1 and the outputs of Sections 17.1 and~17.2. The estimate (2.6)
+result of Sections 19 to~21.3. The first is proved from all of Section~18, Sections 17.2
+to~17.5 and the estimate (2.6) of Section~2.3 for marked parts (items 30 to~37), from 2
+statements: Proposition~16.1 and the output of Section~17.1. The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -221,13 +221,13 @@ estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau
 Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.1 and~20.2,
 from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
-So a formal proof of Assertion~B still needs Proposition~16.1, Sections 17.1 and~17.2, the
+So a formal proof of Assertion~B still needs Proposition~16.1, Section~17.1, the
 2 elimination estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 36
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 37
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1002,10 +1002,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Thirty-six passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Thirty-seven passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~36 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~37 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1061,6 +1061,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 34 & 17.5 & Section~17.5, counting agreements: the form of Section~17 that Section~18.2 uses, from Proposition~17.1 & \lfile{AgreementCount.lean}\\
 35 & 17.4 & Proposition~17.1, with both coordinates at each place, from what Sections 17.1 to~17.3 give Section~17.4: the removal of heavy classes, the 2 cases of the section with their single matches, and the contradiction with the rectangle bound & \lfile{ResidueClasses.lean} \lfile{ComparisonCounts.lean} \lfile{JointClasses.lean} \lfile{GreedyRemoval.lean} \lfile{HeavyClasses.lean}\\
 36 & 13, 17.3 & The first assertion of Proposition~17.1, and so what Sections 17.1 to~17.3 give Section~17.4, from the outputs of Sections 17.1 and~17.2: estimate (13.1) in the middle range, the sampling of primes, the records, the 2 cases and the contradiction with the rectangle bound & \lfile{MiddleRange.lean} \lfile{SampledPrimes.lean} \lfile{OutlierCounts.lean}\\
+37 & 13, 17.2 & The output of Section~17.2, the estimate (17.3), from (13.1) in the middle range: the cosets of the valuation rings, the residues of translations, the cover of the comparisons by sublists, the 2 cases of the section and the choice of the list length & \lfile{CosetClasses.lean} \lfile{PrescribedLists.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -3295,7 +3296,9 @@ it from Proposition~18.1, from a height assertion that Section~21.2 states and S
 to~21.3 prove, and from (5.3). This derivation is a theorem in Lean. The 2 statements are
 definitions in the file. The first is proved in item~30 from the statement
 \texttt{OrderPatterns}, and that statement in item~31 from Propositions 16.1 and~17.1 and the
-lists of Section~18.1, which item~32 proves from the estimate (2.6), a theorem by item~33; the
+lists of Section~18.1, which item~32 proves from the estimate (2.6), a theorem by item~33;
+items 34 to~37 prove Proposition~17.1, in the form that item~31 uses, from the output of
+Section~17.1; the
 second is proved in
 item~29 from the elimination estimates (19.1)
 and (19.2):
@@ -3984,8 +3987,9 @@ large $n$.''\end{sloppypar}
 
 \emph{What is proved.}
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
-\item \emph{Three statements}, in the forms that Section~18.2 uses; the first 2 are not proved
-in the project, and items 32 and~33 prove the third. Each is stated for the sets of Proposition~18.1, with $D(P)\le C\,n/\sqrt L$ for a constant
+\item \emph{Three statements}, in the forms that Section~18.2 uses; the first is not proved in
+the project, items 34 to~37 prove the second from the output of Section~17.1, and items 32
+and~33 prove the third. Each is stated for the sets of Proposition~18.1, with $D(P)\le C\,n/\sqrt L$ for a constant
 $C$ (and, in Proposition~16.1, its own bound $d\le L^{\theta/10}$ on the degree), and each
 follows from the statement in \cite{P}. A place is a nonzero prime $\mathfrak p$ of
 $\mathcal O_K$, the prime $p$ below it is \texttt{resChar}, and the orders are those of
@@ -4466,7 +4470,8 @@ places, the set $V_J$ of the points that are integral throughout $J$ and whose j
 over every sublist $I\subseteq J$ have at most $nL^{C_*}/q_I$ points omits
 $O_b(n(L^{-\eta}+L^{-1/2000}))$ points: this is (17.2).
 \item \texttt{ListComparisons}: \emph{the output of Section~17.2}, the estimate (17.3), a
-statement. For some $a$ and every list $J$ of $a$ places above primes $p\ge L^\epsilon$, the
+statement, which item~37 proves. For some $a$ and every list $J$ of $a$ places above primes
+$p\ge L^\epsilon$, the
 comparisons $xy$, $x'y'$ with $J\subseteq O(x)$, $y\in V_J$ and $y'$ integral throughout $J$,
 in the middle range of both target orders with $K_0=\exp(L^{3/20})$, number $O_a(n^3L^{-99})$.
 The manuscript has $O_a(n^3LS^{-100})$.
@@ -4512,7 +4517,92 @@ theorem smallDifferenceSets_of_good (h16 : LargeCharacteristics)
 }
 \end{itemize}
 Section~17.3 is not among the 12 steps of Section~\ref{sec:open}. What is left of
-Proposition~18.1 is Proposition~16.1 and Sections 17.1 and~17.2, that is Sections 9 to~17.2.
+Proposition~18.1 after this item is Proposition~16.1 and Sections 17.1 and~17.2, and item~37
+proves Section~17.2.
+
+\item \begin{sloppypar}\emph{Section~17.2: the estimate (17.3), from (13.1).} This item proves
+the statement \texttt{ListComparisons} of item~36, in \lfile{CosetClasses.lean} and
+\lfile{PrescribedLists.lean}. The manuscript: ``There is a sufficiently large fixed $a$ such that
+for any $a$ good primes $J$, comparisons $xy$, $x'y'$ with $J\subseteq O(x)$, $y\in V_J$,
+$y'\in P_J$ (17.3) number $O_a(n^3LS^{-100})$ in the middle range of both direct target orders.
+[\dots] Equation (13.1) summed over coset pairs proves the claim for $\epsilon a/2>C_*+10000$.
+All subset and sign choices cost constants depending on $a$.'' As in items 35 and~36, $S=L$, so
+the bound is $O_a(n^3L^{-99})$.\end{sloppypar}
+
+\emph{What is proved.} Let $u$ be the multiplier of the motion of a comparison $xy$, $x'y'$,
+which maps $x$ to $x'$ and $y$ to $y'$. Residues and cosets are those of the 2 coordinates $z$,
+$\bar z$ normalized at each place as in item~35: 2 points lie in one coset at a place
+$\mathfrak p$, in one coordinate, when their normalized difference is integral at $\mathfrak p$,
+and they have the same first residue when it lies in the maximal ideal.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{A pole forces a residue}: if $u$ has a pole at $\mathfrak p$ in the coordinate $c$,
+any 2 points whose images are integral in $c$ have the same first residue in $c$ (``On
+$y\mapsto y'$ one source residue per such place is forced, since both points are integral
+there'').
+\item \emph{Cosets}: if $u$ is a unit at $\mathfrak p$, the points whose images are integral lie
+in one coset, and so do the images of integral points. At most $|Z|/\mu$ joint cosets of a set
+$Z$ over a list of places, in both coordinates, have more than $\mu$ points.
+\item \emph{The residue of the multiplier}: let $u_0$ be the multiplier of a second comparison
+$x_0y_0$, $x_0'y_0'$. If $u$ is a unit at $\mathfrak p$, $x$ and $x_0$ lie in one coset and $x'$
+and $x_0'$ in one coset, in a coordinate $c$ in which $x_0$ is not integral, and $y$, $y'$,
+$y_0$, $y_0'$ are integral in $c$, then $u\equiv u_0$ modulo $\mathfrak p$ in $c$: ``For each,
+the first-residue multiplier is prescribed on $I$.''
+\item \emph{Translation residues}: for such a $u_0$, a unit at each place of a list $I$, with one
+coordinate $c$ chosen per place, the translation residue of a pair $(y,y')$ at $\mathfrak p$ is
+that of $y'-u_0y$ in $c$. The matches $y\mapsto y'$ of a motion with $u\equiv u_0$ at every
+place of $I$ and with $y$, $y'$ integral have one translation residue at each place. Fixing $y'$
+and the translation residues fixes the joint class of $y$ over $I$, so the pairs $(y,y')$ with
+$y$ in a set $V$ and with given translation residues number at most $|P|$ times the largest
+joint class over $I$ of a point of $V$: ``Each part has area at most $S^{C_*-\epsilon a/2}$ by
+fixing the target.''
+\item \emph{The 2 cases}: as $|u|=1$, $\bar u=u^{-1}$, so at each place $u$ is a unit in both
+coordinates or has a pole in exactly one. If $J$ has $a=2r$ places, every comparison of (17.3)
+has a sublist $I\subseteq J$ of $r$ places at each of which $u$ has a pole, in a coordinate
+chosen per place (Case~A, $2^r$ choices of coordinates), or at each of which $u$ is a unit
+(Case~B).
+\item \emph{Case~A}: the parts for (13.1) on the second match $y\mapsto y'$ are the sets
+$C\times P$ with $C$ the joint class over $I$, in the coordinates of the poles, of a point of
+$V_J$. By the definition of $V_J$ each part has at most $n^2L^{C_*}/q_I\le n^2L^{C_*-\epsilon r}$
+pairs, as the places of $J$ lie above primes $p\ge L^\epsilon$.
+\item \emph{Case~B}: the swapped motion, which maps $x$ to $y'$ and $y$ to $x'$, has the
+multiplier $-u$, a unit on $I$. Its first match forces the joint coset of $x$ over $I$, and its
+second match that of $x'$. Where that coset has at most $nL^{-1000}$ points, (13.1) with the
+cosets as parts gives the bound for $\lambda=L^{-1000}$. For the coset of $x'$ the manuscript
+uses the inverse swapped motion on $x'\mapsto y$; the second match of the swapped motion gives
+the same count. At most $L^{1000}$ joint cosets have more points, so at most $L^{2000}$ pairs of
+heavy cosets of $x$ and $x'$ remain. In each pair the multiplier is fixed modulo every place of
+$I$, in a coordinate in which $x$ is not integral (there is one, as $x$ is an outlier there),
+and the translation residues are the parts of (13.1) on the second match, with at most
+$n^2L^{C_*-\epsilon r}$ pairs each.
+\item \emph{The numbers}: let $M(\lambda)$ be the bound of item~36 for parts of mass
+$\lambda n^2$, which is $O(n^3(L\lambda^{1/4}+K_0^{-1/3}))$ (the manuscript's (13.1) has
+$K_0^{-1/8}$), and $\lambda=L^{C_*-\epsilon r}$. Summed over the sublists $I$, the choices of
+coordinates in Case~A and the pairs of heavy cosets in Case~B, the comparisons of (17.3) number
+at most
+\[
+\tbinom{2r}{r}\bigl(2^rM(\lambda)+2M(L^{-1000})+L^{2000}M(\lambda)\bigr).
+\]
+With $r=\lceil(|C_*|+8800)/\epsilon\rceil$, so that $\epsilon a/2\ge|C_*|+8800$ where the
+manuscript asks for $\epsilon a/2>C_*+10000$, the 3 terms are $O_a(n^3L^{-2199})$,
+$O_a(n^3L^{-249})$ and $O_a(n^3L^{-199})$ up to the terms in $K_0=\exp(L^{3/20})$, which fall faster
+than any power of $L$. So the sum is at most $n^3L^{-99}$ for large $n$. This is the theorem
+{\small
+\begin{verbatim}
+theorem listComparisons : ListComparisons
+\end{verbatim}
+}
+\item \emph{Propositions 17.1 and~18.1} from the output of Section~17.1, the second also from
+Proposition~16.1:
+{\small
+\begin{verbatim}
+theorem residueClasses_of_goodStart (hG : GoodStart) : ResidueClasses
+theorem smallDifferenceSets_of_goodStart (h16 : LargeCharacteristics)
+    (hG : GoodStart) : SmallDifferenceSets
+\end{verbatim}
+}
+\end{itemize}
+Section~17.2 is not among the 12 steps of Section~\ref{sec:open}. What is left of
+Proposition~18.1 is Proposition~16.1 and Section~17.1, that is Sections 9 to~17.1.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -4526,13 +4616,12 @@ Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders 
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
 Sections 19 to~21.3 prove. The second statement is proved (items 25 to~29) from the 2
 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as hypotheses; what is
-left of it is these 2 estimates themselves. The first statement is proved (items 30 to~36)
-from 3 statements: Proposition~16.1, \texttt{GoodStart} and \texttt{ListComparisons}, the
-outputs of Sections 17.1 and~17.2. Its proof also uses Sections 17.3 to~17.5, which items 36,
-35 and~34 prove, the estimate (13.1) in the middle range, which item~36 proves, and the
-estimate (2.6) of Section~2.3, which item~33 proves from the incidence bound of Guth and Katz in
-ChatGPT's formal proof of Assertion~A. What is left of it is these 3 statements, that is
-Sections 9 to~17.2.
+left of it is these 2 estimates themselves. The first statement is proved (items 30 to~37)
+from 2 statements: Proposition~16.1 and \texttt{GoodStart}, the output of Section~17.1. Its
+proof also uses Sections 17.2 to~17.5, which items 37, 36, 35 and~34 prove, the estimate (13.1)
+in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3, which item~33
+proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A. What
+is left of it is these 2 statements, that is Sections 9 to~17.1.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -4596,20 +4685,20 @@ and Lemma~20.1 (item~28). The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
-proposition: Proposition~16.1, Sections 17.1 and~17.2 and the 2 elimination
-estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~36), and Sections 23 to~25, which produce
+proposition: Proposition~16.1, Section~17.1 and the 2 elimination
+estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~37), and Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 36 passages of
+assistant. So far a proof assistant has checked the 37 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
-Section~21.2 from both), Sections 17.3 to~17.5 and~18 (Proposition~18.1 from
-Proposition~16.1 and Sections 17.1 and~17.2), and the estimates (2.6), (2.7), (2.10), (5.3)
-and (13.1). Three readings by sessions of Claude agree, and a fourth of the
+Section~21.2 from both), Sections 17.2 to~17.5 and~18 (Proposition~18.1 from
+Proposition~16.1 and Section~17.1), and the estimates (2.6), (2.7), (2.10), (5.3), (13.1)
+and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would

@@ -33,7 +33,8 @@ middle range cost `O(n³ log K₀) = O(n³ L^{3/20})` (`card_cmp_not_mid_le`).
   `segs`: the segments of Section 17.3, `listCmp`: the comparisons of (17.3) for a list `J`,
   `midCmp`: the comparisons in the middle range of both target orders.
 * `GoodStart`: the output of Section 17.1 (good places, normalizations, child masses, (17.2));
-  `ListComparisons`: the output (17.3) of Section 17.2. Both are statements, to be proved.
+  `ListComparisons`: the output (17.3) of Section 17.2. Both are statements; `ListComparisons` is
+  proved in `PrescribedLists.lean` (`listComparisons`).
 * `outlier_of_cmp`, `outs_subset_union`, `disjoint_outs_of_mem_segs`: (17.4) and the
   disjointness of the target lists.
 * `card_midCmp_records_le`, `card_shared_le`, `card_midCmp_remainder_le`: the two cases.
@@ -145,7 +146,8 @@ def GoodStart : Prop :=
 /-- **Estimate (17.3) of Section 17.2** at `S = L`, `K₀ = exp(L^{3/20})`: there is a fixed `a`
 such that for any `a` places `J` (above primes `p ≥ L^ϵ`, normalized by `a, z₀`), the comparisons
 `xy, x′y′` with `J ⊆ O(x)`, `y ∈ V_J`, `y′ ∈ P_J`, in the middle range of both target orders,
-number at most `c n³ L^{−99}` (Price: `O_a(n³LS^{−100})`). A statement, to be proved from (13.1). -/
+number at most `c n³ L^{−99}` (Price: `O_a(n³LS^{−100})`). A statement, proved from (13.1) in
+`PrescribedLists.lean` (`listComparisons`). -/
 def ListComparisons : Prop :=
   ∀ ϵ Cs : ℝ, 0 < ϵ → ∃ m : ℕ, 1 ≤ m ∧ ∃ (c₁₇ : ℝ) (n₀ : ℕ),
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K), n₀ ≤ #P →

@@ -126,9 +126,10 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   coordinates at each place (`ResidueClasses`, which gives `SmallResidueClasses`) from what Sections
   17.1 to 17.3 give it, a statement (`ClassesStart`). `MiddleRange.lean`, `SampledPrimes.lean` and
   `OutlierCounts.lean` prove Section 17.3, and with it `ClassesStart`, from the outputs of Sections
-  17.1 and 17.2, statements (`GoodStart`, `ListComparisons`). So what is missing of Assertion B is the
-  theorem of Sanders, Proposition 16.1 and Sections 17.1 and 17.2 (Sections 9 to 17.2), the 2
-  elimination estimates, and Sections 23 to 25. Report:
+  17.1 and 17.2, statements (`GoodStart`, `ListComparisons`). `CosetClasses.lean` and
+  `PrescribedLists.lean` prove Section 17.2, the second of them. So what is missing of Assertion B is
+  the theorem of Sanders, Proposition 16.1 and Section 17.1 (Sections 9 to 17.1), the 2 elimination
+  estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -848,13 +849,31 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     sampling: weights, mean and variance of a sampled count), `exists_sample` (Chebyshev with
     averaging), `exists_records` (the records of Section 17.3), `exists_dyadic`. `Vset` (the sets
     `V_J` of (17.2)), `outs`, `segs`, `listCmp`, `GoodStart` (the output of Section 17.1; a
-    statement), `ListComparisons` (estimate (17.3), the output of Section 17.2; a statement),
+    statement), `ListComparisons` (estimate (17.3), the output of Section 17.2; a statement, proved in
+    `PrescribedLists.lean`),
     `outlier_of_cmp`, `outs_subset_union` ((17.4)), `card_midCmp_records_le`, `card_shared_le`,
     `card_midCmp_remainder_le` (the 2 cases), `card_segs_ge` (the partner count), `false_of_segs`,
     `false_of_many_outliers` (the contradiction with the rectangle bound), `classesStart_of_good`
     (**`ClassesStart`** from `GoodStart` and `ListComparisons`, with `β = min(η/10, 10^−5)` and
     `b₀ = 400a`), `residueClasses_of_good` (**Proposition 17.1**) and `smallDifferenceSets_of_good`
     (**Proposition 18.1** from Proposition 16.1, `GoodStart` and `ListComparisons`).
+  - `CosetClasses.lean`, `PrescribedLists.lean`: Section 17.2, estimate (17.3). `SameCos`, `jcos`
+    (cosets modulo the valuation rings in the normalized coordinates, joint over a list of places),
+    `sameRes_of_pole` (a pole of the multiplier forces the source residue), `sameCos_of_unit`,
+    `sameCos_image_of_unit` (a unit multiplier forces the source coset and the target coset),
+    `card_heavy_le` (at most `|Z|/μ` joint cosets have more than `μ` points), `val_sub_lt_one_of_cosets`
+    (the cosets of `x` and `x′` fix the first residue of the multiplier), `TRes`, `trcls`, `tRes_of_match`,
+    `card_trcls_le` (translation residues: the matches of a motion lie in one class, and a class has at
+    most `|P|` times a joint class of a source). `midBnd` (the bound of (13.1) for parts of mass `λn²`),
+    `listBound_eventually` (the numerics in `L`), `card_caseA_le` (Case A: a pole at each place of a
+    sublist), `card_light_src_le`, `card_light_tgt_le` (Case B with a light coset of `x` or `x′`, through
+    the first and the second match of the swapped motion), `card_heavy_pair_le`, `card_heavyCase_le`
+    (Case B for one pair of heavy cosets), `card_unitCase_le` (Case B), `listCmp_subset_cover` (the 2
+    cases cover the comparisons of (17.3)), `card_listCmp_le` (the sum over sublists and choices),
+    `listComparisons` (**`ListComparisons`**, with `a = 2r`, `r = ⌈(|C∗| + 8800)/ϵ⌉`, from the theorem
+    of Guth and Katz and the point-line theorem), `classesStart_of_goodStart`, `residueClasses_of_goodStart`
+    (**Proposition 17.1** from `GoodStart`) and `smallDifferenceSets_of_goodStart` (**Proposition 18.1**
+    from Proposition 16.1 and `GoodStart`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
