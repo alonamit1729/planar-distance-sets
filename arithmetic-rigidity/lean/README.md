@@ -46,12 +46,13 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   formalized, proved with explicit constants and no `sorry`. The first three files hold the passages
   that decide the proportion of points: finite counts and inequalities between real numbers, which take
   the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean`,
-  `SmallMatches.lean` and `RichMotions.lean` prove Section 22.2, the first step towards those estimates
-  (apart from one count, and with the theorem of Guth and Katz on rich motions as a hypothesis).
+  `SmallMatches.lean`, `RichMotions.lean` and `FixedIdeal.lean` prove Section 22.2, the first step
+  towards those estimates (with the theorem of Guth and Katz on rich motions as a hypothesis).
   `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean`, `Evaluations.lean`, `Rounding.lean`,
   `LatticeCount.lean`, `Cramer.lean` and `LongIndices.lean` prove Section 22.3, `Lifting.lean`
-  proves Section 22.4, and `ProjectionFibers.lean` and `ClearedProjection.lean` prove the first part
-  of Section 22.5. The other estimates are not formalized. Report:
+  proves Section 22.4, and `ProjectionFibers.lean`, `ClearedProjection.lean`, `DenominatorSum.lean`
+  and `NonzeroProjection.lean` prove the first of the 2 counts of Section 22.5 for one pair of
+  offsets. The other estimates are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -250,8 +251,51 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     for every `u` cleared at `e^{R²}` that has a solution of (22.6) with `ψ([c + x]) = z`; for
     `e^{R⁵} ≤ H ≤ e^{2R⁵}`, short widths at most `e^{R⁸}`, `2rd ≤ R`, `8d ≤ R`);
     `exists_integral_coordinate_of_height` (the same with heights: `denIdeal E u ∣ (ζ)` whenever
-    `sourcesProj` is not empty, and `N(ζ) ≤ e^{[E:ℚ] R¹¹}`). Not formalized: the sum over the
-    denominators that the manuscript derives from this, and the second count of Section 22.5.
+    `sourcesProj` is not empty, and `N(ζ) ≤ e^{[E:ℚ] R¹¹}`). The sum over the denominators that
+    the manuscript derives from this is in the next 3 files.
+  - `FixedIdeal.lean`: the count at a fixed ideal that Section 22.2 states and Section 22.5 uses.
+    `isIntegral_div_of_denIdeal_eq` (if `u`, `u′` have the same denominator ideal, and `u⁻¹`,
+    `u′⁻¹` too, then `u′/u` is an algebraic integer, because it maps the lattice
+    `den(u⁻¹) = u · den(u)` into itself); `denIdeal_ringEquiv_eq` and `isIntegral_div_of_rotation`
+    (for rotations, `u τ(u) = 1` with `τ` an automorphism of `E`, the denominator ideal of `u`
+    alone is enough); `card_rotations_of_denIdeal_le` (at most `(2q + 2)^m e^{9m²}`, `m = [E:ℚ]`,
+    rotations with a given denominator ideal have all conjugates at most `e^q`: unit bins for the
+    numbers `log |σu|`, and at most `e^{9m²}` integers of `E` with conjugates at most `e`,
+    `ncard_boundedIntegers_exp_one_le`); `card_rotations_of_denIdeal_le_of_height` (the same for
+    `h(u) ≤ q` with the height of a field `K ⊇ E`); `two_mul_add_two_pow_mul_exp` (the bound is
+    `exp(9m² + m log(2q + 2))`). No factorization of ideals is used.
+  - `DenominatorSum.lean`: Section 22.5, the sum over the denominators and the product (22.10).
+    `SameOrdersUpTo K X u w` (the orders of `u` and `w` agree at every prime of `K` above a
+    rational prime `p ≤ X`; the list of (22.3) is a finite set `T ⊆ K`); `placeDen`, `smallDen`,
+    `largeDen` (the integers `x` of `E` such that `x w` is integral at the primes of `K` above
+    the `p ≤ X`, respectively above the `p > X`); `denIdeal_eq_inf`
+    (`den_E(u) = smallDen ⊓ largeDen`); `smallDen_eq_of_sameOrdersUpTo` (the small part depends
+    only on the entry of the list); `exists_smooth_mul_rough`, `natCast_mem_largeDen` and
+    `exists_rough_ideal` (for `ζ ≠ 0` in `𝒪_E` there is an ideal `𝔞 ∋ ζ`, all of whose prime
+    ideals have norm above `X`, that lies in the large part of every denominator ideal containing
+    `ζ`); `sum_divisors_le_prod` (in a Dedekind domain, the sum of a multiplicative weight over
+    the divisors of `𝔞` is at most `∏_{𝔭 ∣ 𝔞} (1 − w(𝔭))⁻¹`); `normWeight θ` (the weight
+    `N(·)^{−θ}`); `sum_normWeight_denIdeal_le` (the sum of `N(𝔟)^{−θ}` over the denominators
+    is at most `#T ∏_{𝔭 ∣ 𝔞} (1 − N(𝔭)^{−θ})⁻¹`); `two_pow_card_normalizedFactors_le` and
+    `prod_inv_one_sub_normWeight_le` (the product is at most `exp(2 Ω X^{−θ})`, with
+    `Ω ≤ log₂ N(𝔞)` the number of prime factors); `sum_normWeight_denIdeal_le_exp_one` (for
+    `X = R^J`, `J = (d + 2)^{10} ⌈log R⌉`, `θ ≥ 1/(112 d)`, `R ≥ 4[E:ℚ] + 3` and
+    `N(ζ) ≤ e^{[E:ℚ] R¹¹}` the sum is at most `e · #T`, so the product (22.10) is at most `e`);
+    `sum_rotations_normWeight_le` ("Sum over `u` by (22.10)": the sum of `N(den_E u)^{−θ}` over
+    the listed rotations of height at most `R²` whose denominator contains `ζ` is at most
+    `(2R² + 2)^m e^{9m²} · e · #T`). The orders at the primes of `E` never appear.
+  - `NonzeroProjection.lean`: Section 22.5, the first count for one pair of offsets.
+    `denIdeal_eq_comap`, `absNorm_denIdeal_le_absNorm_denIdeal`,
+    `log_absNorm_denIdeal_le_rotHeight` (`h(u) ≥ log N_E den_E u` for the height of `K`);
+    `exp_neg_height_le` (if `h(u) ≥ F₀`, then
+    `e^{−h(u)/(14d)} ≤ e^{−F₀/(28d)} (N_E den_E u)^{−1/(28d)}`);
+    `sum_card_sourcesProj_nonzero_le` (for a two-witness offset pair, a finite list `T` and a
+    finite set `𝒰` of listed rotations with `F₀ ≤ h(u) ≤ R²`, the sum of `#sourcesProj` over
+    `u ∈ 𝒰` and the classes `z ≠ 0` is at most
+    `9^r |B| exp(18 r − F₀/(28 d)) (2R² + 2)^m e^{9m²} · e · #T`, `m = [E:ℚ]`, `d = [K:ℚ]`);
+    `card_pairs_nonzero_le` (the same bound for any finite set of pairs `(u, v)` with `u ∈ 𝒰`
+    and `v` a source displacement of nonzero class). Not formalized: the sum over the pairs of
+    offsets, and the second count of Section 22.5.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

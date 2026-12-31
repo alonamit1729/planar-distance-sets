@@ -87,6 +87,15 @@ standard_only height_finite
 standard_only ncard_height_le_mul
 standard_only ncard_height_le
 
+-- The count at a fixed ideal, Section 22.2 (`AssertionB/FixedIdeal.lean`).
+standard_only isIntegral_div_of_denIdeal_eq
+standard_only denIdeal_ringEquiv_eq
+standard_only isIntegral_div_of_rotation
+standard_only ncard_boundedIntegers_exp_one_le
+standard_only card_rotations_of_denIdeal_le
+standard_only card_rotations_of_denIdeal_le_of_height
+standard_only two_mul_add_two_pow_mul_exp
+
 -- The omissions of Section 22.2 (`AssertionB/SmallMatches.lean`).
 standard_only sum_card_matchSet_le
 standard_only card_fiber_le
@@ -282,6 +291,40 @@ standard_only coordinate_bound_le_exp
 standard_only exists_integral_coordinate_of_two_witnesses
 standard_only exists_integral_coordinate_of_height
 
+-- The sum over the denominators and the product (22.10), Section 22.5
+-- (`AssertionB/DenominatorSum.lean`).
+standard_only exists_prime_dvd_of_natCast_mem
+standard_only prime_eq_of_natCast_mem
+standard_only exists_smooth_mul_rough
+standard_only valuation_le_one_of_isIntegral
+standard_only isIntegral_of_forall_valuation_le_one
+standard_only smallPlace_or_largePlace
+standard_only mem_placeDen
+standard_only denIdeal_le_placeDen
+standard_only denIdeal_eq_inf
+standard_only smallDen_eq_of_sameOrdersUpTo
+standard_only natCast_mem_largeDen
+standard_only sum_divisors_le_prod
+standard_only two_pow_card_normalizedFactors_le
+standard_only lt_absNorm_of_natCast_mem
+standard_only exists_rough_ideal
+standard_only normWeight_apply
+standard_only normWeight_nonneg
+standard_only sum_normWeight_denIdeal_le
+standard_only prod_inv_one_sub_normWeight_le
+standard_only sum_normWeight_denIdeal_le_exp_one
+standard_only sum_rotations_normWeight_le
+
+-- The first exceptional count for one offset pair, Section 22.5
+-- (`AssertionB/NonzeroProjection.lean`).
+standard_only denIdeal_eq_comap
+standard_only absNorm_denIdeal_le_absNorm_denIdeal
+standard_only log_absNorm_denIdeal_le_rotHeight
+standard_only exp_neg_height_le
+standard_only sum_card_sourcesProj_nonzero_le
+standard_only card_pairs_le_sum
+standard_only card_pairs_nonzero_le
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -415,5 +458,29 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @exists_clearedCoord_ne_zero
 #check @exists_integral_coordinate_of_two_witnesses
 #check @exists_integral_coordinate_of_height
+#check @isIntegral_div_of_denIdeal_eq
+#check @isIntegral_div_of_rotation
+#check @card_rotations_of_denIdeal_le
+#check @card_rotations_of_denIdeal_le_of_height
+#print SmallPlace
+#print LargePlace
+#print SameOrdersUpTo
+#print placeDen
+#print smallDen
+#print largeDen
+#check @denIdeal_eq_inf
+#check @smallDen_eq_of_sameOrdersUpTo
+#check @natCast_mem_largeDen
+#check @sum_divisors_le_prod
+#check @exists_rough_ideal
+#print normWeight
+#check @sum_normWeight_denIdeal_le
+#check @prod_inv_one_sub_normWeight_le
+#check @sum_normWeight_denIdeal_le_exp_one
+#check @sum_rotations_normWeight_le
+#check @absNorm_denIdeal_le_absNorm_denIdeal
+#check @exp_neg_height_le
+#check @sum_card_sourcesProj_nonzero_le
+#check @card_pairs_nonzero_le
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
