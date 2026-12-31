@@ -1041,6 +1041,27 @@ standard_only smallDifferenceSets_of_inField
 standard_only smallDifferenceSets_of_orderPatterns
 standard_only exists_compressed_of_patterns
 
+-- The rest of Section 18.2: the order patterns from Propositions 16.1 and 17.1 with Section 17.5
+-- and the lists of levels of Section 18.1: the places, the classes with one place per prime,
+-- the count of the patterns over the small primes, the arithmetic, and the assembly
+-- (`AssertionB/PatternCount.lean`).
+standard_only resChar_place_prime
+standard_only card_filter_resChar_le
+standard_only card_places_le
+standard_only exists_places_le
+standard_only exists_places_support
+standard_only log_absNorm_le
+standard_only exists_classes
+standard_only sum_choose_le_pow
+standard_only card_image_near_base_le
+standard_only natCast_pow_le_exp
+standard_only eventually_patterns_arith
+standard_only patterns_count_arith
+standard_only loss_arith
+standard_only orderPatterns_of_sections
+standard_only smallDifferenceSets_of_sections
+standard_only exists_compressed_of_sections
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1584,6 +1605,20 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_compressed_of_patterns
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print LargeCharacteristics
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print SmallCharacteristics
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print ListsOfLevels
+#check @orderPatterns_of_sections
+#check @smallDifferenceSets_of_sections
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_compressed_of_sections
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

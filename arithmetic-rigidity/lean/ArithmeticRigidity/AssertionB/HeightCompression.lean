@@ -29,7 +29,9 @@ The two statements are definitions here, not theorems:
   few distances in a conjugation-stable field of degree at most `100 (log L)²` has a subset
   `V` of at least `(1 − ε)n` points with `|V − V| ≤ n exp(L^θ)`, for all `θ, ε > 0`.
   `DisplacementCount.lean` proves it (`smallDifferenceSets_of_orderPatterns`) from the
-  statement `OrderPatterns`, what Sections 16 and 17 and Section 18.1 give Section 18.2.
+  statement `OrderPatterns`, what Sections 16 and 17 and Section 18.1 give Section 18.2, and
+  `PatternCount.lean` proves that from Propositions 16.1 and 17.1 and the lists of Section 18.1
+  (`smallDifferenceSets_of_sections`).
 * `HeightsFromCover`: **the height assertion of Section 21.2**, the result of Sections 19 to
   21.3: if moreover the set has a covering (21.3) (`CoverHyp`), a similarity over the field
   makes `(1 − ε)n` of the points integral with `log⁺ |σz| ≤ exp(L^ξ)` at every embedding `σ`.
@@ -64,7 +66,9 @@ So the part of Assertion B that Sections 9 to 21 supply follows from these two s
 the theorem of Sanders, and by `HeightAssertion.lean` (`exists_compressed_of_estimates`) from
 `SmallDifferenceSets`, the two elimination estimates and the theorem of Sanders, and by
 `DisplacementCount.lean` (`exists_compressed_of_patterns`) from `OrderPatterns`, the two
-elimination estimates and the theorem of Sanders.
+elimination estimates and the theorem of Sanders, and by `PatternCount.lean`
+(`exists_compressed_of_sections`) from Propositions 16.1 and 17.1, the lists of Section 18.1, the
+two elimination estimates and the theorem of Sanders.
 -/
 import ArithmeticRigidity.AssertionB.WideGenerators
 
@@ -307,7 +311,8 @@ end Transfer
 `|V| = (1 − o(1))n` has `|V − V| ≤ n exp(L^θ)`." Here with a constant `C` in the bound for
 `D(P)`, and the field after a similarity. `smallDifferenceSets_of_orderPatterns` (in
 `DisplacementCount.lean`) proves it from the statement `OrderPatterns`: what Sections 16 and
-17 and Section 18.1 give Section 18.2. -/
+17 and Section 18.1 give Section 18.2. `smallDifferenceSets_of_sections` (in `PatternCount.lean`)
+proves it from Propositions 16.1 and 17.1 and the lists of Section 18.1. -/
 def SmallDifferenceSets : Prop :=
   ∀ C θ ε : ℝ, 0 < θ → θ < 1 / 4 → 0 < ε → ∃ n₀ : ℕ, ∀ P : Finset ℂ, n₀ ≤ #P →
     FewDistances C P → LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
