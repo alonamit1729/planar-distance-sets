@@ -71,7 +71,7 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, apart
 from one count and on the theorem of Guth and Katz on rich motions, which another Lean
-project proves, and Sections 22.3 and~22.4. The last
+project proves, Sections 22.3 and~22.4, and the first part of Section~22.5. The last
 sections describe them, state what a formal proof still has to supply, and list what remains
 to be done.
 \end{abstract}
@@ -171,11 +171,16 @@ Section~22.3: after the quotient by the directions of the long indices, the clas
 standard vectors have integral coordinates in a basis once they are multiplied by one
 integer $D\le e^{R^{10}}$, and $D$ times every lattice point in the span of the long
 directions lies in the lattice that the long indices generate. With it all of Section~22.3
-is formalized.
+is formalized. The twelfth begins Section~22.5, which counts pairs of a rotation and a
+displacement. For one rotation $u$ and one class $z$ of the projected lifted displacement,
+the number of displacements is at most $m_1\exp(18r-h(u)/(14d))$, which is estimate (22.9)
+with its constants; and for $z\ne0$ the denominator ideal of every rotation that occurs
+divides the ideal of one integer $\zeta\ne0$ of the field of rotations, with conjugates at
+most $e^{R^{11}}$.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 11
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 12
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -941,11 +946,12 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Eleven passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Twelve passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 8 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 9 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
-Section~22.3, and the eighth is Section~22.4. Their proofs use
+Section~22.3, the eighth is Section~22.4, and the twelfth is the first part of
+Section~22.5. Their proofs use
 additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
@@ -1304,8 +1310,8 @@ with $|x_i|,|y_i|\le4M_i$, and rotations of $E$ whose height, taken in a number 
 that contains $E$, is at most $R^2$.
 
 With this, every statement of Section~22.4 has a formal proof, the first one under the
-condition on $|B|$ just stated. The section is used in Section~22.5, which is not
-formalized.
+condition on $|B|$ just stated. The section is used in Section~22.5, whose first part is
+item~12.
 \item \emph{Section~22.3: the discriminant of the basis and the count of evaluations.} The
 files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/IntegralBasis.lean}{IntegralBasis.lean}
@@ -1524,12 +1530,120 @@ One integer $D$ serves in both consequences, as the manuscript indicates with th
 $\log D\le d\,r\,(r+2R^5+R^8)\le R^{10}$; the 2 conditions $2rd\le R$ and $8d\le R$ are
 those of items 9 and~10. With this item every statement of Section~22.3 has a formal proof,
 apart from the remark that $\mathcal K$ is compact and convex. The section is used in
-Sections 22.5 and~22.7, which are not formalized.
+Section~22.5, whose first part is item~12, and in Section~22.7, which is not formalized.
+\item \emph{Section~22.5, first count: the fibers of the projection, estimate (22.9), and
+the coordinate that carries the denominator.} The files are
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ProjectionFibers.lean}{ProjectionFibers.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ClearedProjection.lean}{ClearedProjection.lean}.
+Section~22.5 counts the pairs of a rotation $u$ and a source displacement $v=s+\alpha x$ in
+the solutions $t+\alpha y=u(s+\alpha x)$ of (22.6), for a two-witness offset pair $(s,t)$
+with its lifted offset $c$ of Section~22.4, according to the class $z=\psi([c+x])$. The
+first count, for $z\ne0$, begins: ``Let $T$ count $\psi([x])$ over the integer box of $B$,
+put $m_1=|B|/T$, and set $Z=\{\alpha x:x\in\Z^r,\ |x_i|\le8M_i,\ \psi([x])=0\}$. The number
+of values of $z$ is at most $O(1)^rT$ by covering the larger box by translates. Also
+$T\le e^{R^{10}}$ because only short indices matter. We have
+$m_1\le|Z|\le|Z-Z|\le O(1)^rm_1$. For the lower bound use differences in a largest
+projection fiber of $B$. For the upper bound add to $Z-Z$ representatives in $B$ for all
+$T$ values. These translates are disjoint since equal evaluations in these enlarged boxes
+give equal classes by the short relations. The enlarged box has size $O(1)^r|B|$ by
+properness of the original one. Also $Z$ contains the longest progression. Fix $z\ne0$ and
+$u$. Subtracting one solution from each other one, both differences belong to $Z$ by
+(22.7), and the second is $u$ times the first. Thus by (22.4) and the bound on $Z-Z$, the
+number of source displacements for these data is at most
+\[
+   m_1\exp\bigl(O(r+1)-c_1h(u)/d\bigr). \tag{22.9}
+\]
+The denominator ideal of $u$ in $E$ is supported over a prescribed set of at most $R^{12}$
+rational primes depending on $z,s,t$. Indeed the two projections in (22.7) have a common
+clearing integer by \S\S22.3--22.4, independent of $u,x,y$. The cleared $z$ has a nonzero
+integral coordinate with conjugates bounded by $e^{R^{11}}$, using the bounds on projected
+standard vectors and on the short widths. Indeed multiplying that coordinate by $u$ gives
+the corresponding coordinate of the other cleared projection, which is integral. Hence the
+denominator ideal divides the principal ideal of the chosen nonzero coordinate.''
+
+The first file proves the statements up to (22.9). They are proved for 2 additive maps on
+$\Z^r$, an evaluation into a field and a projection into a group, and then read for
+$x\mapsto\alpha x$ and $x\mapsto\psi([x])$ (\texttt{evInt}, \texttt{projInt}). The set $Z$
+is \texttt{zeroFiber}, and \texttt{sourcesProj} is the set of the source displacements of
+the solutions of (22.6) with rotation $u$ and $\psi([c+x])=z$. Here $B$ is the image of the
+box of widths $M_i$, and the widths are natural numbers.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_image\_intBox\_mul\_le}: under an additive map, the image of the box of
+widths $TM_i$ has at most $(2T+1)^r$ times as many elements as the image of the box of
+widths $M_i$. This is the covering by translates. It gives
+\texttt{card\_image\_projLong\_add\_le}: the classes $\psi([c+x])$ with $|x_i|\le4M_i$
+take at most $9^rT$ values.
+\item \texttt{card\_image\_projInt\_le\_exp}: $T\le e^{R^{10}}$ if the short widths are at
+most $e^{R^8}$, $r\le R$ and $R\ge2$, because $\psi([x])$ depends only on the short
+coordinates of $x$ (\texttt{card\_image\_projInt\_le}).
+\item \texttt{card\_image\_le\_mul\_card\_zeroFiber}: $|B|\le T\,|Z|$, which is
+$m_1\le|Z|$.
+\item \texttt{card\_image\_mul\_card\_sub\_le}: $T\,|Z-Z|\le35^r|B|$, which is
+$|Z-Z|\le35^rm_1$, if every integer vector $x$ with $|x_i|\le34M_i$ and $\alpha x=0$ has
+$\psi([x])=0$. For $H\ge34$ this holds, since such a vector is one of the relations that
+span $N_H$ (\texttt{projInt\_eq\_zero\_of\_evInt\_eq\_zero}).
+\item \texttt{card\_sources\_le}: the solutions in which the projections of $x$ and of $y$
+are prescribed have at most $|Z\cap uZ|$ source displacements.
+\item \texttt{card\_sourcesProj\_mul\_le\_of\_two\_witnesses}: estimate (22.9). Let
+$(s,t)$ be a two-witness offset pair, with rotations $u_1\ne u_2$ of height at most $R^2$,
+let $e^{R^5}\le H$ and $R\ge4[E:\Q]+3$, and let $i_0$ be a long index, $M_{i_0}\ge e^{R^8}$,
+with $\alpha e_{i_0}\ne0$. Then for every rotation $u\ne0$ of height at most $R^2$ and
+every class $z$, the set $S_{u,z}$ of the source displacements of the solutions with
+$\psi([c+x])=z$ satisfies
+\[
+   T\,|S_{u,z}|\ \le\ |B|\,\exp\Bigl(18\,r-\frac{h(u)}{14\,d}\Bigr),\qquad d=[K:\Q].
+\]
+\end{itemize}
+So in (22.9) the term $O(r+1)$ is $18r$ and $c_1=\frac1{14}$, the constant of item~4: the
+doubling $35^r$ of $Z$ enters (22.4) with the factor $4$, the bound $|Z|\le35^rm_1$ adds
+one more power, and $35^5\le e^{18}$. The progression in $Z$ is
+$\{k\,\alpha e_{i_0}:0\le k\le8M_{i_0}\}$, longer than $e^{R^8}\ge e^{h(u)}$. The manuscript
+bounds the image of the box of widths $17M_i$ by the properness of $B$; in Lean this box is
+covered by $35^r$ translates of $B$, and properness is not used. Estimate (22.9) is proved
+for every class $z$; the condition $z\ne0$ is needed only for what follows.
+
+The second file proves the last 4 sentences of the quotation. With the basis $\psi(w_l)$,
+$l\in I_0$, the integer $D$ and the coefficients $a_{il}$ of item~11, and the integer $m_0$
+of item~8, the common clearing integer is $Dm_0$. For a vector $v$ the coordinates of
+$D\,\psi([v])$ in the basis are $\sum_iv_ia_{il}$ (\texttt{clearedCoord},
+\texttt{smul\_projLong\_mk\_eq\_sum}), where $a_{il}$ is replaced by zero at the long
+indices $i$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{clearedCoord\_eq\_of\_projLong\_eq\_smul}: if $\psi([v'])=u\,\psi([v])$,
+the coordinates of $v'$ are $u$ times those of $v$, because the $\psi(w_l)$ are
+independent.
+\item \texttt{exists\_clearedCoord\_ne\_zero}: if $\psi([v])\ne0$, one of the coordinates
+of $v$ is not zero.
+\item \texttt{exists\_integral\_coordinate\_of\_two\_witnesses}: under the conditions of
+items 8 and~11 ($e^{R^5}\le H\le e^{2R^5}$, short widths at most $e^{R^8}$, $[E:\Q]\le d$,
+$2rd\le R$, $8d\le R$), for a two-witness offset pair and a class $z\ne0$ there is
+$\zeta\in\mathcal O_E$, $\zeta\ne0$, with conjugates at most $e^{R^{11}}$, such that
+$u\zeta\in\mathcal O_E$ for every $u$ with an integer denominator at most $e^{R^2}$ and
+conjugates at most $e^{R^2}$ that has a solution of (22.6) with $\psi([c+x])=z$.
+\item \texttt{exists\_integral\_coordinate\_of\_height}: the same in the terms of (22.9).
+There is $\zeta\in\mathcal O_E$, $\zeta\ne0$, with conjugates at most $e^{R^{11}}$ and so
+with $|N(\zeta)|\le e^{[E:\Q]R^{11}}$, such that the denominator ideal of $u$ divides
+$(\zeta)$ for every rotation $u$ of height at most $R^2$ whose set $S_{u,z}$ is not empty.
+\end{itemize}
+The number $\zeta$ depends on $z$ and on the 2 witnesses, not on $u$. It is a coordinate of
+$Dm_0z$, computed from one vector $x_0$ with $\psi([c+x_0])=z$:
+$\zeta=\sum_{i\ \mathrm{short}}m_0(c+x_0)_i\,a_{il}$, with conjugates at most
+$5r\,e^{R^3+R^8+R^{10}}\le e^{R^{11}}$ for $2r\le R$ and $R\ge8$. For a solution with
+rotation $u$ and the same class, $u\zeta$ is the same coordinate of $Dm_0\,\psi([c'+y])$,
+by (22.7). The denominator ideal is the ideal of the $x\in\mathcal O_E$ with
+$xu\in\mathcal O_E$, as in item~4.
+
+The rest of Section~22.5 is not formalized: the count of the prime ideals that divide
+$(\zeta)$, which stands for the ``at most $R^{12}$ rational primes''; the sum over the
+denominators, with the product (22.10) and the list of (22.3); the count of the rotations
+with a given ideal, which is the count missing from Section~22.2 (item~5); and the second
+count of the section, for $z=0$ and $\dim_EW_0\ge2$.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
 to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6, 7 and 9 to~11
-Section~22.3, and item~8 Section~22.4), the estimate
+Section~22.3, item~8 Section~22.4, and item~12 the first part of Section~22.5), the estimate
 (25.6), and the construction of
 the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
@@ -1582,15 +1696,16 @@ that decides the proportion is done (item~1 above), in the form of Lemma~\ref{le
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
 draw their proportion from it. Section~22.2 is done as well (items 4 and~5), apart from one
 count and on the theorem of Guth and Katz, which has a formal proof outside the project.
-Section~22.3 is done (items 6, 7 and 9 to~11), and Section~22.4 is done (item~8). What is
-left of that proposition is Section~22.5, the assembly of Section~22.6 from it, and
-Section~22.7.
+Section~22.3 is done (items 6, 7 and 9 to~11), and Section~22.4 is done (item~8). Of
+Section~22.5 the first part is done (item~12). What is left of that proposition is the rest
+of Section~22.5, namely the sum over the denominators in its first count and its second
+count, then the assembly of Section~22.6 from it, and Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 11 passages of
+assistant. So far a proof assistant has checked the 12 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

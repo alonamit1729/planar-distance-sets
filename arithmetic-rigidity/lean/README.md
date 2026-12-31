@@ -49,8 +49,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `SmallMatches.lean` and `RichMotions.lean` prove Section 22.2, the first step towards those estimates
   (apart from one count, and with the theorem of Guth and Katz on rich motions as a hypothesis).
   `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean`, `Evaluations.lean`, `Rounding.lean`,
-  `LatticeCount.lean`, `Cramer.lean` and `LongIndices.lean` prove Section 22.3, and `Lifting.lean`
-  proves Section 22.4. The other estimates are not formalized. Report:
+  `LatticeCount.lean`, `Cramer.lean` and `LongIndices.lean` prove Section 22.3, `Lifting.lean`
+  proves Section 22.4, and `ProjectionFibers.lean` and `ClearedProjection.lean` prove the first part
+  of Section 22.5. The other estimates are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -222,6 +223,35 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `exists_cleared_basis_projLong_explicit` (the statement of the manuscript, `D ≤ e^{R¹⁰}` and
     conjugates at most `e^{R¹⁰}`, for short widths at most `e^{R⁸}`, `0 ≤ H ≤ e^{2R⁵}`, `2rd ≤ R`
     and `8d ≤ R`).
+  - `ProjectionFibers.lean`: Section 22.5, the first count up to estimate (22.9). The statements are
+    proved for 2 additive maps on `ℤ^r`, an evaluation and a projection, and then read for
+    `x ↦ αx` (`evInt`) and `x ↦ ψ([x])` (`projInt`), with widths `M_i` that are natural numbers.
+    `card_image_intBox_mul_le` (covering by translates: the image of the box of widths `T M_i` has
+    at most `(2T + 1)^r` times as many elements as the image of the box of widths `M_i`);
+    `zeroFiber` (the set `Z`); `card_image_le_mul_card_zeroFiber` (`|B| ≤ T |Z|`, which is
+    `m₁ ≤ |Z|`); `card_image_mul_card_sub_le` (`T |Z − Z| ≤ 35^r |B|`, if integer vectors with
+    `|x_i| ≤ 34 M_i` and evaluation zero have projection zero, which holds for `H ≥ 34` by
+    `projInt_eq_zero_of_evInt_eq_zero`; properness of `B` is not used);
+    `card_image_projInt_le_exp` (`T ≤ e^{R¹⁰}` for short widths at most `e^{R⁸}`, `r ≤ R`,
+    `R ≥ 2`); `card_image_projLong_add_le` (the classes `ψ([c + x])`, `|x_i| ≤ 4M_i`, take at
+    most `9^r T` values); `sources`, `card_sources_le` (solutions with prescribed projections have
+    at most `|Z ∩ uZ|` source displacements), `card_sources_mul_le` (so, by (22.4), at most
+    `m₁ exp(18 r − h(u)/(14 d))`); `sourcesProj` (the source displacements of the solutions of
+    (22.6) with rotation `u` and `ψ([c + x]) = z`), `card_sourcesProj_mul_le` (estimate (22.9)
+    with (22.7) as a hypothesis) and `card_sourcesProj_mul_le_of_two_witnesses` (estimate (22.9)
+    for a two-witness offset pair: `T |sourcesProj| ≤ |B| exp(18 r − h(u)/(14 d))`, `d = [K : ℚ]`,
+    for `e^{R⁵} ≤ H`, `R ≥ 4[E : ℚ] + 3` and a long index `i₀` with `α e_{i₀} ≠ 0`).
+  - `ClearedProjection.lean`: Section 22.5, the coordinate that carries the denominator.
+    `clearedCoord` and `smul_projLong_mk_eq_sum` (the coordinates `∑_i v_i a_{il}` of `D ψ([v])` in
+    the basis `ψ(w_l)`, `l ∈ I₀`); `clearedCoord_eq_of_projLong_eq_smul` (if `ψ([v′]) = u ψ([v])`,
+    the coordinates of `v′` are `u` times those of `v`); `exists_clearedCoord_ne_zero`;
+    `exists_integral_coordinate_of_two_witnesses` (for a two-witness offset pair and a class
+    `z ≠ 0` there is `ζ ∈ 𝒪_E`, `ζ ≠ 0`, with conjugates at most `e^{R¹¹}`, such that `uζ ∈ 𝒪_E`
+    for every `u` cleared at `e^{R²}` that has a solution of (22.6) with `ψ([c + x]) = z`; for
+    `e^{R⁵} ≤ H ≤ e^{2R⁵}`, short widths at most `e^{R⁸}`, `2rd ≤ R`, `8d ≤ R`);
+    `exists_integral_coordinate_of_height` (the same with heights: `denIdeal E u ∣ (ζ)` whenever
+    `sourcesProj` is not empty, and `N(ζ) ≤ e^{[E:ℚ] R¹¹}`). Not formalized: the sum over the
+    denominators that the manuscript derives from this, and the second count of Section 22.5.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

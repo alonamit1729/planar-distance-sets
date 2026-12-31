@@ -184,6 +184,42 @@ PASS ArithmeticRigidity.AssertionB.mk_mem_longSpan_iff_restr [propext, Classical
 PASS ArithmeticRigidity.AssertionB.exists_cleared_basis_projLong [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.clearing_bound_le_exp [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_cleared_basis_projLong_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.image_intBox_mul_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_intBox_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_zeroFiber [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zero_mem_zeroFiber [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zeroFiber_subset_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_le_mul_card_zeroFiber [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_mul_card_sub_le_image [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_mul_card_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_intBox_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_zeroFiber_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_sources [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sources_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pow_thirtyFive_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sources_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.evInt_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.projInt_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intVec_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.projInt_eq_zero_of_evInt_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_projInt_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_projInt_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_projLong_add_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.image_evInt_linearCombination [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_sourcesProj [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sourcesProj_subset_sources [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sourcesProj_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sourcesProj_mul_le_of_two_witnesses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mk_eq_sum_wCls [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.projLong_mk_eq_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smul_projLong_mk_eq_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clearedCoord_eq_of_projLong_eq_smul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_clearedCoord_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clearedCoord_isIntegral [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_clearedCoord_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coordinate_bound_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_integral_coordinate_of_two_witnesses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_integral_coordinate_of_height [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -1145,6 +1181,293 @@ fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι]
                                   ∃ y,
                                     (∀ (i : ι), IsIntegral ℤ (y i)) ∧
                                       (∀ i ∉ Lg, y i = 0) ∧ ↑D • Submodule.Quotient.mk x = Submodule.Quotient.mk y
+@card_image_intBox_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Type u_2}
+  [inst_2 : AddCommGroup A] [inst_3 : DecidableEq A] (f : (ι → ℤ) →+ A) (M : ι → ℕ) (T : ℕ),
+  (Finset.image (⇑f) (AssertionB.intBox fun i => T * M i)).card ≤
+    (2 * T + 1) ^ Fintype.card ι * (Finset.image (⇑f) (AssertionB.intBox M)).card
+def ArithmeticRigidity.AssertionB.zeroFiber.{u_1, u_2, u_3} : {ι : Type u_1} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {K : Type u_2} →
+        {G : Type u_3} →
+          [inst : AddCommGroup K] →
+            [DecidableEq K] →
+              [inst_2 : AddCommGroup G] → [DecidableEq G] → ((ι → ℤ) →+ K) → ((ι → ℤ) →+ G) → (ι → ℕ) → Finset K :=
+fun {ι} [Fintype ι] [DecidableEq ι] {K} {G} [AddCommGroup K] [DecidableEq K] [AddCommGroup G] [DecidableEq G] ev π M =>
+  Finset.image (⇑ev) ({x ∈ AssertionB.intBox fun i => 8 * M i | π x = 0})
+@card_image_le_mul_card_zeroFiber : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {K : Type u_2}
+  {G : Type u_3} [inst_2 : AddCommGroup K] [inst_3 : DecidableEq K] [inst_4 : AddCommGroup G] [inst_5 : DecidableEq G]
+  (ev : (ι → ℤ) →+ K) (π : (ι → ℤ) →+ G) (M : ι → ℕ),
+  (Finset.image (⇑ev) (AssertionB.intBox M)).card ≤
+    (Finset.image (⇑π) (AssertionB.intBox M)).card * (zeroFiber ev π M).card
+@card_image_mul_card_sub_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {K : Type u_2} {G : Type u_3}
+  [inst_2 : AddCommGroup K] [inst_3 : DecidableEq K] [inst_4 : AddCommGroup G] [inst_5 : DecidableEq G]
+  (ev : (ι → ℤ) →+ K) (π : (ι → ℤ) →+ G) (M : ι → ℕ),
+  (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ 34 * ↑(M i)) → ev x = 0 → π x = 0) →
+    (Finset.image (⇑π) (AssertionB.intBox M)).card * (zeroFiber ev π M - zeroFiber ev π M).card ≤
+      35 ^ Fintype.card ι * (Finset.image (⇑ev) (AssertionB.intBox M)).card
+def ArithmeticRigidity.AssertionB.sources.{u_1, u_2, u_3} : {ι : Type u_1} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {K : Type u_2} →
+        {G : Type u_3} →
+          [inst : Field K] →
+            [DecidableEq K] →
+              [inst_2 : AddCommGroup G] →
+                [DecidableEq G] → ((ι → ℤ) →+ K) → ((ι → ℤ) →+ G) → (ι → ℕ) → K → K → K → G → G → Finset K :=
+fun {ι} [Fintype ι] [DecidableEq ι] {K} {G} [Field K] [DecidableEq K] [AddCommGroup G] [DecidableEq G] ev π M u s t τ
+    τ' =>
+  Finset.image (fun x => s + ev x)
+    ({x ∈ AssertionB.intBox fun i => 4 * M i |
+      π x = τ ∧ ∃ y ∈ AssertionB.intBox fun i => 4 * M i, π y = τ' ∧ t + ev y = u * (s + ev x)})
+@card_sources_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {K : Type u_2} {G : Type u_3}
+  [inst_2 : Field K] [inst_3 : DecidableEq K] [inst_4 : AddCommGroup G] [inst_5 : DecidableEq G] (ev : (ι → ℤ) →+ K)
+  (π : (ι → ℤ) →+ G) (M : ι → ℕ) {u : K},
+  u ≠ 0 →
+    ∀ (s t : K) (τ τ' : G),
+      (sources ev π M u s t τ τ').card ≤ (zeroFiber ev π M ∩ Finset.image (fun x => u * x + 0) (zeroFiber ev π M)).card
+@card_sources_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {K : Type u_2} {G : Type u_3}
+  [inst_2 : Field K] [inst_3 : DecidableEq K] [inst_4 : AddCommGroup G] [inst_5 : DecidableEq G]
+  [inst_6 : NumberField K] (ev : (ι → ℤ) →+ K) (π : (ι → ℤ) →+ G) (M : ι → ℕ),
+  (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ 34 * ↑(M i)) → ev x = 0 → π x = 0) →
+    ∀ {i₀ : ι},
+      π (Pi.single i₀ 1) = 0 →
+        ev (Pi.single i₀ 1) ≠ 0 →
+          ∀ {u : K},
+            u ≠ 0 →
+              rotHeight K u ≤ Real.log (8 * ↑(M i₀) + 1) →
+                ∀ (s t : K) (τ τ' : G),
+                  ↑(Finset.image (⇑π) (AssertionB.intBox M)).card * ↑(sources ev π M u s t τ τ').card ≤
+                    ↑(Finset.image (⇑ev) (AssertionB.intBox M)).card *
+                      Real.exp (18 * ↑(Fintype.card ι) - rotHeight K u / (14 * ↑(Module.finrank ℚ K)))
+def ArithmeticRigidity.AssertionB.evInt.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] → [inst_1 : Field K] → [inst_2 : Algebra E K] → ((ι → E) →ₗ[E] K) → (ι → ℤ) →+ K :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] α => α.toAddMonoidHom.comp ((Int.castAddHom E).compLeft ι)
+def ArithmeticRigidity.AssertionB.projInt.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : Field K] →
+          [inst_2 : Algebra E K] →
+            [inst_3 : DecidableEq ι] →
+              (α : (ι → E) →ₗ[E] K) →
+                (M : ι → ℝ) → (H : ℝ) → (Lg : Set ι) → (ι → ℤ) →+ ((ι → E) ⧸ relSpan α M H) ⧸ longSpan α M H Lg :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] [DecidableEq ι] α M H Lg =>
+  (projLong α M H Lg).toAddMonoidHom.comp ((relSpan α M H).mkQ.toAddMonoidHom.comp ((Int.castAddHom E).compLeft ι))
+@projInt_eq_zero_of_evInt_eq_zero : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {H : ℝ},
+  34 ≤ H →
+    ∀ (Lg : Set ι) (x : ι → ℤ),
+      (∀ (i : ι), |x i| ≤ 34 * ↑(M i)) → (evInt α) x = 0 → (projInt α (fun i => ↑(M i)) H Lg) x = 0
+@card_image_projInt_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℝ) (H : ℝ)
+  (Lg : Set ι) (N : ι → ℕ),
+  (Finset.image (⇑(projInt α M H Lg)) (AssertionB.intBox N)).card ≤ ∏ i, if i ∈ Lg then 1 else 2 * N i + 1
+@card_image_projInt_le_exp : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) (H : ℝ)
+  (Lg : Set ι) {R : ℝ},
+  2 ≤ R →
+    ↑(Fintype.card ι) ≤ R →
+      (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+        ↑(Finset.image (⇑(projInt α (fun i => ↑(M i)) H Lg)) (AssertionB.intBox M)).card ≤ Real.exp (R ^ 10)
+@card_image_projLong_add_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℝ) (H : ℝ)
+  (Lg : Set ι) (N : ι → ℕ) (c : ι → E),
+  (Finset.image (fun x => (projLong α M H Lg) (Submodule.Quotient.mk (c + intVec E x)))
+        (AssertionB.intBox fun i => 4 * N i)).card ≤
+    9 ^ Fintype.card ι * (Finset.image (⇑(projInt α M H Lg)) (AssertionB.intBox N)).card
+@image_evInt_linearCombination : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι] [inst_5 : DecidableEq K] (β : ι → K) (M : ι → ℕ),
+  Finset.image (⇑(evInt (Fintype.linearCombination E β))) (AssertionB.intBox M) = prog β M
+def ArithmeticRigidity.AssertionB.sourcesProj.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : Field K] →
+          [inst_2 : Algebra E K] →
+            [inst_3 : DecidableEq ι] →
+              [Fintype ι] →
+                [DecidableEq K] →
+                  (α : (ι → E) →ₗ[E] K) →
+                    (M : ι → ℕ) →
+                      (H : ℝ) →
+                        (Lg : Set ι) →
+                          (ι → E) →
+                            K →
+                              K →
+                                E →
+                                  ((ι → E) ⧸ relSpan α (fun i => ↑(M i)) H) ⧸ longSpan α (fun i => ↑(M i)) H Lg →
+                                    Finset K :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] [DecidableEq ι] [Fintype ι] [DecidableEq K] α M H Lg c s t u z =>
+  Finset.image (fun x => s + α (intVec E x))
+    ({x ∈ AssertionB.intBox fun i => 4 * M i |
+      (projLong α (fun i => ↑(M i)) H Lg) (Submodule.Quotient.mk (c + intVec E x)) = z ∧
+        ∃ y ∈ AssertionB.intBox fun i => 4 * M i, t + α (intVec E y) = u • (s + α (intVec E x))})
+@mem_sourcesProj : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι] [inst_5 : DecidableEq K] {α : (ι → E) →ₗ[E] K}
+  {M : ι → ℕ} {H : ℝ} {Lg : Set ι} {c : ι → E} {s t : K} {u : E}
+  {z : ((ι → E) ⧸ relSpan α (fun i => ↑(M i)) H) ⧸ longSpan α (fun i => ↑(M i)) H Lg} {v : K},
+  v ∈ sourcesProj α M H Lg c s t u z ↔
+    ∃ x y,
+      (∀ (i : ι), |x i| ≤ 4 * ↑(M i)) ∧
+        (∀ (i : ι), |y i| ≤ 4 * ↑(M i)) ∧
+          (projLong α (fun i => ↑(M i)) H Lg) (Submodule.Quotient.mk (c + intVec E x)) = z ∧
+            t + α (intVec E y) = u • (s + α (intVec E x)) ∧ s + α (intVec E x) = v
+@card_sourcesProj_mul_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι] [inst_5 : DecidableEq K] [inst_6 : NumberField K]
+  (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {H : ℝ},
+  34 ≤ H →
+    ∀ {Lg : Set ι} {i₀ : ι},
+      i₀ ∈ Lg →
+        α (Pi.single i₀ 1) ≠ 0 →
+          ∀ (c c' : ι → E) (s t : K) {u : E},
+            u ≠ 0 →
+              rotHeight K ((algebraMap E K) u) ≤ Real.log (8 * ↑(M i₀) + 1) →
+                ∀ (z : ((ι → E) ⧸ relSpan α (fun i => ↑(M i)) H) ⧸ longSpan α (fun i => ↑(M i)) H Lg),
+                  (∀ (x y : ι → ℤ),
+                      (∀ (i : ι), |x i| ≤ 4 * ↑(M i)) →
+                        (∀ (i : ι), |y i| ≤ 4 * ↑(M i)) →
+                          t + α (intVec E y) = u • (s + α (intVec E x)) →
+                            Submodule.Quotient.mk (c' + intVec E y) = u • Submodule.Quotient.mk (c + intVec E x)) →
+                    ↑(Finset.image (⇑(projInt α (fun i => ↑(M i)) H Lg)) (AssertionB.intBox M)).card *
+                        ↑(sourcesProj α M H Lg c s t u z).card ≤
+                      ↑(Finset.image (⇑(evInt α)) (AssertionB.intBox M)).card *
+                        Real.exp
+                          (18 * ↑(Fintype.card ι) - rotHeight K ((algebraMap E K) u) / (14 * ↑(Module.finrank ℚ K)))
+@card_sourcesProj_mul_le_of_two_witnesses : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : Field K] [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι] [inst_5 : DecidableEq K]
+  [inst_6 : NumberField K] [inst_7 : NumberField E] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H : ℝ},
+  4 * ↑(Module.finrank ℚ E) + 3 ≤ R →
+    Real.exp (R ^ 5) ≤ H →
+      ∀ {Lg : Set ι} {i₀ : ι},
+        i₀ ∈ Lg →
+          α (Pi.single i₀ 1) ≠ 0 →
+            Real.exp (R ^ 8) ≤ ↑(M i₀) →
+              ∀ {u₁ u₂ u : E},
+                u₁ ≠ u₂ →
+                  u ≠ 0 →
+                    rotHeight K ((algebraMap E K) u₁) ≤ R ^ 2 →
+                      rotHeight K ((algebraMap E K) u₂) ≤ R ^ 2 →
+                        rotHeight K ((algebraMap E K) u) ≤ R ^ 2 →
+                          ∀ {s t : K} {x₁ y₁ x₂ y₂ : ι → ℤ},
+                            (∀ (i : ι), |x₁ i| ≤ 4 * ↑(M i)) →
+                              (∀ (i : ι), |y₁ i| ≤ 4 * ↑(M i)) →
+                                (∀ (i : ι), |x₂ i| ≤ 4 * ↑(M i)) →
+                                  (∀ (i : ι), |y₂ i| ≤ 4 * ↑(M i)) →
+                                    t + α (intVec E y₁) = u₁ • (s + α (intVec E x₁)) →
+                                      t + α (intVec E y₂) = u₂ • (s + α (intVec E x₂)) →
+                                        ∀
+                                          (z :
+                                            ((ι → E) ⧸ relSpan α (fun i => ↑(M i)) H) ⧸
+                                              longSpan α (fun i => ↑(M i)) H Lg),
+                                          ↑(Finset.image (⇑(projInt α (fun i => ↑(M i)) H Lg))
+                                                    (AssertionB.intBox M)).card *
+                                              ↑(sourcesProj α M H Lg
+                                                    (liftC u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂)
+                                                      (intVec E y₂))
+                                                    s t u z).card ≤
+                                            ↑(Finset.image (⇑(evInt α)) (AssertionB.intBox M)).card *
+                                              Real.exp
+                                                (18 * ↑(Fintype.card ι) -
+                                                  rotHeight K ((algebraMap E K) u) / (14 * ↑(Module.finrank ℚ K)))
+def ArithmeticRigidity.AssertionB.clearedCoord.{u_1, u_3} : {E : Type u_1} →
+  {ι : Type u_3} → [Field E] → [Fintype ι] → (ι → ι → E) → (ι → E) → ι → E :=
+fun {E} {ι} [Field E] [Fintype ι] a v l => ∑ i, v i * a i l
+@smul_projLong_mk_eq_sum : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℝ) (H : ℝ)
+  (Lg : Set ι) {I₀ : Finset ι} {D : E} {a : ι → ι → E},
+  (∀ (i : ι), D • (projLong α M H Lg) (wCls α M H i) = ∑ l ∈ I₀, a i l • (projLong α M H Lg) (wCls α M H l)) →
+    ∀ (v : ι → E),
+      D • (projLong α M H Lg) (Submodule.Quotient.mk v) =
+        ∑ l ∈ I₀, clearedCoord a v l • (projLong α M H Lg) (wCls α M H l)
+@clearedCoord_eq_of_projLong_eq_smul : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : AddCommGroup K] [inst_2 : _root_.Module E K] [inst_3 : Fintype ι] [inst_4 : DecidableEq ι]
+  (α : (ι → E) →ₗ[E] K) (M : ι → ℝ) (H : ℝ) (Lg : Set ι) {I₀ : Finset ι} {D : E} {a : ι → ι → E},
+  LinearIndepOn E (fun l => (projLong α M H Lg) (wCls α M H l)) ↑I₀ →
+    (∀ (i : ι), D • (projLong α M H Lg) (wCls α M H i) = ∑ l ∈ I₀, a i l • (projLong α M H Lg) (wCls α M H l)) →
+      ∀ {u : E} {v v' : ι → E},
+        (projLong α M H Lg) (Submodule.Quotient.mk v') = u • (projLong α M H Lg) (Submodule.Quotient.mk v) →
+          ∀ {l : ι}, l ∈ I₀ → u * clearedCoord a v l = clearedCoord a v' l
+@exists_clearedCoord_ne_zero : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℝ) (H : ℝ)
+  (Lg : Set ι) {I₀ : Finset ι} {D : E},
+  D ≠ 0 →
+    ∀ {a : ι → ι → E},
+      (∀ (i : ι), D • (projLong α M H Lg) (wCls α M H i) = ∑ l ∈ I₀, a i l • (projLong α M H Lg) (wCls α M H l)) →
+        ∀ {v : ι → E}, (projLong α M H Lg) (Submodule.Quotient.mk v) ≠ 0 → ∃ l ∈ I₀, clearedCoord a v l ≠ 0
+@exists_integral_coordinate_of_two_witnesses : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : NumberField E] [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] [inst_4 : AddCommGroup K]
+  [inst_5 : _root_.Module E K] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ} {R H : ℝ} {d : ℕ} (Lg : Set ι),
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, M i ≤ Real.exp (R ^ 8)) →
+              ∀ {u₁ u₂ : E},
+                u₁ ≠ u₂ →
+                  ClearedBy u₁ (Real.exp (R ^ 2)) →
+                    ClearedBy u₂ (Real.exp (R ^ 2)) →
+                      ∀ {s t : K} {x₁ y₁ x₂ y₂ : ι → E},
+                        (IntBounded x₁ fun i => 4 * M i) →
+                          (IntBounded y₁ fun i => 4 * M i) →
+                            (IntBounded x₂ fun i => 4 * M i) →
+                              (IntBounded y₂ fun i => 4 * M i) →
+                                t + α y₁ = u₁ • (s + α x₁) →
+                                  t + α y₂ = u₂ • (s + α x₂) →
+                                    ∀ {z : ((ι → E) ⧸ relSpan α M H) ⧸ longSpan α M H Lg},
+                                      z ≠ 0 →
+                                        ∃ ζ,
+                                          ζ ≠ 0 ∧
+                                            IsIntegral ℤ ζ ∧
+                                              (∀ (σ : E →+* ℂ), ‖σ ζ‖ ≤ Real.exp (R ^ 11)) ∧
+                                                ∀ (u : E) (x y : ι → E),
+                                                  ClearedBy u (Real.exp (R ^ 2)) →
+                                                    (IntBounded x fun i => 4 * M i) →
+                                                      (IntBounded y fun i => 4 * M i) →
+                                                        t + α y = u • (s + α x) →
+                                                          (projLong α M H Lg)
+                                                                (Submodule.Quotient.mk (liftC u₁ u₂ x₁ y₁ x₂ y₂ + x)) =
+                                                              z →
+                                                            IsIntegral ℤ (u * ζ)
+@exists_integral_coordinate_of_height : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : NumberField E] [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K]
+  [inst_6 : Fintype ι] [inst_7 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H : ℝ} {d : ℕ} (Lg : Set ι),
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              ∀ {u₁ u₂ : E},
+                u₁ ≠ u₂ →
+                  rotHeight K ((algebraMap E K) u₁) ≤ R ^ 2 →
+                    rotHeight K ((algebraMap E K) u₂) ≤ R ^ 2 →
+                      ∀ {s t : K} {x₁ y₁ x₂ y₂ : ι → ℤ},
+                        (∀ (i : ι), |x₁ i| ≤ 4 * ↑(M i)) →
+                          (∀ (i : ι), |y₁ i| ≤ 4 * ↑(M i)) →
+                            (∀ (i : ι), |x₂ i| ≤ 4 * ↑(M i)) →
+                              (∀ (i : ι), |y₂ i| ≤ 4 * ↑(M i)) →
+                                t + α (intVec E y₁) = u₁ • (s + α (intVec E x₁)) →
+                                  t + α (intVec E y₂) = u₂ • (s + α (intVec E x₂)) →
+                                    ∀
+                                      {z :
+                                        ((ι → E) ⧸ relSpan α (fun i => ↑(M i)) H) ⧸ longSpan α (fun i => ↑(M i)) H Lg},
+                                      z ≠ 0 →
+                                        ∃ ζ,
+                                          ζ ≠ 0 ∧
+                                            (∀ (σ : E →+* ℂ), ‖σ ↑ζ‖ ≤ Real.exp (R ^ 11)) ∧
+                                              ↑(Ideal.absNorm (Ideal.span {ζ})) ≤
+                                                  Real.exp (↑(Module.finrank ℚ E) * R ^ 11) ∧
+                                                ∀ (u : E),
+                                                  rotHeight K ((algebraMap E K) u) ≤ R ^ 2 →
+                                                    (sourcesProj α M H Lg
+                                                          (liftC u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂)
+                                                            (intVec E y₂))
+                                                          s t u z).Nonempty →
+                                                      denIdeal E u ∣ Ideal.span {ζ}
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
