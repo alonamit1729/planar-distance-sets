@@ -404,6 +404,58 @@ PASS ArithmeticRigidity.AssertionB.box_exponent_le [propext, Classical.choice, Q
 PASS ArithmeticRigidity.AssertionB.prod_exp_mul_radii_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.box_of_relation_param [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.box_of_relation_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.conj_eq_inv_of_norm_eq_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_conj_mem_adjoin [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.emb_conjOn [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.emb_conjEquiv [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_conjEquiv_eq_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_matchSet_eq_card_inter [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_ratios_of_two_matches [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotField_conj [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finrank_rotField_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.emb_rotConj [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sigRot_spec [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.listedRot_spec [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_mem_listedRot [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.absNorm_map_ringOfIntegers [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_fractionalIdeal_map [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.InBox.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.InBox.map [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.long_index_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.false_of_le_of_add_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_mul_le_exp_of_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exp_pow_le_of_le_rpow_log [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_lt_mul_exp_neg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_mul_log_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.loss_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.degree_conditions [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_box_conditions [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.assembly_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_le_sub_of_three_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pos_of_exp_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linearCombination_intVec [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ProgressionHyp.card_prog [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ProgressionHyp.sizes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ProgressionHyp.exists_rep [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_widths_le_of_short [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ProgressionHyp.exists_long [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.PassBound.mono_right [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.SieveHyp.mono_right [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.box_of_rotations_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.box_of_rotations [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotField_map [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coe_rotFieldEquiv [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotFieldC_numberField [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotFieldC_conj [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.inBox_rotFieldC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rotFieldC_subset_range [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finrank_rotFieldC_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.InBox.param [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.AdmitsBoxCounted.admitsBoxWithField [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.admitsBoxCounted_of_inBox [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.priceBCore_iff_admitsBoxCounted [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.admitsBox_of_rotations [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.admitsBox_of_guthKatz [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -3497,6 +3549,317 @@ fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι]
                                                                 (∀ (σ : ↥(IntermediateField.adjoin ℚ S) →+* ℂ),
                                                                     ‖σ z‖ ≤ ρ (NumberField.InfinitePlace.mk σ)) ∧
                                                                   ∃ m, 1 ≤ m ∧ ↑m ≤ Real.exp (R ^ 20) ∧ ↑m * z ∈ 𝔞
+@exists_conj_mem_adjoin : ∀ {K : Type u_1} [inst : Field K] [inst_1 : CharZero K] (emb : K →+* ℂ) {S : Set K},
+  (∀ u ∈ S, ‖emb u‖ = 1) →
+    ∀ x ∈ IntermediateField.adjoin ℚ S, ∃ y ∈ IntermediateField.adjoin ℚ S, emb y = (starRingEnd ℂ) (emb x)
+def ArithmeticRigidity.AssertionB.sigRot.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → [DecidableEq K] → (K →+* ℂ) → Finset K → ℝ → Set K :=
+fun {K} [Field K] [NumberField K] [DecidableEq K] emb P R =>
+  {u | ‖emb u‖ = 1 ∧ rotHeight K u ≤ R ^ 2 ∧ ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(matchSet P u t).card}
+@[reducible] def ArithmeticRigidity.AssertionB.rotField.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst_1 : NumberField K] → [DecidableEq K] → (K →+* ℂ) → Finset K → ℝ → IntermediateField ℚ K :=
+fun {K} [Field K] [NumberField K] [DecidableEq K] emb P R => IntermediateField.adjoin ℚ (sigRot emb P R)
+@rotField_conj : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (emb : K →+* ℂ)
+  (P : Finset K) (R : ℝ), ∀ x ∈ rotField emb P R, ∃ y ∈ rotField emb P R, emb y = (starRingEnd ℂ) (emb x)
+def ArithmeticRigidity.AssertionB.rotConj.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : DecidableEq K] →
+        (emb : K →+* ℂ) → (P : Finset K) → (R : ℝ) → ↥(rotField emb P R) ≃+* ↥(rotField emb P R) :=
+fun {K} [Field K] [NumberField K] [DecidableEq K] emb P R => conjEquiv emb (rotField emb P R) ⋯
+@emb_rotConj : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (emb : K →+* ℂ)
+  (P : Finset K) (R : ℝ) (x : ↥(rotField emb P R)), emb ↑((rotConj emb P R) x) = (starRingEnd ℂ) (emb ↑x)
+@sigRot_spec : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (emb : K →+* ℂ)
+  (P : Finset K) (R : ℝ),
+  ∀ u ∈ sigRot emb P R,
+    u ≠ 0 ∧ rotHeight K u ≤ R ^ 2 ∧ ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card
+def ArithmeticRigidity.AssertionB.listedRot.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : DecidableEq K] → (emb : K →+* ℂ) → (P : Finset K) → (R : ℝ) → Finset K → Finset ↥(rotField emb P R) :=
+fun {K} [Field K] [NumberField K] [DecidableEq K] emb P R T =>
+  {ρ ∈ Finset.image (fun d => d.1 / d.2) ((P - P) ×ˢ (P - P)) |
+        ρ ∈ sigRot emb P R ∧ R ^ 0.2 < rotHeight K ρ ∧ Listed K R T ρ}.preimage
+    ⇑(algebraMap (↥(rotField emb P R)) K) ⋯
+@listedRot_spec : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (emb : K →+* ℂ)
+  (P : Finset K) (R : ℝ) (T : Finset K),
+  ∀ u ∈ listedRot emb P R T,
+    u * (rotConj emb P R) u = 1 ∧
+      R ^ 0.2 ≤ rotHeight K ((algebraMap (↥(rotField emb P R)) K) u) ∧
+        rotHeight K ((algebraMap (↥(rotField emb P R)) K) u) ≤ R ^ 2 ∧
+          ∃ w ∈ T,
+            SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊))
+              ((algebraMap (↥(rotField emb P R)) K) u) w
+@exists_mem_listedRot : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  (emb : K →+* ℂ) (P : Finset K) {R : ℝ} (T : Finset K),
+  1 < ↑P.card * Real.exp (-R ^ 4) →
+    ∀ (ρ t : K),
+      ‖emb ρ‖ = 1 →
+        R ^ 0.2 < rotHeight K ρ →
+          Listed K R T ρ →
+            ↑P.card * Real.exp (-R ^ 4) ≤ ↑(matchSet P ρ t).card →
+              ∃ u ∈ listedRot emb P R T, (algebraMap (↥(rotField emb P R)) K) u = ρ
+def ArithmeticRigidity.AssertionB.InBox.{u_3} : (E : Type u_3) →
+  [inst : Field E] → [NumberField E] → ℝ → ℝ → Set E → Prop :=
+fun E [Field E] [NumberField E] n R Z =>
+  Real.log |↑(NumberField.discr E)| ≤ R ^ 10 ∧
+    ∃ 𝔞,
+      𝔞 ≠ 0 ∧
+        ∃ T,
+          (∀ (w : NumberField.InfinitePlace E), 0 < T w) ∧
+            ∏ σ, T (NumberField.InfinitePlace.mk σ) ≤
+                n * Real.exp (R ^ 7) * √|↑(NumberField.discr E)| * ↑(FractionalIdeal.absNorm 𝔞) ∧
+              ∀ z ∈ Z,
+                (∀ (w : NumberField.InfinitePlace E), w z ≤ Real.exp (2 * R ^ 3) * T w) ∧
+                  ∃ m, 1 ≤ m ∧ ↑m ≤ Real.exp (R ^ 3) ∧ ↑m * z ∈ 𝔞
+@exists_fractionalIdeal_map : ∀ {E : Type u_1} {E' : Type u_2} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field E'] [inst_3 : NumberField E'] (e : E ≃ₐ[ℚ] E')
+  (𝔞 : FractionalIdeal (nonZeroDivisors (NumberField.RingOfIntegers E)) E),
+  𝔞 ≠ 0 → ∃ 𝔞', 𝔞' ≠ 0 ∧ FractionalIdeal.absNorm 𝔞' = FractionalIdeal.absNorm 𝔞 ∧ ∀ x ∈ 𝔞, e x ∈ 𝔞'
+@InBox.map : ∀ {E : Type u_1} {E' : Type u_2} [inst : Field E] [inst_1 : NumberField E] [inst_2 : Field E']
+  [inst_3 : NumberField E'] {n R : ℝ} {Z : Set E}, InBox E n R Z → ∀ (e : E ≃ₐ[ℚ] E'), InBox E' n R (⇑e '' Z)
+structure ArithmeticRigidity.AssertionB.ProgressionHyp.{u_1, u_2} {K : Type u_1} [Field K] [DecidableEq K]
+  {ι : Type u_2} [Fintype ι] [DecidableEq ι] (P : Finset K) (β : ι → K) (M : ι → ℕ) (A : Finset K) (R : ℝ) : Prop
+number of parameters: 11
+fields:
+  ArithmeticRigidity.AssertionB.ProgressionHyp.one_le : ∀ (i : ι), 1 ≤ M i
+  ArithmeticRigidity.AssertionB.ProgressionHyp.ne_zero : ∀ (i : ι), β i ≠ 0
+  ArithmeticRigidity.AssertionB.ProgressionHyp.proper : Set.InjOn (fun x => ∑ i, ↑(x i) * β i) ↑(AssertionB.intBox M)
+  ArithmeticRigidity.AssertionB.ProgressionHyp.sub : prog β M ⊆ P - P + (P - P)
+  ArithmeticRigidity.AssertionB.ProgressionHyp.cover : P ⊆ A + (prog β M + prog β M)
+  ArithmeticRigidity.AssertionB.ProgressionHyp.doubling : ↑(P - P).card ≤ Real.exp (R ^ 5e-3) * ↑P.card
+  ArithmeticRigidity.AssertionB.ProgressionHyp.rank : ↑(Fintype.card ι) + |Real.log (↑(prog β M).card / ↑P.card)| +
+        Real.log (2 * ↑A.card) ≤
+      R ^ 1e-2
+constructor:
+  ArithmeticRigidity.AssertionB.ProgressionHyp.mk.{u_1, u_2} {K : Type u_1} [Field K] [DecidableEq K] {ι : Type u_2}
+    [Fintype ι] [DecidableEq ι] {P : Finset K} {β : ι → K} {M : ι → ℕ} {A : Finset K} {R : ℝ}
+    (one_le : ∀ (i : ι), 1 ≤ M i) (ne_zero : ∀ (i : ι), β i ≠ 0)
+    (proper : Set.InjOn (fun x => ∑ i, ↑(x i) * β i) ↑(AssertionB.intBox M)) (sub : prog β M ⊆ P - P + (P - P))
+    (cover : P ⊆ A + (prog β M + prog β M)) (doubling : ↑(P - P).card ≤ Real.exp (R ^ 5e-3) * ↑P.card)
+    (rank : ↑(Fintype.card ι) + |Real.log (↑(prog β M).card / ↑P.card)| + Real.log (2 * ↑A.card) ≤ R ^ 1e-2) :
+    ProgressionHyp P β M A R
+@ProgressionHyp.sizes : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {ι : Type u_2} [inst_2 : Fintype ι]
+  [inst_3 : DecidableEq ι] {P : Finset K} {β : ι → K} {M : ι → ℕ} {A : Finset K} {R : ℝ},
+  ProgressionHyp P β M A R →
+    P.Nonempty →
+      ↑(Fintype.card ι) ≤ R ^ 1e-2 ∧
+        2 * ↑A.card ≤ Real.exp (R ^ 1e-2) ∧
+          ∏ i, (2 * ↑(M i) + 1) ≤ Real.exp (R ^ 1e-2) * ↑P.card ∧ ↑P.card ≤ Real.exp (R ^ 1e-2) * ∏ i, (2 * ↑(M i) + 1)
+@ProgressionHyp.exists_rep : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {ι : Type u_2}
+  [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] {P : Finset K} {β : ι → K} {M : ι → ℕ} {A : Finset K} {R : ℝ},
+  ProgressionHyp P β M A R → ∀ p ∈ P, ∃ s x, s ∈ A ∧ (∀ (i : ι), |x i| ≤ 2 * ↑(M i)) ∧ p = s + ∑ i, ↑(x i) * β i
+@ProgressionHyp.exists_long : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {ι : Type u_2}
+  [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] {P : Finset K} {β : ι → K} {M : ι → ℕ} {A : Finset K} {R : ℝ},
+  ProgressionHyp P β M A R → P.Nonempty → 2 ≤ R → Real.exp (R ^ 100) ≤ 2 * ↑P.card → ∃ i₀, Real.exp (R ^ 8) ≤ ↑(M i₀)
+def ArithmeticRigidity.AssertionB.GuthKatz : Prop :=
+∃ C, 0 ≤ C ∧ ∀ (Q : Finset ℂ), RichMotionTail Q C
+structure ArithmeticRigidity.AssertionB.SieveHyp.{u_1, u_3} {K : Type u_1} [Field K] [NumberField K] [DecidableEq K]
+  {γ : Type u_3} [DecidableEq γ] (emb : K →+* ℂ) (P : Finset K) (R ω C₁ C₀ θ c₂ D : ℝ) (pass S : Finset (K × K))
+  (col : K × K → γ) (T : Finset K) : Prop
+number of parameters: 19
+fields:
+  ArithmeticRigidity.AssertionB.SieveHyp.pos : 0 < ω
+  ArithmeticRigidity.AssertionB.SieveHyp.large : R ^ 0.4 ≤ ω * √(Real.log (2 * ↑P.card))
+  ArithmeticRigidity.AssertionB.SieveHyp.bound : PassBound P pass ω C₁ (R ^ C₀) 0.95 (Real.exp (-R ^ 0.32))
+      (Real.exp (-R ^ 30))
+  ArithmeticRigidity.AssertionB.SieveHyp.retained_sub : S ⊆ pass
+  ArithmeticRigidity.AssertionB.SieveHyp.retained_points : S ⊆ P ×ˢ P
+  ArithmeticRigidity.AssertionB.SieveHyp.nonzero : ∀ s ∈ S, s.1 ≠ s.2
+  ArithmeticRigidity.AssertionB.SieveHyp.count : θ * (ω * ↑P.card ^ 2) ≤ ↑S.card
+  ArithmeticRigidity.AssertionB.SieveHyp.colours : ↑(Finset.image col S).card ≤ D * R ^ 4e-2
+  ArithmeticRigidity.AssertionB.SieveHyp.length : ∀ s ∈ S,
+      ∀ s' ∈ S, col s = col s' → ‖emb (s.1 - s.2)‖ = ‖emb (s'.1 - s'.2)‖
+  ArithmeticRigidity.AssertionB.SieveHyp.list : ↑T.card ≤ Real.exp (R ^ 0.1)
+  ArithmeticRigidity.AssertionB.SieveHyp.exceptions : ↑{c ∈ S ×ˢ S |
+            col c.1 = col c.2 ∧ ¬Listed K R T ((c.2.1 - c.2.2) / (c.1.1 - c.1.2))}.card ≤
+      c₂ * (ω * ↑P.card ^ 3 * R ^ 0.21)
+constructor:
+  ArithmeticRigidity.AssertionB.SieveHyp.mk.{u_1, u_3} {K : Type u_1} [Field K] [NumberField K] [DecidableEq K]
+    {γ : Type u_3} [DecidableEq γ] {emb : K →+* ℂ} {P : Finset K} {R ω C₁ C₀ θ c₂ D : ℝ} {pass S : Finset (K × K)}
+    {col : K × K → γ} {T : Finset K} (pos : 0 < ω) (large : R ^ 0.4 ≤ ω * √(Real.log (2 * ↑P.card)))
+    (bound : PassBound P pass ω C₁ (R ^ C₀) 0.95 (Real.exp (-R ^ 0.32)) (Real.exp (-R ^ 30))) (retained_sub : S ⊆ pass)
+    (retained_points : S ⊆ P ×ˢ P) (nonzero : ∀ s ∈ S, s.1 ≠ s.2) (count : θ * (ω * ↑P.card ^ 2) ≤ ↑S.card)
+    (colours : ↑(Finset.image col S).card ≤ D * R ^ 4e-2)
+    (length : ∀ s ∈ S, ∀ s' ∈ S, col s = col s' → ‖emb (s.1 - s.2)‖ = ‖emb (s'.1 - s'.2)‖)
+    (list : ↑T.card ≤ Real.exp (R ^ 0.1))
+    (exceptions :
+      ↑{c ∈ S ×ˢ S | col c.1 = col c.2 ∧ ¬Listed K R T ((c.2.1 - c.2.2) / (c.1.1 - c.1.2))}.card ≤
+        c₂ * (ω * ↑P.card ^ 3 * R ^ 0.21)) :
+    SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T
+eventually_box_conditions : ∀ (c C₀ A₁ : ℝ) {ε : ℝ},
+  0 < ε →
+    ∀ᶠ (R : ℝ) in Filter.atTop,
+      (100 * (C₀ + 101)) ^ 100 ≤ R ∧
+        √(c * R ^ (-0.15)) + Real.exp (-R) + 2 * Real.exp (-R ^ 1e-2) ≤ ε ∧
+          ∀ (d : ℝ),
+            1 ≤ d →
+              d ≤ A₁ * Real.log R ^ 2 →
+                224 * d ≤ R ^ 2e-2 ∧ 7 * d ^ 2 * (R ^ 0.2 + 1) + C₀ * Real.log R ≤ 0.9 * R ^ 0.21
+@box_of_rotations_explicit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {ι : Type u_2} [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {γ : Type u_3} [inst_5 : DecidableEq γ] (emb : K →+* ℂ)
+  {P : Finset K} {β : ι → K} {M : ι → ℕ} {A : Finset K} {R : ℝ},
+  224 * ↑(Module.finrank ℚ K) ≤ R ^ 2e-2 →
+    R ≤ Real.log (2 * ↑P.card) ^ 1e-2 →
+      ProgressionHyp P β M A R →
+        ∀ {ω C₁ C₀ θ c₂ D : ℝ},
+          0 ≤ C₁ →
+            0 ≤ C₀ →
+              (100 * (C₀ + 101)) ^ 100 ≤ R →
+                7 * ↑(Module.finrank ℚ K) ^ 2 * (R ^ 0.2 + 1) + C₀ * Real.log R ≤ 0.9 * R ^ 0.21 →
+                  ∀ {pass S : Finset (K × K)} {col : K × K → γ} {T : Finset K},
+                    SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+                      ∀ {Cs : ℝ},
+                        0 ≤ Cs →
+                          D ≤ Cs * ↑P.card / √(Real.log (2 * ↑P.card)) →
+                            ∀ {C : ℝ},
+                              0 ≤ C →
+                                RichMotionTail (Finset.image (⇑emb) P) C →
+                                  ∃ i₀,
+                                    ∃ Erel ⊆ P ×ˢ P,
+                                      (θ - √((c₂ + 12 * C₁ * C + 3) * Cs * R ^ (-0.15)) - Real.exp (-R) -
+                                              2 * Real.exp (-R ^ 1e-2)) *
+                                            ↑P.card ^ 2 ≤
+                                          C₁ * ↑Erel.card ∧
+                                        ∃ Z,
+                                          InBox (↥(rotField emb P R)) (↑P.card) R Z ∧
+                                            ∀ (p q : K), (p, q) ∈ Erel → ∃ z ∈ Z, p - q = z • β i₀
+box_of_rotations : ∀ (Cgk Cs C₀ C₁ c₂ A₁ : ℝ) {ε : ℝ},
+  0 < ε →
+    0 ≤ Cgk →
+      0 ≤ C₁ →
+        ∃ R₀,
+          ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (ι : Type u_2)
+            [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] (γ : Type u_3) [inst_5 : DecidableEq γ] (emb : K →+* ℂ)
+            (P : Finset K) (β : ι → K) (M : ι → ℕ) (A : Finset K) (R ω θ D : ℝ) (pass S : Finset (K × K))
+            (col : K × K → γ) (T : Finset K),
+            R₀ ≤ R →
+              R ≤ Real.log (2 * ↑P.card) ^ 1e-2 →
+                ↑(Module.finrank ℚ K) ≤ A₁ * Real.log R ^ 2 →
+                  ProgressionHyp P β M A R →
+                    SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+                      D ≤ Cs * ↑P.card / √(Real.log (2 * ↑P.card)) →
+                        RichMotionTail (Finset.image (⇑emb) P) Cgk →
+                          ∃ i₀,
+                            ∃ Erel ⊆ P ×ˢ P,
+                              (θ - ε) * ↑P.card ^ 2 ≤ C₁ * ↑Erel.card ∧
+                                ∃ Z,
+                                  InBox (↥(rotField emb P R)) (↑P.card) R Z ∧
+                                    ∀ (p q : K), (p, q) ∈ Erel → ∃ z ∈ Z, p - q = z • β i₀
+@[reducible] def ArithmeticRigidity.AssertionB.rotFieldC.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → [DecidableEq K] → (K →+* ℂ) → Finset K → ℝ → IntermediateField ℚ ℂ :=
+fun {K} [Field K] [NumberField K] [DecidableEq K] emb P R => IntermediateField.adjoin ℚ (⇑emb '' sigRot emb P R)
+@rotFieldEquiv : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : DecidableEq K] →
+        (emb : K →+* ℂ) → (P : Finset K) → (R : ℝ) → ↥(rotField emb P R) ≃ₐ[ℚ] ↥(rotFieldC emb P R)
+@coe_rotFieldEquiv : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (emb : K →+* ℂ)
+  (P : Finset K) (R : ℝ) (z : ↥(rotField emb P R)), ↑((rotFieldEquiv emb P R) z) = emb ↑z
+@rotFieldC_conj : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (emb : K →+* ℂ)
+  (P : Finset K) (R : ℝ), ∀ z ∈ rotFieldC emb P R, (starRingEnd ℂ) z ∈ rotFieldC emb P R
+@rotFieldC_subset_range : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  (emb : K →+* ℂ) (P : Finset K) (R : ℝ), ↑(rotFieldC emb P R) ⊆ Set.range ⇑emb
+@finrank_rotFieldC_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  (emb : K →+* ℂ) (P : Finset K) (R : ℝ), Module.finrank ℚ ↥(rotFieldC emb P R) ≤ Module.finrank ℚ K
+@inBox_rotFieldC : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (emb : K →+* ℂ)
+  {P : Finset K} {R n : ℝ} {g : K} {Erel : Finset (K × K)},
+  (∃ Z, InBox (↥(rotField emb P R)) n R Z ∧ ∀ (p q : K), (p, q) ∈ Erel → ∃ z ∈ Z, p - q = z • g) →
+    ∃ Z, InBox (↥(rotFieldC emb P R)) n R Z ∧ ∀ (p q : K), (p, q) ∈ Erel → ∃ z ∈ Z, emb p - emb q = ↑z * emb g
+@InBox.param : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {n R : ℝ} {Z : Set E},
+  InBox E n R Z →
+    0 ≤ n →
+      ∀ {d : ℕ},
+        Module.finrank ℚ E ≤ d →
+          8 * ↑d ≤ R →
+            Real.log |↑(NumberField.discr E)| ≤ R ^ 20 ∧
+              ∃ 𝔞,
+                𝔞 ≠ 0 ∧
+                  ∃ ρ,
+                    (∀ (σ : E →+* ℂ), 0 < ρ σ) ∧
+                      (∀ (σ : E →+* ℂ), ρ (NumberField.ComplexEmbedding.conjugate σ) = ρ σ) ∧
+                        ∏ σ, ρ σ ≤ n * Real.exp (R ^ 20) * ↑(FractionalIdeal.absNorm 𝔞) ∧
+                          ∀ z ∈ Z, (∀ (σ : E →+* ℂ), ‖σ z‖ ≤ ρ σ) ∧ ∃ m, 1 ≤ m ∧ ↑m ≤ Real.exp (R ^ 20) ∧ ↑m * z ∈ 𝔞
+def ArithmeticRigidity.AssertionB.AdmitsBoxCounted : Finset ℂ → ℝ → ℝ → IntermediateField ℚ ℂ → Prop :=
+fun S n T K₀ =>
+  ∃ (hfin : FiniteDimensional ℚ ↥K₀),
+    ConjStable K₀ ∧
+      ∃ a b,
+        a ≠ 0 ∧
+          ∃ 𝔞,
+            𝔞 ≠ 0 ∧
+              ∃ ρ,
+                IsRadii K₀ ρ ∧
+                  Real.log |↑(NumberField.discr ↥K₀)| ≤ T ∧
+                    ∏ σ, ρ σ ≤ n * Real.exp T * ↑(FractionalIdeal.absNorm 𝔞) ∧
+                      ∀ z ∈ S,
+                        ∃ (h : a * z + b ∈ K₀),
+                          (∀ (σ : ↥K₀ →+* ℂ), ‖σ ⟨a * z + b, h⟩‖ ≤ ρ σ) ∧
+                            ∃ m, 1 ≤ m ∧ ↑m ≤ Real.exp T ∧ ↑m * ⟨a * z + b, h⟩ ∈ 𝔞
+@AdmitsBoxCounted.admitsBoxWithField : ∀ {S : Finset ℂ} {n T T' u : ℝ} {K₀ : IntermediateField ℚ ℂ},
+  AdmitsBoxCounted S n T K₀ → 0 ≤ u → n ≤ Real.exp u * ↑S.card → T + u ≤ T' → AdmitsBoxWithField S T' K₀
+@admitsBoxCounted_of_inBox : ∀ {E : IntermediateField ℚ ℂ} [inst : NumberField ↥E],
+  ConjStable E →
+    ∀ {n R : ℝ} {Z : Set ↥E},
+      InBox (↥E) n R Z →
+        0 ≤ n →
+          ∀ {d : ℕ},
+            Module.finrank ℚ ↥E ≤ d →
+              8 * ↑d ≤ R →
+                ∀ {S : Finset ℂ} {a b : ℂ}, a ≠ 0 → (∀ s ∈ S, ∃ z ∈ Z, a * s + b = ↑z) → AdmitsBoxCounted S n (R ^ 20) E
+priceBCore_iff_admitsBoxCounted : ∀ (c : ℝ),
+  PriceBCore c ↔
+    ∀ (C δ : ℝ),
+      0 < δ →
+        ∀ c₀ < c,
+          ∃ n₁,
+            ∀ (P : Finset ℂ),
+              n₁ ≤ P.card →
+                FewDistances C P →
+                  LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                    ∃ S ⊆ P,
+                      c₀ * ↑P.card ≤ ↑S.card ∧
+                        ∃ K₀,
+                          ↑(Module.finrank ℚ ↥K₀) ≤ 100 * Wof P ^ 2 ∧ AdmitsBoxCounted S (↑P.card) (Lof P ^ (δ / 5)) K₀
+admitsBox_of_rotations : ∀ (Cgk Cs C₀ C₁ c₂ A₁ : ℝ) {ε : ℝ},
+  0 < ε →
+    0 ≤ Cgk →
+      0 < C₁ →
+        ∃ R₀,
+          ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (ι : Type u_2)
+            [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] (γ : Type u_3) [inst_5 : DecidableEq γ] (emb : K →+* ℂ)
+            (P : Finset K) (β : ι → K) (M : ι → ℕ) (A : Finset K) (R ω θ D : ℝ) (pass S : Finset (K × K))
+            (col : K × K → γ) (T : Finset K),
+            R₀ ≤ R →
+              R ≤ Real.log (2 * ↑P.card) ^ 1e-2 →
+                ↑(Module.finrank ℚ K) ≤ A₁ * Real.log R ^ 2 →
+                  ProgressionHyp P β M A R →
+                    SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+                      D ≤ Cs * ↑P.card / √(Real.log (2 * ↑P.card)) →
+                        RichMotionTail (Finset.image (⇑emb) P) Cgk →
+                          ∀ (b : ℝ),
+                            b * C₁ ≤ θ - ε →
+                              ∃ S' ⊆ Finset.image (⇑emb) P,
+                                b * ↑P.card ≤ ↑S'.card ∧ AdmitsBoxCounted S' (↑P.card) (R ^ 20) (rotFieldC emb P R)
+admitsBox_of_guthKatz : GuthKatz →
+  ∀ (Cs C₀ C₁ c₂ A₁ : ℝ) {ε : ℝ},
+    0 < ε →
+      0 < C₁ →
+        ∃ R₀,
+          ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (ι : Type u_2)
+            [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] (γ : Type u_3) [inst_5 : DecidableEq γ] (emb : K →+* ℂ)
+            (P : Finset K) (β : ι → K) (M : ι → ℕ) (A : Finset K) (R ω θ D : ℝ) (pass S : Finset (K × K))
+            (col : K × K → γ) (T : Finset K),
+            R₀ ≤ R →
+              R ≤ Real.log (2 * ↑P.card) ^ 1e-2 →
+                ↑(Module.finrank ℚ K) ≤ A₁ * Real.log R ^ 2 →
+                  ProgressionHyp P β M A R →
+                    SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+                      D ≤ Cs * ↑P.card / √(Real.log (2 * ↑P.card)) →
+                        ∀ (b : ℝ),
+                          b * C₁ ≤ θ - ε →
+                            ∃ S' ⊆ Finset.image (⇑emb) P,
+                              b * ↑P.card ≤ ↑S'.card ∧ AdmitsBoxCounted S' (↑P.card) (R ^ 20) (rotFieldC emb P R)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

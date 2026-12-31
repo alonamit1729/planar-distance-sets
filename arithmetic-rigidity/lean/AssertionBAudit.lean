@@ -500,6 +500,67 @@ standard_only prod_exp_mul_radii_le
 standard_only box_of_relation_param
 standard_only box_of_relation_explicit
 
+-- The significant rotations, their field and its conjugation, Section 22.2, last paragraph
+-- (`AssertionB/RotationField.lean`).
+standard_only conj_eq_inv_of_norm_eq_one
+standard_only exists_conj_mem_adjoin
+standard_only emb_conjOn
+standard_only emb_conjEquiv
+standard_only mul_conjEquiv_eq_one
+standard_only card_matchSet_eq_card_inter
+standard_only mem_ratios_of_two_matches
+standard_only rotField_conj
+standard_only finrank_rotField_le
+standard_only emb_rotConj
+standard_only sigRot_spec
+standard_only listedRot_spec
+standard_only exists_mem_listedRot
+
+-- The box as a property of a set of elements of a number field, and its invariance under
+-- isomorphisms (`AssertionB/BoxTransport.lean`).
+standard_only absNorm_map_ringOfIntegers
+standard_only exists_fractionalIdeal_map
+standard_only InBox.mono
+standard_only InBox.map
+
+-- Proposition 22.1, first conclusion: Sections 22.2 to 22.7 joined in the setting of
+-- Section 22.1 (`AssertionB/BoxFromRotations.lean`).
+standard_only long_index_arith
+standard_only false_of_le_of_add_le
+standard_only two_mul_le_exp_of_le
+standard_only exp_pow_le_of_le_rpow_log
+standard_only one_lt_mul_exp_neg
+standard_only eventually_mul_log_pow_le
+standard_only loss_le
+standard_only degree_conditions
+standard_only eventually_box_conditions
+standard_only assembly_arith
+standard_only sub_le_sub_of_three_le
+standard_only card_pos_of_exp_le
+standard_only linearCombination_intVec
+standard_only ProgressionHyp.card_prog
+standard_only ProgressionHyp.sizes
+standard_only ProgressionHyp.exists_rep
+standard_only prod_widths_le_of_short
+standard_only ProgressionHyp.exists_long
+standard_only PassBound.mono_right
+standard_only SieveHyp.mono_right
+standard_only box_of_rotations_explicit
+standard_only box_of_rotations
+standard_only rotField_map
+standard_only coe_rotFieldEquiv
+standard_only rotFieldC_numberField
+standard_only rotFieldC_conj
+standard_only inBox_rotFieldC
+standard_only rotFieldC_subset_range
+standard_only finrank_rotFieldC_le
+standard_only InBox.param
+standard_only AdmitsBoxCounted.admitsBoxWithField
+standard_only admitsBoxCounted_of_inBox
+standard_only priceBCore_iff_admitsBoxCounted
+standard_only admitsBox_of_rotations
+standard_only admitsBox_of_guthKatz
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -765,5 +826,49 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @box_of_relation_explicit
+#check @exists_conj_mem_adjoin
+#print sigRot
+#print rotField
+#check @rotField_conj
+#print rotConj
+#check @emb_rotConj
+#check @sigRot_spec
+#print listedRot
+#check @listedRot_spec
+#check @exists_mem_listedRot
+#print InBox
+#check @exists_fractionalIdeal_map
+#check @InBox.map
+#print ProgressionHyp
+#check @ProgressionHyp.sizes
+#check @ProgressionHyp.exists_rep
+#check @ProgressionHyp.exists_long
+#print GuthKatz
+#print SieveHyp
+#check @eventually_box_conditions
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @box_of_rotations_explicit
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @box_of_rotations
+#print rotFieldC
+#check @rotFieldEquiv
+#check @coe_rotFieldEquiv
+#check @rotFieldC_conj
+#check @rotFieldC_subset_range
+#check @finrank_rotFieldC_le
+#check @inBox_rotFieldC
+#check @InBox.param
+#print AdmitsBoxCounted
+#check @AdmitsBoxCounted.admitsBoxWithField
+#check @admitsBoxCounted_of_inBox
+#check @priceBCore_iff_admitsBoxCounted
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @admitsBox_of_rotations
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @admitsBox_of_guthKatz
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
