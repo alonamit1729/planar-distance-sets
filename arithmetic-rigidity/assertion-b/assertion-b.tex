@@ -27,6 +27,19 @@
 \newunicodechar{ω}{\ensuremath{\omega}}
 \newunicodechar{×}{\ensuremath{\times}}
 \newunicodechar{ℚ}{\ensuremath{\mathbb Q}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb Z}}
+\newunicodechar{ξ}{\ensuremath{\xi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{ν}{\ensuremath{\nu}}
+\newunicodechar{‖}{\ensuremath{\|}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{𝓞}{\ensuremath{\mathcal O}}
+\newunicodechar{𝒞}{\ensuremath{\mathcal C}}
+\newunicodechar{₃}{\ensuremath{{}_3}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{≥}{\ensuremath{\ge}}
 
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}[lemma]{Proposition}
@@ -49,6 +62,7 @@
 \newcommand{\disc}{\operatorname{disc}}
 \newcommand{\repotree}{https://github.com/alonamit1729/planar-distance-sets/tree/main/}
 \newcommand{\gdir}[2]{\href{\repotree#1}{\texttt{#2}}}
+\newcommand{\lfile}[1]{\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/#1}{#1}}
 \newcommand{\jfile}[1]{\gfile{arithmetic-rigidity/journal/#1}{#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlength{\LTcapwidth}{\textwidth}
@@ -79,11 +93,12 @@ Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameter
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion; Proposition~22.1 of \cite{P} in the form that
-Assertion~B uses, which is Sections 22.2 to~22.7 apart from 2 passages of Section~22.6,
-with explicit constants and from the hypotheses of Section~22.1 alone; and estimate (5.3),
-from a theorem of Sanders, which provides the progression among these hypotheses when the
-difference set is small. The last sections describe these proofs, state what a formal proof
-still has to supply, and list what remains to be done.
+Assertion~B uses, from the hypotheses of Section~22.1 alone; and, on the side of these
+hypotheses, estimate (5.3), from a theorem of Sanders, and Proposition~21.1 with Section~21.5,
+the end product of Sections 9 to~21, from that theorem and 2 statements that have no formal
+proof yet, Proposition~18.1 and the height assertion of Section~21.2. For the second of these
+Sections 20.3 and~21.1 are proved. The last sections describe these proofs, state what a formal
+proof still has to supply, and list what remains to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -152,134 +167,37 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} The passages of the proof that decide the proportion
-are finite counts and inequalities between real numbers, and they are now proved in Lean
-(Section~\ref{sec:lean}): the count of Section~22.6 of \cite{P} that turns retained pairs
-into points, with every constant explicit; the cut and the count of colours of Section~25.6,
-for a cut at any level; and the last paragraph of the proof. One more theorem lists what a
-machine-checked proof of the Erd\H{o}s--Fishburn conjecture for large $k$ still has to
-supply. A fourth passage is of another kind: estimate (22.4) of Section~22.2, which bounds
-the overlap of a set of small doubling with a rotated copy of itself, is proved with the
-explicit constants $C=4$ and $c=\frac1{14}$, together with the step of Section~25.2 that
-rests on it. The rest of Section~22.2 followed: at most $e^{7d^2(q+1)}$ elements of a number
-field of degree $d$ have height at most $q$, and the omissions of that section are derived
-from this count, the last of them on the theorem of Guth and Katz on rich motions. That
-theorem is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
-since 31 December 2026, so it is a theorem of our project as well. A sixth passage is the
-additive estimate of Section~22.3: the sum of the copies of the progression rotated by a
-basis of the field of rotations has at most $n\,e^{40d^3R^4}$ elements. The seventh and
-the eighth are the algebra around it: the basis itself, made of products of at most $d-1$
-significant rotations, with the choice of the level $H$ of Section~22.3, and all of
-Section~22.4, which lifts the motion equation to the module of that section. The ninth is
-the count of evaluations of Section~22.3, with the bound for the discriminant of the basis
-on which it rests: the sums $\sum_ix_i\beta_i$ over the vectors $x$ of integers of the field
-of rotations whose conjugates are at most $e^{R^6}M_i$ take at most $n\,e^{R^7}$ values.
-The tenth completes that part of Section~22.3: every element of $E\otimes_\Q\R$, for $E$
-the field of rotations, is within $e^{R^3}$ at every embedding of an integer of $E$, and
-estimate (22.5) follows, by which the lattice of Section~22.3 has at most $n\,e^{R^7}$
-points in the convex body of that section. The eleventh is the last paragraph of
-Section~22.3: after the quotient by the directions of the long indices, the classes of the
-standard vectors have integral coordinates in a basis once they are multiplied by one
-integer $D\le e^{R^{10}}$, and $D$ times every lattice point in the span of the long
-directions lies in the lattice that the long indices generate. With it all of Section~22.3
-is formalized. The twelfth begins Section~22.5, which counts pairs of a rotation and a
-displacement. For one rotation $u$ and one class $z$ of the projected lifted displacement,
-the number of displacements is at most $m_1\exp(18r-h(u)/(14d))$, which is estimate (22.9)
-with its constants; and for $z\ne0$ the denominator ideal of every rotation that occurs
-divides the ideal of one integer $\zeta\ne0$ of the field of rotations, with conjugates at
-most $e^{R^{11}}$. The thirteenth completes this first count for one pair of offsets. It
-proves the count that Section~22.2 states for the rotations with a given denominator ideal:
-in a field of degree $m$, at most $(2q+2)^m\,e^{9m^2}$ of them have all conjugates at most
-$e^q$. It proves the sum over the denominators of Section~22.5, in which the product
-(22.10) is at most $e$. And it joins the two to (22.9): for one pair of offsets, the pairs
-of a rotation of height between $F_0$ and $R^2$ from the list of (22.3) and a displacement
-with $z\ne0$ number at most
-\[
-   9^r\,|B|\,\exp\Bigl(18\,r-\frac{F_0}{28\,d}\Bigr)\,(2R^2+2)^m\,e^{9m^2+1}\,\ell ,
-\]
-where $B$ is the progression, $d=[K:\Q]$, $m$ is the degree of the field of rotations and
-$\ell$ is the length of the list. In the ranges of the manuscript this is
-$|B|\,e^{-R^{0.2-o(1)}}$. The fourteenth is the main estimate of the second count,
-(22.11), which is for the class $z=0$ when the long directions span a space of dimension
-at least 2. For a rotation $u$ let $q(u)$ be the least positive integer $q$ with $q\,u$
-integral. Then the displacements of this class for $u$ number at most
-\[
-   8^r\,\prod_i(2M_i+1)\cdot Q^{-2},
-\]
-where $Q$ is the part of $q(u)$ prime to one integer $m\le e^{R^{10}+R^3}$ that does not
-depend on $u$, and the product, over the widths $M_i$ of the progression, is $|B|$ when
-the progression is proper. The fifteenth completes the second count for one pair of
-offsets. It takes (22.11) to the power $\frac34$ and (22.9) to the power $\frac14$, and
-sums over the rotations: the pairs of a rotation of height between $F_0$ and $R^2$ from
-the list of (22.3) and a displacement of the class $z=0$ number at most
-\[
-   8^r\,\prod_i(2M_i+1)\cdot\exp\Bigl(\frac{9\,r}2-\frac{F_0}{112\,d}\Bigr)\,
-   (2R^2+2)^m\,e^{9m^2+1}\cdot4\,\ell ,
-\]
-which is again $|B|\,e^{-R^{0.2-o(1)}}$ in the ranges of the manuscript. The sixteenth
-ends Section~22.5 with the sum over the pairs of offsets. The section counts the pairs of a
-rotation and a displacement that solve the motion equation for a pair of offsets with one
-rotation only, or with $z\ne0$, or with any $z$ when the long directions span a space of
-dimension at least 2. In the ranges of the manuscript, and if $224\,d\le R^{0.02}$, these
-pairs number at most $n\exp(-R^{0.18})$, which is the bound that the manuscript states.
-The seventeenth is the first step of Section~22.6, which passes from these pairs to
-comparisons of segments. Call a comparison exceptional if it falls in one of the 3 cases
-just listed. The exceptional comparisons whose ratio is a middle rotation from the list
-of (22.3) and whose first segment is a passing pair number at most
-$3R^{C_0}e^{-R^{0.18}}\omega n^3$, under the second and third lines of the bound (22.2)
-for the passing pairs. For large $R$ this is below $\omega n^3R^{-100}$, the cost that
-the manuscript states. The eighteenth is the rest of Section~22.6, as far as Assertion~B
-uses it. It defines the relation $\cE$ of (22.12) as a set of pairs of labels. It proves
-that a comparison between retained segments of one colour whose first segment lies outside
-$\cE$ is of one of 4 kinds, each of them counted before: its ratio fails (22.3), or has
-height at most $R^{0.2}$, or its motion matches fewer than $n\,e^{-R^4}$ points, or the
-comparison is exceptional. So these comparisons number at most
-$(c_2+12\,C_1C+3)\,\omega n^3R^{0.21}$, where $c_2$ is the constant of the exceptions to
-(22.3), $C_1$ the constant of the first line of (22.2), and $C$ the constant of Guth and
-Katz. With the first passage this gives $C_1\,|\cE|\ge(\theta-o(1))\,n^2$ and
-$\dim_EW_0=1$, the 2 facts from which Section~22.7 builds the box. The nineteenth is the
-first 2 paragraphs of Section~22.7, which prepare the box. When the long directions span a
-line, with generator $w_*$, the lattice points on it are the multiples $a\,w_*$ with $a$
-in a fractional ideal $\fa$ of the field of rotations $E$. For each embedding $\sigma$ of
-$E$ let $T_\sigma$ be the supremum of the moduli at $\sigma$ of the
-$\lambda\in E\otimes_\Q\R$ for which $\lambda w_*$ lies in the convex body. Estimate
-(22.5) and a count of the points of a fractional ideal in a box, which is Minkowski's
-theorem for many lattice points, give
-\[
-   \prod_\sigma T_\sigma\ \le\ n\,e^{R^7}\sqrt{|\disc E|}\;\Nm_E\fa .
-\]
-The manuscript has a further factor $\exp(O(d\log(2d)))$ on the right; the proof in Lean
-does without it. The twentieth is the last paragraph of Section~22.7, which builds the
-box. For every pair $(p,q)$ of the relation $\cE$ the number $z=(p-q)/\gamma$ lies in $E$,
-where $\gamma$ is the value of the evaluation at $w_*$; its conjugates are at most
-$e^{2R^3}T_\sigma$, and $m\,z\in\fa$ for an integer $1\le m\le e^{R^3}$. With
-$\log|\disc E|\le R^{10}$, which is the discriminant bound of Section~22.3, these are box
-parameters at most $R^{20}$. A point $q$ with at least the average number of partners has
-at least $|\cE|/n$ of them. So the counts and estimates of Sections 22.2 to~22.7 that
-Assertion~B uses are all theorems in Lean, each with hypotheses of its own on the field
-$E$, the rotations, the level $H$ and the long indices. The twenty-first passage derives
-these hypotheses from those of Section~22.1 and joins the theorems. Three facts are proved
-on the way: the field $E$ generated by the significant rotations is stable under complex
-conjugation, whether or not $K$ is; some index is long; and one threshold $R_0$ serves all
-the conditions on $R$. The result is Lemma~\ref{lem:pairs} as a theorem in Lean. Under the
-hypotheses of Section~22.1, with $[K:\Q]\le A_1(\log R)^2$, for $R\ge R_0$ and every $b$
-with $b\,C_1\le\theta-\varepsilon$, a similarity puts at least $b\,n$ of the points into a
-box of parameter $R^{20}$ in a conjugation-stable subfield, with $n$ in the bound for the
-product of the radii. Here $\theta$ is the constant in the number of retained segments and
-$C_1$ that of the first line of \eqref{eq:22-2}. The proof has no hypothesis from outside
-the proposition, because the theorem of Guth and Katz is proved in the project. So
-Proposition~22.1 has a formal proof in the form in which Assertion~B uses it. Its
-hypotheses do not: they are what Sections 9 to~21 and 23 to~25 of \cite{P} supply. The
-twenty-second passage is a first step towards them. It is estimate (5.3) of Section~5.1: a
-finite set $U$ with $|U-U|\le e^\kappa|U|$, $\kappa\ge1$, is covered by translates of $2B$
-for a proper progression $B\subseteq2(U-U)$ of rank at most $25\,C\kappa^6$, where $C$ is the
-constant of a theorem of Sanders, which is the one hypothesis. With it the progression
-among the hypotheses of Proposition~22.1 is replaced by the single bound
-$|P-P|\le\exp(R^{0.001})\,|P|$.
+\item \emph{A formal proof is begun.} Twenty-six passages are proved in Lean, with no
+\texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
+them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{The counts that decide the proportion} (items 1 to~3): the count of Section~22.6
+that turns retained pairs into points, with every constant explicit; the cut and the count of
+colours of Section~25.6, for a cut at any level; and the last paragraph of the proof.
+\item \emph{Proposition~22.1, in the form in which Assertion~B uses it} (items 4 to~21). This is
+all of Sections 22.2 to~22.7 except 2 passages of Section~22.6 that Assertion~B does not use.
+Under the hypotheses of Section~22.1, with $[K:\Q]\le A_1(\log R)^2$, for $R\ge R_0$ and every
+$b$ with $b\,C_1\le\theta-\varepsilon$, a similarity puts at least $b\,n$ of the points into a
+box of parameter $R^{20}$ in a conjugation-stable subfield. Here $\theta$ is the constant in the
+number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}. The theorem has
+no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
+its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
+since 31 December 2026.
+\item \emph{The way to its hypotheses} (items 22 to~26). Estimate (5.3) is proved from a theorem
+of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
+contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
+Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
+result of Sections 19 to~21.3. Neither has a formal proof yet. Two tools of the second one are
+proved: the bound of Section~20.3 for integral roots, with the exponent 11 in place of 24, and
+estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau})$.
+\end{itemize}
+So a formal proof of Assertion~B still needs these 2 statements, the theorem of Sanders, and
+Sections 23 to~25. One more theorem lists what a machine-checked proof of the
+Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 22
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 26
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1054,24 +972,57 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Twenty-two passages of the proof are formalized.} The first 3 are finite counts and
-inequalities between real numbers, and they are the passages that decide the proportion.
-The next 18 are Proposition~22.1 of \cite{P}: the fourth and the fifth
-are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
-Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
-count of Section~22.5 for one pair of offsets, the fourteenth and the fifteenth are
-its second count for one pair of offsets, the sixteenth is the sum over the pairs of
-offsets, which ends that section, the seventeenth is the first step of Section~22.6,
-the cost of the comparisons in the exceptional cases, the eighteenth is the rest of
-that section, the relation (22.12), the nineteenth is the first 2 paragraphs of
-Section~22.7, the fractional ideal and the radii, the twentieth is its last
-paragraph, the points of the box, and the twenty-first joins the others into the
-proposition, with its hypotheses as in Section~22.1. The thirteenth also contains the one
-count of Section~22.2 that item~5 leaves out. The last passage is estimate (5.3) of
-Section~5.1, which provides the progression among the hypotheses of the proposition. The
-proofs use
-additive combinatorics, linear algebra, the arithmetic of the number field and, in the
-nineteenth, the geometry of numbers.
+\textbf{Twenty-six passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
+real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~26 are on the way to the
+hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
+arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
+numbers.
+{\small
+\begin{longtable}{@{}L{0.7cm}L{1.9cm}L{7.3cm}L{4.5cm}@{}}
+\caption{The passages proved in Lean. The second column has the sections of \cite{P}. The files
+are in the folder
+\gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
+project.}\label{tab:passages}\\
+\toprule
+No. & Part of \cite{P} & What is proved & Files\\
+\midrule
+\endfirsthead
+\toprule
+No. & Part of \cite{P} & What is proved & Files\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 22.6 & The count that turns retained pairs into points (Lemma~\ref{lem:pairs}), with every constant explicit & \lfile{PairsToPoints.lean}\\
+2 & 25.6 & The cut, at any level, and the count of colours & \lfile{Cut.lean}\\
+3 & 25.6, end & From a box counted with $n$ to a box counted with the size of the subset & \lfile{Box.lean}\\
+4 & 22.2, 25.2 & Estimate (22.4) with $C=4$ and $c=\frac1{14}$, and the step of Section~25.2 that uses it & \lfile{Overlap.lean}\\
+5 & 22.2 & At most $e^{7d^2(q+1)}$ elements have height at most $q$; the omissions of the section & \lfile{HeightCount.lean} \lfile{SmallMatches.lean} \lfile{RichMotions.lean}\\
+6 & 22.3 & The sum of the copies of the progression rotated by a basis has at most $n\,e^{40d^3R^4}$ elements & \lfile{RotatedSums.lean}\\
+7 & 22.3 & The basis of monomials, its integral multiples and the level $H$ & \lfile{ModuleOverE.lean}\\
+8 & 22.4 & The lifted motion equation (22.7) & \lfile{Lifting.lean}\\
+9 & 22.3 & The discriminant of the basis; at most $n\,e^{R^7}$ evaluations & \lfile{IntegralBasis.lean} \lfile{Evaluations.lean}\\
+10 & 22.3 & Rounding to integers of the field, and estimate (22.5): at most $n\,e^{R^7}$ lattice points & \lfile{Rounding.lean} \lfile{LatticeCount.lean}\\
+11 & 22.3 & The long indices, with one integer $D\le e^{R^{10}}$ & \lfile{Cramer.lean} \lfile{LongIndices.lean}\\
+12 & 22.5 & First count: estimate (22.9), and one integer whose ideal every denominator divides & \lfile{ProjectionFibers.lean} \lfile{ClearedProjection.lean}\\
+13 & 22.2, 22.5 & The count at a fixed ideal, and the first count for one pair of offsets & \lfile{FixedIdeal.lean} \lfile{DenominatorSum.lean} \lfile{NonzeroProjection.lean}\\
+14 & 22.5 & Second count: estimate (22.11) for one rotation & \lfile{ValuationBasis.lean} \lfile{BoxCongruences.lean} \lfile{ZeroProjection.lean}\\
+15 & 22.5 & The second count for one pair of offsets & \lfile{ZeroProjectionSum.lean}\\
+16 & 22.5 & The sum over the pairs of offsets: at most $n\exp(-R^{0.18})$ exceptional pairs & \lfile{ExceptionalPairs.lean}\\
+17 & 22.6 & The cost of the comparisons in the exceptional cases & \lfile{ComparisonCost.lean}\\
+18 & 22.6 & The relation (22.12) is large, and $\dim_EW_0=1$ & \lfile{LabelRelation.lean}\\
+19 & 22.7 & The fractional ideal, the radii and the volume estimate & \lfile{LatticePoints.lean} \lfile{IdealRadii.lean}\\
+20 & 22.7 & The points of the box & \lfile{BoxPoints.lean}\\
+21 & 22.1 to 22.7 & Proposition~22.1, first conclusion, from the hypotheses of Section~22.1 alone & \lfile{RotationField.lean} \lfile{BoxTransport.lean} \lfile{BoxFromRotations.lean} \lfile{GuthKatzBound.lean}\\
+22 & 5.1 & Estimate (5.3) from the theorem of Sanders, and Proposition~22.1 with a bound for $|P-P|$ in place of (22.1) & \lfile{DoublingProgression.lean} \lfile{GuthKatzBound.lean}\\
+23 & 2, 21.5 & Estimate (2.10), and the ratios of the wide generators generate the field & \lfile{WideGenerators.lean}\\
+24 & 21.4 & Proposition~21.1 from the theorem of Sanders, Proposition~18.1 and the height assertion of Section~21.2 & \lfile{HeightCompression.lean}\\
+25 & 20.3 & At most $C\,(1+D+\log2BH)^{11}\sqrt B$ integers $|t|\le B$ with an integral root & \lfile{IntegralRoots.lean}\\
+26 & 21.1 & Estimate (21.2) with $\exp(4L^\tau)$ contents, and at most $\exp(9L^\tau)$ scalars & \lfile{AffineContent.lean} \lfile{AffineScalars.lean}\\
+\end{longtable}
+}
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
 project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
@@ -1807,6 +1758,9 @@ most
 \[
    (2q+2)^{d_E}\,e^{9d_E^2}\ =\ \exp\bigl(9\,d_E^2+d_E\log(2q+2)\bigr).
 \]
+The same bound holds for any set of nonzero elements whose ratios are algebraic integers, if
+$\bigl|\log|\sigma u|\bigr|\le q$ at every embedding $\sigma$
+(\texttt{card\_le\_of\_integral\_ratios}); item~26 uses it in this form.
 \item \texttt{card\_rotations\_of\_denIdeal\_le\_of\_height}: the same bound for the
 rotations $u$ of $E$ with a given denominator ideal in $E$ and $h(u)\le q$, where $h$ is the
 height of a number field $K$ that contains $E$.
@@ -3239,20 +3193,281 @@ to~18, and it is not formalized. Nor are the other parts of (21.1): the integral
 points, the bound for their heights, and the property of Section~21.5 that the ratios of
 the generators of large width generate the field. Proposition~22.1 does not use them;
 Sections 23 to~25 do.
+\item \emph{Section~21.5: the ratios of the wide generators generate the field; with estimate
+(2.10)}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/WideGenerators.lean}{WideGenerators.lean}.
+Section~21.5 reads: ``Let $R=L^a$, $0<a<0.01$, $\rho<a/100$. In (21.1) call indices with
+$M_i\ge e^{R^{0.4}}$ wide. The first is wide because $\log M_1\ge L^{1-2\rho}$ for large $n$,
+by properness, rank and size. The ratios $\beta_i/\beta_1$ on wide indices generate $K$. Indeed
+write $K_1$ for the field they generate. Freezing the offsets from $A$ and all other variables
+puts $P$ in at most $\exp(O(L^\rho(1+R^{0.4})))$ cosets of $\beta_1K_1$. For each direct motion
+with at least $\exp(L^{0.2})$ point matches, two distinct matches have sources in a common coset
+and targets in a common coset. Taking their differences gives multiplier in $K_1$. By (2.10)
+applied after normalizing two points, these multipliers generate $K$.'' The sieve of Sections 23
+to~25 uses this property of the progression; Proposition~22.1 does not.
+
+\emph{The field.} For a finite set $P\subset\C$ let \texttt{ratioField P} be the field
+generated over $\Q$ by the ratios $(a-b)/(c-d)$ of differences of points of $P$. A similarity
+does not change it (\texttt{ratioField\_image\_similarity}), and for 2 distinct points $z_0,z_1$
+of $P$ it is generated by the numbers $(z-z_0)/(z_1-z_0)$ with $z\in P$
+(\texttt{ratioField\_eq\_adjoin}).
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exists\_adjoin\_richMultipliers}: \emph{estimate (2.10).} There is an absolute
+constant $H_0$ with the following property. Let $D(P)\le n/L^{9/20}$, $H\ge H_0$ and
+$H^2\le L^{9/20}$. Then the numbers $u$ with $|u|=1$ for which some motion $z\mapsto uz+t$ maps
+at least $e^H$ and at most $n\,e^{-H}$ points of $P$ into $P$ generate \texttt{ratioField P}. The
+proof is not ours. It is the theorem \texttt{closure\_middle\_multipliers} of ChatGPT's proof of
+Assertion~A in the folder \gdir{arithmetic-rigidity/assertion-a}{assertion-a}, and it rests on
+the theorem of Guth and Katz and on the theorem of Szemer\'edi and Trotter for complex lines,
+which are proved in the same package.
+\item \texttt{mem\_of\_cover}: \emph{the freezing argument.} Let $P\subseteq A+2B$ for the
+progression $B$ with generators $\beta_i$ and widths $M_i$, and let $E$ be a field that contains
+$\beta_i/b$ for the indices $i$ of a set $W$. A motion with more than
+\[
+   \Bigl(|A|\prod_{i\notin W}(4M_i+1)\Bigr)^2
+\]
+matches has its multiplier in $E$.
+\item \texttt{exists\_adjoin\_wideRatios}: \emph{Section~21.5 with its inequalities.} Let
+$D(P)$ and $H$ be as in (2.10). Let $B\subseteq2(P-P)$ be a proper progression with positive
+widths and nonzero generators, $P\subseteq A+2B$, and
+$r+\bigl|\log(|B|/n)\bigr|+\log(2|A|)\le Y$. If $X\ge0$ and $2Y(X+3)<H$, then for every index
+$i_0$ the ratios $\beta_i/\beta_{i_0}$ with $M_i\ge e^X$ generate \texttt{ratioField P}.
+\item \texttt{exists\_wide\_generators}: \emph{the statement of Section~21.5.} Let $a,\rho>0$
+with $\rho+0.4\,a<0.2$, and let $C$ be any constant. For all large $n$, all $P$ with
+$D(P)\le C\,n/\sqrt L$ and every progression as before with $Y=L^\rho$, the largest width is at
+least $\exp(L^{1-2\rho})$, and for every $i_0$ the ratios $\beta_i/\beta_{i_0}$ with
+$M_i\ge\exp(R^{0.4})$, $R=L^a$, generate \texttt{ratioField P}. The previous theorem is applied
+with $H=L^{0.2}$.
+\end{itemize}
+Two remarks. The index $i_0$ is arbitrary; the manuscript takes an index of largest width. And
+the condition on $a$ and $\rho$ is weaker than that of the manuscript.
+\item \emph{Section~21.4: Proposition~21.1 from the 2 statements that Sections 9 to~18 and
+Sections 19 to~21.3 prove}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/HeightCompression.lean}{HeightCompression.lean}.
+Proposition~21.1 is the end product of Sections 9 to~21. For the sets of Assertion~B it says
+that one can pass to $(1-o(1))n$ points and apply a similarity so that the points become integers
+of a conjugation-stable field $K$ of no larger degree, that their absolute values at all
+embeddings are at most $\exp(\exp(L^\rho))$, that $|P-P|\le n\exp(L^\rho)$, and that $P$ has the
+progression of (21.1), with $r+\bigl|\log(|B|/n)\bigr|+\log(2|A|)\le L^\rho$. Section~21.4 derives
+it from Proposition~18.1, from a height assertion that Section~21.2 states and Sections 19
+to~21.3 prove, and from (5.3). This derivation is a theorem in Lean. The 2 statements are
+definitions in the file, and they are not proved:
+{\small
+\begin{verbatim}
+def SmallDifferenceSets : Prop :=
+  ∀ C θ ε : ℝ, 0 < θ → θ < 1 / 4 → 0 < ε → ∃ n₀ : ℕ,
+    ∀ P : Finset ℂ, n₀ ≤ #P → FewDistances C P →
+      LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+      ∃ V ⊆ P, (1 - ε) * #P ≤ #V ∧
+        (#(V - V) : ℝ) ≤ #P * Real.exp (Lof P ^ θ)
+
+def HeightsFromCover : Prop :=
+  ∀ C ξ ε : ℝ, 0 < ξ → ξ < 0.01 → 0 < ε → ∃ n₀ : ℕ,
+    ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K)
+      (r : ℕ) (β : Fin r → K) (M : Fin r → ℕ) (A : Finset K),
+      n₀ ≤ #P → ConjStable K →
+      (finrank ℚ K : ℝ) ≤ 200 * Real.log (Real.log (2 * #P)) ^ 2 →
+      FewDistances C (P.image (algebraMap K ℂ)) →
+      CoverHyp P β M A (Real.log (2 * #P) ^ (ξ / 10000)) →
+      ∃ V ⊆ P, (1 - ε) * #P ≤ #V ∧ ∃ a b : K, a ≠ 0 ∧
+        ∀ z ∈ V, IsIntegral ℤ (a * z + b) ∧ ∀ σ : K →+* ℂ,
+          Real.posLog ‖σ (a * z + b)‖ ≤
+            Real.exp (Real.log (2 * #P) ^ ξ)
+\end{verbatim}
+}
+\noindent The first is Proposition~18.1, with a constant $C$ in the bound for $D(P)$: almost all
+points form a set $V$ with $|V-V|\le n\exp(L^\theta)$. The second is the height assertion. Its
+hypothesis \texttt{CoverHyp} is the covering (21.3),
+\[
+   P\subseteq A+\Bigl\{\sum_jx_j\beta_j:\ x_j\in\Z,\ |x_j|\le M_j\Bigr\},\quad
+   r,\ \log(2|A|)\le L^\epsilon,\quad \prod_j(2M_j+1)\le n\,e^{L^\epsilon},
+\]
+with $\epsilon=\xi/10^4$ as in Section~19.2, and \texttt{Real.posLog} is $\log^+$.
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exists\_integral\_similarity}: \emph{the last similarity.} ``Translate an integral
+point to zero, divide by a nonzero integral difference $\alpha$, and multiply by the positive
+integer $|N_{K/\Q}(\alpha)|$.'' If the points of $V$ are integers of a field of degree $d$ after
+a similarity, with $\log^+|\sigma z|\le E$ at every embedding $\sigma$, then a map
+$z\mapsto N(z-p_0)/(p_1-p_0)$ with $p_0,p_1\in V$ and an integer $N\ge1$ makes them integers of
+\texttt{ratioField V} with $\log^+|\sigma z|\le d\,(E+1)$.
+\item \texttt{conjStable\_ratioField}: for a large set with few distances the field
+\texttt{ratioField V} is stable under complex conjugation. The manuscript refers to (2.10); here
+it is Assertion~A for the set $V$ with 2 points normalized to 0 and~1.
+\item \texttt{exists\_coverHyp\_of\_doubling}: the covering (21.3) from a bound for the
+difference set, by (5.3) (item~22).
+\item \texttt{exists\_compressed\_of\_statements}: \emph{Proposition~21.1 with Section~21.5.}
+Assume the theorem of Sanders, \texttt{SmallDifferenceSets} and \texttt{HeightsFromCover}. For
+every constant $C$, every $\varepsilon>0$ and $a,\rho>0$ with $\rho+0.4\,a<0.2$ there is $n_0$
+such that every set $P$ of $n\ge n_0$ points with $D(P)\le C\,n/\sqrt L$, similar to a subset of
+a conjugation-stable field of degree at most $100\,W^2$, has a subset of at least
+$(1-\varepsilon)\,n$ points which a similarity carries onto a set $V'\subset K$, for a field $K$
+of degree at most $100\,W^2$, with the property \texttt{Compressed}. This property lists the
+conclusions of Proposition~21.1 and Section~21.5: $K$ is stable under conjugation and generated
+by the ratios of differences of $V'$; the points of $V'$ are integers of $K$ with
+$\log^+|\sigma z|\le\exp(L^\rho)$; $|V'-V'|\le e^{L^\rho}|V'|$; there is a proper progression as
+in (21.1) with $A\subseteq V'$; its largest width is at least $\exp(L^{1-2\rho})$; and for every
+$i_0$ the ratios $\beta_i/\beta_{i_0}$ over the wide indices generate $K$. Here $L=\log2|V'|$.
+\end{itemize}
+So everything that Sections 9 to~21 contribute to Assertion~B follows from the theorem of Sanders
+and the 2 statements above.
+\item \emph{Section~20.3: integral roots of a polynomial in 2 variables}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/IntegralRoots.lean}{IntegralRoots.lean}.
+This is a tool for the height assertion. Section~20.3 reads: ``Let $F\in\Z[T,Y]$ be irreducible
+over $\Q$, monic of degree $l\ge2$ in $Y$, of total degree $D_1$ with maximum coefficient modulus
+$H_1$. Take $B\ge2$ and $R=R_0+D_1+\lceil\log(2BH_1)\rceil$, where $R_0$ is a sufficiently large
+absolute integer. We count integers $|t|\le B$ for which $F(t,y)=0$ for some $y\in\Z$.'' The
+bound of the manuscript is $\ll R^{24}\sqrt B$, and ``the polynomial dependence on degree and log
+coefficient size is important here''. The theorem in Lean has the exponent 11:
+{\small
+\begin{verbatim}
+theorem exists_card_integral_roots_le : ∃ C : ℝ, 0 ≤ C ∧
+    ∀ (F : ℤ[X][Y]) (D H B : ℕ), F.Monic → Irreducible F →
+      2 ≤ F.natDegree → F.natDegree ≤ D →
+      (∀ j, (F.coeff j).natDegree ≤ D) →
+      (∀ j i, |(F.coeff j).coeff i| ≤ H) → 1 ≤ B →
+      ∀ S : Finset ℤ,
+        (∀ t ∈ S, |t| ≤ B ∧ ∃ y : ℤ, F.evalEval t y = 0) →
+        (#S : ℝ) ≤ C * (1 + D + Real.log (2 * B * H)) ^ 11 * √B
+\end{verbatim}
+}
+\noindent Here $F$ is a polynomial in $Y$ whose coefficients are polynomials in $T$, so $D$ bounds
+the degree in $Y$ and the degrees of the coefficients in $T$. For a monic polynomial
+irreducibility over $\Z$ and over $\Q$ are the same. The proof gives $C=2049\cdot2^{12}$.
+
+\emph{The proof} follows the manuscript, which uses the $p$-adic determinant method, except in
+one step. Let $R\ge2$ be an integer with $D\le R$ and $2BH\le2^R$, let $s=\lfloor\sqrt B\rfloor+1$
+and $k=8R^2$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item The integral roots satisfy $|y|\le U=2^{2R^2}$. Those with $F_Y(t,y)=0$, $F_Y$ the
+derivative in $Y$, belong to at most $2lk$ values of $t$, by the resultant of $F$ and $F_Y$
+(\texttt{card\_common\_zeros\_le}).
+\item There are $3R^3+1$ primes between $2s$ and $32R^4s$ (\texttt{exists\_many\_primes}, from
+Chebyshev's bound in Mathlib), and each of the other roots has one among them that does not
+divide $F_Y(t,y)$, because $|F_Y(t,y)|<2^{3R^3+1}$.
+\item \emph{One residue class.} Fix such a prime $p$ and a class $(a,b)$ modulo $p$ with
+$F_Y(a,b)\not\equiv0$, and let $e=kl$. Newton's iteration, done in $\Z[Z]$, gives a polynomial
+$f$ with $y\equiv f(t-a)\pmod{p^e}$ for all the roots of the class
+(\texttt{exists\_local\_branch}). Now consider the polynomials $\sum_{i<k,\,j<l}h_{ij}T^iY^j$ with
+integers $0\le h_{ij}\le A/s^{2i}$, $A=s^{k-1}p^{\lfloor kl/2\rfloor+1}$. Modulo $p^e$ the values
+of such a polynomial at the roots of the class are determined by its first $e$ coefficients in
+$t-a$ along $Y=f(t-a)$, the coefficient of $(t-a)^m$ modulo $p^{e-m}$. This leaves fewer
+possibilities than there are polynomials, so 2 of them have the same values modulo $p^e$
+(\texttt{exists\_auxiliary\_coeffs}, Thue's pigeonhole principle). Their difference $G\ne0$ is
+divisible by $p^e$ at the roots of the class and smaller than $p^e$ in absolute value there,
+because $|t|\le s^2$ and $p\ge2s$. So $G$ vanishes at all of them. As $G$ has a smaller degree
+than $F$ in $Y$, the class contains at most $2lk$ values of $t$ (\texttt{card\_class\_le}).
+\item For each prime there are at most $lp$ classes. In all this gives at most $2049\,R^{11}s$
+values of $t$ (\texttt{card\_integral\_roots\_le\_nat}).
+\end{itemize}
+The manuscript finds $G$ by showing that all determinants of $kl$ monomials at $kl$ points of
+the class vanish. The pigeonhole principle needs no determinants. The powers of $R$ come from
+the choice of $k$ and of the primes, which is the reason for the smaller exponent.
+\item \emph{Section~21.1: the contents of the values of an affine form}, in 2 files,
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/AffineContent.lean}{AffineContent.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/AffineScalars.lean}{AffineScalars.lean}.
+This is a second tool for the height assertion. Let $k$ be a number field of degree at most
+$200\,W^2$, with ring of integers $\mathcal O_k$, and let $\tau=\xi/4$, $\gamma=\tau/10$ and
+$\omega_0=\tau/8$ as in the manuscript. ``For a vector-valued affine form
+$F_1(x)=A_0+\sum_{j=1}^rx_jA_j$ over $\mathcal O_k$, assume $r\le L^\epsilon$, that the
+coefficient vectors including the constant have rank at least two over $k$, and that every
+coefficient at every embedding has log absolute value $\le\exp(L^\gamma)$, using
+$\log0=-\infty$. On an integer box $|x_j|\le M_j$, $e^{L^\tau}\le M_j\le e^{2L}$, except for a
+fraction at most $\exp(-L^{\omega_0}/2)$, the vector is nonzero and its content, the ideal of its
+entries, takes at most $\exp(L^{2\tau})$ (21.2) values. The bounds are uniform. [\ldots]
+Consequently for two such forms on their respective retained boxes, the scalar
+$\lambda\in k^\times$ in $F_1(x)=\lambda F_2(y)$ takes at most $\exp(O(L^{2\tau}))$ values.''
+The first statement is this theorem:
+{\small
+\begin{verbatim}
+theorem exists_content_count.{u₁, u₂, u₃} {τ : ℝ} (hτ : 0 < τ) :
+    ∃ L₀ : ℝ, ∀ L ≥ L₀, ∀ (k : Type u₁) [Field k] [NumberField k]
+      (ι : Type u₂) [Fintype ι] [DecidableEq ι] (ν : Type u₃)
+      (A₀ : ν → 𝓞 k) (A : ι → ν → 𝓞 k) (M : ι → ℕ),
+      (finrank ℚ k : ℝ) ≤ 200 * Real.log L ^ 2 →
+      (Fintype.card ι : ℝ) ≤ L ^ (τ / 10) →
+      (∀ (σ : k →+* ℂ) a,
+        ‖σ (A₀ a)‖ ≤ Real.exp (Real.exp (L ^ (τ / 10)))) →
+      (∀ (σ : k →+* ℂ) j a,
+        ‖σ (A j a)‖ ≤ Real.exp (Real.exp (L ^ (τ / 10)))) →
+      (∀ j, Real.exp (L ^ τ) ≤ M j) →
+      (∀ j, (M j : ℝ) ≤ Real.exp (2 * L)) →
+      2 ≤ finrank k (Submodule.span k (coeffVectors A₀ A)) →
+      ∃ G ⊆ intBox M,
+        (#(intBox M \ G) : ℝ) ≤
+          Real.exp (-(L ^ (τ / 8)) / 2) * #(intBox M) ∧
+        (∀ x ∈ G, affForm A₀ A x ≠ 0) ∧
+        ∀ 𝒞 : Finset (Ideal (𝓞 k)),
+          (∀ I ∈ 𝒞, ∃ x ∈ G, vecContent (affForm A₀ A x) = I) →
+          (#𝒞 : ℝ) ≤ Real.exp (4 * L ^ τ)
+\end{verbatim}
+}
+\noindent The type \texttt{ν} indexes the coordinates of the vectors, \texttt{coeffVectors} is
+the set of the vectors $A_0,\dots,A_r$, and \texttt{intBox M} is the box. The number of contents
+is at most $\exp(4L^\tau)$, which is smaller than the bound of (21.2), and the number of
+variables may be as large as $L^{\tau/10}$, which is more than $L^\epsilon$. The second statement
+is \texttt{exists\_scalar\_count}, with the bound $\exp(9L^\tau)$ for the number of scalars.
+
+\emph{The proof.} Let $I_0$ be the ideal generated by all the coefficients. The manuscript calls
+it a hit at a prime ideal when the entries of $F(x)$ have a common order above that of the
+coefficients. In Lean a \emph{hit} at $\mathfrak p$ means that all entries of $F(x)$ lie in
+$\mathfrak pI_0$, so nothing is localized. Put $u=L^{\tau/8}$. The parameters are
+$Z=\lfloor\exp(u^2)\rfloor$, $l=\lceil u^4\rceil$ and $T=\exp(u^8)=\exp(L^\tau)$, so that
+$Z^l\le T$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exists\_hit\_variable}: every nonzero prime ideal $\mathfrak p$ has a variable
+$x_j$ that a hit at $\mathfrak p$ determines modulo the prime number $p$ below $\mathfrak p$,
+when the other variables are fixed.
+\item \emph{Hits at primes above $p>Z$.} The rank condition gives an index $i$ and coordinates
+$a$, $b$ such that $A_{ia}\ne0$ and the minor $F(x)_bA_{ia}-F(x)_aA_{ib}$ does not vanish
+identically. The minor does not depend on $x_i$, and it is 0 on at most a proportion $1/T$ of
+the box. A hit at $\mathfrak p$ with $A_{ia}\notin\mathfrak p$ puts the minor into $\mathfrak p$
+and determines $x_i$ modulo~$p$. So the points with a hit above some $p>Z$ are at most a
+proportion $2N(1/Z+1/T)$, where $2^N$ bounds the norms of $A_{ia}$ and of the minor.
+\item \emph{Hits at primes above $p\le Z$.} For one variable, the points with hits above at least
+$l$ different primes $p\le Z$ that have this variable are at most a proportion
+$2\,e_l(w)$ of the box, where $e_l$ is the elementary symmetric function of the numbers
+$w_{\mathfrak p}=1/p$. It is at most $e^{z\sum w}/z^l$ for every $z>0$, and
+$\sum w\le d\,(1+\log Z)$. The proof takes $z=e$.
+\item \texttt{card\_contents\_le}: the points that are left have at most $d\,r\,l$ hits, all
+above primes $p\le Z$. Their contents are products of $I_0$ and of powers of at most $d\,r\,l$
+prime ideals above primes $p\le Z$, with exponents at most $N$, so they number at most
+$(1+dZN)^{drl}$.
+\item \texttt{isIntegral\_div\_of\_vecContent}, \texttt{card\_scalars\_le}: 2 scalars $\lambda$
+with the same 2 contents differ by a unit, and $\bigl|\log|\sigma\lambda|\bigr|$ is at most
+$2dV$ when the conjugates of the entries are at most $e^V$. So the count at a fixed ideal of
+item~13, which is proved for any set of numbers whose ratios are algebraic integers
+(\texttt{card\_le\_of\_integral\_ratios}), bounds the number of scalars by the product of the 2
+numbers of contents and $(4dV+2)^de^{9d^2}$.
+\end{itemize}
+Two steps differ from the manuscript. It treats separately the cases in which $A_1,\dots,A_r$
+have rank 1 and rank at least 2; the minor above serves for both. And for the hits at small
+primes it uses the Chinese remainder theorem in all variables at once; here each prime ideal has
+its own variable, and one variable is counted at a time.
 \end{enumerate}
-Of what the theorem of item~1 takes as hypotheses, the count of the comparisons and the
-structure of the labels are now theorems (item~18, which rests on items 4 to~17: items 4,
-5 and~13 cover Section~22.2, items 6, 7 and 9 to~11 Section~22.3, item~8 Section~22.4,
-items 12 to~16 Section~22.5, and items 17 and~18 Section~22.6), and so is the box for the
-partners of one point (items 19 and~20, Section~22.7). Each of these theorems
-has hypotheses of its own on the field $E$, the rotations, the level $H$ and the long
-indices, and item~21 derives them in one setting from the hypotheses (22.1) to (22.3) of
-Proposition~22.1. So that proposition is a theorem in Lean in the form in which
-Assertion~B uses it. Its hypotheses are not formalized
-where Section~25 applies it: the progression of (22.1), which Sections 9 to~21 produce,
-and the bound \eqref{eq:22-2}, the retained segments with their colours and the estimate
-(25.6), which Sections 23 to~25 produce. Item~22 reduces the first of them to a bound for
-the difference set, on the theorem of Sanders. The formal target for Sections 9 to~25 stays
+
+\textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
+the form in which Assertion~B uses it: items 4, 5 and~13 cover Section~22.2, items 6, 7 and 9
+to~11 Section~22.3, item~8 Section~22.4, items 12 to~16 Section~22.5, items 17 and~18
+Section~22.6, items 19 and~20 Section~22.7, and item~21 joins them. The hypotheses of the
+proposition are not proved where Section~25 applies it. They come from 2 sides.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{Sections 9 to~21} produce the progression of (22.1) with the property of
+Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders and 2 statements:
+Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
+Sections 19 to~21.3 prove. Of the way to the second statement Sections 20.3 and~21.1 are done
+(items 25 and~26). What is left of it is Section~19 (the elimination estimates, the fields $k$
+and the quotients of Section~19.3, and the finite fibers), Lemma~20.1, and Sections 21.2
+and~21.3. Of the way to the first
+statement only the count of units of Section~18.2 is formalized (item~13).
+\item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
+their colours and the estimate (25.6).
+\end{itemize}
+The formal target for Sections 9 to~25 stays
 \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut moved; its conclusion is
 the statement \texttt{AdmitsBoxCounted} of item~21 with the parameter $L^{\delta/5}$, and
 the $R^{20}$ of Section~25 is at most $L^{\delta/5}$ (Section~\ref{sec:two-cases}).
@@ -3305,28 +3520,21 @@ Dedekind zeta function, and the geometry of numbers. Table~\ref{tab:route} gives
 of work. Three blocks can be formalized independently of the rest: Section~14 (finite
 fields, one quoted theorem) and Sections 19 and~20 (algebra) use no earlier section, and
 Section~23 (number fields, 2 quoted statements) borrows only a count of units from
-Section~18.2 and the covolume of an ideal from Section~22.7. Of Proposition~22.1 the count
-that decides the proportion is done (item~1 above), in the form of Lemma~\ref{lem:pairs}
-with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
-draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13).
-Section~22.3 is done (items 6, 7 and 9 to~11), Section~22.4 is done (item~8), and
-Section~22.5 is done (items 12 to~16), and Section~22.6 is done as far as Assertion~B
-uses it (items 17 and~18). Section~22.7 is done (items 19 and~20): the fractional ideal,
-the radii, the volume estimate and the points of the box. The assembly is done as well
-(item~21): the hypotheses of the theorems of items 4 to~20 are derived in one setting
-from the hypotheses of the proposition, so Proposition~22.1 is a theorem in the form in
-which Assertion~B uses it. What is left of the proof of Assertion~B is on either side of
-it: Sections 9 to~21, which produce the progression of (22.1), and Sections 23 to~25,
-which produce the sieve and apply the proposition. The last step before the proposition,
-estimate (5.3), is done on the theorem of Sanders (item~22).
+Section~18.2, which is part of item~13, and the covolume of an ideal from Section~22.7. Of the
+second block Section~20.3 is done (item~25). The count that decides the proportion was done first
+(item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
+because both Assertion~B and Assertion~C draw their proportion from it. The rest of
+Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
+proposition: the 2 statements to which Sections 9 to~21 are reduced (item~24), and Sections 23
+to~25, which produce the sieve and apply the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 22 passages of
-Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it and the
-estimate (5.3) before it. Three readings by sessions of Claude agree, and a fourth of the
+assistant. So far a proof assistant has checked the 26 passages of
+Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 20.3,
+21.1, 21.4 and~21.5, and the estimates (2.10) and (5.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would
