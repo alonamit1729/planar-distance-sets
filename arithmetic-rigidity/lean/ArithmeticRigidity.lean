@@ -1,4 +1,5 @@
 import ArithmeticRigidity.AssertionB.Box
+import ArithmeticRigidity.AssertionB.BoxCongruences
 import ArithmeticRigidity.AssertionB.Chain
 import ArithmeticRigidity.AssertionB.ClearedProjection
 import ArithmeticRigidity.AssertionB.Cramer
@@ -20,6 +21,8 @@ import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.Rounding
 import ArithmeticRigidity.AssertionB.SmallMatches
+import ArithmeticRigidity.AssertionB.ValuationBasis
+import ArithmeticRigidity.AssertionB.ZeroProjection
 import ArithmeticRigidity.Constants
 import ArithmeticRigidity.Defs
 import ArithmeticRigidity.ErdosFishburn
