@@ -25,6 +25,8 @@ with `x u` integral.
   conjugation".
 * `ncard_boundedIntegers_exp_one_le`: at most `e^{9d²}` algebraic integers of `E` have
   all conjugates at most `e` in absolute value.
+* `card_le_of_integral_ratios`: the same count for any set of nonzero elements whose ratios
+  are algebraic integers; it is used again in Section 21.1.
 * `card_rotations_of_denIdeal_le`: **the count at a fixed ideal.** At most
   `(2q + 2)^d · e^{9d²}` rotations with a given denominator ideal have all conjugates at
   most `e^q` in absolute value. The logarithms `log |σ u|` lie in `[−q, q]`, their integer
@@ -171,48 +173,25 @@ theorem ncard_boundedIntegers_exp_one_le :
         have h_d : x ≤ x ^ 2 := by nlinarith
         nlinarith
 
-/-- **Section 22.2 of the manuscript: the count at a fixed ideal.** In a number field `E`
-of degree `d` with an automorphism `τ`, at most `(2q + 2)^d · e^{9d²}` elements `u` with
-`u · τ(u) = 1` have a given denominator ideal and all conjugates at most `e^q` in absolute
-value. -/
-theorem card_rotations_of_denIdeal_le (τ : E ≃+* E) (𝔟 : Ideal (𝓞 E)) {q : ℝ} (hq : 0 ≤ q)
-    (S : Finset E)
-    (hS : ∀ u ∈ S, u * τ u = 1 ∧ denIdeal E u = 𝔟 ∧ ∀ σ : E →+* ℂ, ‖σ u‖ ≤ Real.exp q) :
+/-- **The count at a fixed ideal**, for any set of nonzero elements whose ratios are algebraic
+integers: at most `(2q + 2)^d · e^{9d²}` of them have all `log |σ u|` in `[−q, q]`. -/
+theorem card_le_of_integral_ratios {q : ℝ} (hq : 0 ≤ q) (S : Finset E) (h0 : ∀ u ∈ S, u ≠ 0)
+    (hint : ∀ u ∈ S, ∀ u' ∈ S, IsIntegral ℤ (u' / u))
+    (hlog : ∀ u ∈ S, ∀ σ : E →+* ℂ, -q ≤ Real.log ‖σ u‖ ∧ Real.log ‖σ u‖ ≤ q) :
     (#S : ℝ) ≤ (2 * q + 2) ^ finrank ℚ E * Real.exp (9 * (finrank ℚ E : ℝ) ^ 2) := by
   classical
   set d := finrank ℚ E with hd
   let f : E → (E →+* ℂ) → ℤ := fun u σ => ⌊Real.log ‖σ u‖⌋
   let Bn : Finset ((E →+* ℂ) → ℤ) := Fintype.piFinset fun _ => Finset.Icc ⌊-q⌋ ⌊q⌋
-  -- the conjugates do not vanish, and their logarithms lie in `[-q, q]`
-  have hpos : ∀ u ∈ S, ∀ σ : E →+* ℂ, 0 < ‖σ u‖ := by
-    intro u hu σ
-    have h0 : u ≠ 0 := left_ne_zero_of_mul_eq_one (hS u hu).1
-    exact norm_pos_iff.2 ((map_ne_zero σ).2 h0)
-  have hlog : ∀ u ∈ S, ∀ σ : E →+* ℂ, -q ≤ Real.log ‖σ u‖ ∧ Real.log ‖σ u‖ ≤ q := by
-    intro u hu σ
-    obtain ⟨hrot, -, hconj⟩ := hS u hu
-    have hp := hpos u hu σ
-    refine ⟨?_, (Real.log_le_iff_le_exp hp).2 (hconj σ)⟩
-    have h1 : ‖σ u‖ * ‖σ (τ u)‖ = 1 := by
-      rw [← norm_mul, ← map_mul, hrot, map_one, norm_one]
-    have h2 : ‖σ (τ u)‖ ≤ Real.exp q := hconj (σ.comp (τ : E →+* E))
-    have h3 : 0 < ‖σ (τ u)‖ := by
-      have h0 : τ u ≠ 0 := right_ne_zero_of_mul_eq_one hrot
-      exact norm_pos_iff.2 ((map_ne_zero σ).2 h0)
-    have h4 : Real.log ‖σ u‖ = -Real.log ‖σ (τ u)‖ := by
-      have h5 := Real.log_mul hp.ne' h3.ne'
-      rw [h1, Real.log_one] at h5
-      linarith
-    have h6 : Real.log ‖σ (τ u)‖ ≤ q := (Real.log_le_iff_le_exp h3).2 h2
-    rw [h4]
-    linarith
+  have hpos : ∀ u ∈ S, ∀ σ : E →+* ℂ, 0 < ‖σ u‖ := fun u hu σ =>
+    norm_pos_iff.2 ((map_ne_zero σ).2 (h0 u hu))
   have hmaps : ∀ u ∈ S, f u ∈ Bn := by
     intro u hu
     rw [Fintype.mem_piFinset]
     intro σ
     rw [Finset.mem_Icc]
     exact ⟨Int.floor_le_floor (hlog u hu σ).1, Int.floor_le_floor (hlog u hu σ).2⟩
-  -- each bin holds at most as many rotations as there are small units
+  -- each bin holds at most as many elements as there are small units
   set n := (boundedIntegers E (Real.exp 1)).ncard with hn
   have hfib : ∀ b ∈ Bn, #{u ∈ S | f u = b} ≤ n := by
     intro b _
@@ -221,9 +200,8 @@ theorem card_rotations_of_denIdeal_le (τ : E ≃+* E) (𝔟 : Ideal (𝓞 E)) {
       exact Nat.zero_le _
     · rw [Finset.mem_filter] at hu₀
       obtain ⟨hu₀S, hu₀b⟩ := hu₀
-      have hu₀0 : u₀ ≠ 0 := left_ne_zero_of_mul_eq_one (hS u₀ hu₀S).1
       have hinj : Function.Injective fun u : E => u / u₀ := fun a b hab =>
-        (div_left_inj₀ hu₀0).1 hab
+        (div_left_inj₀ (h0 u₀ hu₀S)).1 hab
       have hsub : (({u ∈ S | f u = b}.image fun u : E => u / u₀ : Finset E) : Set E) ⊆
           boundedIntegers E (Real.exp 1) := by
         intro y hy
@@ -231,8 +209,7 @@ theorem card_rotations_of_denIdeal_le (τ : E ≃+* E) (𝔟 : Ideal (𝓞 E)) {
         obtain ⟨u, hu, rfl⟩ := hy
         rw [Finset.mem_filter] at hu
         obtain ⟨huS, hub⟩ := hu
-        refine ⟨isIntegral_div_of_rotation τ (hS u₀ hu₀S).1 (hS u huS).1
-          ((hS u₀ hu₀S).2.1.trans (hS u huS).2.1.symm), fun σ => ?_⟩
+        refine ⟨hint u₀ hu₀S u huS, fun σ => ?_⟩
         have hfl : ⌊Real.log ‖σ u‖⌋ = ⌊Real.log ‖σ u₀‖⌋ :=
           (congrFun hub σ).trans (congrFun hu₀b σ).symm
         have habs := Int.abs_sub_lt_one_of_floor_eq_floor hfl
@@ -276,6 +253,34 @@ theorem card_rotations_of_denIdeal_le (τ : E ≃+* E) (𝔟 : Ideal (𝓞 E)) {
     _ ≤ Real.exp (9 * (d : ℝ) ^ 2) * (2 * q + 2) ^ d :=
         mul_le_mul ncard_boundedIntegers_exp_one_le hBn (Nat.cast_nonneg _) (Real.exp_pos _).le
     _ = (2 * q + 2) ^ d * Real.exp (9 * (d : ℝ) ^ 2) := mul_comm _ _
+
+/-- **Section 22.2 of the manuscript: the count at a fixed ideal.** In a number field `E`
+of degree `d` with an automorphism `τ`, at most `(2q + 2)^d · e^{9d²}` elements `u` with
+`u · τ(u) = 1` have a given denominator ideal and all conjugates at most `e^q` in absolute
+value. -/
+theorem card_rotations_of_denIdeal_le (τ : E ≃+* E) (𝔟 : Ideal (𝓞 E)) {q : ℝ} (hq : 0 ≤ q)
+    (S : Finset E)
+    (hS : ∀ u ∈ S, u * τ u = 1 ∧ denIdeal E u = 𝔟 ∧ ∀ σ : E →+* ℂ, ‖σ u‖ ≤ Real.exp q) :
+    (#S : ℝ) ≤ (2 * q + 2) ^ finrank ℚ E * Real.exp (9 * (finrank ℚ E : ℝ) ^ 2) := by
+  have h0 : ∀ u ∈ S, u ≠ 0 := fun u hu => left_ne_zero_of_mul_eq_one (hS u hu).1
+  refine card_le_of_integral_ratios hq S h0 (fun u hu u' hu' => isIntegral_div_of_rotation τ
+    (hS u hu).1 (hS u' hu').1 ((hS u hu).2.1.trans (hS u' hu').2.1.symm)) fun u hu σ => ?_
+  -- the logarithms of the conjugates lie in `[-q, q]`
+  obtain ⟨hrot, -, hconj⟩ := hS u hu
+  have hp : 0 < ‖σ u‖ := norm_pos_iff.2 ((map_ne_zero σ).2 (h0 u hu))
+  refine ⟨?_, (Real.log_le_iff_le_exp hp).2 (hconj σ)⟩
+  have h1 : ‖σ u‖ * ‖σ (τ u)‖ = 1 := by
+    rw [← norm_mul, ← map_mul, hrot, map_one, norm_one]
+  have h2 : ‖σ (τ u)‖ ≤ Real.exp q := hconj (σ.comp (τ : E →+* E))
+  have h3 : 0 < ‖σ (τ u)‖ :=
+    norm_pos_iff.2 ((map_ne_zero σ).2 (right_ne_zero_of_mul_eq_one hrot))
+  have h4 : Real.log ‖σ u‖ = -Real.log ‖σ (τ u)‖ := by
+    have h5 := Real.log_mul hp.ne' h3.ne'
+    rw [h1, Real.log_one] at h5
+    linarith
+  have h6 : Real.log ‖σ (τ u)‖ ≤ q := (Real.log_le_iff_le_exp h3).2 h2
+  rw [h4]
+  linarith
 
 /-- The count at a fixed ideal when the height is taken in a number field `K` that
 contains `E`, as in Section 22.5: "the corresponding height in `E` is at most the height in

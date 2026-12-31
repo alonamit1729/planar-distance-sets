@@ -59,6 +59,7 @@ PASS ArithmeticRigidity.AssertionB.isIntegral_div_of_denIdeal_eq [propext, Class
 PASS ArithmeticRigidity.AssertionB.denIdeal_ringEquiv_eq [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isIntegral_div_of_rotation [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.ncard_boundedIntegers_exp_one_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_integral_ratios [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_rotations_of_denIdeal_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_rotations_of_denIdeal_le_of_height [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.two_mul_add_two_pow_mul_exp [propext, Classical.choice, Quot.sound]
@@ -514,6 +515,78 @@ PASS ArithmeticRigidity.AssertionB.conjStable_ratioField [propext, Classical.cho
 PASS ArithmeticRigidity.AssertionB.log_two_mul_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.doubling_of_half [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_compressed_of_statements [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_det_le_card_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_common_zeros_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_local_branch [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_auxiliary_coeffs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_pow_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.evalEval_boxPoly [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coeff_boxPoly [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.boxPoly_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_boxPoly_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_coeff_boxPoly_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_two_mul_fst [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_class_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_residue_pairs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_integral_points_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_eval_le_of_coeff_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_root_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_derivative_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_many_primes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_integral_roots_le_nat [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_card_integral_roots_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natCast_mem_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intCast_mem_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resChar_prime [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resChar_le_absNorm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_absNorm_dvd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_pow_card_primes_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_primes_above_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_width_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_dvd_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_line_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_line_congr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_vecContent [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vecContent_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.const_mem_formContent [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coeff_mem_formContent [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.formContent_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.affForm_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vecContent_affForm_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.affForm_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dvd_or_mem_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dvd_sub_of_hits [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_hit_variable [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_primeSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_smallPrimes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_finrank_mul_card_image [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_smallPrimes_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_inv_resChar_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_powersetCard_prod_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_line_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.minorAt_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.minorAt_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_minorAt_zero_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_hits_list_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_hits_minor_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_small_hits_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_mem_finset_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_contents_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_good_points [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.scale_vecContent [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_div_of_vecContent [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_conjugate_bounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natAbs_norm_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_scalars_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_minor_of_rank [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_affForm_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.poly_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exceptional_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.contents_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_content_count_param [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_content_param [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_content_count [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_scalar_count [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -1779,6 +1852,13 @@ fun {E} {ι} [Field E] [Fintype ι] a v l => ∑ i, v i * a i l
   u ≠ 0 → u' ≠ 0 → denIdeal E u = denIdeal E u' → denIdeal E u⁻¹ = denIdeal E u'⁻¹ → IsIntegral ℤ (u' / u)
 @isIntegral_div_of_rotation : ∀ {E : Type u_1} [inst : Field E] [NumberField E] (τ : E ≃+* E) {u u' : E},
   u * τ u = 1 → u' * τ u' = 1 → denIdeal E u = denIdeal E u' → IsIntegral ℤ (u' / u)
+@card_le_of_integral_ratios : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {q : ℝ},
+  0 ≤ q →
+    ∀ (S : Finset E),
+      (∀ u ∈ S, u ≠ 0) →
+        (∀ u ∈ S, ∀ u' ∈ S, IsIntegral ℤ (u' / u)) →
+          (∀ u ∈ S, ∀ (σ : E →+* ℂ), -q ≤ Real.log ‖σ u‖ ∧ Real.log ‖σ u‖ ≤ q) →
+            ↑S.card ≤ (2 * q + 2) ^ Module.finrank ℚ E * Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2)
 @card_rotations_of_denIdeal_le : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] (τ : E ≃+* E)
   (𝔟 : Ideal (NumberField.RingOfIntegers E)) {q : ℝ},
   0 ≤ q →
@@ -4359,6 +4439,307 @@ exists_compressed_of_statements : Sanders →
                                           Finset.image (⇑(algebraMap ↥K ℂ)) V' =
                                               Finset.image (fun z => lam * z + mu) V ∧
                                             ∃ r β M A, Compressed K V' β M A a ρ
+@card_common_zeros_le : ∀ {F G : Polynomial (Polynomial ℤ)},
+  F.Monic →
+    Irreducible F →
+      G ≠ 0 →
+        G.natDegree < F.natDegree →
+          ∀ {E : ℕ},
+            (∀ (j : ℕ), (F.coeff j).natDegree ≤ E) →
+              (∀ (j : ℕ), (G.coeff j).natDegree ≤ E) →
+                ∀ (S : Finset ℤ),
+                  (∀ t ∈ S, ∃ y, Polynomial.evalEval t y F = 0 ∧ Polynomial.evalEval t y G = 0) →
+                    S.card ≤ 2 * F.natDegree * E
+exists_local_branch : ∀ (F : Polynomial (Polynomial ℤ)) {p : ℕ},
+  Nat.Prime p →
+    ∀ (a b : ℤ),
+      ¬↑p ∣ Polynomial.evalEval a b (Polynomial.derivative F) →
+        ∀ (e : ℕ),
+          ∃ f,
+            ∀ (t y : ℤ),
+              ↑p ∣ t - a → ↑p ∣ y - b → Polynomial.evalEval t y F = 0 → ↑p ^ e ∣ y - Polynomial.eval (t - a) f
+@exists_auxiliary_coeffs : ∀ {p : ℕ},
+  0 < p →
+    ∀ (a : ℤ) (f : Polynomial ℤ) (k l e : ℕ) (N : Fin k × Fin l → ℕ),
+      ∏ m ∈ Finset.range e, p ^ (e - m) < ∏ x, (N x + 1) →
+        ∃ h,
+          h ≠ 0 ∧
+            (∀ (x : Fin k × Fin l), |h x| ≤ ↑(N x)) ∧
+              ∀ (t y : ℤ), ↑p ∣ t - a → ↑p ^ e ∣ y - Polynomial.eval (t - a) f → ↑p ^ e ∣ ∑ x, h x * t ^ ↑x.1 * y ^ ↑x.2
+@card_class_le : ∀ {F : Polynomial (Polynomial ℤ)},
+  F.Monic →
+    Irreducible F →
+      ∀ {l : ℕ},
+        F.natDegree = l →
+          2 ≤ l →
+            ∀ {p s k U E : ℕ},
+              Nat.Prime p →
+                1 ≤ s →
+                  2 * s ≤ p →
+                    1 ≤ k →
+                      1 ≤ U →
+                        k * l * U ^ (l - 1) < 2 ^ (k * l - (k * l / 2 + 1)) →
+                          (∀ (j : ℕ), (F.coeff j).natDegree ≤ E) →
+                            k ≤ E →
+                              ∀ (a b : ℤ),
+                                ¬↑p ∣ Polynomial.evalEval a b (Polynomial.derivative F) →
+                                  ∀ (S : Finset ℤ),
+                                    (∀ t ∈ S,
+                                        |t| ≤ ↑s ^ 2 ∧
+                                          ∃ y, |y| ≤ ↑U ∧ Polynomial.evalEval t y F = 0 ∧ ↑p ∣ t - a ∧ ↑p ∣ y - b) →
+                                      S.card ≤ 2 * l * E
+@card_integral_points_le : ∀ {F : Polynomial (Polynomial ℤ)},
+  F.Monic →
+    Irreducible F →
+      ∀ {l : ℕ},
+        F.natDegree = l →
+          2 ≤ l →
+            ∀ {s k U E Z : ℕ} (𝒬 : Finset ℕ),
+              (∀ p ∈ 𝒬, Nat.Prime p ∧ 2 * s ≤ p ∧ p ≤ Z) →
+                1 ≤ s →
+                  1 ≤ k →
+                    1 ≤ U →
+                      k * l * U ^ (l - 1) < 2 ^ (k * l - (k * l / 2 + 1)) →
+                        (∀ (j : ℕ), (F.coeff j).natDegree ≤ E) →
+                          k ≤ E →
+                            ∀ (S : Finset ℤ),
+                              (∀ t ∈ S,
+                                  |t| ≤ ↑s ^ 2 ∧
+                                    ∃ y,
+                                      |y| ≤ ↑U ∧
+                                        Polynomial.evalEval t y F = 0 ∧
+                                          |Polynomial.evalEval t y (Polynomial.derivative F)| < 2 ^ 𝒬.card) →
+                                S.card ≤ 2 * l * E + 𝒬.card * (2 * l * E * (l * Z))
+@exists_many_primes : ∀ {R s : ℕ},
+  2 ≤ R → 1 ≤ s → s ≤ 2 ^ R → ∃ 𝒬, (∀ p ∈ 𝒬, Nat.Prime p ∧ 2 * s ≤ p ∧ p ≤ 32 * R ^ 4 * s) ∧ 𝒬.card = 3 * R ^ 3 + 1
+@card_integral_roots_le_nat : ∀ {F : Polynomial (Polynomial ℤ)},
+  F.Monic →
+    Irreducible F →
+      2 ≤ F.natDegree →
+        ∀ {D H B R : ℕ},
+          F.natDegree ≤ D →
+            (∀ (j : ℕ), (F.coeff j).natDegree ≤ D) →
+              (∀ (j i : ℕ), |(F.coeff j).coeff i| ≤ ↑H) →
+                1 ≤ B →
+                  D ≤ R →
+                    2 * B * H ≤ 2 ^ R →
+                      ∀ (S : Finset ℤ),
+                        (∀ t ∈ S, |t| ≤ ↑B ∧ ∃ y, Polynomial.evalEval t y F = 0) → S.card ≤ 2049 * R ^ 11 * (B.sqrt + 1)
+exists_card_integral_roots_le : ∃ C,
+  0 ≤ C ∧
+    ∀ (F : Polynomial (Polynomial ℤ)) (D H B : ℕ),
+      F.Monic →
+        Irreducible F →
+          2 ≤ F.natDegree →
+            F.natDegree ≤ D →
+              (∀ (j : ℕ), (F.coeff j).natDegree ≤ D) →
+                (∀ (j i : ℕ), |(F.coeff j).coeff i| ≤ ↑H) →
+                  1 ≤ B →
+                    ∀ (S : Finset ℤ),
+                      (∀ t ∈ S, |t| ≤ ↑B ∧ ∃ y, Polynomial.evalEval t y F = 0) →
+                        ↑S.card ≤ C * (1 + ↑D + Real.log (2 * ↑B * ↑H)) ^ 11 * √↑B
+def ArithmeticRigidity.AssertionB.resChar.{u_1} : {k : Type u_1} →
+  [inst : Field k] → Ideal (NumberField.RingOfIntegers k) → ℕ :=
+fun {k} [Field k] P => ringChar (NumberField.RingOfIntegers k ⧸ P)
+def ArithmeticRigidity.AssertionB.affForm.{u_1, u_2, u_3} : {k : Type u_1} →
+  [inst : Field k] →
+    {ι : Type u_2} →
+      {ν : Type u_3} →
+        [Fintype ι] →
+          (ν → NumberField.RingOfIntegers k) →
+            (ι → ν → NumberField.RingOfIntegers k) → (ι → ℤ) → ν → NumberField.RingOfIntegers k :=
+fun {k} [Field k] {ι} {ν} [Fintype ι] A₀ A x a => A₀ a + ∑ j, ↑(x j) * A j a
+def ArithmeticRigidity.AssertionB.vecContent.{u_1, u_3} : {k : Type u_1} →
+  [inst : Field k] → {ν : Type u_3} → (ν → NumberField.RingOfIntegers k) → Ideal (NumberField.RingOfIntegers k) :=
+fun {k} [Field k] {ν} v => Ideal.span (Set.range v)
+def ArithmeticRigidity.AssertionB.formContent.{u_1, u_2, u_3} : {k : Type u_1} →
+  [inst : Field k] →
+    {ι : Type u_2} →
+      {ν : Type u_3} →
+        (ν → NumberField.RingOfIntegers k) →
+          (ι → ν → NumberField.RingOfIntegers k) → Ideal (NumberField.RingOfIntegers k) :=
+fun {k} [Field k] {ι} {ν} A₀ A => vecContent A₀ ⊔ ⨆ j, vecContent (A j)
+def ArithmeticRigidity.AssertionB.Hit.{u_1, u_2, u_3} : {k : Type u_1} →
+  [inst : Field k] →
+    {ι : Type u_2} →
+      {ν : Type u_3} →
+        [Fintype ι] →
+          (ν → NumberField.RingOfIntegers k) →
+            (ι → ν → NumberField.RingOfIntegers k) → Ideal (NumberField.RingOfIntegers k) → (ι → ℤ) → Prop :=
+fun {k} [Field k] {ι} {ν} [Fintype ι] A₀ A P x => vecContent (affForm A₀ A x) ≤ P * formContent A₀ A
+@two_pow_card_primes_le : ∀ {k : Type u_1} [inst : Field k] [NumberField k] {m : NumberField.RingOfIntegers k},
+  m ≠ 0 →
+    ∀ (S : Finset (Ideal (NumberField.RingOfIntegers k))),
+      (∀ P ∈ S, P.IsPrime ∧ P ≠ ⊥ ∧ m ∈ P) → 2 ^ S.card ≤ ((Algebra.norm ℤ) m).natAbs
+@card_primes_above_le : ∀ {k : Type u_1} [inst : Field k] [inst_1 : NumberField k] {p : ℕ}
+  (S : Finset (Ideal (NumberField.RingOfIntegers k))),
+  (∀ P ∈ S, P.IsPrime ∧ P ≠ ⊥ ∧ resChar P = p) → S.card ≤ Module.finrank ℚ k
+@card_le_of_line_congr : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (M : ι → ℕ) (j : ι) {q : ℕ},
+  0 < q →
+    ∀ {X : Finset (ι → ℤ)},
+      X ⊆ AssertionB.intBox M →
+        (∀ x ∈ X, ∀ y ∈ X, (∀ (i : ι), i ≠ j → y i = x i) → ↑q ∣ y j - x j) →
+          ↑X.card ≤ (1 / ↑q + 1 / (2 * ↑(M j) + 1)) * ↑(AssertionB.intBox M).card
+@exists_hit_variable : ∀ {k : Type u_1} [inst : Field k] [NumberField k] {ι : Type u_2} {ν : Type u_3}
+  [inst_2 : Fintype ι] [DecidableEq ι] [Nonempty ι] {A₀ : ν → NumberField.RingOfIntegers k}
+  {A : ι → ν → NumberField.RingOfIntegers k},
+  formContent A₀ A ≠ ⊥ →
+    ∀ {P : Ideal (NumberField.RingOfIntegers k)},
+      P.IsPrime →
+        P ≠ ⊥ →
+          ∃ j, ∀ (x y : ι → ℤ), Hit A₀ A P x → Hit A₀ A P y → (∀ (i : ι), i ≠ j → y i = x i) → ↑(resChar P) ∣ y j - x j
+def ArithmeticRigidity.AssertionB.primeSet.{u_1} : {k : Type u_1} →
+  [inst : Field k] → [NumberField k] → NumberField.RingOfIntegers k → Finset (Ideal (NumberField.RingOfIntegers k)) :=
+fun {k} [Field k] [NumberField k] m => (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {m})).toFinset
+def ArithmeticRigidity.AssertionB.smallPrimes.{u_2} : (k : Type u_2) →
+  [inst : Field k] → [NumberField k] → ℕ → Finset (Ideal (NumberField.RingOfIntegers k)) :=
+fun k [Field k] [NumberField k] Z => primeSet ↑Z.factorial
+@sum_inv_resChar_le : ∀ {k : Type u_1} [inst : Field k] [inst_1 : NumberField k] (Z : ℕ),
+  ∑ P ∈ smallPrimes k Z, 1 / ↑(resChar P) ≤ ↑(Module.finrank ℚ k) * (1 + Real.log ↑Z)
+@sum_powersetCard_prod_le : ∀ {α : Type u_1} [DecidableEq α] (S : Finset α) (w : α → ℝ),
+  (∀ a ∈ S, 0 ≤ w a) →
+    ∀ (l : ℕ) {z : ℝ}, 0 < z → ∑ Q ∈ Finset.powersetCard l S, ∏ a ∈ Q, w a ≤ Real.exp (z * ∑ a ∈ S, w a) / z ^ l
+def ArithmeticRigidity.AssertionB.minorAt.{u_1, u_2, u_3} : {ι : Type u_1} →
+  [Fintype ι] →
+    {k : Type u_2} →
+      [inst : Field k] →
+        {ν : Type u_3} →
+          (ν → NumberField.RingOfIntegers k) →
+            (ι → ν → NumberField.RingOfIntegers k) → ι → ν → ν → (ι → ℤ) → NumberField.RingOfIntegers k :=
+fun {ι} [Fintype ι] {k} [Field k] {ν} A₀ A i a b x => affForm A₀ A x b * A i a - affForm A₀ A x a * A i b
+@exists_good_points : ∀ {k : Type u_1} [inst : Field k] [inst_1 : NumberField k] {ι : Type u_2} {ν : Type u_3}
+  [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] {A₀ : ν → NumberField.RingOfIntegers k}
+  {A : ι → ν → NumberField.RingOfIntegers k} {M : ι → ℕ} {T : ℝ},
+  0 < T →
+    (∀ (j : ι), T ≤ 2 * ↑(M j) + 1) →
+      ∀ {Z l : ℕ},
+        0 < Z →
+          ↑Z ^ l ≤ T →
+            ∀ {z : ℝ},
+              0 < z →
+                ∀ {i : ι} {a b : ν},
+                  A i a ≠ 0 →
+                    (A₀ b * A i a - A₀ a * A i b ≠ 0 ∨ ∃ j, A j b * A i a - A j a * A i b ≠ 0) →
+                      ∀ {N : ℕ},
+                        ((Algebra.norm ℤ) (A i a)).natAbs ≤ 2 ^ N →
+                          (∀ x ∈ AssertionB.intBox M,
+                              minorAt A₀ A i a b x ≠ 0 → ((Algebra.norm ℤ) (minorAt A₀ A i a b x)).natAbs ≤ 2 ^ N) →
+                            ∃ G ⊆ AssertionB.intBox M,
+                              ↑(AssertionB.intBox M \ G).card ≤
+                                  (1 / T + 2 * ↑N * (1 / ↑Z + 1 / T) +
+                                      ↑(Fintype.card ι) *
+                                        (2 * (Real.exp (z * (↑(Module.finrank ℚ k) * (1 + Real.log ↑Z))) / z ^ l))) *
+                                    ↑(AssertionB.intBox M).card ∧
+                                ∀ x ∈ G,
+                                  vecContent (affForm A₀ A x) ≠ ⊥ ∧
+                                    (∀ (P : Ideal (NumberField.RingOfIntegers k)),
+                                        P.IsPrime → P ≠ ⊥ → Hit A₀ A P x → P ∈ smallPrimes k Z) ∧
+                                      ∀ S ⊆ smallPrimes k Z,
+                                        (∀ P ∈ S, Hit A₀ A P x) → S.card ≤ Module.finrank ℚ k * (Fintype.card ι * l)
+@card_contents_le : ∀ {k : Type u_1} [inst : Field k] [inst_1 : NumberField k]
+  {I₀ : Ideal (NumberField.RingOfIntegers k)} {Z D E : ℕ} (𝒞 : Finset (Ideal (NumberField.RingOfIntegers k))),
+  (∀ I ∈ 𝒞, I ≠ ⊥ ∧ I ≤ I₀ ∧ Ideal.absNorm I ≤ 2 ^ E) →
+    (∀ I ∈ 𝒞, ∀ (P : Ideal (NumberField.RingOfIntegers k)), P.IsPrime → P ≠ ⊥ → I ≤ P * I₀ → P ∈ smallPrimes k Z) →
+      (∀ I ∈ 𝒞, ∀ S ⊆ smallPrimes k Z, (∀ P ∈ S, I ≤ P * I₀) → S.card ≤ D) →
+        𝒞.card ≤ (1 + (smallPrimes k Z).card * E) ^ D
+@isIntegral_div_of_vecContent : ∀ {k : Type u_1} [inst : Field k] [NumberField k] {ν : Type u_2}
+  {v w v' w' : ν → NumberField.RingOfIntegers k} {c c' : k},
+  c' ≠ 0 →
+    (∀ (a : ν), ↑(v a) = c * ↑(w a)) →
+      (∀ (a : ν), ↑(v' a) = c' * ↑(w' a)) →
+        vecContent v = vecContent v' → vecContent w = vecContent w' → vecContent w ≠ ⊥ → IsIntegral ℤ (c / c')
+@log_conjugate_bounds : ∀ {k : Type u_1} [inst : Field k] [inst_1 : NumberField k] {x : NumberField.RingOfIntegers k},
+  x ≠ 0 →
+    ∀ {V : ℝ},
+      0 ≤ V →
+        (∀ (σ : k →+* ℂ), ‖σ ↑x‖ ≤ Real.exp V) →
+          ∀ (σ : k →+* ℂ), -(↑(Module.finrank ℚ k) * V) ≤ Real.log ‖σ ↑x‖ ∧ Real.log ‖σ ↑x‖ ≤ ↑(Module.finrank ℚ k) * V
+@card_scalars_le : ∀ {k : Type u_1} [inst : Field k] [inst_1 : NumberField k] {ν : Type u_2}
+  [inst_2 : DecidableEq (Ideal (NumberField.RingOfIntegers k))] {V : ℝ},
+  0 ≤ V →
+    ∀ {𝒱 𝒲 : Finset (ν → NumberField.RingOfIntegers k)},
+      (∀ v ∈ 𝒱, vecContent v ≠ ⊥ ∧ ∀ (σ : k →+* ℂ) (a : ν), ‖σ ↑(v a)‖ ≤ Real.exp V) →
+        (∀ w ∈ 𝒲, ∀ (σ : k →+* ℂ) (a : ν), ‖σ ↑(w a)‖ ≤ Real.exp V) →
+          ∀ (Λ : Finset k),
+            (∀ c ∈ Λ, ∃ v ∈ 𝒱, ∃ w ∈ 𝒲, ∀ (a : ν), ↑(v a) = c * ↑(w a)) →
+              ↑Λ.card ≤
+                (4 * (↑(Module.finrank ℚ k) * V) + 2) ^ Module.finrank ℚ k * Real.exp (9 * ↑(Module.finrank ℚ k) ^ 2) *
+                  (↑(Finset.image vecContent 𝒱).card * ↑(Finset.image vecContent 𝒲).card)
+def ArithmeticRigidity.AssertionB.coeffVectors.{u_1, u_2, u_3} : {k : Type u_1} →
+  [inst : Field k] →
+    {ι : Type u_2} →
+      {ν : Type u_3} → (ν → NumberField.RingOfIntegers k) → (ι → ν → NumberField.RingOfIntegers k) → Set (ν → k) :=
+fun {k} [Field k] {ι} {ν} A₀ A => insert (fun a => ↑(A₀ a)) (Set.range fun j a => ↑(A j a))
+@exists_minor_of_rank : ∀ {k : Type u_1} [inst : Field k] {ι : Type u_2} {ν : Type u_3} [Fintype ι]
+  {A₀ : ν → NumberField.RingOfIntegers k} {A : ι → ν → NumberField.RingOfIntegers k},
+  2 ≤ Module.finrank k ↥(Submodule.span k (coeffVectors A₀ A)) →
+    ∃ i a b, A i a ≠ 0 ∧ (A₀ b * A i a - A₀ a * A i b ≠ 0 ∨ ∃ j, A j b * A i a - A j a * A i b ≠ 0)
+@exists_content_count_param : ∀ {k : Type u_1} [inst : Field k] [inst_1 : NumberField k] {ι : Type u_2} {ν : Type u_3}
+  [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] {A₀ : ν → NumberField.RingOfIntegers k}
+  {A : ι → ν → NumberField.RingOfIntegers k} {M : ι → ℕ} {u : ℝ},
+  100 ≤ u →
+    ↑(Module.finrank ℚ k) ≤ u →
+      ↑(Fintype.card ι) ≤ u →
+        (∀ (σ : k →+* ℂ) (a : ν), ‖σ ↑(A₀ a)‖ ≤ Real.exp (Real.exp u)) →
+          (∀ (σ : k →+* ℂ) (j : ι) (a : ν), ‖σ ↑(A j a)‖ ≤ Real.exp (Real.exp u)) →
+            (∀ (j : ι), Real.exp (u ^ 8) ≤ ↑(M j)) →
+              (∀ (j : ι), ↑(M j) ≤ Real.exp (2 * Real.exp u)) →
+                2 ≤ Module.finrank k ↥(Submodule.span k (coeffVectors A₀ A)) →
+                  ∃ G ⊆ AssertionB.intBox M,
+                    ↑(AssertionB.intBox M \ G).card ≤ Real.exp (-u / 2) * ↑(AssertionB.intBox M).card ∧
+                      (∀ x ∈ G, vecContent (affForm A₀ A x) ≠ ⊥) ∧
+                        ∀ (𝒞 : Finset (Ideal (NumberField.RingOfIntegers k))),
+                          (∀ I ∈ 𝒞, ∃ x ∈ G, vecContent (affForm A₀ A x) = I) → ↑𝒞.card ≤ Real.exp (4 * u ^ 8)
+@exists_content_count : ∀ {τ : ℝ},
+  0 < τ →
+    ∃ L₀,
+      ∀ L ≥ L₀,
+        ∀ (k : Type u_1) [inst : Field k] [inst_1 : NumberField k] (ι : Type u_2) [inst_2 : Fintype ι]
+          [inst_3 : DecidableEq ι] (ν : Type u_3) (A₀ : ν → NumberField.RingOfIntegers k)
+          (A : ι → ν → NumberField.RingOfIntegers k) (M : ι → ℕ),
+          ↑(Module.finrank ℚ k) ≤ 200 * Real.log L ^ 2 →
+            ↑(Fintype.card ι) ≤ L ^ (τ / 10) →
+              (∀ (σ : k →+* ℂ) (a : ν), ‖σ ↑(A₀ a)‖ ≤ Real.exp (Real.exp (L ^ (τ / 10)))) →
+                (∀ (σ : k →+* ℂ) (j : ι) (a : ν), ‖σ ↑(A j a)‖ ≤ Real.exp (Real.exp (L ^ (τ / 10)))) →
+                  (∀ (j : ι), Real.exp (L ^ τ) ≤ ↑(M j)) →
+                    (∀ (j : ι), ↑(M j) ≤ Real.exp (2 * L)) →
+                      2 ≤ Module.finrank k ↥(Submodule.span k (coeffVectors A₀ A)) →
+                        ∃ G ⊆ AssertionB.intBox M,
+                          ↑(AssertionB.intBox M \ G).card ≤ Real.exp (-L ^ (τ / 8) / 2) * ↑(AssertionB.intBox M).card ∧
+                            (∀ x ∈ G, affForm A₀ A x ≠ 0) ∧
+                              ∀ (𝒞 : Finset (Ideal (NumberField.RingOfIntegers k))),
+                                (∀ I ∈ 𝒞, ∃ x ∈ G, vecContent (affForm A₀ A x) = I) → ↑𝒞.card ≤ Real.exp (4 * L ^ τ)
+@exists_scalar_count : ∀ {τ : ℝ},
+  0 < τ →
+    ∃ L₀,
+      ∀ L ≥ L₀,
+        ∀ (k : Type u_1) [inst : Field k] [inst_1 : NumberField k] (ι κ : Type u_2) [inst_2 : Fintype ι]
+          [inst_3 : DecidableEq ι] [inst_4 : Fintype κ] [inst_5 : DecidableEq κ] (ν : Type u_3)
+          (A₀ : ν → NumberField.RingOfIntegers k) (A : ι → ν → NumberField.RingOfIntegers k) (M : ι → ℕ)
+          (B₀ : ν → NumberField.RingOfIntegers k) (B : κ → ν → NumberField.RingOfIntegers k) (N : κ → ℕ),
+          ↑(Module.finrank ℚ k) ≤ 200 * Real.log L ^ 2 →
+            ↑(Fintype.card ι) ≤ L ^ (τ / 10) →
+              ↑(Fintype.card κ) ≤ L ^ (τ / 10) →
+                (∀ (σ : k →+* ℂ) (a : ν), ‖σ ↑(A₀ a)‖ ≤ Real.exp (Real.exp (L ^ (τ / 10)))) →
+                  (∀ (σ : k →+* ℂ) (j : ι) (a : ν), ‖σ ↑(A j a)‖ ≤ Real.exp (Real.exp (L ^ (τ / 10)))) →
+                    (∀ (σ : k →+* ℂ) (a : ν), ‖σ ↑(B₀ a)‖ ≤ Real.exp (Real.exp (L ^ (τ / 10)))) →
+                      (∀ (σ : k →+* ℂ) (j : κ) (a : ν), ‖σ ↑(B j a)‖ ≤ Real.exp (Real.exp (L ^ (τ / 10)))) →
+                        (∀ (j : ι), ↑(M j) ≤ Real.exp (2 * L)) →
+                          (∀ (j : κ), ↑(N j) ≤ Real.exp (2 * L)) →
+                            ∀ G₁ ⊆ AssertionB.intBox M,
+                              ∀ G₂ ⊆ AssertionB.intBox N,
+                                (∀ x ∈ G₁, affForm A₀ A x ≠ 0) →
+                                  (∀ (𝒞 : Finset (Ideal (NumberField.RingOfIntegers k))),
+                                      (∀ I ∈ 𝒞, ∃ x ∈ G₁, vecContent (affForm A₀ A x) = I) →
+                                        ↑𝒞.card ≤ Real.exp (4 * L ^ τ)) →
+                                    (∀ (𝒞 : Finset (Ideal (NumberField.RingOfIntegers k))),
+                                        (∀ I ∈ 𝒞, ∃ y ∈ G₂, vecContent (affForm B₀ B y) = I) →
+                                          ↑𝒞.card ≤ Real.exp (4 * L ^ τ)) →
+                                      ∀ (Λ : Finset k),
+                                        (∀ c ∈ Λ,
+                                            ∃ x ∈ G₁,
+                                              ∃ y ∈ G₂, ∀ (a : ν), ↑(affForm A₀ A x a) = c * ↑(affForm B₀ B y a)) →
+                                          ↑Λ.card ≤ Real.exp (9 * L ^ τ)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

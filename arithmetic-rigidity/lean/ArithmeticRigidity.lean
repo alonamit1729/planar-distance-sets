@@ -1,4 +1,6 @@
 import ArithmeticRigidity.AssertionA
+import ArithmeticRigidity.AssertionB.AffineContent
+import ArithmeticRigidity.AssertionB.AffineScalars
 import ArithmeticRigidity.AssertionB.Box
 import ArithmeticRigidity.AssertionB.BoxCongruences
 import ArithmeticRigidity.AssertionB.BoxFromRotations
@@ -19,6 +21,7 @@ import ArithmeticRigidity.AssertionB.HeightCompression
 import ArithmeticRigidity.AssertionB.HeightCount
 import ArithmeticRigidity.AssertionB.IdealRadii
 import ArithmeticRigidity.AssertionB.IntegralBasis
+import ArithmeticRigidity.AssertionB.IntegralRoots
 import ArithmeticRigidity.AssertionB.LabelRelation
 import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.LatticePoints

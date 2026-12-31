@@ -92,6 +92,7 @@ standard_only isIntegral_div_of_denIdeal_eq
 standard_only denIdeal_ringEquiv_eq
 standard_only isIntegral_div_of_rotation
 standard_only ncard_boundedIntegers_exp_one_le
+standard_only card_le_of_integral_ratios
 standard_only card_rotations_of_denIdeal_le
 standard_only card_rotations_of_denIdeal_le_of_height
 standard_only two_mul_add_two_pow_mul_exp
@@ -632,6 +633,84 @@ standard_only log_two_mul_le
 standard_only doubling_of_half
 standard_only exists_compressed_of_statements
 
+-- Section 20.3: integral roots of an irreducible polynomial in two variables
+-- (`AssertionB/IntegralRoots.lean`).
+standard_only natDegree_det_le_card_mul
+standard_only card_common_zeros_le
+standard_only exists_local_branch
+standard_only exists_auxiliary_coeffs
+standard_only prod_pow_sub_le
+standard_only evalEval_boxPoly
+standard_only coeff_boxPoly
+standard_only boxPoly_ne_zero
+standard_only natDegree_boxPoly_lt
+standard_only natDegree_coeff_boxPoly_le
+standard_only sum_two_mul_fst
+standard_only card_class_le
+standard_only card_residue_pairs_le
+standard_only card_integral_points_le
+standard_only abs_eval_le_of_coeff_le
+standard_only abs_root_le
+standard_only abs_derivative_le
+standard_only exists_many_primes
+standard_only card_integral_roots_le_nat
+standard_only exists_card_integral_roots_le
+
+-- Section 21.1: the contents of the values of an affine form, and the scalars between two forms
+-- (`AssertionB/AffineContent.lean`, `AssertionB/AffineScalars.lean`).
+standard_only natCast_mem_iff
+standard_only intCast_mem_iff
+standard_only resChar_prime
+standard_only resChar_le_absNorm
+standard_only prod_absNorm_dvd
+standard_only two_pow_card_primes_le
+standard_only card_primes_above_le
+standard_only card_mul_width_le
+standard_only card_le_of_dvd_sub
+standard_only card_line_le
+standard_only card_le_of_line_congr
+standard_only mem_vecContent
+standard_only vecContent_le
+standard_only const_mem_formContent
+standard_only coeff_mem_formContent
+standard_only formContent_le
+standard_only affForm_mem
+standard_only vecContent_affForm_le
+standard_only affForm_sub
+standard_only dvd_or_mem_mul
+standard_only dvd_sub_of_hits
+standard_only exists_hit_variable
+standard_only mem_primeSet
+standard_only mem_smallPrimes
+standard_only card_le_finrank_mul_card_image
+standard_only card_smallPrimes_le
+standard_only sum_inv_resChar_le
+standard_only sum_powersetCard_prod_le
+standard_only card_le_of_line_le
+standard_only minorAt_sub
+standard_only minorAt_eq
+standard_only card_minorAt_zero_le
+standard_only card_hits_list_le
+standard_only card_hits_minor_le
+standard_only card_small_hits_le
+standard_only prod_mem_finset_pow
+standard_only card_contents_le
+standard_only exists_good_points
+standard_only scale_vecContent
+standard_only isIntegral_div_of_vecContent
+standard_only log_conjugate_bounds
+standard_only natAbs_norm_le
+standard_only card_scalars_le
+standard_only exists_minor_of_rank
+standard_only norm_affForm_le
+standard_only poly_le_exp
+standard_only exceptional_arith
+standard_only contents_arith
+standard_only exists_content_count_param
+standard_only eventually_content_param
+standard_only exists_content_count
+standard_only exists_scalar_count
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -784,6 +863,7 @@ standard_only corollaryE_full_of_BC
 #check @exists_integral_coordinate_of_height
 #check @isIntegral_div_of_denIdeal_eq
 #check @isIntegral_div_of_rotation
+#check @card_le_of_integral_ratios
 #check @card_rotations_of_denIdeal_le
 #check @card_rotations_of_denIdeal_le_of_height
 #print SmallPlace
@@ -1030,6 +1110,60 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_compressed_of_statements
+#check @card_common_zeros_le
+#check @exists_local_branch
+#check @exists_auxiliary_coeffs
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @card_class_le
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @card_integral_points_le
+#check @exists_many_primes
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @card_integral_roots_le_nat
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_card_integral_roots_le
+#print resChar
+#print affForm
+#print vecContent
+#print formContent
+#print Hit
+#check @two_pow_card_primes_le
+#check @card_primes_above_le
+#check @card_le_of_line_congr
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_hit_variable
+#print primeSet
+#print smallPrimes
+#check @sum_inv_resChar_le
+#check @sum_powersetCard_prod_le
+#print minorAt
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_good_points
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @card_contents_le
+#check @isIntegral_div_of_vecContent
+#check @log_conjugate_bounds
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @card_scalars_le
+#print coeffVectors
+#check @exists_minor_of_rank
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_content_count_param
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_content_count
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_scalar_count
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
