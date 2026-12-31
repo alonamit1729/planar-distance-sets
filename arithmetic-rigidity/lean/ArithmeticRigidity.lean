@@ -1,6 +1,7 @@
 import ArithmeticRigidity.AssertionA
 import ArithmeticRigidity.AssertionB.AffineContent
 import ArithmeticRigidity.AssertionB.AffineScalars
+import ArithmeticRigidity.AssertionB.AgreementCount
 import ArithmeticRigidity.AssertionB.BadSegments
 import ArithmeticRigidity.AssertionB.BallTree
 import ArithmeticRigidity.AssertionB.Box

@@ -119,9 +119,10 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   (`SmallCharacteristics`) and the lists of levels of Section 18.1 (`ListsOfLevels`).
   `BallTree.lean` and `LevelLists.lean` prove Section 18.1, the third, from estimate (2.6) of Section
   2.3 (`MarkedParts`), and `PointLineBound.lean` and `MarkedParts.lean` prove (2.6) from the
-  point-line theorem of Section 2.1 and the bound (2.1), both from the second dependency. So what is
-  missing of Assertion B is the theorem of Sanders, Propositions 16.1 and 17.1 (Sections 9 to 17), the
-  2 elimination estimates, and Sections 23 to 25. Report:
+  point-line theorem of Section 2.1 and the bound (2.1), both from the second dependency.
+  `AgreementCount.lean` proves Section 17.5, and with it the second statement, from Proposition 17.1
+  (`SmallResidueClasses`). So what is missing of Assertion B is the theorem of Sanders, Propositions
+  16.1 and 17.1 (Sections 9 to 17.4), the 2 elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -800,6 +801,18 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     from Propositions 16.1 and 17.1 alone) and `exists_compressed_of_characteristics` (Proposition 21.1
     with Section 21.5 from the theorem of Sanders, Propositions 16.1 and 17.1 and the 2 elimination
     estimates).
+  - `AgreementCount.lean`: Section 17.5, counting agreements. `SmallResidueClasses` (**Proposition
+    17.1** with `S = L`, `H = L^{0.005}`, in a weaker form with one coordinate per place: the good
+    places, the normalizations `z ↦ (z − z₀)/a`, at most `b₀` outliers per retained point, and the
+    class bound `nL^D/q` (17.1); a statement, not proved), `sum_powersetCard_prod_le_pow`,
+    `sum_choose_card_eq`, `card_filter_mul_choose_le`, `sum_inv_le_one_add_log` (sums over
+    `b`-subsets, double counting, Markov's inequality for a binomial moment, the harmonic sum),
+    `agreements`, `card_agree_on_le`, `sum_choose_agreements_le` (**(17.6)** from (17.1)),
+    `orderVector_sub_eq_of_integral`, `smallCharacteristics_of_residueClasses` (**Section 17.5**:
+    `SmallCharacteristics` from Proposition 17.1), and `orderPatterns_of_residueClasses`,
+    `smallDifferenceSets_of_residueClasses` (**Proposition 18.1** from Propositions 16.1 and 17.1) and
+    `exists_compressed_of_residueClasses` (Proposition 21.1 with Section 21.5 from the theorem of
+    Sanders, Propositions 16.1 and 17.1 and the 2 elimination estimates).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

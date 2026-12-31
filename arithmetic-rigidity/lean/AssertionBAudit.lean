@@ -1134,6 +1134,21 @@ standard_only orderPatterns_of_characteristics
 standard_only smallDifferenceSets_of_characteristics
 standard_only exists_compressed_of_characteristics
 
+-- Section 17.5, counting agreements: the form of Section 17 that Section 18.2 uses
+-- (`SmallCharacteristics`), from Proposition 17.1 (`SmallResidueClasses`, a statement)
+standard_only sum_powersetCard_prod_le_pow
+standard_only sum_choose_card_eq
+standard_only card_filter_mul_choose_le
+standard_only sum_inv_le_one_add_log
+standard_only orderVector_sub_eq_of_integral
+standard_only card_agree_on_le
+standard_only sum_choose_agreements_le
+standard_only eventually_agreements_arith
+standard_only smallCharacteristics_of_residueClasses
+standard_only orderPatterns_of_residueClasses
+standard_only smallDifferenceSets_of_residueClasses
+standard_only exists_compressed_of_residueClasses
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1713,6 +1728,14 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_compressed_of_characteristics
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print SmallResidueClasses
+#check @smallCharacteristics_of_residueClasses
+#check @smallDifferenceSets_of_residueClasses
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_compressed_of_residueClasses
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

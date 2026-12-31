@@ -282,7 +282,8 @@ orders of `y − x` at the listed places equal fixed values, those of the normal
 `O(L^{γ/3})` places: "On all remaining pairs both normalized difference orders are zero at each
 good prime except in at most `S^{γ/3} + 2b₀` positions, including the outliers", and at most
 `S^{3η}` primes of the list, `η < ϵ/4`, are not good. Here with a constant `C` in the bound
-`D(P) ≤ Cn/√L`, and for degrees `d ≤ 100W²`. It is not proved in this library. -/
+`D(P) ≤ Cn/√L`, and for degrees `d ≤ 100W²`. It is proved in
+`AgreementCount.lean` from Proposition 17.1 (`SmallResidueClasses`), a statement. -/
 def SmallCharacteristics : Prop :=
   ∀ C γ A : ℝ, 0 < γ → γ < 1 → 1 < A → ∃ (c β : ℝ) (n₀ : ℕ), 0 < β ∧
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K), n₀ ≤ #P → ConjStable K →
@@ -306,7 +307,7 @@ For each finite place there is a list of `L^{O_A(1)}` orders, and for each embed
 lists simultaneously. At the embeddings the test concerns `log |σ(z − z′)|`." Here an interval of
 length one is replaced by the at most 2 integer parts of its points, and `O_A(n²L^{−1/4}W)` is
 read as `δn²` for each `δ > 0` and large `n`; with a constant `C` in the bound `D(P) ≤ Cn/√L`. It
-is not proved in this library. -/
+is proved in `MarkedParts.lean` (`listsOfLevels`). -/
 def ListsOfLevels : Prop :=
   ∀ C A δ : ℝ, 1 < A → 0 < δ → ∃ (B : ℝ) (n₀ : ℕ),
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K), n₀ ≤ #P → ConjStable K →
