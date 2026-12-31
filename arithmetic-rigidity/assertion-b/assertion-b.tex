@@ -114,9 +114,10 @@ hypotheses, estimate (5.3), from a theorem of Sanders, and Proposition~21.1 with
 the end product of Sections 9 to~21, from that theorem, from Proposition~18.1 and from the
 height assertion of Section~21.2. The height assertion is proved in full, Sections 19.2
 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as
-hypotheses. Proposition~18.1 is proved from all of Section~18, Sections 17.2 to~17.5 and the
-estimate (2.6) of Section~2.3 for marked parts, from 2 statements, which are stated as
-hypotheses: Proposition~16.1 and the output of Section~17.1. The estimate (2.6)
+hypotheses. Proposition~18.1 is proved from all of Section~18, Sections 17.2 to~17.5, the
+second half of Section~17.1 and the estimate (2.6) of Section~2.3 for marked parts, from 3
+statements, which are stated as hypotheses: Proposition~16.1, the joint test (12.1) of
+Proposition~12.1 and the good places of Section~17.1. The estimate (2.6)
 is proved from the
 point-line theorem of Section~2.1 and the bound (2.1) of Guth and Katz, both proved in ChatGPT's
 formal proof of Assertion~A. The last sections describe these proofs, state what a formal
@@ -205,13 +206,14 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~37). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~38). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
 result of Sections 19 to~21.3. The first is proved from all of Section~18, Sections 17.2
-to~17.5 and the estimate (2.6) of Section~2.3 for marked parts (items 30 to~37), from 2
-statements: Proposition~16.1 and the output of Section~17.1. The estimate (2.6)
+to~17.5, the second half of Section~17.1 and the estimate (2.6) of Section~2.3 for marked
+parts (items 30 to~38), from 3 statements: Proposition~16.1, the joint test (12.1) of
+Proposition~12.1 and the good places of Section~17.1. The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -221,13 +223,13 @@ estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau
 Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.1 and~20.2,
 from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
-So a formal proof of Assertion~B still needs Proposition~16.1, Section~17.1, the
-2 elimination estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
+So a formal proof of Assertion~B still needs Proposition~16.1, the joint test (12.1), the good
+places of Section~17.1, the 2 elimination estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 37
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 38
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1002,10 +1004,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Thirty-seven passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Thirty-eight passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~37 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~38 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1062,6 +1064,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 35 & 17.4 & Proposition~17.1, with both coordinates at each place, from what Sections 17.1 to~17.3 give Section~17.4: the removal of heavy classes, the 2 cases of the section with their single matches, and the contradiction with the rectangle bound & \lfile{ResidueClasses.lean} \lfile{ComparisonCounts.lean} \lfile{JointClasses.lean} \lfile{GreedyRemoval.lean} \lfile{HeavyClasses.lean}\\
 36 & 13, 17.3 & The first assertion of Proposition~17.1, and so what Sections 17.1 to~17.3 give Section~17.4, from the outputs of Sections 17.1 and~17.2: estimate (13.1) in the middle range, the sampling of primes, the records, the 2 cases and the contradiction with the rectangle bound & \lfile{MiddleRange.lean} \lfile{SampledPrimes.lean} \lfile{OutlierCounts.lean}\\
 37 & 13, 17.2 & The output of Section~17.2, the estimate (17.3), from (13.1) in the middle range: the cosets of the valuation rings, the residues of translations, the cover of the comparisons by sublists, the 2 cases of the section and the choice of the list length & \lfile{CosetClasses.lean} \lfile{PrescribedLists.lean}\\
+38 & 12, 17.1 & The sets $V_J$ of Section~17.1, estimate (17.2), from the joint test (12.1) and the good places: the colouring of residues, the separated partners, the heavy joint classes and the count & \lfile{SeparatedPairs.lean} \lfile{ListClasses.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -3297,8 +3300,8 @@ to~21.3 prove, and from (5.3). This derivation is a theorem in Lean. The 2 state
 definitions in the file. The first is proved in item~30 from the statement
 \texttt{OrderPatterns}, and that statement in item~31 from Propositions 16.1 and~17.1 and the
 lists of Section~18.1, which item~32 proves from the estimate (2.6), a theorem by item~33;
-items 34 to~37 prove Proposition~17.1, in the form that item~31 uses, from the output of
-Section~17.1; the
+items 34 to~38 prove Proposition~17.1, in the form that item~31 uses, from the joint test
+(12.1) and the good places of Section~17.1; the
 second is proved in
 item~29 from the elimination estimates (19.1)
 and (19.2):
@@ -3988,7 +3991,8 @@ large $n$.''\end{sloppypar}
 \emph{What is proved.}
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
 \item \emph{Three statements}, in the forms that Section~18.2 uses; the first is not proved in
-the project, items 34 to~37 prove the second from the output of Section~17.1, and items 32
+the project, items 34 to~38 prove the second from the joint test (12.1) and the good places of
+Section~17.1, and items 32
 and~33 prove the third. Each is stated for the sets of Proposition~18.1, with $D(P)\le C\,n/\sqrt L$ for a constant
 $C$ (and, in Proposition~16.1, its own bound $d\le L^{\theta/10}$ on the degree), and each
 follows from the statement in \cite{P}. A place is a nonzero prime $\mathfrak p$ of
@@ -4462,7 +4466,8 @@ rectangle bound is Cauchy--Schwarz on distances.\end{sloppypar}
 
 \emph{What is proved.}
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
-\item \texttt{GoodStart}: \emph{the output of Section~17.1}, a statement. At most $L^{3\eta}$
+\item \texttt{GoodStart}: \emph{the output of Section~17.1}, a statement, which item~38 proves
+from the joint test (12.1) and the good places. At most $L^{3\eta}$
 places of the list are set aside, and at each of the others, the good places, each coordinate
 is normalized so that at most $2nL^{-\eta}$ points are outliers and each first residue class of
 an integral coordinate has at most $nL^{-\eta}$ points. For each list $J$ of at most $b$ good
@@ -4602,7 +4607,75 @@ theorem smallDifferenceSets_of_goodStart (h16 : LargeCharacteristics)
 }
 \end{itemize}
 Section~17.2 is not among the 12 steps of Section~\ref{sec:open}. What is left of
-Proposition~18.1 is Proposition~16.1 and Section~17.1, that is Sections 9 to~17.1.
+Proposition~18.1 after this item is Proposition~16.1 and Section~17.1, that is Sections 9
+to~17.1, and item~38 proves the second half of Section~17.1 from the joint test (12.1).
+
+\item \begin{sloppypar}\emph{Section~17.1, the sets $V_J$: estimate (17.2) from the joint test
+(12.1) and the good places.} This item proves the statement \texttt{GoodStart} of item~36 from 2
+statements, in \lfile{SeparatedPairs.lean} and \lfile{ListClasses.lean}. The manuscript: ``Fix a
+list $J$ of a bounded number of good primes. Let $P_J$ be the points integral in both
+coordinates throughout $J$. For a prescribed choice of one coordinate per prime, at most
+$nS^{-1/2000}$ points in $P_J$ belong to joint classes on $P_J$ of mass $>S^{C_*}/q_J$, with
+$C_*=C_0(1)+10$ [\dots] Color each residue in each coordinate independently with two colors.
+[\dots] Applying (12.1) to this single rectangle gives a subset of half this first side of mass
+at most $S^{C_0(1)-C_*}$, impossible. Define $V_J\subseteq P_J$ by requiring this upper bound on
+class masses for all sublists $I\subseteq J$ and all choices of their coordinates [\dots] Thus
+$|P\setminus V_J|\ll_{|J|}n(S^{-\eta}+S^{-1/2000})$ (17.2).'' As in items 35 to~37,
+$S=L$.\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{JointTest}: \emph{the joint test (12.1) of Proposition~12.1}, a statement, not
+proved in the project. It is setting~1 of Section~11.1 at $S=L$, $H=L^{1/200}$: a list $J$ of at
+most $m$ places above distinct primes $p\le L^B$ with $f\log p\le\sqrt H$, at most $L^C$
+disjoint rectangles $A_\rho\times B_\rho\subseteq P^2$ with at least $L^{-1/500}n^2$ pairs in
+all, and in each rectangle, at each place of $J$ and in each coordinate, an affine change that
+makes both sides integral and all cross-differences units. Then for each choice of one
+coordinate per place some rectangle has at least $L^{-C-3}n^2$ pairs and a subset $A'$ of at
+least half its first side in which each joint class over $J$ has at most $nL^{C_0(C)}/q_J$
+points, with $C_0(C)$ independent of $B$ and $m$. This is weaker than (12.1), which gives one
+rectangle and one subset for all sublists and all choices of coordinates. The rectangle bound
+of Section~11.1 holds at $S=L$ by Cauchy--Schwarz, as the manuscript notes.
+\item \texttt{GoodPlaces}: \emph{the first half of the output of Section~17.1}, a statement: the
+part of \texttt{GoodStart} without (17.2). At most $L^{3\eta}$ places are set aside, and at each
+good place the 2 coordinates are normalized so that at most $2nL^{-\eta}$ points are outliers
+and each first residue class of an integral coordinate has at most $nL^{-\eta}$ points.
+\item \emph{The colouring of residues}: if each coordinate $t$ of a list $T$ labels the points,
+and 2 points are separated when their labels differ in every coordinate, then for sets $X$, $Y$
+some colouring of the labels in 2 colours gives a rectangle $A\times B$, $A\subseteq X$,
+$B\subseteq Y$, of separated pairs, with at least $4^{-|T|}$ times the separated pairs of
+$X\times Y$ (``Each separated pair survives with probability $2^{-4|J|}$''). The proof counts
+colourings in place of a random choice.
+\item \emph{Separated partners}: with at most $2\alpha n$ outliers and first residue classes of
+at most $\alpha n$ points at each place of $J$, each point of $P_J$ has at least
+$n-4|J|\alpha n$ partners in $P_J$ separated from it in both coordinates at every place of $J$.
+The manuscript counts $2|J|\alpha n$ failing partners; with 2 coordinates per place this is
+$4|J|\alpha n$, still at most $n/2$.
+\item \emph{Heavy joint classes}: for $I\subseteq J$ and one coordinate per place of $I$, at most
+$nL^{-1/2000}$ points of $P_I$ lie in joint classes over $I$, measured on $P_I$, of more than
+$\theta=nL^{C_*}/q_I$ points, with $C_*=C_0(1)+10$. Otherwise the colouring gives a rectangle of
+separated points of $P_I$ with at least $L^{-1/500}n^2$ pairs whose first side consists of such
+points. With the normalization of the good places it satisfies the hypotheses of
+\texttt{JointTest} with $C=1$, and the subset $A'$ meets at most $n/\theta$ classes, each with at
+most $nL^{C_0(1)}/q_I$ points of $A'$. So $|A'|\le nL^{-10}$, too few.
+\item \emph{(17.2)}: a point outside $V_J$ is an outlier at some place of $J$, or lies in a heavy
+joint class over some $I\subseteq J$ for some choice of coordinates. So
+$|P\setminus V_J|\le 2|J|nL^{-\eta}+4^{|J|}nL^{-1/2000}\le(2b+4^b)\,n(L^{-\eta}+L^{-1/2000})$
+for $|J|\le b$. This is \texttt{GoodStart}, and with item~37 Propositions 17.1 and~18.1 follow:
+{\small
+\begin{verbatim}
+theorem goodStart_of_goodPlaces (hJT : JointTest)
+    (hGP : GoodPlaces) : GoodStart
+theorem residueClasses_of_goodPlaces (hJT : JointTest)
+    (hGP : GoodPlaces) : ResidueClasses
+theorem smallDifferenceSets_of_goodPlaces (h16 : LargeCharacteristics)
+    (hJT : JointTest) (hGP : GoodPlaces) : SmallDifferenceSets
+\end{verbatim}
+}
+\end{itemize}
+Section~17.1 is not among the 12 steps of Section~\ref{sec:open}. What is left of
+Proposition~18.1 is Proposition~16.1, the joint test (12.1) and the good places of
+Section~17.1, which Section~17.1 derives from (12.1) and (13.1).
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -4616,12 +4689,15 @@ Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders 
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
 Sections 19 to~21.3 prove. The second statement is proved (items 25 to~29) from the 2
 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as hypotheses; what is
-left of it is these 2 estimates themselves. The first statement is proved (items 30 to~37)
-from 2 statements: Proposition~16.1 and \texttt{GoodStart}, the output of Section~17.1. Its
-proof also uses Sections 17.2 to~17.5, which items 37, 36, 35 and~34 prove, the estimate (13.1)
+left of it is these 2 estimates themselves. The first statement is proved (items 30 to~38)
+from 3 statements: Proposition~16.1, the joint test (12.1) of Proposition~12.1 and
+\texttt{GoodPlaces}, the first half of the output of Section~17.1. Its proof also uses the
+second half of Section~17.1 and Sections 17.2 to~17.5, which items 38, 37, 36, 35 and~34 prove,
+the estimate (13.1)
 in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3, which item~33
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A. What
-is left of it is these 2 statements, that is Sections 9 to~17.1.
+is left of it is these 3 statements, that is Sections 9 to~16 and the first half of
+Section~17.1.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -4685,20 +4761,21 @@ and Lemma~20.1 (item~28). The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
-proposition: Proposition~16.1, Section~17.1 and the 2 elimination
-estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~37), and Sections 23 to~25, which produce
+proposition: Proposition~16.1, the joint test (12.1), the good places of Section~17.1 and the 2
+elimination estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~38), and
+Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 37 passages of
+assistant. So far a proof assistant has checked the 38 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
-Section~21.2 from both), Sections 17.2 to~17.5 and~18 (Proposition~18.1 from
-Proposition~16.1 and Section~17.1), and the estimates (2.6), (2.7), (2.10), (5.3), (13.1)
-and (17.3). Three readings by sessions of Claude agree, and a fourth of the
+Section~21.2 from both), the second half of Section~17.1, Sections 17.2 to~17.5 and~18
+(Proposition~18.1 from Proposition~16.1, the joint test (12.1) and the good places of
+Section~17.1), and the estimates (2.6), (2.7), (2.10), (5.3), (13.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would
