@@ -59,8 +59,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   the cost of the comparisons in the exceptional cases, and `LabelRelation.lean` the rest of that
   section as far as Assertion B uses it: the relation (22.12) is large, and `dim_E W₀ = 1`.
   `LatticePoints.lean` and `IdealRadii.lean` prove the first 2 paragraphs of Section 22.7: the
-  fractional ideal, the radii and the volume estimate. Its last paragraph, which builds the box,
-  is not formalized yet. The other estimates are not formalized. Report:
+  fractional ideal, the radii and the volume estimate. `BoxPoints.lean` proves its last paragraph,
+  the points of the box. The theorems for Sections 22.2 to 22.7 each have hypotheses of their own;
+  their assembly into Proposition 22.1 is not formalized, and neither are the other estimates. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -462,8 +463,27 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `∏_σ T_σ ≤ n e^{R⁷} √|disc E| N𝔞`, the product over the embeddings; the manuscript has a
     further factor `exp(O(d log 2d))`), `apply_le_mul_lineRadius` (if `z • w∗` is the class of
     a vector with conjugates at most `s M_i`, then `|z|_w ≤ s T_w`). The radii are suprema, so
-    that `𝒦` is compact and convex is not used. Not formalized yet: the last paragraph of
-    Section 22.7 (the points of the box, its parameters at most `R²⁰`, the choice of `q`).
+    that `𝒦` is compact and convex is not used.
+  - `BoxPoints.lean`: Section 22.7, last paragraph. `finrank_longSpan_eq_one`, `exp_add_four_le`,
+    `exists_box_point` (**one pair of the relation**: for `(p, q)` in the relation of (22.12),
+    a long index `i₀` with `w∗ ≠ 0`, rotations of `𝒰` of height at most `R²` and
+    `4 [E:ℚ] + 3 ≤ R`, there is `z : E` with `p − q = z • α e_{i₀}`, with
+    `|z|_w ≤ e^{2R³} T_w` at every place `w`, and with `m z ∈ 𝔞` for an integer
+    `1 ≤ m ≤ e^{R³}`); `discr_exponent_le`, `log_abs_discr_adjoin_le` (**the discriminant bound
+    of Section 22.3**: `log|disc ℚ(S)| ≤ 2d(d − 1) + 2d · 2(d − 1)R²` for a set `S` of elements
+    of height at most `R²`, with `d = [ℚ(S):ℚ]`), `log_abs_discr_adjoin_le_pow` (at most `R¹⁰`
+    when `8d ≤ R`); `box_exponent_le`, `prod_exp_mul_radii_le` (from the volume estimate and
+    `log|disc E| ≤ R¹⁰`: `∏_σ e^{2R³} T_σ ≤ n e^{R²⁰} N`); `box_of_relation_param` and
+    `box_of_relation_explicit` (**the box**: a nonzero fractional ideal `𝔞` and radii
+    `ρ_w > 0` with `log|disc E| ≤ R²⁰` and `∏_σ ρ_σ ≤ n e^{R²⁰} N𝔞`, such that every pair of
+    the relation has `p − q = z • γ` with `z : E`, `|σ z| ≤ ρ_σ` for every embedding and
+    `m z ∈ 𝔞` for an integer `1 ≤ m ≤ e^{R²⁰}`; the first takes the discriminant bound and the
+    volume estimate as hypotheses, the second is in the setting of (22.5), with `E = ℚ(S)` and
+    `γ = β i₀ ≠ 0`); `card_eq_sum_card_rows`, `exists_row_card_ge`, `exists_row_card_ge_mul`
+    (**the choice of `q`**: a relation `𝓔 ⊆ P²` has a point `q` with at least `|𝓔|/|P|` first
+    partners, and with at least `b |P|` of them if `b |P|² ≤ |𝓔|`). These theorems are not yet
+    joined with `rel_relLabels_large` in one statement; that is the assembly of
+    Proposition 22.1.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the
