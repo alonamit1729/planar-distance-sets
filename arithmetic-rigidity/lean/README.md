@@ -52,8 +52,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `LatticeCount.lean`, `Cramer.lean` and `LongIndices.lean` prove Section 22.3, `Lifting.lean`
   proves Section 22.4, `ProjectionFibers.lean`, `ClearedProjection.lean`, `DenominatorSum.lean`
   and `NonzeroProjection.lean` prove the first of the 2 counts of Section 22.5 for one pair of
-  offsets, and `ValuationBasis.lean`, `BoxCongruences.lean` and `ZeroProjection.lean` prove
-  estimate (22.11) of the second count. The other estimates are not formalized. Report:
+  offsets, and `ValuationBasis.lean`, `BoxCongruences.lean`, `ZeroProjection.lean` and
+  `ZeroProjectionSum.lean` prove the second count for one pair of offsets. The other estimates
+  are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -337,9 +338,28 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     have the same exponent in `Q` as in `intDen u`,
     `#(sourcesProj … u 0) · Q² ≤ 8^r ∏_i (2M_i + 1)`);
     `exists_modulus_card_sourcesProj_zero_le_primePart` (the same for `Q = ∏_{p ∤ m} p^{j_p}`).
-    Properness of the progression is not used; for a proper one `∏_i (2M_i + 1) = |B|`. Not
-    formalized: the combination with (22.4) to the powers 3/4 and 1/4 and the sum over the
-    rotations, which complete the second count.
+    Properness of the progression is not used; for a proper one `∏_i (2M_i + 1) = |B|`.
+  - `ZeroProjectionSum.lean`: Section 22.5, second count, the sum over the rotations.
+    `le_mul_rpow_mul_rpow` (`x q² ≤ A` and `x ≤ A ε` give `x ≤ A q^{−3/2} ε^{1/4}`: (22.11) to
+    the power 3/4 and (22.9) at `z = 0` to the power 1/4); `exp_neg_height_div_le`
+    (`e^{−h/c} ≤ e^{−F₀/(2c)} N(den_E u)^{−1/(2c)}` for `h(u) ≥ F₀`); `PlaceAbove`,
+    `denIdeal_eq_inf_three` (the denominator ideal is the intersection of its parts at the
+    primes above `p ≤ X`, above `p > X` with `p ∣ m`, above `p > X` with `p ∤ m`),
+    `primePart_mem_placeDen`, `natCast_pow_mem_placeDen`;
+    `sum_normWeight_le_exp_one_of_pow_mem` (the primes that divide `m`: ideals that all contain
+    one power of an integer `b ≤ e^{R¹⁰ + R³}` with prime factors above `X = R^J` have
+    `∑ N^{−θ} ≤ e` for `θ ≥ 1/(112 d)`, by the product (22.10));
+    `card_divisors_le_two_pow`, `card_ideals_natCast_mem_pow_le` (the other primes: if the
+    prime factors of `Q` are above `X ≥ 2^{8[E:ℚ]}`, a set `S` of ideals that contain `Q` has
+    `#S⁸ ≤ Q`), `sum_Icc_rpow_le` (`∑_{Q ≤ N} Q^{−11/8} ≤ 4`),
+    `sum_rpow_le_four_of_natCast_mem`; `sum_rotations_roughPart_weight_le`
+    (`∑_u Q(u)^{−3/2} N(den_E u)^{−θ} ≤ (2R² + 2)^{[E:ℚ]} e^{9[E:ℚ]²} · 4e · #T` over the listed
+    rotations of height at most `R²`, `Q(u)` the part of `intDen u` at the primes `p > X` that
+    do not divide `m`); `exists_long_index_of_finrank_pos`; `sum_card_sourcesProj_zero_le`
+    (**the second count for one pair of offsets**: at most
+    `8^r ∏_i (2M_i + 1) · exp(9r/2 − F₀/(112d)) · (2R² + 2)^{[E:ℚ]} e^{9[E:ℚ]²} · 4e · #T`
+    pairs of a listed rotation with `F₀ ≤ h(u) ≤ R²` and a displacement of class 0) and
+    `card_pairs_zero_le`. Not formalized: the sums over the pairs of offsets.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

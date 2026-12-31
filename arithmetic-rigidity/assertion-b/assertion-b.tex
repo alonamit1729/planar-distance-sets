@@ -71,9 +71,9 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, on the
 theorem of Guth and Katz on rich motions, which another Lean project proves, Sections 22.3
-and~22.4, the first of the 2 counts of Section~22.5 for one pair of offsets, and the main
-estimate (22.11) of the second. The last sections describe them, state what a formal proof
-still has to supply, and list what remains to be done.
+and~22.4, and the 2 counts of Section~22.5 for one pair of offsets. The last sections
+describe them, state what a formal proof still has to supply, and list what remains to be
+done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -197,11 +197,19 @@ integral. Then the displacements of this class for $u$ number at most
 \]
 where $Q$ is the part of $q(u)$ prime to one integer $m\le e^{R^{10}+R^3}$ that does not
 depend on $u$, and the product, over the widths $M_i$ of the progression, is $|B|$ when
-the progression is proper.
+the progression is proper. The fifteenth completes the second count for one pair of
+offsets. It takes (22.11) to the power $\frac34$ and (22.9) to the power $\frac14$, and
+sums over the rotations: the pairs of a rotation of height between $F_0$ and $R^2$ from
+the list of (22.3) and a displacement of the class $z=0$ number at most
+\[
+   8^r\,\prod_i(2M_i+1)\cdot\exp\Bigl(\frac{9\,r}2-\frac{F_0}{112\,d}\Bigr)\,
+   (2R^2+2)^m\,e^{9m^2+1}\cdot4\,\ell ,
+\]
+which is again $|B|\,e^{-R^{0.2-o(1)}}$ in the ranges of the manuscript.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 14
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 15
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -967,13 +975,13 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Fourteen passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Fifteen passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 11 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 12 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
 Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
-count of Section~22.5 for one pair of offsets, and the fourteenth is estimate (22.11) of
-its second count. The thirteenth also contains the one count
+count of Section~22.5 for one pair of offsets, and the fourteenth and the fifteenth are
+its second count for one pair of offsets. The thirteenth also contains the one count
 of Section~22.2 that item~5 leaves out. Their proofs use
 additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
@@ -1558,8 +1566,8 @@ One integer $D$ serves in both consequences, as the manuscript indicates with th
 $\log D\le d\,r\,(r+2R^5+R^8)\le R^{10}$; the 2 conditions $2rd\le R$ and $8d\le R$ are
 those of items 9 and~10. With this item every statement of Section~22.3 has a formal proof,
 apart from the remark that $\mathcal K$ is compact and convex. The section is used in
-Section~22.5, whose first count is items 12 and~13 and whose second count begins in
-item~14, and in Section~22.7, which is not formalized.
+Section~22.5, whose first count is items 12 and~13 and whose second count is items 14
+and~15, and in Section~22.7, which is not formalized.
 \item \emph{Section~22.5, first count: the fibers of the projection, estimate (22.9), and
 the coordinate that carries the denominator.} The files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ProjectionFibers.lean}{ProjectionFibers.lean}
@@ -1858,7 +1866,7 @@ for one pair of offsets and large $R$.
 
 Not formalized of the first count: its sum over the pairs of offsets. That complex
 conjugation restricts to an automorphism $\tau$ of $E$ is used as a hypothesis here. The
-second count, for $z=0$ and $\dim_EW_0\ge2$, begins in item~14.
+second count, for $z=0$ and $\dim_EW_0\ge2$, is items 14 and~15.
 \item \emph{Section~22.5, second count: estimate (22.11) for one rotation.} The files
 are, in the order of the proof,
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ValuationBasis.lean}{ValuationBasis.lean},
@@ -2009,16 +2017,153 @@ equals $|B|$ when the progression is proper, which the theorem does not assume, 
 it is at most $n\,e^{R^{0.01}}$ by (22.1). The integer $Q$ may be any part of the product
 of (22.11); the sum over the rotations needs the part at the primes $p>R^J$.
 
-Not formalized of Section~22.5 after this item: the rest of the second count, which
-combines (22.11) with (22.4) to the powers $\frac34$ and $\frac14$ and sums over the
-rotations; and the sums over the pairs of offsets, for both counts and for the count for
-one rotation (item~8).
+The rest of the second count, which combines (22.11) with (22.4) to the powers
+$\frac34$ and $\frac14$ and sums over the rotations, is item~15.
+\item \emph{Section~22.5, second count: the sum over the rotations}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ZeroProjectionSum.lean}{ZeroProjectionSum.lean}.
+The second count of Section~22.5 ends: ``Take the bounds (22.11) and (22.4) on $U$ to
+powers $3/4$, $1/4$ respectively and multiply. Keep a factor $e^{-c_1F_0/(8d)}$. For primes
+above $p\mid m_0D_0$ outside $p\le R^J$, use (22.10) with the remaining
+$e^{-c_1h(u)/(8d)}$ since at most $R^{12}$ primes are prescribed. At $p\le R^J$ use the
+list in (22.3). On all other primes the number of denominator choices with $j_p=j$ is at
+most $(1+dj)^d$, and
+\[
+   \prod_{p>R^J}\Bigl(1+\sum_{j\ge1}(1+dj)^d\,p^{-3j/2}\Bigr)=O(1),
+\]
+since $(1+dj)^d\le(1+d)^{dj}\le p^{j/8}$ for large $R$. The same fixed-ideal estimate
+finishes this count.''
+
+The notation is that of items 13 and~14: $d=[K:\Q]$, $d_E=[E:\Q]$, $X=R^J$ with
+$J=(d+2)^{10}\lceil\log R\rceil$, $m\le e^{R^{10}+R^3}$ is the integer of item~14, and $q(u)$
+is the least positive integer $q$ with $q\,u$ integral. Let $Q(u)$ be the part of $q(u)$ at
+the primes $p>X$ that do not divide $m$, and let $\theta=\frac1{112\,d}$, which is
+$c_1/(8d)$ for $c_1=\frac1{14}$.
+
+\emph{One rotation.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{le\_mul\_rpow\_mul\_rpow}: for real numbers $x,\varepsilon\ge0$ and $q>0$,
+the bounds $x\,q^2\le A$ and $x\le A\,\varepsilon$ give
+$x\le A\,q^{-3/2}\,\varepsilon^{1/4}$. This is the product of the first bound to the power
+$\frac34$ and the second to the power $\frac14$.
+\item \texttt{exists\_long\_index\_of\_finrank\_pos}: if $W_0\ne0$, $H\ge1$ and the long
+widths are at least 1, some long index $i$ has $\alpha e_i\ne0$. Indeed a standard vector
+with $\alpha e_i=0$ is a relation of size $H$, so its class is 0.
+\item \texttt{exp\_neg\_height\_div\_le}: if $h(u)\ge F_0$ and $c>0$, then
+\[
+   e^{-h(u)/c}\ \le\ e^{-F_0/(2c)}\,(N_E\,\mathrm{den}_Eu)^{-1/(2c)} .
+\]
+\end{itemize}
+Take $x=|S_{u,0}|$ and $A=8^r\prod_i(2M_i+1)$. The first bound is (22.11) with $Q=Q(u)$
+(item~14). The second is estimate (22.9) at $z=0$ (item~12), in which the factor $T\ge1$ is
+dropped and $|B|\le\prod_i(2M_i+1)$ is used; its long index comes from the second theorem.
+So
+\[
+   |S_{u,0}|\ \le\ 8^r\prod_i(2M_i+1)\cdot Q(u)^{-3/2}\,
+      \exp\Bigl(\frac{9\,r}2-\frac{h(u)}{56\,d}\Bigr),
+\]
+and the third theorem with $c=56\,d$ keeps the factor $e^{-F_0/(112d)}$, which is
+$e^{-c_1F_0/(8d)}$, and leaves the weight $(N_E\,\mathrm{den}_Eu)^{-\theta}$.
+
+\emph{The three parts of a denominator.} For a set $\mathcal S$ of rational primes,
+\texttt{PlaceAbove} is the set of the primes of $K$ above the primes of $\mathcal S$, and
+the part of $\mathrm{den}_E(u)$ at these primes is the ideal \texttt{placeDen} of item~13.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{denIdeal\_eq\_inf\_three}:
+$\mathrm{den}_E(u)=\mathfrak s\cap\mathfrak c\cap\mathfrak f$, where $\mathfrak s$ is the
+part at the primes above the $p\le X$, $\mathfrak c$ the part above the $p>X$ that divide
+$m$, and $\mathfrak f$ the part above the $p>X$ that do not divide $m$.
+\item \texttt{primePart\_mem\_placeDen}: if a positive integer $n$ lies in
+$\mathrm{den}_E(u)$, the part of $n$ at the primes of $\mathcal S$ lies in the part of
+$\mathrm{den}_E(u)$ at the primes above $\mathcal S$. So $Q(u)\in\mathfrak f$.
+\item \texttt{natCast\_pow\_mem\_placeDen}: let the integer $b\ne0$ be divisible by every
+prime $p>X$ that divides $m$, and let $k\ge q(u)$. Then $b^k\in\mathfrak c$.
+\end{itemize}
+
+\emph{The primes that divide $m$.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{sum\_normWeight\_le\_exp\_one\_of\_pow\_mem}: let $R\ge4d_E+3$ and
+$\theta\ge\frac1{112\,d}$, and let $1\le b\le e^{R^{10}+R^3}$ be an integer whose prime
+factors are above $X$. If the ideals of a finite set $\mathcal C$ all contain $b^k$, for
+one $k\ge1$, then $\sum_{\mathfrak c\in\mathcal C}(N\mathfrak c)^{-\theta}\le e$.
+\end{itemize}
+This is the product (22.10) once more, by the theorem \texttt{sum\_divisors\_le\_prod} of
+item~13. Only the prime ideals that divide $b$ enter, so the exponent $k$ does not
+matter. There are at most $2\,d_E\,(R^{10}+R^3)$ of them, each has norm above $X$, and
+$X^\theta\ge R^{13}$ (\texttt{pow\_thirteen\_le\_rpow}). The manuscript counts ``at most
+$R^{12}$ primes''.
+
+\emph{All other primes.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_divisors\_le\_two\_pow}: in a Dedekind domain an ideal $I\ne0$ with
+$\Omega$ prime ideal factors, counted with multiplicity, has at most $2^\Omega$ divisors.
+\item \texttt{card\_ideals\_natCast\_mem\_pow\_le}: let $X\ge2^{8d_E}$, and let $Q$ be a
+positive integer whose prime factors are above $X$. Then a finite set $S$ of ideals of
+$\mathcal O_E$ that contain $Q$ has $|S|^8\le Q$. Indeed the prime ideals that divide
+$(Q)$ have norm above $X$, so $X^\Omega\le N(Q)=Q^{d_E}$, and $2^{8\Omega}\le Q$.
+\item \texttt{sum\_Icc\_rpow\_le}: $\sum_{Q=1}^{N}Q^{-11/8}\le4$ for every $N$, by
+comparison with the integral.
+\item \texttt{sum\_rpow\_le\_four\_of\_natCast\_mem}: let $X\ge2^{8d_E}$. For a finite set
+of pairs $(\mathfrak f,Q)$ of an ideal of $\mathcal O_E$ and a positive integer
+$Q\in\mathfrak f$ whose prime factors are above $X$, the sum of $Q^{-3/2}$ over the pairs
+is at most 4.
+\end{itemize}
+
+\emph{The sum.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{sum\_rotations\_roughPart\_weight\_le}: let $R\ge4d_E+3$,
+$\theta\ge\frac1{112\,d}$ and $1\le m\le e^{R^{10}+R^3}$. Let $\mathcal U$ be a finite set
+of rotations of $E$ of height at most $R^2$, each with the orders of an entry of a list
+$T$ at the primes above the $p\le X$. Then
+\[
+   \sum_{u\in\mathcal U}Q(u)^{-3/2}\,(N_E\,\mathrm{den}_Eu)^{-\theta}\ \le\
+   (2R^2+2)^{d_E}\,e^{9d_E^2}\cdot4\,e\cdot|T| .
+\]
+\item \texttt{sum\_card\_sourcesProj\_zero\_le}: the second count for one pair of offsets.
+Under the conditions of item~14, let $\mathcal U$ be a finite set of rotations of $E$ with
+$F_0\le h(u)\le R^2$, each with the orders of an entry of $T$ at the primes above the
+$p\le X$. Then
+\[
+   \sum_{u\in\mathcal U}|S_{u,0}|\ \le\ 8^r\prod_i(2M_i+1)\cdot
+   \exp\Bigl(\frac{9\,r}2-\frac{F_0}{112\,d}\Bigr)\,(2R^2+2)^{d_E}\,e^{9d_E^2}\cdot4\,e\cdot|T| .
+\]
+\item \texttt{card\_pairs\_zero\_le}: the same bound for the number of elements of any
+finite set of pairs $(u,v)$ with $u\in\mathcal U$ and $v\in S_{u,0}$.
+\end{itemize}
+For the proof of the first theorem send $u$ to $(w,\mathfrak c,\mathfrak f,Q(u))$, where
+$w$ is its entry of the list. By item~13 the part $\mathfrak s$ depends only on $w$, so
+these data determine $\mathrm{den}_E(u)$, and at most $(2R^2+2)^{d_E}e^{9d_E^2}$ rotations
+of $\mathcal U$ have the same data (item~13). Since
+$\mathrm{den}_E(u)\subseteq\mathfrak c$, the weight $(N_E\,\mathrm{den}_Eu)^{-\theta}$ is
+at most $(N\mathfrak c)^{-\theta}$. So the sum is at most that number of rotations times
+\[
+   |T|\cdot\sum_{\mathfrak c}(N\mathfrak c)^{-\theta}\cdot\sum_{(\mathfrak f,Q)}Q^{-3/2},
+\]
+with the sums over the ideals $\mathfrak c$ and the pairs $(\mathfrak f,Q)$ that occur.
+The first sum is at most $e$: every $\mathfrak c$ contains $b^k$, where $b$ is the part of
+$m$ at the primes above $X$ and $k=\lceil e^{R^2}\rceil\ge q(u)$. The second is at most 4,
+since $X=R^J\ge2^{8d_E}$.
+
+In the ranges of the manuscript $r\le R^{0.01}$, $|T|\le e^{R^{0.1}}$, $F_0=R^{0.2}$ and
+$d=R^{o(1)}$, and $\prod_i(2M_i+1)=|B|\le n\,e^{R^{0.01}}$ for the proper progression of
+(22.1). So the bound of the second count is $n\,e^{-R^{0.2-o(1)}}$, which is below the
+$n\exp(-R^{0.18})$ of Section~22.5 for one pair of offsets and large $R$.
+
+Three things differ from the text. ``(22.4) on $U$'' is taken in the form (22.9) at $z=0$,
+which is (22.4) applied to the set $Z$ of item~12. The choices at the other primes are not
+counted prime by prime: for all the primes $p>X$ with $p\nmid m$ together they are the
+ideals $\mathfrak f$ that contain $Q(u)$, at most $Q^{1/8}$ of them for a given value $Q$
+of $Q(u)$, and the Euler product of the manuscript becomes the sum
+$\sum_QQ^{-3/2+1/8}$. The exponent $\frac18$ is that of the manuscript. And the prefactor
+is $8^r\prod_i(2M_i+1)$, as in item~14.
+
+Not formalized of Section~22.5 after this item: the sums over the pairs of offsets, for
+both counts and for the count for one rotation (item~8).
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
 to~22.5 of \cite{P}, of which items 4, 5 and~13 cover Section~22.2, items 6, 7 and 9
-to~11 Section~22.3, item~8 Section~22.4, items 12 and~13 the first count of
-Section~22.5 for one pair of offsets, and item~14 estimate (22.11) of its second count),
+to~11 Section~22.3, item~8 Section~22.4, and items 12 to~15 the 2 counts of
+Section~22.5 for one pair of offsets),
 the estimate
 (25.6), and the construction of
 the box in Section~22.7. So the formal target
@@ -2073,17 +2218,15 @@ with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Ass
 draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13), on the
 theorem of Guth and Katz, which has a formal proof outside the project.
 Section~22.3 is done (items 6, 7 and 9 to~11), and Section~22.4 is done (item~8). Of
-Section~22.5 the first count is done for one pair of offsets (items 12 and~13), and of
-the second count estimate (22.11) is done (item~14). What is left of that proposition is
-the rest of Section~22.5, namely the sum over the rotations in the second count and the
-sums over the pairs of offsets, then the assembly of Section~22.6 from it, and
-Section~22.7.
+Section~22.5 the 2 counts are done for one pair of offsets (items 12 to~15). What is left
+of that proposition is the sums over the pairs of offsets in Section~22.5, then the
+assembly of Section~22.6 from it, and Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 14 passages of
+assistant. So far a proof assistant has checked the 15 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
