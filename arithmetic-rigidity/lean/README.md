@@ -53,8 +53,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   proves Section 22.4, `ProjectionFibers.lean`, `ClearedProjection.lean`, `DenominatorSum.lean`
   and `NonzeroProjection.lean` prove the first of the 2 counts of Section 22.5 for one pair of
   offsets, and `ValuationBasis.lean`, `BoxCongruences.lean`, `ZeroProjection.lean` and
-  `ZeroProjectionSum.lean` prove the second count for one pair of offsets. The other estimates
-  are not formalized. Report:
+  `ZeroProjectionSum.lean` prove the second count for one pair of offsets.
+  `ExceptionalPairs.lean` adds these counts, and the count for one rotation, over the pairs of
+  offsets, which ends Section 22.5. The other estimates are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -359,7 +360,23 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     (**the second count for one pair of offsets**: at most
     `8^r ∏_i (2M_i + 1) · exp(9r/2 − F₀/(112d)) · (2R² + 2)^{[E:ℚ]} e^{9[E:ℚ]²} · 4e · #T`
     pairs of a listed rotation with `F₀ ≤ h(u) ≤ R²` and a displacement of class 0) and
-    `card_pairs_zero_le`. Not formalized: the sums over the pairs of offsets.
+    `card_pairs_zero_le`.
+  - `ExceptionalPairs.lean`: Section 22.5, the sum over the pairs of offsets. `MotionSol`
+    (a solution `(u, x, y)` of (22.6) for the offsets `o = (s, t)`, with `u` in a finite set
+    `𝒰` of rotations and `v = s + αx ≠ 0`, `w = t + αy` in `U`), `IsLift` (`c` is the vector of
+    Section 22.4 for 2 solutions with distinct rotations), `liftOf`, `isLift_liftOf`,
+    `eval_eq_of_isLift` (`s = αc`), `Exceptional` (the pair `(u, v)` comes from a solution for
+    `o`, and `u` is the only rotation that occurs for `o`, or `ψ([c + x]) ≠ 0`, or
+    `dim_E W₀ ≥ 2`); `card_filter_smul_mem_le` (the count for one rotation in the setting of
+    Section 22.3); `card_exceptional_offset_le` (**one pair of offsets**: at most the sum of the
+    bound for one rotation and the bounds of the 2 counts); `card_exceptional_le` (**the sum
+    over the pairs of offsets**: `#𝒪` times that sum bounds the pairs that are exceptional for
+    some `o ∈ 𝒪`); `exceptional_saving_le`, `exceptional_total_le` and the lemmas before them
+    (the arithmetic, in terms of `a = R^0.01`); `card_exceptional_le_exp` (**the bound of the
+    manuscript**: if `r ≤ R^0.01`, `|U| ≤ e^{R^0.005} n`, `∏_i (2M_i + 1) ≤ e^{R^0.01} n`,
+    `#𝒪 ≤ e^{4R^0.01}`, `#T ≤ e^{R^0.1}`, `F₀ = R^0.2` and `224 [K:ℚ] ≤ R^0.02`, the exceptional
+    pairs number at most `n exp(−R^0.18)`). Not formalized: the use of this bound in
+    Section 22.6.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the
