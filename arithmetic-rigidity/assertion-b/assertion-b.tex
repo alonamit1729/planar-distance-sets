@@ -104,10 +104,10 @@ proposed before, and this reading confirms them. Parts of the proof are proved i
 3 finite counts that decide the proportion; Proposition~22.1 of \cite{P} in the form that
 Assertion~B uses, from the hypotheses of Section~22.1 alone; and, on the side of these
 hypotheses, estimate (5.3), from a theorem of Sanders, and Proposition~21.1 with Section~21.5,
-the end product of Sections 9 to~21, from that theorem and 2 statements that have no formal
-proof yet, Proposition~18.1 and the height assertion of Section~21.2. For the second of these
-Sections 19.2 to~19.4, 20.3 and~21.1 are proved, Lemma~19.1 from the elimination estimate (19.2),
-which is stated as a hypothesis. The last sections describe these proofs, state what a formal
+the end product of Sections 9 to~21, from that theorem, from Proposition~18.1, which has no
+formal proof yet, and from the height assertion of Section~21.2. The height assertion is proved
+in full, Sections 19.2 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of
+Section~19.1, which are stated as hypotheses. The last sections describe these proofs, state what a formal
 proof still has to supply, and list what remains to be done.
 \end{abstract}
 
@@ -177,7 +177,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Twenty-eight passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Twenty-nine passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -193,23 +193,24 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~28). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~29). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
-result of Sections 19 to~21.3. Neither has a formal proof yet. Four steps of the second one
-are proved: the bound of Section~20.3 for integral roots, with the exponent 11 in place of 24;
+result of Sections 19 to~21.3. The first has no formal proof yet. The second is proved, from the
+elimination estimates (19.2) and (19.1) of Section~19.1, which are stated as hypotheses, in 5
+steps: the bound of Section~20.3 for integral roots, with the exponent 11 in place of 24;
 estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau})$;
-Sections 19.2 to~19.4 with Lemma~19.1; and Lemma~20.1 with Sections 20.1 and~20.2. The last 2
-rest on the elimination estimates (19.2) and (19.1) of Section~19.1, stated as hypotheses.
+Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.1 and~20.2,
+from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
-So a formal proof of Assertion~B still needs these 2 statements, the theorem of Sanders, and
-Sections 23 to~25. One more theorem lists what a machine-checked proof of the
+So a formal proof of Assertion~B still needs Proposition~18.1, the 2 elimination estimates, the
+theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 28
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 29
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -984,10 +985,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Twenty-eight passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Twenty-nine passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~28 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~29 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1035,6 +1036,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 26 & 21.1 & Estimate (21.2) with $\exp(4L^\tau)$ contents, and at most $\exp(9L^\tau)$ scalars & \lfile{AffineContent.lean} \lfile{AffineScalars.lean}\\
 27 & 19.2 to 19.4 & The coefficient field, the quotients $E$, $F$ and the bilinear map $M$, the finite fibers, and Lemma~19.1 from the elimination estimate (19.2) & \lfile{CoefficientField.lean} \lfile{ShortModel.lean} \lfile{FiniteFibers.lean} \lfile{ZeroDivisors.lean}\\
 28 & 20 & Lemma~20.1 from the elimination estimate (19.1), with the rational specializations of Section~20.1 and the polynomial factors of Section~20.2 & \lfile{FactorBounds.lean} \lfile{Elimination.lean} \lfile{MovingProduct.lean} \lfile{PolynomialFactors.lean} \lfile{MovingFactors.lean}\\
+29 & 21.2, 21.3 & The height assertion of Section~21.2 from the elimination estimates (19.1) and (19.2): the model for one pair of offsets, the bad segments, the base point and the scaling & \lfile{LengthComparisons.lean} \lfile{ComparisonModel.lean} \lfile{PairComparisons.lean} \lfile{BadSegments.lean} \lfile{LevelBounds.lean} \lfile{HeightsOfPairs.lean} \lfile{HeightConditions.lean} \lfile{HeightAssertion.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -3267,7 +3269,8 @@ embeddings are at most $\exp(\exp(L^\rho))$, that $|P-P|\le n\exp(L^\rho)$, and 
 progression of (21.1), with $r+\bigl|\log(|B|/n)\bigr|+\log(2|A|)\le L^\rho$. Section~21.4 derives
 it from Proposition~18.1, from a height assertion that Section~21.2 states and Sections 19
 to~21.3 prove, and from (5.3). This derivation is a theorem in Lean. The 2 statements are
-definitions in the file, and they are not proved:
+definitions in the file. The first is not proved; the second is proved in item~29 from the
+elimination estimates (19.1) and (19.2):
 {\small
 \begin{verbatim}
 def SmallDifferenceSets : Prop :=
@@ -3327,7 +3330,8 @@ in (21.1) with $A\subseteq V'$; its largest width is at least $\exp(L^{1-2\rho})
 $i_0$ the ratios $\beta_i/\beta_{i_0}$ over the wide indices generate $K$. Here $L=\log2|V'|$.
 \end{itemize}
 So everything that Sections 9 to~21 contribute to Assertion~B follows from the theorem of Sanders
-and the 2 statements above.
+and the 2 statements above, and by item~29 from the theorem of Sanders, the first statement and
+the 2 elimination estimates.
 \item \emph{Section~20.3: integral roots of a polynomial in 2 variables}, in
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/IntegralRoots.lean}{IntegralRoots.lean}.
 This is a tool for the height assertion. Section~20.3 reads: ``Let $F\in\Z[T,Y]$ be irreducible
@@ -3745,6 +3749,100 @@ then $M(e,w)=\lambda\big(tM(e,C)+M(e,C')\big)=\lambda\big(tM(C,e)+M(C,a)\big)=\l
 So neither $\lambda$ nor $w$ needs a bound, and $w$, $w'$ need only lie in $E$. The manuscript
 bounds the log size of $\lambda$ through the bound on $w$ instead.
 \end{itemize}
+
+\item \begin{sloppypar}\emph{Sections 21.2 and~21.3: the height assertion, from the elimination
+estimates (19.1) and (19.2).} This is the last part of the way to the height assertion, in
+8 files: \lfile{LengthComparisons.lean}, \lfile{ComparisonModel.lean},
+\lfile{PairComparisons.lean}, \lfile{BadSegments.lean}, \lfile{LevelBounds.lean},
+\lfile{HeightsOfPairs.lean}, \lfile{HeightConditions.lean} and \lfile{HeightAssertion.lean}.
+Section~21.2 reads: ``We claim that a similarity over $K$ puts $1-o(1)$ of the points in
+$\mathcal O_K$ with log absolute values at every embedding at most $\exp(L^\xi)$.'' The proof
+divides by the generator of the largest width, so that $\beta_1=1$, calls $j$ long when
+$2M_j\ge e^{L^\tau}$, and calls a segment bad if some long $\beta_j$, or its residual offset
+$s_x=s+\sum_{j\ \mathrm{short}}x_j\beta_j$, has no log size bound $\exp(L^\gamma)$.
+Section~21.3 shows that the bad segments number $o(n^2)$. Then a base point with few bad
+partners, and one integer that clears the displacements to its good partners, give the
+claim.\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{sq\_card\_le\_of\_compared}: \emph{the last step of Section~21.3.} Let $S$ be a set
+of segments of $P$ such that any two of equal length are compared by a multiplier from a finite
+set $\Lambda$: $q'-p'=u(q-p)$ or $q'-p'=u\,\overline{(q-p)}$ with $u\in\Lambda$. Then for every
+$2\le T\le n$
+\[
+  |S|^2\le D(P)\bigl(2|\Lambda|\,T\,n^2+16\,C\,n^3(4+6\log(2n/T))\bigr),
+\]
+where $C$ is the constant of the theorem of Guth and Katz. A reversing motion of $P$ is a
+direct motion from $\bar P$ to $P$, so that theorem, applied to $P\cup\bar P$, covers both
+orientations. With $T=n\exp(-L^{3\tau})$ this is the manuscript's
+$B_0^2\ll D(P)\,n^3(1+L^{3\tau})$.
+\item \emph{The model for one ordered pair of offsets} $s,t\in A-A$, in
+\lfile{ComparisonModel.lean}: the list $\beta_1,\dots,\beta_r,s,t$ with its conjugates, of
+length $m=2r+4$, the displacements $o+\sum_jx_j\beta_j$ with $o=s$ or~$t$, and the bad
+displacements (\texttt{BadDisp}). \texttt{not\_mem\_span\_of\_bad}: at a bad displacement the
+form and its conjugate form have rank at least two, including the constant, since otherwise the
+long generators and the residual offset would all evaluate to elements of $k$ of log size at
+most $h_g$ (\texttt{logSize\_of\_proj\_mem\_span}). \texttt{card\_mul\_le\_of\_mem\_line}: the
+line exclusions. \texttt{proj\_tens\_icast\_eq}: the product relation
+$M(\hat w,\hat w^*)=M(\hat v,\hat v^*)$ holds in $F$. \texttt{two\_le\_finrank\_form}: the forms
+of (21.5), cleared into integral forms, keep rank at least two.
+\item \texttt{exists\_pair\_multipliers}: \emph{Section~21.3 for one ordered pair of offsets},
+from \texttt{SmallSolutions} and \texttt{EliminationEstimate}. Outside two sets of parameter
+vectors, each at most a proportion $\eta$ of the box $|x_j|\le2M_j$, every comparison of bad
+displacements $v=s+\sum_jx_j\beta_j$ and $w=t+\sum_jy_j\beta_j$ of equal lengths has $w=uv$ or
+$w=u\bar v$ with $u$ in a set of at most $\Lambda_{\max}$ elements of $K$. The proof follows the
+manuscript: the exclusions for the lines $ke$ and $kC$, $C\in\mathcal C$, with $\mathcal C$ from
+\texttt{exists\_moving\_factors\_model} (item~28); Lemma~20.1 with $B=2M_1$ on the coordinate of
+$\beta_1=1$; the identity (21.5); and the counts of Section~21.1 (item~26) for the cleared forms,
+within each fiber of the short parameters. The levels are those of Section~19.3 (item~27); their
+numerical conditions are collected in \texttt{PairLevel}, and \lfile{LevelBounds.lean} derives
+them from a few inequalities.
+\item \texttt{card\_bad\_le}: \emph{the bad-segment assertion.} With one representation per point
+and the conclusion of the previous theorem for every ordered pair of offsets, the bad segments
+number at most
+\[
+  2|A-A|^2\,\eta\,|\mathcal B|\,n
+  +\sqrt{D(P)\bigl(2|A-A|^2\Lambda_{\max}\,T\,n^2+16\,C\,n^3(4+6\log(2n/T))\bigr)},
+\]
+where $\mathcal B$ is the box $|x_j|\le2M_j$. The excluded segments are summed over the pairs of
+offsets, each displacement lying on at most $n$ segments; the other bad segments go to
+\texttt{sq\_card\_le\_of\_compared}, with the union of the lists of multipliers.
+\item \texttt{heights\_of\_pairs}: \emph{the base point and the scaling.} If this bound is at
+most $\delta n^2$, some point $z_0$ has at most $\delta n$ bad partners, and one integer
+$1\le D\le e^{h_g(|A|^2N+r)}$, with $N$ the number of short parts of the box, makes $D(z-z_0)$
+integral with conjugates at most $D\,e^{h_g}(1+\sum_j2M_j)$ for all the other points~$z$.
+\item \texttt{HeightArith}, \texttt{eventually\_heightArith}: \emph{the parameters.} With the
+exponent $\epsilon=\xi/10^4$ of (21.3), the proof takes $\tau=\xi/4$, the levels of
+Section~19.3 with $\varphi=L^{\xi/160}$ in \texttt{pairLevel\_of\_bounds}, the coefficient field
+of (19.3) at $a=L^{\xi/80}$, the proportion $\eta=e^{-L^{\xi/32}/4}$ and the threshold
+$T=n\exp(-L^{3\tau})$. All the inequalities in $L$ that the proof uses hold for large $L$, and
+\texttt{pairLevel\_of\_heightArith}, \texttt{badBound\_of\_heightArith} and
+\texttt{posLog\_le\_of\_heightArith} derive from them the conditions of the levels, the bound
+$\varepsilon n^2$ for the bad segments, and the final bound $\exp(L^\xi)$ for the log absolute
+values.
+\item \texttt{heightsFromCover\_of\_estimates}: \emph{the height assertion.}
+{\small
+\begin{verbatim}
+theorem heightsFromCover_of_estimates (hS : SmallSolutions)
+    (hE : EliminationEstimate) : HeightsFromCover
+\end{verbatim}
+}
+\noindent The statement \texttt{HeightsFromCover} is the one shown in item~24. The proof divides
+by the generator of the largest width, uses that a similarity does not change $D(P)$, and applies
+the theorems above (\texttt{heights\_normalized}). The theorem of Guth and Katz is a theorem of
+the project (item~21).
+\item \texttt{exists\_compressed\_of\_estimates}: \emph{Proposition~21.1 with Section~21.5}, as in
+item~24, from the theorem of Sanders, \texttt{SmallDifferenceSets}, \texttt{SmallSolutions} and
+\texttt{EliminationEstimate}.
+\end{itemize}
+Two remarks. The manuscript has $\log M_1\ge L^{0.9}$ for the largest width; the proof uses only
+$\log M_1\ge\sqrt L$ (\texttt{cover\_bounds}), which makes the exceptions of Lemma~20.1 with
+$B=2M_1$ a proportion $o(\exp(-L^\tau))$ of the box. And the list of multipliers of one pair of
+offsets has at most $2\,|\mathcal C|\,\bigl(\prod_{j\ \mathrm{short}}(4M_j+1)\bigr)^2e^{9L^\tau}$
+elements, with the bound of item~28 for $|\mathcal C|$. This is at most $\exp(L^{2\tau})$, so
+the list (21.6) has at most $|A-A|^2\exp(L^{2\tau})$ elements, within the manuscript's
+$\exp(O(L^{2\tau}))$.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -3756,10 +3854,9 @@ proposition are not proved where Section~25 applies it. They come from 2 sides.
 \item \emph{Sections 9 to~21} produce the progression of (22.1) with the property of
 Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders and 2 statements:
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
-Sections 19 to~21.3 prove. Of the way to the second statement Sections 19.2 to~19.4, 20
-and~21.1 are done (items 25 to~28), with Lemma~19.1 derived from the elimination estimate (19.2)
-and Lemma~20.1 from (19.1). What is left of it is these 2 estimates themselves and Sections 21.2
-and~21.3. Of the way to the first
+Sections 19 to~21.3 prove. The second statement is proved (items 25 to~29) from the 2
+elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as hypotheses; what is
+left of it is these 2 estimates themselves. Of the way to the first
 statement only the count of units of Section~18.2 is formalized (item~13).
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
@@ -3824,17 +3921,18 @@ and Lemma~20.1 (item~28). The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
-proposition: the 2 statements to which Sections 9 to~21 are reduced (item~24), and Sections 23
-to~25, which produce the sieve and apply the proposition.
+proposition: Proposition~18.1 and the 2 elimination estimates, to which Sections 9 to~21 are
+reduced (items 24 and~29), and Sections 23 to~25, which produce the sieve and apply the
+proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 28 passages of
+assistant. So far a proof assistant has checked the 29 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
-to~19.4 and~20 (with Lemma~19.1 from (19.2) and Lemma~20.1 from (19.1)), 21.1, 21.4 and~21.5,
-and the estimates (2.10) and (5.3). Three readings by sessions of Claude agree, and a fourth of the
+to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
+Section~21.2 from both), and the estimates (2.10) and (5.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would

@@ -900,6 +900,123 @@ standard_only transfer_cross
 standard_only model_third
 standard_only exists_moving_factors_model
 
+-- Sections 21.2 and 21.3: the height assertion from the elimination estimates (19.1) and (19.2):
+-- comparisons of equal lengths, the model for one ordered pair of offsets, the multipliers, the
+-- bad segments, the levels, the base point, the parameters, and the normalization
+-- (`AssertionB/LengthComparisons.lean`, `AssertionB/ComparisonModel.lean`,
+-- `AssertionB/PairComparisons.lean`, `AssertionB/BadSegments.lean`, `AssertionB/LevelBounds.lean`,
+-- `AssertionB/HeightsOfPairs.lean`, `AssertionB/HeightConditions.lean`,
+-- `AssertionB/HeightAssertion.lean`).
+standard_only sum_card_revMatchSet_le
+standard_only card_direct_le
+standard_only card_reverse_le
+standard_only sum_sq_le_poor_add_rich
+standard_only card_matchSet_le_union
+standard_only card_revMatchSet_le_union
+standard_only sq_card_le_of_compared
+standard_only card_mul_le_of_mem_line
+standard_only two_le_finrank_span
+standard_only linearIndependent_pair_of_not_mem
+standard_only logSize_div
+standard_only LogSize.of_subfield
+standard_only LogSize.of_involution
+standard_only finrank_subfield_le
+standard_only exists_small_basis
+standard_only sum_dispInt
+standard_only linEval_icast
+standard_only linEval_dispInt_false
+standard_only linEval_dispInt_true
+standard_only icast_dispInt
+standard_only isIntegral_intCast_of_field
+standard_only QuotCoords.map_icast_apply
+standard_only QuotCoords.cleared_icast
+standard_only proj_single_conj_one
+standard_only proj_tens_icast_eq
+standard_only logSize_of_proj_mem_span
+standard_only eq_zero_of_proj_tens
+standard_only proj_tens_single_apply
+standard_only proj_tens_icast
+standard_only icast_single
+standard_only sum_abs_dispInt
+standard_only sum_abs_single
+standard_only disp_shortPart
+standard_only not_mem_span_of_bad
+standard_only mergeParts_self
+standard_only shortPart_mergeParts
+standard_only longPart_mergeParts
+standard_only longPart_mem_intBox
+standard_only mergeParts_mem_intBox
+standard_only card_fiber_excl_le
+standard_only formConst_coe
+standard_only formCoeff_coe
+standard_only affForm_coe_eq
+standard_only affForm_form
+standard_only norm_formConst_le
+standard_only norm_formCoeff_le
+standard_only two_le_finrank_form
+standard_only conjRing_coe
+standard_only conjRing_conjRing
+standard_only proj_icast_dispInt
+standard_only sum_shortPart_smul
+standard_only badDisp_shortPart
+standard_only dispInt_update
+standard_only icast_add
+standard_only icast_smul
+standard_only tensLeft_apply
+standard_only span_le_of_mem_span
+standard_only exists_choice_imp
+standard_only exists_choice_imp'
+standard_only card_filter_coord_le
+standard_only card_image_shortPart_le
+standard_only shortPart_shortPart
+standard_only mpBound_nonneg
+standard_only exists_line_excl_gen
+standard_only exists_coord_excl
+standard_only exists_fiber_excl
+standard_only exists_line_excl
+standard_only not_mem_line_of_not_mem
+standard_only affForm_tgt
+standard_only affForm_src
+standard_only exists_pair_multipliers
+standard_only sub_eq_of_rep
+standard_only sub_mem_intBox_two
+standard_only card_seg_fiber_le
+standard_only card_bad_le
+standard_only le_exp_self
+standard_only factorial_le_exp_sq
+standard_only bLin_le_exp
+standard_only bProd_le_exp
+standard_only one_le_bLin
+standard_only one_le_bProd
+standard_only mfW_le_exp
+standard_only elimBound_le_exp
+standard_only zdBound_le_exp
+standard_only pairLevel_of_bounds
+standard_only exists_cover_rep
+standard_only exists_common_clearing
+standard_only exists_base_point
+standard_only abs_intCast_le_of_mem_intBox
+standard_only heights_of_pairs
+standard_only eventually_monomial_le
+standard_only eventually_rpow_le
+standard_only eventually_const_le
+standard_only eventually_heightArith
+standard_only five_le_exp_two
+standard_only eight_le_exp_three
+standard_only forty_le_exp_five
+standard_only exp_mul_pow_mul_exp
+standard_only sqrt_div_le_exp
+standard_only pairLevel_of_heightArith
+standard_only badBound_of_heightArith
+standard_only posLog_le_of_heightArith
+standard_only card_le_of_cover
+standard_only two_mul_card_le_exp
+standard_only cover_bounds
+standard_only card_cmpIdx
+standard_only heights_normalized
+standard_only heightsFromCover_of_estimates
+standard_only exists_compressed_of_estimates
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1399,6 +1516,39 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_moving_factors_model
+#print revMatchSet
+#print Compared
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @sq_card_le_of_compared
+#print CmpIdx
+#print cmpList
+#print disp
+#print shortPart
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print BadDisp
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print PairLevel
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_pair_multipliers
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @card_bad_le
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @heights_of_pairs
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print HeightArith
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @heightsFromCover_of_estimates
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_compressed_of_estimates
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

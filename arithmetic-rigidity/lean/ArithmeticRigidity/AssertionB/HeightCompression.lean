@@ -31,6 +31,8 @@ The two statements are definitions here, not theorems:
 * `HeightsFromCover`: **the height assertion of Section 21.2**, the result of Sections 19 to
   21.3: if moreover the set has a covering (21.3) (`CoverHyp`), a similarity over the field
   makes `(1 − ε)n` of the points integral with `log⁺ |σz| ≤ exp(L^ξ)` at every embedding `σ`.
+  `HeightAssertion.lean` proves it (`heightsFromCover_of_estimates`) from the two elimination
+  estimates (19.1) and (19.2), which are statements too.
 
 The theorems:
 
@@ -57,7 +59,8 @@ The theorems:
   degree.
 
 So the part of Assertion B that Sections 9 to 21 supply follows from these two statements and
-the theorem of Sanders.
+the theorem of Sanders, and by `HeightAssertion.lean` (`exists_compressed_of_estimates`) from
+`SmallDifferenceSets`, the two elimination estimates and the theorem of Sanders.
 -/
 import ArithmeticRigidity.AssertionB.WideGenerators
 
@@ -321,7 +324,8 @@ structure CoverHyp {K : Type*} [Field K] [DecidableEq K] {r : ℕ} (P : Finset K
 similarity over `K` puts `1 − o(1)` of the points in `𝒪_K` with log absolute values at every
 embedding at most `exp(L^ξ)`." The exponent of (21.3) is `ξ/10000`, as in Section 19.2, for a
 fixed `0 < ξ < 0.01`, and `K` is stable under conjugation. Here with a constant `C` in the bound
-for `D(P)`. It is not proved in this library. -/
+for `D(P)`. `heightsFromCover_of_estimates` (in `HeightAssertion.lean`) proves it from the
+elimination estimates (19.1) and (19.2), which are statements in this library. -/
 def HeightsFromCover : Prop :=
   ∀ C ξ ε : ℝ, 0 < ξ → ξ < 0.01 → 0 < ε → ∃ n₀ : ℕ,
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K) (r : ℕ) (β : Fin r → K)
