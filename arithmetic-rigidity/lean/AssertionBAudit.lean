@@ -1017,6 +1017,30 @@ standard_only heights_normalized
 standard_only heightsFromCover_of_estimates
 standard_only exists_compressed_of_estimates
 
+-- The end of Section 18.2: Proposition 18.1 from the order patterns of Sections 16 and 17 and
+-- the lists of levels of Section 18.1: the graph argument, the orders and the principal
+-- fractional ideal, the count of displacements, the arithmetic, and the passage to the field
+-- (`AssertionB/DisplacementCount.lean`).
+standard_only bothOrders_subset
+standard_only swap_mem_bothOrders
+standard_only card_offDiag_sdiff_bothOrders_le
+standard_only card_mul_le_of_reps
+standard_only card_le_two_mul_reps
+standard_only card_sub_wellJoined_mul_le
+standard_only card_sdiff_wellJoined_mul_le
+standard_only isIntegral_div_of_orderVector_eq
+standard_only card_le_of_levels
+standard_only card_le_of_orderVector_levels
+standard_only card_displacementSet_le
+standard_only eventually_smallDifferences_arith
+standard_only rpow_pow_mul_exp_le
+standard_only wellJoined_size_arith
+standard_only wellJoined_differences_arith
+standard_only smallDifferenceSetsInField_of_orderPatterns
+standard_only smallDifferenceSets_of_inField
+standard_only smallDifferenceSets_of_orderPatterns
+standard_only exists_compressed_of_patterns
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1549,6 +1573,17 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_compressed_of_estimates
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print OrderPatterns
+#print SmallDifferenceSetsInField
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @card_displacementSet_le
+#check @smallDifferenceSets_of_orderPatterns
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_compressed_of_patterns
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

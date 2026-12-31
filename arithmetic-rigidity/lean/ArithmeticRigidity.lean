@@ -15,6 +15,7 @@ import ArithmeticRigidity.AssertionB.ComparisonModel
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.DenominatorSum
+import ArithmeticRigidity.AssertionB.DisplacementCount
 import ArithmeticRigidity.AssertionB.DoublingProgression
 import ArithmeticRigidity.AssertionB.Elimination
 import ArithmeticRigidity.AssertionB.Evaluations
