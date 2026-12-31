@@ -47,10 +47,12 @@ import ArithmeticRigidity.AssertionB.LevelLists
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.MarkedParts
+import ArithmeticRigidity.AssertionB.MiddleRange
 import ArithmeticRigidity.AssertionB.ModuleOverE
 import ArithmeticRigidity.AssertionB.MovingFactors
 import ArithmeticRigidity.AssertionB.MovingProduct
 import ArithmeticRigidity.AssertionB.NonzeroProjection
+import ArithmeticRigidity.AssertionB.OutlierCounts
 import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairComparisons
 import ArithmeticRigidity.AssertionB.PairsToPoints
@@ -63,6 +65,7 @@ import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.RotationField
 import ArithmeticRigidity.AssertionB.Rounding
+import ArithmeticRigidity.AssertionB.SampledPrimes
 import ArithmeticRigidity.AssertionB.ShortModel
 import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.AssertionB.ValuationBasis

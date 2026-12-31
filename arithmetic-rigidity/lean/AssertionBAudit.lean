@@ -1236,6 +1236,66 @@ standard_only smallResidueClasses_of_start
 standard_only smallDifferenceSets_of_start
 standard_only exists_compressed_of_start
 
+-- Section 17.3, the first assertion of Proposition 17.1 (`ClassesStart` from the outputs of
+-- Sections 17.1 and 17.2, `GoodStart` and `ListComparisons`, statements): estimate (13.1) from
+-- (2.7) in the middle range and the ends of the middle range (`AssertionB/MiddleRange.lean`),
+-- sampling with Chebyshev, records and dyadic ranges (`AssertionB/SampledPrimes.lean`), and the
+-- sets `V_J`, (17.4), the two cases, the partner count, the rectangle bound and the numerics
+-- (`AssertionB/OutlierCounts.lean`)
+standard_only card_translations_mid_le
+standard_only mid_dyadic_sums
+standard_only card_mid_marked_C
+standard_only cmpC_injective
+standard_only cmpC_mem
+standard_only motionOf_cmpC
+standard_only card_mid_marked_le
+standard_only motK_rev
+standard_only rev_mem_cmp
+standard_only card_mid_marked_snd_le
+standard_only card_cmp_gt_le
+standard_only swap_mem_cmp
+standard_only card_cmp_swap_gt_le
+standard_only card_cmp_not_mid_le
+standard_only sum_sampleWeight
+standard_only sampleWeight_pos
+standard_only sum_sampleWeight_superset
+standard_only card_inter_eq_sum
+standard_only sum_sampleWeight_card_inter
+standard_only sum_sampleWeight_sq_card_inter
+standard_only sum_sampleWeight_sq_dev
+standard_only exists_sample
+standard_only exists_records
+standard_only exists_dyadic
+standard_only mem_midCmp
+standard_only cmpBetween_mono
+standard_only mem_Vset
+standard_only Vset_subset
+standard_only Vset_anti
+standard_only mem_outs
+standard_only outs_subset
+standard_only outs_inter
+standard_only mem_segs
+standard_only segs_subset_offDiag
+standard_only mem_listCmp
+standard_only outlier_of_cmp
+standard_only outs_subset_union
+standard_only disjoint_outs_of_mem_segs
+standard_only card_shared_le
+standard_only card_midCmp_records_le
+standard_only card_midCmp_remainder_le
+standard_only card_segs_ge
+standard_only false_of_segs
+standard_only false_of_large_U
+standard_only false_of_many_outliers
+standard_only eventually_two_terms
+standard_only natLog_add_one_le
+standard_only one_le_mul_rpow_neg
+standard_only small_of_normalized
+standard_only main_of_normalized
+standard_only classesStart_of_good
+standard_only residueClasses_of_good
+standard_only smallDifferenceSets_of_good
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1835,6 +1895,15 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_compressed_of_start
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print GoodStart
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print ListComparisons
+#check @classesStart_of_good
+#check @residueClasses_of_good
+#check @smallDifferenceSets_of_good
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
