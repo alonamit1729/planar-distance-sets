@@ -20,3 +20,14 @@ name = "planar_distinct_distances"
 git = "https://github.com/david44hello/paper_few-distinct-distances-rich-lines"
 rev = "2c968b4cda0b42ab68978cc5e1605f540eda6145"
 subDir = "lean"
+
+# ChatGPT (GPT-6.3 Astra)'s Lean proof of Price's Assertion A, the package `priceEntropy24`, which lives in
+# this repository (see `../assertion-a/README.md`). `ArithmeticRigidity/AssertionA.lean` states its theorems
+# `PriceEntropy.normalized_degree` and `PriceEntropy.normalized_degree_nine_twentieths` in our vocabulary,
+# and `price_P1` of `ArithmeticRigidity/Price.lean` follows. The package pins the same Mathlib commit as
+# this project. The folder `extended-renamed` is Astra's folder `extended` with one lemma renamed
+# (`MvPolynomial.totalDegree_pderiv_le`, 4 lines in 3 files): Tau Ceti, which Goel's package requires, has a
+# lemma of the same name, and Lean cannot load both.
+[[require]]
+name = "priceEntropy24"
+path = "../assertion-a/extended-renamed"

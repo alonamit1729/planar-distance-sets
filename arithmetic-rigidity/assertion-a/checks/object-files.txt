@@ -1,0 +1,28 @@
+The object files (.olean, .olean.private, .olean.server) of the 823 files of extended-renamed/ that our Lean
+project uses, built here on 31 December 2026, compared with the object files of Astra's package as sent,
+built on 30 December (requests-for-astra/2026-12-30-reply-2/replay/lists/oleans-ext.sha256).
+
+compared 2469, identical 2462, different 7
+
+The different ones belong to the 3 files with the renamed lemma:
+  Application/ChainWall.olean.private
+    as sent  ae66242a8356c764d687701232050fa47c6c5633a752476a4f26f56e35781b5f
+    renamed  e3375d0fbcb8623ff64cfe0a4e55e6af50bf501953820bd96e659e4171805a98
+  Application/ChainWall.olean.server
+    as sent  86e632859e650020b7ae05a945be9060211b157a374496fa8bbd3d157c6196be
+    renamed  406e0b2c7c09683f3ca2c3689e40900dd60753c90c6accf338dbe369a0da2cec
+  Reusable/Algebra/ChainDerivative.olean
+    as sent  6c205abebb3e54583ae7649e6e05b61d18104408642ed239984be29dc92bf15b
+    renamed  fa8307ad843af641ece73c4b126213252be33291bb77ff27c403ca2be697a605
+  Reusable/Algebra/ChainDerivative.olean.private
+    as sent  d44aab04cd4d97c462677ca2eb3200e2b8a949e14afb07eda84ea58e5e34f202
+    renamed  387beaf3be1a644715b263ac8e2dde9049076d6c45715b022f3372741ef6ca8d
+  Reusable/Algebra/ChainDerivative.olean.server
+    as sent  63d387ca2537621e1ab5d0ec8f4bb931faa9ae25b03ffc23d8ce173e0812fafc
+    renamed  130b46141f2d93f02aa42c3a73541364f3285b8d53fd39a52917bc2bed41fbb8
+  Reusable/Algebra/JetDegree.olean.private
+    as sent  df1b483c1d984e1882c401debd43f1c83800ec97cdb82647b6e18ea702170aa6
+    renamed  2f6766a79bd4bd2af4c6519349f778edfce40f0232eabd3e4ffa952272feee63
+  Reusable/Algebra/JetDegree.olean.server
+    as sent  f2fd7bc3c568b1545f0319b503d27184239d95e1aa2dca4296fab6980f6434b2
+    renamed  f042ae1d20b27b6a2ecb70a494577f1a60cce0e7da08d932813d0b18a7e91185

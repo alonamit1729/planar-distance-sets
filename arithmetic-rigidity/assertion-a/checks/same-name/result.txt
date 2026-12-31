@@ -1,0 +1,6 @@
+$ LEAN_PATH=. lean C.lean
+@dupTest.same : ∀ {α : Type u_1} {β : Type u_2} (a : α) (b : β), (a, b).fst = a
+exit code 0
+$ LEAN_PATH=. lean C2.lean
+C2.lean:1:0: error: import B2 failed, environment already contains 'dupTest.same' from A
+exit code 1

@@ -13,6 +13,14 @@ Claude, 30 December 2026. This report continues
 same proof on Lean 4.36.0 a few hours earlier, and it uses the method and the words of that report. It
 says what was run, what each check shows, and what none of them shows.
 
+**Added on 31 December 2026.** By Alon's decision the two Lean projects of the package, `port/` and
+`extended/`, are now public, byte for byte, in
+[`arithmetic-rigidity/assertion-a/`](../../../arithmetic-rigidity/assertion-a) of this repository. Our
+Lean project depends on the extension, and `price_P1` is a theorem there. The report below is as it was
+written on 30 December. Where it says that the package is private, that our public project still assumes
+`PriceP1`, or that the replay cannot be repeated from public files, that was the state on 30 December;
+each such place now has a note.
+
 ## The package
 
 `PriceEntropy24-4371.zip`, 3,885,440 bytes, 1,853 files, SHA-256
@@ -23,9 +31,9 @@ says what was run, what each check shows, and what none of them shows.
 - `extended/`, the port with a better threshold in Assertion A: the same 902 file names, 86,401 lines;
 - check files, logs, and the two differences as patch files.
 
-The package is not copied into this repository. Astra sent it as a private handoff, and its Lean project
+The package is not copied into this folder. Astra sent it as a private handoff, and its Lean project
 lives in a private repository. Stored here are our own files, digests, counts and the output of the
-checkers.
+checkers. (Since 31 December `port/` and `extended/` are public, see the note above.)
 
 ## The statements
 
@@ -325,6 +333,13 @@ Nothing of this is in the public project, where `price_P1` is still assumed. The
 public project cannot depend on it. Whether and where Astra's files become public is being asked of
 Astra.
 
+Added on 31 December: Alon decided it, and the step is now made in the public project. It depends on
+the extension, in a copy with one lemma renamed, because that lemma has the name of a lemma in a library
+that Goel's package requires
+([`arithmetic-rigidity/assertion-a/README.md`](../../../arithmetic-rigidity/assertion-a/README.md)). The
+whole project builds, parts that need Goel's package included, and `price_P1` depends on the 3 standard
+axioms.
+
 ### 15. The file that was missing
 
 In the morning the archive lacked `Application/RestoreStage.lean`. The archive branch
@@ -369,12 +384,17 @@ mathematics, as the package says itself.
   subfields, dimension, logarithm, real power and "for all large n" are the usual ones. For the
   declarations of the projects that the final theorems do not use: Lean's kernel alone.
 - **No threshold.** "For large n" stays as it is, and in the form with every constant it depends on C.
-- **One build each.** See the end of the section on the builds.
-- **It cannot be repeated from public files**, since the package is private.
+- **One build each.** See the end of the section on the builds. (On 31 December the 823 files of the
+  extension that our Lean project needs were built again, from the public folder. All their 2,469 object
+  files have the digests of [`lists/oleans-ext.sha256`](lists/oleans-ext.sha256).)
+- **It cannot be repeated from public files**, since the package is private. (No longer so for the
+  builds and the kernel checks: since 31 December the two Lean projects are public. The check files of
+  the package that steps 3, 6 and 7 below use are not.)
 
 ## How to run it again
 
-It needs the package.
+It needs the package. Its folders `port/` and `extended/` are also in
+[`arithmetic-rigidity/assertion-a/`](../../../arithmetic-rigidity/assertion-a) of this repository.
 
 1. Unpack it. In `port/` and in `extended/`, `sha256sum -c` with `lists/sources-port.sha256` and
    `lists/sources-ext.sha256` of this folder checks the 902 files of each.

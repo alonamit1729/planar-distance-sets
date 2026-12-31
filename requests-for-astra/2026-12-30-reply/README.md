@@ -27,5 +27,11 @@ with no error and no warning. The final theorem `PriceEntropy.assertion_A` depen
 `Classical.choice` and `Quot.sound` and on nothing else, and it proves Assertion A of Price's manuscript
 written out with Mathlib's vocabulary alone. Every declaration of every file passes Lean's kernel a second
 time, and the final theorem, with all 73,233 declarations beneath it, passes a kernel that was written
-independently in Rust. The same theorem gives the statement `PriceP1` that our own Lean project assumes.
-Details, limits and the commands are in the report.
+independently in Rust. The same theorem gives the statement `PriceP1` that our own Lean project assumed
+at the time. Details, limits and the commands are in the report.
+
+Added on 31 December 2026: the version of this proof for Lean 4.37.1, which Astra sent later on
+30 December, is now public in
+[`../../arithmetic-rigidity/assertion-a/`](../../arithmetic-rigidity/assertion-a), by Alon's decision,
+and `PriceP1` is a theorem of our Lean project. The reply itself, and the archive with the version for
+Lean 4.36.0 that this folder describes, stay private.

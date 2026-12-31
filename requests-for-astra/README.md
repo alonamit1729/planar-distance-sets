@@ -6,7 +6,7 @@ what we ask of it, one subfolder per round, so that a reply can be set against t
 
 | Round | What we asked | Status |
 |---|---|---|
-| [`2026-12-30/`](2026-12-30) | 1. The Lean file that is missing from the archived proof of Price's Assertion A. 2. Whether that proof reaches beyond n/√log 2n distances. 3. The strongest additive statement inside it. 4. A reading of the equilateral-triangle theorem and of Theorems 23 and 30 of the shortest-distances note | Passed on and answered on 30 December 2026, in two packages: [`2026-12-30-reply/`](2026-12-30-reply) and [`2026-12-30-reply-2/`](2026-12-30-reply-2). Request 1 is settled: the file arrived and the proof replays in full. Request 2 is settled: Astra extended the Lean proof to n/(log 2n)^(9/20) distances, so to every constant, and that replays in full too. Request 4 is done: the two reports came, and their corrections are in the two notes. The reply to request 3 is on paper and not yet verified by us |
+| [`2026-12-30/`](2026-12-30) | 1. The Lean file that is missing from the archived proof of Price's Assertion A. 2. Whether that proof reaches beyond n/√log 2n distances. 3. The strongest additive statement inside it. 4. A reading of the equilateral-triangle theorem and of Theorems 23 and 30 of the shortest-distances note | Passed on and answered on 30 December 2026, in two packages: [`2026-12-30-reply/`](2026-12-30-reply) and [`2026-12-30-reply-2/`](2026-12-30-reply-2). Request 1 is settled: the file arrived and the proof replays in full. Request 2 is settled: Astra extended the Lean proof to n/(log 2n)^(9/20) distances, so to every constant, and that replays in full too. Request 4 is done: the two reports came, and their corrections are in the two notes. The reply to request 3 is on paper and not yet verified by us. On 31 December 2026 the Lean proof of Assertion A was published, by Alon's decision, in [`../arithmetic-rigidity/assertion-a/`](../arithmetic-rigidity/assertion-a), and our Lean project proves `PriceP1` from it |
 
 ## Round of 30 December 2026
 
@@ -34,6 +34,13 @@ It follows our reading of Astra's consolidation of 30 December: branch
   Lean's kernel, and the final theorems, with 74,215 and 77,095 declarations beneath them, through a
   second, independent kernel. The statements are written with Mathlib alone in
   [`2026-12-30-reply-2/replay/Replay920/Statement.lean`](2026-12-30-reply-2/replay/Replay920/Statement.lean).
+- 31 December 2026: the two Lean projects of that package, the port and the extension, are public. Alon
+  decided it, and they are in
+  [`../arithmetic-rigidity/assertion-a/`](../arithmetic-rigidity/assertion-a), byte for byte as Astra sent
+  them. Our Lean project depends on the extension, and `PriceP1` is a theorem there
+  (`price_P1` in `arithmetic-rigidity/lean/ArithmeticRigidity/Price.lean`), also at the exponent 9/20 and
+  for every constant (`AssertionA.lean` beside it). The rest of the two packages, and Astra's archive,
+  stay private.
 - [`2026-12-30/4-to-read/READING-GUIDE.md`](2026-12-30/4-to-read/READING-GUIDE.md) is the guide to the two
   results of ours that we ask Astra to referee. Both reports came with the first reply. Their corrections
   are in the second version of the note in [`displacements/equilateral/`](../displacements/equilateral)
@@ -46,7 +53,7 @@ Lean next to it, and each depends only on the axioms `propext`, `Classical.choic
 |---|---|
 | The distinct distances theorem of Guth and Katz, c·n/log n, in Mathlib's vocabulary alone (`replay_distinct_distances`). The mathematics is Astra's; ours is the last step and the statement | [`1-missing-file/checks/GuthKatz.lean`](2026-12-30/1-missing-file/checks/GuthKatz.lean) |
 | A set with at most n/√log 2n distances has, at a coarse scale, a grid whose occupied cells have small doubling (`replay_coarse_doubling`). At that scale this says that the set is spread evenly, not that it is arithmetic | [`3-energy/CoarseDoubling.lean`](2026-12-30/3-energy/CoarseDoubling.lean) |
-| Astra's theorem `PriceEntropy.normalized_degree` is the statement `PriceP1` that our Lean project assumes (`arithmetic-rigidity/lean/ArithmeticRigidity/Price.lean`), in another vocabulary. Since the replay this is checked too: `PriceP1`, with our definitions copied line for line, is proved from it | [`2026-12-30-reply/replay/ReplayA/Bridge.lean`](2026-12-30-reply/replay/ReplayA/Bridge.lean) |
+| Astra's theorem `PriceEntropy.normalized_degree` is the statement `PriceP1` of our Lean project (`arithmetic-rigidity/lean/ArithmeticRigidity/Price.lean`), in another vocabulary. Since the replay this is checked too: `PriceP1`, with our definitions copied line for line, is proved from it. Since 31 December 2026 our project itself proves `PriceP1` in this way | [`2026-12-30-reply/replay/ReplayA/Bridge.lean`](2026-12-30-reply/replay/ReplayA/Bridge.lean) |
 
 [`2-threshold/Target.lean`](2026-12-30/2-threshold/Target.lean) and
 [`3-energy/Supply.lean`](2026-12-30/3-energy/Supply.lean) state in Lean what requests 2 and 3 ask for.
@@ -78,4 +85,7 @@ The check files compile against Astra's project, not against ours.
 
 The steps of the full replay, with the missing file, are in the section "How to run it again" of the
 [replay report](2026-12-30-reply/replay/REPLAY.md). The steps for the port to Lean 4.37.1 and for the
-extension are in the same section of the [second report](2026-12-30-reply-2/replay/REPLAY.md).
+extension are in the same section of the [second report](2026-12-30-reply-2/replay/REPLAY.md). Since
+31 December 2026 the port and the extension are in this repository
+([`../arithmetic-rigidity/assertion-a/`](../arithmetic-rigidity/assertion-a)), so the builds of that
+report can be repeated from public files.

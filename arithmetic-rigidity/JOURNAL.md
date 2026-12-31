@@ -656,3 +656,27 @@ uses "phi is a local character on V" and phi(g(nu)) = phi_V(nu)/phi_V(nu_0) with
   documentation. Our project now depends on that commit by git; `prepare_goel.py` is removed.
 - Rerun: his `scripts/check.sh` at that commit, our full `lake build` (357 modules) and
   `GoelAudit.lean`; all pass, and `GoelAudit.log` is unchanged.
+
+## Phase 40 (31 Dec, 04:20 to 07:30 UTC): Assertion A is a theorem of the Lean library
+
+- ChatGPT (GPT-6.3 Astra) proved Price's Assertion A in Lean; its package for Lean 4.37.1, with an
+  extension to sets with at most `n / (log 2n)^(9/20)` distances, came on 30 December and was replayed
+  that day (`requests-for-astra/2026-12-30-reply-2/`). On 31 December Alon decided to publish it. The two
+  Lean projects of the package are in `assertion-a/`, byte for byte, with a README on what they prove,
+  where they come from and how they were checked. Before that, all 1,812 files were searched for names,
+  addresses, paths and private notes: there are none.
+- Our Lean project requires the package by path. New file `lean/ArithmeticRigidity/AssertionA.lean`:
+  `as_printed` (which is (P1)), `nine_twentieths`, `every_constant`. `price_P1` in `Price.lean` is now
+  `AssertionA.as_printed`; the `sorry` is gone. Of the 2 `sorry`s of Price, `price_P2_P3` (Assertions B
+  and C) is left.
+- One obstacle. Astra's package and Tau Ceti, which Goel's package requires, both declare
+  `MvPolynomial.totalDegree_pderiv_le`, the same lemma with the type variables in opposite orders, and
+  Lean cannot load both. It is the only name the two share. The project therefore requires
+  `assertion-a/extended-renamed`, Astra's folder with that lemma renamed (4 lines in 3 files, made and
+  checked by `assertion-a/make_renamed.py`); the folders as sent are beside it, untouched.
+- Rerun: the full `lake build` (22,306 jobs, no error); `GoelAudit.lean` and `AssertionBAudit.lean`, whose
+  logs are unchanged byte for byte; the new `AssertionAAudit.lean` (13 theorems, the 3 standard axioms
+  each; `price_hypothesis` depends on `price_P2_P3` alone). Of the 2,469 object files of the 823 files of
+  Astra's that the library needs, 2,462 are byte for byte those of the build of 30 December, and the other
+  7 belong to the 3 edited files. The new theorems, with everything beneath them, pass Lean's kernel from
+  an export and nanoda (`assertion-a/checks/`).

@@ -1,0 +1,9 @@
+module   ArithmeticRigidity.Price
+theorems ArithmeticRigidity.price_P1 ArithmeticRigidity.AssertionA.as_printed ArithmeticRigidity.AssertionA.nine_twentieths ArithmeticRigidity.AssertionA.every_constant
+leanexport: exit code 0, 854630891 bytes, sha256 aadab3ca40ef1743856bb9c2967eb678e27d8a39e5819339ae2bc6633907d5ad
+leanchecker --from-export:
+Lean default kernel accepts the solution
+exit code 0
+nanoda:
+Checked 74203 declarations with no errors
+exit code 0
