@@ -344,6 +344,20 @@ PASS ArithmeticRigidity.AssertionB.excComparisons_total_le [propext, Classical.c
 PASS ArithmeticRigidity.AssertionB.three_mul_rpow_mul_exp_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.sum_card_excComparisons_le_exp [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.sum_card_excComparisons_le_rpow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motionSol_of_comparison [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_rel_relLabels [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_fst_relLabels_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_snd_relLabels_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.excComparison_of_not_mem_rel [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_sum_card_of_forall_exists [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_rpow_of_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.outside_total_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_monoPairs_outside_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_rel_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairs_to_relation [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairs_to_relation_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_offsets_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rel_relLabels_large [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -2661,6 +2675,461 @@ fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] [DecidableEq ι] α M H Lg U 
                                                           PassBound P pass ω C₁ (R ^ C₀) 0.95 ε₁ (Real.exp (-R ^ 30)) →
                                                             ∑ u ∈ 𝒰, ↑{cmp ∈ ⋯ | ⋯}.card ≤
                                                               R ^ (-100) * (ω * ↑P.card ^ 3)
+@motionSol_of_comparison : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq K] {α : (ι → E) →ₗ[E] K} {M : ι → ℕ} {P A : Finset K} {𝒰 : Finset E}
+  {sOf : K → K} {xOf : K → ι → ℤ},
+  (∀ p ∈ P, sOf p ∈ A ∧ (∀ (i : ι), |xOf p i| ≤ 2 * ↑(M i)) ∧ p = sOf p + α (intVec E (xOf p))) →
+    ∀ {u : E},
+      u ∈ 𝒰 →
+        ∀ {p q p' q' : K},
+          p ∈ P →
+            q ∈ P →
+              p' ∈ P →
+                q' ∈ P →
+                  p ≠ q →
+                    p' - q' = (algebraMap E K) u * (p - q) →
+                      MotionSol α M (P - P) 𝒰 (sOf p - sOf q, sOf p' - sOf q') u (xOf p - xOf q) (xOf p' - xOf q') ∧
+                        sOf p - sOf q + α (intVec E (xOf p - xOf q)) = p - q
+def ArithmeticRigidity.AssertionB.RelLabel.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : Field K] →
+          [inst_2 : Algebra E K] →
+            [inst_3 : DecidableEq ι] →
+              (α : (ι → E) →ₗ[E] K) →
+                (M : ι → ℕ) →
+                  (H : ℝ) →
+                    (Lg : Set ι) →
+                      Finset K → Finset E → Finset (K × K) → (K × ProjSpace α M H Lg) × K × ProjSpace α M H Lg → Prop :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] [DecidableEq ι] α M H Lg U 𝒰 𝒪 lm =>
+  Module.finrank E ↥(longSpan α (fun i => ↑(M i)) H Lg) ≤ 1 ∧
+    ∃ o ∈ 𝒪,
+      (∃ c, IsLift α M U 𝒰 o c) ∧
+        lm.1.1 - lm.2.1 = o.1 ∧
+          lm.1.2 - lm.2.2 = -(projLong α (fun i => ↑(M i)) H Lg) (Submodule.Quotient.mk (liftOf α M U 𝒰 o))
+def ArithmeticRigidity.AssertionB.relLabels.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : Field K] →
+          [inst_2 : Algebra E K] →
+            [inst_3 : DecidableEq ι] →
+              (α : (ι → E) →ₗ[E] K) →
+                (M : ι → ℕ) →
+                  (H : ℝ) →
+                    (Lg : Set ι) →
+                      Finset K →
+                        Finset E →
+                          Finset (K × K) →
+                            Finset (K × ProjSpace α M H Lg) →
+                              Finset ((K × ProjSpace α M H Lg) × K × ProjSpace α M H Lg) :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] [DecidableEq ι] α M H Lg U 𝒰 𝒪 Ls =>
+  Finset.filter (RelLabel α M H Lg U 𝒰 𝒪) (Ls ×ˢ Ls)
+@mem_rel_relLabels : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : DecidableEq K] {α : (ι → E) →ₗ[E] K} {M : ι → ℕ} {H : ℝ}
+  {Lg : Set ι} {U : Finset K} {𝒰 : Finset E} {𝒪 : Finset (K × K)} {P : Finset K} {sOf : K → K} {xOf : K → ι → ℤ}
+  {p q : K},
+  (p, q) ∈ rel P (ptLabel α M H Lg sOf xOf) (relLabels α M H Lg U 𝒰 𝒪 (Finset.image (ptLabel α M H Lg sOf xOf) P)) ↔
+    p ∈ P ∧
+      q ∈ P ∧
+        Module.finrank E ↥(longSpan α (fun i => ↑(M i)) H Lg) ≤ 1 ∧
+          ∃ o ∈ 𝒪,
+            (∃ c, IsLift α M U 𝒰 o c) ∧
+              sOf p - sOf q = o.1 ∧
+                (projLong α (fun i => ↑(M i)) H Lg) (Submodule.Quotient.mk (intVec E (xOf p))) -
+                    (projLong α (fun i => ↑(M i)) H Lg) (Submodule.Quotient.mk (intVec E (xOf q))) =
+                  -(projLong α (fun i => ↑(M i)) H Lg) (Submodule.Quotient.mk (liftOf α M U 𝒰 o))
+@card_filter_fst_relLabels_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [DecidableEq K] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) (H : ℝ) (Lg : Set ι)
+  (U : Finset K) (𝒰 : Finset E) (𝒪 : Finset (K × K)) (Ls : Finset (K × ProjSpace α M H Lg)) (l : K × ProjSpace α M H Lg)
+  [inst_5 : DecidablePred fun e => e.1 = l], {e ∈ relLabels α M H Lg U 𝒰 𝒪 Ls | e.1 = l}.card ≤ 𝒪.card
+@card_filter_snd_relLabels_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [DecidableEq K] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) (H : ℝ) (Lg : Set ι)
+  (U : Finset K) (𝒰 : Finset E) (𝒪 : Finset (K × K)) (Ls : Finset (K × ProjSpace α M H Lg)) (m : K × ProjSpace α M H Lg)
+  [inst_5 : DecidablePred fun e => e.2 = m], {e ∈ relLabels α M H Lg U 𝒰 𝒪 Ls | e.2 = m}.card ≤ 𝒪.card
+@excComparison_of_not_mem_rel : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : DecidableEq ι] [inst_4 : DecidableEq K] {α : (ι → E) →ₗ[E] K} {M : ι → ℕ} {H : ℝ}
+  {Lg : Set ι} {P A : Finset K} {𝒰 : Finset E} {sOf : K → K} {xOf : K → ι → ℤ},
+  (∀ p ∈ P, sOf p ∈ A ∧ (∀ (i : ι), |xOf p i| ≤ 2 * ↑(M i)) ∧ p = sOf p + α (intVec E (xOf p))) →
+    ∀ {u : E},
+      u ∈ 𝒰 →
+        ∀ {p q p' q' : K},
+          p ∈ P →
+            q ∈ P →
+              p' ∈ P →
+                q' ∈ P →
+                  p ≠ q →
+                    p' - q' = (algebraMap E K) u * (p - q) →
+                      (p, q) ∉
+                          rel P (ptLabel α M H Lg sOf xOf)
+                            (relLabels α M H Lg (P - P) 𝒰 ((A - A) ×ˢ (A - A))
+                              (Finset.image (ptLabel α M H Lg sOf xOf) P)) →
+                        ExcComparison α M H Lg (P - P) 𝒰 (liftOf α M (P - P) 𝒰) sOf xOf u ((p, q), p', q')
+def ArithmeticRigidity.AssertionB.Listed.{u_2} : (K : Type u_2) →
+  [inst : Field K] → [NumberField K] → ℝ → Finset K → K → Prop :=
+fun K [Field K] [NumberField K] R T u =>
+  rotHeight K u ≤ R ^ 2 ∧ ∃ w ∈ T, SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊)) u w
+@card_monoPairs_outside_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K] [inst_6 : Fintype ι]
+  [inst_7 : DecidableEq ι] {γ : Type u_4} [inst_8 : DecidableEq γ] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H : ℝ}
+  (Lg : Set ι),
+  1 ≤ R →
+    224 * ↑(Module.finrank ℚ K) ≤ R ^ 2e-2 →
+      ↑(Fintype.card ι) ≤ R ^ 1e-2 →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              (∀ i ∈ Lg, Real.exp (R ^ 8) ≤ ↑(M i)) →
+                ∀ {i₀ : ι},
+                  i₀ ∈ Lg →
+                    α (Pi.single i₀ 1) ≠ 0 →
+                      ∀ (P : Finset K),
+                        ↑(P - P).card ≤ Real.exp (R ^ 5e-3) * ↑P.card →
+                          (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ ↑(M i)) → α (intVec E x) ∈ P - P + (P - P)) →
+                            ∏ i, (2 * ↑(M i) + 1) ≤ Real.exp (R ^ 1e-2) * ↑P.card →
+                              ∀ (τ : E ≃+* E) (T : Finset K),
+                                ↑T.card ≤ Real.exp (R ^ 0.1) →
+                                  ∀ (𝒰 : Finset E),
+                                    (∀ u ∈ 𝒰,
+                                        u * τ u = 1 ∧
+                                          R ^ 0.2 ≤ rotHeight K ((algebraMap E K) u) ∧
+                                            rotHeight K ((algebraMap E K) u) ≤ R ^ 2 ∧
+                                              ∃ w ∈ T,
+                                                SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊))
+                                                  ((algebraMap E K) u) w) →
+                                      ∀ (A : Finset K),
+                                        2 * ↑A.card ≤ Real.exp (R ^ 1e-2) →
+                                          ∀ (sOf : K → K) (xOf : K → ι → ℤ),
+                                            (∀ p ∈ P,
+                                                sOf p ∈ A ∧
+                                                  (∀ (i : ι), |xOf p i| ≤ 2 * ↑(M i)) ∧
+                                                    p = sOf p + α (intVec E (xOf p))) →
+                                              Real.exp (R ^ 100) ≤ 2 * ↑P.card →
+                                                ∀ {ω C₁ C₀ : ℝ},
+                                                  0 ≤ ω →
+                                                    0 ≤ C₁ →
+                                                      0 ≤ C₀ →
+                                                        (100 * (C₀ + 101)) ^ 100 ≤ R →
+                                                          ∀ (pass : Finset (K × K)),
+                                                            PassBound P pass ω C₁ (R ^ C₀) 0.95 (Real.exp (-R ^ 0.32))
+                                                                (Real.exp (-R ^ 30)) →
+                                                              ∀ (emb : K →+* ℂ) {C : ℝ},
+                                                                0 ≤ C →
+                                                                  RichMotionTail (Finset.image (⇑emb) P) C →
+                                                                    7 * ↑(Module.finrank ℚ K) ^ 2 * (R ^ 0.2 + 1) +
+                                                                          C₀ * Real.log R ≤
+                                                                        0.9 * R ^ 0.21 →
+                                                                      (∀ (ρ t : K),
+                                                                          ‖emb ρ‖ = 1 →
+                                                                            R ^ 0.2 < rotHeight K ρ →
+                                                                              Listed K R T ρ →
+                                                                                ↑P.card * Real.exp (-R ^ 4) ≤
+                                                                                    ↑(matchSet P ρ t).card →
+                                                                                  ∃ u ∈ 𝒰, (algebraMap E K) u = ρ) →
+                                                                        ∀ S ⊆ pass,
+                                                                          S ⊆ P ×ˢ P →
+                                                                            (∀ s ∈ S, s.1 ≠ s.2) →
+                                                                              ∀ (col : K × K → γ),
+                                                                                (∀ s ∈ S,
+                                                                                    ∀ s' ∈ S,
+                                                                                      col s = col s' →
+                                                                                        ‖emb (s.1 - s.2)‖ =
+                                                                                          ‖emb (s'.1 - s'.2)‖) →
+                                                                                  ∀ {c₂ : ℝ},
+                                                                                    ↑{c ∈ S ×ˢ S |
+                                                                                              col c.1 = col c.2 ∧
+                                                                                                ¬Listed K R T
+                                                                                                    ((c.2.1 - c.2.2) /
+                                                                                                      (c.1.1 -
+                                                                                                        c.1.2))}.card ≤
+                                                                                        c₂ *
+                                                                                          (ω * ↑P.card ^ 3 * R ^ 0.21) →
+                                                                                      ↑(monoPairs
+                                                                                              (S \
+                                                                                                rel P
+                                                                                                  (ptLabel α M H Lg sOf
+                                                                                                    xOf)
+                                                                                                  (relLabels α M H Lg
+                                                                                                    (P - P) 𝒰
+                                                                                                    ((A - A) ×ˢ (A - A))
+                                                                                                    (Finset.image
+                                                                                                      (ptLabel α M H Lg
+                                                                                                        sOf xOf)
+                                                                                                      P)))
+                                                                                              col).card ≤
+                                                                                        (c₂ + 12 * C₁ * C + 3) *
+                                                                                          (ω * ↑P.card ^ 3 * R ^ 0.21)
+@card_sdiff_rel_le : ∀ {α : Type u_1} {Λ : Type u_2} [inst : DecidableEq Λ] [inst_1 : DecidableEq α] {γ : Type u_3}
+  [inst_2 : DecidableEq γ] {P : Finset α} {lab : α → Λ} {E : Finset (Λ × Λ)} {S : Finset (α × α)} {col : α × α → γ}
+  {ω D L R Cs c₂ : ℝ},
+  0 < P.card →
+    0 < ω →
+      0 < L →
+        0 < R →
+          0 ≤ Cs →
+            0 ≤ c₂ →
+              ↑(Finset.image col S).card ≤ D * R ^ 4e-2 →
+                D ≤ Cs * ↑P.card / √L →
+                  ↑(monoPairs (S \ rel P lab E) col).card ≤ c₂ * (ω * ↑P.card ^ 3 * R ^ 0.21) →
+                    R ^ 0.4 ≤ ω * √L → ↑(S \ rel P lab E).card ≤ √(c₂ * Cs * R ^ (-0.15)) * (ω * ↑P.card ^ 2)
+@pairs_to_relation : ∀ {α : Type u_1} {Λ : Type u_2} [inst : DecidableEq Λ] [inst_1 : DecidableEq α] {P : Finset α}
+  {lab : α → Λ} {E : Finset (Λ × Λ)} {pass S : Finset (α × α)} {ω θ η C₁ B s ε₁ ε₂ Δ N : ℝ},
+  0 < P.card →
+    0 < ω →
+      0 ≤ C₁ →
+        0 ≤ B →
+          0 ≤ s →
+            0 ≤ ε₁ →
+              0 ≤ ε₂ →
+                0 ≤ Δ →
+                  ↑(Finset.image lab P).card ≤ N →
+                    (∀ (l : Λ), ↑{e ∈ E | e.1 = l}.card ≤ Δ) →
+                      (∀ (m : Λ), ↑{e ∈ E | e.2 = m}.card ≤ Δ) →
+                        (∀ e ∈ E,
+                            ε₁ ≤ dens P lab e.1 →
+                              ε₁ ≤ dens P lab e.2 →
+                                ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                  C₁ * (dens P lab e.1 * dens P lab e.2) * (ω * ↑P.card ^ 2)) →
+                          (∀ e ∈ E,
+                              ε₂ ≤ dens P lab e.1 →
+                                ε₂ ≤ dens P lab e.2 →
+                                  ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                    B * (dens P lab e.1 * dens P lab e.2) * (ω * ↑P.card ^ 2)) →
+                            (∀ e ∈ E,
+                                ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                  B * (dens P lab e.1 * dens P lab e.2) ^ s * (ω * ↑P.card ^ 2)) →
+                              S ⊆ pass →
+                                θ * (ω * ↑P.card ^ 2) ≤ ↑S.card →
+                                  ↑(S \ rel P lab E).card ≤ η * (ω * ↑P.card ^ 2) →
+                                    (θ - η - N * Δ * B * ε₂ ^ s - 2 * Δ * B * ε₁) * ↑P.card ^ 2 ≤
+                                      C₁ * ↑(rel P lab E).card
+@pairs_to_relation_explicit : ∀ {α : Type u_1} {Λ : Type u_2} [inst : DecidableEq Λ] [inst_1 : DecidableEq α]
+  {γ : Type u_3} [inst_2 : DecidableEq γ] {P : Finset α} {lab : α → Λ} {E : Finset (Λ × Λ)} {pass S : Finset (α × α)}
+  {col : α × α → γ} {ω θ C₁ c C₀ D L R Cs c₂ : ℝ},
+  0 < P.card →
+    0 < ω →
+      0 ≤ C₁ →
+        0 ≤ c →
+          0 ≤ C₀ →
+            0 < L →
+              0 ≤ Cs →
+                0 ≤ c₂ →
+                  2 * (c + C₀ + 2) ≤ R →
+                    c + 100 * C₀ + 1 ≤ R ^ 1e-2 →
+                      ↑(Finset.image lab P).card ≤ Real.exp (R ^ 11) →
+                        (∀ (l : Λ), ↑{e ∈ E | e.1 = l}.card ≤ Real.exp (c * R ^ 1e-2)) →
+                          (∀ (m : Λ), ↑{e ∈ E | e.2 = m}.card ≤ Real.exp (c * R ^ 1e-2)) →
+                            (∀ e ∈ E,
+                                Real.exp (-R ^ 0.32) ≤ dens P lab e.1 →
+                                  Real.exp (-R ^ 0.32) ≤ dens P lab e.2 →
+                                    ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                      C₁ * (dens P lab e.1 * dens P lab e.2) * (ω * ↑P.card ^ 2)) →
+                              (∀ e ∈ E,
+                                  Real.exp (-R ^ 30) ≤ dens P lab e.1 →
+                                    Real.exp (-R ^ 30) ≤ dens P lab e.2 →
+                                      ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                        R ^ C₀ * (dens P lab e.1 * dens P lab e.2) * (ω * ↑P.card ^ 2)) →
+                                (∀ e ∈ E,
+                                    ↑(pass ∩ cls P lab e.1 ×ˢ cls P lab e.2).card ≤
+                                      R ^ C₀ * (dens P lab e.1 * dens P lab e.2) ^ 0.95 * (ω * ↑P.card ^ 2)) →
+                                  S ⊆ pass →
+                                    θ * (ω * ↑P.card ^ 2) ≤ ↑S.card →
+                                      ↑(Finset.image col S).card ≤ D * R ^ 4e-2 →
+                                        D ≤ Cs * ↑P.card / √L →
+                                          ↑(monoPairs (S \ rel P lab E) col).card ≤ c₂ * (ω * ↑P.card ^ 3 * R ^ 0.21) →
+                                            R ^ 0.4 ≤ ω * √L →
+                                              (θ - √(c₂ * Cs * R ^ (-0.15)) - Real.exp (-R) -
+                                                    2 * Real.exp (-R ^ 1e-2)) *
+                                                  ↑P.card ^ 2 ≤
+                                                C₁ * ↑(rel P lab E).card
+@card_offsets_le_exp : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {R : ℝ} (A : Finset K),
+  2 * ↑A.card ≤ Real.exp (R ^ 1e-2) → ↑((A - A) ×ˢ (A - A)).card ≤ Real.exp (4 * R ^ 1e-2)
+@rel_relLabels_large : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K] [inst_6 : Fintype ι]
+  [inst_7 : DecidableEq ι] {γ : Type u_4} [inst_8 : DecidableEq γ] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H : ℝ}
+  (Lg : Set ι),
+  1 ≤ R →
+    224 * ↑(Module.finrank ℚ K) ≤ R ^ 2e-2 →
+      ↑(Fintype.card ι) ≤ R ^ 1e-2 →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              (∀ i ∈ Lg, Real.exp (R ^ 8) ≤ ↑(M i)) →
+                ∀ {i₀ : ι},
+                  i₀ ∈ Lg →
+                    α (Pi.single i₀ 1) ≠ 0 →
+                      ∀ (P : Finset K),
+                        ↑(P - P).card ≤ Real.exp (R ^ 5e-3) * ↑P.card →
+                          (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ ↑(M i)) → α (intVec E x) ∈ P - P + (P - P)) →
+                            ∏ i, (2 * ↑(M i) + 1) ≤ Real.exp (R ^ 1e-2) * ↑P.card →
+                              ∀ (τ : E ≃+* E) (T : Finset K),
+                                ↑T.card ≤ Real.exp (R ^ 0.1) →
+                                  ∀ (𝒰 : Finset E),
+                                    (∀ u ∈ 𝒰,
+                                        u * τ u = 1 ∧
+                                          R ^ 0.2 ≤ rotHeight K ((algebraMap E K) u) ∧
+                                            rotHeight K ((algebraMap E K) u) ≤ R ^ 2 ∧
+                                              ∃ w ∈ T,
+                                                SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊))
+                                                  ((algebraMap E K) u) w) →
+                                      ∀ (A : Finset K),
+                                        2 * ↑A.card ≤ Real.exp (R ^ 1e-2) →
+                                          ∀ (sOf : K → K) (xOf : K → ι → ℤ),
+                                            (∀ p ∈ P,
+                                                sOf p ∈ A ∧
+                                                  (∀ (i : ι), |xOf p i| ≤ 2 * ↑(M i)) ∧
+                                                    p = sOf p + α (intVec E (xOf p))) →
+                                              Real.exp (R ^ 100) ≤ 2 * ↑P.card →
+                                                ∀ {ω C₁ C₀ : ℝ},
+                                                  0 < ω →
+                                                    0 ≤ C₁ →
+                                                      0 ≤ C₀ →
+                                                        (100 * (C₀ + 101)) ^ 100 ≤ R →
+                                                          ∀ (pass : Finset (K × K)),
+                                                            PassBound P pass ω C₁ (R ^ C₀) 0.95 (Real.exp (-R ^ 0.32))
+                                                                (Real.exp (-R ^ 30)) →
+                                                              ∀ (emb : K →+* ℂ) {C : ℝ},
+                                                                0 ≤ C →
+                                                                  RichMotionTail (Finset.image (⇑emb) P) C →
+                                                                    7 * ↑(Module.finrank ℚ K) ^ 2 * (R ^ 0.2 + 1) +
+                                                                          C₀ * Real.log R ≤
+                                                                        0.9 * R ^ 0.21 →
+                                                                      (∀ (ρ t : K),
+                                                                          ‖emb ρ‖ = 1 →
+                                                                            R ^ 0.2 < rotHeight K ρ →
+                                                                              Listed K R T ρ →
+                                                                                ↑P.card * Real.exp (-R ^ 4) ≤
+                                                                                    ↑(matchSet P ρ t).card →
+                                                                                  ∃ u ∈ 𝒰, (algebraMap E K) u = ρ) →
+                                                                        ∀ S ⊆ pass,
+                                                                          S ⊆ P ×ˢ P →
+                                                                            (∀ s ∈ S, s.1 ≠ s.2) →
+                                                                              ∀ (col : K × K → γ),
+                                                                                (∀ s ∈ S,
+                                                                                    ∀ s' ∈ S,
+                                                                                      col s = col s' →
+                                                                                        ‖emb (s.1 - s.2)‖ =
+                                                                                          ‖emb (s'.1 - s'.2)‖) →
+                                                                                  ∀ {c₂ : ℝ},
+                                                                                    ↑{c ∈ S ×ˢ S |
+                                                                                              col c.1 = col c.2 ∧
+                                                                                                ¬Listed K R T
+                                                                                                    ((c.2.1 - c.2.2) /
+                                                                                                      (c.1.1 -
+                                                                                                        c.1.2))}.card ≤
+                                                                                        c₂ *
+                                                                                          (ω * ↑P.card ^ 3 * R ^ 0.21) →
+                                                                                      ∀ {θ D L Cs : ℝ},
+                                                                                        0 < L →
+                                                                                          0 ≤ Cs →
+                                                                                            θ * (ω * ↑P.card ^ 2) ≤
+                                                                                                ↑S.card →
+                                                                                              ↑(Finset.image col
+                                                                                                        S).card ≤
+                                                                                                  D * R ^ 4e-2 →
+                                                                                                D ≤ Cs * ↑P.card / √L →
+                                                                                                  R ^ 0.4 ≤ ω * √L →
+                                                                                                    (θ -
+                                                                                                            √((c₂ +
+                                                                                                                      12 *
+                                                                                                                          C₁ *
+                                                                                                                        C +
+                                                                                                                    3) *
+                                                                                                                  Cs *
+                                                                                                                R ^
+                                                                                                                  (-0.15))) *
+                                                                                                          (ω *
+                                                                                                            ↑P.card ^
+                                                                                                              2) ≤
+                                                                                                        ↑(S ∩
+                                                                                                              rel P
+                                                                                                                (ptLabel
+                                                                                                                  α M H
+                                                                                                                  Lg sOf
+                                                                                                                  xOf)
+                                                                                                                (relLabels
+                                                                                                                  α M H
+                                                                                                                  Lg
+                                                                                                                  (P -
+                                                                                                                    P)
+                                                                                                                  𝒰
+                                                                                                                  ((A -
+                                                                                                                      A) ×ˢ
+                                                                                                                    (A -
+                                                                                                                      A))
+                                                                                                                  (Finset.image
+                                                                                                                    (ptLabel
+                                                                                                                      α
+                                                                                                                      M
+                                                                                                                      H
+                                                                                                                      Lg
+                                                                                                                      sOf
+                                                                                                                      xOf)
+                                                                                                                    P))).card ∧
+                                                                                                      (θ -
+                                                                                                                  √((c₂ +
+                                                                                                                            12 *
+                                                                                                                                C₁ *
+                                                                                                                              C +
+                                                                                                                          3) *
+                                                                                                                        Cs *
+                                                                                                                      R ^
+                                                                                                                        (-0.15)) -
+                                                                                                                Real.exp
+                                                                                                                  (-R) -
+                                                                                                              2 *
+                                                                                                                Real.exp
+                                                                                                                  (-R ^
+                                                                                                                      1e-2)) *
+                                                                                                            ↑P.card ^
+                                                                                                              2 ≤
+                                                                                                          C₁ *
+                                                                                                            ↑(rel P
+                                                                                                                  (ptLabel
+                                                                                                                    α M
+                                                                                                                    H Lg
+                                                                                                                    sOf
+                                                                                                                    xOf)
+                                                                                                                  (relLabels
+                                                                                                                    α M
+                                                                                                                    H Lg
+                                                                                                                    (P -
+                                                                                                                      P)
+                                                                                                                    𝒰
+                                                                                                                    ((A -
+                                                                                                                        A) ×ˢ
+                                                                                                                      (A -
+                                                                                                                        A))
+                                                                                                                    (Finset.image
+                                                                                                                      (ptLabel
+                                                                                                                        α
+                                                                                                                        M
+                                                                                                                        H
+                                                                                                                        Lg
+                                                                                                                        sOf
+                                                                                                                        xOf)
+                                                                                                                      P))).card ∧
+                                                                                                        (√((c₂ +
+                                                                                                                      12 *
+                                                                                                                          C₁ *
+                                                                                                                        C +
+                                                                                                                    3) *
+                                                                                                                  Cs *
+                                                                                                                R ^
+                                                                                                                  (-0.15)) <
+                                                                                                            θ →
+                                                                                                          Module.finrank
+                                                                                                              E
+                                                                                                              ↥(longSpan
+                                                                                                                  α
+                                                                                                                  (fun
+                                                                                                                      i =>
+                                                                                                                    ↑(M
+                                                                                                                        i))
+                                                                                                                  H
+                                                                                                                  Lg) =
+                                                                                                            1)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

@@ -56,7 +56,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `ZeroProjectionSum.lean` prove the second count for one pair of offsets.
   `ExceptionalPairs.lean` adds these counts, and the count for one rotation, over the pairs of
   offsets, which ends Section 22.5. `ComparisonCost.lean` proves the first step of Section 22.6,
-  the cost of the comparisons in the exceptional cases. The other estimates are not formalized. Report:
+  the cost of the comparisons in the exceptional cases, and `LabelRelation.lean` the rest of that
+  section as far as Assertion B uses it: the relation (22.12) is large, and `dim_E W₀ = 1`.
+  The other estimates are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -399,8 +401,36 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     of (22.2) with `B = R^{C₀}`, exponent `0.95` and threshold `e^{−R³⁰}`, the exceptional
     comparisons with a passing first segment, over all rotations of `𝒰`, number at most
     `3 R^{C₀} e^{−R^0.18} ω n³`); `sum_card_excComparisons_le_rpow` (at most `R^{−100} ω n³`
-    for `R ≥ (100 (C₀ + 101))^100`). Not formalized: the rest of Section 22.6 (the relation
-    `𝓔` of (22.12), and that the same-colour comparisons outside it are all counted).
+    for `R ≥ (100 (C₀ + 101))^100`). The rest of Section 22.6 is in `LabelRelation.lean`.
+  - `LabelRelation.lean`: Section 22.6 from its third paragraph on: the relation `𝓔` of (22.12).
+    `RelLabel`, `relLabels` (the pairs of labels of (22.12): `dim_E W₀ ≤ 1`, and for some pair
+    of offsets `o = (s, t)` with two witnesses, `s_p − s_q = s` and
+    `ψ([x_p]) − ψ([x_q]) = −ψ([c_o])`; the relation is `rel P lab (relLabels …)`),
+    `mem_rel_relLabels`; `card_filter_fst_relLabels_le`, `card_filter_snd_relLabels_le` (a
+    label is in at most `#𝒪` pairs on either side), `card_offsets_le_exp`
+    (`#((A − A) ×ˢ (A − A)) ≤ e^{4R^0.01}`); `motionSol_of_comparison`,
+    `excComparison_of_not_mem_rel` (**outside the relation, a comparison is exceptional**: if
+    its ratio is in `𝒰`, `p ≠ q` and `(p, q)` is not in the relation, it is one of the
+    comparisons of `ComparisonCost.lean`); `Listed` (the condition (22.3) on a ratio);
+    `card_monoPairs_outside_le` (**the same-colour comparisons outside the relation are all
+    counted**: for a set `S` of nonzero passing segments with a colouring that refines length,
+    the ordered pairs of segments of one colour with the first one outside the relation number
+    at most `(c₂ + 12 C₁ C + 3) ω n³ R^0.21`; they are of 4 kinds: ratio that fails (22.3), by
+    hypothesis at most `c₂ ω n³ R^0.21`; ratio of height at most `R^0.2`
+    (`small_height_cost_of_tail`); motion with fewer than `n e^{−R⁴}` point matches
+    (`omission_small_matches`); middle rotation, and then exceptional
+    (`sum_card_excComparisons_le_rpow`)); `card_sdiff_rel_le` (the Cauchy–Schwarz step: at
+    most `√(c C* R^−0.15) ω n²` segments of `S` outside the relation), `pairs_to_relation`,
+    `pairs_to_relation_explicit` (the count of `PairsToPoints.lean` for the relation itself);
+    `rel_relLabels_large` (**the relation is large, and `dim_E W₀ = 1`**: with
+    `c = c₂ + 12 C₁ C + 3`, at least `(θ − √(c C* R^−0.15)) ω n²` retained segments are in the
+    relation, `(θ − √(c C* R^−0.15) − e^{−R} − 2 e^{−R^0.01}) n² ≤ C₁ |𝓔|`, and
+    `dim_E W₀ = 1` if `√(c C* R^−0.15) < θ`). Hypotheses that are not proved: the bound (22.2),
+    the theorem of Guth and Katz (`RichMotionTail`), the retained segments with their colours
+    and the exceptions to (22.3), and that `𝒰` contains every rotation of height above `R^0.2`
+    that satisfies (22.3) and occurs in a motion with at least `n e^{−R⁴}` point matches. Not
+    formalized: the 2 passages of Section 22.6 on the additional hypotheses of
+    Proposition 22.1, which Assertion B does not use.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

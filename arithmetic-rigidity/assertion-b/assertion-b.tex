@@ -71,9 +71,9 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, on the
 theorem of Guth and Katz on rich motions, which another Lean project proves, Sections
-22.3 to~22.5, and the first step of Section~22.6. The last sections
-describe them, state what a formal proof still has to supply, and list what remains to be
-done.
+22.3 to~22.5, and Section~22.6 apart from 2 passages that Assertion~B does not use. The
+last sections describe them, state what a formal proof still has to supply, and list what
+remains to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -217,11 +217,20 @@ just listed. The exceptional comparisons whose ratio is a middle rotation from t
 of (22.3) and whose first segment is a passing pair number at most
 $3R^{C_0}e^{-R^{0.18}}\omega n^3$, under the second and third lines of the bound (22.2)
 for the passing pairs. For large $R$ this is below $\omega n^3R^{-100}$, the cost that
-the manuscript states.
+the manuscript states. The eighteenth is the rest of Section~22.6, as far as Assertion~B
+uses it. It defines the relation $\cE$ of (22.12) as a set of pairs of labels. It proves
+that a comparison between retained segments of one colour whose first segment lies outside
+$\cE$ is of one of 4 kinds, each of them counted before: its ratio fails (22.3), or has
+height at most $R^{0.2}$, or its motion matches fewer than $n\,e^{-R^4}$ points, or the
+comparison is exceptional. So these comparisons number at most
+$(c_2+12\,C_1C+3)\,\omega n^3R^{0.21}$, where $c_2$ is the constant of the exceptions to
+(22.3), $C_1$ the constant of the first line of (22.2), and $C$ the constant of Guth and
+Katz. With the first passage this gives $C_1\,|\cE|\ge(\theta-o(1))\,n^2$ and
+$\dim_EW_0=1$, the 2 facts from which Section~22.7 builds the box.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 17
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 18
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -987,15 +996,16 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Seventeen passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Eighteen passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 14 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 15 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
 Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
 count of Section~22.5 for one pair of offsets, the fourteenth and the fifteenth are
 its second count for one pair of offsets, the sixteenth is the sum over the pairs of
-offsets, which ends that section, and the seventeenth is the first step of Section~22.6,
-the cost of the comparisons in the exceptional cases. The thirteenth also contains the one count
+offsets, which ends that section, the seventeenth is the first step of Section~22.6,
+the cost of the comparisons in the exceptional cases, and the eighteenth is the rest of
+that section, the relation (22.12). The thirteenth also contains the one count
 of Section~22.2 that item~5 leaves out. Their proofs use
 additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
@@ -2457,19 +2467,164 @@ the manuscript are the pairs of labels here, one for a point and one for its ima
 the set $\mathcal U$ is any finite set of rotations of $E$ of height between $R^{0.2}$ and
 $R^2$ with their orders in the list of (22.3), as in item~16.
 
-Not formalized: the rest of Section~22.6. It defines the relation $\cE$ of (22.12), and it
-states that every comparison between retained segments of one colour outside $\cE$ is
-counted in Section~22.2, among the exceptions to (22.3), or here. With that, the count of
-item~1 applies.
+The rest of Section~22.6 defines the relation $\cE$ of (22.12), and it states that every
+comparison between retained segments of one colour outside $\cE$ is counted in
+Section~22.2, among the exceptions to (22.3), or here. With that, the count of item~1
+applies. This is item~18.
+\item \emph{Section~22.6: the relation (22.12), and that it is large}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/LabelRelation.lean}{LabelRelation.lean}.
+Section~22.6 continues: ``Define $\cE\subseteq P^2$ to be empty if $\dim_EW_0\ge2$.
+Otherwise take all pairs $p,q$ for which, for some two-witness offset pair $s,t$ of \S22.4
+with its fixed $c$,
+\[
+   s_p-s_q=s,\qquad\psi([x_p])-\psi([x_q])=-\psi([c]). \tag{22.12}
+\]
+This does not use the passing or color requirements. Among the retained passing segments
+outside $\cE$, all same-color comparisons were counted in the preceding estimates, in
+\S22.2 or in the exceptions to (22.3).'' The Cauchy--Schwarz inequality on colours and the
+partition of $P$ by labels follow, and the section concludes that $\cE$ contains
+$\gg\omega n^2$ passing pairs, that $\dim_EW_0=1$, and that $|\cE|\gg n^2$.
+
+This item defines $\cE$, proves the sentence on the comparisons, and joins it to the count
+of item~1. The notation is that of items 16 and~17: $\mathcal U$ is a finite set of
+rotations of $E$, the points have their representations $p=s_p+\alpha x_p$ with
+$s_p\in A$, the label of $p$ is $\lambda(p)=(s_p,\psi([x_p]))$, and $c_o$ is the lift that
+item~16 fixes for a pair of offsets $o$ with two witnesses. The pairs of offsets are the
+elements of $\mathcal O=(A-A)\times(A-A)$.
+
+\emph{The relation.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{RelLabel}, \texttt{relLabels}: the set $\mathcal L$ of the pairs
+$(\lambda,\mu)$ of labels of points of $P$, $\lambda=(s,\xi)$ and $\mu=(s',\xi')$, such
+that $\dim_EW_0\le1$ and some $o=(s_o,t_o)\in\mathcal O$ with two witnesses has
+$s-s'=s_o$ and $\xi-\xi'=-\psi([c_o])$. The relation $\cE$ is the set of the pairs
+$(p,q)\in P^2$ with $(\lambda(p),\lambda(q))\in\mathcal L$, and
+\texttt{mem\_rel\_relLabels} states that these are the pairs of (22.12). So $\cE$ is a
+union of products of classes of labels, which is the form that item~1 needs.
+\item \texttt{card\_filter\_fst\_relLabels\_le} and
+\texttt{card\_filter\_snd\_relLabels\_le}: a label is the first member of at most
+$|\mathcal O|$ pairs of $\mathcal L$, and the second member of at most $|\mathcal O|$.
+``Each part is paired in (22.12) with at most $\exp(O(R^{0.01}))$ other parts in either
+role, since $s,t$ and the label in one role specify the label in the other.''
+\item \texttt{card\_offsets\_le\_exp}: $|\mathcal O|\le|A|^4\le e^{4R^{0.01}}$ when
+$2|A|\le e^{R^{0.01}}$.
+\end{itemize}
+
+\emph{Outside the relation, a comparison is exceptional.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{excComparison\_of\_not\_mem\_rel}: let $((p,q),(p',q'))$ be a comparison
+with $p\ne q$ whose ratio $u$ lies in $\mathcal U$. If $(p,q)\notin\cE$, then the
+comparison is exceptional for $u$, in the sense of item~17.
+\end{itemize}
+The comparison is a solution of (22.6) for its pair of offsets
+$o=(s_p-s_q,\,s_{p'}-s_{q'})\in\mathcal O$, with $x=x_p-x_q$
+(\texttt{motionSol\_of\_comparison}). Suppose that it is not exceptional. Then a second
+rotation occurs in a solution for $o$, so $o$ has two witnesses; and
+$\psi([c_o+x_p-x_q])=0$, which is the second equation of (22.12); and $\dim_EW_0\le1$. So
+$(p,q)\in\cE$.
+
+\emph{The comparisons outside the relation are all counted.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{Listed}: for a finite list $T\subset K$, an element $u$ of $K$
+\emph{satisfies (22.3)} if $h(u)\le R^2$ and the orders of $u$ at the primes above the
+rational primes $p\le R^J$, $J=(d+2)^{10}\lceil\log R\rceil$, are those of a member
+of~$T$.
+\item \texttt{card\_monoPairs\_outside\_le}: assume the conditions of the last theorem of
+item~17, with all 3 lines of \eqref{eq:22-2}. Let $S$ be a set of passing pairs $(p,q)$
+with $p\ne q$, the retained segments, with a colouring such that two segments of one
+colour have the same length under an embedding $\iota$ of $K$ into $\C$. Assume that
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=1pt]
+\item[(a)] at most $c_2\,\omega n^3R^{0.21}$ ordered pairs of segments of $S$ of one
+colour have a ratio that does not satisfy (22.3);
+\item[(b)] \texttt{RichMotionTail} holds for $\iota(P)$ with a constant $C$, and
+$7d^2(R^{0.2}+1)+C_0\log R\le0.9\,R^{0.21}$, as in item~5;
+\item[(c)] every $\rho\in K$ with $|\iota\rho|=1$ and $h(\rho)>R^{0.2}$ that satisfies
+(22.3) and is the linear part of a motion with $k_g\ge n\,e^{-R^4}$ belongs to
+$\mathcal U$.
+\end{itemize}
+Then the ordered pairs of segments of $S$ of one colour that lie outside $\cE$ number at
+most
+\[
+   (c_2+12\,C_1C+3)\,\omega\,n^3R^{0.21}.
+\]
+\end{itemize}
+For the proof let $(p,q)$ and $(p',q')$ be segments of $S$ of one colour with
+$(p,q)\notin\cE$, and let $\rho=(p'-q')/(p-q)$, so that $|\iota\rho|=1$. There are 4
+cases. If $\rho$ does not satisfy (22.3), the pair is one of those of~(a). If it does and
+$h(\rho)\le R^{0.2}$, the pair is a comparison whose ratio has small height and whose
+first segment passes, and item~5 bounds these by
+$\big(1+6\,C_1C\,(R^{0.21}+1)\big)\,\omega n^3$. If $h(\rho)>R^{0.2}$ and the motion of
+the comparison has $k_g<n\,e^{-R^4}$, the pair is one of the at most
+$\omega n^3e^{-R^3}$ comparisons of the first omission of item~5. In the last case
+$\rho$ is a rotation $u\in\mathcal U$ by~(c), the comparison is exceptional for
+$u$ by the theorem above, and item~17 bounds these comparisons by
+$R^{-100}\,\omega n^3$. The 4 bounds add up to at most the stated one
+(\texttt{outside\_total\_le}). A segment paired with itself has $\rho=1$ and falls in the
+first or the second case.
+
+\emph{The relation is large.} ``If there are $M$ such segments, Cauchy--Schwarz on colors
+gives $M^2\ll D(P)R^{0.04}\omega n^3R^{0.21}$, $M/(\omega n^2)\ll R^{-0.075}$ by
+$\omega\sqrt L\ge R^{0.4}$. Thus $\cE$ contains $\gg\omega n^2$ passing pairs, and
+$\dim_EW_0=1$. [\dots] Thus $|\cE|\gg n^2$.''
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_sdiff\_rel\_le}: Step~1 of the proof of Lemma~\ref{lem:pairs} as a
+theorem of its own. If $S$ has at most $D\,R^{0.04}$ colours, $D\le\Cs\,n/\sqrt L$, at most
+$c\,\omega n^3R^{0.21}$ ordered pairs of segments of $S$ of one colour lie outside $\cE$,
+and $\omega\sqrt L\ge R^{0.4}$, then at most $\sqrt{c\,\Cs R^{-0.15}}\,\omega n^2$
+segments of $S$ lie outside $\cE$.
+\item \texttt{pairs\_to\_relation} and \texttt{pairs\_to\_relation\_explicit}: the count
+of item~1 stated for the relation itself and not for one point $q$. Under the hypotheses
+of \texttt{pairs\_to\_points\_explicit},
+$\big(\theta-\sqrt{c_2\,\Cs R^{-0.15}}-e^{-R}-2\,e^{-R^{0.01}}\big)\,n^2\le C_1\,|\cE|$.
+\item \texttt{rel\_relLabels\_large}: under the hypotheses of
+\texttt{card\_monoPairs\_outside\_le}, let $S$ have at least $\theta\,\omega n^2$ segments
+and at most $D\,R^{0.04}$ colours, where $D\le\Cs\,n/\sqrt L$, and let
+$\omega\sqrt L\ge R^{0.4}$. Put $c=c_2+12\,C_1C+3$. Then
+\begin{gather*}
+   |S\cap\cE|\ \ge\ \big(\theta-\sqrt{c\,\Cs R^{-0.15}}\big)\,\omega n^2,\\
+   C_1\,|\cE|\ \ge\ \big(\theta-\sqrt{c\,\Cs R^{-0.15}}-e^{-R}-2\,e^{-R^{0.01}}\big)\,n^2,
+\end{gather*}
+and if $\sqrt{c\,\Cs R^{-0.15}}<\theta$, then $\dim_EW_0=1$.
+\end{itemize}
+The first inequality is the Cauchy--Schwarz step with the count of the comparisons. For
+the dimension, if $\sqrt{c\,\Cs R^{-0.15}}<\theta$ then $S\cap\cE$ is not empty, so
+$\dim_EW_0\le1$ by the definition of $\cE$, and $W_0\ne0$ by item~11. The second
+inequality is \texttt{pairs\_to\_relation\_explicit} with at most $e^{R^{11}}$ labels
+(item~17) and every label in at most $e^{4R^{0.01}}$ pairs of $\mathcal L$ on either
+side. Its 2 conditions on $R$ are $R\ge2\,(C_0+6)$ and $R^{0.01}\ge100\,C_0+5$, and both
+follow from $R\ge(100\,(C_0+101))^{100}$, which item~17 assumes already.
+
+Four remarks on the statement. Condition~(c) holds by definition in the manuscript, where
+a rotation is significant if it has height at most $R^2$ and occurs in a motion with
+$k_g\ge n\,e^{-R^4}$, the field $E$ is generated by the significant rotations, and the
+middle rotations are the significant ones of height above $R^{0.2}$; so one takes for
+$\mathcal U$ the middle rotations that satisfy (22.3). These definitions are not
+formalized, and the theorems hold for every $\mathcal U$ with~(c). Second, the retained
+segments, their colours, the list $T$ and condition~(a) are hypotheses of
+Proposition~22.1, stated after (22.2); Section~25 of \cite{P} verifies them where it
+applies the proposition. Third, the constant $c_2$ of Lemma~\ref{lem:pairs} and of item~1
+is now $c_2+12\,C_1C+3$, with $c_2$ the constant of~(a), $C_1$ the constant of the first
+line of \eqref{eq:22-2}, and $C$ the constant of Guth and Katz. Fourth, item~1 ends with
+one point $q$ that has at least the average number of partners, as Section~22.7 does
+(``Fix $q$ with at least the average number of first partners in $\cE$''). The theorems
+of this item give the number of pairs of $\cE$, from which that point is taken.
+
+With this item the count of item~1 has no hypothesis left on the labels or on the
+comparisons outside $\cE$, and Section~22.6 is formalized as far as Assertion~B needs it.
+Not formalized: its 2 passages on the additional hypotheses of Proposition~22.1, which
+give $|\cE|\ge(1-O(R^{-0.04}))\,n^2$. They lead to the stronger conclusion of the
+proposition, which the proof of Assertion~B does not use; the proof of Assertion~C does,
+in Section~32.4.
 \end{enumerate}
-What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
-\eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.6 of \cite{P}, of which items 4, 5 and~13 cover Section~22.2, items 6, 7 and 9
-to~11 Section~22.3, item~8 Section~22.4, items 12 to~16 Section~22.5, and item~17 the
-first step of Section~22.6),
-the estimate
-(25.6), and the construction of
-the box in Section~22.7. So the formal target
+Of what the theorem of item~1 takes as hypotheses, the count of the comparisons and the
+structure of the labels are now theorems (item~18, which rests on items 4 to~17: items 4,
+5 and~13 cover Section~22.2, items 6, 7 and 9 to~11 Section~22.3, item~8 Section~22.4,
+items 12 to~16 Section~22.5, and items 17 and~18 Section~22.6). Each of these theorems
+has hypotheses of its own on the field $E$, the rotations, the level $H$ and the long
+indices, and their derivation in one setting from the hypotheses (22.1) to (22.3) of
+Proposition~22.1 is not formalized. Nor are the bound \eqref{eq:22-2}, the retained
+segments with their colours, the estimate (25.6), and the construction of the box in
+Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
 moved.
 
@@ -2521,16 +2676,17 @@ with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Ass
 draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13), on the
 theorem of Guth and Katz, which has a formal proof outside the project.
 Section~22.3 is done (items 6, 7 and 9 to~11), Section~22.4 is done (item~8), and
-Section~22.5 is done (items 12 to~16), and so is the first step of Section~22.6
-(item~17). What is left of that proposition is the rest of Section~22.6, which defines the
-relation $\cE$ and shows that the comparisons outside it are all counted, and
-Section~22.7.
+Section~22.5 is done (items 12 to~16), and Section~22.6 is done as far as Assertion~B
+uses it (items 17 and~18). What is left of that proposition is Section~22.7, which builds
+the box from the relation $\cE$, and the assembly: the theorems of items 4 to~18 have
+hypotheses of their own, and these have to be derived in one setting from the hypotheses
+of the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 17 passages of
+assistant. So far a proof assistant has checked the 18 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
