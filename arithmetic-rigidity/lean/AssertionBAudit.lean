@@ -767,6 +767,139 @@ standard_only eval₂_monomial_pair
 standard_only totalDegree_monomial_pair_le
 standard_only no_zero_divisors
 
+-- Section 20: the bounds for factors, the elimination estimate (19.1) as a named hypothesis and
+-- its consequences, the rational specializations, the polynomial factors, and Lemma 20.1
+-- (`AssertionB/FactorBounds.lean`, `AssertionB/Elimination.lean`, `AssertionB/MovingProduct.lean`,
+-- `AssertionB/PolynomialFactors.lean`, `AssertionB/MovingFactors.lean`).
+standard_only kron_eq_sum
+standard_only kron_coeff
+standard_only kron_coeff_eq
+standard_only natDegree_kron_le
+standard_only kron_ne_zero
+standard_only norm_coeff_map_int
+standard_only mahlerMeasure_map_int_le
+standard_only abs_coeff_le_of_dvd
+standard_only factor_bounds
+standard_only mahlerMeasure_pow'
+standard_only mahlerMeasure_le_of_bounds
+standard_only abs_coeff_mul_pow_le
+standard_only integralNormalization_bounds
+standard_only mul_self_eq_one_of_isUnit
+standard_only exists_monic_factors
+standard_only two_pow_le_exp
+standard_only self_le_exp
+standard_only log_factor_bound
+standard_only exists_rational_specializations
+standard_only eq_zero_of_forall_embedding
+standard_only sum_intCoord
+standard_only weilC_eval₂
+standard_only sum_quadEval_weil
+standard_only weilC_coeff
+standard_only natDegree_weilC_le
+standard_only quadEvalσ_map
+standard_only weilVec_coord
+standard_only quadEval_weil_eq_zero
+standard_only quadEvalσ_weil_eq_zero
+standard_only weilVec_injective
+standard_only finite_weil_fibre
+standard_only intCoord_spec
+standard_only aeval_eq_zero_of_evalEval
+standard_only card_weil_le
+standard_only exists_weil_elimination
+standard_only exists_nat_eval_ne_zero
+standard_only abs_rat_root_le
+standard_only exists_int_mul_rat_root
+standard_only abs_eval_nat_le
+standard_only exists_rat_roots_bound
+standard_only elim_count_arith
+standard_only one_le_weilBound
+standard_only le_weilBound
+standard_only small_solutions_arith
+standard_only quadEvalσ_C
+standard_only quadEvalk_C
+standard_only exists_small_solutions
+standard_only sum_eq_sum_subtype
+standard_only extZero_of_not_mem
+standard_only extZero_val
+standard_only bil_extZero
+standard_only finite_supported_fiber
+standard_only sum_mpQ
+standard_only sum_mpQ_inr
+standard_only sum_mpL
+standard_only quadEvalσ_mp_iff
+standard_only quadEvalk_mp_iff
+standard_only finite_mp_fibre
+standard_only candVec_eval
+standard_only candDen_ne_zero
+standard_only candDen_eval
+standard_only natDegree_candDen_le
+standard_only natDegree_candVec_le
+standard_only candRes_eval
+standard_only natDegree_candRes_le
+standard_only mem_intRoots
+standard_only card_intRoots_le
+standard_only mp_coord_arith
+standard_only mp_total_arith
+standard_only mp_card_arith
+standard_only mpL_cases
+standard_only exists_moving_specializations
+standard_only polyM_eval₂
+standard_only polyM_eval
+standard_only polyM_mul
+standard_only rootFree_of_gcd_eq_one
+standard_only isUnit_gcd_of_rootFree
+standard_only exists_primitive
+standard_only rootFree_polyM
+standard_only exists_const_of_rootFree
+standard_only map_bilk
+standard_only bilk_eq_zero
+standard_only natDegree_le_vdeg
+standard_only vtop_ne_zero
+standard_only vtop_supp
+standard_only polyM_coeff_vdeg
+standard_only polyM_coeff_gt
+standard_only vdeg_linVec_le
+standard_only linVec_mul
+standard_only polyM_linVec_coeff
+standard_only polynomial_factors
+standard_only bilk_smul_left
+standard_only bilk_smul_right
+standard_only linVec_eval
+standard_only polyM_linVec_eval
+standard_only linVec_eval₂
+standard_only linVec_ne_zero
+standard_only rootFree_Q
+standard_only linProd_map
+standard_only linProd_cases
+standard_only bilk_linProd
+standard_only bil_zero_left
+standard_only bil_zero_right
+standard_only linProd_noZD
+standard_only mpC0_C
+standard_only fibre_card_arith
+standard_only exists_fibre_set
+standard_only bilk_comm
+standard_only bilk_zero_left
+standard_only bilk_zero_right
+standard_only bilk_inv_smul
+standard_only linVec_eq_zero_iff
+standard_only eval_eq_vtop
+standard_only exists_normalize
+standard_only factor_cases
+standard_only mf_count_arith
+standard_only mf_bound_arith
+standard_only mf_mp_arith
+standard_only bilk_bound
+standard_only exists_moving_factors
+standard_only proj_tens_eq_bilk
+standard_only linEval_single
+standard_only prodEval_single
+standard_only proj_single_symm
+standard_only eval_cases
+standard_only transfer_cross
+standard_only model_third
+standard_only exists_moving_factors_model
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1242,6 +1375,30 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @no_zero_divisors
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print EliminationEstimate
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_rational_specializations
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_weil_elimination
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_small_solutions
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_moving_specializations
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @polynomial_factors
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_moving_factors
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_moving_factors_model
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

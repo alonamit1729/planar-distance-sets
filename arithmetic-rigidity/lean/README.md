@@ -106,7 +106,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   Section 21.1; these are tools for the second statement. `CoefficientField.lean`, `ShortModel.lean`,
   `FiniteFibers.lean` and `ZeroDivisors.lean` prove Sections 19.2 to 19.4 and Lemma 19.1, the last from
   the elimination estimate (19.2) of Section 19.1, which is a statement (`SmallSolutions`) and not
-  proved. So what is missing of Assertion B is the theorem of Sanders, these 2 statements, and
+  proved. `FactorBounds.lean`, `Elimination.lean`, `MovingProduct.lean`, `PolynomialFactors.lean`
+  and `MovingFactors.lean` prove Sections 20.1 and 20.2 and Lemma 20.1, from the other elimination
+  estimate (19.1), also a statement (`EliminationEstimate`) and not proved. So what is missing of Assertion B is the theorem of Sanders, these 2 statements, and
   Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
@@ -659,6 +661,32 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `exists_transport` (a conjugate solution for another embedding of `k`), `finrank_adjoin_le_prod`,
     `norm_trace_le`, `false_of_algebraic_relation` (the trace argument), `no_zero_divisors`
     (**Lemma 19.1** for every embedding of `k`, from `SmallSolutions`).
+  - `FactorBounds.lean`: Section 20.1 for one coordinate. `kron` (the Kronecker substitution),
+    `abs_coeff_le_of_dvd` (the bound of Mignotte by the Mahler measure), `factor_bounds`,
+    `integralNormalization_bounds`, `exists_monic_factors`, `exists_rational_specializations` (outside
+    few integers `t`, every rational root of `F(t, Y)` is `−p(t)/A(t)` for one of at most `l`
+    polynomials `p`).
+  - `Elimination.lean`: `EliminationEstimate` (the elimination estimate (19.1), a statement: for
+    quadratic systems with integer coefficients and the parameter in the constant terms, one
+    polynomial `F(T, Y)` for each unknown that vanishes in every finite fibre),
+    `eq_zero_of_forall_embedding` (the embedding matrix is invertible), the Weil restriction
+    (`weilQ`, `weilL`, `weilC`, `sum_quadEval_weil`, `finite_weil_fibre`), `exists_weil_elimination`
+    ((19.1) over `k`), `exists_small_solutions` (the version without parameter: at most
+    `exp(C (N + 1)²)` solutions, cleared by one integer).
+  - `MovingProduct.lean`: Section 20.1. `finite_supported_fiber`, the system (20.4) (`mpQ`, `mpL`,
+    `mpC`, `quadEvalk_mp_iff`), `finite_mp_fibre`, the candidate tuples (`candDen`, `candVec`) and
+    their residuals (`candRes`, `intRoots`), `exists_moving_specializations` (**the conclusion of
+    Section 20.1**: outside few integers, every solution of (20.4) specializes a polynomial one).
+  - `PolynomialFactors.lean`: Section 20.2. `polyM`, `RootFree` ("primitive" as "no common complex
+    zero"), `exists_primitive`, `exists_const_of_rootFree`, `vdeg`, `vtop`, `linVec`,
+    `polynomial_factors` (**Section 20.2**: a constant factor that divides `M(e, e)`, or two linear
+    factors with (20.5) coefficientwise), `rootFree_Q`, `linProd` and `linProd_noZD` (the product of
+    two linear vectors has no zero divisors).
+  - `MovingFactors.lean`: Lemma 20.1. `exists_fibre_set` (the normalized fibres without parameter
+    lie in one set of size `exp(C (N + 1)²)`), `factor_cases`, `exists_moving_factors` (**Lemma
+    20.1** over `k`), `proj_tens_eq_bilk`, `proj_single_symm` (`M` is symmetric), `eval_cases`,
+    `transfer_cross` (the second identity of (20.3), transferred without `λ`),
+    `exists_moving_factors_model` (**Lemma 20.1** in the model of Section 19.3).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

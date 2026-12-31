@@ -32,6 +32,7 @@ import ArithmeticRigidity.AssertionB.LatticePoints
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.ModuleOverE
+import ArithmeticRigidity.AssertionB.MovingFactors
 import ArithmeticRigidity.AssertionB.MovingProduct
 import ArithmeticRigidity.AssertionB.NonzeroProjection
 import ArithmeticRigidity.AssertionB.Overlap
