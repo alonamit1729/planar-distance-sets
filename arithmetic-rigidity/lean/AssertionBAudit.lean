@@ -1062,6 +1062,45 @@ standard_only orderPatterns_of_sections
 standard_only smallDifferenceSets_of_sections
 standard_only exists_compressed_of_sections
 
+-- Section 18.1, the lists of levels, from estimate (2.6): the trees of balls of an integer
+-- ultrametric (`AssertionB/BallTree.lean`); the count of the pairs off the lists through (2.6),
+-- the orders at the places, the single-linkage levels at the embeddings, the arithmetic, and the
+-- assembly (`AssertionB/LevelLists.lean`).
+standard_only uball_eq_of_mem
+standard_only uball_eq_or_disjoint
+standard_only uball_level_comm
+standard_only thr_eq
+standard_only card_excl_le
+standard_only rballs_disjoint
+standard_only card_rballs_pred
+standard_only branch_step
+standard_only branch_count
+standard_only leafBalls_disjoint
+standard_only sum_leafBalls_mul_le
+standard_only card_brLevels_mul_le
+standard_only card_heavy_mul_le
+standard_only card_levList_le
+standard_only mem_brLevels_or_thr
+standard_only light_of_not_mem_levList
+standard_only sq_card_le_D_mul
+standard_only card_fiber_le_of_light
+standard_only card_pairs_le_of_fibers
+standard_only bad_pairs_count
+standard_only toK_motionOf
+standard_only isUltra_ordLevel
+standard_only ordLevel_shift
+standard_only norm_le_of_reachable
+standard_only linkLevel_bounds
+standard_only isUltra_linkLevel
+standard_only linkLevel_shift
+standard_only floor_log_sub_linkLevel_mem
+standard_only card_Icc_ceil_floor_le
+standard_only eventually_lists_arith
+standard_only listsOfLevels_of_markedParts
+standard_only orderPatterns_of_marked
+standard_only smallDifferenceSets_of_marked
+standard_only exists_compressed_of_marked
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1619,6 +1658,17 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_compressed_of_sections
+#print comparisons
+#print motionOf
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print MarkedPartsWith
+#print MarkedParts
+#check @listsOfLevels_of_markedParts
+#check @smallDifferenceSets_of_marked
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_compressed_of_marked
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

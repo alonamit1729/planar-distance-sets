@@ -911,6 +911,40 @@ PASS ArithmeticRigidity.AssertionB.loss_arith [propext, Classical.choice, Quot.s
 PASS ArithmeticRigidity.AssertionB.orderPatterns_of_sections [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_sections [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_compressed_of_sections [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.uball_eq_of_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.uball_eq_or_disjoint [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.uball_level_comm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.thr_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_excl_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rballs_disjoint [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rballs_pred [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.branch_step [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.branch_count [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.leafBalls_disjoint [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_leafBalls_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_brLevels_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_heavy_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_levList_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_brLevels_or_thr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.light_of_not_mem_levList [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_card_le_D_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fiber_le_of_light [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pairs_le_of_fibers [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bad_pairs_count [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toK_motionOf [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isUltra_ordLevel [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordLevel_shift [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_le_of_reachable [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linkLevel_bounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isUltra_linkLevel [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linkLevel_shift [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.floor_log_sub_linkLevel_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_Icc_ceil_floor_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_lists_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.listsOfLevels_of_markedParts [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.orderPatterns_of_marked [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_marked [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_compressed_of_marked [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -5996,6 +6030,52 @@ exists_compressed_of_sections : Sanders →
   LargeCharacteristics →
     SmallCharacteristics →
       ListsOfLevels →
+        SmallSolutions →
+          EliminationEstimate →
+            ∀ (C : ℝ) {a ρ ε : ℝ},
+              0 < a →
+                0 < ρ →
+                  ρ + 0.4 * a < 0.2 →
+                    0 < ε →
+                      ∃ n₀,
+                        ∀ (P : Finset ℂ),
+                          n₀ ≤ P.card →
+                            FewDistances C P →
+                              LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                                ∃ V ⊆ P,
+                                  (1 - ε) * ↑P.card ≤ ↑V.card ∧
+                                    ∃ lam mu,
+                                      lam ≠ 0 ∧
+                                        ∃ K,
+                                          FiniteDimensional ℚ ↥K ∧
+                                            ↑(Module.finrank ℚ ↥K) ≤ 100 * Wof P ^ 2 ∧
+                                              ∃ V',
+                                                Finset.image (⇑(algebraMap ↥K ℂ)) V' =
+                                                    Finset.image (fun z => lam * z + mu) V ∧
+                                                  ∃ r β M A, Compressed K V' β M A a ρ
+def ArithmeticRigidity.AssertionB.comparisons : Finset ℂ → Finset ((ℂ × ℂ) × ℂ × ℂ) :=
+fun Q => {q ∈ Q.offDiag ×ˢ Q.offDiag | dist q.1.1 q.1.2 = dist q.2.1 q.2.2}
+def ArithmeticRigidity.AssertionB.motionOf : (ℂ × ℂ) × ℂ × ℂ → ℂ × ℂ :=
+fun q => ((q.2.1 - q.2.2) / (q.1.1 - q.1.2), q.2.1 - (q.2.1 - q.2.2) / (q.1.1 - q.1.2) * q.1.1)
+def ArithmeticRigidity.AssertionB.MarkedPartsWith : ℝ → Prop :=
+fun C₀ =>
+  ∀ (Q : Finset ℂ) {ι : Type} (I : Finset ι) (lab : ι → ℂ × ℂ → Option ℤ) (mk : ℂ × ℂ → ι → Finset ℤ) (J₂ : ℕ)
+    (lam : ℝ),
+    0 ≤ lam →
+      (∀ i ∈ I, ∀ (j : ℤ), ↑{m ∈ Q ×ˢ Q | lab i m = some j}.card ≤ lam * ↑Q.card ^ 2) →
+        (∀ (g : ℂ × ℂ), ∀ i ∈ I, (mk g i).card ≤ J₂) →
+          ↑{q ∈ comparisons Q | ∃ i ∈ I, ∃ j ∈ mk (motionOf q) i, lab i (q.1.1, q.2.1) = some j}.card ≤
+            C₀ * ↑Q.card ^ 3 *
+              (Real.log (2 * ↑(max 1 (max I.card J₂))) +
+                ↑(max 1 (max I.card J₂)) ^ (3 / 2) * lam ^ (1 / 4) * Real.log (2 * ↑Q.card))
+def ArithmeticRigidity.AssertionB.MarkedParts : Prop :=
+∃ C₀, MarkedPartsWith C₀
+listsOfLevels_of_markedParts : MarkedParts → ListsOfLevels
+smallDifferenceSets_of_marked : LargeCharacteristics → SmallCharacteristics → MarkedParts → SmallDifferenceSets
+exists_compressed_of_marked : Sanders →
+  LargeCharacteristics →
+    SmallCharacteristics →
+      MarkedParts →
         SmallSolutions →
           EliminationEstimate →
             ∀ (C : ℝ) {a ρ ε : ℝ},

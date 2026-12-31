@@ -55,6 +55,7 @@
 \newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
 \newunicodechar{⁰}{\ensuremath{{}^{0}}}
 \newunicodechar{↑}{\ensuremath{\uparrow}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
 
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}[lemma]{Proposition}
@@ -113,9 +114,9 @@ hypotheses, estimate (5.3), from a theorem of Sanders, and Proposition~21.1 with
 the end product of Sections 9 to~21, from that theorem, from Proposition~18.1 and from the
 height assertion of Section~21.2. The height assertion is proved in full, Sections 19.2
 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as
-hypotheses. Proposition~18.1 is proved from all of Section~18.2, from 3 statements of Sections 16
-to~18.1, which are stated as hypotheses: Proposition~16.1, Proposition~17.1 with Section~17.5,
-and the lists of levels of Section~18.1. The last sections describe these proofs, state what a formal
+hypotheses. Proposition~18.1 is proved from all of Section~18, from 3 statements, which are stated as
+hypotheses: Proposition~16.1, Proposition~17.1 with Section~17.5, and the estimate (2.6) of
+Section~2.3 for marked parts. The last sections describe these proofs, state what a formal
 proof still has to supply, and list what remains to be done.
 \end{abstract}
 
@@ -185,7 +186,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Thirty-one passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Thirty-two passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -201,13 +202,13 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~31). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~32). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
-result of Sections 19 to~21.3. The first is proved from all of Section~18.2 (items 30 and~31),
-from 3 statements: Proposition~16.1, Proposition~17.1 with Section~17.5, and the lists of
-levels of Section~18.1. The second is proved, from the
+result of Sections 19 to~21.3. The first is proved from all of Section~18 (items 30 to~32),
+from 3 statements: Proposition~16.1, Proposition~17.1 with Section~17.5, and the estimate (2.6)
+of Section~2.3 for marked parts. The second is proved, from the
 elimination estimates (19.2) and (19.1) of Section~19.1, which are stated as hypotheses, in 5
 steps: the bound of Section~20.3 for integral roots, with the exponent 11 in place of 24;
 estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau})$;
@@ -215,7 +216,7 @@ Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.
 from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
 So a formal proof of Assertion~B still needs Propositions 16.1 and~17.1 with Section~17.5, the
-lists of Section~18.1, the 2 elimination estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
+estimate (2.6), the 2 elimination estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
@@ -995,7 +996,7 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Thirty-one passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Thirty-two passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
 Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~31 are on the way to the
@@ -1049,6 +1050,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 29 & 21.2, 21.3 & The height assertion of Section~21.2 from the elimination estimates (19.1) and (19.2): the model for one pair of offsets, the bad segments, the base point and the scaling & \lfile{LengthComparisons.lean} \lfile{ComparisonModel.lean} \lfile{PairComparisons.lean} \lfile{BadSegments.lean} \lfile{LevelBounds.lean} \lfile{HeightsOfPairs.lean} \lfile{HeightConditions.lean} \lfile{HeightAssertion.lean}\\
 30 & 18.2 & Proposition~18.1 from the order patterns of Sections 16 and~17 and the lists of levels of Section~18.1: the principal ideals, the count of displacements and the graph argument & \lfile{DisplacementCount.lean}\\
 31 & 18.2 & The order patterns of Section~18.2 from Propositions 16.1 and~17.1 and the lists of Section~18.1: the places, the classes with one place per prime, and the count of the patterns & \lfile{PatternCount.lean}\\
+32 & 18.1 & The lists of levels of Section~18.1 from the estimate (2.6) for marked parts: the trees of balls, the orders at the places, the single-linkage levels at the embeddings, and the count through (2.6) & \lfile{BallTree.lean} \lfile{LevelLists.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -3283,7 +3285,8 @@ it from Proposition~18.1, from a height assertion that Section~21.2 states and S
 to~21.3 prove, and from (5.3). This derivation is a theorem in Lean. The 2 statements are
 definitions in the file. The first is proved in item~30 from the statement
 \texttt{OrderPatterns}, and that statement in item~31 from Propositions 16.1 and~17.1 and the
-lists of Section~18.1; the second is proved in item~29 from the elimination estimates (19.1)
+lists of Section~18.1, which item~32 proves from the estimate (2.6); the second is proved in
+item~29 from the elimination estimates (19.1)
 and (19.2):
 {\small
 \begin{verbatim}
@@ -3970,8 +3973,8 @@ large $n$.''\end{sloppypar}
 
 \emph{What is proved.}
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
-\item \emph{Three statements}, not proved in the project, in the forms that Section~18.2 uses.
-Each is stated for the sets of Proposition~18.1, with $D(P)\le C\,n/\sqrt L$ for a constant
+\item \emph{Three statements}, in the forms that Section~18.2 uses; the first 2 are not proved
+in the project, and item~32 proves the third from the estimate (2.6). Each is stated for the sets of Proposition~18.1, with $D(P)\le C\,n/\sqrt L$ for a constant
 $C$ (and, in Proposition~16.1, its own bound $d\le L^{\theta/10}$ on the degree), and each
 follows from the statement in \cite{P}. A place is a nonzero prime $\mathfrak p$ of
 $\mathcal O_K$, the prime $p$ below it is \texttt{resChar}, and the orders are those of
@@ -4105,8 +4108,137 @@ estimates.
 \end{itemize}
 Of the 12 steps that the readers of 19 December named as the likeliest places for an error
 (Section~\ref{sec:open}), items 30 and~31 cover one in full: the passage from Sections 16
-and~17 to Section~18.2. What is left of Proposition~18.1 is the 3 statements, that is Sections 9
-to~18.1.
+and~17 to Section~18.2. What is left of Proposition~18.1 after these 2 items is the 3
+statements, and item~32 proves the third from the estimate (2.6).
+
+\item \begin{sloppypar}\emph{Section~18.1: the lists of levels, from the estimate (2.6) for
+marked parts.} This is the third step of the way to Proposition~18.1, in \lfile{BallTree.lean}
+and \lfile{LevelLists.lean}; with items 30 and~31 it covers all of Section~18. The section
+begins: ``Take any fixed $A>1$. Use as individual coordinates $z$ at every finite place above
+$p\le L^A$, and $\sigma z$ at every embedding into $\C$. Their number is at most $L^{A+1}$ for
+large $L$. For each finite place there is a list of $L^{O_A(1)}$ orders, and for each embedding
+a list of $L^{O_A(1)}$ intervals of length one, such that all but $O_A(n^2L^{-1/4}W)$ segments
+satisfy all lists simultaneously.'' The proof puts an ultrametric at each coordinate: the
+valuation at a place, and at an embedding the single-linkage distance $d^*$, the least largest
+step of a path through the points, with $d^*(x,y)\le|\sigma(x-y)|\le nd^*(x,y)$. It retains
+the balls of more than $nL^{-T}$ points, records the levels of the leaves, the branching nodes
+and the heavy shells, and counts the pairs that violate a list by 2 partitions per coordinate,
+Cauchy--Schwarz on lengths and (2.6). The formal proof follows this route with a simpler
+bookkeeping in place of the chains and shells.\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{MarkedParts}: \emph{the estimate (2.6)}, a statement, not proved in the project.
+Section~2.3 of the manuscript reads: ``For a family of comparisons suppose we have $J_1$
+partitions of subsets of $P^2$, each part of size at most $\lambda n^2$. For each motion mark at
+most $J_2$ parts per partition. Count only comparisons whose first match belongs to a marked part
+for their motion. The number of these comparisons is
+$\ll n^3(\log(2J)+J^{3/2}\lambda^{1/4}L)$, $J=\max(1,J_1,J_2)$.'' The manuscript derives it
+from the point-line bound of Sections 2.1 and~2.6, the incidence bound of Guth and Katz in the
+form of Sharir and Solomon, and from (2.1). In Lean a comparison is a pair of segments
+$((x,y),(x',y'))$ of equal length, its motion is the direct motion $z\mapsto uz+t$ with
+$u=(x'-y')/(x-y)$ that takes $x$ to $x'$ and $y$ to $y'$, and its first match is $(x,x')$.
+The statement is made for every finite set of the plane with one constant $C_0$, as in the
+manuscript. It counts also the comparisons of a segment with itself, at most $n^2\le n^3$ of
+them, which changes only the constant; so it is not stronger than (2.6).
+{\small
+\begin{verbatim}
+def MarkedPartsWith (C₀ : ℝ) : Prop :=
+  ∀ (Q : Finset ℂ) {ι : Type} (I : Finset ι)
+      (lab : ι → ℂ × ℂ → Option ℤ) (mk : ℂ × ℂ → ι → Finset ℤ)
+      (J₂ : ℕ) (lam : ℝ), 0 ≤ lam →
+    (∀ i ∈ I, ∀ j : ℤ,
+      (#((Q ×ˢ Q).filter fun m => lab i m = some j) : ℝ) ≤ lam * #Q ^ 2) →
+    (∀ g, ∀ i ∈ I, #(mk g i) ≤ J₂) →
+    (#((comparisons Q).filter fun q => ∃ i ∈ I, ∃ j ∈ mk (motionOf q) i,
+        lab i (q.1.1, q.2.1) = some j) : ℝ) ≤
+      C₀ * #Q ^ 3 * (Real.log (2 * ((max 1 (max #I J₂) : ℕ) : ℝ)) +
+        ((max 1 (max #I J₂) : ℕ) : ℝ) ^ (3 / 2 : ℝ) * lam ^ (1 / 4 : ℝ) *
+          Real.log (2 * #Q))
+
+def MarkedParts : Prop := ∃ C₀ : ℝ, MarkedPartsWith C₀
+\end{verbatim}
+}
+\item \emph{The trees of balls} (\lfile{BallTree.lean}), for an integer ultrametric $e$ on a
+finite set $P$ (\texttt{IsUltra}) and numbers $a\ge1$, $b>0$. The balls of one level are equal
+or disjoint (\texttt{uball\_eq\_or\_disjoint}). A pair is excluded when its smallest common ball
+has at most $a$ points, an unretained last common node; at most $|P|\,a$ pairs are
+(\texttt{card\_excl\_le}). The branching levels, at which a ball splits into 2 balls of more than
+$a$ points, number at most $|P|/a$ (\texttt{card\_brLevels\_mul\_le}, a count over the levels in
+which the retained leaves are disjoint). In place of the chains and shells, each point gets its
+\emph{threshold level}, the least level at which its ball has more than $a$ points, and a
+threshold level is heavy when it belongs to at least $b$ points; there are at most $|P|/b$ heavy
+ones. The list of levels is the union of the branching levels and the heavy threshold levels, of
+size at most $|P|/a+|P|/b$ (\texttt{card\_levList\_le}). The level of a retained pair is a
+branching level or the threshold level of one of its points (\texttt{mem\_brLevels\_or\_thr}), so
+a retained pair off the list has a point whose threshold level is the level of the pair and
+belongs to fewer than $b$ points (\texttt{light\_of\_not\_mem\_levList}). This point plays the
+part of the endpoint in a light shell.
+\item \texttt{bad\_pairs\_count}: \emph{the count through (2.6).} Let $e_c$ be integer
+ultrametrics on $P$ at a finite list $\mathcal C$ of coordinates, such that in every comparison
+the level of the target minus that of the source lies in a list of at most $s$ integers fixed by
+the motion. Then the pairs off the lists number at most $|\mathcal C|\,n\,a+2|E|$, where
+\[
+  |E|^2\ \le\ D(P)\cdot2C_0n^3\Bigl(\log 2J+J^{3/2}(b/n)^{1/4}L\Bigr),\qquad
+  J=\max\bigl(1,\,2|\mathcal C|,\,(\lfloor n/a\rfloor+1)\,s\bigr).
+\]
+Here $E$ is the set of pairs retained at every coordinate and off a list at some coordinate $c$,
+oriented from the point of the light threshold level. By Cauchy--Schwarz on lengths $|E|^2$ is
+at most $D(P)$ times the number of comparisons within $E$ (\texttt{sq\_card\_le\_D\_mul}). Such a
+comparison, in one of the 2 orders of its target segment, has its first match $(x,x')$ in a
+marked part of one of 2 partitions at the coordinate $c$ of its source: by the threshold level
+of $x$, marked at the branching levels minus the possible shifts, or by the threshold level of
+$x'$ minus that of $x$, marked at the possible shifts. The partitions use only matches whose
+source point is light, so each part has at most $b\,n$ matches
+(\texttt{card\_pairs\_le\_of\_fibers}), and $\lambda=b/n$.
+\item \emph{The coordinates.} At a place $\mathfrak p$ the level of a pair $(x,y)$ is the order
+of $y-x$, the logarithm of $v_{\mathfrak p}(y-x)$ in Mathlib's multiplicative notation
+(\texttt{ordLevel}). It is an ultrametric (\texttt{isUltra\_ordLevel}), and in a comparison the
+level of the target minus that of the source is the order of the multiplier $u$, a list of
+1 integer (\texttt{ordLevel\_shift}). At an embedding $\sigma$ the level is the least integer $k$
+such that a chain of points of $P$ with steps $|\sigma(z)-\sigma(z')|\le e^k$ joins the two
+points (\texttt{linkLevel}), that is $\lceil\log d^*\rceil$. It is an ultrametric, by
+concatenating chains (\texttt{isUltra\_linkLevel}), and
+$\log|\sigma(x-y)|-\log n\le k<\log|\sigma(x-y)|+1$, since a simple path has fewer than $n$
+steps (\texttt{linkLevel\_bounds}). So in a comparison the level of the target minus that of the
+source lies within $\log n+1$ of $\log|\sigma(u)|$, at most $2\log n+3$ integers
+(\texttt{linkLevel\_shift}; the manuscript has $2L+2$), and the integer part of
+$\log|\sigma(y-x)|$ is the level plus one of at most $\log n+2$ integers
+(\texttt{floor\_log\_sub\_linkLevel\_mem}), the manuscript's covering by $O(L)$ intervals of
+length one.
+\item \emph{The lists of Section~18.1 from (2.6)}: the statement \texttt{ListsOfLevels} of
+item~31.
+{\small
+\begin{verbatim}
+theorem listsOfLevels_of_markedParts (hM : MarkedParts) : ListsOfLevels
+\end{verbatim}
+}
+\noindent The proof takes $a=nL^{-(A+1)}$ and $b=nL^{-(6A+24)}$, that is $T=A+1$ and
+$T'=6A+24$ in place of the manuscript's $A+20$ and $100(A+2T+20)$. The coordinates are the
+places above the primes $p\le L^A$, at most $d(L^A+1)$ of them, and the $d$ embeddings, so
+$|\mathcal C|\le100(\log L)^2(L^A+2)$. The excluded pairs number at most
+$|\mathcal C|\,n^2L^{-(A+1)}\le\delta n^2/2$, and $J\le L^{A+3}$, so that
+$\log2J+J^{3/2}L^{-T'/4}L\le(A+5)\log L$ and
+$|E|^2\le2CC_0(A+5)\,n^4\log L/\sqrt L\le(\delta n^2/4)^2$ for large $n$. The lists have at
+most $L^{A+1}+L^{6A+24}$ entries at a place and at most $(L^{A+1}+L^{6A+24})(L+2)$ at an
+embedding, both at most $L^{6A+26}$. Section~18.2 needs only $o(n^2)$ pairs left out, which is
+what \texttt{ListsOfLevels} asks, so the manuscript's finer bound $O_A(n^2L^{-1/4}W)$ is not
+needed.
+\item \emph{The order patterns of item~30, Proposition~18.1, and Proposition~21.1 with
+Section~21.5}, from Propositions 16.1 and~17.1 and (2.6), and for the last also from the theorem
+of Sanders and the 2 elimination estimates: \texttt{orderPatterns\_of\_marked},
+\texttt{smallDifferenceSets\_of\_marked} and \texttt{exists\_compressed\_of\_marked}.
+{\small
+\begin{verbatim}
+theorem smallDifferenceSets_of_marked (h16 : LargeCharacteristics)
+    (h17 : SmallCharacteristics) (hM : MarkedParts) :
+    SmallDifferenceSets
+\end{verbatim}
+}
+\end{itemize}
+Section~18.1 is not among the 12 steps of Section~\ref{sec:open}. What is left of
+Proposition~18.1 is Propositions 16.1 and~17.1 with Section~17.5, that is Sections 9 to~17, and
+the estimate (2.6) of Section~2.3.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -4120,9 +4252,11 @@ Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders 
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
 Sections 19 to~21.3 prove. The second statement is proved (items 25 to~29) from the 2
 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as hypotheses; what is
-left of it is these 2 estimates themselves. The first statement is proved (items 30 and~31)
-from 3 statements: Proposition~16.1, Proposition~17.1 with Section~17.5, and the lists of
-levels of Section~18.1. What is left of it is these 3 statements, that is Sections 9 to~18.1.
+left of it is these 2 estimates themselves. The first statement is proved (items 30 to~32)
+from 3 statements: Proposition~16.1, Proposition~17.1 with Section~17.5, and the estimate (2.6)
+of Section~2.3 for marked parts. What is left of it is these 3 statements, that is Sections 9
+to~17 and the estimate (2.6), which Section~2.3 derives from the incidence bound of Guth and
+Katz.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -4186,19 +4320,19 @@ and Lemma~20.1 (item~28). The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
-proposition: Propositions 16.1 and~17.1, the lists of Section~18.1 and the 2 elimination
-estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~31), and Sections 23 to~25, which produce
+proposition: Propositions 16.1 and~17.1, the estimate (2.6) and the 2 elimination
+estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~32), and Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 31 passages of
+assistant. So far a proof assistant has checked the 32 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
-Section~21.2 from both), Section~18.2 (Proposition~18.1 from Propositions 16.1 and~17.1 and
-the lists of Section~18.1),
+Section~21.2 from both), Section~18 (Proposition~18.1 from Propositions 16.1 and~17.1 and
+the estimate (2.6)),
 and the estimates (2.10) and (5.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

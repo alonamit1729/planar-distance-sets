@@ -115,10 +115,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `DisplacementCount.lean` proves the end of Section 18.2, and with it Proposition 18.1
   (`SmallDifferenceSets`), from what Sections 16 and 17 and Section 18.1 give that section, a statement
   (`OrderPatterns`). `PatternCount.lean` proves the rest of Section 18.2, that statement, from 3
-  statements that are not proved: Proposition 16.1 (`LargeCharacteristics`), Proposition 17.1 with
-  Section 17.5 (`SmallCharacteristics`) and the lists of levels of Section 18.1 (`ListsOfLevels`). So
-  what is missing of Assertion B is the theorem of Sanders, these 3 statements (Sections 9 to 18.1),
-  the 2 elimination estimates, and Sections 23 to 25. Report:
+  statements: Proposition 16.1 (`LargeCharacteristics`), Proposition 17.1 with Section 17.5
+  (`SmallCharacteristics`) and the lists of levels of Section 18.1 (`ListsOfLevels`).
+  `BallTree.lean` and `LevelLists.lean` prove Section 18.1, the third, from estimate (2.6) of Section
+  2.3 (`MarkedParts`), a statement and not proved. So what is missing of Assertion B is the theorem of
+  Sanders, Propositions 16.1 and 17.1 (Sections 9 to 17), estimate (2.6), the 2 elimination
+  estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -624,9 +626,10 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `R = L^a`, to any fixed generator generate `ratioField P`).
   - `HeightCompression.lean`: Section 21.4. `SmallDifferenceSets` (Proposition 18.1) and
     `HeightsFromCover` (the height assertion of Section 21.2) are statements, not theorems; the first
-    is proved from `OrderPatterns` in `DisplacementCount.lean`, and from Propositions 16.1 and 17.1
-    and the lists of Section 18.1 in `PatternCount.lean`, the second from the elimination
-    estimates in `HeightAssertion.lean`.
+    is proved from `OrderPatterns` in `DisplacementCount.lean`, from Propositions 16.1 and 17.1
+    and the lists of Section 18.1 in `PatternCount.lean`, and from Propositions 16.1 and 17.1 and
+    estimate (2.6) in `LevelLists.lean`, the second from the elimination estimates in
+    `HeightAssertion.lean`.
     `exists_clear_denominator`, `exists_integral_similarity` (the last similarity: division by a
     difference and multiplication by its norm), `prog_map`, `ProperCover.map`, `coverSize_map`,
     `exists_coverHyp_of_doubling` (the covering (21.3) by (5.3)), `conjStable_ratioField` (by
@@ -754,6 +757,28 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     (**`OrderPatterns`** from the 3 statements), `smallDifferenceSets_of_sections` (**Proposition
     18.1** from them), and `exists_compressed_of_sections` (Proposition 21.1 with Section 21.5 from
     the theorem of Sanders, the 3 statements and the 2 elimination estimates).
+  - `BallTree.lean`: integer ultrametrics on a finite set and their trees of balls, for Section 18.1.
+    `uball`, `IsUltra`, `uball_eq_or_disjoint` (balls of one level are equal or disjoint), `thr` (the
+    threshold level of a point: the least level at which its ball has more than `a` points), `excl`
+    and `card_excl_le` (pairs whose smallest common ball has at most `a` points: at most `|P|a`),
+    `brLevels` and `card_brLevels_mul_le` (the levels where a ball splits into 2 balls of more than
+    `a` points: at most `|P|/a`), `heavy`, `levList`, `card_levList_le` (with the threshold levels of
+    at least `b` points, a list of at most `|P|/a + |P|/b` levels), `mem_brLevels_or_thr` and
+    `light_of_not_mem_levList` (a retained pair off the list has a point whose threshold level is the
+    level of the pair and belongs to fewer than `b` points).
+  - `LevelLists.lean`: Section 18.1 from estimate (2.6). `comparisons`, `motionOf` (the comparisons of a
+    finite set and the direct motion of one), `MarkedPartsWith`, `MarkedParts` (**estimate (2.6)** for
+    marked parts, a statement), `sq_card_le_D_mul` (Cauchy–Schwarz on lengths), `bad_pairs_count` (the
+    pairs off the lists of integer ultrametrics at a finite list of coordinates, counted through (2.6)
+    with 2 partitions per coordinate), `ordLevel`, `isUltra_ordLevel`, `ordLevel_shift` (the orders at
+    a place: an ultrametric that shifts by the order of the multiplier), `linkGraph`, `linkLevel`,
+    `linkLevel_bounds`, `isUltra_linkLevel`, `linkLevel_shift`, `floor_log_sub_linkLevel_mem` (the
+    single-linkage level at an embedding: `log|σ(x−y)| − log n ≤ level < log|σ(x−y)| + 1`, an
+    ultrametric whose shift lies within `log n + 1` of `log|σ(u)|`), `eventually_lists_arith` (the
+    arithmetic), `listsOfLevels_of_markedParts` (**Section 18.1**, `ListsOfLevels`, from (2.6)),
+    `orderPatterns_of_marked`, `smallDifferenceSets_of_marked` (**Proposition 18.1** from Propositions
+    16.1 and 17.1 and (2.6)) and `exists_compressed_of_marked` (Proposition 21.1 with Section 21.5 from
+    the theorem of Sanders, Propositions 16.1 and 17.1, (2.6) and the 2 elimination estimates).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
