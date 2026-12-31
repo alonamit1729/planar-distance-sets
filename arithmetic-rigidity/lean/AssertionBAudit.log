@@ -876,6 +876,25 @@ PASS ArithmeticRigidity.AssertionB.card_cmpIdx [propext, Classical.choice, Quot.
 PASS ArithmeticRigidity.AssertionB.heights_normalized [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.heightsFromCover_of_estimates [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_compressed_of_estimates [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bothOrders_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.swap_mem_bothOrders [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_offDiag_sdiff_bothOrders_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_le_of_reps [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_two_mul_reps [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_wellJoined_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_wellJoined_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_div_of_orderVector_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_levels [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_orderVector_levels [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_displacementSet_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_smallDifferences_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rpow_pow_mul_exp_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.wellJoined_size_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.wellJoined_differences_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSetsInField_of_orderPatterns [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_inField [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_orderPatterns [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_compressed_of_patterns [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -5800,6 +5819,74 @@ constructor:
 heightsFromCover_of_estimates : SmallSolutions → EliminationEstimate → HeightsFromCover
 exists_compressed_of_estimates : Sanders →
   SmallDifferenceSets →
+    SmallSolutions →
+      EliminationEstimate →
+        ∀ (C : ℝ) {a ρ ε : ℝ},
+          0 < a →
+            0 < ρ →
+              ρ + 0.4 * a < 0.2 →
+                0 < ε →
+                  ∃ n₀,
+                    ∀ (P : Finset ℂ),
+                      n₀ ≤ P.card →
+                        FewDistances C P →
+                          LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                            ∃ V ⊆ P,
+                              (1 - ε) * ↑P.card ≤ ↑V.card ∧
+                                ∃ lam mu,
+                                  lam ≠ 0 ∧
+                                    ∃ K,
+                                      FiniteDimensional ℚ ↥K ∧
+                                        ↑(Module.finrank ℚ ↥K) ≤ 100 * Wof P ^ 2 ∧
+                                          ∃ V',
+                                            Finset.image (⇑(algebraMap ↥K ℂ)) V' =
+                                                Finset.image (fun z => lam * z + mu) V ∧
+                                              ∃ r β M A, Compressed K V' β M A a ρ
+def ArithmeticRigidity.AssertionB.OrderPatterns : Prop :=
+∀ (C γ δ : ℝ),
+  0 < γ →
+    0 < δ →
+      ∃ A n₀,
+        ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+          n₀ ≤ P.card →
+            ConjStable K →
+              ↑(Module.finrank ℚ ↥K) ≤ 100 * Real.log (Real.log (2 * ↑P.card)) ^ 2 →
+                FewDistances C (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                  ∃ U ⊆ P,
+                    ∃ S ⊆ U.offDiag,
+                      (1 - δ) * ↑P.card ≤ ↑U.card ∧
+                        ↑(U.offDiag \ S).card ≤ δ * ↑P.card ^ 2 ∧
+                          (∀ (r : ℝ),
+                              ↑(Finset.image (fun p => orderVector (↥K) (p.2 - p.1))
+                                      ({p ∈ S | ‖(algebraMap ↥K ℂ) (p.2 - p.1)‖ = r})).card ≤
+                                Real.exp (2 * Real.log (2 * ↑P.card) ^ γ)) ∧
+                            ∀ (σ : ↥K →+* ℂ),
+                              ∃ I, ↑I.card ≤ Real.log (2 * ↑P.card) ^ A ∧ ∀ p ∈ S, ⌊Real.log ‖σ (p.2 - p.1)‖⌋ ∈ I
+def ArithmeticRigidity.AssertionB.SmallDifferenceSetsInField : Prop :=
+∀ (C θ ε : ℝ),
+  0 < θ →
+    θ < 1 / 4 →
+      0 < ε →
+        ∃ n₀,
+          ∀ (K : IntermediateField ℚ ℂ) [NumberField ↥K] (P : Finset ↥K),
+            n₀ ≤ P.card →
+              ConjStable K →
+                ↑(Module.finrank ℚ ↥K) ≤ 100 * Real.log (Real.log (2 * ↑P.card)) ^ 2 →
+                  FewDistances C (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                    ∃ V ⊆ P,
+                      (1 - ε) * ↑P.card ≤ ↑V.card ∧ ↑(V - V).card ≤ ↑P.card * Real.exp (Real.log (2 * ↑P.card) ^ θ)
+@card_displacementSet_le : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] [inst_2 : DecidableEq E]
+  (S : Finset (E × E)),
+  (∀ p ∈ S, p.1 ≠ p.2) →
+    ∀ (ι : E →+* ℂ) {N₁ N₂ : ℝ},
+      (∀ (r : ℝ), ↑(Finset.image (fun p => orderVector E (p.2 - p.1)) ({p ∈ S | ‖ι (p.2 - p.1)‖ = r})).card ≤ N₁) →
+        (∀ (σ : E →+* ℂ), ∃ I, ↑I.card ≤ N₂ ∧ ∀ p ∈ S, ⌊Real.log ‖σ (p.2 - p.1)‖⌋ ∈ I) →
+          ↑(displacementSet S).card ≤
+            ↑(Finset.image (fun p => ‖ι (p.2 - p.1)‖) S).card *
+              (N₁ * (N₂ ^ Module.finrank ℚ E * Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2)))
+smallDifferenceSets_of_orderPatterns : OrderPatterns → SmallDifferenceSets
+exists_compressed_of_patterns : Sanders →
+  OrderPatterns →
     SmallSolutions →
       EliminationEstimate →
         ∀ (C : ℝ) {a ρ ε : ℝ},

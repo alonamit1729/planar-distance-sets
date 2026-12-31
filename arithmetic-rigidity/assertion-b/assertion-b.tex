@@ -49,6 +49,8 @@
 \newunicodechar{∨}{\ensuremath{\vee}}
 \newunicodechar{Λ}{\ensuremath{\Lambda}}
 \newunicodechar{•}{\ensuremath{\bullet}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
 
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}[lemma]{Proposition}
@@ -104,10 +106,12 @@ proposed before, and this reading confirms them. Parts of the proof are proved i
 3 finite counts that decide the proportion; Proposition~22.1 of \cite{P} in the form that
 Assertion~B uses, from the hypotheses of Section~22.1 alone; and, on the side of these
 hypotheses, estimate (5.3), from a theorem of Sanders, and Proposition~21.1 with Section~21.5,
-the end product of Sections 9 to~21, from that theorem, from Proposition~18.1, which has no
-formal proof yet, and from the height assertion of Section~21.2. The height assertion is proved
-in full, Sections 19.2 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of
-Section~19.1, which are stated as hypotheses. The last sections describe these proofs, state what a formal
+the end product of Sections 9 to~21, from that theorem, from Proposition~18.1 and from the
+height assertion of Section~21.2. The height assertion is proved in full, Sections 19.2
+to~21.3, from the 2 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as
+hypotheses. Proposition~18.1 is proved from the end of Section~18.2 on, from a statement of what
+Sections 16 to~18.1 give that section: the order patterns of the displacements and the lists of
+their sizes. The last sections describe these proofs, state what a formal
 proof still has to supply, and list what remains to be done.
 \end{abstract}
 
@@ -177,7 +181,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Twenty-nine passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Thirty passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -193,24 +197,26 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~29). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~30). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
-result of Sections 19 to~21.3. The first has no formal proof yet. The second is proved, from the
+result of Sections 19 to~21.3. The first is proved from the end of Section~18.2 on, from a
+statement of what Sections 16 to~18.1 give that section: the order patterns of the
+displacements and the lists of their log sizes (item~30). The second is proved, from the
 elimination estimates (19.2) and (19.1) of Section~19.1, which are stated as hypotheses, in 5
 steps: the bound of Section~20.3 for integral roots, with the exponent 11 in place of 24;
 estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau})$;
 Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.1 and~20.2,
 from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
-So a formal proof of Assertion~B still needs Proposition~18.1, the 2 elimination estimates, the
-theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
+So a formal proof of Assertion~B still needs the order patterns of Sections 16 to~18.1, the 2
+elimination estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 29
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 30
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -985,10 +991,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Twenty-nine passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Thirty passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~29 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~30 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1037,6 +1043,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 27 & 19.2 to 19.4 & The coefficient field, the quotients $E$, $F$ and the bilinear map $M$, the finite fibers, and Lemma~19.1 from the elimination estimate (19.2) & \lfile{CoefficientField.lean} \lfile{ShortModel.lean} \lfile{FiniteFibers.lean} \lfile{ZeroDivisors.lean}\\
 28 & 20 & Lemma~20.1 from the elimination estimate (19.1), with the rational specializations of Section~20.1 and the polynomial factors of Section~20.2 & \lfile{FactorBounds.lean} \lfile{Elimination.lean} \lfile{MovingProduct.lean} \lfile{PolynomialFactors.lean} \lfile{MovingFactors.lean}\\
 29 & 21.2, 21.3 & The height assertion of Section~21.2 from the elimination estimates (19.1) and (19.2): the model for one pair of offsets, the bad segments, the base point and the scaling & \lfile{LengthComparisons.lean} \lfile{ComparisonModel.lean} \lfile{PairComparisons.lean} \lfile{BadSegments.lean} \lfile{LevelBounds.lean} \lfile{HeightsOfPairs.lean} \lfile{HeightConditions.lean} \lfile{HeightAssertion.lean}\\
+30 & 18.2 & Proposition~18.1 from the order patterns of Sections 16 and~17 and the lists of levels of Section~18.1: the principal ideals, the count of displacements and the graph argument & \lfile{DisplacementCount.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -3269,8 +3276,9 @@ embeddings are at most $\exp(\exp(L^\rho))$, that $|P-P|\le n\exp(L^\rho)$, and 
 progression of (21.1), with $r+\bigl|\log(|B|/n)\bigr|+\log(2|A|)\le L^\rho$. Section~21.4 derives
 it from Proposition~18.1, from a height assertion that Section~21.2 states and Sections 19
 to~21.3 prove, and from (5.3). This derivation is a theorem in Lean. The 2 statements are
-definitions in the file. The first is not proved; the second is proved in item~29 from the
-elimination estimates (19.1) and (19.2):
+definitions in the file. The first is proved in item~30 from the statement
+\texttt{OrderPatterns}; the second is proved in item~29 from the elimination estimates (19.1)
+and (19.2):
 {\small
 \begin{verbatim}
 def SmallDifferenceSets : Prop :=
@@ -3843,6 +3851,97 @@ offsets has at most $2\,|\mathcal C|\,\bigl(\prod_{j\ \mathrm{short}}(4M_j+1)\bi
 elements, with the bound of item~28 for $|\mathcal C|$. This is at most $\exp(L^{2\tau})$, so
 the list (21.6) has at most $|A-A|^2\exp(L^{2\tau})$ elements, within the manuscript's
 $\exp(O(L^{2\tau}))$.
+
+\item \begin{sloppypar}\emph{Section~18.2, the end: Proposition~18.1 from the order
+patterns.} This is the first step of the way to Proposition~18.1, in
+\lfile{DisplacementCount.lean}. Section~18.2 joins the order patterns of Section~16.1, at the
+places above the primes $p>L^A$, and of Section~17, at the places above $p\le L^A$, with the
+lists of levels of Section~18.1, and ends: ``The orders at all finite places determine the
+principal fractional ideal of a displacement by unique factorization of ideals. Thus outside the
+combined exclusions, this ideal has at most $\exp(2L^\gamma)$ possibilities per squared length.
+There are at most $\exp(O_A(dW))$ choices of log-size intervals at all embeddings by \S18.1.
+Given these choices and one realizing displacement $v$, any other $v'$ has $v'/v$ a unit of
+$\mathcal O_K$, of modulus at most $e$ at every embedding. [\dots] The set $M$ of their
+displacements has size at most $n\exp(3L^\gamma)$ by summing over lengths. Delete vertices of
+$U$ missing more than $|U|/4$ neighbors in this relation, counting the diagonal as missing.
+[\dots] Thus $|V-V|\le2|M|^2/|U|$, giving (18.1).''\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{OrderPatterns}: \emph{what Sections 16 and~17 and Section~18.1 give
+Section~18.2}, as a statement, which is not proved in the project. For every $C$, $\gamma>0$ and
+$\delta>0$ there are $A$ and $n_0$ such that every set $P$ of $n\ge n_0$ points of a
+conjugation-stable field $K$ of degree at most $100W^2$, with $D(P)\le C\,n/\sqrt L$, has a
+subset $U$ of at least $(1-\delta)n$ points and a set $S$ of ordered pairs of distinct points of
+$U$, which misses at most $\delta n^2$ such pairs, with 2 properties. At each length, the orders
+at all finite places of the displacements $y-x$, $(x,y)\in S$, take at most $\exp(2L^\gamma)$
+values. At each embedding $\sigma$, the integer parts of $\log|\sigma(y-x)|$ lie in a list of at
+most $L^A$ integers.
+{\small
+\begin{verbatim}
+def OrderPatterns : Prop :=
+  ∀ C γ δ : ℝ, 0 < γ → 0 < δ → ∃ (A : ℝ) (n₀ : ℕ),
+    ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K),
+      n₀ ≤ #P → ConjStable K →
+      (finrank ℚ K : ℝ) ≤ 100 * Real.log (Real.log (2 * #P)) ^ 2 →
+      FewDistances C (P.image (algebraMap K ℂ)) →
+      ∃ U ⊆ P, ∃ S ⊆ U.offDiag, (1 - δ) * #P ≤ #U ∧
+        (#(U.offDiag \ S) : ℝ) ≤ δ * #P ^ 2 ∧
+        (∀ r : ℝ, (#((S.filter fun p =>
+            ‖algebraMap K ℂ (p.2 - p.1)‖ = r).image
+            fun p => orderVector K (p.2 - p.1)) : ℝ) ≤
+          Real.exp (2 * Real.log (2 * #P) ^ γ)) ∧
+        ∀ σ : K →+* ℂ, ∃ I : Finset ℤ,
+          (#I : ℝ) ≤ Real.log (2 * #P) ^ A ∧
+          ∀ p ∈ S, ⌊Real.log ‖σ (p.2 - p.1)‖⌋ ∈ I
+\end{verbatim}
+}
+\noindent\begin{sloppypar}The orders are the $\mathfrak p$-adic valuations of Mathlib at the
+nonzero primes $\mathfrak p$ of $\mathcal O_K$ (\texttt{orderVector}). The lists of
+Section~18.1 are of intervals of length one; each meets at most 2 intervals $[k,k+1)$ with $k$
+an integer, so a list of $L^{O_A(1)}$ of them gives a list of $L^{O_A(1)}$ integer
+parts.\end{sloppypar}
+\item \texttt{isIntegral\_div\_of\_orderVector\_eq}: \emph{the orders determine the principal
+fractional ideal.} If 2 nonzero elements of $K$ have the same orders at all finite places, their
+ratio is an algebraic integer, and so is its inverse.
+\item \texttt{card\_displacementSet\_le}: \emph{the count of displacements.} Displacements with
+the same orders and the same integer parts of $\log|\sigma v|$ at every embedding differ by a
+unit with all conjugates of modulus at most $e$, and there are at most $e^{9d^2}$ such units
+(item~13). So the set $M$ of displacements has at most
+\[
+  m_\ell\,\exp(2L^\gamma)\,L^{Ad}\,e^{9d^2}
+\]
+elements, where $m_\ell\le D(P)$ is the number of lengths. With $d\le100W^2$ this is at most
+$C\,n\,L^{-1/2}\exp(3L^\gamma)$ for large $n$, the manuscript's $n\exp(3L^\gamma)$.
+\item \begin{sloppypar}\emph{The graph argument}, for finite sets in any abelian group. Keeping
+the pairs of $S$ that pass in both orders at most doubles the number $m$ of missing pairs
+(\texttt{card\_offDiag\_sdiff\_bothOrders\_le}). For the pairs kept, let $V$ be the set of
+points of $U$ that miss at most $|U|/4$ points of $U$, the point itself counted as missing. Then
+$|V-V|\,|U|\le2|M|^2$ (\texttt{card\_sub\_wellJoined\_mul\_le}), since 2 points $x,y$ of $V$
+have at least $|U|/2$ common neighbours $z$, each giving a representation $x-y=(x-z)-(y-z)$ in
+$M-M$; and $|U\setminus V|\,|U|\le4(|U|+2m)$
+(\texttt{card\_sdiff\_wellJoined\_mul\_le}).\end{sloppypar}
+\item \texttt{smallDifferenceSets\_of\_orderPatterns}: \emph{Proposition~18.1.}
+{\small
+\begin{verbatim}
+theorem smallDifferenceSets_of_orderPatterns
+    (h : OrderPatterns) : SmallDifferenceSets
+\end{verbatim}
+}
+\noindent The statement \texttt{SmallDifferenceSets} is the one shown in item~24. The proof
+takes $\gamma=\theta/8$ (the manuscript takes any $\gamma<\theta/4$) and
+$\delta=\min(\varepsilon/40,1/4)$, and gives $|V|\ge(1-\varepsilon)n$ and
+$|V-V|\le4C^2n\exp(6L^\gamma)\le n\exp(L^\theta)$ for large $n$. It goes through
+\texttt{SmallDifferenceSetsInField}, Proposition~18.1 as the manuscript states it, for points of
+the field; a similarity moves the points into the field and keeps $D(P)$, $|V|$ and $|V-V|$.
+\item \begin{sloppypar}\texttt{exists\_compressed\_of\_patterns}: \emph{Proposition~21.1 with
+Section~21.5}, as in item~24, from the theorem of Sanders, \texttt{OrderPatterns},
+\texttt{SmallSolutions} and \texttt{EliminationEstimate}.\end{sloppypar}
+\end{itemize}
+Of the 12 steps that the readers of 19 December named as the likeliest places for an error
+(Section~\ref{sec:open}), this item covers the end of one, the passage from Sections 16 and~17
+to Section~18.2: everything after the order patterns. The patterns themselves are the statement
+\texttt{OrderPatterns}.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -3856,8 +3955,10 @@ Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders 
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
 Sections 19 to~21.3 prove. The second statement is proved (items 25 to~29) from the 2
 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as hypotheses; what is
-left of it is these 2 estimates themselves. Of the way to the first
-statement only the count of units of Section~18.2 is formalized (item~13).
+left of it is these 2 estimates themselves. The first statement is proved (item~30) from one
+statement, \texttt{OrderPatterns}: what Sections 16 and~17 and Section~18.1 give the end of
+Section~18.2. What is left of it is that statement, that is Sections 9 to~18.1 with the first
+paragraphs of Section~18.2.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -3921,18 +4022,19 @@ and Lemma~20.1 (item~28). The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
-proposition: Proposition~18.1 and the 2 elimination estimates, to which Sections 9 to~21 are
-reduced (items 24 and~29), and Sections 23 to~25, which produce the sieve and apply the
-proposition.
+proposition: the order patterns of Sections 16 to~18.1 and the 2 elimination estimates, to
+which Sections 9 to~21 are reduced (items 24, 29 and~30), and Sections 23 to~25, which produce
+the sieve and apply the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 29 passages of
+assistant. So far a proof assistant has checked the 30 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
-Section~21.2 from both), and the estimates (2.10) and (5.3). Three readings by sessions of Claude agree, and a fourth of the
+Section~21.2 from both), the end of Section~18.2 (Proposition~18.1 from the order patterns),
+and the estimates (2.10) and (5.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would
