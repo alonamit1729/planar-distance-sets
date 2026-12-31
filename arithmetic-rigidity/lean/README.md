@@ -48,10 +48,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean`,
   `SmallMatches.lean` and `RichMotions.lean` prove Section 22.2, the first step towards those estimates
   (apart from one count, and with the theorem of Guth and Katz on rich motions as a hypothesis).
-  `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean`, `Evaluations.lean`, `Rounding.lean` and
-  `LatticeCount.lean` prove Section 22.3 as far as estimate (22.5), that is apart from its last
-  paragraph on the long indices, and `Lifting.lean` proves Section 22.4. The other estimates are
-  not formalized. Report:
+  `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean`, `Evaluations.lean`, `Rounding.lean`,
+  `LatticeCount.lean`, `Cramer.lean` and `LongIndices.lean` prove Section 22.3, and `Lifting.lean`
+  proves Section 22.4. The other estimates are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -143,8 +142,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     conjugates at most `e^{2DR²}`); `IntBounded x b` (entries in `𝒪_E`, conjugates of `x_i` at most
     `b_i`); `shortRelations α M H` and `relSpan α M H` (the integral relations `αx = 0` of size `H`
     for a linear map `α : E^r → K`, and their span `N_H`); `exists_stable_level` (for `2r ≤ R²` there
-    is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`). Not formalized of Section 22.3: its last
-    paragraph, on the long indices and their 2 consequences.
+    is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`). The rest of Section 22.3 is in the files
+    `IntegralBasis.lean` to `LongIndices.lean` below.
   - `Lifting.lean`: Section 22.4, the lifted motion equation. `card_filter_mul_mem_le_of_progression`
     (one rotation: if `|U| ≤ e^κ n`, `κ ≥ 1`, the progression `B` of (22.1) lies in `2U`,
     `log X ≥ r F₀` for some `X ≤ ∏ (2M_i + 1)`, and `h(u) ≥ F₀`, then at most
@@ -199,6 +198,30 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `exists_level_ncard_latticeInterBody_le` (estimate (22.5): under the hypotheses of
     `card_evaluations_le` there is `e^{R⁵} ≤ H ≤ e^{2R⁵}` with `N_H = N_{H e^{2R³}}`, and for every
     such `H` the set `Λ ∩ 𝒦` is finite with at most `n e^{R⁷}` elements).
+  - `Cramer.lean`: linear algebra over a number field `E` for the last paragraph of Section 22.3.
+    `norm_det_le` (a determinant of order `m` whose entries have conjugates at most `B` has
+    conjugates at most `m! B^m`); `det_mul_repr` (Cramer's rule for a basis of `E^m`);
+    `exists_clearing_of_basis` (for a basis of `E^m` of vectors of `𝒪_E^m` with conjugates at most
+    `B` there is an integer `1 ≤ D ≤ (m! B^m)^d`, `d = [E : ℚ]`, such that `D` times every coordinate
+    of every vector of `𝒪_E^m` in this basis is in `𝒪_E`, with conjugates at most `(m! B^m)^d` when
+    the vector has conjugates at most `B`); `exists_clearing_of_span` (for a set `G` of such vectors
+    with span `V`: a basis of `V` from `G` extends by standard vectors `e_l`, `l ∈ I₀`, to a basis of
+    `E^m`; the `e_l` are independent modulo `V`; `D e_i` is congruent modulo `V` to a combination of
+    the `e_l` with coefficients in `𝒪_E` of conjugates at most `(m! B^m)^d`; and `D x` is a
+    combination of elements of `G` with coefficients in `𝒪_E` for every `x ∈ V ∩ 𝒪_E^m`).
+  - `LongIndices.lean`: Section 22.3, the long indices, for any set `Lg` of indices called long.
+    `wCls` (the classes `w_i`), `longSpan` (`W₀`, the span of the `w_i` with `i` long), `projLong`
+    (`ψ : W_* → W_*/W₀`); `longSpan_ne_bot` (`W₀ ≠ 0` when some long index has `α e_i ≠ 0`);
+    `mk_mem_longSpan_iff` and `mk_mem_longSpan_iff_restr` (`[x] ∈ W₀` exactly when the restriction of
+    `x` to the short coordinates lies in the span of the restrictions of the integral relations of
+    size `H`); `exists_cleared_basis_projLong` (the 2 consequences with one integer: if `H M_i ≤ B`
+    for the short indices, there are a set `I₀` of short indices and `1 ≤ D ≤ (r! B^r)^d` such that
+    the `ψ(w_l)`, `l ∈ I₀`, are a basis of `W_*/W₀`, `D ψ(w_i) = ∑ a_l ψ(w_l)` with `a_l ∈ 𝒪_E` of
+    conjugates at most `(r! B^r)^d`, and `D [x] = [y]` with `y ∈ 𝒪_E^r` zero at the short indices
+    for every `x ∈ 𝒪_E^r` with `[x] ∈ W₀`, which is `D (Λ ∩ W₀) ⊆ Λ₀`);
+    `exists_cleared_basis_projLong_explicit` (the statement of the manuscript, `D ≤ e^{R¹⁰}` and
+    conjugates at most `e^{R¹⁰}`, for short widths at most `e^{R⁸}`, `0 ≤ H ≤ e^{2R⁵}`, `2rd ≤ R`
+    and `8d ≤ R`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the
