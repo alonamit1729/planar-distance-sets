@@ -55,7 +55,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   offsets, and `ValuationBasis.lean`, `BoxCongruences.lean`, `ZeroProjection.lean` and
   `ZeroProjectionSum.lean` prove the second count for one pair of offsets.
   `ExceptionalPairs.lean` adds these counts, and the count for one rotation, over the pairs of
-  offsets, which ends Section 22.5. The other estimates are not formalized. Report:
+  offsets, which ends Section 22.5. `ComparisonCost.lean` proves the first step of Section 22.6,
+  the cost of the comparisons in the exceptional cases. The other estimates are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -375,8 +376,31 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     (the arithmetic, in terms of `a = R^0.01`); `card_exceptional_le_exp` (**the bound of the
     manuscript**: if `r ≤ R^0.01`, `|U| ≤ e^{R^0.005} n`, `∏_i (2M_i + 1) ≤ e^{R^0.01} n`,
     `#𝒪 ≤ e^{4R^0.01}`, `#T ≤ e^{R^0.1}`, `F₀ = R^0.2` and `224 [K:ℚ] ≤ R^0.02`, the exceptional
-    pairs number at most `n exp(−R^0.18)`). Not formalized: the use of this bound in
-    Section 22.6.
+    pairs number at most `n exp(−R^0.18)`). The bound is used in `ComparisonCost.lean`.
+  - `ComparisonCost.lean`: Section 22.6, first 2 paragraphs: the cost of the comparisons in the
+    exceptional cases. A comparison is a pair of segments `((p, q), (p', q'))` of points of `P`
+    with `p' − q' = u (p − q)`. `card_pass_inter_rel_domain_le` (**one domain**: for `D ⊆ P`
+    with at most `N` labels, the passing pairs of `D × D` with labels in a given set number at
+    most `N² B ε₂^{s₁} ω n |D|` plus `B ω` times the number of all such pairs, by the third and
+    the second line of (22.2)); `excComparisons` (the comparisons with a given ratio, a passing
+    first segment and a condition on the 4 labels), `card_excComparisons_fiber_le`,
+    `card_rel_matchSet_le` (for one motion they are the pairs of points of its domain),
+    `card_excComparisons_le` (one ratio, by the first moment), `sum_card_excComparisons_le`
+    (**the sum over the ratios**: at most `#Us · N² B ε₂^{s₁} ω n³ + B ω (#Us · n² + n² · #X)`,
+    for a set `X` that contains the pair `(u, p − q)` of every comparison in question with
+    `p ≠ q`); `ptLabel` (the label `(s_p, ψ([x_p]))`), `card_image_ptLabel_le` (at most
+    `#A · ∏_{i short} (4M_i + 1)` labels), `sq_card_image_ptLabel_le_exp` (at most `e^{R¹¹}`
+    pairs of labels for `R ≥ 4`); `ExcComparison` (the comparison is exceptional for `u`: for
+    its pair of offsets, `u` is the only rotation, or `ψ([c + x_p − x_q]) ≠ 0`, or
+    `dim_E W₀ ≥ 2`), `ExcLabels`, `excLabels_iff` (this depends on the 4 labels only),
+    `exceptional_of_excComparison` (such a comparison with `p ≠ q` gives an exceptional pair
+    of `ExceptionalPairs.lean`); `sum_card_excComparisons_le_exp` (**the cost**: in the ranges
+    of the manuscript, with `2|A| ≤ e^{R^0.01}`, `2n ≥ e^{R¹⁰⁰}` and the second and third lines
+    of (22.2) with `B = R^{C₀}`, exponent `0.95` and threshold `e^{−R³⁰}`, the exceptional
+    comparisons with a passing first segment, over all rotations of `𝒰`, number at most
+    `3 R^{C₀} e^{−R^0.18} ω n³`); `sum_card_excComparisons_le_rpow` (at most `R^{−100} ω n³`
+    for `R ≥ (100 (C₀ + 101))^100`). Not formalized: the rest of Section 22.6 (the relation
+    `𝓔` of (22.12), and that the same-colour comparisons outside it are all counted).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

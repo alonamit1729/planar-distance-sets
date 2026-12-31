@@ -70,8 +70,8 @@ Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameter
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, on the
-theorem of Guth and Katz on rich motions, which another Lean project proves, and Sections
-22.3 to~22.5. The last sections
+theorem of Guth and Katz on rich motions, which another Lean project proves, Sections
+22.3 to~22.5, and the first step of Section~22.6. The last sections
 describe them, state what a formal proof still has to supply, and list what remains to be
 done.
 \end{abstract}
@@ -211,10 +211,17 @@ rotation and a displacement that solve the motion equation for a pair of offsets
 rotation only, or with $z\ne0$, or with any $z$ when the long directions span a space of
 dimension at least 2. In the ranges of the manuscript, and if $224\,d\le R^{0.02}$, these
 pairs number at most $n\exp(-R^{0.18})$, which is the bound that the manuscript states.
+The seventeenth is the first step of Section~22.6, which passes from these pairs to
+comparisons of segments. Call a comparison exceptional if it falls in one of the 3 cases
+just listed. The exceptional comparisons whose ratio is a middle rotation from the list
+of (22.3) and whose first segment is a passing pair number at most
+$3R^{C_0}e^{-R^{0.18}}\omega n^3$, under the second and third lines of the bound (22.2)
+for the passing pairs. For large $R$ this is below $\omega n^3R^{-100}$, the cost that
+the manuscript states.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 16
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 17
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -980,14 +987,15 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Sixteen passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Seventeen passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 13 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 14 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
 Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
 count of Section~22.5 for one pair of offsets, the fourteenth and the fifteenth are
-its second count for one pair of offsets, and the sixteenth is the sum over the pairs of
-offsets, which ends that section. The thirteenth also contains the one count
+its second count for one pair of offsets, the sixteenth is the sum over the pairs of
+offsets, which ends that section, and the seventeenth is the first step of Section~22.6,
+the cost of the comparisons in the exceptional cases. The thirteenth also contains the one count
 of Section~22.2 that item~5 leaves out. Their proofs use
 additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
@@ -2281,13 +2289,184 @@ proper. A pair that is exceptional for several pairs of offsets is counted once,
 element $u$ of $E$ with $u\,\tau(u)=1$ for a given automorphism $\tau$ of $E$; that
 complex conjugation restricts to such a $\tau$ is not formalized.
 
-With this item all of Section~22.5 is formalized. Not formalized: the use of the bound in
-Section~22.6, where a pair $(u,v)$ stands for at most $n^2$ comparisons of segments.
+With this item all of Section~22.5 is formalized. The bound is used in Section~22.6,
+where a pair $(u,v)$ stands for at most $n^2$ comparisons of segments: this is item~17.
+\item \emph{Section~22.6: the cost of the comparisons in the exceptional cases}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ComparisonCost.lean}{ComparisonCost.lean}.
+Section~22.6 opens: ``The comparisons of passing segments in the exceptional cases just
+counted cost $o(n^3\omega R^{-100})$. To keep the factor $\omega$, for each motion $g$ with
+middle rotation satisfying (22.3) partition its domain by
+\[
+   (s_p,\ \psi([x_p]),\ s_{gp},\ \psi([x_{gp}])).
+\]
+There are at most $e^{R^{11}}$ labels, since the projection ignores long parameters. On a
+product of parts, the offset pair $s,t$ of (22.6) is fixed. In a two-witness case $z$ is
+fixed too.'' The rest of its first 2 paragraphs is quoted below, next to the theorems.
+
+Item~16 counts pairs of a rotation and a displacement. This item passes from those pairs
+to comparisons of segments, and it is here that the bound \eqref{eq:22-2} for the passing
+pairs enters. The notation is that of item~16. By (22.1) every point $p\in P$ has a fixed
+representation $p=s_p+\alpha x_p$ with an offset $s_p\in A$ and an integer vector $x_p$,
+$|x_{p,i}|\le2M_i$. A \emph{comparison} is a pair of segments $((p,q),(p',q'))$ of points
+of $P$ with $p'-q'=u\,(p-q)$, and $u$ is its \emph{ratio}. Its motion is $g(z)=uz+t$ with
+$t=p'-up$, so that $gp=p'$ and $gq=q'$. Both $p$ and $q$ lie in the domain
+$D_g=\{z\in P:gz\in P\}$ of $g$, which has $k_g$ elements.
+
+\emph{Definitions.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{ptLabel}: the \emph{label} of a point is $\lambda(p)=(s_p,\psi([x_p]))$, as
+in Section~\ref{sec:proportion}. The parts of the domain of a motion $g$ are the classes
+of the map $p\mapsto(\lambda(p),\lambda(gp))$.
+\item \texttt{ExcComparison}: a comparison is \emph{exceptional} for the rotation $u$ if,
+for its pair of offsets $o=(s_p-s_q,\,s_{p'}-s_{q'})$ and the vector $c_o$ that item~16
+chooses for $o$, the rotation $u$ is the only one that occurs in a solution for $o$, or
+$\psi([c_o+x_p-x_q])\ne0$, or $\dim_EW_0\ge2$.
+\item \texttt{ExcLabels}, with the theorem \texttt{excLabels\_iff}: this condition depends
+only on the 4 labels $\lambda(p)$, $\lambda(p')$, $\lambda(q)$, $\lambda(q')$. So on a
+product of 2 parts either all comparisons are exceptional or none is.
+\item \texttt{excComparisons}: for a ratio $\rho$ and a condition on 4 labels, the set of
+the comparisons with ratio $\rho$ whose first segment $(p,q)$ is a passing pair and whose
+labels satisfy the condition. The second segment need not pass, and there are no colours.
+\end{itemize}
+
+\emph{One domain.} The manuscript continues: ``For products with a part smaller than
+$ne^{-R^{30}}$, use the last inequality of (22.2), bounding the count per product by
+$R^{C_0}\omega n^2e^{-0.4R^{30}}(k_g/n)^{1.5}$. [\dots] On larger products use the second
+inequality of (22.2), bounding by $R^{C_0}\omega$ times the full product.''
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_pass\_inter\_rel\_domain\_le}: let the points of a set $D\subseteq P$
+carry labels, at most $N$ of them, and let $\mathcal L$ be a set of pairs of labels. Let
+the second and third lines of \eqref{eq:22-2} hold with a constant $B$ in place of
+$R^{C_0}$, an exponent $s$ in place of $0.95$ and a threshold $\varepsilon_2$ in place of
+$e^{-R^{30}}$, and let $0\le s_1\le s$ with $2s-s_1\ge1$. Then the passing pairs
+$(p,q)\in D\times D$ whose pair of labels lies in $\mathcal L$ number at most
+\[
+   N^2\,B\,\varepsilon_2^{s_1}\,\omega\,n\,|D|\ +\
+   B\,\omega\,\bigl|\{(p,q)\in D\times D:\ (\text{label of }p,\ \text{label of }q)\in\mathcal L\}\bigr| .
+\]
+\end{itemize}
+For the proof take the product $X\times Y$ of 2 classes of labels in $D$, of relative
+sizes $a=|X|/n$ and $b=|Y|/n$, both at most $\delta=|D|/n\le1$. If $a<\varepsilon_2$, then
+$a^s=a^{s_1}a^{s-s_1}\le\varepsilon_2^{s_1}\delta^{s-s_1}$ and $b^s\le\delta^s$, so
+$(ab)^s\le\varepsilon_2^{s_1}\delta^{2s-s_1}\le\varepsilon_2^{s_1}\delta$; the same holds
+if $b<\varepsilon_2$ (\texttt{mul\_rpow\_le\_rpow\_mul}). The third line then gives at most
+$B\,\varepsilon_2^{s_1}\omega\,n\,|D|$ passing pairs in the product, and there are at most
+$N^2$ products. In every other product the second line gives at most $B\,\omega\,|X|\,|Y|$
+passing pairs. In the manuscript $s=0.95$ and $s_1=0.4$, and its factor
+$(k_g/n)^{1.5}$ is $\delta^{2s-s_1}$. The theorem keeps the first power of $\delta$,
+which is what the sum over the translations needs.
+
+\emph{The sum over the motions.} ``Sum over the label pairs, then over translations by the
+first moment and over the $\le e^{O(d^2(R^2+1))}$ rotations. This is negligible. [\dots]
+The diagonal included costs at most $n^2$ per rotation before that factor by the first
+moment. For the rest, a pair $u,v$ of a rotation and a source displacement in \S22.5
+allows at most $n^2$ independent choices of the first source and first target points,
+determining both segments.''
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_excComparisons\_le}: the bound below for one ratio.
+\item \texttt{sum\_card\_excComparisons\_le}: let the points of $P$ carry labels, and let
+$N$ be at least the square of the number of labels. Let $\mathcal U$ be a finite set of
+ratios, each with a condition $\mathrm{Ex}_u$ on 4 labels, and let $X$ be a set of pairs
+that contains $(u,p-q)$ for every comparison with ratio $u\in\mathcal U$, with $p\ne q$
+and with labels in $\mathrm{Ex}_u$. Under the conditions on the passing pairs of the
+theorem above, the comparisons with ratio $u$, passing first segment and labels in
+$\mathrm{Ex}_u$, counted for all $u\in\mathcal U$ together, number at most
+\[
+   |\mathcal U|\,N^2\,B\,\varepsilon_2^{s_1}\,\omega\,n^3\ +\
+   B\,\omega\,\bigl(|\mathcal U|\,n^2+n^2\,|X|\bigr).
+\]
+\end{itemize}
+For the proof fix a ratio $u$. The comparisons with ratio $u$ and motion $g$ correspond
+to the pairs of points of $D_g$, by $(p,q)\mapsto((p,q),(gp,gq))$
+(\texttt{card\_excComparisons\_fiber\_le}, \texttt{card\_rel\_matchSet\_le}), and $D_g$
+has at most $N$ parts. By the theorem for one domain, the comparisons with motion $g$,
+passing first segment and labels in $\mathrm{Ex}_u$ number at most
+$N^2B\,\varepsilon_2^{s_1}\omega\,n\,k_g$ plus $B\,\omega$ times the number of all
+comparisons with motion $g$ and labels in $\mathrm{Ex}_u$, passing or not. Now sum over
+the translations $t$. The first moment is $\sum_tk_g\le n^2$ (item~5). Among the
+comparisons with ratio $u$ and labels in $\mathrm{Ex}_u$, those with $p=q$ are determined
+by $p$ and $p'$, so there are at most $n^2$ of them: this is the diagonal. Every other
+one is determined by its pair $(u,p-q)\in X$ together with $p$ and $p'$.
+
+\emph{The number of labels.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_image\_ptLabel\_le}: the labels of the points of $P$ number at most
+$|A|\cdot\prod_i(4M_i+1)$, with the product over the short indices only.
+\item \texttt{card\_image\_ptLabel\_le\_exp} and
+\texttt{sq\_card\_image\_ptLabel\_le\_exp}: if $2|A|\le e^{R^{0.01}}$, $r\le R^{0.01}$
+and $M_i\le e^{R^8}$ for the short indices, there are at most $e^{5R^9}$ labels, and so
+at most $e^{R^{11}}$ pairs of labels when $R\ge4$.
+\end{itemize}
+The class $\psi([x])$ does not change when the long coordinates of $x$ are replaced
+by~0, because the classes of the long standard vectors span $W_0$: ``the projection
+ignores long parameters''.
+
+\emph{From comparisons to the pairs of item~16.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exceptional\_of\_excComparison}: let a comparison with $p\ne q$ have its
+ratio $u$ in $\mathcal U$ and be exceptional for $u$. Then the pair $(u,p-q)$ is
+exceptional, in the sense of item~16, for the pair of offsets $o$ of the comparison.
+\end{itemize}
+Indeed $x=x_p-x_q$ and $y=x_{p'}-x_{q'}$ have $|x_i|,|y_i|\le4M_i$, and
+$s_p-s_q+\alpha x=p-q$ and $s_{p'}-s_{q'}+\alpha y=p'-q'=u\,(p-q)$ lie in $U=P-P$, the
+first of them nonzero. So $(u,x,y)$ is a solution of (22.6) for $o$: ``Any two distinct
+points in such a product give a comparison of the form (22.6) since both are in the
+motion's domain.''
+
+\emph{The cost.} ``The bound $ne^{-R^{0.18}}$ from that section suffices, proving the
+stated comparison cost.''
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{sum\_card\_excComparisons\_le\_exp}: assume the conditions of the last
+theorem of item~16 for the set $\mathcal U$ of rotations, the representations of the
+points with $2|A|\le e^{R^{0.01}}$, the second and third lines of \eqref{eq:22-2}, and
+$2n\ge e^{R^{100}}$. Then the comparisons whose ratio is a rotation
+$u\in\mathcal U$, whose first segment passes and which are exceptional for $u$ number at
+most
+\[
+   3\,R^{C_0}\,e^{-R^{0.18}}\,\omega\,n^3 .
+\]
+\item \texttt{sum\_card\_excComparisons\_le\_rpow}: if also $C_0\ge0$ and
+$R\ge(100\,(C_0+101))^{100}$, they number at most $R^{-100}\,\omega\,n^3$.
+\end{itemize}
+The condition $2n\ge e^{R^{100}}$ is the condition $R\le L^{0.01}$ of Section~22.1. For
+the proof apply the theorem on the sum over the motions with the labels $\lambda$,
+$N=e^{R^{11}}$, $s=0.95$ and $s_1=0.4$, and let $X$ be the set of the pairs that are
+exceptional for at least one pair of offsets in $(A-A)^2$. Then
+$|X|\le n\,e^{-R^{0.18}}$ by item~16. The rotations of $\mathcal U$ have height at most
+$R^2$, so $|\mathcal U|\le e^{7d^2(R^2+1)}$ by the count of item~5, and this is at most
+$e^{R^3}$ because $224\,d\le R^{0.02}$ (\texttt{seven\_mul\_sq\_mul\_le\_cube}). The 3
+terms are bounded by (\texttt{excComparisons\_total\_le})
+\begin{gather*}
+   |\mathcal U|\,N^2\,e^{-0.4R^{30}}\le e^{R^3+2R^{11}-0.4R^{30}}\le e^{-R^{0.18}},\\
+   |\mathcal U|\le e^{R^3}\le n\,e^{-R^{0.18}},\qquad
+   |X|\le n\,e^{-R^{0.18}},
+\end{gather*}
+where the second one uses $2n\ge e^{R^{100}}$. Last,
+$3R^{C_0}e^{-R^{0.18}}\le R^{-100}$ for $R\ge(100\,(C_0+101))^{100}$
+(\texttt{three\_mul\_rpow\_mul\_exp\_le}): with $a=R^{0.01}$ one has
+$\log R\le100\,a$, so $(C_0+100)\log R+2\le a^2\le a^{18}=R^{0.18}$.
+
+Four remarks on the statement. The manuscript writes the cost as $o(n^3\omega R^{-100})$;
+the theorem gives $3R^{C_0}e^{-R^{0.18}}\omega n^3$ with its constant, and this is
+$o(R^{-100})\cdot\omega n^3$. The manuscript says that the counts of Section~22.5 ``apply
+even if the color and passing requirements are dropped''; in the theorem the first
+segment passes, which is what keeps the factor $\omega$, and nothing is asked of the
+second segment or of colours. So the theorem bounds in particular the exceptional
+comparisons between retained passing segments of one colour. The $e^{R^{11}}$ labels of
+the manuscript are the pairs of labels here, one for a point and one for its image. And
+the set $\mathcal U$ is any finite set of rotations of $E$ of height between $R^{0.2}$ and
+$R^2$ with their orders in the list of (22.3), as in item~16.
+
+Not formalized: the rest of Section~22.6. It defines the relation $\cE$ of (22.12), and it
+states that every comparison between retained segments of one colour outside $\cE$ is
+counted in Section~22.2, among the exceptions to (22.3), or here. With that, the count of
+item~1 applies.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.5 of \cite{P}, of which items 4, 5 and~13 cover Section~22.2, items 6, 7 and 9
-to~11 Section~22.3, item~8 Section~22.4, and items 12 to~16 Section~22.5),
+to~22.6 of \cite{P}, of which items 4, 5 and~13 cover Section~22.2, items 6, 7 and 9
+to~11 Section~22.3, item~8 Section~22.4, items 12 to~16 Section~22.5, and item~17 the
+first step of Section~22.6),
 the estimate
 (25.6), and the construction of
 the box in Section~22.7. So the formal target
@@ -2342,14 +2521,16 @@ with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Ass
 draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13), on the
 theorem of Guth and Katz, which has a formal proof outside the project.
 Section~22.3 is done (items 6, 7 and 9 to~11), Section~22.4 is done (item~8), and
-Section~22.5 is done (items 12 to~16). What is left of that proposition is the assembly of
-Section~22.6 from these counts, and Section~22.7.
+Section~22.5 is done (items 12 to~16), and so is the first step of Section~22.6
+(item~17). What is left of that proposition is the rest of Section~22.6, which defines the
+relation $\cE$ and shows that the comparisons outside it are all counted, and
+Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 16 passages of
+assistant. So far a proof assistant has checked the 17 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

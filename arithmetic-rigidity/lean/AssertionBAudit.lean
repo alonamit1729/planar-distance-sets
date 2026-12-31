@@ -408,6 +408,27 @@ standard_only bound_zero_le
 standard_only exceptional_total_le
 standard_only card_exceptional_le_exp
 
+-- The cost of the exceptional comparisons, Section 22.6
+-- (`AssertionB/ComparisonCost.lean`).
+standard_only mul_rpow_le_rpow_mul_of_le
+standard_only mul_rpow_le_rpow_mul
+standard_only card_pass_inter_rel_domain_le
+standard_only card_excComparisons_fiber_le
+standard_only card_rel_matchSet_le
+standard_only card_excComparisons_le
+standard_only sum_card_excComparisons_le
+standard_only intVec_sub
+standard_only excLabels_iff
+standard_only exceptional_of_excComparison
+standard_only card_image_ptLabel_le
+standard_only card_image_ptLabel_le_exp
+standard_only sq_card_image_ptLabel_le_exp
+standard_only seven_mul_sq_mul_le_cube
+standard_only excComparisons_total_le
+standard_only three_mul_rpow_mul_exp_le
+standard_only sum_card_excComparisons_le_exp
+standard_only sum_card_excComparisons_le_rpow
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -602,5 +623,21 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @exceptional_saving_le
 #check @exceptional_total_le
 #check @card_exceptional_le_exp
+#check @card_pass_inter_rel_domain_le
+#print excComparisons
+#check @card_excComparisons_le
+#check @sum_card_excComparisons_le
+#print ProjSpace
+#print ptLabel
+#print ExcComparison
+#print ExcLabels
+#check @excLabels_iff
+#check @exceptional_of_excComparison
+#check @card_image_ptLabel_le
+#check @sq_card_image_ptLabel_le_exp
+#check @excComparisons_total_le
+#check @three_mul_rpow_mul_exp_le
+#check @sum_card_excComparisons_le_exp
+#check @sum_card_excComparisons_le_rpow
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
