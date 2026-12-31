@@ -13,6 +13,7 @@ import ArithmeticRigidity.AssertionB.Chain
 import ArithmeticRigidity.AssertionB.ClearedProjection
 import ArithmeticRigidity.AssertionB.CoefficientField
 import ArithmeticRigidity.AssertionB.ComparisonCost
+import ArithmeticRigidity.AssertionB.ComparisonCounts
 import ArithmeticRigidity.AssertionB.ComparisonModel
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
@@ -25,7 +26,9 @@ import ArithmeticRigidity.AssertionB.ExceptionalPairs
 import ArithmeticRigidity.AssertionB.FactorBounds
 import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FixedIdeal
+import ArithmeticRigidity.AssertionB.GreedyRemoval
 import ArithmeticRigidity.AssertionB.GuthKatzBound
+import ArithmeticRigidity.AssertionB.HeavyClasses
 import ArithmeticRigidity.AssertionB.HeightAssertion
 import ArithmeticRigidity.AssertionB.HeightCompression
 import ArithmeticRigidity.AssertionB.HeightConditions
@@ -34,6 +37,7 @@ import ArithmeticRigidity.AssertionB.HeightsOfPairs
 import ArithmeticRigidity.AssertionB.IdealRadii
 import ArithmeticRigidity.AssertionB.IntegralBasis
 import ArithmeticRigidity.AssertionB.IntegralRoots
+import ArithmeticRigidity.AssertionB.JointClasses
 import ArithmeticRigidity.AssertionB.LabelRelation
 import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.LatticePoints
@@ -54,6 +58,7 @@ import ArithmeticRigidity.AssertionB.PatternCount
 import ArithmeticRigidity.AssertionB.PointLineBound
 import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.ProjectionFibers
+import ArithmeticRigidity.AssertionB.ResidueClasses
 import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.RotationField

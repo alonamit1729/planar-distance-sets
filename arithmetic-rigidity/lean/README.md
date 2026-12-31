@@ -121,8 +121,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   2.3 (`MarkedParts`), and `PointLineBound.lean` and `MarkedParts.lean` prove (2.6) from the
   point-line theorem of Section 2.1 and the bound (2.1), both from the second dependency.
   `AgreementCount.lean` proves Section 17.5, and with it the second statement, from Proposition 17.1
-  (`SmallResidueClasses`). So what is missing of Assertion B is the theorem of Sanders, Propositions
-  16.1 and 17.1 (Sections 9 to 17.4), the 2 elimination estimates, and Sections 23 to 25. Report:
+  (`SmallResidueClasses`). `ResidueClasses.lean`, `ComparisonCounts.lean`, `JointClasses.lean`,
+  `GreedyRemoval.lean` and `HeavyClasses.lean` prove Section 17.4: Proposition 17.1 with both
+  coordinates at each place (`ResidueClasses`, which gives `SmallResidueClasses`) from what Sections
+  17.1 to 17.3 give it, a statement (`ClassesStart`). So what is missing of Assertion B is the theorem
+  of Sanders, Proposition 16.1 and Sections 17.1 to 17.3 (Sections 9 to 17.3), the 2 elimination
+  estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -813,6 +817,26 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `smallDifferenceSets_of_residueClasses` (**Proposition 18.1** from Propositions 16.1 and 17.1) and
     `exists_compressed_of_residueClasses` (Proposition 21.1 with Section 21.5 from the theorem of
     Sanders, Propositions 16.1 and 17.1 and the 2 elimination estimates).
+  - `ResidueClasses.lean`, `ComparisonCounts.lean`, `JointClasses.lean`, `GreedyRemoval.lean`,
+    `HeavyClasses.lean`: Section 17.4. `coordHom`, `NInt`, `Outlier`, `SameRes`, `SameLabel` (the 2
+    coordinates `z`, `z̄` at a place, integrality after normalization, outliers, first residues, labels),
+    `val_coord_eq_one`, `sameRes_motion_iff` (a comparison of separated integral points acts by units),
+    `ResidueClasses` (**Proposition 17.1** at `S = L` with both coordinates; a statement) and
+    `smallResidueClasses_of_residueClasses`. `cmpBetween`, `motK`, `card_cmp_self_le`,
+    `sum_offDiag_matches_le`, `card_cmp_lt_le`, `card_cmp_swap_lt_le` (comparisons, motions, (15.3)
+    and the ends of the middle range, from the theorem of Guth and Katz), `sq_card_le_D_mul_cmp` (the
+    rectangle bound at `S = L`: Cauchy-Schwarz on distances). `jcls`, `UnitOn`, `sum_offDiag_first_le`
+    ((15.3) summed over target classes), `card_smallToBig_le`, `sum_sq_repeated_le` (the mass-ratio
+    estimate of Section 5.2 with the partial bijection). `greedy_removal` (the removal of heavy classes,
+    with the maximality behind (17.5)). `card_cases_le`, `card_piece_le` (the 2 cases of the section for
+    one removed class and one sublist, with Price's constants), `card_cmp_removed_le`, `cmp_bound_le`
+    (all comparisons of the segments: `O_b(n³ log L)`), `card_partners_ge`, `card_pieces_ge` (at least
+    `n²L^−β/2` segments), `false_of_removed` (the contradiction with the rectangle bound), `ClassesStart`
+    (what Sections 17.1 to 17.3 give Section 17.4; a statement), `residueClasses_of_start`
+    (**Proposition 17.1** from it), `smallDifferenceSets_of_start` (**Proposition 18.1** from
+    Proposition 16.1 and `ClassesStart`) and `exists_compressed_of_start` (Proposition 21.1 with
+    Section 21.5 from the theorem of Sanders, Proposition 16.1, `ClassesStart` and the 2 elimination
+    estimates).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
