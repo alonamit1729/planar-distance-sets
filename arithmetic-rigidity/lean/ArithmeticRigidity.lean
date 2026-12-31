@@ -14,8 +14,10 @@ import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.DenominatorSum
 import ArithmeticRigidity.AssertionB.DoublingProgression
+import ArithmeticRigidity.AssertionB.Elimination
 import ArithmeticRigidity.AssertionB.Evaluations
 import ArithmeticRigidity.AssertionB.ExceptionalPairs
+import ArithmeticRigidity.AssertionB.FactorBounds
 import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.GuthKatzBound
