@@ -446,6 +446,45 @@ standard_only pairs_to_relation_explicit
 standard_only card_offsets_le_exp
 standard_only rel_relLabels_large
 
+-- Lattice points of a fractional ideal in a box, with multiplicity, Section 22.7
+-- (`AssertionB/LatticePoints.lean`).
+standard_only sum_measure_le_mul_of_card_le
+standard_only exists_card_lt_forall_mem_vadd
+standard_only exists_card_lt_lattice_of_mul_measure_lt
+standard_only exists_card_lt_mem_ideal_lt
+standard_only prod_pow_mult_le_of_card_le
+
+-- The fractional ideal, the radii and the volume estimate, Section 22.7
+-- (`AssertionB/IdealRadii.lean`).
+standard_only normAtPlace_diagMixed
+standard_only diagMixed_eq_sum
+standard_only diagMixed_mem
+standard_only toMixed_smul_single
+standard_only inLine_mixedEmbedding_iff
+standard_only inLine_one
+standard_only mk_eq_sum_smul_wCls
+standard_only exists_smul_wCls_eq
+standard_only InLine.of_normAtPlace_le
+standard_only mem_lineCoeffs
+standard_only one_mem_lineCoeffs
+standard_only isFractional_lineCoeffs
+standard_only mem_lineIdeal
+standard_only one_mem_lineIdeal
+standard_only lineIdeal_ne_zero
+standard_only mem_lattice_inter_longSpan_iff
+standard_only prod_mk_embeddings_eq
+standard_only smul_wCls_mem_latticeInterBody
+standard_only prod_normAtPlace_pow_le
+standard_only normAtPlace_finset_sum_le
+standard_only exists_bound_of_inLine
+standard_only normAtPlace_le_lineRadius
+standard_only one_le_lineRadius
+standard_only inLine_of_normAtPlace_lt_lineRadius
+standard_only prod_lineRadius_pow_le
+standard_only apply_le_mul_lineRadius
+standard_only wCls_ne_zero
+standard_only prod_lineRadius_le_explicit
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -674,5 +713,27 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @rel_relLabels_large
+#check @exists_card_lt_forall_mem_vadd
+#check @exists_card_lt_lattice_of_mul_measure_lt
+#check @exists_card_lt_mem_ideal_lt
+#check @prod_pow_mult_le_of_card_le
+#print lineCoeffs
+#print lineIdeal
+#check @isFractional_lineCoeffs
+#check @one_mem_lineIdeal
+#check @mem_lattice_inter_longSpan_iff
+#print InLine
+#check @InLine.of_normAtPlace_le
+#check @exists_bound_of_inLine
+#print lineRadius
+#check @normAtPlace_le_lineRadius
+#check @one_le_lineRadius
+#check @inLine_of_normAtPlace_lt_lineRadius
+#check @prod_normAtPlace_pow_le
+#check @prod_lineRadius_pow_le
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @prod_lineRadius_le_explicit
+#check @apply_le_mul_lineRadius
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
