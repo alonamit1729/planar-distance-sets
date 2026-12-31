@@ -4,12 +4,14 @@ import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.Evaluations
 import ArithmeticRigidity.AssertionB.HeightCount
 import ArithmeticRigidity.AssertionB.IntegralBasis
+import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.ModuleOverE
 import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairsToPoints
 import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
+import ArithmeticRigidity.AssertionB.Rounding
 import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.Constants
 import ArithmeticRigidity.Defs

@@ -189,7 +189,37 @@ standard_only evaluations_exponent_le
 standard_only discrBound_le_exp
 standard_only two_mul_ceil_add_one_le_exp
 standard_only norm_le_of_algebraMap
+standard_only exists_integral_basis
 standard_only card_evaluations_le
+
+-- Rounding in the basis, Section 22.3 (`AssertionB/Rounding.lean`).
+standard_only mixedEmbedding_mem_span
+standard_only span_mixedEmbedding_basis
+standard_only normAtPlace_mixedEmbedding_le
+standard_only norm_le_of_normAtPlace_le
+standard_only exists_round
+standard_only exists_round_of_heights
+
+-- The lattice count (22.5), Section 22.3 (`AssertionB/LatticeCount.lean`).
+standard_only toMixed_apply
+standard_only toMixed_zero
+standard_only toMixed_add
+standard_only toMixed_sub
+standard_only toMixed_smul
+standard_only toMixed_mem_span_image
+standard_only exists_coeffs_of_mem_span_image
+standard_only toMixed_mem_relSpanReal
+standard_only relSpanReal_eq_span_image_relSpan
+standard_only InBody.of_sub_mem
+standard_only evalQ_mk
+standard_only mk_mem_latticeInterBody
+standard_only exists_finset_span_eq_relSpan
+standard_only exists_intBounded_lift
+standard_only evalQ_injOn
+standard_only evalQ_mapsTo
+standard_only ncard_latticeInterBody_le
+standard_only ncard_latticeInterBody_le_explicit
+standard_only exists_level_ncard_latticeInterBody_le
 
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
@@ -275,6 +305,20 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @card_coverSet_le
 #check @prog_mul_subset
 #check @exists_finset_evaluations
+#check @exists_integral_basis
 #check @card_evaluations_le
+#check @exists_round
+#check @exists_round_of_heights
+#print toMixed
+#print relSpanReal
+#print InBody
+#print latticeInterBody
+#print evalQ
+#check @mk_mem_latticeInterBody
+#check @exists_intBounded_lift
+#check @evalQ_injOn
+#check @ncard_latticeInterBody_le
+#check @ncard_latticeInterBody_le_explicit
+#check @exists_level_ncard_latticeInterBody_le
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
