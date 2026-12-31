@@ -591,6 +591,47 @@ standard_only guthKatz
 standard_only admitsBox_of_progression
 standard_only admitsBox_of_sanders
 
+-- Section 21.5: estimate (2.10), from the same package, and the ratios of the wide generators
+-- (`AssertionB/WideGenerators.lean`).
+standard_only div_mem_ratioField
+standard_only ratioField_le_iff
+standard_only ratioField_eq_adjoin
+standard_only ratioField_image_similarity
+standard_only richMultipliers_subset_ratioField
+standard_only exists_adjoin_richMultipliers
+standard_only mem_of_card_sq_lt
+standard_only mem_of_cover
+standard_only mem_prog_single
+standard_only ProperCover.card_prog
+standard_only ProperCover.sizes
+standard_only prod_short_le
+standard_only ProperCover.card_le_of_short
+standard_only ProperCover.cosets_le
+standard_only ProperCover.ratio_mem_ratioField
+standard_only exists_adjoin_wideRatios
+standard_only eventually_wide_arith
+standard_only exists_wide_generators
+
+-- Section 21.4: Proposition 21.1 from the theorem of Sanders, Proposition 18.1 and the height
+-- assertion of Section 21.2 (`AssertionB/HeightCompression.lean`).
+standard_only exists_clear_denominator
+standard_only exists_integral_similarity
+standard_only prog_map
+standard_only ProperCover.map
+standard_only coverSize_map
+standard_only prog_add_prog_subset
+standard_only add_one_rpow_le
+standard_only eventually_compression_arith
+standard_only exists_coverHyp_of_doubling
+standard_only card_sub_image_similarity_le
+standard_only exists_finset_of_mem
+standard_only exists_compressed
+standard_only CoverHyp.mono
+standard_only conjStable_ratioField
+standard_only log_two_mul_le
+standard_only doubling_of_half
+standard_only exists_compressed_of_statements
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -949,6 +990,46 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @admitsBox_of_sanders
+#print ratioField
+#check @ratioField_le_iff
+#check @ratioField_eq_adjoin
+#check @ratioField_image_similarity
+#print richMultipliers
+#check @exists_adjoin_richMultipliers
+#check @mem_of_card_sq_lt
+#check @mem_of_cover
+#print ProperCover
+#print coverSize
+#check @ProperCover.card_le_of_short
+#check @ProperCover.cosets_le
+#check @ProperCover.ratio_mem_ratioField
+#print wideRatios
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_adjoin_wideRatios
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_wide_generators
+#check @exists_clear_denominator
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_integral_similarity
+#check @prog_map
+#check @ProperCover.map
+#check @coverSize_map
+#print SmallDifferenceSets
+#print CoverHyp
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print HeightsFromCover
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print Compressed
+#check @exists_coverHyp_of_doubling
+#check @conjStable_ratioField
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_compressed_of_statements
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

@@ -15,6 +15,7 @@ import ArithmeticRigidity.AssertionB.Evaluations
 import ArithmeticRigidity.AssertionB.ExceptionalPairs
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.GuthKatzBound
+import ArithmeticRigidity.AssertionB.HeightCompression
 import ArithmeticRigidity.AssertionB.HeightCount
 import ArithmeticRigidity.AssertionB.IdealRadii
 import ArithmeticRigidity.AssertionB.IntegralBasis
@@ -34,6 +35,7 @@ import ArithmeticRigidity.AssertionB.RotationField
 import ArithmeticRigidity.AssertionB.Rounding
 import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.AssertionB.ValuationBasis
+import ArithmeticRigidity.AssertionB.WideGenerators
 import ArithmeticRigidity.AssertionB.ZeroProjection
 import ArithmeticRigidity.AssertionB.ZeroProjectionSum
 import ArithmeticRigidity.Constants
