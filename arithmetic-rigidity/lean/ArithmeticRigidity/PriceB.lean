@@ -22,18 +22,28 @@ report and proves the two deductions of its Section 9. Nothing here is assumed: 
 * `prop39_of_priceB`: (P1) and `PriceB c` with `c > 1/5` imply Goel's Proposition 3.9 for the
   distance constant `1` and every `δ > 0` (`PlanarDistinctDistances.Prop39 1 δ`), which is the
   form that the deduction of Theorem D uses (`goelHypothesis_of_inputs` at `C = 1`).
+* `liesInField_of_fewDistances`: for every constant `C`, the field hypothesis of `PriceB` holds
+  for all large sets with `D(P) ≤ C n / √L`. This is Assertion A at the constant `C`
+  (`AssertionA.every_constant`), a theorem of this library since 31 December 2026: the proof is
+  the Lean package `priceEntropy24` of ChatGPT (GPT-6.3 Astra).
+* `prop39_of_priceB_of_constant`: so `PriceB c` with `c > 1/5` alone implies Goel's Proposition
+  3.9 for every distance constant `C` and every `δ > 0`.
+* `goelInputA_of_priceB`: `PriceB c` with `c > 1/5` and Goel's Proposition 4.5 (Assertion C) for
+  every constant `C ≥ 1` imply `GoelInputA`, the one input of Goel's structure theorem that this
+  library does not prove.
 * `priceBoxIn_of_admitsBoxWithField`: a box in the sense of `Price.lean` is a box in the sense
   of Goel's `PriceBoxIn`, with the similarity of the box as the two extra arguments.
 
 Why the quantifiers are in this order. `n₁` may depend on `C`, `δ` and `c₀`. The constant `C`
 ranges over all reals: for `C ≤ 1` the statement follows from `C = 1`, and for `C > 1` the
-field hypothesis is not supplied by Assertion A as printed (it is Goel's Proposition 3.4). The
-degree of the box need not be the degree of the field in which `P` lies.
+field hypothesis is not supplied by Assertion A as printed. It is Goel's Proposition 3.4, and it
+is proved here as `liesInField_of_fewDistances`. The degree of the box need not be the degree of
+the field in which `P` lies.
 -/
 import ArithmeticRigidity.PriceDeduction
 import ArithmeticRigidity.GoelBridge
 
-open PlanarDistinctDistances (DistBound PriceBoxIn Prop39)
+open PlanarDistinctDistances (DistBound PriceBoxIn Prop39 Prop45)
 
 namespace ArithmeticRigidity
 
@@ -80,5 +90,39 @@ theorem prop39_of_priceB {c : ℝ} (hc : 1 / 5 < c) (h1 : PriceP1) (hB : PriceB 
   refine ⟨S, hSP, by linarith, K, γ, β, hG, ?_⟩
   rw [hK]
   exact hd
+
+/-! ### With Assertion A at every constant -/
+
+/-- **The field hypothesis of `PriceB` at every constant.** For every real `C` there is `n_A`
+such that every set of `n ≥ n_A` points with `D(P) ≤ C n / √L` lies, after a similarity, in a
+conjugation-stable number field of degree at most `100 W²`. This is Assertion A at the
+constant `C` (`AssertionA.every_constant`) for sets that are not normalized. -/
+theorem liesInField_of_fewDistances (C : ℝ) :
+    ∃ nA : ℕ, ∀ P : Finset ℂ, nA ≤ P.card → FewDistances C P →
+      LiesInFieldOfDegLE P (100 * Wof P ^ 2) := by
+  obtain ⟨nA, hA⟩ := AssertionA.every_constant C
+  exact ⟨max nA 2, fun P hP hF => PriceDeduction.liesInField_of_P1 hA P
+    ((le_max_left _ _).trans hP) ((le_max_right _ _).trans hP) hF⟩
+
+/-- `PriceB c` with `c > 1/5` implies Goel's Proposition 3.9 for every distance constant `C`
+and every `δ > 0`. -/
+theorem prop39_of_priceB_of_constant {c : ℝ} (hc : 1 / 5 < c) (hB : PriceB c) (C : ℝ)
+    {δ : ℝ} (hδ : 0 < δ) : Prop39 C δ := by
+  obtain ⟨nA, hA⟩ := liesInField_of_fewDistances C
+  obtain ⟨n₁, h⟩ := hB C δ hδ (1 / 5) hc
+  refine ⟨max nA n₁, fun P hP hD => ?_⟩
+  have hF : FewDistances C P := (fewDistances_iff_distBound C P).2 hD
+  obtain ⟨S, hSP, hcard, d, hd, K, hK, hbox⟩ :=
+    h P ((le_max_right _ _).trans hP) hF (hA P ((le_max_left _ _).trans hP) hF)
+  obtain ⟨γ, β, hG⟩ := priceBoxIn_of_admitsBoxWithField hbox
+  refine ⟨S, hSP, by linarith, K, γ, β, hG, ?_⟩
+  rw [hK]
+  exact hd
+
+/-- `PriceB c` with `c > 1/5` and Goel's Proposition 4.5 for every constant `C ≥ 1` give
+`GoelInputA`, which is Goel's Propositions 3.9 and 4.5 for every constant `C ≥ 1`. -/
+theorem goelInputA_of_priceB {c : ℝ} (hc : 1 / 5 < c) (hB : PriceB c)
+    (hC : ∀ C : ℝ, 1 ≤ C → Prop45 C) : GoelInputA :=
+  ⟨fun C _ _ hδ _ => prop39_of_priceB_of_constant hc hB C hδ, hC⟩
 
 end ArithmeticRigidity

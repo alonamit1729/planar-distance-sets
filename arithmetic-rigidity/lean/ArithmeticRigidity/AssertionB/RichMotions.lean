@@ -10,8 +10,9 @@ of direct motions `g` with `k_g ≥ k` is `O(n³/k²)`, and so
 * `RichMotionTail Q C` is the first statement for a finite set `Q` of complex numbers and
   a constant `C`: for every real `r ≥ 2`, at most `C |Q|³ / r²` motions `z ↦ u z + t` with
   `|u| = 1` map at least `r` points of `Q` into `Q`. Guth and Katz proved that one constant
-  `C` serves every finite `Q`. This project does not prove that theorem; it is a
-  hypothesis wherever it is used.
+  `C` serves every finite `Q`. The theorems of this file and of the files that use it keep
+  the bound as a hypothesis; `GuthKatzBound.lean` proves it (`guthKatz`), from the Lean
+  package `priceEntropy24` of ChatGPT (GPT-6.3 Astra).
 * `sum_sq_le_of_tail`: a family of numbers in `[l, n]` of which at most `M / r²` are at
   least `r`, for every `r ≥ l`, has sum of squares at most `M (4 + 6 log(n/l))`. The proof
   splits the range into intervals `[2^j l, 2^(j+1) l)`.
