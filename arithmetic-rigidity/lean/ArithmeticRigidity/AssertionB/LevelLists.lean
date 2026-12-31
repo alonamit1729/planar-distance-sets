@@ -24,7 +24,7 @@ chains of retained nodes and their shells are replaced by the threshold levels o
 
 Main declarations:
 * `comparisons`, `motionOf`: the comparisons of a finite set, and the direct motion of one.
-* `MarkedPartsWith`, `MarkedParts`: estimate (2.6), statements, not proved here.
+* `MarkedPartsWith`, `MarkedParts`: estimate (2.6), statements, proved in `MarkedParts.lean`.
 * `bad_pairs_count`: for integer ultrametrics at a finite list of coordinates whose level shift in
   a comparison lies in a list of at most `s` integers fixed by the motion, the pairs off the lists
   number at most `|𝒞| n a + 2|E|`, where `|E|² ≤ D(Q) · 2C₀n³(log 2J + J^{3/2}(b/n)^{1/4} L)`.
@@ -80,7 +80,8 @@ def MarkedPartsWith (C₀ : ℝ) : Prop :=
 of comparisons suppose we have `J₁` partitions of subsets of `P²`, each part of size at most
 `λn²`. For each motion mark at most `J₂` parts per partition. Count only comparisons whose first
 match belongs to a marked part for their motion. The number of these comparisons is
-`≪ n³(log(2J) + J^{3/2} λ^{1/4} L)`, `J = max(1, J₁, J₂)`." It is not proved in this library. -/
+`≪ n³(log(2J) + J^{3/2} λ^{1/4} L)`, `J = max(1, J₁, J₂)`." It is proved in `MarkedParts.lean`
+(`markedParts`). -/
 def MarkedParts : Prop := ∃ C₀ : ℝ, MarkedPartsWith C₀
 
 /-- **Cauchy–Schwarz on lengths**: a set `E` of segments of `Q` has `|E|² ≤ D(Q) · N`, where `N`

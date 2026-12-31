@@ -973,6 +973,18 @@ PASS ArithmeticRigidity.AssertionB.listsOfLevels [propext, Classical.choice, Quo
 PASS ArithmeticRigidity.AssertionB.orderPatterns_of_characteristics [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_characteristics [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_compressed_of_characteristics [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_powersetCard_prod_le_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_choose_card_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_mul_choose_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_inv_le_one_add_log [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.orderVector_sub_eq_of_integral [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_agree_on_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_choose_agreements_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_agreements_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallCharacteristics_of_residueClasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.orderPatterns_of_residueClasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_residueClasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_compressed_of_residueClasses [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -6146,6 +6158,79 @@ smallDifferenceSets_of_characteristics : LargeCharacteristics → SmallCharacter
 exists_compressed_of_characteristics : Sanders →
   LargeCharacteristics →
     SmallCharacteristics →
+      SmallSolutions →
+        EliminationEstimate →
+          ∀ (C : ℝ) {a ρ ε : ℝ},
+            0 < a →
+              0 < ρ →
+                ρ + 0.4 * a < 0.2 →
+                  0 < ε →
+                    ∃ n₀,
+                      ∀ (P : Finset ℂ),
+                        n₀ ≤ P.card →
+                          FewDistances C P →
+                            LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                              ∃ V ⊆ P,
+                                (1 - ε) * ↑P.card ≤ ↑V.card ∧
+                                  ∃ lam mu,
+                                    lam ≠ 0 ∧
+                                      ∃ K,
+                                        FiniteDimensional ℚ ↥K ∧
+                                          ↑(Module.finrank ℚ ↥K) ≤ 100 * Wof P ^ 2 ∧
+                                            ∃ V',
+                                              Finset.image (⇑(algebraMap ↥K ℂ)) V' =
+                                                  Finset.image (fun z => lam * z + mu) V ∧
+                                                ∃ r β M A, Compressed K V' β M A a ρ
+def ArithmeticRigidity.AssertionB.SmallResidueClasses : Prop :=
+∀ (C ϵ A : ℝ),
+  0 < ϵ →
+    ϵ < 1 →
+      1 < A →
+        ∃ η D b₀,
+          0 < η ∧
+            η < ϵ / 4 ∧
+              ∀ (b : ℕ),
+                ∃ c β n₀,
+                  0 < β ∧
+                    ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+                      n₀ ≤ P.card →
+                        ConjStable K →
+                          ↑(Module.finrank ℚ ↥K) ≤ 100 * Real.log (Real.log (2 * ↑P.card)) ^ 2 →
+                            FewDistances C (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                              ∀ (Λ : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                                Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑Λ →
+                                  (∀ 𝔭 ∈ Λ,
+                                      Real.log (2 * ↑P.card) ^ ϵ ≤ ↑(resChar 𝔭.asIdeal) ∧
+                                        ↑(resChar 𝔭.asIdeal) ≤ Real.log (2 * ↑P.card) ^ A ∧
+                                          Real.log ↑(Ideal.absNorm 𝔭.asIdeal) ≤ √(Real.log (2 * ↑P.card) ^ (1 / 200))) →
+                                    ∃ G ⊆ Λ,
+                                      ↑Λ.card ≤ ↑G.card + Real.log (2 * ↑P.card) ^ (3 * η) ∧
+                                        ∃ a z₀,
+                                          ∃ U ⊆ P,
+                                            ↑(P \ U).card ≤ c * ↑P.card * Real.log (2 * ↑P.card) ^ (-β) ∧
+                                              (∀ x ∈ U,
+                                                  {𝔭 ∈ G |
+                                                        ¬orderVector (↥K) (x - z₀ 𝔭) 𝔭 ≤
+                                                            orderVector (↥K) (a 𝔭) 𝔭}.card ≤
+                                                    b₀) ∧
+                                                ∀ x ∈ U,
+                                                  ∀ J ⊆ G,
+                                                    J.card ≤ b →
+                                                      (∀ 𝔭 ∈ J,
+                                                          orderVector (↥K) (x - z₀ 𝔭) 𝔭 ≤ orderVector (↥K) (a 𝔭) 𝔭) →
+                                                        ↑{y ∈ U |
+                                                                ∀ 𝔭 ∈ J,
+                                                                  orderVector (↥K) (y - z₀ 𝔭) 𝔭 ≤
+                                                                      orderVector (↥K) (a 𝔭) 𝔭 ∧
+                                                                    orderVector (↥K) (y - x) 𝔭 <
+                                                                      orderVector (↥K) (a 𝔭) 𝔭}.card ≤
+                                                          ↑P.card * Real.log (2 * ↑P.card) ^ D /
+                                                            ∏ 𝔭 ∈ J, ↑(resChar 𝔭.asIdeal)
+smallCharacteristics_of_residueClasses : SmallResidueClasses → SmallCharacteristics
+smallDifferenceSets_of_residueClasses : LargeCharacteristics → SmallResidueClasses → SmallDifferenceSets
+exists_compressed_of_residueClasses : Sanders →
+  LargeCharacteristics →
+    SmallResidueClasses →
       SmallSolutions →
         EliminationEstimate →
           ∀ (C : ℝ) {a ρ ε : ℝ},
