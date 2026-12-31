@@ -767,6 +767,115 @@ PASS ArithmeticRigidity.AssertionB.eval_cases [propext, Classical.choice, Quot.s
 PASS ArithmeticRigidity.AssertionB.transfer_cross [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.model_third [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_moving_factors_model [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_revMatchSet_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_direct_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_reverse_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_le_poor_add_rich [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_matchSet_le_union [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_revMatchSet_le_union [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_card_le_of_compared [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_le_of_mem_line [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_le_finrank_span [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linearIndependent_pair_of_not_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.logSize_div [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.LogSize.of_subfield [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.LogSize.of_involution [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finrank_subfield_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_small_basis [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_dispInt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linEval_icast [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linEval_dispInt_false [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linEval_dispInt_true [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.icast_dispInt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_intCast_of_field [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.QuotCoords.map_icast_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.QuotCoords.cleared_icast [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_single_conj_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_tens_icast_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.logSize_of_proj_mem_span [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eq_zero_of_proj_tens [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_tens_single_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_tens_icast [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.icast_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_abs_dispInt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_abs_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.disp_shortPart [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.not_mem_span_of_bad [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mergeParts_self [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.shortPart_mergeParts [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.longPart_mergeParts [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.longPart_mem_intBox [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mergeParts_mem_intBox [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fiber_excl_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.formConst_coe [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.formCoeff_coe [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.affForm_coe_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.affForm_form [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_formConst_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_formCoeff_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_le_finrank_form [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.conjRing_coe [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.conjRing_conjRing [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_icast_dispInt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_shortPart_smul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.badDisp_shortPart [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dispInt_update [propext, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.icast_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.icast_smul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.tensLeft_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.span_le_of_mem_span [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_choice_imp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_choice_imp' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_coord_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_shortPart_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.shortPart_shortPart [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mpBound_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_line_excl_gen [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_coord_excl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_fiber_excl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_line_excl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.not_mem_line_of_not_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.affForm_tgt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.affForm_src [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_pair_multipliers [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_eq_of_rep [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_mem_intBox_two [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_seg_fiber_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_bad_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_exp_self [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.factorial_le_exp_sq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bLin_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bProd_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_bLin [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_bProd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mfW_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.elimBound_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zdBound_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairLevel_of_bounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_cover_rep [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_common_clearing [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_base_point [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_intCast_le_of_mem_intBox [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.heights_of_pairs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_monomial_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_rpow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_const_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_heightArith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.five_le_exp_two [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eight_le_exp_three [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.forty_le_exp_five [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exp_mul_pow_mul_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sqrt_div_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairLevel_of_heightArith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.badBound_of_heightArith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.posLog_le_of_heightArith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_cover [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_mul_card_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cover_bounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmpIdx [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.heights_normalized [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.heightsFromCover_of_estimates [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_compressed_of_estimates [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -5427,6 +5536,293 @@ exists_moving_factors_model : EliminationEstimate →
                                                                                                 (linEval α) v) ∧
                                                                                           c₂.π (tens e w) =
                                                                                             l • c₂.π (tens x v)
+def ArithmeticRigidity.AssertionB.revMatchSet : Finset ℂ → ℂ → ℂ → Finset ℂ :=
+fun P u t => {z ∈ P | u * (starRingEnd ℂ) z + t ∈ P}
+def ArithmeticRigidity.AssertionB.Compared : ℂ → ℂ × ℂ → ℂ × ℂ → Prop :=
+fun u σ τ => τ.2 - τ.1 = u * (σ.2 - σ.1) ∨ τ.2 - τ.1 = u * (starRingEnd ℂ) (σ.2 - σ.1)
+@sq_card_le_of_compared : ∀ {P : Finset ℂ} {C : ℝ},
+  0 ≤ C →
+    RichMotionTail (P ∪ Finset.image (⇑(starRingEnd ℂ)) P) C →
+      ∀ {S : Finset (ℂ × ℂ)},
+        S ⊆ P.offDiag →
+          ∀ (Λ : Finset ℂ),
+            (∀ σ ∈ S, ∀ τ ∈ S, dist σ.1 σ.2 = dist τ.1 τ.2 → ∃ u ∈ Λ, Compared u σ τ) →
+              ∀ {T : ℝ},
+                2 ≤ T →
+                  T ≤ ↑P.card →
+                    ↑S.card ^ 2 ≤
+                      ↑(D P) *
+                        (2 * ↑Λ.card * T * ↑P.card ^ 2 + 16 * C * ↑P.card ^ 3 * (4 + 6 * Real.log (2 * ↑P.card / T)))
+@[reducible] def ArithmeticRigidity.AssertionB.CmpIdx : ℕ → Type :=
+fun r => Bool × (Fin r ⊕ Bool)
+def ArithmeticRigidity.AssertionB.cmpList.{u_1} : {r : ℕ} →
+  {K : Type u_1} → [inst : Field K] → (K →+* K) → (Fin r → K) → K → K → CmpIdx r → K :=
+fun {r} {K} [Field K] cj β s t x =>
+  match x with
+  | (false, i) => baseList β s t i
+  | (true, i) => cj (baseList β s t i)
+def ArithmeticRigidity.AssertionB.disp.{u_1} : {r : ℕ} →
+  {K : Type u_1} → [Field K] → (Fin r → K) → K → K → Bool → (Fin r → ℤ) → K :=
+fun {r} {K} [Field K] β s t b₀ x => offs s t b₀ + ∑ j, ↑(x j) * β j
+def ArithmeticRigidity.AssertionB.shortPart : {r : ℕ} → Finset (Fin r) → (Fin r → ℤ) → Fin r → ℤ :=
+fun {r} Lg x j => if j ∈ Lg then 0 else x j
+def ArithmeticRigidity.AssertionB.BadDisp.{u_1} : {r : ℕ} →
+  {K : Type u_1} → [Field K] → (Fin r → K) → Finset (Fin r) → ℝ → K → (Fin r → ℤ) → Prop :=
+fun {r} {K} [Field K] β Lg hg o x => ¬((∀ j ∈ Lg, LogSize (β j) hg) ∧ LogSize (o + ∑ j with j ∉ Lg, ↑(x j) * β j) hg)
+def ArithmeticRigidity.AssertionB.PairLevel : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℕ → ℕ → ℝ → ℝ → ℕ → ℝ → ℝ → Prop :=
+fun Cz Cm L τ hk hg η d m nJ Gω S M₁ h G =>
+  zdBound Cz d m (bProd d m h) ≤ Real.exp (h * G) ∧
+    zdBound Cz d m (bProd d m h) ≤ Real.exp hk ∧
+      2 * (bLin d m h * bProd d m h * (1 + S)) *
+            elimBound Cm (m * nJ) (mfW nJ m Gω (bLin d m h * bProd d m h * (1 + S))) ^ 2 ≤
+          Real.exp (h * G) ∧
+        2 * (1 + S) ^ 2 ≤ Real.exp h ∧
+          ↑d * Real.log (bLin d m h * (2 + S)) ≤ hg ∧
+            ↑m * elimBound Cm (m * nJ) (mfW nJ m Gω (bLin d m h * bProd d m h * (1 + S))) * bProd d m h * (1 + S) ≤
+                Real.exp (Real.exp (L ^ (τ / 10))) ∧
+              bProd d m h * (1 + S) ≤ Real.exp (Real.exp (L ^ (τ / 10))) ∧
+                2 / Real.exp (L ^ τ) +
+                      ↑m * mpBound Cm (m * nJ) (mfW nJ m Gω (bLin d m h * bProd d m h * (1 + S))) (2 * ↑M₁) /
+                        (4 * ↑M₁ + 1) +
+                    2 * ↑m * elimCount Cm (m * nJ) * Real.exp (-L ^ (τ / 8) / 2) ≤
+                  η
+exists_pair_multipliers : SmallSolutions →
+  EliminationEstimate →
+    ∀ {τ : ℝ},
+      0 < τ →
+        ∃ Cz Cm L₀,
+          0 ≤ Cm ∧
+            ∀ L ≥ L₀,
+              ∀ (K : IntermediateField ℚ ℂ) [NumberField ↥K] (hK : ConjStable K) (k : IntermediateField ℚ ↥K) {hk : ℝ},
+                (∀ (z : ↥K), IsIntegral ℤ z → (∀ (ρ : ↥K →+* ℂ), ‖ρ z‖ ≤ Real.exp hk) → z ∈ k) →
+                  ↑(Module.finrank ℚ ↥k) ≤ 200 * Real.log L ^ 2 →
+                    ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (ω : Module.Basis J ℚ ↥k),
+                      (∀ (j : J), IsIntegral ℤ (ω j)) →
+                        ∀ {Gω : ℝ},
+                          1 ≤ Gω →
+                            (∀ (j : J) (σ : ↥k →+* ℂ), ‖σ (ω j)‖ ≤ Gω) →
+                              ∀ {r : ℕ} (β : Fin r → ↥K) (M : Fin r → ℕ) (Lg : Finset (Fin r)) (j₁ : Fin r) (s t : ↥K)
+                                {hg h₀ G η Λmax : ℝ},
+                                β j₁ = 1 →
+                                  j₁ ∈ Lg →
+                                    ↑r ≤ L ^ (τ / 10) →
+                                      (∀ j ∈ Lg, Real.exp (L ^ τ) ≤ 2 * ↑(M j)) →
+                                        (∀ (j : Fin r), 2 * ↑(M j) ≤ Real.exp (2 * L)) →
+                                          0 ≤ h₀ →
+                                            1 ≤ G →
+                                              (∀ (h : ℝ),
+                                                  h₀ ≤ h →
+                                                    h ≤
+                                                        h₀ *
+                                                          G ^ (Fintype.card (CmpIdx r) + Fintype.card (CmpIdx r) ^ 2) →
+                                                      PairLevel Cz Cm L τ hk hg η (Module.finrank ℚ ↥k)
+                                                        (Fintype.card (CmpIdx r)) (Fintype.card J) Gω (∑ j, 2 * ↑(M j))
+                                                        (M j₁) h G) →
+                                                2 * ↑(Fintype.card (CmpIdx r)) *
+                                                          elimCount Cm (Fintype.card (CmpIdx r) * Fintype.card J) /
+                                                        Real.exp (L ^ τ) +
+                                                      Real.exp (-L ^ (τ / 8) / 2) ≤
+                                                    η →
+                                                  2 * ↑(Fintype.card (CmpIdx r)) *
+                                                            elimCount Cm (Fintype.card (CmpIdx r) * Fintype.card J) *
+                                                          (∏ j with j ∉ Lg, (4 * ↑(M j) + 1)) ^ 2 *
+                                                        Real.exp (9 * L ^ τ) ≤
+                                                      Λmax →
+                                                    ∃ Es Et,
+                                                      ↑Es.card ≤ η * ↑(AssertionB.intBox fun j => 2 * M j).card ∧
+                                                        ↑Et.card ≤ η * ↑(AssertionB.intBox fun j => 2 * M j).card ∧
+                                                          ∃ Λ,
+                                                            ↑Λ.card ≤ Λmax ∧
+                                                              ∀ x ∈ AssertionB.intBox fun j => 2 * M j,
+                                                                x ∉ Es →
+                                                                  ∀ y ∈ AssertionB.intBox fun j => 2 * M j,
+                                                                    y ∉ Et →
+                                                                      BadDisp β Lg hg s x →
+                                                                        BadDisp β Lg hg t y →
+                                                                          disp β s t false x *
+                                                                                (conjRing K hK) (disp β s t false x) =
+                                                                              disp β s t true y *
+                                                                                (conjRing K hK) (disp β s t true y) →
+                                                                            ∃ u ∈ Λ,
+                                                                              disp β s t true y =
+                                                                                  u * disp β s t false x ∨
+                                                                                disp β s t true y =
+                                                                                  u *
+                                                                                    (conjRing K hK) (disp β s t false x)
+@card_bad_le : ∀ {K : IntermediateField ℚ ℂ} {r : ℕ} (hK : ConjStable K) (β : Fin r → ↥K) (M : Fin r → ℕ)
+  {P A : Finset ↥K} {ra : ↥K → ↥K} {rx : ↥K → Fin r → ℤ},
+  (∀ z ∈ P, ra z ∈ A ∧ rx z ∈ AssertionB.intBox M ∧ z = ra z + ∑ j, ↑(rx z j) * β j) →
+    ∀ (Bad : ↥K → (Fin r → ℤ) → Prop) (Es Et : ↥K → ↥K → Finset (Fin r → ℤ)) (Λ : ↥K → ↥K → Finset ↥K) {η Λmax : ℝ},
+      (∀ s ∈ A - A, ∀ t ∈ A - A, ↑(Es s t).card ≤ η * ↑(AssertionB.intBox fun j => 2 * M j).card) →
+        (∀ s ∈ A - A, ∀ t ∈ A - A, ↑(Et s t).card ≤ η * ↑(AssertionB.intBox fun j => 2 * M j).card) →
+          (∀ s ∈ A - A, ∀ t ∈ A - A, ↑(Λ s t).card ≤ Λmax) →
+            (∀ s ∈ A - A,
+                ∀ t ∈ A - A,
+                  ∀ x ∈ AssertionB.intBox fun j => 2 * M j,
+                    x ∉ Es s t →
+                      ∀ y ∈ AssertionB.intBox fun j => 2 * M j,
+                        y ∉ Et s t →
+                          Bad s x →
+                            Bad t y →
+                              disp β s t false x * (conjRing K hK) (disp β s t false x) =
+                                  disp β s t true y * (conjRing K hK) (disp β s t true y) →
+                                ∃ u ∈ Λ s t,
+                                  disp β s t true y = u * disp β s t false x ∨
+                                    disp β s t true y = u * (conjRing K hK) (disp β s t false x)) →
+              ∀ {C : ℝ},
+                0 ≤ C →
+                  (∀ (Q : Finset ℂ), RichMotionTail Q C) →
+                    ∀ {T : ℝ},
+                      2 ≤ T →
+                        T ≤ ↑P.card →
+                          ∀ (Bd : Finset (↥K × ↥K)),
+                            (∀ σ ∈ Bd, σ ∈ P.offDiag ∧ Bad (ra σ.2 - ra σ.1) (rx σ.2 - rx σ.1)) →
+                              ↑Bd.card ≤
+                                2 * ↑(A - A).card ^ 2 * η * ↑(AssertionB.intBox fun j => 2 * M j).card * ↑P.card +
+                                  √(↑(D (Finset.image (⇑(algebraMap ↥K ℂ)) P)) *
+                                      (2 * (↑(A - A).card ^ 2 * Λmax) * T * ↑P.card ^ 2 +
+                                        16 * C * ↑P.card ^ 3 * (4 + 6 * Real.log (2 * ↑P.card / T))))
+@heights_of_pairs : ∀ {K : IntermediateField ℚ ℂ} (hK : ConjStable K) {P A : Finset ↥K} {r : ℕ} {β : Fin r → ↥K}
+  {M : Fin r → ℕ} (Lg : Finset (Fin r)) {hg η Λmax : ℝ},
+  0 ≤ hg →
+    P ⊆ A + prog β M →
+      (∀ (s t : ↥K),
+          ∃ Es Et,
+            ↑Es.card ≤ η * ↑(AssertionB.intBox fun j => 2 * M j).card ∧
+              ↑Et.card ≤ η * ↑(AssertionB.intBox fun j => 2 * M j).card ∧
+                ∃ Λ,
+                  ↑Λ.card ≤ Λmax ∧
+                    ∀ x ∈ AssertionB.intBox fun j => 2 * M j,
+                      x ∉ Es →
+                        ∀ y ∈ AssertionB.intBox fun j => 2 * M j,
+                          y ∉ Et →
+                            BadDisp β Lg hg s x →
+                              BadDisp β Lg hg t y →
+                                disp β s t false x * (conjRing K hK) (disp β s t false x) =
+                                    disp β s t true y * (conjRing K hK) (disp β s t true y) →
+                                  ∃ u ∈ Λ,
+                                    disp β s t true y = u * disp β s t false x ∨
+                                      disp β s t true y = u * (conjRing K hK) (disp β s t false x)) →
+        ∀ {C : ℝ},
+          0 ≤ C →
+            (∀ (Q : Finset ℂ), RichMotionTail Q C) →
+              ∀ {T δ : ℝ},
+                2 ≤ T →
+                  T ≤ ↑P.card →
+                    2 * ↑(A - A).card ^ 2 * η * ↑(AssertionB.intBox fun j => 2 * M j).card * ↑P.card +
+                          √(↑(D (Finset.image (⇑(algebraMap ↥K ℂ)) P)) *
+                              (2 * (↑(A - A).card ^ 2 * Λmax) * T * ↑P.card ^ 2 +
+                                16 * C * ↑P.card ^ 3 * (4 + 6 * Real.log (2 * ↑P.card / T)))) ≤
+                        δ * ↑P.card ^ 2 →
+                      P.Nonempty →
+                        ∃ V ⊆ P,
+                          (1 - δ) * ↑P.card ≤ ↑V.card ∧
+                            ∃ z₀ ∈ P,
+                              ∃ D,
+                                1 ≤ D ∧
+                                  ↑D ≤
+                                      Real.exp hg ^
+                                        (A.card ^ 2 *
+                                            (Finset.image (shortPart Lg) (AssertionB.intBox fun j => 2 * M j)).card +
+                                          r) ∧
+                                    ∀ z ∈ V,
+                                      IsIntegral ℤ (↑D * (z - z₀)) ∧
+                                        ∀ (σ : ↥K →+* ℂ), ‖σ (↑D * (z - z₀))‖ ≤ ↑D * Real.exp hg * (1 + ∑ j, 2 * ↑(M j))
+structure ArithmeticRigidity.AssertionB.HeightArith (Cz Cm CG C ξ ε L : ℝ) : Prop
+number of parameters: 7
+fields:
+  ArithmeticRigidity.AssertionB.HeightArith.hL : 3 ≤ L
+  ArithmeticRigidity.AssertionB.HeightArith.hW : 1 ≤ Real.log L
+  ArithmeticRigidity.AssertionB.HeightArith.hφ : 4 ≤ L ^ (ξ / 160)
+  ArithmeticRigidity.AssertionB.HeightArith.hμ : 1 ≤ L ^ (ξ / 10000)
+  ArithmeticRigidity.AssertionB.HeightArith.hτ : L ^ (ξ / 4) ≤ √L
+  ArithmeticRigidity.AssertionB.HeightArith.c3 : 2000000 * (1 + Cm + |Cz|) * (L ^ (ξ / 10000)) ^ 4 * Real.log L ^ 4 ≤
+      L ^ (ξ / 160)
+  ArithmeticRigidity.AssertionB.HeightArith.c4 : 3 + Real.log L ≤ L ^ (ξ / 160)
+  ArithmeticRigidity.AssertionB.HeightArith.c5 : 3 * L ≤ Real.exp L
+  ArithmeticRigidity.AssertionB.HeightArith.c6 : 3 + L ^ (ξ / 160) * (3 + 210 * (L ^ (ξ / 10000)) ^ 2) ≤ L ^ (ξ / 80)
+  ArithmeticRigidity.AssertionB.HeightArith.c7 : 5 + L ^ (ξ / 160) * (4 + 210 * (L ^ (ξ / 10000)) ^ 2) +
+        200 * Real.log L ^ 2 * L ^ (ξ / 80) ≤
+      L ^ (ξ / 4 / 10)
+  ArithmeticRigidity.AssertionB.HeightArith.c8 : L ^ (ξ / 160) +
+            11 *
+              (5 + Real.log L + L ^ (ξ / 160) * (3 + 210 * (L ^ (ξ / 10000)) ^ 2) +
+                200 * Real.log L ^ 2 * L ^ (ξ / 80)) +
+          L ^ (ξ / 4 / 8) / 4 +
+        2 ≤
+      √L / 2
+  ArithmeticRigidity.AssertionB.HeightArith.c9 : 3 + L ^ (ξ / 4 / 8) / 4 ≤ L ^ (ξ / 4)
+  ArithmeticRigidity.AssertionB.HeightArith.c9' : L ^ (ξ / 160) + 1 + L ^ (ξ / 4 / 8) / 4 ≤ L ^ (ξ / 4)
+  ArithmeticRigidity.AssertionB.HeightArith.c10 : L ^ (ξ / 160) + 2 ≤ L ^ (ξ / 4 / 8) / 4
+  ArithmeticRigidity.AssertionB.HeightArith.c11 : L ^ (ξ / 160) + 2 * L ^ (ξ / 10000) * (2 + L ^ (ξ / 4)) +
+        9 * L ^ (ξ / 4) ≤
+      L ^ (2 * (ξ / 4))
+  ArithmeticRigidity.AssertionB.HeightArith.c12 : L ^ (3 * (ξ / 4)) + 2 ≤ L
+  ArithmeticRigidity.AssertionB.HeightArith.c13 : 6 * L ^ (ξ / 10000) + Real.log (2 / ε) ≤ L ^ (ξ / 4 / 8) / 4
+  ArithmeticRigidity.AssertionB.HeightArith.c14 : 4 * L ^ (ξ / 10000) + L ^ (2 * (ξ / 4)) ≤ L ^ (3 * (ξ / 4))
+  ArithmeticRigidity.AssertionB.HeightArith.c15 : |C| * (1 + 16 * CG * (10 + 6 * L ^ (3 * (ξ / 4)))) ≤ (ε / 2) ^ 2 * √L
+  ArithmeticRigidity.AssertionB.HeightArith.c16 : L ^ (ξ / 10000) * (√L + 3) ≤ L
+  ArithmeticRigidity.AssertionB.HeightArith.c17 : 4 + 200 * Real.log L ^ 2 * L ^ (ξ / 80) +
+              L ^ (ξ / 160) * (3 + 210 * (L ^ (ξ / 10000)) ^ 2) +
+            4 * L ^ (ξ / 10000) +
+          L ^ (ξ / 10000) * L ^ (ξ / 4) +
+        Real.log L ≤
+      L ^ ξ
+constructor:
+  ArithmeticRigidity.AssertionB.HeightArith.mk {Cz Cm CG C ξ ε L : ℝ} (hL : 3 ≤ L) (hW : 1 ≤ Real.log L)
+    (hφ : 4 ≤ L ^ (ξ / 160)) (hμ : 1 ≤ L ^ (ξ / 10000)) (hτ : L ^ (ξ / 4) ≤ √L)
+    (c3 : 2000000 * (1 + Cm + |Cz|) * (L ^ (ξ / 10000)) ^ 4 * Real.log L ^ 4 ≤ L ^ (ξ / 160))
+    (c4 : 3 + Real.log L ≤ L ^ (ξ / 160)) (c5 : 3 * L ≤ Real.exp L)
+    (c6 : 3 + L ^ (ξ / 160) * (3 + 210 * (L ^ (ξ / 10000)) ^ 2) ≤ L ^ (ξ / 80))
+    (c7 :
+      5 + L ^ (ξ / 160) * (4 + 210 * (L ^ (ξ / 10000)) ^ 2) + 200 * Real.log L ^ 2 * L ^ (ξ / 80) ≤ L ^ (ξ / 4 / 10))
+    (c8 :
+      L ^ (ξ / 160) +
+              11 *
+                (5 + Real.log L + L ^ (ξ / 160) * (3 + 210 * (L ^ (ξ / 10000)) ^ 2) +
+                  200 * Real.log L ^ 2 * L ^ (ξ / 80)) +
+            L ^ (ξ / 4 / 8) / 4 +
+          2 ≤
+        √L / 2)
+    (c9 : 3 + L ^ (ξ / 4 / 8) / 4 ≤ L ^ (ξ / 4)) (c9' : L ^ (ξ / 160) + 1 + L ^ (ξ / 4 / 8) / 4 ≤ L ^ (ξ / 4))
+    (c10 : L ^ (ξ / 160) + 2 ≤ L ^ (ξ / 4 / 8) / 4)
+    (c11 : L ^ (ξ / 160) + 2 * L ^ (ξ / 10000) * (2 + L ^ (ξ / 4)) + 9 * L ^ (ξ / 4) ≤ L ^ (2 * (ξ / 4)))
+    (c12 : L ^ (3 * (ξ / 4)) + 2 ≤ L) (c13 : 6 * L ^ (ξ / 10000) + Real.log (2 / ε) ≤ L ^ (ξ / 4 / 8) / 4)
+    (c14 : 4 * L ^ (ξ / 10000) + L ^ (2 * (ξ / 4)) ≤ L ^ (3 * (ξ / 4)))
+    (c15 : |C| * (1 + 16 * CG * (10 + 6 * L ^ (3 * (ξ / 4)))) ≤ (ε / 2) ^ 2 * √L) (c16 : L ^ (ξ / 10000) * (√L + 3) ≤ L)
+    (c17 :
+      4 + 200 * Real.log L ^ 2 * L ^ (ξ / 80) + L ^ (ξ / 160) * (3 + 210 * (L ^ (ξ / 10000)) ^ 2) +
+              4 * L ^ (ξ / 10000) +
+            L ^ (ξ / 10000) * L ^ (ξ / 4) +
+          Real.log L ≤
+        L ^ ξ) :
+    HeightArith Cz Cm CG C ξ ε L
+heightsFromCover_of_estimates : SmallSolutions → EliminationEstimate → HeightsFromCover
+exists_compressed_of_estimates : Sanders →
+  SmallDifferenceSets →
+    SmallSolutions →
+      EliminationEstimate →
+        ∀ (C : ℝ) {a ρ ε : ℝ},
+          0 < a →
+            0 < ρ →
+              ρ + 0.4 * a < 0.2 →
+                0 < ε →
+                  ∃ n₀,
+                    ∀ (P : Finset ℂ),
+                      n₀ ≤ P.card →
+                        FewDistances C P →
+                          LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                            ∃ V ⊆ P,
+                              (1 - ε) * ↑P.card ≤ ↑V.card ∧
+                                ∃ lam mu,
+                                  lam ≠ 0 ∧
+                                    ∃ K,
+                                      FiniteDimensional ℚ ↥K ∧
+                                        ↑(Module.finrank ℚ ↥K) ≤ 100 * Wof P ^ 2 ∧
+                                          ∃ V',
+                                            Finset.image (⇑(algebraMap ↥K ℂ)) V' =
+                                                Finset.image (fun z => lam * z + mu) V ∧
+                                              ∃ r β M A, Compressed K V' β M A a ρ
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

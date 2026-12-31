@@ -108,8 +108,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   the elimination estimate (19.2) of Section 19.1, which is a statement (`SmallSolutions`) and not
   proved. `FactorBounds.lean`, `Elimination.lean`, `MovingProduct.lean`, `PolynomialFactors.lean`
   and `MovingFactors.lean` prove Sections 20.1 and 20.2 and Lemma 20.1, from the other elimination
-  estimate (19.1), also a statement (`EliminationEstimate`) and not proved. So what is missing of Assertion B is the theorem of Sanders, these 2 statements, and
-  Sections 23 to 25. Report:
+  estimate (19.1), also a statement (`EliminationEstimate`) and not proved. `LengthComparisons.lean`,
+  `ComparisonModel.lean`, `PairComparisons.lean`, `BadSegments.lean`, `LevelBounds.lean`,
+  `HeightsOfPairs.lean`, `HeightConditions.lean` and `HeightAssertion.lean` prove Sections 21.2 and
+  21.3, and with them the height assertion `HeightsFromCover` from the 2 elimination estimates. So what
+  is missing of Assertion B is the theorem of Sanders, Proposition 18.1 (`SmallDifferenceSets`), the 2
+  elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -614,7 +618,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     at least `exp(L^{1−2ρ})`, and the ratios of the generators of width at least `exp(R^0.4)`,
     `R = L^a`, to any fixed generator generate `ratioField P`).
   - `HeightCompression.lean`: Section 21.4. `SmallDifferenceSets` (Proposition 18.1) and
-    `HeightsFromCover` (the height assertion of Section 21.2) are statements, not theorems.
+    `HeightsFromCover` (the height assertion of Section 21.2) are statements, not theorems; the second
+    is proved from the elimination estimates in `HeightAssertion.lean`.
     `exists_clear_denominator`, `exists_integral_similarity` (the last similarity: division by a
     difference and multiplication by its norm), `prog_map`, `ProperCover.map`, `coverSize_map`,
     `exists_coverHyp_of_doubling` (the covering (21.3) by (5.3)), `conjStable_ratioField` (by
@@ -687,6 +692,39 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     20.1** over `k`), `proj_tens_eq_bilk`, `proj_single_symm` (`M` is symmetric), `eval_cases`,
     `transfer_cross` (the second identity of (20.3), transferred without `λ`),
     `exists_moving_factors_model` (**Lemma 20.1** in the model of Section 19.3).
+  - `LengthComparisons.lean`: the last step of Section 21.3. `revMatchSet`, `Compared` (two segments
+    compared by a multiplier, directly or reversing), `card_direct_le`, `card_reverse_le`,
+    `sum_sq_le_poor_add_rich`, `card_matchSet_le_union`, `card_revMatchSet_le_union` (a reversing motion
+    of `P` is a direct motion of `P ∪ P̄`), `sq_card_le_of_compared` (**Guth and Katz with reversing
+    motions, and Cauchy–Schwarz**: `|S|² ≤ D(P) (2 |Λ| T n² + 16 C n³ (4 + 6 log(2n/T)))`).
+  - `ComparisonModel.lean`: Sections 21.2 and 21.3, the model of Section 19 for one ordered pair of
+    offsets. `exists_small_basis` (a rational basis of integers of the coefficient field), `CmpIdx`,
+    `cmpList` (the list `β₁, …, β_r, s, t` with its conjugates, `m = 2r + 4`), `disp`, `shortPart`,
+    `BadDisp` (the bad displacements), `proj_single_conj_one`, `logSize_of_proj_mem_span` (rank one gives
+    small log sizes), `not_mem_span_of_bad` (**rank at least two, including the constant**),
+    `card_mul_le_of_mem_line` (the line exclusions), `card_fiber_excl_le`, `proj_tens_icast_eq` (the
+    product relation `M(ŵ, ŵ*) = M(v̂, v̂*)` in `F`), `eq_zero_of_proj_tens`, `formConst`, `formCoeff`,
+    `two_le_finrank_form` (the forms of (21.5) keep rank two), `conjRing`, `PairLevel` (the numerical
+    conditions of one level of Section 19.3).
+  - `PairComparisons.lean`: `exists_pair_multipliers` (**Section 21.3 for one ordered pair of offsets**,
+    from `SmallSolutions` and `EliminationEstimate`: outside a proportion `η` of the parameters on each
+    side, the comparisons of bad displacements of equal length go through at most `Λ_max` multipliers),
+    with `card_image_shortPart_le`, `exists_line_excl`, `exists_fiber_excl`, `affForm_tgt`, `affForm_src`.
+  - `BadSegments.lean`: `sub_eq_of_rep`, `card_seg_fiber_le`, `card_bad_le` (**the bad-segment
+    assertion**, summed over the ordered pairs of offsets, with `sq_card_le_of_compared`).
+  - `LevelBounds.lean`: exponential bounds for the bounds of Sections 19 and 20 (`bLin_le_exp`,
+    `bProd_le_exp`, `mfW_le_exp`, `elimBound_le_exp`, `zdBound_le_exp`) and `pairLevel_of_bounds` (the
+    conditions of one level from a few inequalities).
+  - `HeightsOfPairs.lean`: `exists_cover_rep` (one representation per point), `exists_common_clearing`,
+    `exists_base_point`, `heights_of_pairs` (**the base point and the scaling**).
+  - `HeightConditions.lean`: `HeightArith` (the inequalities in `L` that the proof uses, for
+    `τ = ξ/4`), `eventually_heightArith` (they hold for large `L`), `pairLevel_of_heightArith`,
+    `badBound_of_heightArith`, `posLog_le_of_heightArith`.
+  - `HeightAssertion.lean`: `cover_bounds` (the sizes in a covering (21.3); the largest width is at least
+    `e^{√L}`), `PairMultipliers`, `heights_normalized`, `heightsFromCover_of_estimates` (**the height
+    assertion of Section 21.2** from `SmallSolutions` and `EliminationEstimate`), and
+    `exists_compressed_of_estimates` (Proposition 21.1 with Section 21.5 from the theorem of Sanders,
+    `SmallDifferenceSets` and the 2 estimates).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

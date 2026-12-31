@@ -1,6 +1,7 @@
 import ArithmeticRigidity.AssertionA
 import ArithmeticRigidity.AssertionB.AffineContent
 import ArithmeticRigidity.AssertionB.AffineScalars
+import ArithmeticRigidity.AssertionB.BadSegments
 import ArithmeticRigidity.AssertionB.Box
 import ArithmeticRigidity.AssertionB.BoxCongruences
 import ArithmeticRigidity.AssertionB.BoxFromRotations
@@ -10,6 +11,7 @@ import ArithmeticRigidity.AssertionB.Chain
 import ArithmeticRigidity.AssertionB.ClearedProjection
 import ArithmeticRigidity.AssertionB.CoefficientField
 import ArithmeticRigidity.AssertionB.ComparisonCost
+import ArithmeticRigidity.AssertionB.ComparisonModel
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.DenominatorSum
@@ -21,8 +23,11 @@ import ArithmeticRigidity.AssertionB.FactorBounds
 import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.GuthKatzBound
+import ArithmeticRigidity.AssertionB.HeightAssertion
 import ArithmeticRigidity.AssertionB.HeightCompression
+import ArithmeticRigidity.AssertionB.HeightConditions
 import ArithmeticRigidity.AssertionB.HeightCount
+import ArithmeticRigidity.AssertionB.HeightsOfPairs
 import ArithmeticRigidity.AssertionB.IdealRadii
 import ArithmeticRigidity.AssertionB.IntegralBasis
 import ArithmeticRigidity.AssertionB.IntegralRoots
@@ -30,6 +35,7 @@ import ArithmeticRigidity.AssertionB.LabelRelation
 import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.LatticePoints
 import ArithmeticRigidity.AssertionB.LengthComparisons
+import ArithmeticRigidity.AssertionB.LevelBounds
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.ModuleOverE
@@ -37,6 +43,7 @@ import ArithmeticRigidity.AssertionB.MovingFactors
 import ArithmeticRigidity.AssertionB.MovingProduct
 import ArithmeticRigidity.AssertionB.NonzeroProjection
 import ArithmeticRigidity.AssertionB.Overlap
+import ArithmeticRigidity.AssertionB.PairComparisons
 import ArithmeticRigidity.AssertionB.PairsToPoints
 import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.ProjectionFibers

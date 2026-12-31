@@ -7,10 +7,10 @@ Price, *A proof of the planar Erdős distinct distances conjecture*
 
 | file | what it is |
 |---|---|
-| [`assertion-b.pdf`](assertion-b.pdf) ([`.tex`](assertion-b.tex)) | The report, 63 pages: what was read, the statement that the proof gives, every use of the bound on distances, where the proportion comes from, the 14 quoted statements against their sources, the comparison with the earlier readings, the target for a formal proof and the parts proved in Lean, what remains. |
+| [`assertion-b.pdf`](assertion-b.pdf) ([`.tex`](assertion-b.tex)) | The report, 65 pages: what was read, the statement that the proof gives, every use of the bound on distances, where the proportion comes from, the 14 quoted statements against their sources, the comparison with the earlier readings, the target for a formal proof and the parts proved in Lean, what remains. |
 | [`reading-log.md`](reading-log.md) | The record of the reading, section by section, in the order in which it was made: every step with its verdict and the constants. Its last section compares it with the notes of 19 December. |
 | [`../lean/ArithmeticRigidity/PriceB.lean`](../lean/ArithmeticRigidity/PriceB.lean) | The statement `PriceB c` that a formal proof of Assertion B should target, and three deductions from it, compiled (no `sorry`): `PriceB (9/10)` gives (P2) of the paper; (P1) with `PriceB (9/10)` gives Goel's Proposition 3.9 at the constant 1; and `PriceB (9/10)` alone gives that proposition at every constant, because Assertion A at every constant is a theorem of the project since 31 December ([`../assertion-a/`](../assertion-a)). The statement itself is not proved in Lean. |
-| [`../lean/ArithmeticRigidity/AssertionB/`](../lean/ArithmeticRigidity/AssertionB) | The parts of the proof that are proved in Lean (no `sorry`, standard axioms only), in 51 files. The table [below](#what-is-proved-in-lean) lists them. |
+| [`../lean/ArithmeticRigidity/AssertionB/`](../lean/ArithmeticRigidity/AssertionB) | The parts of the proof that are proved in Lean (no `sorry`, standard axioms only), in 59 files. The table [below](#what-is-proved-in-lean) lists them. |
 | [`../lean/AssertionBAudit.lean`](../lean/AssertionBAudit.lean), [`.log`](../lean/AssertionBAudit.log) | The check that these theorems use no `sorry` and no axiom beyond the 3 standard ones, and its output. |
 | [`guth-katz-bridge/`](guth-katz-bridge) | The check of 30 December that PriceEntropy24, Astra's Lean proof of Price's Assertion A, proves the theorem of Guth and Katz on rich motions in the form `RichMotionTail` of our project: the bridge file, its output, the logs of two kernels, and a note on what this shows and what it does not. Since 31 December the bridge is part of the project (`GuthKatzBound.lean`). |
 
@@ -74,6 +74,7 @@ the theorems are also in [`../lean/README.md`](../lean/README.md).
 | 26 | 21.1 | Estimate (21.2): the values of an affine form have at most `exp(4 L^τ)` contents outside a small part of the box (the manuscript has `exp(L^{2τ})`), and at most `exp(9 L^τ)` scalars relate two such forms | [`AffineContent.lean`](../lean/ArithmeticRigidity/AssertionB/AffineContent.lean), [`AffineScalars.lean`](../lean/ArithmeticRigidity/AssertionB/AffineScalars.lean) |
 | 27 | 19.2 to 19.4 | The coefficient field `k` with (19.3), the quotients `E`, `F` and the bilinear map `M` of Section 19.3, the finiteness of the fibres of Section 19.4, and **Lemma 19.1** (no zero divisors, for every embedding of `k`) from the elimination estimate (19.2), which is a statement and not proved | [`CoefficientField.lean`](../lean/ArithmeticRigidity/AssertionB/CoefficientField.lean), [`ShortModel.lean`](../lean/ArithmeticRigidity/AssertionB/ShortModel.lean), [`FiniteFibers.lean`](../lean/ArithmeticRigidity/AssertionB/FiniteFibers.lean), [`ZeroDivisors.lean`](../lean/ArithmeticRigidity/AssertionB/ZeroDivisors.lean) |
 | 28 | 20 | **Lemma 20.1**, the factors of a moving product: outside at most `exp(C (N + 1)²) (1 + log W + log 2B)^11 √B` integers `\|t\| ≤ B`, every factorization `M(w, w′) = Q(t)` has a factor proportional to an element of one finite set `𝒞` of factors of `M(e, e)`, which does not depend on `a`, `b`, or satisfies (20.3); with the rational specializations of Section 20.1 and the polynomial factors of Section 20.2, from the elimination estimate (19.1), which is a statement and not proved | [`FactorBounds.lean`](../lean/ArithmeticRigidity/AssertionB/FactorBounds.lean), [`Elimination.lean`](../lean/ArithmeticRigidity/AssertionB/Elimination.lean), [`MovingProduct.lean`](../lean/ArithmeticRigidity/AssertionB/MovingProduct.lean), [`PolynomialFactors.lean`](../lean/ArithmeticRigidity/AssertionB/PolynomialFactors.lean), [`MovingFactors.lean`](../lean/ArithmeticRigidity/AssertionB/MovingFactors.lean) |
+| 29 | 21.2, 21.3 | **The height assertion of Section 21.2** (`HeightsFromCover`), from the elimination estimates (19.1) and (19.2), which are statements and not proved: for one ordered pair of offsets, the comparisons of bad segments of equal length go through few multipliers (line exclusions, Lemma 20.1 with `B = 2M₁`, the counts of Section 21.1); the bad segments number `o(n²)` (the theorem of Guth and Katz with reversing motions, and Cauchy–Schwarz); a base point and one clearing integer give the heights. Also Proposition 21.1 with Section 21.5 from the theorem of Sanders, Proposition 18.1 and the two estimates | [`LengthComparisons.lean`](../lean/ArithmeticRigidity/AssertionB/LengthComparisons.lean), [`ComparisonModel.lean`](../lean/ArithmeticRigidity/AssertionB/ComparisonModel.lean), [`PairComparisons.lean`](../lean/ArithmeticRigidity/AssertionB/PairComparisons.lean), [`BadSegments.lean`](../lean/ArithmeticRigidity/AssertionB/BadSegments.lean), [`LevelBounds.lean`](../lean/ArithmeticRigidity/AssertionB/LevelBounds.lean), [`HeightsOfPairs.lean`](../lean/ArithmeticRigidity/AssertionB/HeightsOfPairs.lean), [`HeightConditions.lean`](../lean/ArithmeticRigidity/AssertionB/HeightConditions.lean), [`HeightAssertion.lean`](../lean/ArithmeticRigidity/AssertionB/HeightAssertion.lean) |
 
 [`Chain.lean`](../lean/ArithmeticRigidity/AssertionB/Chain.lean) joins the results to the rest of the project: the strong
 Erdős–Fishburn conjecture for large `k` as conclusion and, as hypotheses, the 4 statements that a machine-checked
@@ -88,9 +89,8 @@ What is missing of Assertion B:
 
 - the theorem of Sanders behind estimate (5.3) (T. Sanders, *On the Bogolyubov–Ruzsa lemma*, Theorem 1.1);
 - Proposition 18.1, the result of Sections 9 to 18: only the count of units of Section 18.2 is formalized (no. 13);
-- the height assertion of Section 21.2, the result of Sections 19 to 21.3: Sections 19.2 to 19.4, 20 and 21.1
-  are done, with Lemma 19.1 from the elimination estimate (19.2) and Lemma 20.1 from (19.1); missing are these 2
-  elimination estimates themselves and Sections 21.2 and 21.3;
+- the elimination estimates (19.1) and (19.2) of Section 19.1, which are statements: the height assertion of
+  Section 21.2, the result of Sections 19 to 21.3, is proved from them (nos. 25 to 29);
 - Sections 23 to 25, which produce the bound (22.2), the retained segments with their colours and the estimate
   (25.6), and apply Proposition 22.1.
 
@@ -104,7 +104,7 @@ readings report no error, and they agree on every constant; the observations on 
 and a uniform statement with its Lean form.
 
 All three readings are by sessions of Claude. No human has checked the proof of Assertion B. A proof assistant
-has checked the 28 passages of the table above and nothing else of the 68 pages. Not read here: Assertion A (the field
+has checked the 29 passages of the table above and nothing else of the 68 pages. Not read here: Assertion A (the field
 that Assertion B starts from), Assertion C, and Goel's Proposition 3.4 (the field for a constant above 1). The
 first and the third are covered by Astra's Lean proof of Assertion A ([`../assertion-a/`](../assertion-a)), which
 holds for every constant.
