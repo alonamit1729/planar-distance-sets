@@ -18,7 +18,8 @@ same event. With one coordinate per place (Section 18.2 uses only the order of `
 (17.6) holds without the factor `2^b`.
 
 * `SmallResidueClasses`: Proposition 17.1 with `S = L`, `H = L^{0.005}`, in a weaker form with one
-  coordinate per place; a statement, not proved here.
+  coordinate per place; a statement, proved in `HeavyClasses.lean` from the output of Sections
+  17.1 to 17.3 (`ClassesStart`).
 * `sum_powersetCard_prod_le_pow`, `sum_choose_card_eq`, `card_filter_mul_choose_le`,
   `sum_inv_le_one_add_log`: sums over `b`-subsets, double counting, Markov's inequality for a
   binomial moment, and the harmonic sum.
@@ -282,8 +283,9 @@ the class of an integral point `x`: the `y` integral with the same first residue
 of the sublist. Such a class lies in at most `2^b` joint classes of the manuscript (the places
 where `y` is an outlier in the other coordinate), so the bound `S^D/q` becomes `S^{D+1}/q` for
 large `S`. The good places, the normalizations and `β` may depend on `b`; the degree bound
-`d ≤ 100W²` and the constant `C` in `D(P) ≤ Cn/√L` are as in `SmallCharacteristics`. It is not
-proved in this library. -/
+`d ≤ 100W²` and the constant `C` in `D(P) ≤ Cn/√L` are as in `SmallCharacteristics`.
+`smallResidueClasses_of_start` in `HeavyClasses.lean` proves it from `ClassesStart`, the output of
+Sections 17.1 to 17.3, a statement not proved in this library. -/
 def SmallResidueClasses : Prop :=
   ∀ C ϵ A : ℝ, 0 < ϵ → ϵ < 1 → 1 < A → ∃ (η D : ℝ) (b₀ : ℕ), 0 < η ∧ η < ϵ / 4 ∧
     ∀ b : ℕ, ∃ (c β : ℝ) (n₀ : ℕ), 0 < β ∧

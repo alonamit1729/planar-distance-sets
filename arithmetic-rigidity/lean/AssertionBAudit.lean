@@ -1149,6 +1149,93 @@ standard_only orderPatterns_of_residueClasses
 standard_only smallDifferenceSets_of_residueClasses
 standard_only exists_compressed_of_residueClasses
 
+-- Section 17.4, Proposition 17.1 at `S = L` with both coordinates at each place
+-- (`ResidueClasses`, `AssertionB/ResidueClasses.lean`), from the output of Sections 17.1 to 17.3
+-- (`ClassesStart`, a statement): comparisons, motions and the ends of the middle range
+-- (`AssertionB/ComparisonCounts.lean`), joint classes, (15.3) over classes and the mass-ratio
+-- estimate (`AssertionB/JointClasses.lean`), the greedy removal of heavy classes
+-- (`AssertionB/GreedyRemoval.lean`), and the two bullets, the partner count, the sum over the
+-- removed classes and the contradiction with the rectangle bound (`AssertionB/HeavyClasses.lean`)
+standard_only coordHom_zero
+standard_only coordHom_one
+standard_only sameRes_refl
+standard_only sameRes_symm
+standard_only sameRes_trans
+standard_only val_sub_eq_of_separated
+standard_only val_sub_le_of_int
+standard_only mul_conj_eq_one
+standard_only val_coord_eq_one
+standard_only sameRes_motion_iff
+standard_only card_class_one_coord_le
+standard_only smallResidueClasses_of_residueClasses
+standard_only mem_cmpBetween
+standard_only motK_apply_fst
+standard_only motK_apply_snd
+standard_only motK_sub
+standard_only norm_motK
+standard_only card_le_sum_motions
+standard_only eq_of_motK_eq
+standard_only card_le_sum_of_motion
+standard_only sum_sq_matchSet_le_range
+standard_only mem_matchSet_of_cmp
+standard_only card_cmp_self_le
+standard_only sq_card_cmpBetween_le
+standard_only sum_offDiag_le_cmp
+standard_only sum_offDiag_matches_le
+standard_only card_cmp_biUnion_le
+standard_only card_cmp_le_of_energy
+standard_only card_cmp_self_le_log
+standard_only card_le_of_split
+standard_only card_cmp_lt_le
+standard_only card_cmp_swap_lt_le
+standard_only sq_card_le_D_mul_cmp
+standard_only mem_jcls
+standard_only jcls_subset
+standard_only mem_jcls_self
+standard_only jcls_eq_of_mem
+standard_only jcls_mem_jclasses
+standard_only pairwiseDisjoint_jclasses
+standard_only sum_card_le_of_subset_jclasses
+standard_only coordHom_ne_zero
+standard_only nInt_of_not_outlier
+standard_only nInt_motion
+standard_only not_outlier_motion
+standard_only jrel_motion_iff
+standard_only unitOn_of_cmp
+standard_only ne_zero_of_norm_eq_one
+standard_only sum_offDiag_first_le
+standard_only eq_of_matches_into
+standard_only card_pairs_le
+standard_only card_smallToBig_le
+standard_only sum_sq_repeated_le
+standard_only greedy_aux
+standard_only greedy_removal
+standard_only log_two_mul_card_nonneg
+standard_only matchSet_subset
+standard_only sum_sq_middle_le
+standard_only sqrt_case_one
+standard_only sqrt_case_two
+standard_only card_cases_le
+standard_only prod_le_rpow_mul
+standard_only one_le_prod_of_one_le
+standard_only oneClass_of_sameLabel
+standard_only card_piece_le
+standard_only card_partners_ge
+standard_only card_cmp_removed_le
+standard_only card_sameLabel_le
+standard_only pieces_subset_offDiag
+standard_only card_pieces_ge
+standard_only card_le_of_heavy
+standard_only cmp_bound_le
+standard_only eventually_small_terms
+standard_only eventually_log_lt_rpow
+standard_only cOf_filter
+standard_only false_of_removed
+standard_only residueClasses_of_start
+standard_only smallResidueClasses_of_start
+standard_only smallDifferenceSets_of_start
+standard_only exists_compressed_of_start
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1736,6 +1823,18 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_compressed_of_residueClasses
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print ResidueClasses
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print ClassesStart
+#check @residueClasses_of_start
+#check @smallResidueClasses_of_start
+#check @smallDifferenceSets_of_start
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_compressed_of_start
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

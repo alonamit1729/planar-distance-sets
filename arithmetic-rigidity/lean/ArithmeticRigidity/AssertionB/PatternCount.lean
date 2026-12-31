@@ -283,7 +283,8 @@ orders of `y − x` at the listed places equal fixed values, those of the normal
 good prime except in at most `S^{γ/3} + 2b₀` positions, including the outliers", and at most
 `S^{3η}` primes of the list, `η < ϵ/4`, are not good. Here with a constant `C` in the bound
 `D(P) ≤ Cn/√L`, and for degrees `d ≤ 100W²`. It is proved in
-`AgreementCount.lean` from Proposition 17.1 (`SmallResidueClasses`), a statement. -/
+`AgreementCount.lean` from Proposition 17.1 (`SmallResidueClasses`), which `HeavyClasses.lean`
+proves from the output of Sections 17.1 to 17.3 (`ClassesStart`), a statement. -/
 def SmallCharacteristics : Prop :=
   ∀ C γ A : ℝ, 0 < γ → γ < 1 → 1 < A → ∃ (c β : ℝ) (n₀ : ℕ), 0 < β ∧
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K), n₀ ≤ #P → ConjStable K →

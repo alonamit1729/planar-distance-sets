@@ -114,9 +114,10 @@ hypotheses, estimate (5.3), from a theorem of Sanders, and Proposition~21.1 with
 the end product of Sections 9 to~21, from that theorem, from Proposition~18.1 and from the
 height assertion of Section~21.2. The height assertion is proved in full, Sections 19.2
 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as
-hypotheses. Proposition~18.1 is proved from all of Section~18, Section~17.5 and the estimate
-(2.6) of Section~2.3 for marked parts, from 2 statements, which are stated as hypotheses:
-Proposition~16.1 and Proposition~17.1. The estimate (2.6) is proved from the
+hypotheses. Proposition~18.1 is proved from all of Section~18, Sections 17.4 and~17.5 and the
+estimate (2.6) of Section~2.3 for marked parts, from 2 statements, which are stated as
+hypotheses: Proposition~16.1 and what Sections 17.1 to~17.3 give Section~17.4. The estimate (2.6)
+is proved from the
 point-line theorem of Section~2.1 and the bound (2.1) of Guth and Katz, both proved in ChatGPT's
 formal proof of Assertion~A. The last sections describe these proofs, state what a formal
 proof still has to supply, and list what remains to be done.
@@ -188,7 +189,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Thirty-four passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Thirty-five passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -204,13 +205,14 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~34). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~35). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
-result of Sections 19 to~21.3. The first is proved from all of Section~18, Section~17.5 and the
-estimate (2.6) of Section~2.3 for marked parts (items 30 to~34), from 2 statements:
-Proposition~16.1 and Proposition~17.1. The estimate (2.6) is proved from the point-line theorem of
+result of Sections 19 to~21.3. The first is proved from all of Section~18, Sections 17.4
+and~17.5 and the estimate (2.6) of Section~2.3 for marked parts (items 30 to~35), from 2
+statements: Proposition~16.1 and what Sections 17.1 to~17.3 give Section~17.4. The estimate (2.6)
+is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
 elimination estimates (19.2) and (19.1) of Section~19.1, which are stated as hypotheses, in 5
@@ -219,13 +221,13 @@ estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau
 Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.1 and~20.2,
 from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
-So a formal proof of Assertion~B still needs Propositions 16.1 and~17.1, the
+So a formal proof of Assertion~B still needs Proposition~16.1, Sections 17.1 to~17.3, the
 2 elimination estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 34
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 35
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1000,10 +1002,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Thirty-four passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Thirty-five passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~34 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~35 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1057,6 +1059,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 32 & 18.1 & The lists of levels of Section~18.1 from the estimate (2.6) for marked parts: the trees of balls, the orders at the places, the single-linkage levels at the embeddings, and the count through (2.6) & \lfile{BallTree.lean} \lfile{LevelLists.lean}\\
 33 & 2.3 & The estimate (2.6) for marked parts, with (2.7) for one dyadic range, from the point-line theorem of Section~2.1 and the bound (2.1), both proved in ChatGPT's formal proof of Assertion~A & \lfile{PointLineBound.lean} \lfile{MarkedParts.lean}\\
 34 & 17.5 & Section~17.5, counting agreements: the form of Section~17 that Section~18.2 uses, from Proposition~17.1 & \lfile{AgreementCount.lean}\\
+35 & 17.4 & Proposition~17.1, with both coordinates at each place, from what Sections 17.1 to~17.3 give Section~17.4: the removal of heavy classes, the 2 cases of the section with their single matches, and the contradiction with the rectangle bound & \lfile{ResidueClasses.lean} \lfile{ComparisonCounts.lean} \lfile{JointClasses.lean} \lfile{GreedyRemoval.lean} \lfile{HeavyClasses.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -4372,7 +4375,74 @@ theorem smallDifferenceSets_of_residueClasses (h16 : LargeCharacteristics)
 \noindent and the third is \texttt{exists\_compressed\_of\_residueClasses}.
 \end{itemize}
 Section~17.5 is not among the 12 steps of Section~\ref{sec:open}. What is left of
-Proposition~18.1 is Propositions 16.1 and~17.1, that is Sections 9 to~17.4.
+Proposition~18.1 after this item is Propositions 16.1 and~17.1, and item~35 proves
+Proposition~17.1 from Sections 17.1 to~17.3.
+
+\item \begin{sloppypar}\emph{Section~17.4: Proposition~17.1 from Sections 17.1 to~17.3.} This
+item proves Proposition~17.1, with both coordinates at each place and $S=L$, from what Sections
+17.1 to~17.3 give Section~17.4, in \lfile{ResidueClasses.lean}, \lfile{ComparisonCounts.lean},
+\lfile{JointClasses.lean}, \lfile{GreedyRemoval.lean} and \lfile{HeavyClasses.lean}. The
+manuscript: ``Remove the exceptional points just found. Set $C_1=6(A+1)(b_0+1)$,
+$F_1=C_*+4C_1+100$, $D=F_1+C_1+100$. Fix $b$ as in the proposition. Maximize (current class
+mass)${}\cdot q$ over all lists of at most $b$ good primes, all single-coordinate choices, and all
+classes including outlier symbols. While the maximum exceeds $S^D$, remove a maximizing class.
+Stop if at least $nS^{-\beta}$ points have been removed in this step. [\dots] Adding singletons
+and the ends contradicts the rectangle bound. This proves (17.1) and Proposition~17.1.'' At $S=L$
+the rectangle bound is Cauchy--Schwarz on distances: a set $E$ of segments satisfies
+$|E|^2\le D(P)$ times the number of comparisons among them, and $D(P)\le Cn/\sqrt L$. So the
+segments need not be grouped into rectangles; otherwise the formal proof follows the route of
+the section, with its constants.\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{ResidueClasses}: \emph{Proposition~17.1} with both coordinates $z$, $\bar z$ at each
+place, as in the manuscript. The joint class of a retained point $x$ over a sublist $J$ of at
+most $b$ good places, in a choice of one coordinate per place, is the set of retained points
+with the label of $x$ at every place of $J$: its first residue, or one symbol at a place where
+$x$ is an outlier. It has at most $nL^D/q$ points, $q=\prod_{p\in J}p$. The theorem
+\texttt{smallResidueClasses\_of\_residueClasses} derives the one-coordinate form of item~34.
+\item \texttt{ClassesStart}: \emph{what Sections 17.1 to~17.3 give Section~17.4}, a statement.
+At most $L^{3\eta}$ places of the list are set aside. At each good place each coordinate is
+normalized to a smallest ball of mass at least $\alpha=L^{-\eta}$, so at most $2\alpha n$ points
+are outliers there and each first residue class of an integral coordinate has at most
+$\alpha n$ points. Outside at most $nL^{-\beta}$ points, each point is an outlier at most $b_0$
+times (the first assertion of the proposition). For each list $J$ of at most $b$ good places,
+the set $V_J$ of (17.2) omits $O_b(n(L^{-\eta}+L^{-1/2000}))$ points, and for each of its points
+every joint class over a sublist $I\subseteq J$, counted among the points integral throughout
+$I$, has at most $nL^{C_*}/q_I$ points. Here $\beta<1/100$, as for the manuscript's
+$\beta=\min(\eta/10,10^{-5})$.
+\item \emph{The tools of the section}, in \lfile{ComparisonCounts.lean}, \lfile{JointClasses.lean}
+and \lfile{GreedyRemoval.lean}: the comparisons and their motions; the ends of the middle range,
+at most $C_{GK}\,n^3(4+6\log(K_0/2))$ comparisons in either target order; (15.3) summed over
+target classes; the mass-ratio estimate of Section~5.2 with the partial bijection; and the
+removal of heavy classes with the maximality that gives (17.5). All of them rest on the theorem
+of Guth and Katz on rich motions, with constant $C_{GK}$, and on Cauchy--Schwarz.
+\item \emph{The 2 cases} for one removed class $C_i$ and one sublist $J$ of its places that
+omits at most $3b_0$ of them: in the middle range of both direct target orders the comparisons
+number at most $(\sqrt2+2)\,c\,|C_i|\,n^2L^{-25}+(2+L^{Ab})\,c\,n^3/K_0$, with
+$c=C_{GK}(4+6L)$. Summed over the at most $2^b$ sublists of each class and the at most $L^{Ab}$
+classes, with $\sum_i|C_i|\le n$, and with the ends, at $K_0=L^{2Ab+3}$ all comparisons of the
+segments number $O_b(n^3\log L)$.
+\item \emph{The segments}: from each point of a removed class $C_i$ to the points $y$ of the rest
+in $V_{J_i}$ that differ from it in every integral coordinate at every place of $J_i$. Each first
+point has at least $n/2$ partners: the rest has $(1-o(1))n$ points, as the last removed class has
+at most $2nL^{-\eta}$ points, and the points outside $V_{J_i}$ and those that share a first
+residue with the first point at a place of $J_i$ number $o(n)$. So there are at least
+$n^2L^{-\beta}/2$ segments.
+\item \emph{The contradiction}: $n^4L^{-2\beta}/4\le(Cn/\sqrt L)\,O_b(n^3\log L)$ fails for
+large $n$, as $\beta<1/4$. So the removal ends with fewer than $nL^{-\beta}$ points removed, and
+the rest is the retained set. This is the theorem
+{\small
+\begin{verbatim}
+theorem residueClasses_of_start (h : ClassesStart) : ResidueClasses
+\end{verbatim}
+}
+\item \emph{Proposition~18.1, and Proposition~21.1 with Section~21.5}, from Proposition~16.1 and
+\texttt{ClassesStart}, and for the last also from the theorem of Sanders and the 2 elimination
+estimates: \texttt{smallDifferenceSets\_of\_start} and \texttt{exists\_compressed\_of\_start}.
+\end{itemize}
+Section~17.4 is not among the 12 steps of Section~\ref{sec:open}. What is left of
+Proposition~18.1 is Proposition~16.1 and Sections 17.1 to~17.3, that is Sections 9 to~17.3.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -4386,11 +4456,12 @@ Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders 
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
 Sections 19 to~21.3 prove. The second statement is proved (items 25 to~29) from the 2
 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as hypotheses; what is
-left of it is these 2 estimates themselves. The first statement is proved (items 30 to~34)
-from 2 statements: Proposition~16.1 and Proposition~17.1. Its proof also uses Section~17.5,
-which item~34 proves, and the estimate (2.6) of Section~2.3, which item~33 proves from the
-incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A. What is left of it is
-these 2 statements, that is Sections 9 to~17.4.
+left of it is these 2 estimates themselves. The first statement is proved (items 30 to~35)
+from 2 statements: Proposition~16.1 and \texttt{ClassesStart}, what Sections 17.1 to~17.3 give
+Section~17.4. Its proof also uses Sections 17.4 and~17.5, which items 35 and~34 prove, and the
+estimate (2.6) of Section~2.3, which item~33 proves from the incidence bound of Guth and Katz in
+ChatGPT's formal proof of Assertion~A. What is left of it is these 2 statements, that is
+Sections 9 to~17.3.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -4454,19 +4525,19 @@ and Lemma~20.1 (item~28). The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
-proposition: Propositions 16.1 and~17.1 and the 2 elimination
-estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~34), and Sections 23 to~25, which produce
+proposition: Proposition~16.1, Sections 17.1 to~17.3 and the 2 elimination
+estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~35), and Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 34 passages of
+assistant. So far a proof assistant has checked the 35 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
-Section~21.2 from both), Sections 17.5 and~18 (Proposition~18.1 from Propositions 16.1
-and~17.1),
+Section~21.2 from both), Sections 17.4, 17.5 and~18 (Proposition~18.1 from Proposition~16.1
+and Sections 17.1 to~17.3),
 and the estimates (2.6), (2.7), (2.10) and (5.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
