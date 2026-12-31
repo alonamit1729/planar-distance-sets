@@ -1,0 +1,16 @@
+Names shared by Astra's package and D. Goel's package with Tau Ceti. Script: NameClash.lean (see its header).
+Side A: the 823 files of Astra's package that our Lean project needs. Side B: Goel's package and Tau Ceti.
+
+1. On extended/, the package as Astra sent it. 31 December 2026, 05:14 UTC. This run used an earlier
+   wording of the script's messages; its output was:
+
+A: 6844 constants from roots [Application, Reusable]
+B: 23313 constants from roots [PlanarDistinctDistances, TauCeti]
+CLASH	MvPolynomial.totalDegree_pderiv_le	theorem	Reusable.Algebra.ChainDerivative	theorem	TauCeti.Algebra.MvPolynomial.PDeriv
+common names: 1; clashes: 1
+
+2. On extended-renamed/, the package that our Lean project requires. 31 December 2026, 05:39 UTC:
+
+A: 6844 names declared in files under [Application, Reusable], loaded through [Application.PriceObstruction]
+B: 23313 names declared in files under [PlanarDistinctDistances, TauCeti], loaded through [PlanarDistinctDistances]
+shared names: 0; clashes: 0

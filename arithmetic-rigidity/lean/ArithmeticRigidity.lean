@@ -1,3 +1,4 @@
+import ArithmeticRigidity.AssertionA
 import ArithmeticRigidity.AssertionB.Box
 import ArithmeticRigidity.AssertionB.BoxCongruences
 import ArithmeticRigidity.AssertionB.BoxFromRotations

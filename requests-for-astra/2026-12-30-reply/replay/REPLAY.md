@@ -257,6 +257,11 @@ private copy of our project `price_P1` becomes a theorem
 ([`../../2026-12-30-reply-2/replay/REPLAY.md`](../../2026-12-30-reply-2/replay/REPLAY.md)). The decision
 on where the files live is still open.
 
+Added on 31 December: it is decided. By Alon's decision the port and its extension are public, in
+[`arithmetic-rigidity/assertion-a/`](../../../arithmetic-rigidity/assertion-a) of this repository. Our
+Lean project depends on the extension, and `price_P1` is a theorem there, proved by the bridge of this
+section (`arithmetic-rigidity/lean/ArithmeticRigidity/AssertionA.lean`).
+
 ## What this does not show
 
 - **Only Assertion A.** Price's Assertions B, C and D are not part of this project. The conditional

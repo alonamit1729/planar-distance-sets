@@ -1,0 +1,124 @@
+theorem ArithmeticRigidity.price_P1 : ArithmeticRigidity.PriceP1 := _
+
+theorem ArithmeticRigidity.AssertionA.as_printed :
+  Exists
+    (fun (nA : Nat) =>
+    forall (P : Finset Complex),
+    LE.le nA (Finset.card P) → ArithmeticRigidity.FewDistances (OfNat.ofNat 1) P →
+    Membership.mem P (OfNat.ofNat 0) → Membership.mem P (OfNat.ofNat 1) → And
+      (FiniteDimensional Rat
+        (Subtype
+          (fun (x : Complex) => Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) x)))
+      (And
+        (forall (z : Complex),
+        Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) z → Membership.mem
+          (IntermediateField.adjoin Rat (SetLike.coe P)) (DFunLike.coe (starRingEnd Complex) z))
+        (LE.le
+          (Nat.cast
+            (Module.finrank Rat
+              (Subtype
+                (fun (x : Complex) =>
+                Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) x))))
+          (HMul.hMul (OfNat.ofNat 100)
+            (HPow.hPow (Real.log (Real.log (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card P)))))
+              (OfNat.ofNat 2)))))) :=
+  _
+
+theorem ArithmeticRigidity.AssertionA.nine_twentieths :
+  Exists
+    (fun (nA : Nat) =>
+    forall (P : Finset Complex),
+    LE.le nA (Finset.card P) → LE.le (Nat.cast (ArithmeticRigidity.D P))
+        (HDiv.hDiv (Nat.cast (Finset.card P))
+          (HPow.hPow (Real.log (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card P))))
+            (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 20)))) →
+    Membership.mem P (OfNat.ofNat 0) → Membership.mem P (OfNat.ofNat 1) → And
+      (FiniteDimensional Rat
+        (Subtype
+          (fun (x : Complex) => Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) x)))
+      (And
+        (forall (z : Complex),
+        Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) z → Membership.mem
+          (IntermediateField.adjoin Rat (SetLike.coe P)) (DFunLike.coe (starRingEnd Complex) z))
+        (LE.le
+          (Nat.cast
+            (Module.finrank Rat
+              (Subtype
+                (fun (x : Complex) =>
+                Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) x))))
+          (HMul.hMul (OfNat.ofNat 100)
+            (HPow.hPow (Real.log (Real.log (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card P)))))
+              (OfNat.ofNat 2)))))) :=
+  _
+
+theorem ArithmeticRigidity.AssertionA.every_constant (C : Real) :
+  Exists
+    (fun (nA : Nat) =>
+    forall (P : Finset Complex),
+    LE.le nA (Finset.card P) → ArithmeticRigidity.FewDistances C P → Membership.mem P
+        (OfNat.ofNat 0) →
+    Membership.mem P (OfNat.ofNat 1) → And
+      (FiniteDimensional Rat
+        (Subtype
+          (fun (x : Complex) => Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) x)))
+      (And
+        (forall (z : Complex),
+        Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) z → Membership.mem
+          (IntermediateField.adjoin Rat (SetLike.coe P)) (DFunLike.coe (starRingEnd Complex) z))
+        (LE.le
+          (Nat.cast
+            (Module.finrank Rat
+              (Subtype
+                (fun (x : Complex) =>
+                Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) x))))
+          (HMul.hMul (OfNat.ofNat 100)
+            (HPow.hPow (Real.log (Real.log (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card P)))))
+              (OfNat.ofNat 2)))))) :=
+  _
+
+def ArithmeticRigidity.PriceP1 :
+  Prop :=
+  Exists
+    (fun (nA : Nat) =>
+    forall (P : Finset Complex),
+    LE.le nA (Finset.card P) → ArithmeticRigidity.FewDistances (OfNat.ofNat 1) P →
+    Membership.mem P (OfNat.ofNat 0) → Membership.mem P (OfNat.ofNat 1) → And
+      (FiniteDimensional Rat
+        (Subtype
+          (fun (x : Complex) => Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) x)))
+      (And (ArithmeticRigidity.ConjStable (IntermediateField.adjoin Rat (SetLike.coe P)))
+        (LE.le
+          (Nat.cast
+            (Module.finrank Rat
+              (Subtype
+                (fun (x : Complex) =>
+                Membership.mem (IntermediateField.adjoin Rat (SetLike.coe P)) x))))
+          (HMul.hMul (OfNat.ofNat 100) (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2))))))
+
+def ArithmeticRigidity.FewDistances (c : Real) (P : Finset Complex) : Prop :=
+  LE.le (Nat.cast (ArithmeticRigidity.D P))
+    (HDiv.hDiv (HMul.hMul c (Nat.cast (Finset.card P)))
+      (Real.sqrt (Real.log (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card P))))))
+
+def ArithmeticRigidity.D (P : Finset Complex) : Nat := Finset.card (ArithmeticRigidity.distSet P)
+
+def ArithmeticRigidity.distSet (P : Finset Complex) : Finset Real :=
+  Finset.image (fun (pq : Prod Complex Complex) => Dist.dist (Prod.fst pq) (Prod.snd pq))
+    (Finset.offDiag P)
+
+def ArithmeticRigidity.ConjStable (K : IntermediateField Rat Complex) : Prop :=
+  forall (z : Complex),
+  Membership.mem K z → Membership.mem K (DFunLike.coe (starRingEnd Complex) z)
+
+def ArithmeticRigidity.Wof (P : Finset Complex) : Real := Real.log (ArithmeticRigidity.Lof P)
+
+def ArithmeticRigidity.Lof (P : Finset Complex) : Real :=
+  Real.log (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card P)))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

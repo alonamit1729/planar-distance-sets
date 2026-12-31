@@ -15,7 +15,11 @@ Every `sorry` carries one of the tags
 
 * `PRICE`           : an assertion of Price's manuscript (with the constants of Hypothesis
                       `qr:hyp:P`; see Remark `qr:rem:readings` of the paper for what this
-                      rests on); to be filled by the formalization of Price.
+                      rests on); to be filled by the formalization of Price. Since
+                      31 December 2026 this tag is left on Assertions B and C only
+                      (`price_P2_P3`): Assertion A, `price_P1`, is a theorem, proved in
+                      `AssertionA.lean` from ChatGPT (GPT-6.3 Astra)'s Lean package
+                      `priceEntropy24`.
 * `PAPER`           : proved in the paper (Parts I to IV), not formalized here.
 * `PAPER-DEDUCTION` : the deduction of Theorem C from the inputs, proved in Part I, not
                       yet formalized.
@@ -36,6 +40,7 @@ Conventions used throughout (they are those of the paper):
   complex conjugation" is `ConjStable K`.
 -/
 import ArithmeticRigidity.Inputs
+import ArithmeticRigidity.AssertionA
 
 open NumberField
 
@@ -188,10 +193,13 @@ and (P3) hold. ((P1) does not involve `δ₀`.) -/
 def PriceHypothesis : Prop :=
   ∃ δ₀ : ℝ, 0 < δ₀ ∧ PriceP1 ∧ PriceP2 δ₀ ∧ PriceP3 δ₀
 
-/-- PRICE: Assertion A of Price's manuscript, as stated there (Remark `qr:rem:readings`:
-"(P1) is Assertion A of [Price] as stated there"). Not proved here. -/
-theorem price_P1 : PriceP1 := by
-  sorry -- PRICE: Assertion A (as stated in the manuscript)
+/-- Assertion A of Price's manuscript, as stated there (Remark `qr:rem:readings`:
+"(P1) is Assertion A of [Price] as stated there"). A THEOREM since 31 December 2026: it is
+`AssertionA.as_printed` of `AssertionA.lean`, which is `PriceEntropy.normalized_degree` of
+ChatGPT (GPT-6.3 Astra)'s Lean package `priceEntropy24` (in this repository,
+`arithmetic-rigidity/assertion-a/extended`) in the vocabulary of this library. The two
+statements agree once `ConjStable` and `Wof` are unfolded, which `exact` does. -/
+theorem price_P1 : PriceP1 := AssertionA.as_printed
 
 /-- PRICE: Assertions B and C of Price's manuscript with the constants read from their
 proofs (Remark `qr:rem:readings` (a)-(d)): (P2) is Assertion B at every fixed `c₁ < 1` with
@@ -202,7 +210,7 @@ are NOT the literal statements of Assertions B and C. Not proved here. -/
 theorem price_P2_P3 : ∃ δ₀ : ℝ, 0 < δ₀ ∧ PriceP2 δ₀ ∧ PriceP3 δ₀ := by
   sorry -- PRICE: Assertion B (Sections 18, 21, 22, 25) and Assertion C (Sections 28-32)
 
-/-- Hypothesis `qr:hyp:P`. Depends on `price_P1` and `price_P2_P3` (PRICE). -/
+/-- Hypothesis `qr:hyp:P`. Depends on `price_P2_P3` (PRICE) and on `price_P1`, which is proved. -/
 theorem price_hypothesis : PriceHypothesis := by
   obtain ⟨δ₀, hδ₀, h2, h3⟩ := price_P2_P3
   exact ⟨δ₀, hδ₀, price_P1, h2, h3⟩

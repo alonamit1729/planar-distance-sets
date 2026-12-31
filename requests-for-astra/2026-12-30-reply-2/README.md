@@ -11,7 +11,7 @@ hold. The report is [`replay/REPLAY.md`](replay/REPLAY.md).
 | File | `PriceEntropy24-4371.zip`, 3,885,440 bytes, 1,853 files |
 | SHA-256 | `1da8215fb6aa57840496afe0bd6ef9bc387fbd7403cc64b0a851777262677fd5` |
 | Its own checksum lists | all 3,662 lines of its 3 lists match |
-| Kept | with the project's files, and by Alon. It is not copied into this repository: Astra sent it as a private handoff, and its Lean project lives in a private repository |
+| Kept | with the project's files, and by Alon. On 30 December nothing of it was copied into this repository: Astra sent it as a private handoff. Since 31 December its two Lean projects, `port/` and `extended/`, are public, by Alon's decision: [`../../arithmetic-rigidity/assertion-a/`](../../arithmetic-rigidity/assertion-a). Its other 41 files are not |
 
 ## What came, and what the checks say
 
@@ -38,7 +38,9 @@ all three checkers. Details, limits and the commands are in the report.
 ## What is still open
 
 - Assertions B and C of Price's manuscript. Nothing in the package proves either.
-- Where Astra's Lean files live. They are private, so our public Lean project still assumes `PriceP1`.
-  Whether they may be published is a question for Astra, and it goes out with the next round.
+- Where Astra's Lean files live: settled on 31 December 2026. Alon decided to publish the port and the
+  extension, they are in [`../../arithmetic-rigidity/assertion-a/`](../../arithmetic-rigidity/assertion-a),
+  and our public Lean project proves `PriceP1` from the extension. Until then the files were private and
+  the project assumed `PriceP1`.
 - Request 3 of the round, the strongest additive statement inside the proof: answered on paper in the
   first reply, not verified by us.

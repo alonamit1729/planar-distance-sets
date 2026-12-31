@@ -13,8 +13,34 @@ For the Theorem 5.6 path alone, run `lake build ArithmeticRigidity.ErdosFishburn
 The connection to his Theorem 5.6 was written by ChatGPT and checked by Claude. The move of his code to
 Lean 4.37.1 started as a patch from here, [`goel-lean-4.37.1/`](goel-lean-4.37.1), which he adopted.
 
+Second dependency, since 31 December 2026: the Lean proof of Price's Assertion A by ChatGPT (GPT-6.3
+Astra), the package `priceEntropy24`. It is in this repository, in [`../assertion-a/`](../assertion-a)
+(see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
+path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
+first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
+the whole build is then 22,306 jobs. 71 of those files give deprecation warnings, which Lake shows again
+at every later build; `lake build --log-level=error` hides them. The folder that is required,
+`extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
+`MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
+
+A limit to know about on Linux. A process there may hold 65,530 memory maps unless the system is told
+otherwise. Lean uses 1 for each compiled file of this library that it loads, and 5 for each file of
+Mathlib and of the packages. A file that imports the whole library, as the three audits do, is at 64,679
+(31 December 2026; 4,115 of them come from the second dependency), so there is room for about 850 more
+files of ours, and none for a further large package or for `import Lean` in full. If Lean stops with
+`failed to allocate … the process may have reached its memory mapping limit`, raise the limit as root:
+`sysctl -w vm.max_map_count=1048576`.
+
 What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only):
 
+- `AssertionA.lean` (31 December 2026): Price's Assertion A. `AssertionA.as_printed` is (P1) of the
+  paper with its definitions unfolded, and `price_P1 : PriceP1` in `Price.lean` is that theorem, so
+  (P1) is no longer assumed. `AssertionA.nine_twentieths` is the same conclusion for sets with at most
+  `n / (log 2n)^(9/20)` distances, and `AssertionA.every_constant` for sets with at most
+  `C n / √(log 2n)` distances, for every real `C`. The proof is not ours: it is ChatGPT (GPT-6.3
+  Astra)'s package `priceEntropy24` (second dependency above), and the file only translates two of its
+  theorems into our vocabulary. `AssertionAAudit.lean` (beside `GoelAudit.lean`, not part of the
+  library) checks the axioms and prints the statements; its output is `AssertionAAudit.log`.
 - `Geometry.lean`: invariance and monotonicity of the number of distances; the circumcentre
   lemma; if more than `2 D(P)` points of `P` are mapped into `ℚ(ω)` by a similarity, then `P` is
   similar to a subset of the triangular lattice.
@@ -123,7 +149,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `small_height_cost_of_tail`: at most `(1 + 6 C₁ C (R^0.21 + 1)) ω n³` comparisons with ratio of
     height at most `R^0.2`, when the ratios are rotations under `ι` and `|P| ≥ 2 e^{R^0.21}`. The
     theorem of Guth and Katz is not proved in this project. PriceEntropy24, Astra's Lean proof of
-    Price's Assertion A (Lean 4.36.0, private), proves `∃ C, 0 ≤ C ∧ ∀ Q, RichMotionTail Q C` with our
+    Price's Assertion A (public since 31 December 2026, in [`../assertion-a/`](../assertion-a), and a
+    dependency of this project), proves `∃ C, 0 ≤ C ∧ ∀ Q, RichMotionTail Q C` with our
     definitions copied line for line; the check is in
     [`../assertion-b/guth-katz-bridge/`](../assertion-b/guth-katz-bridge).
   - `RotatedSums.lean`: the second paragraph of Section 22.3, for any field. Let `|P - P| ≤ K₀ |P|`.
@@ -532,8 +559,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the
-    route of Theorem C still has to supply. Of the 5, `PriceP1` has a formal proof in another
-    toolchain (see `price_P1` below), so what is lacking for it is a port.
+    route of Theorem C still has to supply. Of the 5, `PriceP1` is proved since 31 December 2026
+    (`price_P1`, from `AssertionA.lean`), so 4 are left; `AssertionAAudit.lean` states the theorem with
+    that hypothesis supplied (`audit_erdos_fishburn`).
   - `AssertionBAudit.lean` (beside `GoelAudit.lean`, not part of the library) checks the axioms of all
     of these; its output is `AssertionBAudit.log`.
 
@@ -562,24 +590,25 @@ Theorems whose proof is `sorry` in the files of Part I, with a tag:
 | statement | file | tag |
 |---|---|---|
 | `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants |
-| `price_P1`, `price_P2_P3` | Price.lean | PRICE: Assertions A, B, C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P` |
+| `price_P2_P3` | Price.lean | PRICE: Assertions B and C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P`. Assertion A, `price_P1`, was in this row until 31 December 2026 and is now proved |
 | `paper_dense_subsets_and_gap`, `paper_dense_subsets_general` | Inputs.lean, Price.lean | PAPER: Theorems A and B (Parts II to IV); superseded by `Asm5.inputs_of_literature` |
 | `paper_exact_k_construction` | Inputs.lean | PAPER: Lemma `qr:lem:exactk`; superseded by `PartI.exactKConstruction_of_bernays` |
 
 `goel_structure_theorem` (GoelEveryPoint.lean) uses the remaining placeholder `goel_inputs_a`.
 
-`price_P1`, state on 30 December 2026. ChatGPT's Lean project PriceEntropy24 (Lean 4.36.0) proves Price's
+`price_P1` is a theorem since 31 December 2026. ChatGPT's Lean project PriceEntropy24 proves Price's
 Assertion A, and its theorem `PriceEntropy.normalized_degree` is `PriceP1` in another vocabulary:
-`Subfield.closure (Set.range z)` for the field and `segmentLengths` for the distances. With the one file
-that its archived copy lacked, the project replays in full: all 902 files build, the final theorems depend
-on `propext`, `Classical.choice` and `Quot.sound` only, and two independent kernels accept them. The
-report is
-[`requests-for-astra/2026-12-30-reply/replay/REPLAY.md`](../../requests-for-astra/2026-12-30-reply/replay/REPLAY.md).
-Next to it, `ReplayA/Bridge.lean` proves `PriceP1`, with our definitions copied line for line, from the
-statement of that theorem, so `PriceP1` is a machine-checked theorem in that project's toolchain. The
-`sorry` stays here for now: this project uses Lean 4.37.1 and a later Mathlib, and PriceEntropy24 is not
-public, so it cannot yet be a dependency. Removing the `sorry` needs a port of one project to the other's
-toolchain.
+`Subfield.closure (Set.range z)` for the field and `segmentLengths` for the distances. On 30 December
+the project was replayed here in full on its own toolchain, Lean 4.36.0: all 902 files build, the final
+theorems depend on `propext`, `Classical.choice` and `Quot.sound` only, and two independent kernels
+accept them
+([report](../../requests-for-astra/2026-12-30-reply/replay/REPLAY.md)). The same day Astra sent a port
+to Lean 4.37.1, the toolchain of this project, with an extension to sets with at most
+`n / (log 2n)^(9/20)` distances, and both replay in full as well
+([report](../../requests-for-astra/2026-12-30-reply-2/replay/REPLAY.md)). On 31 December the port and
+the extension were published in this repository, in [`../assertion-a/`](../assertion-a), by Alon's
+decision, and this project depends on the extension. `AssertionA.lean` makes the change of vocabulary,
+which is that of `ReplayA/Bridge.lean` of the first report, and `price_P1` is no longer a `sorry`.
 
 `theoremD`, `erdos_fishburn_strong_large_k` and `theoremC` are the final statements; they depend
 on the `sorry`s above and on nothing else. The numerical facts `0 < c_△ < c_□ < 1.066` are proved in
