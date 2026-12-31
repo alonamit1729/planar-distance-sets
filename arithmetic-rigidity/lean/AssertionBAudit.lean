@@ -240,6 +240,48 @@ standard_only exists_cleared_basis_projLong
 standard_only clearing_bound_le_exp
 standard_only exists_cleared_basis_projLong_explicit
 
+-- The fibers of the projection and estimate (22.9), Section 22.5
+-- (`AssertionB/ProjectionFibers.lean`).
+standard_only image_intBox_mul_subset
+standard_only card_image_intBox_mul_le
+standard_only mem_zeroFiber
+standard_only zero_mem_zeroFiber
+standard_only zeroFiber_subset_sub
+standard_only card_image_le_mul_card_zeroFiber
+standard_only card_image_mul_card_sub_le_image
+standard_only card_image_mul_card_sub_le
+standard_only card_image_intBox_pos
+standard_only card_zeroFiber_sub_le
+standard_only mem_sources
+standard_only card_sources_le
+standard_only pow_thirtyFive_le_exp
+standard_only card_sources_mul_le
+standard_only evInt_apply
+standard_only projInt_apply
+standard_only intVec_single
+standard_only projInt_eq_zero_of_evInt_eq_zero
+standard_only card_image_projInt_le
+standard_only card_image_projInt_le_exp
+standard_only card_image_projLong_add_le
+standard_only image_evInt_linearCombination
+standard_only mem_sourcesProj
+standard_only sourcesProj_subset_sources
+standard_only card_sourcesProj_mul_le
+standard_only card_sourcesProj_mul_le_of_two_witnesses
+
+-- The coordinate that carries the denominator, Section 22.5
+-- (`AssertionB/ClearedProjection.lean`).
+standard_only mk_eq_sum_wCls
+standard_only projLong_mk_eq_sum
+standard_only smul_projLong_mk_eq_sum
+standard_only clearedCoord_eq_of_projLong_eq_smul
+standard_only exists_clearedCoord_ne_zero
+standard_only clearedCoord_isIntegral
+standard_only norm_clearedCoord_le
+standard_only coordinate_bound_le_exp
+standard_only exists_integral_coordinate_of_two_witnesses
+standard_only exists_integral_coordinate_of_height
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -349,5 +391,29 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @mk_mem_longSpan_iff
 #check @exists_cleared_basis_projLong
 #check @exists_cleared_basis_projLong_explicit
+#check @card_image_intBox_mul_le
+#print zeroFiber
+#check @card_image_le_mul_card_zeroFiber
+#check @card_image_mul_card_sub_le
+#print sources
+#check @card_sources_le
+#check @card_sources_mul_le
+#print evInt
+#print projInt
+#check @projInt_eq_zero_of_evInt_eq_zero
+#check @card_image_projInt_le
+#check @card_image_projInt_le_exp
+#check @card_image_projLong_add_le
+#check @image_evInt_linearCombination
+#print sourcesProj
+#check @mem_sourcesProj
+#check @card_sourcesProj_mul_le
+#check @card_sourcesProj_mul_le_of_two_witnesses
+#print clearedCoord
+#check @smul_projLong_mk_eq_sum
+#check @clearedCoord_eq_of_projLong_eq_smul
+#check @exists_clearedCoord_ne_zero
+#check @exists_integral_coordinate_of_two_witnesses
+#check @exists_integral_coordinate_of_height
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
