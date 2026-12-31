@@ -429,6 +429,23 @@ standard_only three_mul_rpow_mul_exp_le
 standard_only sum_card_excComparisons_le_exp
 standard_only sum_card_excComparisons_le_rpow
 
+-- The relation (22.12) and its size, Section 22.6
+-- (`AssertionB/LabelRelation.lean`).
+standard_only motionSol_of_comparison
+standard_only mem_rel_relLabels
+standard_only card_filter_fst_relLabels_le
+standard_only card_filter_snd_relLabels_le
+standard_only excComparison_of_not_mem_rel
+standard_only card_le_sum_card_of_forall_exists
+standard_only le_rpow_of_pow_le
+standard_only outside_total_le
+standard_only card_monoPairs_outside_le
+standard_only card_sdiff_rel_le
+standard_only pairs_to_relation
+standard_only pairs_to_relation_explicit
+standard_only card_offsets_le_exp
+standard_only rel_relLabels_large
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -639,5 +656,23 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @three_mul_rpow_mul_exp_le
 #check @sum_card_excComparisons_le_exp
 #check @sum_card_excComparisons_le_rpow
+#check @motionSol_of_comparison
+#print RelLabel
+#print relLabels
+#check @mem_rel_relLabels
+#check @card_filter_fst_relLabels_le
+#check @card_filter_snd_relLabels_le
+#check @excComparison_of_not_mem_rel
+#print Listed
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @card_monoPairs_outside_le
+#check @card_sdiff_rel_le
+#check @pairs_to_relation
+#check @pairs_to_relation_explicit
+#check @card_offsets_le_exp
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @rel_relLabels_large
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions

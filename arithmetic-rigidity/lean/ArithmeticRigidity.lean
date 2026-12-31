@@ -11,6 +11,7 @@ import ArithmeticRigidity.AssertionB.ExceptionalPairs
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.HeightCount
 import ArithmeticRigidity.AssertionB.IntegralBasis
+import ArithmeticRigidity.AssertionB.LabelRelation
 import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LongIndices
