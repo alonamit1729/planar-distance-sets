@@ -36,6 +36,7 @@ import ArithmeticRigidity.AssertionB.MovingProduct
 import ArithmeticRigidity.AssertionB.NonzeroProjection
 import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairsToPoints
+import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums

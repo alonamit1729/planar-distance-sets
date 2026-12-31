@@ -48,8 +48,9 @@ the constant terms, and vanishing asked only in fibers with finitely many comple
 * `exists_rat_roots_bound`: the elementary root bound and the rational root theorem for the
   specialization at one integer.
 * `exists_small_solutions`: **the version without parameters**: the solutions in `k` of a system
-  whose embedded systems have finite fibers number at most `elimBound C (νd) B`, and one integer of
-  that size clears all of them to integers with conjugates of that size.
+  whose embedded systems have finite fibers number at most `elimCount C (νd) = exp(C(νd + 1)²)`,
+  and one integer of size `elimBound C (νd) B` clears all of them to integers with conjugates of
+  that size.
 -/
 import ArithmeticRigidity.AssertionB.IntegralBasis
 import Mathlib.Algebra.Polynomial.Bivariate
@@ -732,6 +733,22 @@ noncomputable def weilBound (d : ℕ) (G X : ℝ) : ℝ := (d : ℝ) ^ 2 * discr
 noncomputable def elimBound (C : ℝ) (N : ℕ) (B : ℝ) : ℝ :=
   Real.exp (Real.exp (C * (N + 1)) * (1 + Real.log B))
 
+/-- The count `exp(C (N + 1)²)` of the solutions in the version without parameters. -/
+noncomputable def elimCount (C : ℝ) (N : ℕ) : ℝ := Real.exp (C * ((N : ℝ) + 1) ^ 2)
+
+/-- The arithmetic of the count in `exists_small_solutions`. -/
+theorem elim_count_arith {c : ℝ} (hc : 0 ≤ c) (N : ℕ) :
+    Real.exp (c * (N + 1)) ^ N ≤ elimCount (2 * c + 4) N := by
+  rw [elimCount, ← Real.exp_natCast_mul, Real.exp_le_exp]
+  have hN : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+  have h1 : (N : ℝ) * (c * (N + 1)) ≤ c * ((N : ℝ) + 1) ^ 2 := by
+    have : (N : ℝ) * (c * (N + 1)) = c * (N * (N + 1)) := by ring
+    rw [this, sq]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (by linarith) (by linarith)) hc
+  have h2 : c * ((N : ℝ) + 1) ^ 2 ≤ (2 * c + 4) * ((N : ℝ) + 1) ^ 2 :=
+    mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+  linarith
+
 theorem one_le_weilBound {d : ℕ} (hd : 1 ≤ d) {G X : ℝ} (hG : 1 ≤ G) (hX : 1 ≤ X) :
     1 ≤ weilBound d G X := by
   unfold weilBound
@@ -838,8 +855,9 @@ end Const
 /-- **Systems without parameter (Sections 19.1, 19.4, 20)**: "There is also the version without
 parameters." From the elimination estimate over `ℚ`, the solutions in `k^ν` of a quadratic system
 over `k` whose embedded systems all have finite complex solution sets number at most
-`exp(exp(C(ν d + 1))(1 + log B))`, and one positive integer `D` of the same size makes all their
-coordinates integral with conjugates of the same size: `B = d² discrBound(d, G) G X G²`, where
+`exp(C(ν d + 1)²)` (the product of the degrees of the eliminants), and one positive integer `D` at
+most `exp(exp(C(ν d + 1))(1 + log B))` makes all their coordinates integral with conjugates of
+that size: `B = d² discrBound(d, G) G X G²`, where
 `ω` is a basis of integral elements with conjugates at most `G` and the coefficients times `D₀`
 are integral with conjugates at most `X`. -/
 theorem exists_small_solutions (hE : EliminationEstimate) (C₀ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧
@@ -856,7 +874,7 @@ theorem exists_small_solutions (hE : EliminationEstimate) (C₀ : ℝ) : ∃ C :
     (∀ σ : k →+* ℂ,
       {z : ν → ℂ | ∀ e, quadEvalσ σ qk lk (fun e => Polynomial.C (ck e)) 0 z e = 0}.Finite) →
     ∃ (S : Finset (ν → k)) (D : ℕ), 1 ≤ D ∧
-      (#S : ℝ) ≤ elimBound C (Fintype.card ν * Fintype.card J) (weilBound (Fintype.card J) G X) ∧
+      (#S : ℝ) ≤ elimCount C (Fintype.card ν * Fintype.card J) ∧
       (D : ℝ) ≤ elimBound C (Fintype.card ν * Fintype.card J) (weilBound (Fintype.card J) G X) ∧
       ∀ z : ν → k, (∀ e, quadEvalk qk lk (fun e => Polynomial.C (ck e)) 0 z e = 0) →
         z ∈ S ∧ ∀ i, IsIntegral ℤ ((D : k) * z i) ∧ ∀ σ : k →+* ℂ, ‖σ ((D : k) * z i)‖ ≤
@@ -956,13 +974,14 @@ theorem exists_small_solutions (hE : EliminationEstimate) (C₀ : ℝ) : ∃ C :
     calc (#S : ℝ) ≤ ∏ a, (#(R a) : ℝ) := by exact_mod_cast h1
       _ ≤ ∏ _a : ν × J, E := Finset.prod_le_prod₀ (fun a _ => by positivity) fun a _ => hRc a
       _ = E ^ N := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_prod]
-  obtain ⟨har1, har2, har3⟩ := small_solutions_arith hCp0 hh0 N
+  obtain ⟨-, har2, har3⟩ := small_solutions_arith hCp0 hh0 N
   have hJN : (Fintype.card J : ℝ) ≤ Real.exp N := by
     have h1 : Fintype.card J ≤ N := by rw [hN]; exact Nat.le_mul_of_pos_left _ hν
     have h2 := Real.add_one_le_exp (N : ℝ)
     have h3 : (Fintype.card J : ℝ) ≤ N := by exact_mod_cast h1
     linarith
-  refine ⟨S, D, hDpos, hScard.trans har1, hDM.trans har2, fun z hz => ⟨?_, fun i => ?_⟩⟩
+  refine ⟨S, D, hDpos, hScard.trans (elim_count_arith hCp0 N), hDM.trans har2,
+    fun z hz => ⟨?_, fun i => ?_⟩⟩
   · refine Finset.mem_image.2 ⟨fun a => ω.coord a.2 (z a.1),
       Fintype.mem_piFinset.2 fun a => (hR a z hz).1, ?_⟩
     funext i
