@@ -47,6 +47,8 @@
 \newunicodechar{∉}{\ensuremath{\notin}}
 \newunicodechar{∑}{\ensuremath{\sum}}
 \newunicodechar{∨}{\ensuremath{\vee}}
+\newunicodechar{Λ}{\ensuremath{\Lambda}}
+\newunicodechar{•}{\ensuremath{\bullet}}
 
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}[lemma]{Proposition}
@@ -175,7 +177,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Twenty-seven passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Twenty-eight passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -191,15 +193,15 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~27). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~28). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
-result of Sections 19 to~21.3. Neither has a formal proof yet. Three steps of the second one
+result of Sections 19 to~21.3. Neither has a formal proof yet. Four steps of the second one
 are proved: the bound of Section~20.3 for integral roots, with the exponent 11 in place of 24;
-estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau})$; and
-Sections 19.2 to~19.4 with Lemma~19.1, which rests on the elimination estimate (19.2) of
-Section~19.1, stated as a hypothesis.
+estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau})$;
+Sections 19.2 to~19.4 with Lemma~19.1; and Lemma~20.1 with Sections 20.1 and~20.2. The last 2
+rest on the elimination estimates (19.2) and (19.1) of Section~19.1, stated as hypotheses.
 \end{itemize}
 So a formal proof of Assertion~B still needs these 2 statements, the theorem of Sanders, and
 Sections 23 to~25. One more theorem lists what a machine-checked proof of the
@@ -207,7 +209,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 27
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 28
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -982,10 +984,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Twenty-seven passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Twenty-eight passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~27 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~28 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1032,6 +1034,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 25 & 20.3 & At most $C\,(1+D+\log2BH)^{11}\sqrt B$ integers $|t|\le B$ with an integral root & \lfile{IntegralRoots.lean}\\
 26 & 21.1 & Estimate (21.2) with $\exp(4L^\tau)$ contents, and at most $\exp(9L^\tau)$ scalars & \lfile{AffineContent.lean} \lfile{AffineScalars.lean}\\
 27 & 19.2 to 19.4 & The coefficient field, the quotients $E$, $F$ and the bilinear map $M$, the finite fibers, and Lemma~19.1 from the elimination estimate (19.2) & \lfile{CoefficientField.lean} \lfile{ShortModel.lean} \lfile{FiniteFibers.lean} \lfile{ZeroDivisors.lean}\\
+28 & 20 & Lemma~20.1 from the elimination estimate (19.1), with the rational specializations of Section~20.1 and the polynomial factors of Section~20.2 & \lfile{FactorBounds.lean} \lfile{Elimination.lean} \lfile{MovingProduct.lean} \lfile{PolynomialFactors.lean} \lfile{MovingFactors.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -3505,7 +3508,7 @@ a bounded algebraic subset of $\mathbb C^n$ is finite (\texttt{zeros\_finite\_of
 Noether normalization, lying over and the Nullstellensatz, which Mathlib has), and the rank-one
 tensors with a given nonzero image are bounded, because $\|M\|$ has a positive minimum on the
 rank-one tensors of norm~1 (\texttt{exists\_bound\_tensC}). The bound $e^{O(m^2)}$ for the size
-of a fiber is not proved here; the manuscript gets it from (19.1).
+of a fiber is not proved here; the manuscript gets it from (19.1), and so does item~28.
 \item \texttt{SmallSolutions}: the statement of (19.2), ``any nonempty complex solution set has a
 point over a number field of degree $\le e^{O(m^2)}$ over $k$, with a common log size bound
 $d^{O(1)}e^{O(m^2)}(1+h)$, $d=[k:\mathbb Q]$'', for $O((m+1)^4)$ equations of degree at most~4
@@ -3581,9 +3584,167 @@ which contradicts the independence of the basis. The degree $X^m$ replaces the
 $e^{O(m^2)}$ of the manuscript, which comes from the one field of (19.2); it enters the
 logarithm of the bound only additively.
 \end{itemize}
-What is left of Section~19 is the part that needs (19.1): the bound $e^{O(m^2)}$ for the fibers,
-and through it the size of the set $\mathcal C$ of Section~20 and the log sizes of its
-elements.
+The part of Section~19 that needs (19.1), the bound $e^{O(m^2)}$ for the fibers and through it
+the size of the set $\mathcal C$ of Section~20 and the log sizes of its elements, is in
+item~28.
+\item \begin{sloppypar}\emph{Section~20: Lemma~20.1, from the elimination estimate (19.1).}
+This is the second part of the way to the height assertion, in 5 files:
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/FactorBounds.lean}{FactorBounds.lean},
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Elimination.lean}{Elimination.lean},
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/MovingProduct.lean}{MovingProduct.lean},
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/PolynomialFactors.lean}{PolynomialFactors.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/MovingFactors.lean}{MovingFactors.lean}.
+Let $a,b\in E$ be such that $e,a$
+and $e,b$ are independent pairs. Lemma~20.1 sorts the factorizations $M(w,w')=Q(t)$ of the
+moving product $Q(T)=M(Te+a,Te+b)$ of (20.1), at all integers $|t|\le B$ but few: either one
+factor is proportional to an element of a finite set $\mathcal C$, which does not depend on $a$
+and $b$, or (20.3) holds. Here (19.1) is a statement, \texttt{EliminationEstimate}, and
+everything else is proved; (19.2) is not used. A vector has \emph{size} at most $U$ if one
+positive integer $D\le U$ makes all its coordinates algebraic integers whose conjugates are at
+most $U$ (log size $\log U$).
+\end{sloppypar}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{EliminationEstimate}: the statement of (19.1), for the systems that Section~20
+uses. Take at most $C_0(m+1)^4$ equations
+$\sum_{i,j}q_{eij}z_iz_j+\sum_il_{ei}z_i+c_e(T)=0$ in $m$ unknowns (\texttt{quadEval}), with
+integer coefficients of absolute value at most $e^h$ and polynomials $c_e$ of degree at most~4.
+Then each unknown $z_{i_0}$ has a nonzero $F(T,Y)\in\mathbb Z[T,Y]$ of degrees at most
+$e^{C(m+1)}$ and coefficients at most $\exp\big(e^{C(m+1)}(1+h)\big)$, with $F(t,z_{i_0})=0$ at
+every solution $z$ of every finite complex fiber:
+{\small
+\begin{verbatim}
+def EliminationEstimate : Prop :=
+  ∀ C₀ : ℝ, ∃ C : ℝ, ∀ (ν Λ : Type) [Fintype ν] [Fintype Λ]
+    (q : Λ → ν → ν → ℤ) (l : Λ → ν → ℤ) (c : Λ → ℤ[X]) (h : ℝ),
+    0 ≤ h →
+    (Fintype.card Λ : ℝ) ≤ C₀ * (Fintype.card ν + 1) ^ 4 →
+    (∀ e, (c e).natDegree ≤ 4) →
+    (∀ e i j, (|q e i j| : ℝ) ≤ Real.exp h) →
+    (∀ e i, (|l e i| : ℝ) ≤ Real.exp h) →
+    (∀ e n, (|(c e).coeff n| : ℝ) ≤ Real.exp h) →
+    ∀ i₀ : ν, ∃ F : ℤ[X][Y], F ≠ 0 ∧
+      (F.natDegree : ℝ) ≤ Real.exp (C * (Fintype.card ν + 1)) ∧
+      (∀ n, ((F.coeff n).natDegree : ℝ) ≤
+        Real.exp (C * (Fintype.card ν + 1))) ∧
+      (∀ n n', (|(F.coeff n).coeff n'| : ℝ) ≤
+        Real.exp (Real.exp (C * (Fintype.card ν + 1)) * (1 + h))) ∧
+      ∀ t : ℂ, {z : ν → ℂ | ∀ e, quadEval q l c t z e = 0}.Finite →
+        ∀ z : ν → ℂ, (∀ e, quadEval q l c t z e = 0) →
+          (F.map (mapRingHom (Int.castRingHom ℂ))).evalEval t (z i₀) = 0
+\end{verbatim}
+}
+\noindent It is weaker than (19.1): the coefficients are integers, as Section~20.1 applies
+(19.1) to the rational equations; the degree in the unknowns is at most~2, with the parameter
+only in the constant terms; and the vanishing is asked only in finite fibers, where every
+solution is isolated.
+\item \texttt{exists\_weil\_elimination}, \texttt{exists\_small\_solutions}: (19.1) over $k$,
+through the Weil restriction of Section~20.1. The coordinates of the unknowns in a rational
+basis $\omega$ of $k$ are the rational unknowns. Combined with the weights $\sigma(\omega_\gamma)$,
+the rational equations give the system through each embedding $\sigma$, and the embedding matrix
+is invertible (\texttt{eq\_zero\_of\_forall\_embedding}), so finite fibers of all embedded
+systems give finite fibers of the rational system. The integer coefficients are the coordinates
+of the cleared coefficients (``Cramer's rule in the embedding matrix''). In the version without
+parameter, \texttt{exists\_small\_solutions}, the solutions in $k$ number at most
+$\exp(C(N+1)^2)$, and they all have size at most $\exp\big(e^{C(N+1)}(1+\log W)\big)$ with one
+clearing integer, where $N=md$ is the number of rational unknowns and $W$ bounds the cleared
+rational coefficients. This is the count of Section~19.4 and the log size
+$e^{O((m')^2)}h$ of Section~20.
+\item \texttt{exists\_rational\_specializations}: Section~20.1 for one rational coordinate.
+Let $F(T,Y)$ have degree $l$ in $Y$, degrees at most $E_T$ in $T$, coefficients at most $H$
+and leading coefficient $A(T)$. Outside at most
+$E_T+lC\big(1+4((l+1)(E_T+1))^2+l\log H+\log2B\big)^{11}\sqrt B$ integers $|t|\le B$,
+$A(t)\ne0$ and every rational root of $F(t,Y)$ is $-p(t)/A(t)$ for one of at most $l$
+polynomials $p$. The 2 steps of the manuscript come in the other order, which needs no
+irreducibility over $\mathbb Q(T)$: the monic transform $A^{l-1}F(T,Y/A)$ is taken of $F$
+itself and then factored in $\mathbb Z[T][Y]$, and the factors of degree at least~2 in $Y$ have
+few integers $t$ with an integral root by item~25. The bounds for the factors come from the
+Kronecker substitution and the bound of Mignotte by the Mahler measure
+(\texttt{abs\_coeff\_le\_of\_dvd}).
+\item \texttt{exists\_moving\_specializations}: the conclusion of Section~20.1. Let $M$ be a
+bilinear map with no zero divisors through any embedding, and $Q(T)$ a vector of polynomials of
+degree at most~4 that vanishes at no complex $T$. Outside at most
+$\exp(C(N+1)^2)\,(1+\log W+\log2B)^{11}\sqrt B$ integers $|t|\le B$, every solution of (20.4)
+at $t$ is the value at $t$ of one of finitely many solutions of (20.4) over $k[T]$, written with
+a common denominator that does not vanish at $t$. The count has the form (20.2).
+\item \texttt{polynomial\_factors}: Section~20.2. ``Primitive'' is taken as ``root-free'' (no
+common complex zero). A polynomial solution gives $f$, $g$ with $M(f,g)=Q$ and
+$\deg f+\deg g=2$: one of them is constant and a factor of $M(e,e)$, or both are linear and
+(20.5) holds coefficientwise. The finiteness of the linear solutions is proved without the
+values $T=0,1,2$: the product of two linear vectors, as a bilinear map in their coefficients
+(\texttt{linProd}), has no zero divisors when $M$ has none, so its normalized fibers are finite.
+\item \texttt{exists\_moving\_factors}: \emph{Lemma~20.1} over $k$, for a symmetric bilinear map
+with no zero divisors. The set $\mathcal C$ consists of the factors of $M(e,e)$ normalized to~1
+at some coordinate of the basis of $E$, one chart for each coordinate, so it has at most
+$m\exp(C(N+1)^2)$ elements, each of size at most $\exp\big(e^{C(N+1)}(1+\log W)\big)$. The
+exceptional integers number at most $m$ times the count of
+\texttt{exists\_moving\_specializations}. Since $M$ is symmetric, first and second factors form
+the same set.
+\item \texttt{exists\_moving\_factors\_model}: \emph{Lemma~20.1} in the model of Section~19.3,
+where $M(x,y)$ is the class of $x\otimes y$ in $F$ and $e$ is the class of the entry~1 of the
+list:
+{\small
+\begin{verbatim}
+theorem exists_moving_factors_model (hE : EliminationEstimate) :
+    ∃ C : ℝ, 0 ≤ C ∧
+    ∀ {k : Type} [Field k] [NumberField k] {J : Type} [Fintype J]
+    [DecidableEq J] (ω : Basis J ℚ k), (∀ j, IsIntegral ℤ (ω j)) →
+    ∀ {G : ℝ}, 1 ≤ G → (∀ j (σ : k →+* ℂ), ‖σ (ω j)‖ ≤ G) →
+    ∀ {K : Type} [Field K] [Algebra k K] {ι : Type} [Fintype ι]
+    [DecidableEq ι] (α : ι → K) {h h' B₁ B₂ : ℝ}
+    (c₁ : QuotCoords (relLin k α h) B₁)
+    (c₂ : QuotCoords (relProd k α h) B₂) (i₁ : ι) (e : ι → k) (X : ℝ),
+    relProd k α h = relProd k α h' → 0 ≤ h → α i₁ = 1 →
+    e = c₁.π (Pi.single i₁ 1) → B₁ * B₂ ≤ X →
+    (∀ (σ : k →+* ℂ) (c c' : ι → ℂ), (∀ i ∉ c₁.S, c i = 0) →
+      (∀ i ∉ c₁.S, c' i = 0) →
+      (∀ u, ∑ i, ∑ j, c i * c' j * σ (c₂.π (Pi.single (i, j) 1) u) = 0) →
+      c = 0 ∨ c' = 0) →
+    2 * X * elimBound C (Fintype.card ι * Fintype.card J)
+      (mfW (Fintype.card J) (Fintype.card ι) G X) ^ 2 ≤ Real.exp h' →
+    ∃ 𝒞 : Finset (ι → k),
+      (#𝒞 : ℝ) ≤
+        Fintype.card ι * elimCount C (Fintype.card ι * Fintype.card J) ∧
+      (∀ x ∈ 𝒞, (∀ i ∉ c₁.S, x i = 0) ∧ (∃ j ∈ c₁.S, x j = 1) ∧
+        linEval α x ≠ 0 ∧
+        (∃ y : ι → k, c₂.π (tens x y) = c₂.π (tens e e)) ∧
+        VecSize x (elimBound C (Fintype.card ι * Fintype.card J)
+          (mfW (Fintype.card J) (Fintype.card ι) G X))) ∧
+      ∀ a b : ι → k,
+      (∀ i, IsIntegral ℤ (((c₁.D * c₂.D : ℕ) : k) * a i) ∧
+        ∀ σ : k →+* ℂ, ‖σ (((c₁.D * c₂.D : ℕ) : k) * a i)‖ ≤ X) →
+      (∀ i, IsIntegral ℤ (((c₁.D * c₂.D : ℕ) : k) * b i) ∧
+        ∀ σ : k →+* ℂ, ‖σ (((c₁.D * c₂.D : ℕ) : k) * b i)‖ ≤ X) →
+      (∀ i ∉ c₁.S, a i = 0) → (∀ i ∉ c₁.S, b i = 0) →
+      (∀ r : k, r • e + a ≠ 0) → (∀ r : k, r • e + b ≠ 0) →
+      ∀ B : ℕ, 1 ≤ B → ∃ Xc : Finset ℤ,
+        (#Xc : ℝ) ≤ Fintype.card ι * mpBound C
+          (Fintype.card ι * Fintype.card J)
+          (mfW (Fintype.card J) (Fintype.card ι) G X) B ∧
+        ∀ t : ℤ, |t| ≤ B → t ∉ Xc → ∀ w w' : ι → k,
+          (∀ i ∉ c₁.S, w i = 0) → (∀ i ∉ c₁.S, w' i = 0) →
+          c₂.π (tens w w') =
+            c₂.π (tens ((t : k) • e + a) ((t : k) • e + b)) →
+          (∃ x ∈ 𝒞, ∃ l : k, w = l • x) ∨
+          (∃ x ∈ 𝒞, ∃ l : k, w' = l • x) ∨
+          (∃ x ∈ 𝒞, ∃ l : k, l ≠ 0 ∧ ∃ v : ι → k,
+            (v = (t : k) • e + a ∨ v = (t : k) • e + b) ∧
+            linEval α w = l • (linEval α x * linEval α v) ∧
+            c₂.π (tens e w) = l • c₂.π (tens x v))
+\end{verbatim}
+}
+\noindent Here \texttt{c₂.π (tens x y)} is $M(x,y)$ and \texttt{linEval α} is the evaluation;
+$a$ and $b$ are cleared by the product of the clearing integers of $E$ and $F$, with conjugates
+at most $X$; the hypothesis on \texttt{c}, \texttt{c'} is the conclusion of Lemma~19.1
+(item~27); and the hypothesis $2XU^2\le e^{h'}$, with $U$ the size bound of the elements of
+$\mathcal C$, is the manuscript's ``$<Gh$''. The second identity of (20.3) is transferred
+without $\lambda$. For $w=\lambda(tC+C')$ with $C\in\mathcal C$, evaluation gives
+$\mathrm{ev}(C')=\mathrm{ev}(a)\,\mathrm{ev}(C)$ or the version with $b$. The relation
+$M(e,C')=M(C,a)$ has log size at most $\log(2XU^2)$, so by Section~19.3 it holds in $F$, and
+then $M(e,w)=\lambda\big(tM(e,C)+M(e,C')\big)=\lambda\big(tM(C,e)+M(C,a)\big)=\lambda M(C,te+a)$.
+So neither $\lambda$ nor $w$ needs a bound, and $w$, $w'$ need only lie in $E$. The manuscript
+bounds the log size of $\lambda$ through the bound on $w$ instead.
+\end{itemize}
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -3595,10 +3756,10 @@ proposition are not proved where Section~25 applies it. They come from 2 sides.
 \item \emph{Sections 9 to~21} produce the progression of (22.1) with the property of
 Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders and 2 statements:
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
-Sections 19 to~21.3 prove. Of the way to the second statement Sections 19.2 to~19.4, 20.3
-and~21.1 are done (items 25 to~27), with Lemma~19.1 derived from the elimination estimate (19.2).
-What is left of it is the elimination estimates (19.1) and (19.2) themselves, the count of the
-fibers in Section~19.4, Lemma~20.1, and Sections 21.2 and~21.3. Of the way to the first
+Sections 19 to~21.3 prove. Of the way to the second statement Sections 19.2 to~19.4, 20
+and~21.1 are done (items 25 to~28), with Lemma~19.1 derived from the elimination estimate (19.2)
+and Lemma~20.1 from (19.1). What is left of it is these 2 estimates themselves and Sections 21.2
+and~21.3. Of the way to the first
 statement only the count of units of Section~18.2 is formalized (item~13).
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
@@ -3657,8 +3818,9 @@ of work. Three blocks can be formalized independently of the rest: Section~14 (f
 fields, one quoted theorem) and Sections 19 and~20 (algebra) use no earlier section, and
 Section~23 (number fields, 2 quoted statements) borrows only a count of units from
 Section~18.2, which is part of item~13, and the covolume of an ideal from Section~22.7. Of the
-second block Section~20.3 is done (item~25), and Sections 19.2 to~19.4 with Lemma~19.1, on the
-elimination estimate (19.2) (item~27). The count that decides the proportion was done first
+second block everything is done but the 2 elimination estimates of Section~19.1, which are
+stated as hypotheses: Section~20.3 (item~25), Sections 19.2 to~19.4 with Lemma~19.1 (item~27),
+and Lemma~20.1 (item~28). The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
@@ -3669,10 +3831,10 @@ to~25, which produce the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 27 passages of
+assistant. So far a proof assistant has checked the 28 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
-to~19.4 (with Lemma~19.1 from (19.2)), 20.3, 21.1, 21.4 and~21.5, and the estimates (2.10)
-and (5.3). Three readings by sessions of Claude agree, and a fourth of the
+to~19.4 and~20 (with Lemma~19.1 from (19.2) and Lemma~20.1 from (19.1)), 21.1, 21.4 and~21.5,
+and the estimates (2.10) and (5.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would

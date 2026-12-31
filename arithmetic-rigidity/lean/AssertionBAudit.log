@@ -639,6 +639,134 @@ PASS ArithmeticRigidity.AssertionB.false_of_algebraic_relation [propext, Classic
 PASS ArithmeticRigidity.AssertionB.eval₂_monomial_pair [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.totalDegree_monomial_pair_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.no_zero_divisors [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.kron_eq_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.kron_coeff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.kron_coeff_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_kron_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.kron_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_coeff_map_int [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mahlerMeasure_map_int_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_coeff_le_of_dvd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.factor_bounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mahlerMeasure_pow' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mahlerMeasure_le_of_bounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_coeff_mul_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.integralNormalization_bounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_self_eq_one_of_isUnit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_monic_factors [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_pow_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.self_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_factor_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_rational_specializations [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eq_zero_of_forall_embedding [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_intCoord [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.weilC_eval₂ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_quadEval_weil [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.weilC_coeff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_weilC_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.quadEvalσ_map [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.weilVec_coord [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.quadEval_weil_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.quadEvalσ_weil_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.weilVec_injective [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finite_weil_fibre [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intCoord_spec [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.aeval_eq_zero_of_evalEval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_weil_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_weil_elimination [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_nat_eval_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_rat_root_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_int_mul_rat_root [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.abs_eval_nat_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_rat_roots_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.elim_count_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_weilBound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_weilBound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.small_solutions_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.quadEvalσ_C [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.quadEvalk_C [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_small_solutions [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_eq_sum_subtype [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.extZero_of_not_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.extZero_val [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bil_extZero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finite_supported_fiber [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_mpQ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_mpQ_inr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_mpL [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.quadEvalσ_mp_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.quadEvalk_mp_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finite_mp_fibre [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.candVec_eval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.candDen_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.candDen_eval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_candDen_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_candVec_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.candRes_eval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_candRes_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_intRoots [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_intRoots_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mp_coord_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mp_total_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mp_card_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mpL_cases [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_moving_specializations [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.polyM_eval₂ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.polyM_eval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.polyM_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rootFree_of_gcd_eq_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isUnit_gcd_of_rootFree [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_primitive [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rootFree_polyM [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_const_of_rootFree [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.map_bilk [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bilk_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natDegree_le_vdeg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vtop_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vtop_supp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.polyM_coeff_vdeg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.polyM_coeff_gt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vdeg_linVec_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linVec_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.polyM_linVec_coeff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.polynomial_factors [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bilk_smul_left [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bilk_smul_right [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linVec_eval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.polyM_linVec_eval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linVec_eval₂ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linVec_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rootFree_Q [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linProd_map [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linProd_cases [propext, Classical.choice]
+PASS ArithmeticRigidity.AssertionB.bilk_linProd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bil_zero_left [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bil_zero_right [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linProd_noZD [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mpC0_C [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.fibre_card_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_fibre_set [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bilk_comm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bilk_zero_left [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bilk_zero_right [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bilk_inv_smul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linVec_eq_zero_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eval_eq_vtop [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_normalize [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.factor_cases [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mf_count_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mf_bound_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mf_mp_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bilk_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_moving_factors [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_tens_eq_bilk [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linEval_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prodEval_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_single_symm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eval_cases [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transfer_cross [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.model_third [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_moving_factors_model [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -4924,6 +5052,381 @@ no_zero_divisors : SmallSolutions →
                 (∀ i ∉ c₁.S, c i = 0) →
                   (∀ i ∉ c₁.S, c' i = 0) →
                     (∀ (u : ι × ι), ∑ i, ∑ j, c i * c' j * σ (c₂.π (Pi.single (i, j) 1) u) = 0) → c = 0 ∨ c' = 0
+def ArithmeticRigidity.AssertionB.EliminationEstimate : Prop :=
+∀ (C₀ : ℝ),
+  ∃ C,
+    ∀ (ν Λ : Type) [inst : Fintype ν] [inst_1 : Fintype Λ] (q : Λ → ν → ν → ℤ) (l : Λ → ν → ℤ) (c : Λ → Polynomial ℤ)
+      (h : ℝ),
+      0 ≤ h →
+        ↑(Fintype.card Λ) ≤ C₀ * (↑(Fintype.card ν) + 1) ^ 4 →
+          (∀ (e : Λ), (c e).natDegree ≤ 4) →
+            (∀ (e : Λ) (i j : ν), |↑(q e i j)| ≤ Real.exp h) →
+              (∀ (e : Λ) (i : ν), |↑(l e i)| ≤ Real.exp h) →
+                (∀ (e : Λ) (n : ℕ), |↑((c e).coeff n)| ≤ Real.exp h) →
+                  ∀ (i₀ : ν),
+                    ∃ F,
+                      F ≠ 0 ∧
+                        ↑F.natDegree ≤ Real.exp (C * (↑(Fintype.card ν) + 1)) ∧
+                          (∀ (n : ℕ), ↑(F.coeff n).natDegree ≤ Real.exp (C * (↑(Fintype.card ν) + 1))) ∧
+                            (∀ (n n' : ℕ),
+                                |↑((F.coeff n).coeff n')| ≤
+                                  Real.exp (Real.exp (C * (↑(Fintype.card ν) + 1)) * (1 + h))) ∧
+                              ∀ (t : ℂ),
+                                {z | ∀ (e : Λ), quadEval q l c t z e = 0}.Finite →
+                                  ∀ (z : ν → ℂ),
+                                    (∀ (e : Λ), quadEval q l c t z e = 0) →
+                                      Polynomial.evalEval t (z i₀)
+                                          (Polynomial.map (Polynomial.mapRingHom (Int.castRingHom ℂ)) F) =
+                                        0
+exists_rational_specializations : ∃ C,
+  0 ≤ C ∧
+    ∀ (F : Polynomial (Polynomial ℤ)) (l E B : ℕ) (H : ℝ),
+      F ≠ 0 →
+        F.natDegree ≤ l →
+          (∀ (j : ℕ), (F.coeff j).natDegree ≤ E) →
+            (∀ (j i : ℕ), |↑((F.coeff j).coeff i)| ≤ H) →
+              1 ≤ H →
+                1 ≤ B →
+                  ∃ Xc R,
+                    ↑Xc.card ≤
+                        ↑E +
+                          ↑l *
+                            (C * (1 + 4 * ((↑l + 1) * (↑E + 1)) ^ 2 + ↑l * Real.log H + Real.log (2 * ↑B)) ^ 11 * √↑B) ∧
+                      R.card ≤ l ∧
+                        (∀ p ∈ R, p.natDegree ≤ l * E) ∧
+                          ∀ (t : ℤ),
+                            |t| ≤ ↑B →
+                              t ∉ Xc →
+                                Polynomial.eval t F.leadingCoeff ≠ 0 ∧
+                                  ∀ (y : ℚ),
+                                    (Polynomial.aeval y) (Polynomial.map (Polynomial.evalRingHom t) F) = 0 →
+                                      ∃ p ∈ R, y = -↑(Polynomial.eval t p) / ↑(Polynomial.eval t F.leadingCoeff)
+exists_weil_elimination : EliminationEstimate →
+  ∀ (C₀ : ℝ),
+    ∃ C,
+      ∀ {k : Type} [inst : Field k] [inst_1 : NumberField k] {J : Type} [inst_2 : Fintype J] [DecidableEq J]
+        (ω : Module.Basis J ℚ k),
+        (∀ (j : J), IsIntegral ℤ (ω j)) →
+          ∀ {G : ℝ},
+            1 ≤ G →
+              (∀ (j : J) (σ : k →+* ℂ), ‖σ (ω j)‖ ≤ G) →
+                ∀ {ν Λ : Type} [inst_4 : Fintype ν] [inst_5 : Fintype Λ] [Nonempty ν] (qk : Λ → ν → ν → k)
+                  (lk : Λ → ν → k) (ck : Λ → Polynomial k) (D₀ : ℤ) (X : ℝ),
+                  D₀ ≠ 0 →
+                    1 ≤ X →
+                      ↑(Fintype.card Λ) ≤ C₀ * (↑(Fintype.card ν) + 1) ^ 4 →
+                        (∀ (e : Λ), (ck e).natDegree ≤ 4) →
+                          (∀ (e : Λ) (i j : ν),
+                              IsIntegral ℤ (↑D₀ * qk e i j) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * qk e i j)‖ ≤ X) →
+                            (∀ (e : Λ) (i : ν), IsIntegral ℤ (↑D₀ * lk e i) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * lk e i)‖ ≤ X) →
+                              (∀ (e : Λ) (n : ℕ),
+                                  IsIntegral ℤ (↑D₀ * (ck e).coeff n) ∧
+                                    ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * (ck e).coeff n)‖ ≤ X) →
+                                ∀ (i : ν) (β : J),
+                                  ∃ F,
+                                    F ≠ 0 ∧
+                                      ↑F.natDegree ≤ Real.exp (C * (↑(Fintype.card ν) * ↑(Fintype.card J) + 1)) ∧
+                                        (∀ (n : ℕ),
+                                            ↑(F.coeff n).natDegree ≤
+                                              Real.exp (C * (↑(Fintype.card ν) * ↑(Fintype.card J) + 1))) ∧
+                                          (∀ (n n' : ℕ),
+                                              |↑((F.coeff n).coeff n')| ≤
+                                                Real.exp
+                                                  (Real.exp (C * (↑(Fintype.card ν) * ↑(Fintype.card J) + 1)) *
+                                                    (1 +
+                                                      Real.log
+                                                        (↑(Fintype.card J) ^ 2 * discrBound (Fintype.card J) G * G *
+                                                          (X * G ^ 2))))) ∧
+                                            ∀ (t : ℤ),
+                                              (∀ (σ : k →+* ℂ),
+                                                  {z | ∀ (e : Λ), quadEvalσ σ qk lk ck (↑t) z e = 0}.Finite) →
+                                                ∀ (z : ν → k),
+                                                  (∀ (e : Λ), quadEvalk qk lk ck (↑t) z e = 0) →
+                                                    (Polynomial.aeval ((ω.coord β) (z i)))
+                                                        (Polynomial.map (Polynomial.evalRingHom t) F) =
+                                                      0
+exists_small_solutions : EliminationEstimate →
+  ∀ (C₀ : ℝ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ {k : Type} [inst : Field k] [inst_1 : NumberField k] {J : Type} [inst_2 : Fintype J] [DecidableEq J]
+          (ω : Module.Basis J ℚ k),
+          (∀ (j : J), IsIntegral ℤ (ω j)) →
+            ∀ {G : ℝ},
+              1 ≤ G →
+                (∀ (j : J) (σ : k →+* ℂ), ‖σ (ω j)‖ ≤ G) →
+                  ∀ {ν Λ : Type} [inst_4 : Fintype ν] [inst_5 : Fintype Λ] [Nonempty ν] [DecidableEq ν]
+                    (qk : Λ → ν → ν → k) (lk : Λ → ν → k) (ck : Λ → k) (D₀ : ℤ) (X : ℝ),
+                    D₀ ≠ 0 →
+                      1 ≤ X →
+                        ↑(Fintype.card Λ) ≤ C₀ * (↑(Fintype.card ν) + 1) ^ 4 →
+                          (∀ (e : Λ) (i j : ν),
+                              IsIntegral ℤ (↑D₀ * qk e i j) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * qk e i j)‖ ≤ X) →
+                            (∀ (e : Λ) (i : ν), IsIntegral ℤ (↑D₀ * lk e i) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * lk e i)‖ ≤ X) →
+                              (∀ (e : Λ), IsIntegral ℤ (↑D₀ * ck e) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * ck e)‖ ≤ X) →
+                                (∀ (σ : k →+* ℂ),
+                                    {z |
+                                        ∀ (e : Λ), quadEvalσ σ qk lk (fun e => Polynomial.C (ck e)) 0 z e = 0}.Finite) →
+                                  ∃ S D,
+                                    1 ≤ D ∧
+                                      ↑S.card ≤ elimCount C (Fintype.card ν * Fintype.card J) ∧
+                                        ↑D ≤
+                                            elimBound C (Fintype.card ν * Fintype.card J)
+                                              (weilBound (Fintype.card J) G X) ∧
+                                          ∀ (z : ν → k),
+                                            (∀ (e : Λ), quadEvalk qk lk (fun e => Polynomial.C (ck e)) 0 z e = 0) →
+                                              z ∈ S ∧
+                                                ∀ (i : ν),
+                                                  IsIntegral ℤ (↑D * z i) ∧
+                                                    ∀ (σ : k →+* ℂ),
+                                                      ‖σ (↑D * z i)‖ ≤
+                                                        elimBound C (Fintype.card ν * Fintype.card J)
+                                                          (weilBound (Fintype.card J) G X)
+exists_moving_specializations : EliminationEstimate →
+  ∃ C,
+    0 ≤ C ∧
+      ∀ {k : Type} [inst : Field k] [inst_1 : NumberField k] {J : Type} [inst_2 : Fintype J] [DecidableEq J]
+        (ω : Module.Basis J ℚ k),
+        (∀ (j : J), IsIntegral ℤ (ω j)) →
+          ∀ {G : ℝ},
+            1 ≤ G →
+              (∀ (j : J) (σ : k →+* ℂ), ‖σ (ω j)‖ ≤ G) →
+                ∀ {ι κ : Type} [inst_4 : Fintype ι] [DecidableEq ι] [inst_6 : Fintype κ] (μ : ι → ι → κ → k)
+                  (Q : κ → Polynomial k) (S : Finset ι) (j₀ : ι) (D₀ : ℤ) (X : ℝ),
+                  j₀ ∈ S →
+                    D₀ ≠ 0 →
+                      |↑D₀| ≤ X →
+                        ↑(Fintype.card κ) ≤ (↑(Fintype.card ι) + 1) ^ 2 →
+                          (∀ (u : κ), (Q u).natDegree ≤ 4) →
+                            (∀ (i j : ι) (u : κ),
+                                IsIntegral ℤ (↑D₀ * μ i j u) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * μ i j u)‖ ≤ X) →
+                              (∀ (u : κ) (n : ℕ),
+                                  IsIntegral ℤ (↑D₀ * (Q u).coeff n) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * (Q u).coeff n)‖ ≤ X) →
+                                (∀ (σ : k →+* ℂ) (c d : ι → ℂ),
+                                    (∀ i ∉ S, c i = 0) →
+                                      (∀ i ∉ S, d i = 0) → bil (fun i j u => σ (μ i j u)) c d = 0 → c = 0 ∨ d = 0) →
+                                  (∀ (σ : k →+* ℂ) (t : ℂ), (fun u => Polynomial.eval₂ σ t (Q u)) ≠ 0) →
+                                    ∀ (B : ℕ),
+                                      1 ≤ B →
+                                        ∃ Xc T,
+                                          ↑Xc.card ≤
+                                              mpBound C (Fintype.card ι * Fintype.card J)
+                                                (weilBound (Fintype.card J) G X) ↑B ∧
+                                            (∀ p ∈ T,
+                                                p.2.2.1 ≠ 0 ∧
+                                                  p.2.2.2 ≠ 0 ∧
+                                                    (∀ i ∉ S, p.1 i = 0) ∧
+                                                      (∀ i ∉ S, p.2.1 i = 0) ∧
+                                                        p.1 j₀ = p.2.2.1 ∧
+                                                          ∀ (u : κ),
+                                                            ∑ i, ∑ j, Polynomial.C (μ i j u) * (p.1 i * p.2.1 j) =
+                                                              p.2.2.1 * p.2.2.2 * Q u) ∧
+                                              ∀ (t : ℤ),
+                                                |t| ≤ ↑B →
+                                                  t ∉ Xc →
+                                                    ∀ (c d : ι → k),
+                                                      (∀ i ∉ S, c i = 0) →
+                                                        (∀ i ∉ S, d i = 0) →
+                                                          c j₀ = 1 →
+                                                            (∀ (u : κ),
+                                                                ∑ i, ∑ j, μ i j u * (c i * d j) =
+                                                                  Polynomial.eval (↑t) (Q u)) →
+                                                              ∃ p ∈ T,
+                                                                Polynomial.eval (↑t) p.2.2.1 ≠ 0 ∧
+                                                                  Polynomial.eval (↑t) p.2.2.2 ≠ 0 ∧
+                                                                    (∀ (i : ι),
+                                                                        Polynomial.eval (↑t) p.2.2.1 * c i =
+                                                                          Polynomial.eval (↑t) (p.1 i)) ∧
+                                                                      ∀ (i : ι),
+                                                                        Polynomial.eval (↑t) p.2.2.2 * d i =
+                                                                          Polynomial.eval (↑t) (p.2.1 i)
+@polynomial_factors : ∀ {k : Type u_1} [inst : Field k] [DecidableEq k] {ι : Type u_2} {κ : Type u_3}
+  [inst_2 : Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (μ : ι → ι → κ → k) (S : Finset ι) (σ : k →+* ℂ),
+  (∀ (c d : ι → ℂ), (∀ i ∉ S, c i = 0) → (∀ i ∉ S, d i = 0) → bil (fun i j u => σ (μ i j u)) c d = 0 → c = 0 ∨ d = 0) →
+    ∀ {e a b : ι → k},
+      (∀ i ∉ S, e i = 0) →
+        e ≠ 0 →
+          RootFree σ (polyM μ (linVec e a) (linVec e b)) →
+            ∀ {cv dv : ι → Polynomial k} {Dc Dd : Polynomial k},
+              cv ≠ 0 →
+                dv ≠ 0 →
+                  (∀ i ∉ S, cv i = 0) →
+                    (∀ i ∉ S, dv i = 0) →
+                      (∀ (u : κ), polyM μ cv dv u = Dc * Dd * polyM μ (linVec e a) (linVec e b) u) →
+                        ∃ P R f g,
+                          P ≠ 0 ∧
+                            R ≠ 0 ∧
+                              (∀ (i : ι), cv i = P * f i) ∧
+                                (∀ (i : ι), dv i = R * g i) ∧
+                                  RootFree σ f ∧
+                                    RootFree σ g ∧
+                                      (∀ i ∉ S, f i = 0) ∧
+                                        (∀ i ∉ S, g i = 0) ∧
+                                          (∀ (u : κ), polyM μ f g u = polyM μ (linVec e a) (linVec e b) u) ∧
+                                            (vdeg f = 0 ∧ bilk μ (vtop f) (vtop g) = bilk μ e e ∨
+                                              vdeg g = 0 ∧ bilk μ (vtop f) (vtop g) = bilk μ e e ∨
+                                                ∃ C₁ C₀ D₁ D₀,
+                                                  f = linVec C₁ C₀ ∧
+                                                    g = linVec D₁ D₀ ∧
+                                                      C₁ ≠ 0 ∧
+                                                        bilk μ C₁ D₁ = bilk μ e e ∧
+                                                          bilk μ C₁ D₀ + bilk μ C₀ D₁ = bilk μ e b + bilk μ a e ∧
+                                                            bilk μ C₀ D₀ = bilk μ a b)
+exists_moving_factors : EliminationEstimate →
+  ∃ C,
+    0 ≤ C ∧
+      ∀ {k : Type} [inst : Field k] [inst_1 : NumberField k] {J : Type} [inst_2 : Fintype J] [DecidableEq J]
+        (ω : Module.Basis J ℚ k),
+        (∀ (j : J), IsIntegral ℤ (ω j)) →
+          ∀ {G : ℝ},
+            1 ≤ G →
+              (∀ (j : J) (σ : k →+* ℂ), ‖σ (ω j)‖ ≤ G) →
+                ∀ {ι κ : Type} [inst_4 : Fintype ι] [DecidableEq ι] [inst_6 : Fintype κ] [DecidableEq κ]
+                  (μ : ι → ι → κ → k) (S : Finset ι) (e : ι → k) (D₀ : ℤ) (X : ℝ),
+                  D₀ ≠ 0 →
+                    |↑D₀| ≤ X →
+                      ↑(Fintype.card κ) ≤ (↑(Fintype.card ι) + 1) ^ 2 →
+                        (∀ (i j : ι) (u : κ), μ i j u = μ j i u) →
+                          (∀ (i j : ι) (u : κ),
+                              IsIntegral ℤ (↑D₀ * μ i j u) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * μ i j u)‖ ≤ X) →
+                            (∀ (i : ι), IsIntegral ℤ (↑D₀ * e i) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * e i)‖ ≤ X) →
+                              (∀ i ∉ S, e i = 0) →
+                                e ≠ 0 →
+                                  (∀ (σ : k →+* ℂ) (c d : ι → ℂ),
+                                      (∀ i ∉ S, c i = 0) →
+                                        (∀ i ∉ S, d i = 0) → bil (fun i j u => σ (μ i j u)) c d = 0 → c = 0 ∨ d = 0) →
+                                    ∃ 𝒞,
+                                      ↑𝒞.card ≤ ↑(Fintype.card ι) * elimCount C (Fintype.card ι * Fintype.card J) ∧
+                                        (∀ x ∈ 𝒞,
+                                            (∃ j ∈ S, x j = 1) ∧
+                                              (∀ i ∉ S, x i = 0) ∧
+                                                (∃ y, bilk μ x y = bilk μ e e) ∧
+                                                  VecSize x
+                                                    (elimBound C (Fintype.card ι * Fintype.card J)
+                                                      (mfW (Fintype.card J) (Fintype.card ι) G X))) ∧
+                                          ∀ (a b : ι → k),
+                                            (∀ (i : ι),
+                                                IsIntegral ℤ (↑D₀ * a i) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * a i)‖ ≤ X) →
+                                              (∀ (i : ι),
+                                                  IsIntegral ℤ (↑D₀ * b i) ∧ ∀ (σ : k →+* ℂ), ‖σ (↑D₀ * b i)‖ ≤ X) →
+                                                (∀ i ∉ S, a i = 0) →
+                                                  (∀ i ∉ S, b i = 0) →
+                                                    (∀ (r : k), r • e + a ≠ 0) →
+                                                      (∀ (r : k), r • e + b ≠ 0) →
+                                                        ∀ (B : ℕ),
+                                                          1 ≤ B →
+                                                            ∃ Xc,
+                                                              ↑Xc.card ≤
+                                                                  ↑(Fintype.card ι) *
+                                                                    mpBound C (Fintype.card ι * Fintype.card J)
+                                                                      (mfW (Fintype.card J) (Fintype.card ι) G X) ↑B ∧
+                                                                ∀ (t : ℤ),
+                                                                  |t| ≤ ↑B →
+                                                                    t ∉ Xc →
+                                                                      ∀ (w w' : ι → k),
+                                                                        (∀ i ∉ S, w i = 0) →
+                                                                          (∀ i ∉ S, w' i = 0) →
+                                                                            bilk μ w w' =
+                                                                                bilk μ (↑t • e + a) (↑t • e + b) →
+                                                                              (∃ x ∈ 𝒞, ∃ l, w = l • x) ∨
+                                                                                (∃ x ∈ 𝒞, ∃ l, w' = l • x) ∨
+                                                                                  ∃ C₁ ∈ 𝒞,
+                                                                                    ∃ C₀ D₁ D₀ l,
+                                                                                      l ≠ 0 ∧
+                                                                                        w = l • (↑t • C₁ + C₀) ∧
+                                                                                          bilk μ C₁ D₁ = bilk μ e e ∧
+                                                                                            bilk μ C₁ D₀ +
+                                                                                                  bilk μ C₀ D₁ =
+                                                                                                bilk μ e b +
+                                                                                                  bilk μ a e ∧
+                                                                                              bilk μ C₀ D₀ =
+                                                                                                  bilk μ a b ∧
+                                                                                                (∀ i ∉ S, C₀ i = 0) ∧
+                                                                                                  VecSize C₀
+                                                                                                    (elimBound C
+                                                                                                      (Fintype.card ι *
+                                                                                                        Fintype.card J)
+                                                                                                      (mfW
+                                                                                                        (Fintype.card J)
+                                                                                                        (Fintype.card ι)
+                                                                                                        G X))
+exists_moving_factors_model : EliminationEstimate →
+  ∃ C,
+    0 ≤ C ∧
+      ∀ {k : Type} [inst : Field k] [inst_1 : NumberField k] {J : Type} [inst_2 : Fintype J] [DecidableEq J]
+        (ω : Module.Basis J ℚ k),
+        (∀ (j : J), IsIntegral ℤ (ω j)) →
+          ∀ {G : ℝ},
+            1 ≤ G →
+              (∀ (j : J) (σ : k →+* ℂ), ‖σ (ω j)‖ ≤ G) →
+                ∀ {K : Type} [inst_4 : Field K] [inst_5 : Algebra k K] {ι : Type} [inst_6 : Fintype ι]
+                  [inst_7 : DecidableEq ι] (α : ι → K) {h h' B₁ B₂ : ℝ} (c₁ : QuotCoords (relLin k α h) B₁)
+                  (c₂ : QuotCoords (relProd k α h) B₂) (i₁ : ι) (e : ι → k) (X : ℝ),
+                  relProd k α h = relProd k α h' →
+                    0 ≤ h →
+                      α i₁ = 1 →
+                        e = c₁.π (Pi.single i₁ 1) →
+                          B₁ * B₂ ≤ X →
+                            (∀ (σ : k →+* ℂ) (c c' : ι → ℂ),
+                                (∀ i ∉ c₁.S, c i = 0) →
+                                  (∀ i ∉ c₁.S, c' i = 0) →
+                                    (∀ (u : ι × ι), ∑ i, ∑ j, c i * c' j * σ (c₂.π (Pi.single (i, j) 1) u) = 0) →
+                                      c = 0 ∨ c' = 0) →
+                              2 * X *
+                                    elimBound C (Fintype.card ι * Fintype.card J)
+                                        (mfW (Fintype.card J) (Fintype.card ι) G X) ^
+                                      2 ≤
+                                  Real.exp h' →
+                                ∃ 𝒞,
+                                  ↑𝒞.card ≤ ↑(Fintype.card ι) * elimCount C (Fintype.card ι * Fintype.card J) ∧
+                                    (∀ x ∈ 𝒞,
+                                        (∀ i ∉ c₁.S, x i = 0) ∧
+                                          (∃ j ∈ c₁.S, x j = 1) ∧
+                                            (linEval α) x ≠ 0 ∧
+                                              (∃ y, c₂.π (tens x y) = c₂.π (tens e e)) ∧
+                                                VecSize x
+                                                  (elimBound C (Fintype.card ι * Fintype.card J)
+                                                    (mfW (Fintype.card J) (Fintype.card ι) G X))) ∧
+                                      ∀ (a b : ι → k),
+                                        (∀ (i : ι),
+                                            IsIntegral ℤ (↑(c₁.D * c₂.D) * a i) ∧
+                                              ∀ (σ : k →+* ℂ), ‖σ (↑(c₁.D * c₂.D) * a i)‖ ≤ X) →
+                                          (∀ (i : ι),
+                                              IsIntegral ℤ (↑(c₁.D * c₂.D) * b i) ∧
+                                                ∀ (σ : k →+* ℂ), ‖σ (↑(c₁.D * c₂.D) * b i)‖ ≤ X) →
+                                            (∀ i ∉ c₁.S, a i = 0) →
+                                              (∀ i ∉ c₁.S, b i = 0) →
+                                                (∀ (r : k), r • e + a ≠ 0) →
+                                                  (∀ (r : k), r • e + b ≠ 0) →
+                                                    ∀ (B : ℕ),
+                                                      1 ≤ B →
+                                                        ∃ Xc,
+                                                          ↑Xc.card ≤
+                                                              ↑(Fintype.card ι) *
+                                                                mpBound C (Fintype.card ι * Fintype.card J)
+                                                                  (mfW (Fintype.card J) (Fintype.card ι) G X) ↑B ∧
+                                                            ∀ (t : ℤ),
+                                                              |t| ≤ ↑B →
+                                                                t ∉ Xc →
+                                                                  ∀ (w w' : ι → k),
+                                                                    (∀ i ∉ c₁.S, w i = 0) →
+                                                                      (∀ i ∉ c₁.S, w' i = 0) →
+                                                                        c₂.π (tens w w') =
+                                                                            c₂.π (tens (↑t • e + a) (↑t • e + b)) →
+                                                                          (∃ x ∈ 𝒞, ∃ l, w = l • x) ∨
+                                                                            (∃ x ∈ 𝒞, ∃ l, w' = l • x) ∨
+                                                                              ∃ x ∈ 𝒞,
+                                                                                ∃ l,
+                                                                                  l ≠ 0 ∧
+                                                                                    ∃ v,
+                                                                                      (v = ↑t • e + a ∨
+                                                                                          v = ↑t • e + b) ∧
+                                                                                        (linEval α) w =
+                                                                                            l •
+                                                                                              ((linEval α) x *
+                                                                                                (linEval α) v) ∧
+                                                                                          c₂.π (tens e w) =
+                                                                                            l • c₂.π (tens x v)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

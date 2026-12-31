@@ -14,8 +14,10 @@ import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.DenominatorSum
 import ArithmeticRigidity.AssertionB.DoublingProgression
+import ArithmeticRigidity.AssertionB.Elimination
 import ArithmeticRigidity.AssertionB.Evaluations
 import ArithmeticRigidity.AssertionB.ExceptionalPairs
+import ArithmeticRigidity.AssertionB.FactorBounds
 import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.GuthKatzBound
@@ -30,9 +32,12 @@ import ArithmeticRigidity.AssertionB.LatticePoints
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.ModuleOverE
+import ArithmeticRigidity.AssertionB.MovingFactors
+import ArithmeticRigidity.AssertionB.MovingProduct
 import ArithmeticRigidity.AssertionB.NonzeroProjection
 import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairsToPoints
+import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
