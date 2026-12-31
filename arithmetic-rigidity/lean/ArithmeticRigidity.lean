@@ -29,6 +29,7 @@ import ArithmeticRigidity.AssertionB.IntegralRoots
 import ArithmeticRigidity.AssertionB.LabelRelation
 import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.LatticePoints
+import ArithmeticRigidity.AssertionB.LengthComparisons
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.ModuleOverE
