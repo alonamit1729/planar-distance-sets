@@ -309,6 +309,23 @@ PASS ArithmeticRigidity.AssertionB.exp_neg_height_div_le [propext, Classical.cho
 PASS ArithmeticRigidity.AssertionB.exists_long_index_of_finrank_pos [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.sum_card_sourcesProj_zero_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_pairs_zero_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isLift_liftOf [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eval_eq_of_isLift [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intVec_single_int [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_smul_mem_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_exceptional_offset_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_exceptional_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.nine_le_exp_three [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.four_le_exp_two [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pow_le_exp_three_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.const_mul_pow_le_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exceptional_saving_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_two_mul_sq_add_two_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bound_one_rotation_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bound_nonzero_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bound_zero_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exceptional_total_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_exceptional_le_exp [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -2123,6 +2140,214 @@ fun {K} [Field K] P v => ∃ p, Nat.Prime p ∧ ↑p ∈ v.asIdeal ∧ P p
                                                     ((2 * R ^ 2 + 2) ^ Module.finrank ℚ E *
                                                         Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
                                                       (4 * (Real.exp 1 * ↑T.card)))
+def ArithmeticRigidity.AssertionB.MotionSol.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : Field K] →
+          [inst_2 : Algebra E K] →
+            ((ι → E) →ₗ[E] K) → (ι → ℕ) → Finset K → Finset E → K × K → E → (ι → ℤ) → (ι → ℤ) → Prop :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] α M U 𝒰 o u x y =>
+  u ∈ 𝒰 ∧
+    (∀ (i : ι), |x i| ≤ 4 * ↑(M i)) ∧
+      (∀ (i : ι), |y i| ≤ 4 * ↑(M i)) ∧
+        o.2 + α (intVec E y) = u • (o.1 + α (intVec E x)) ∧
+          o.1 + α (intVec E x) ∈ U ∧ o.2 + α (intVec E y) ∈ U ∧ o.1 + α (intVec E x) ≠ 0
+def ArithmeticRigidity.AssertionB.IsLift.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : Field K] →
+          [inst_2 : Algebra E K] → ((ι → E) →ₗ[E] K) → (ι → ℕ) → Finset K → Finset E → K × K → (ι → E) → Prop :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] α M U 𝒰 o c =>
+  ∃ u₁ u₂ x₁ y₁ x₂ y₂,
+    u₁ ≠ u₂ ∧
+      MotionSol α M U 𝒰 o u₁ x₁ y₁ ∧
+        MotionSol α M U 𝒰 o u₂ x₂ y₂ ∧ c = liftC u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂) (intVec E y₂)
+def ArithmeticRigidity.AssertionB.Exceptional.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : Field K] →
+          [inst_2 : Algebra E K] →
+            [DecidableEq ι] →
+              ((ι → E) →ₗ[E] K) → (ι → ℕ) → ℝ → Set ι → Finset K → Finset E → (ι → E) → K × K → E × K → Prop :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] [DecidableEq ι] α M H Lg U 𝒰 c o p =>
+  ∃ x y,
+    MotionSol α M U 𝒰 o p.1 x y ∧
+      o.1 + α (intVec E x) = p.2 ∧
+        ((∀ (u' : E) (x' y' : ι → ℤ), MotionSol α M U 𝒰 o u' x' y' → u' = p.1) ∨
+          (projLong α (fun i => ↑(M i)) H Lg) (Submodule.Quotient.mk (c + intVec E x)) ≠ 0 ∨
+            2 ≤ Module.finrank E ↥(longSpan α (fun i => ↑(M i)) H Lg))
+def ArithmeticRigidity.AssertionB.liftOf.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : Field K] →
+          [inst_2 : Algebra E K] → ((ι → E) →ₗ[E] K) → (ι → ℕ) → Finset K → Finset E → K × K → ι → E :=
+fun {E} {K} {ι} [Field E] [Field K] [Algebra E K] α M U 𝒰 o => if h : ∃ c, IsLift α M U 𝒰 o c then h.choose else 0
+@isLift_liftOf : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] {α : (ι → E) →ₗ[E] K} {M : ι → ℕ} {U : Finset K} {𝒰 : Finset E} {o : K × K},
+  (∃ c, IsLift α M U 𝒰 o c) → IsLift α M U 𝒰 o (liftOf α M U 𝒰 o)
+@eval_eq_of_isLift : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] {α : (ι → E) →ₗ[E] K} {M : ι → ℕ} {U : Finset K} {𝒰 : Finset E} {o : K × K} {c : ι → E},
+  IsLift α M U 𝒰 o c → o.1 = α c
+@card_filter_smul_mem_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : NumberField K] [inst_3 : Algebra E K] [inst_4 : DecidableEq K] [inst_5 : DecidableEq ι]
+  (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R F₀ κ : ℝ} {i₀ : ι},
+  α (Pi.single i₀ 1) ≠ 0 →
+    Real.exp (R ^ 8) ≤ ↑(M i₀) →
+      F₀ ≤ R ^ 8 →
+        ∀ (P : Finset K),
+          1 ≤ κ →
+            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+              (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ ↑(M i)) → α (intVec E x) ∈ P - P + (P - P)) →
+                ∀ {u : E},
+                  u ≠ 0 →
+                    F₀ ≤ rotHeight K ((algebraMap E K) u) →
+                      ↑{v ∈ P - P | u • v ∈ P - P}.card ≤
+                        ↑P.card * Real.exp (11 * κ - F₀ / (14 * ↑(Module.finrank ℚ K)))
+@card_exceptional_offset_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K] [inst_6 : Fintype ι]
+  [inst_7 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H F₀ κ : ℝ} {d : ℕ} (Lg : Set ι),
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              (∀ i ∈ Lg, Real.exp (R ^ 8) ≤ ↑(M i)) →
+                ∀ {i₀ : ι},
+                  i₀ ∈ Lg →
+                    α (Pi.single i₀ 1) ≠ 0 →
+                      F₀ ≤ R ^ 8 →
+                        ∀ (P : Finset K),
+                          1 ≤ κ →
+                            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+                              (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ ↑(M i)) → α (intVec E x) ∈ P - P + (P - P)) →
+                                ∀ (τ : E ≃+* E) (T : Finset K) (𝒰 : Finset E),
+                                  (∀ u ∈ 𝒰,
+                                      u * τ u = 1 ∧
+                                        F₀ ≤ rotHeight K ((algebraMap E K) u) ∧
+                                          rotHeight K ((algebraMap E K) u) ≤ R ^ 2 ∧
+                                            ∃ w ∈ T,
+                                              SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊))
+                                                ((algebraMap E K) u) w) →
+                                    ∀ (o : K × K) (c : ι → E),
+                                      ((∃ c', IsLift α M (P - P) 𝒰 o c') → IsLift α M (P - P) 𝒰 o c) →
+                                        ∀ (Prs : Finset (E × K)),
+                                          (∀ p ∈ Prs, Exceptional α M H Lg (P - P) 𝒰 c o p) →
+                                            ↑Prs.card ≤
+                                              ↑P.card * Real.exp (11 * κ - F₀ / (14 * ↑(Module.finrank ℚ K))) +
+                                                (9 ^ Fintype.card ι *
+                                                        ↑(Finset.image (⇑(evInt α)) (AssertionB.intBox M)).card *
+                                                      Real.exp
+                                                        (18 * ↑(Fintype.card ι) - F₀ / (28 * ↑(Module.finrank ℚ K))) *
+                                                    ((2 * R ^ 2 + 2) ^ Module.finrank ℚ E *
+                                                        Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
+                                                      (Real.exp 1 * ↑T.card)) +
+                                                  (8 ^ Fintype.card ι * ∏ i, (2 * ↑(M i) + 1)) *
+                                                      Real.exp
+                                                        (9 / 2 * ↑(Fintype.card ι) -
+                                                          F₀ / (112 * ↑(Module.finrank ℚ K))) *
+                                                    ((2 * R ^ 2 + 2) ^ Module.finrank ℚ E *
+                                                        Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
+                                                      (4 * (Real.exp 1 * ↑T.card))))
+@card_exceptional_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K] [inst_6 : Fintype ι]
+  [inst_7 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H F₀ κ : ℝ} {d : ℕ} (Lg : Set ι),
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              (∀ i ∈ Lg, Real.exp (R ^ 8) ≤ ↑(M i)) →
+                ∀ {i₀ : ι},
+                  i₀ ∈ Lg →
+                    α (Pi.single i₀ 1) ≠ 0 →
+                      F₀ ≤ R ^ 8 →
+                        ∀ (P : Finset K),
+                          1 ≤ κ →
+                            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+                              (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ ↑(M i)) → α (intVec E x) ∈ P - P + (P - P)) →
+                                ∀ (τ : E ≃+* E) (T : Finset K) (𝒰 : Finset E),
+                                  (∀ u ∈ 𝒰,
+                                      u * τ u = 1 ∧
+                                        F₀ ≤ rotHeight K ((algebraMap E K) u) ∧
+                                          rotHeight K ((algebraMap E K) u) ≤ R ^ 2 ∧
+                                            ∃ w ∈ T,
+                                              SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊))
+                                                ((algebraMap E K) u) w) →
+                                    ∀ (𝒪 : Finset (K × K)) (c : K × K → ι → E),
+                                      (∀ o ∈ 𝒪, (∃ c', IsLift α M (P - P) 𝒰 o c') → IsLift α M (P - P) 𝒰 o (c o)) →
+                                        ∀ (Prs : Finset (E × K)),
+                                          (∀ p ∈ Prs, ∃ o ∈ 𝒪, Exceptional α M H Lg (P - P) 𝒰 (c o) o p) →
+                                            ↑Prs.card ≤
+                                              ↑𝒪.card *
+                                                (↑P.card * Real.exp (11 * κ - F₀ / (14 * ↑(Module.finrank ℚ K))) +
+                                                  (9 ^ Fintype.card ι *
+                                                          ↑(Finset.image (⇑(evInt α)) (AssertionB.intBox M)).card *
+                                                        Real.exp
+                                                          (18 * ↑(Fintype.card ι) - F₀ / (28 * ↑(Module.finrank ℚ K))) *
+                                                      ((2 * R ^ 2 + 2) ^ Module.finrank ℚ E *
+                                                          Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
+                                                        (Real.exp 1 * ↑T.card)) +
+                                                    (8 ^ Fintype.card ι * ∏ i, (2 * ↑(M i) + 1)) *
+                                                        Real.exp
+                                                          (9 / 2 * ↑(Fintype.card ι) -
+                                                            F₀ / (112 * ↑(Module.finrank ℚ K))) *
+                                                      ((2 * R ^ 2 + 2) ^ Module.finrank ℚ E *
+                                                          Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
+                                                        (4 * (Real.exp 1 * ↑T.card)))))
+@exceptional_saving_le : ∀ {a d : ℝ},
+  1 ≤ d → 224 * d ≤ a ^ 2 → 0 ≤ a → 27 * a + 300 * a * d + 9 * d ^ 2 + 5 + a ^ 10 + a ^ 18 ≤ a ^ 20 / (112 * d)
+@exceptional_total_le : ∀ {a d n O N₀ N₁ N₂ : ℝ},
+  0 ≤ n →
+    0 ≤ a →
+      1 ≤ d →
+        224 * d ≤ a ^ 2 →
+          0 ≤ O →
+            O ≤ Real.exp (4 * a) →
+              N₀ ≤ n * Real.exp (23 * a + 300 * a * d + 9 * d ^ 2 + 3 + a ^ 10 - a ^ 20 / (112 * d)) →
+                N₁ ≤ n * Real.exp (23 * a + 300 * a * d + 9 * d ^ 2 + 3 + a ^ 10 - a ^ 20 / (112 * d)) →
+                  N₂ ≤ n * Real.exp (23 * a + 300 * a * d + 9 * d ^ 2 + 3 + a ^ 10 - a ^ 20 / (112 * d)) →
+                    O * (N₀ + (N₁ + N₂)) ≤ n * Real.exp (-a ^ 18)
+@card_exceptional_le_exp : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K] [inst_6 : Fintype ι]
+  [inst_7 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H : ℝ} (Lg : Set ι),
+  1 ≤ R →
+    224 * ↑(Module.finrank ℚ K) ≤ R ^ 2e-2 →
+      ↑(Fintype.card ι) ≤ R ^ 1e-2 →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              (∀ i ∈ Lg, Real.exp (R ^ 8) ≤ ↑(M i)) →
+                ∀ {i₀ : ι},
+                  i₀ ∈ Lg →
+                    α (Pi.single i₀ 1) ≠ 0 →
+                      ∀ (P : Finset K),
+                        ↑(P - P).card ≤ Real.exp (R ^ 5e-3) * ↑P.card →
+                          (∀ (x : ι → ℤ), (∀ (i : ι), |x i| ≤ ↑(M i)) → α (intVec E x) ∈ P - P + (P - P)) →
+                            ∏ i, (2 * ↑(M i) + 1) ≤ Real.exp (R ^ 1e-2) * ↑P.card →
+                              ∀ (τ : E ≃+* E) (T : Finset K),
+                                ↑T.card ≤ Real.exp (R ^ 0.1) →
+                                  ∀ (𝒰 : Finset E),
+                                    (∀ u ∈ 𝒰,
+                                        u * τ u = 1 ∧
+                                          R ^ 0.2 ≤ rotHeight K ((algebraMap E K) u) ∧
+                                            rotHeight K ((algebraMap E K) u) ≤ R ^ 2 ∧
+                                              ∃ w ∈ T,
+                                                SameOrdersUpTo K (R ^ ((Module.finrank ℚ K + 2) ^ 10 * ⌈Real.log R⌉₊))
+                                                  ((algebraMap E K) u) w) →
+                                      ∀ (𝒪 : Finset (K × K)),
+                                        ↑𝒪.card ≤ Real.exp (4 * R ^ 1e-2) →
+                                          ∀ (c : K × K → ι → E),
+                                            (∀ o ∈ 𝒪,
+                                                (∃ c', IsLift α M (P - P) 𝒰 o c') → IsLift α M (P - P) 𝒰 o (c o)) →
+                                              ∀ (Prs : Finset (E × K)),
+                                                (∀ p ∈ Prs, ∃ o ∈ 𝒪, Exceptional α M H Lg (P - P) 𝒰 (c o) o p) →
+                                                  ↑Prs.card ≤ ↑P.card * Real.exp (-R ^ 0.18)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

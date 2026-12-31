@@ -388,6 +388,26 @@ standard_only exists_long_index_of_finrank_pos
 standard_only sum_card_sourcesProj_zero_le
 standard_only card_pairs_zero_le
 
+-- The sum over the pairs of offsets and the bound `n exp(−R^0.18)`, Section 22.5
+-- (`AssertionB/ExceptionalPairs.lean`).
+standard_only isLift_liftOf
+standard_only eval_eq_of_isLift
+standard_only intVec_single_int
+standard_only card_filter_smul_mem_le
+standard_only card_exceptional_offset_le
+standard_only card_exceptional_le
+standard_only nine_le_exp_three
+standard_only four_le_exp_two
+standard_only pow_le_exp_three_mul
+standard_only const_mul_pow_le_pow
+standard_only exceptional_saving_le
+standard_only log_two_mul_sq_add_two_le
+standard_only bound_one_rotation_le
+standard_only bound_nonzero_le
+standard_only bound_zero_le
+standard_only exceptional_total_le
+standard_only card_exceptional_le_exp
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -570,5 +590,17 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @sum_rotations_roughPart_weight_le
 #check @sum_card_sourcesProj_zero_le
 #check @card_pairs_zero_le
+#print MotionSol
+#print IsLift
+#print Exceptional
+#print liftOf
+#check @isLift_liftOf
+#check @eval_eq_of_isLift
+#check @card_filter_smul_mem_le
+#check @card_exceptional_offset_le
+#check @card_exceptional_le
+#check @exceptional_saving_le
+#check @exceptional_total_le
+#check @card_exceptional_le_exp
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions

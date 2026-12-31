@@ -70,8 +70,8 @@ Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameter
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, on the
-theorem of Guth and Katz on rich motions, which another Lean project proves, Sections 22.3
-and~22.4, and the 2 counts of Section~22.5 for one pair of offsets. The last sections
+theorem of Guth and Katz on rich motions, which another Lean project proves, and Sections
+22.3 to~22.5. The last sections
 describe them, state what a formal proof still has to supply, and list what remains to be
 done.
 \end{abstract}
@@ -205,11 +205,16 @@ the list of (22.3) and a displacement of the class $z=0$ number at most
    8^r\,\prod_i(2M_i+1)\cdot\exp\Bigl(\frac{9\,r}2-\frac{F_0}{112\,d}\Bigr)\,
    (2R^2+2)^m\,e^{9m^2+1}\cdot4\,\ell ,
 \]
-which is again $|B|\,e^{-R^{0.2-o(1)}}$ in the ranges of the manuscript.
+which is again $|B|\,e^{-R^{0.2-o(1)}}$ in the ranges of the manuscript. The sixteenth
+ends Section~22.5 with the sum over the pairs of offsets. The section counts the pairs of a
+rotation and a displacement that solve the motion equation for a pair of offsets with one
+rotation only, or with $z\ne0$, or with any $z$ when the long directions span a space of
+dimension at least 2. In the ranges of the manuscript, and if $224\,d\le R^{0.02}$, these
+pairs number at most $n\exp(-R^{0.18})$, which is the bound that the manuscript states.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 15
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 16
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -975,13 +980,14 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Fifteen passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Sixteen passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 12 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 13 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
 Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
-count of Section~22.5 for one pair of offsets, and the fourteenth and the fifteenth are
-its second count for one pair of offsets. The thirteenth also contains the one count
+count of Section~22.5 for one pair of offsets, the fourteenth and the fifteenth are
+its second count for one pair of offsets, and the sixteenth is the sum over the pairs of
+offsets, which ends that section. The thirteenth also contains the one count
 of Section~22.2 that item~5 leaves out. Their proofs use
 additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
@@ -1347,7 +1353,7 @@ that contains $E$, is at most $R^2$.
 
 With this, every statement of Section~22.4 has a formal proof, the first one under the
 condition on $|B|$ just stated. The section is used in Section~22.5, whose first count is
-items 12 and~13.
+items 12 and~13. The count for one rotation is used in item~16.
 \item \emph{Section~22.3: the discriminant of the basis and the count of evaluations.} The
 files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/IntegralBasis.lean}{IntegralBasis.lean}
@@ -1567,7 +1573,8 @@ $\log D\le d\,r\,(r+2R^5+R^8)\le R^{10}$; the 2 conditions $2rd\le R$ and $8d\le
 those of items 9 and~10. With this item every statement of Section~22.3 has a formal proof,
 apart from the remark that $\mathcal K$ is compact and convex. The section is used in
 Section~22.5, whose first count is items 12 and~13 and whose second count is items 14
-and~15, and in Section~22.7, which is not formalized.
+and~15, with the sum over the pairs of offsets in item~16, and in Section~22.7, which is
+not formalized.
 \item \emph{Section~22.5, first count: the fibers of the projection, estimate (22.9), and
 the coordinate that carries the denominator.} The files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ProjectionFibers.lean}{ProjectionFibers.lean}
@@ -1864,7 +1871,7 @@ and $d=R^{o(1)}$, so the right-hand side is $|B|\,e^{-R^{0.2-o(1)}}$, and
 $|B|\le n\,e^{R^{0.01}}$ by (22.1). This is the bound $n\exp(-R^{0.18})$ of Section~22.5
 for one pair of offsets and large $R$.
 
-Not formalized of the first count: its sum over the pairs of offsets. That complex
+The sum of the first count over the pairs of offsets is item~16. That complex
 conjugation restricts to an automorphism $\tau$ of $E$ is used as a hypothesis here. The
 second count, for $z=0$ and $\dim_EW_0\ge2$, is items 14 and~15.
 \item \emph{Section~22.5, second count: estimate (22.11) for one rotation.} The files
@@ -2156,14 +2163,131 @@ of $Q(u)$, and the Euler product of the manuscript becomes the sum
 $\sum_QQ^{-3/2+1/8}$. The exponent $\frac18$ is that of the manuscript. And the prefactor
 is $8^r\prod_i(2M_i+1)$, as in item~14.
 
-Not formalized of Section~22.5 after this item: the sums over the pairs of offsets, for
-both counts and for the count for one rotation (item~8).
+The sums over the pairs of offsets, for both counts and for the count for one rotation
+(item~8), are item~16.
+\item \emph{Section~22.5: the sum over the pairs of offsets, and the bound
+$n\exp(-R^{0.18})$}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ExceptionalPairs.lean}{ExceptionalPairs.lean}.
+Section~22.5 opens: ``For a two-witness offset pair put $z=\psi([c+x])$. We show that the
+number of distinct pairs $u,v$ in (22.6) for which
+\[
+   z\ne0\quad\text{or}\quad\dim_EW_0\ge2 \tag{22.8}
+\]
+is $\le n\exp(-R^{0.18})$ for large $R$. The estimates will still give this bound after
+summing over all offsets and including the one-rotation case.'' Its first count ends
+``even with the $e^{O(R^{0.01})}$ overhead from (22.1) and offset choices'', and the
+section ends: ``The claimed bound follows in both cases and for the one-rotation cases of
+\S22.4.''
+
+Items 8, 13 and~15 bound 3 numbers for one pair of offsets. This item defines the pairs
+that the section counts, and adds the 3 bounds over the pairs of offsets. The notation is
+that of items 13 and~15: $d=[K:\Q]$, $d_E=[E:\Q]$, $U=P-P$ with $|P|=n$, and $T$ is the
+list of (22.3). Let $\mathcal U$ be a finite set of rotations of $E$; in the manuscript it
+is the set of the middle rotations that satisfy (22.3).
+
+\emph{Definitions.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{MotionSol}: a \emph{solution} for the offsets $o=(s,t)$ is a triple
+$(u,x,y)$ of a rotation $u\in\mathcal U$ and integer vectors with $|x_i|,|y_i|\le4M_i$
+such that $t+\alpha y=u\,(s+\alpha x)$, where $v=s+\alpha x$ and $w=t+\alpha y$ lie in $U$
+and $v\ne0$. This is (22.6).
+\item \texttt{IsLift}: a vector $c\in E^r$ is a \emph{lift} for $o$ if it is the vector
+$c$ of Section~22.4 (item~8) for 2 solutions for $o$ with distinct rotations. So $o$ is a
+two-witness offset pair exactly when it has a lift. The function \texttt{liftOf} chooses
+one lift for each such $o$, which is ``its fixed $c$'' of Section~22.6, and
+\texttt{eval\_eq\_of\_isLift} states that $s=\alpha c$ for a lift $c$.
+\item \texttt{Exceptional}: given a vector $c$, a pair $(u,v)$ is \emph{exceptional} for
+$o$ if there is a solution $(u,x,y)$ for $o$ with $v=s+\alpha x$ such that $u$ is the only
+rotation that occurs in a solution for $o$, or $\psi([c+x])\ne0$, or $\dim_EW_0\ge2$.
+\end{itemize}
+When $o$ has two witnesses and $c$ is its lift, the first of the 3 conditions fails and
+the other 2 are (22.8). When $o$ has no two witnesses, every pair that comes from a
+solution for $o$ is exceptional: this is the one-rotation case.
+
+\emph{One pair of offsets.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_filter\_smul\_mem\_le}: the count for one rotation (item~8) in the
+setting of Section~22.3. Let the progression lie in $2U$, let $|U|\le e^\kappa n$ with
+$\kappa\ge1$, let one index $i_0$ have $\alpha e_{i_0}\ne0$ and $M_{i_0}\ge e^{R^8}$, and
+let $F_0\le R^8$. Then for $u\ne0$ in $E$ with $h(u)\ge F_0$ at most
+$N_0=n\exp\bigl(11\kappa-F_0/(14d)\bigr)$ elements $v\in U$ have $uv\in U$.
+\item \texttt{card\_exceptional\_offset\_le}: assume the conditions of items 13 and~15
+other than $\dim_EW_0\ge2$, and those of the theorem above. Let $c$ be a lift for $o$ if
+$o$ has one. Then the pairs that are exceptional for $o$ number at most $N_0+N_1+N_2$,
+where
+\begin{align*}
+   N_1&=9^r\,|B|\,\exp\Bigl(18\,r-\frac{F_0}{28\,d}\Bigr)\,(2R^2+2)^{d_E}\,e^{9d_E^2}\cdot e\,|T|,\\
+   N_2&=8^r\prod_i(2M_i+1)\cdot\exp\Bigl(\frac{9\,r}2-\frac{F_0}{112\,d}\Bigr)\,
+        (2R^2+2)^{d_E}\,e^{9d_E^2}\cdot4\,e\,|T|
+\end{align*}
+are the bounds of items 13 and~15.
+\end{itemize}
+For the proof, suppose first that $o$ has no lift. Then all solutions for $o$ have the
+same rotation $u$, and the displacements $v$ of the exceptional pairs lie in
+$\{v\in U:uv\in U\}$, which has at most $N_0$ elements. Suppose now that $o$ has a lift
+$c$. The pairs that have a solution with $\psi([c+x])\ne0$ number at most $N_1$ (item~13).
+For any other exceptional pair, the solution that makes it exceptional has
+$\psi([c+x])=0$, and the first condition fails because 2 rotations occur. So
+$\dim_EW_0\ge2$, and these pairs number at most $N_2$ (item~15).
+
+\emph{The sum over the pairs of offsets.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_exceptional\_le}: let $\mathcal O$ be a finite set of pairs of
+offsets, with a lift $c_o$ for every $o\in\mathcal O$ that has one. Then the pairs $(u,v)$
+that are exceptional for at least one $o\in\mathcal O$ number at most
+$|\mathcal O|\,(N_0+N_1+N_2)$.
+\item \texttt{card\_exceptional\_le\_exp}: the bound of the manuscript. Let $R\ge1$,
+\begin{gather*}
+   r\le R^{0.01},\qquad |U|\le e^{R^{0.005}}n,\qquad \prod_i(2M_i+1)\le e^{R^{0.01}}n,\\
+   |\mathcal O|\le e^{4R^{0.01}},\qquad |T|\le e^{R^{0.1}},\qquad F_0=R^{0.2},
+\end{gather*}
+and $224\,d\le R^{0.02}$. Then the pairs $(u,v)$ that are exceptional for at least one
+$o\in\mathcal O$ number at most $n\exp(-R^{0.18})$.
+\end{itemize}
+The conditions of the last theorem are those of the manuscript. In (22.1),
+$\kappa\le R^{0.005}$ and $r+|\log(|B|/n)|+\log(2|A|)\le R^{0.01}$, and $B$ is proper. So
+$\prod_i(2M_i+1)=|B|\le e^{R^{0.01}}n$, and the offsets are 2 elements of $A-A$, so that
+$|\mathcal O|\le|A|^4\le e^{4R^{0.01}}$. The list of (22.3) has at most $e^{R^{0.1}}$
+members, and the middle rotations are those of height above $F_0=R^{0.2}$.
+
+The arithmetic is in separate theorems on real numbers. Put $a=R^{0.01}$, so that
+$R=a^{100}$, $F_0=a^{20}$ and $R^{0.18}=a^{18}$, and
+\[
+   E_0=23a+300ad+9d^2+3+a^{10}-\frac{a^{20}}{112\,d}.
+\]
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{bound\_one\_rotation\_le}, \texttt{bound\_nonzero\_le},
+\texttt{bound\_zero\_le}: each of $N_0$, $N_1$, $N_2$ is at most $n\,e^{E_0}$. Here
+$9^r\le e^{3a}$ and $(2R^2+2)^{d_E}\le e^{300ad}$.
+\item \texttt{log\_two\_mul\_sq\_add\_two\_le}: for $a\ge14$,
+$\log(2R^2+2)\le3\log R=300\log a\le300a$.
+\item \texttt{exceptional\_saving\_le}: for $1\le d\le a^2/224$,
+\[
+   27a+300ad+9d^2+5+a^{10}+a^{18}\ \le\ \frac{a^{20}}{112\,d}.
+\]
+Indeed $a\ge14$, each of the first 5 terms is at most $a^{10}$, $5a^{10}\le a^{18}$, and
+$2a^{18}\cdot112\,d\le a^{20}$.
+\item \texttt{exceptional\_total\_le}: the sum over the offsets is at most
+\[
+   3e^{4a}\,n\,e^{E_0}\ \le\ n\,e^{4a+2+E_0}\ \le\ n\,e^{-a^{18}}.
+\]
+\end{itemize}
+
+Four remarks on the statement. ``For large $R$'' and ``$d=R^{o(1)}$'' are here the one
+condition $224\,d\le R^{0.02}$, which holds for large $R$ when $d=R^{o(1)}$. The bound has
+$\prod_i(2M_i+1)$ in place of $|B|$, so the theorem does not assume that the progression is
+proper. A pair that is exceptional for several pairs of offsets is counted once, as in
+``the number of distinct pairs $u,v$''. And, as in items 13 and~15, a rotation is an
+element $u$ of $E$ with $u\,\tau(u)=1$ for a given automorphism $\tau$ of $E$; that
+complex conjugation restricts to such a $\tau$ is not formalized.
+
+With this item all of Section~22.5 is formalized. Not formalized: the use of the bound in
+Section~22.6, where a pair $(u,v)$ stands for at most $n^2$ comparisons of segments.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
 to~22.5 of \cite{P}, of which items 4, 5 and~13 cover Section~22.2, items 6, 7 and 9
-to~11 Section~22.3, item~8 Section~22.4, and items 12 to~15 the 2 counts of
-Section~22.5 for one pair of offsets),
+to~11 Section~22.3, item~8 Section~22.4, and items 12 to~16 Section~22.5),
 the estimate
 (25.6), and the construction of
 the box in Section~22.7. So the formal target
@@ -2217,16 +2341,15 @@ that decides the proportion is done (item~1 above), in the form of Lemma~\ref{le
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
 draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13), on the
 theorem of Guth and Katz, which has a formal proof outside the project.
-Section~22.3 is done (items 6, 7 and 9 to~11), and Section~22.4 is done (item~8). Of
-Section~22.5 the 2 counts are done for one pair of offsets (items 12 to~15). What is left
-of that proposition is the sums over the pairs of offsets in Section~22.5, then the
-assembly of Section~22.6 from it, and Section~22.7.
+Section~22.3 is done (items 6, 7 and 9 to~11), Section~22.4 is done (item~8), and
+Section~22.5 is done (items 12 to~16). What is left of that proposition is the assembly of
+Section~22.6 from these counts, and Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 15 passages of
+assistant. So far a proof assistant has checked the 16 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
