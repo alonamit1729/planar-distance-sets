@@ -46,6 +46,7 @@ import ArithmeticRigidity.AssertionB.LengthComparisons
 import ArithmeticRigidity.AssertionB.LevelBounds
 import ArithmeticRigidity.AssertionB.LevelLists
 import ArithmeticRigidity.AssertionB.Lifting
+import ArithmeticRigidity.AssertionB.ListClasses
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.MarkedParts
 import ArithmeticRigidity.AssertionB.MiddleRange
@@ -68,6 +69,7 @@ import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.RotationField
 import ArithmeticRigidity.AssertionB.Rounding
 import ArithmeticRigidity.AssertionB.SampledPrimes
+import ArithmeticRigidity.AssertionB.SeparatedPairs
 import ArithmeticRigidity.AssertionB.ShortModel
 import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.AssertionB.ValuationBasis

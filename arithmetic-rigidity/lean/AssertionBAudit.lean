@@ -1349,6 +1349,30 @@ standard_only classesStart_of_goodStart
 standard_only residueClasses_of_goodStart
 standard_only smallDifferenceSets_of_goodStart
 
+-- Section 17.1, the sets `V_J` of (17.2), from the joint test (12.1) and the good places (both
+-- statements): the colouring of residues (`AssertionB/SeparatedPairs.lean`); separated partners,
+-- heavy joint classes, (17.2) and `GoodStart` (`AssertionB/ListClasses.lean`)
+standard_only card_colourings_ge
+standard_only exists_separated_rect
+standard_only card_sep_eq_sum
+standard_only mem_Pint
+standard_only Pint_subset
+standard_only card_sdiff_Pint_le
+standard_only resLabel_eq_of_sameRes
+standard_only sameRes_of_resLabel_eq
+standard_only card_separated_ge
+standard_only exists_separated_rect_list
+standard_only card_le_of_classes
+standard_only card_heavyList_le
+standard_only card_sdiff_Vset_le
+standard_only heavy_nu_le
+standard_only heavy_fin_le
+standard_only four_card_le_half
+standard_only final_le
+standard_only goodStart_of_goodPlaces
+standard_only residueClasses_of_goodPlaces
+standard_only smallDifferenceSets_of_goodPlaces
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1961,6 +1985,15 @@ set_option pp.maxSteps 1000000 in
 #check @classesStart_of_goodStart
 #check @residueClasses_of_goodStart
 #check @smallDifferenceSets_of_goodStart
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print JointTest
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print GoodPlaces
+#check @goodStart_of_goodPlaces
+#check @residueClasses_of_goodPlaces
+#check @smallDifferenceSets_of_goodPlaces
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

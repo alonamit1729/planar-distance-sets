@@ -1165,6 +1165,26 @@ PASS ArithmeticRigidity.AssertionB.listComparisons [propext, Classical.choice, Q
 PASS ArithmeticRigidity.AssertionB.classesStart_of_goodStart [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.residueClasses_of_goodStart [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_goodStart [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_colourings_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_separated_rect [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sep_eq_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_Pint [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.Pint_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_Pint_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resLabel_eq_of_sameRes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameRes_of_resLabel_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_separated_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_separated_rect_list [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_heavyList_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_Vset_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.heavy_nu_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.heavy_fin_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.four_card_le_half [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.final_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.goodStart_of_goodPlaces [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.residueClasses_of_goodPlaces [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_goodPlaces [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -6623,6 +6643,89 @@ listComparisons : ListComparisons
 classesStart_of_goodStart : GoodStart → ClassesStart
 residueClasses_of_goodStart : GoodStart → ResidueClasses
 smallDifferenceSets_of_goodStart : LargeCharacteristics → GoodStart → SmallDifferenceSets
+def ArithmeticRigidity.AssertionB.JointTest : Prop :=
+∀ (Cd C : ℝ),
+  1 ≤ C →
+    ∃ C₀,
+      ∀ (B : ℝ) (m : ℕ),
+        ∃ n₀,
+          ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+            n₀ ≤ P.card →
+              ∀ (hK : ConjStable K),
+                FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                  ∀ (J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                    J.card ≤ m →
+                      Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+                        (∀ 𝔭 ∈ J,
+                            ↑(resChar 𝔭.asIdeal) ≤ Real.log (2 * ↑P.card) ^ B ∧
+                              Real.log ↑(Ideal.absNorm 𝔭.asIdeal) ≤ √(Real.log (2 * ↑P.card) ^ (1 / 200))) →
+                          ∀ (R : Finset (Finset ↥K × Finset ↥K))
+                            (a z :
+                              Finset ↥K × Finset ↥K →
+                                IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K),
+                            ↑R.card ≤ Real.log (2 * ↑P.card) ^ C →
+                              (∀ ρ ∈ R, ρ.1 ⊆ P ∧ ρ.2 ⊆ P) →
+                                (∀ ρ ∈ R, ∀ ρ' ∈ R, ρ ≠ ρ' → Disjoint (ρ.1 ×ˢ ρ.2) (ρ'.1 ×ˢ ρ'.2)) →
+                                  Real.log (2 * ↑P.card) ^ (-(1 / 500)) * ↑P.card ^ 2 ≤ ∑ ρ ∈ R, ↑ρ.1.card * ↑ρ.2.card →
+                                    (∀ ρ ∈ R,
+                                        ∀ 𝔭 ∈ J,
+                                          ∀ (c : Fin 2),
+                                            a ρ 𝔭 c ≠ 0 ∧
+                                              (∀ x ∈ ρ.1, NInt hK (a ρ) (z ρ) 𝔭 c x) ∧
+                                                (∀ y ∈ ρ.2, NInt hK (a ρ) (z ρ) 𝔭 c y) ∧
+                                                  ∀ x ∈ ρ.1,
+                                                    ∀ y ∈ ρ.2,
+                                                      (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭)
+                                                          ((coordHom hK c) x - (coordHom hK c) y) =
+                                                        (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭)
+                                                          (a ρ 𝔭 c)) →
+                                      ∀
+                                        (c :
+                                          IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2),
+                                        ∃ ρ ∈ R,
+                                          Real.log (2 * ↑P.card) ^ (-C - 3) * ↑P.card ^ 2 ≤ ↑ρ.1.card * ↑ρ.2.card ∧
+                                            ∃ A' ⊆ ρ.1,
+                                              ↑ρ.1.card ≤ 2 * ↑A'.card ∧
+                                                ∀ x ∈ A',
+                                                  ↑{x' ∈ A' | ∀ 𝔭 ∈ J, SameRes hK (a ρ) 𝔭 (c 𝔭) x x'}.card ≤
+                                                    ↑P.card * Real.log (2 * ↑P.card) ^ C₀ /
+                                                      ∏ 𝔭 ∈ J, ↑(resChar 𝔭.asIdeal)
+def ArithmeticRigidity.AssertionB.GoodPlaces : Prop :=
+∀ (C ϵ A : ℝ),
+  0 < ϵ →
+    ϵ < 1 →
+      1 < A →
+        ∃ η,
+          0 < η ∧
+            η < ϵ / 4 ∧
+              ∃ n₀,
+                ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+                  n₀ ≤ P.card →
+                    ∀ (hK : ConjStable K),
+                      FewDistances C (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                        ∀ (Λ : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                          Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑Λ →
+                            (∀ 𝔭 ∈ Λ,
+                                Real.log (2 * ↑P.card) ^ ϵ ≤ ↑(resChar 𝔭.asIdeal) ∧
+                                  ↑(resChar 𝔭.asIdeal) ≤ Real.log (2 * ↑P.card) ^ A ∧
+                                    Real.log ↑(Ideal.absNorm 𝔭.asIdeal) ≤ √(Real.log (2 * ↑P.card) ^ (1 / 200))) →
+                              ∃ G ⊆ Λ,
+                                ↑Λ.card ≤ ↑G.card + Real.log (2 * ↑P.card) ^ (3 * η) ∧
+                                  ∃ a z₀,
+                                    (∀ (𝔭 : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))
+                                        (c : Fin 2), a 𝔭 c ≠ 0) ∧
+                                      (∀ 𝔭 ∈ G,
+                                          ↑{x ∈ P | Outlier hK a z₀ 𝔭 x}.card ≤
+                                            2 * ↑P.card * Real.log (2 * ↑P.card) ^ (-η)) ∧
+                                        ∀ 𝔭 ∈ G,
+                                          ∀ (j : Fin 2),
+                                            ∀ x ∈ P,
+                                              NInt hK a z₀ 𝔭 j x →
+                                                ↑{y ∈ P | NInt hK a z₀ 𝔭 j y ∧ SameRes hK a 𝔭 j x y}.card ≤
+                                                  ↑P.card * Real.log (2 * ↑P.card) ^ (-η)
+goodStart_of_goodPlaces : JointTest → GoodPlaces → GoodStart
+residueClasses_of_goodPlaces : JointTest → GoodPlaces → ResidueClasses
+smallDifferenceSets_of_goodPlaces : LargeCharacteristics → JointTest → GoodPlaces → SmallDifferenceSets
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

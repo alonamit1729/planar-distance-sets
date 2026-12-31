@@ -127,9 +127,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   17.1 to 17.3 give it, a statement (`ClassesStart`). `MiddleRange.lean`, `SampledPrimes.lean` and
   `OutlierCounts.lean` prove Section 17.3, and with it `ClassesStart`, from the outputs of Sections
   17.1 and 17.2, statements (`GoodStart`, `ListComparisons`). `CosetClasses.lean` and
-  `PrescribedLists.lean` prove Section 17.2, the second of them. So what is missing of Assertion B is
-  the theorem of Sanders, Proposition 16.1 and Section 17.1 (Sections 9 to 17.1), the 2 elimination
-  estimates, and Sections 23 to 25. Report:
+  `PrescribedLists.lean` prove Section 17.2, the second of them. `SeparatedPairs.lean` and
+  `ListClasses.lean` prove the second half of Section 17.1, and with it the first of them, from the joint
+  test (12.1) of Proposition 12.1 and the good places of Section 17.1, statements (`JointTest`,
+  `GoodPlaces`). So what is missing of Assertion B is the theorem of Sanders, Proposition 16.1, the
+  joint test (12.1) and the good places (Sections 9 to 16 and the first half of 17.1), the 2
+  elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -874,6 +877,18 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     of Guth and Katz and the point-line theorem), `classesStart_of_goodStart`, `residueClasses_of_goodStart`
     (**Proposition 17.1** from `GoodStart`) and `smallDifferenceSets_of_goodStart` (**Proposition 18.1**
     from Proposition 16.1 and `GoodStart`).
+  - `SeparatedPairs.lean`, `ListClasses.lean`: Section 17.1, the sets `V_J` of (17.2). `card_colourings_ge`,
+    `exists_separated_rect` (the colouring of residues: one colouring keeps `4^−|T|` of the separated pairs
+    in a rectangle), `card_sep_eq_sum`. `JointTest` (**the joint test (12.1)** of Proposition 12.1 at
+    `S = L`, whole list, one chosen coordinate per place; a statement), `GoodPlaces` (the good places and
+    their normalizations, the first half of the output of Section 17.1; a statement), `Pint` (`P_J`),
+    `card_sdiff_Pint_le`, `resLabel`, `card_separated_ge` (at least `n − 4|J|αn` separated partners),
+    `exists_separated_rect_list`, `card_le_of_classes`, `card_heavyList_le` (heavy joint classes hold at
+    most `h₀` points, from the test on one rectangle), `card_sdiff_Vset_le` (**(17.2)**), `heavy_nu_le`,
+    `heavy_fin_le`, `four_card_le_half`, `final_le` (numerics), `goodStart_of_goodPlaces` (**`GoodStart`**
+    from `JointTest` and `GoodPlaces`, with `C∗ = C₀(1) + 10` and `c_V = 2b + 4^b`),
+    `residueClasses_of_goodPlaces` (**Proposition 17.1**) and `smallDifferenceSets_of_goodPlaces`
+    (**Proposition 18.1** from Proposition 16.1, `JointTest` and `GoodPlaces`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
