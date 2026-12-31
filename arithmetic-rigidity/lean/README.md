@@ -58,7 +58,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   offsets, which ends Section 22.5. `ComparisonCost.lean` proves the first step of Section 22.6,
   the cost of the comparisons in the exceptional cases, and `LabelRelation.lean` the rest of that
   section as far as Assertion B uses it: the relation (22.12) is large, and `dim_E W₀ = 1`.
-  The other estimates are not formalized. Report:
+  `LatticePoints.lean` and `IdealRadii.lean` prove the first 2 paragraphs of Section 22.7: the
+  fractional ideal, the radii and the volume estimate. Its last paragraph, which builds the box,
+  is not formalized yet. The other estimates are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -431,6 +433,37 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     that satisfies (22.3) and occurs in a motion with at least `n e^{−R⁴}` point matches. Not
     formalized: the 2 passages of Section 22.6 on the additional hypotheses of
     Proposition 22.1, which Assertion B does not use.
+  - `LatticePoints.lean`: lattice points with multiplicity, for Section 22.7 (Mathlib has
+    Blichfeldt's principle and Minkowski's theorem for one lattice point).
+    `sum_measure_le_mul_of_card_le`, `exists_card_lt_forall_mem_vadd` (if `k μ(F) < μ(s)` for a
+    fundamental domain `F` of a countable group that preserves `μ`, some point lies in more than
+    `k` translates of `s`), `exists_card_lt_lattice_of_mul_measure_lt` (a convex symmetric set
+    with `k μ(F) 2^dim < μ(s)` holds more than `k` lattice points),
+    `exists_card_lt_mem_ideal_lt` (the same for a nonzero fractional ideal `I` of a number
+    field and the box `|x|_w < f_w`), `prod_pow_mult_le_of_card_le` (**the count in a box
+    bounds its volume**: if that box holds at most `N` elements of `I`, then
+    `∏_w f_w^{mult w} ≤ N √|disc K| N(I)`).
+  - `IdealRadii.lean`: Section 22.7, first 2 paragraphs, for the generator `w∗ = wCls α M H i₀`
+    with `w∗ ≠ 0` (`wCls_ne_zero`: this holds when `α e_{i₀} ≠ 0`) and `1 ≤ M i₀`.
+    `lineCoeffs`, `lineIdeal` (`𝔞 = {a : a • w∗ ∈ Λ}`), `isFractional_lineCoeffs`,
+    `one_mem_lineIdeal`, `lineIdeal_ne_zero`, `exists_smul_wCls_eq` (on a line `W₀` every
+    element is a multiple of `w∗`), `mem_lattice_inter_longSpan_iff`
+    (**`Λ ∩ W₀ = 𝔞 w∗`** when `dim_E W₀ = 1` and `i₀` is a long index); `InLine` (the set `𝒞`
+    of the `c ∈ E ⊗ ℝ` with `c w∗ ∈ 𝒦`), `inLine_mixedEmbedding_iff`, `inLine_one`,
+    `diagMixed`, `diagMixed_mem` (a submodule of `(E ⊗ ℝ)^r` over `E ⊗ ℝ` is a product over
+    the places), `InLine.of_normAtPlace_le` (**`𝒞` is a product of intervals and disks**: if
+    `μ_w ∈ 𝒞` for every place `w` and `|c|_w ≤ |μ_w|_w` for all `w`, then `c ∈ 𝒞`),
+    `exists_bound_of_inLine` (`𝒞` is bounded); `lineRadius` (`T_w`, the supremum of `|c|_w`
+    on `𝒞`), `normAtPlace_le_lineRadius`, `one_le_lineRadius`,
+    `inLine_of_normAtPlace_lt_lineRadius`; `smul_wCls_mem_latticeInterBody`,
+    `prod_normAtPlace_pow_le`, `prod_lineRadius_pow_le` (if `|Λ ∩ 𝒦| ≤ N`, then
+    `∏_w T_w^{mult w} ≤ N √|disc E| N𝔞`), `prod_mk_embeddings_eq`,
+    `prod_lineRadius_le_explicit` (**the volume estimate**: under the hypotheses of (22.5),
+    `∏_σ T_σ ≤ n e^{R⁷} √|disc E| N𝔞`, the product over the embeddings; the manuscript has a
+    further factor `exp(O(d log 2d))`), `apply_le_mul_lineRadius` (if `z • w∗` is the class of
+    a vector with conjugates at most `s M_i`, then `|z|_w ≤ s T_w`). The radii are suprema, so
+    that `𝒦` is compact and convex is not used. Not formalized yet: the last paragraph of
+    Section 22.7 (the points of the box, its parameters at most `R²⁰`, the choice of `q`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

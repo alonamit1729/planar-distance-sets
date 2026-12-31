@@ -358,6 +358,39 @@ PASS ArithmeticRigidity.AssertionB.pairs_to_relation [propext, Classical.choice,
 PASS ArithmeticRigidity.AssertionB.pairs_to_relation_explicit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_offsets_le_exp [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rel_relLabels_large [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_measure_le_mul_of_card_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_card_lt_forall_mem_vadd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_card_lt_lattice_of_mul_measure_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_card_lt_mem_ideal_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_pow_mult_le_of_card_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.normAtPlace_diagMixed [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.diagMixed_eq_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.diagMixed_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.toMixed_smul_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.inLine_mixedEmbedding_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.inLine_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mk_eq_sum_smul_wCls [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_smul_wCls_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.InLine.of_normAtPlace_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_lineCoeffs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_mem_lineCoeffs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isFractional_lineCoeffs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_lineIdeal [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_mem_lineIdeal [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lineIdeal_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_lattice_inter_longSpan_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_mk_embeddings_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smul_wCls_mem_latticeInterBody [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_normAtPlace_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.normAtPlace_finset_sum_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_bound_of_inLine [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.normAtPlace_le_lineRadius [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_lineRadius [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.inLine_of_normAtPlace_lt_lineRadius [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_lineRadius_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.apply_le_mul_lineRadius [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.wCls_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_lineRadius_le_explicit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -3130,6 +3163,184 @@ fun K [Field K] [NumberField K] R T u =>
                                                                                                                   H
                                                                                                                   Lg) =
                                                                                                             1)
+@exists_card_lt_forall_mem_vadd : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  {L : Type u_2} [inst_1 : AddGroup L] [Countable L] [inst_3 : AddAction L X] [inst_4 : MeasurableSpace L]
+  [MeasurableVAdd L X] [MeasureTheory.VAddInvariantMeasure L X μ] {F s : Set X},
+  MeasureTheory.IsAddFundamentalDomain L F μ →
+    MeasureTheory.NullMeasurableSet s μ → ∀ {k : ℕ}, ↑k * μ F < μ s → ∃ x T, k < T.card ∧ ∀ g ∈ T, x ∈ g +ᵥ s
+@exists_card_lt_lattice_of_mul_measure_lt : ∀ {V : Type u_1} [inst : MeasurableSpace V] {μ : MeasureTheory.Measure V}
+  {F s : Set V} [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] [BorelSpace V] [FiniteDimensional ℝ V]
+  [μ.IsAddHaarMeasure] {L : AddSubgroup V} [Countable ↥L],
+  MeasureTheory.IsAddFundamentalDomain (↥L) F μ →
+    (∀ x ∈ s, -x ∈ s) →
+      Convex ℝ s → ∀ {k : ℕ}, ↑k * (μ F * 2 ^ Module.finrank ℝ V) < μ s → ∃ T, k < T.card ∧ ∀ g ∈ T, ↑g ∈ s
+exists_card_lt_mem_ideal_lt : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K]
+  (I : (FractionalIdeal (nonZeroDivisors (NumberField.RingOfIntegers K)) K)ˣ) (f : NumberField.InfinitePlace K → NNReal)
+  {k : ℕ},
+  ↑k * NumberField.mixedEmbedding.minkowskiBound K I <
+      MeasureTheory.volume (NumberField.mixedEmbedding.convexBodyLT K f) →
+    ∃ G, k < G.card ∧ ∀ a ∈ G, a ∈ ↑I ∧ ∀ (w : NumberField.InfinitePlace K), w a < ↑(f w)
+prod_pow_mult_le_of_card_le : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K]
+  (I : (FractionalIdeal (nonZeroDivisors (NumberField.RingOfIntegers K)) K)ˣ) (f : NumberField.InfinitePlace K → NNReal)
+  {N : ℝ},
+  0 ≤ N →
+    (∀ (G : Finset K), (∀ a ∈ G, a ∈ ↑I ∧ ∀ (w : NumberField.InfinitePlace K), w a < ↑(f w)) → ↑G.card ≤ N) →
+      ∏ w, ↑(f w) ^ w.mult ≤ N * √|↑(NumberField.discr K)| * ↑(FractionalIdeal.absNorm ↑I)
+def ArithmeticRigidity.AssertionB.lineCoeffs.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            [DecidableEq ι] → ((ι → E) →ₗ[E] K) → (ι → ℝ) → ℝ → ι → Submodule (NumberField.RingOfIntegers E) E :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι] α M H i₀ =>
+  { carrier := {a | ∃ x, (∀ (i : ι), IsIntegral ℤ (x i)) ∧ Submodule.Quotient.mk x = a • wCls α M H i₀}, add_mem' := ⋯,
+    zero_mem' := ⋯, smul_mem' := ⋯ }
+def ArithmeticRigidity.AssertionB.lineIdeal.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [NumberField E] →
+          [inst_2 : AddCommGroup K] →
+            [inst_3 : _root_.Module E K] →
+              [inst_4 : DecidableEq ι] →
+                [Fintype ι] →
+                  (α : (ι → E) →ₗ[E] K) →
+                    (M : ι → ℝ) →
+                      (H : ℝ) →
+                        {i₀ : ι} →
+                          wCls α M H i₀ ≠ 0 → FractionalIdeal (nonZeroDivisors (NumberField.RingOfIntegers E)) E :=
+fun {E} {K} {ι} [Field E] [NumberField E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι] [Fintype ι] α M H {i₀}
+    hw =>
+  ⟨lineCoeffs α M H i₀, ⋯⟩
+@isFractional_lineCoeffs : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [NumberField E]
+  [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] [inst_4 : DecidableEq ι] [Fintype ι] (α : (ι → E) →ₗ[E] K)
+  (M : ι → ℝ) (H : ℝ) {i₀ : ι},
+  wCls α M H i₀ ≠ 0 → IsFractional (nonZeroDivisors (NumberField.RingOfIntegers E)) (lineCoeffs α M H i₀)
+@one_mem_lineIdeal : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] [inst_4 : DecidableEq ι] [inst_5 : Fintype ι]
+  {α : (ι → E) →ₗ[E] K} {M : ι → ℝ} {H : ℝ} {i₀ : ι} (hw : wCls α M H i₀ ≠ 0), 1 ∈ lineIdeal α M H hw
+@mem_lattice_inter_longSpan_iff : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : NumberField E] [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] [inst_4 : DecidableEq ι]
+  [inst_5 : Fintype ι] {α : (ι → E) →ₗ[E] K} {M : ι → ℝ} {H : ℝ} {Lg : Set ι} {i₀ : ι},
+  i₀ ∈ Lg →
+    ∀ (hw : wCls α M H i₀ ≠ 0),
+      Module.finrank E ↥(longSpan α M H Lg) = 1 →
+        ∀ (l : (ι → E) ⧸ relSpan α M H),
+          (∃ x, (∀ (i : ι), IsIntegral ℤ (x i)) ∧ Submodule.Quotient.mk x = l) ∧ l ∈ longSpan α M H Lg ↔
+            ∃ a ∈ lineIdeal α M H hw, l = a • wCls α M H i₀
+def ArithmeticRigidity.AssertionB.InLine.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            [DecidableEq ι] → ((ι → E) →ₗ[E] K) → (ι → ℝ) → ℝ → ι → NumberField.mixedEmbedding.mixedSpace E → Prop :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι] α M H i₀ c =>
+  ∃ y,
+    (∀ (i : ι) (w : NumberField.InfinitePlace E), (NumberField.mixedEmbedding.normAtPlace w) (y i) ≤ M i) ∧
+      c • Pi.single i₀ 1 - y ∈ relSpanReal α M H
+@InLine.of_normAtPlace_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] [NumberField E] {α : (ι → E) →ₗ[E] K} {M : ι → ℝ} {H : ℝ}
+  {i₀ : ι} {c : NumberField.mixedEmbedding.mixedSpace E}
+  (μ : NumberField.InfinitePlace E → NumberField.mixedEmbedding.mixedSpace E),
+  (∀ (w : NumberField.InfinitePlace E), InLine α M H i₀ (μ w)) →
+    (∀ (w : NumberField.InfinitePlace E),
+        (NumberField.mixedEmbedding.normAtPlace w) c ≤ (NumberField.mixedEmbedding.normAtPlace w) (μ w)) →
+      InLine α M H i₀ c
+@exists_bound_of_inLine : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] [Fintype ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℝ) (H : ℝ) {i₀ : ι},
+  wCls α M H i₀ ≠ 0 →
+    ∃ B,
+      ∀ (c : NumberField.mixedEmbedding.mixedSpace E),
+        InLine α M H i₀ c → ∀ (w : NumberField.InfinitePlace E), (NumberField.mixedEmbedding.normAtPlace w) c ≤ B w
+def ArithmeticRigidity.AssertionB.lineRadius.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            [DecidableEq ι] → ((ι → E) →ₗ[E] K) → (ι → ℝ) → ℝ → ι → NumberField.InfinitePlace E → ℝ :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι] α M H i₀ w =>
+  sSup ((fun c => (NumberField.mixedEmbedding.normAtPlace w) c) '' {c | InLine α M H i₀ c})
+@normAtPlace_le_lineRadius : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] [Fintype ι] {α : (ι → E) →ₗ[E] K} {M : ι → ℝ} {H : ℝ} {i₀ : ι},
+  wCls α M H i₀ ≠ 0 →
+    ∀ {c : NumberField.mixedEmbedding.mixedSpace E},
+      InLine α M H i₀ c →
+        ∀ (w : NumberField.InfinitePlace E), (NumberField.mixedEmbedding.normAtPlace w) c ≤ lineRadius α M H i₀ w
+@one_le_lineRadius : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] [Fintype ι] {α : (ι → E) →ₗ[E] K} {M : ι → ℝ} {H : ℝ} {i₀ : ι},
+  wCls α M H i₀ ≠ 0 → (∀ (i : ι), 0 ≤ M i) → 1 ≤ M i₀ → ∀ (w : NumberField.InfinitePlace E), 1 ≤ lineRadius α M H i₀ w
+@inLine_of_normAtPlace_lt_lineRadius : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [NumberField E]
+  [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] [inst_4 : DecidableEq ι] {α : (ι → E) →ₗ[E] K} {M : ι → ℝ}
+  {H : ℝ} {i₀ : ι} {c : NumberField.mixedEmbedding.mixedSpace E},
+  (∀ (w : NumberField.InfinitePlace E), (NumberField.mixedEmbedding.normAtPlace w) c < lineRadius α M H i₀ w) →
+    InLine α M H i₀ c
+@prod_normAtPlace_pow_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] [inst_4 : DecidableEq ι] [inst_5 : Fintype ι]
+  {α : (ι → E) →ₗ[E] K} {M : ι → ℝ} {H : ℝ} {i₀ : ι} (hw : wCls α M H i₀ ≠ 0),
+  (latticeInterBody α M H).Finite →
+    ∀ {N : ℝ},
+      ↑(latticeInterBody α M H).ncard ≤ N →
+        ∀ (μ : NumberField.InfinitePlace E → NumberField.mixedEmbedding.mixedSpace E),
+          (∀ (w : NumberField.InfinitePlace E), InLine α M H i₀ (μ w)) →
+            ∏ w, (NumberField.mixedEmbedding.normAtPlace w) (μ w) ^ w.mult ≤
+              N * √|↑(NumberField.discr E)| * ↑(FractionalIdeal.absNorm (lineIdeal α M H hw))
+@prod_lineRadius_pow_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] [inst_4 : DecidableEq ι] [inst_5 : Fintype ι]
+  {α : (ι → E) →ₗ[E] K} {M : ι → ℝ} {H : ℝ} {i₀ : ι} (hw : wCls α M H i₀ ≠ 0),
+  (∀ (i : ι), 0 ≤ M i) →
+    1 ≤ M i₀ →
+      (latticeInterBody α M H).Finite →
+        ∀ {N : ℝ},
+          ↑(latticeInterBody α M H).ncard ≤ N →
+            ∏ w, lineRadius α M H i₀ w ^ w.mult ≤
+              N * √|↑(NumberField.discr E)| * ↑(FractionalIdeal.absNorm (lineIdeal α M H hw))
+@prod_lineRadius_le_explicit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {ι : Type u_2} [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {P : Finset K} {S : Set K} {κ R : ℝ} {d : ℕ},
+  P.Nonempty →
+    Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ≤ d →
+      2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+        8 * ↑d ≤ R →
+          κ ≤ R ^ 4 →
+            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+              (∀ u ∈ S,
+                  u ≠ 0 ∧
+                    rotHeight K u ≤ R ^ 2 ∧
+                      ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
+                ∀ (β : ι → K) (M : ι → ℕ),
+                  prog β M ⊆ P - P + (P - P) →
+                    ∀ {H : ℝ},
+                      Real.exp (R ^ 5) ≤ H →
+                        H ≤ Real.exp (2 * R ^ 5) →
+                          relSpan (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β) (fun i => ↑(M i)) H =
+                              relSpan (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β) (fun i => ↑(M i))
+                                (H * Real.exp (2 * R ^ 3)) →
+                            ∀ {i₀ : ι},
+                              1 ≤ M i₀ →
+                                ∀
+                                  (hw :
+                                    wCls (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
+                                        (fun i => ↑(M i)) H i₀ ≠
+                                      0),
+                                  ∏ σ,
+                                      lineRadius (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
+                                        (fun i => ↑(M i)) H i₀ (NumberField.InfinitePlace.mk σ) ≤
+                                    ↑P.card * Real.exp (R ^ 7) *
+                                        √|↑(NumberField.discr ↥(IntermediateField.adjoin ℚ S))| *
+                                      ↑(FractionalIdeal.absNorm
+                                          (lineIdeal (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
+                                            (fun i => ↑(M i)) H hw))
+@apply_le_mul_lineRadius : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] [Fintype ι] {α : (ι → E) →ₗ[E] K} {M : ι → ℝ} {H : ℝ} {i₀ : ι},
+  wCls α M H i₀ ≠ 0 →
+    ∀ {s : ℝ},
+      0 < s →
+        ∀ {x : ι → E} {z : E},
+          (∀ (i : ι) (σ : E →+* ℂ), ‖σ (x i)‖ ≤ s * M i) →
+            Submodule.Quotient.mk x = z • wCls α M H i₀ →
+              ∀ (w : NumberField.InfinitePlace E), w z ≤ s * lineRadius α M H i₀ w
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

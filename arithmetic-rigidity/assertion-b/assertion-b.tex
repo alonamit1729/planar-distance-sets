@@ -71,9 +71,9 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, on the
 theorem of Guth and Katz on rich motions, which another Lean project proves, Sections
-22.3 to~22.5, and Section~22.6 apart from 2 passages that Assertion~B does not use. The
-last sections describe them, state what a formal proof still has to supply, and list what
-remains to be done.
+22.3 to~22.5, Section~22.6 apart from 2 passages that Assertion~B does not use, and the
+first 2 paragraphs of Section~22.7. The last sections describe them, state what a formal
+proof still has to supply, and list what remains to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -226,11 +226,23 @@ comparison is exceptional. So these comparisons number at most
 $(c_2+12\,C_1C+3)\,\omega n^3R^{0.21}$, where $c_2$ is the constant of the exceptions to
 (22.3), $C_1$ the constant of the first line of (22.2), and $C$ the constant of Guth and
 Katz. With the first passage this gives $C_1\,|\cE|\ge(\theta-o(1))\,n^2$ and
-$\dim_EW_0=1$, the 2 facts from which Section~22.7 builds the box.
+$\dim_EW_0=1$, the 2 facts from which Section~22.7 builds the box. The nineteenth is the
+first 2 paragraphs of Section~22.7, which prepare the box. When the long directions span a
+line, with generator $w_*$, the lattice points on it are the multiples $a\,w_*$ with $a$
+in a fractional ideal $\fa$ of the field of rotations $E$. For each embedding $\sigma$ of
+$E$ let $T_\sigma$ be the supremum of the moduli at $\sigma$ of the
+$\lambda\in E\otimes_\Q\R$ for which $\lambda w_*$ lies in the convex body. Estimate
+(22.5) and a count of the points of a fractional ideal in a box, which is Minkowski's
+theorem for many lattice points, give
+\[
+   \prod_\sigma T_\sigma\ \le\ n\,e^{R^7}\sqrt{|\disc E|}\;\Nm_E\fa .
+\]
+The manuscript has a further factor $\exp(O(d\log(2d)))$ on the right; the proof in Lean
+does without it.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 18
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 19
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -996,18 +1008,20 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Eighteen passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Nineteen passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 15 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 16 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
 Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
 count of Section~22.5 for one pair of offsets, the fourteenth and the fifteenth are
 its second count for one pair of offsets, the sixteenth is the sum over the pairs of
 offsets, which ends that section, the seventeenth is the first step of Section~22.6,
-the cost of the comparisons in the exceptional cases, and the eighteenth is the rest of
-that section, the relation (22.12). The thirteenth also contains the one count
-of Section~22.2 that item~5 leaves out. Their proofs use
-additive combinatorics, linear algebra and the arithmetic of the number field.
+the cost of the comparisons in the exceptional cases, the eighteenth is the rest of
+that section, the relation (22.12), and the nineteenth is the first 2 paragraphs of
+Section~22.7, the fractional ideal and the radii. The thirteenth also contains the one
+count of Section~22.2 that item~5 leaves out. Their proofs use
+additive combinatorics, linear algebra, the arithmetic of the number field and, in the
+nineteenth, the geometry of numbers.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
 project. Every theorem named below is proved with no \texttt{sorry} and no axiom beyond the
@@ -1524,7 +1538,8 @@ factor $e^{2R^3}$ absorbs it. The second is $1+rHe^{R^3}\le e^{R^6}$ for
 $H\le e^{2R^5}$, which holds because $1+r\le e^R$ and $R+R^3+2R^5\le R^6$ for $R\ge8$;
 it places the lifts within the range of the count of evaluations. The count in Lean is of
 classes in $W_*$. That the body $\mathcal K$ is compact and convex is not used for (22.5)
-and is not formalized; Section~22.7 uses it.
+and is not formalized. Section~22.7 appeals to both properties; its proof in item~19
+does without them.
 \item \emph{Section~22.3: the long indices.} The files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Cramer.lean}{Cramer.lean}
 and
@@ -1591,8 +1606,8 @@ $\log D\le d\,r\,(r+2R^5+R^8)\le R^{10}$; the 2 conditions $2rd\le R$ and $8d\le
 those of items 9 and~10. With this item every statement of Section~22.3 has a formal proof,
 apart from the remark that $\mathcal K$ is compact and convex. The section is used in
 Section~22.5, whose first count is items 12 and~13 and whose second count is items 14
-and~15, with the sum over the pairs of offsets in item~16, and in Section~22.7, which is
-not formalized.
+and~15, with the sum over the pairs of offsets in item~16, and in Section~22.7, whose
+first 2 paragraphs are item~19.
 \item \emph{Section~22.5, first count: the fibers of the projection, estimate (22.9), and
 the coordinate that carries the denominator.} The files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ProjectionFibers.lean}{ProjectionFibers.lean}
@@ -2615,6 +2630,138 @@ Not formalized: its 2 passages on the additional hypotheses of Proposition~22.1,
 give $|\cE|\ge(1-O(R^{-0.04}))\,n^2$. They lead to the stronger conclusion of the
 proposition, which the proof of Assertion~B does not use; the proof of Assertion~C does,
 in Section~32.4.
+\item \emph{Section~22.7: the fractional ideal, the radii and the volume estimate.} The
+files are
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/LatticePoints.lean}{LatticePoints.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/IdealRadii.lean}{IdealRadii.lean}.
+Section~22.7 begins: ``Choose a long generator $w_*$ of the line $W_0$ with
+$\gamma=\varphi(w_*)\ne0$. Write $\Lambda\cap W_0=\fa w_*$,
+$\mathcal C=\{\lambda\in E_\infty:\lambda w_*\in\mathcal K\}$. Here $\fa$ is a fractional
+ideal. It contains 1 and is a submodule of a fixed scalar multiple of $\mathcal O_E$, as
+seen by using any $E$-linear coordinate nonzero at $w_*$. For each embedding let
+$T_\sigma>0$ be the largest modulus of that component on the compact set $\mathcal C$,
+with equal radii at conjugate embeddings. Positivity follows from the defining coordinate
+of $w_*$. Componentwise multiplication by any $\lambda$ with all moduli at most one
+preserves $\mathcal K$, by its construction. Hence $\mathcal C$ contains a product of
+intervals and disks of radii $T_\sigma/d$, by isolating one real coordinate or complex
+pair at a time and using convexity.'' The second paragraph counts the points of $\fa$ in
+that product $\mathcal R$: ``The covolume of $\fa$ is
+$2^{-r_2}\sqrt{|\disc E|}\,\Nm_E\fa$, by the basis determinant. [\dots] Averaging over
+translations modulo $\fa$, the mean number of lattice points in a translate of
+$\frac12\mathcal R$ is its volume divided by the covolume. In a translate attaining at
+least the mean, subtract one of these lattice points from all the others and itself to
+get as many points in $\mathcal R$. Therefore (22.5) yields
+\[
+   \prod_\sigma T_\sigma\ \le\ n\,\exp\big(R^7+O(d\log(2d))\big)\,
+   \sqrt{|\disc E|}\,\Nm_E\fa .\text{''}
+\]
+This item proves these 2 paragraphs. The generator is the class $w_*=w_{i_0}$ of a
+standard vector, with $w_{i_0}\ne0$ and $M_{i_0}\ge1$. The class is not zero when
+$\varphi(w_{i_0})=\alpha e_{i_0}\ne0$ (\texttt{wCls\_ne\_zero}).
+
+\emph{Lattice points with multiplicity.} Mathlib has Blichfeldt's principle and
+Minkowski's theorem for one lattice point other than 0, and the covolume of a fractional
+ideal in $E_\infty$. The manuscript needs many points, so the first file proves the
+versions with multiplicity.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exists\_card\_lt\_forall\_mem\_vadd}: let $F$ be a fundamental domain of a
+countable group $L$ that acts on a measure space and preserves the measure $\mu$, and let
+$\mu(s)>k\,\mu(F)$. Then some point lies in more than $k$ of the translates $g+s$,
+$g\in L$. This is the average over the translations and the translate that attains it.
+\item \texttt{exists\_card\_lt\_lattice\_of\_mul\_measure\_lt}: a convex set $s$,
+symmetric about 0, with $\mu(s)>k\,2^{\dim}\mu(F)$ contains more than $k$ points of the
+lattice $L$. The proof applies the first theorem to $\frac12s$ and subtracts one of the
+lattice points from all of them.
+\item \texttt{exists\_card\_lt\_mem\_ideal\_lt} and
+\texttt{prod\_pow\_mult\_le\_of\_card\_le}: let $I$ be a nonzero fractional ideal of a
+number field $K$ and $f_w\ge0$ a number for each place $w$. If the box
+$\{x:|x|_w<f_w\text{ for all }w\}$ contains at most $N$ elements of $I$, then
+\[
+   \prod_wf_w^{m_w}\ \le\ N\,\sqrt{|\disc K|}\;\Nm(I),
+\]
+with $m_w=1$ at a real place and $m_w=2$ at a complex place, so that the product is over
+all embeddings.
+\end{itemize}
+For the last theorem the box has volume $2^{r_1}\pi^{r_2}\prod_wf_w^{m_w}$ and the ideal has
+covolume $2^{-r_2}\sqrt{|\disc K|}\,\Nm(I)$, both from Mathlib, and the degree is
+$r_1+2r_2$. So the second theorem gives more than $k$ points as soon as
+$k\,2^{r_1+r_2}\sqrt{|\disc K|}\,\Nm(I)<2^{r_1}\pi^{r_2}\prod_wf_w^{m_w}$; one takes
+$k=\lfloor N\rfloor$ and uses $2\le\pi$.
+
+\emph{The ideal.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{lineCoeffs}, \texttt{lineIdeal}: $\fa=\{a\in E:\ a\,w_*\in\Lambda\}$, a
+module over $\mathcal O_E$ that contains 1 (\texttt{one\_mem\_lineIdeal}).
+\item \texttt{isFractional\_lineCoeffs}: some nonzero $b\in\mathcal O_E$ has
+$b\,\fa\subseteq\mathcal O_E$, so $\fa$ is a fractional ideal. The proof is the one
+indicated: an $E$-linear form $g$ on $W_*$ with $g(w_*)=1$ gives
+$a=g(a\,w_*)=\sum_ix_i\,g(w_i)$ for $a\in\fa$ and an integral vector $x$ with
+$[x]=a\,w_*$, and $b$ is a common denominator of the numbers $g(w_i)$.
+\item \texttt{mem\_lattice\_inter\_longSpan\_iff}: if $\dim_EW_0=1$ and $i_0$ is a long
+index, the elements of $\Lambda$ in $W_0$ are the $a\,w_*$ with $a\in\fa$. This is
+$\Lambda\cap W_0=\fa w_*$.
+\end{itemize}
+
+\emph{The set $\mathcal C$ and the radii.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{InLine}: $c\in\mathcal C$ means that $c\,e_{i_0}-y$ lies in the extended
+$N_H$ for some $y\in E_\infty^r$ with $|y_i|_w\le M_i$ at every place $w$, as in item~10.
+\item \texttt{InLine.of\_normAtPlace\_le}: let $\mu_w\in\mathcal C$ be given for every
+place $w$, and let $c\in E_\infty$ have $|c|_w\le|\mu_w|_w$ for all $w$. Then
+$c\in\mathcal C$.
+\item \texttt{exists\_bound\_of\_inLine}: $\mathcal C$ is bounded at every place.
+\item \texttt{lineRadius}: $T_w$, the supremum of $|c|_w$ over $c\in\mathcal C$. Then
+$|c|_w\le T_w$ on $\mathcal C$, $T_w\ge1$ because $1\in\mathcal C$
+(\texttt{one\_le\_lineRadius}), and every $c$ with $|c|_w<T_w$ for all $w$ lies in
+$\mathcal C$ (\texttt{inLine\_of\_normAtPlace\_lt\_lineRadius}).
+\end{itemize}
+The second theorem says that $\mathcal C$ is a product of intervals and disks, one for
+each place. The reason is that $E_\infty$ is the product of the completions $E_w$, the box
+of the vectors $y$ is a product over the places, and the extended $N_H$ is a module over
+$E_\infty$, so it is a product over the places as well (\texttt{diagMixed\_mem}). In the
+proof, $c=\rho\cdot\mu$ with $\mu$ the element whose component at $w$ is that of
+$\mu_w$ and $|\rho|_w\le1$, and the vector $y$ for $c$ is $\rho$ times the vector whose
+components at $w$ are those of the vector for $\mu_w$. For the bound, the form $g$
+extends to $E_\infty^r$, vanishes on the extended $N_H$, and gives
+$c=\sum_iy_i\,g(w_i)$ for $c\in\mathcal C$ with its vector $y$, so
+$|c|_w\le\sum_iM_i\,|g(w_i)|_w$.
+
+\emph{The volume estimate.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{prod\_normAtPlace\_pow\_le}: if $|\Lambda\cap\mathcal K|\le N$ and
+$\mu_w\in\mathcal C$ for every place $w$, then
+$\prod_w|\mu_w|_w^{m_w}\le N\sqrt{|\disc E|}\,\Nm\fa$.
+\item \texttt{prod\_lineRadius\_pow\_le}: if $|\Lambda\cap\mathcal K|\le N$, then
+$\prod_wT_w^{m_w}\le N\sqrt{|\disc E|}\,\Nm\fa$.
+\item \texttt{prod\_lineRadius\_le\_explicit}: under the hypotheses of (22.5) in item~10,
+\[
+   \prod_\sigma T_\sigma\ \le\ n\,e^{R^7}\,\sqrt{|\disc E|}\;\Nm_E\fa ,
+\]
+the product over all embeddings $\sigma$ of $E$.
+\item \texttt{apply\_le\_mul\_lineRadius}: if $z\,w_*=[x]$ for $z\in E$ and a vector
+$x\in E^r$ whose conjugates are at most $s\,M_i$ in coordinate $i$, then
+$|\sigma z|\le s\,T_\sigma$ for every embedding $\sigma$.
+\end{itemize}
+For the first theorem, an $a\in\fa$ with $|a|_w<|\mu_w|_w$ at every place lies in
+$\mathcal C$, so $a\,w_*\in\Lambda\cap\mathcal K$, and $a\mapsto a\,w_*$ is injective.
+So the box with the radii $|\mu_w|_w$ holds at most $N$ elements of $\fa$, and the count
+above applies. The second follows from the first with $\mu_w\in\mathcal C$ such that
+$|\mu_w|_w>t\,T_w$, for every $t<1$. The last theorem is what the last paragraph of
+Section~22.7 uses, with $s=e^{2R^3}$: there $z\,w_*$ ``is in $e^{2R^3}\mathcal K$'',
+and so $|\sigma z|\le e^{2R^3}T_\sigma$.
+
+Three differences from the manuscript. The radii of the product inside $\mathcal C$ are
+$T_\sigma$ and not $T_\sigma/d$, so the factor $\exp(O(d\log(2d)))$ does not occur; the
+estimate proved implies the one stated. Second, $T_\sigma$ is a supremum and not a
+maximum. Nothing more is used, so the compactness of $\mathcal C$ and the convexity of
+$\mathcal K$, which item~10 left aside, are not needed. Third, the radii are indexed by
+the places of $E$, which makes them equal at conjugate embeddings.
+
+Not formalized yet: the last paragraph of Section~22.7. It takes a pair $(p,q)\in\cE$
+to the number $z=(p-q)/\gamma\in E$ with $m_0z\in\fa$ and $|\sigma z|\le e^{2R^3}T_\sigma$,
+bounds the parameters of the box by $R^{20}$ with the discriminant bound of item~9, and
+fixes the point $q$.
 \end{enumerate}
 Of what the theorem of item~1 takes as hypotheses, the count of the comparisons and the
 structure of the labels are now theorems (item~18, which rests on items 4 to~17: items 4,
@@ -2623,8 +2770,9 @@ items 12 to~16 Section~22.5, and items 17 and~18 Section~22.6). Each of these th
 has hypotheses of its own on the field $E$, the rotations, the level $H$ and the long
 indices, and their derivation in one setting from the hypotheses (22.1) to (22.3) of
 Proposition~22.1 is not formalized. Nor are the bound \eqref{eq:22-2}, the retained
-segments with their colours, the estimate (25.6), and the construction of the box in
-Section~22.7. So the formal target
+segments with their colours, the estimate (25.6), and the last paragraph of
+Section~22.7, which builds the box from the relation $\cE$ with the ideal and the radii of
+item~19. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
 moved.
 
@@ -2677,16 +2825,17 @@ draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13),
 theorem of Guth and Katz, which has a formal proof outside the project.
 Section~22.3 is done (items 6, 7 and 9 to~11), Section~22.4 is done (item~8), and
 Section~22.5 is done (items 12 to~16), and Section~22.6 is done as far as Assertion~B
-uses it (items 17 and~18). What is left of that proposition is Section~22.7, which builds
-the box from the relation $\cE$, and the assembly: the theorems of items 4 to~18 have
-hypotheses of their own, and these have to be derived in one setting from the hypotheses
-of the proposition.
+uses it (items 17 and~18). Of Section~22.7 the first 2 paragraphs are done (item~19): the
+fractional ideal, the radii and the volume estimate. What is left of that proposition is
+the last paragraph of Section~22.7, which builds the box from the relation $\cE$, and the
+assembly: the theorems of items 4 to~19 have hypotheses of their own, and these have to be
+derived in one setting from the hypotheses of the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 18 passages of
+assistant. So far a proof assistant has checked the 19 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
