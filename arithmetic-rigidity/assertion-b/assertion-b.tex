@@ -71,7 +71,7 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, apart
 from one count and on the theorem of Guth and Katz on rich motions, which another Lean
-project proves, Section~22.3 as far as estimate (22.5), and Section~22.4. The last
+project proves, and Sections 22.3 and~22.4. The last
 sections describe them, state what a formal proof still has to supply, and list what remains
 to be done.
 \end{abstract}
@@ -166,11 +166,16 @@ of rotations whose conjugates are at most $e^{R^6}M_i$ take at most $n\,e^{R^7}$
 The tenth completes that part of Section~22.3: every element of $E\otimes_\Q\R$, for $E$
 the field of rotations, is within $e^{R^3}$ at every embedding of an integer of $E$, and
 estimate (22.5) follows, by which the lattice of Section~22.3 has at most $n\,e^{R^7}$
-points in the convex body of that section.
+points in the convex body of that section. The eleventh is the last paragraph of
+Section~22.3: after the quotient by the directions of the long indices, the classes of the
+standard vectors have integral coordinates in a basis once they are multiplied by one
+integer $D\le e^{R^{10}}$, and $D$ times every lattice point in the span of the long
+directions lies in the lattice that the long indices generate. With it all of Section~22.3
+is formalized.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 10
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 11
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -936,11 +941,11 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Ten passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Eleven passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 7 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
-are Section~22.2, its first step, the sixth, the seventh, the ninth and the tenth are
-Section~22.3 as far as estimate (22.5), and the eighth is Section~22.4. Their proofs use
+The other 8 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
+Section~22.3, and the eighth is Section~22.4. Their proofs use
 additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
 \gdir{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB}{AssertionB} of the Lean
@@ -1235,8 +1240,8 @@ $r\le R^{0.01}$.
 
 The bounds for the index of the span of the $\gamma_j$ and for the discriminant, and the
 count of evaluations, are item~9. The rounding in this basis and the count (22.5) of
-lattice points are item~10. Not formalized of Section~22.3: its last paragraph, on the long
-indices and their 2 consequences.
+lattice points are item~10, and the last paragraph of Section~22.3, on the long indices, is
+item~11.
 \item \emph{Section~22.4, the lifted motion equation}, in
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Lifting.lean}{Lifting.lean}.
 For fixed offsets $s$ and $t$, Section~22.4 of \cite{P} considers the solutions of the
@@ -1454,11 +1459,77 @@ $H\le e^{2R^5}$, which holds because $1+r\le e^R$ and $R+R^3+2R^5\le R^6$ for $R
 it places the lifts within the range of the count of evaluations. The count in Lean is of
 classes in $W_*$. That the body $\mathcal K$ is compact and convex is not used for (22.5)
 and is not formalized; Section~22.7 uses it.
+\item \emph{Section~22.3: the long indices.} The files are
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Cramer.lean}{Cramer.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/LongIndices.lean}{LongIndices.lean}.
+The last paragraph of Section~22.3 reads: ``Call indices with $M_i\ge e^{R^8}$ long. Let
+$W_0\subset W_*$ be the $E$-span of their images and let $\psi:W_*\to W_*/W_0$ be
+projection. Some index has log width $\ge L^{0.9}$ by (22.1), so $W_0\ne0$, as its image
+has nonzero evaluation. We need two consequences of the cutoff for short indices. (1)~In a
+suitable basis all $\psi(w_i)$ have a common integer denominator $\le e^{R^{10}}$, and
+cleared coordinates integral with conjugates bounded by $e^{R^{10}}$. Indeed the quotient is
+obtained on the short coordinates by factoring out the restrictions of the defining
+relations to those coordinates. Extend a basis of these restrictions by standard vectors and
+invert using determinants. The matrices have order at most $r$ and entries bounded by
+$He^{R^8}$ at all embeddings. Use the absolute rational norm of a nonzero determinant to
+clear its inverse. (2)~For $\Lambda_0=\sum_{i\ \mathrm{long}}\mathcal O_Ew_i$ there is a
+single integer $1\le D_0\le e^{R^{10}}$ with $D_0(\Lambda\cap W_0)\subseteq\Lambda_0$.
+Indeed if $[x]\in W_0$ with $x$ integral then its short coordinates are a combination of the
+restricted relations in the preceding basis. Clear the coefficients using the same
+determinant, and subtract the matching combination of full relations from $D_0x$. The long
+coordinates remain integral, irrespective of their sizes.''
+
+In Lean the long indices are any set of indices, and the others are the short ones. The
+classes $w_i$ are \texttt{wCls}, the space $W_0$ is \texttt{longSpan}, and $\psi$ is
+\texttt{projLong}.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{mk\_mem\_longSpan\_iff\_restr}: $[x]\in W_0$ exactly when the restriction of
+$x$ to the short coordinates lies in the span $V$ of the restrictions of the integral
+relations of size $H$. This is the sentence ``the quotient is obtained on the short
+coordinates''.
+\item \texttt{exists\_clearing\_of\_basis}: let $v_1,\dots,v_m$ be a basis of $E^m$ of
+vectors with entries in $\mathcal O_E$ whose conjugates are at most $B$. There is an integer
+$1\le D\le(m!\,B^m)^{[E:\Q]}$ such that for every $y\in\mathcal O_E^{\,m}$ the number $D$
+times each coordinate of $y$ in this basis lies in $\mathcal O_E$, and has conjugates at
+most $(m!\,B^m)^{[E:\Q]}$ when the entries of $y$ have conjugates at most $B$. The proof is
+Cramer's rule (\texttt{det\_mul\_repr}), the bound $m!\,B^m$ for the conjugates of a
+determinant of order $m$ (\texttt{norm\_det\_le}), and the cofactor of item~8 applied to the
+determinant of the basis: $D$ is the absolute norm of that determinant.
+\item \texttt{exists\_clearing\_of\_span}: let $G$ be a set of vectors of
+$\mathcal O_E^{\,m}$ whose entries have conjugates at most $B\ge1$, with span $V$. A basis
+of $V$ taken from $G$ extends by standard vectors $e_l$, $l\in I_0$, to a basis of $E^m$.
+With the integer $D$ of this basis, the $e_l$ with $l\in I_0$ are independent modulo $V$;
+for every $i$ one has $De_i\equiv\sum_{l\in I_0}a_{il}e_l$ modulo $V$ with
+$a_{il}\in\mathcal O_E$ whose conjugates are at most $(m!\,B^m)^{[E:\Q]}$; and for every
+$x\in V\cap\mathcal O_E^{\,m}$ the vector $Dx$ is a combination of elements of $G$ with
+coefficients in $\mathcal O_E$.
+\item \texttt{exists\_cleared\_basis\_projLong}: the 2 consequences. Suppose $HM_i\le B$
+for every short index $i$, with $B\ge1$. There are a set $I_0$ of short indices and an
+integer $1\le D\le(r!\,B^r)^{[E:\Q]}$ such that the $\psi(w_l)$, $l\in I_0$, are a basis of
+$W_*/W_0$; for every $i$ one has $D\,\psi(w_i)=\sum_{l\in I_0}a_{il}\,\psi(w_l)$ with
+$a_{il}\in\mathcal O_E$ whose conjugates are at most $(r!\,B^r)^{[E:\Q]}$; and for every
+$x\in\mathcal O_E^{\,r}$ with $[x]\in W_0$ there is $y\in\mathcal O_E^{\,r}$, zero at the
+short indices, with $D\,[x]=[y]$. The last statement is
+$D\,(\Lambda\cap W_0)\subseteq\Lambda_0$.
+\item \texttt{exists\_cleared\_basis\_projLong\_explicit}: the statement of the manuscript.
+If the short indices have $M_i\le e^{R^8}$, and $0\le H\le e^{2R^5}$, $[E:\Q]\le d$,
+$2rd\le R$ and $8d\le R$, then $D\le e^{R^{10}}$ and the conjugates of the $a_{il}$ are at
+most $e^{R^{10}}$.
+\item \texttt{longSpan\_ne\_bot}: $W_0\ne0$ when some long index $i$ has
+$\alpha e_i\ne0$.
+\end{itemize}
+One integer $D$ serves in both consequences, as the manuscript indicates with the words
+``the same determinant''. For $B=e^{2R^5+R^8}$ the bound is
+$\log D\le d\,r\,(r+2R^5+R^8)\le R^{10}$; the 2 conditions $2rd\le R$ and $8d\le R$ are
+those of items 9 and~10. With this item every statement of Section~22.3 has a formal proof,
+apart from the remark that $\mathcal K$ is compact and convex. The section is used in
+Sections 22.5 and~22.7, which are not formalized.
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
-to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6, 7, 9 and~10
-Section~22.3 apart from its last paragraph, and item~8 Section~22.4), the estimate
+to~22.5 of \cite{P}, of which items 4 and~5 cover Section~22.2, items 6, 7 and 9 to~11
+Section~22.3, and item~8 Section~22.4), the estimate
 (25.6), and the construction of
 the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
@@ -1510,18 +1581,16 @@ Section~18.2 and the covolume of an ideal from Section~22.7. Of Proposition~22.1
 that decides the proportion is done (item~1 above), in the form of Lemma~\ref{lem:pairs}
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
 draw their proportion from it. Section~22.2 is done as well (items 4 and~5), apart from one
-count and on the theorem of Guth and Katz, which has a formal proof outside the project. Of
-Section~22.3 the basis of monomials, the additive estimate, the choice of the level $H$, the
-discriminant of the basis, the count of evaluations, the rounding in the basis and the
-count (22.5) of lattice points are done (items 6, 7, 9 and~10), and Section~22.4 is done
-(item~8). What is left of that proposition is the last paragraph of Section~22.3, which
-treats the long indices, then Section~22.5 and Section~22.7.
+count and on the theorem of Guth and Katz, which has a formal proof outside the project.
+Section~22.3 is done (items 6, 7 and 9 to~11), and Section~22.4 is done (item~8). What is
+left of that proposition is Section~22.5, the assembly of Section~22.6 from it, and
+Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 10 passages of
+assistant. So far a proof assistant has checked the 11 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

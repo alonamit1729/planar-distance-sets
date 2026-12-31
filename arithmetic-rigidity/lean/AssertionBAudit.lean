@@ -221,6 +221,25 @@ standard_only ncard_latticeInterBody_le
 standard_only ncard_latticeInterBody_le_explicit
 standard_only exists_level_ncard_latticeInterBody_le
 
+-- Cramer's rule with a cleared denominator (`AssertionB/Cramer.lean`).
+standard_only norm_det_le
+standard_only det_mul_repr
+standard_only exists_clearing_of_basis
+standard_only exists_clearing_of_span
+
+-- The long indices, Section 22.3 (`AssertionB/LongIndices.lean`).
+standard_only restr_apply
+standard_only restr_single
+standard_only wCls_mem_longSpan
+standard_only projLong_eq_zero_iff
+standard_only longSpan_ne_bot
+standard_only mem_span_single_iff
+standard_only mk_mem_longSpan_iff
+standard_only mk_mem_longSpan_iff_restr
+standard_only exists_cleared_basis_projLong
+standard_only clearing_bound_le_exp
+standard_only exists_cleared_basis_projLong_explicit
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -320,5 +339,15 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @ncard_latticeInterBody_le
 #check @ncard_latticeInterBody_le_explicit
 #check @exists_level_ncard_latticeInterBody_le
+#check @exists_clearing_of_basis
+#check @exists_clearing_of_span
+#print restr
+#print wCls
+#print longSpan
+#print projLong
+#check @longSpan_ne_bot
+#check @mk_mem_longSpan_iff
+#check @exists_cleared_basis_projLong
+#check @exists_cleared_basis_projLong_explicit
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions

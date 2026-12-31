@@ -169,6 +169,21 @@ PASS ArithmeticRigidity.AssertionB.evalQ_mapsTo [propext, Classical.choice, Quot
 PASS ArithmeticRigidity.AssertionB.ncard_latticeInterBody_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.ncard_latticeInterBody_le_explicit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_level_ncard_latticeInterBody_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_det_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.det_mul_repr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_clearing_of_basis [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_clearing_of_span [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.restr_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.restr_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.wCls_mem_longSpan [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.projLong_eq_zero_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.longSpan_ne_bot [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_span_single_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mk_mem_longSpan_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mk_mem_longSpan_iff_restr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_cleared_basis_projLong [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clearing_bound_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_cleared_basis_projLong_explicit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -1005,6 +1020,131 @@ fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] α M H => (relSp
                               ↑(latticeInterBody (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
                                       (fun i => ↑(M i)) H).ncard ≤
                                 ↑P.card * Real.exp (R ^ 7)
+@exists_clearing_of_basis : ∀ {E : Type u_1} [inst : Field E] {s : Type u_2} [inst_1 : Fintype s] [DecidableEq s]
+  [inst_3 : NumberField E] (v : Module.Basis s E (s → E)) {B : ℝ},
+  (∀ (j i : s), IsIntegral ℤ (v j i)) →
+    (∀ (j i : s) (σ : E →+* ℂ), ‖σ (v j i)‖ ≤ B) →
+      ∃ D,
+        1 ≤ D ∧
+          ↑D ≤ (↑(Fintype.card s).factorial * B ^ Fintype.card s) ^ Module.finrank ℚ E ∧
+            (∀ (y : s → E), (∀ (i : s), IsIntegral ℤ (y i)) → ∀ (j : s), IsIntegral ℤ (↑D * (v.repr y) j)) ∧
+              ∀ (y : s → E),
+                (∀ (i : s), IsIntegral ℤ (y i)) →
+                  (∀ (i : s) (σ : E →+* ℂ), ‖σ (y i)‖ ≤ B) →
+                    ∀ (j : s) (σ : E →+* ℂ),
+                      ‖σ (↑D * (v.repr y) j)‖ ≤ (↑(Fintype.card s).factorial * B ^ Fintype.card s) ^ Module.finrank ℚ E
+@exists_clearing_of_span : ∀ {E : Type u_1} [inst : Field E] {s : Type u_2} [inst_1 : Fintype s]
+  [inst_2 : DecidableEq s] [inst_3 : NumberField E] {G : Set (s → E)} {B : ℝ},
+  1 ≤ B →
+    (∀ g ∈ G, ∀ (i : s), IsIntegral ℤ (g i)) →
+      (∀ g ∈ G, ∀ (i : s) (σ : E →+* ℂ), ‖σ (g i)‖ ≤ B) →
+        ∃ I₀ J₁ g D,
+          (∀ j ∈ J₁, g j ∈ G) ∧
+            1 ≤ D ∧
+              ↑D ≤ (↑(Fintype.card s).factorial * B ^ Fintype.card s) ^ Module.finrank ℚ E ∧
+                (∀ (t : s → E), ∑ l ∈ I₀, t l • Pi.single l 1 ∈ Submodule.span E G → ∀ l ∈ I₀, t l = 0) ∧
+                  (∀ (i : s),
+                      ∃ a,
+                        (∀ (l : s), IsIntegral ℤ (a l)) ∧
+                          (∀ (l : s) (σ : E →+* ℂ),
+                              ‖σ (a l)‖ ≤ (↑(Fintype.card s).factorial * B ^ Fintype.card s) ^ Module.finrank ℚ E) ∧
+                            ↑D • Pi.single i 1 - ∑ l ∈ I₀, a l • Pi.single l 1 ∈ Submodule.span E G) ∧
+                    ∀ x ∈ Submodule.span E G,
+                      (∀ (i : s), IsIntegral ℤ (x i)) →
+                        ∃ c, (∀ (j : s), IsIntegral ℤ (c j)) ∧ ↑D • x = ∑ j ∈ J₁, c j • g j
+def ArithmeticRigidity.AssertionB.restr.{u_1, u_3} : {E : Type u_1} →
+  {ι : Type u_3} → [inst : Field E] → (Lg : Set ι) → (ι → E) →ₗ[E] { i // i ∉ Lg } → E :=
+fun {E} {ι} [Field E] Lg => LinearMap.funLeft E E Subtype.val
+def ArithmeticRigidity.AssertionB.wCls.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            [DecidableEq ι] → (α : (ι → E) →ₗ[E] K) → (M : ι → ℝ) → (H : ℝ) → ι → (ι → E) ⧸ relSpan α M H :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι] α M H i =>
+  Submodule.Quotient.mk (Pi.single i 1)
+def ArithmeticRigidity.AssertionB.longSpan.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            [DecidableEq ι] →
+              (α : (ι → E) →ₗ[E] K) → (M : ι → ℝ) → (H : ℝ) → Set ι → Submodule E ((ι → E) ⧸ relSpan α M H) :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι] α M H Lg =>
+  Submodule.span E (wCls α M H '' Lg)
+def ArithmeticRigidity.AssertionB.projLong.{u_1, u_2, u_3} : {E : Type u_1} →
+  {K : Type u_2} →
+    {ι : Type u_3} →
+      [inst : Field E] →
+        [inst_1 : AddCommGroup K] →
+          [inst_2 : _root_.Module E K] →
+            [inst_3 : DecidableEq ι] →
+              (α : (ι → E) →ₗ[E] K) →
+                (M : ι → ℝ) →
+                  (H : ℝ) →
+                    (Lg : Set ι) → (ι → E) ⧸ relSpan α M H →ₗ[E] ((ι → E) ⧸ relSpan α M H) ⧸ longSpan α M H Lg :=
+fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι] α M H Lg => (longSpan α M H Lg).mkQ
+@longSpan_ne_bot : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℝ) (H : ℝ) {Lg : Set ι} {i : ι},
+  i ∈ Lg → α (Pi.single i 1) ≠ 0 → longSpan α M H Lg ≠ ⊥
+@mk_mem_longSpan_iff : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : AddCommGroup K]
+  [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] [Fintype ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℝ) (H : ℝ)
+  (Lg : Set ι) (x : ι → E), Submodule.Quotient.mk x ∈ longSpan α M H Lg ↔ ∃ n ∈ relSpan α M H, ∀ i ∉ Lg, x i = n i
+@exists_cleared_basis_projLong : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : AddCommGroup K] [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι]
+  [inst_5 : NumberField E] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ} {H B : ℝ} (Lg : Set ι),
+  1 ≤ B →
+    (∀ i ∉ Lg, H * M i ≤ B) →
+      ∃ I₀ D,
+        (∀ l ∈ I₀, l ∉ Lg) ∧
+          1 ≤ D ∧
+            ↑D ≤ (↑(Fintype.card ι).factorial * B ^ Fintype.card ι) ^ Module.finrank ℚ E ∧
+              LinearIndepOn E (fun l => (projLong α M H Lg) (wCls α M H l)) ↑I₀ ∧
+                (∀ (z : ((ι → E) ⧸ relSpan α M H) ⧸ longSpan α M H Lg),
+                    z ∈ Submodule.span E ((fun l => (projLong α M H Lg) (wCls α M H l)) '' ↑I₀)) ∧
+                  (∀ (i : ι),
+                      ∃ a,
+                        (∀ (l : ι), IsIntegral ℤ (a l)) ∧
+                          (∀ (l : ι) (σ : E →+* ℂ),
+                              ‖σ (a l)‖ ≤ (↑(Fintype.card ι).factorial * B ^ Fintype.card ι) ^ Module.finrank ℚ E) ∧
+                            ↑D • (projLong α M H Lg) (wCls α M H i) =
+                              ∑ l ∈ I₀, a l • (projLong α M H Lg) (wCls α M H l)) ∧
+                    ∀ (x : ι → E),
+                      (∀ (i : ι), IsIntegral ℤ (x i)) →
+                        Submodule.Quotient.mk x ∈ longSpan α M H Lg →
+                          ∃ y,
+                            (∀ (i : ι), IsIntegral ℤ (y i)) ∧
+                              (∀ i ∉ Lg, y i = 0) ∧ ↑D • Submodule.Quotient.mk x = Submodule.Quotient.mk y
+@exists_cleared_basis_projLong_explicit : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : AddCommGroup K] [inst_2 : _root_.Module E K] [inst_3 : DecidableEq ι] [inst_4 : Fintype ι]
+  [inst_5 : NumberField E] (α : (ι → E) →ₗ[E] K) {M : ι → ℝ} {H R : ℝ} {d : ℕ} (Lg : Set ι),
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        0 ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, M i ≤ Real.exp (R ^ 8)) →
+              ∃ I₀ D,
+                (∀ l ∈ I₀, l ∉ Lg) ∧
+                  1 ≤ D ∧
+                    ↑D ≤ Real.exp (R ^ 10) ∧
+                      LinearIndepOn E (fun l => (projLong α M H Lg) (wCls α M H l)) ↑I₀ ∧
+                        (∀ (z : ((ι → E) ⧸ relSpan α M H) ⧸ longSpan α M H Lg),
+                            z ∈ Submodule.span E ((fun l => (projLong α M H Lg) (wCls α M H l)) '' ↑I₀)) ∧
+                          (∀ (i : ι),
+                              ∃ a,
+                                (∀ (l : ι), IsIntegral ℤ (a l)) ∧
+                                  (∀ (l : ι) (σ : E →+* ℂ), ‖σ (a l)‖ ≤ Real.exp (R ^ 10)) ∧
+                                    ↑D • (projLong α M H Lg) (wCls α M H i) =
+                                      ∑ l ∈ I₀, a l • (projLong α M H Lg) (wCls α M H l)) ∧
+                            ∀ (x : ι → E),
+                              (∀ (i : ι), IsIntegral ℤ (x i)) →
+                                Submodule.Quotient.mk x ∈ longSpan α M H Lg →
+                                  ∃ y,
+                                    (∀ (i : ι), IsIntegral ℤ (y i)) ∧
+                                      (∀ i ∉ Lg, y i = 0) ∧ ↑D • Submodule.Quotient.mk x = Submodule.Quotient.mk y
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
