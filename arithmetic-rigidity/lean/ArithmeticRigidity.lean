@@ -8,6 +8,7 @@ import ArithmeticRigidity.AssertionB.BoxPoints
 import ArithmeticRigidity.AssertionB.BoxTransport
 import ArithmeticRigidity.AssertionB.Chain
 import ArithmeticRigidity.AssertionB.ClearedProjection
+import ArithmeticRigidity.AssertionB.CoefficientField
 import ArithmeticRigidity.AssertionB.ComparisonCost
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
@@ -15,6 +16,7 @@ import ArithmeticRigidity.AssertionB.DenominatorSum
 import ArithmeticRigidity.AssertionB.DoublingProgression
 import ArithmeticRigidity.AssertionB.Evaluations
 import ArithmeticRigidity.AssertionB.ExceptionalPairs
+import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.GuthKatzBound
 import ArithmeticRigidity.AssertionB.HeightCompression
@@ -36,9 +38,11 @@ import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.RotationField
 import ArithmeticRigidity.AssertionB.Rounding
+import ArithmeticRigidity.AssertionB.ShortModel
 import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.AssertionB.ValuationBasis
 import ArithmeticRigidity.AssertionB.WideGenerators
+import ArithmeticRigidity.AssertionB.ZeroDivisors
 import ArithmeticRigidity.AssertionB.ZeroProjection
 import ArithmeticRigidity.AssertionB.ZeroProjectionSum
 import ArithmeticRigidity.Constants

@@ -587,6 +587,58 @@ PASS ArithmeticRigidity.AssertionB.exists_content_count_param [propext, Classica
 PASS ArithmeticRigidity.AssertionB.eventually_content_param [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_content_count [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_scalar_count [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.LogSize.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallField_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_smallField [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_eq_succ_of_doubling [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_coefficientField [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_extend_embedding [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linEval_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prodEval_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prodEval_tens [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_stable_pair [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.QuotCoords.map_eq_zero_of_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.QuotCoords.map_eq_zero_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.QuotCoords.map_of_supp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.QuotCoords.map_map [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.QuotCoords.map_eq_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_quotCoords [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.tens_single_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eq_sum_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.tens_single_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.tens_mem_relProd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_tens [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linEval_proj [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prodEval_proj [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prodEval_proj_tens [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_eq_zero_of_prodEval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.proj_eq_zero_of_linEval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_quotCoords_relLin [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_quotCoords_relProd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eval_eq_zero_of_mem_span [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zeros_finite_of_bounded [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rankLeOne_tensC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_eq_tensC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.linT_tensC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_bound_tensC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_zeros_fiberEqs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finite_fiber [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_transport [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finrank_adjoin_le_prod [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_trace_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.CoeffBound.add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.CoeffBound.sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.CoeffBound.sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coeffBound_monomial [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.minpoly_eq_of_forall [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.forall_natCast_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_of_forall [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_rat_of_natCast_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.aeval_ringHom_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.false_of_algebraic_relation [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eval₂_monomial_pair [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.totalDegree_monomial_pair_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.no_zero_divisors [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -4740,6 +4792,138 @@ fun {k} [Field k] {ι} {ν} A₀ A => insert (fun a => ↑(A₀ a)) (Set.range f
                                             ∃ x ∈ G₁,
                                               ∃ y ∈ G₂, ∀ (a : ν), ↑(affForm A₀ A x a) = c * ↑(affForm B₀ B y a)) →
                                           ↑Λ.card ≤ Real.exp (9 * L ^ τ)
+def ArithmeticRigidity.AssertionB.LogSize.{u_1} : {E : Type u_1} → [Field E] → E → ℝ → Prop :=
+fun {E} [Field E] x h =>
+  ∃ D, 1 ≤ D ∧ ↑D ≤ Real.exp h ∧ IsIntegral ℤ (↑D * x) ∧ ∀ (σ : E →+* ℂ), ‖σ (↑D * x)‖ ≤ Real.exp h
+def ArithmeticRigidity.AssertionB.smallField.{u_1} : (K : Type u_1) →
+  [inst : Field K] → [inst_1 : CharZero K] → ℝ → IntermediateField ℚ K :=
+fun K [Field K] [CharZero K] h => IntermediateField.adjoin ℚ {z | LogSize z h}
+exists_coefficientField : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] (a : ℝ),
+  0 ≤ a →
+    ∃ j,
+      2 ^ j ≤ Module.finrank ℚ K ∧
+        ∀ (z : K), LogSize z (Real.exp (2 ^ j * a) ^ 2) → z ∈ smallField K (Real.exp (2 ^ j * a))
+def ArithmeticRigidity.AssertionB.relLin.{u_1, u_2, u_3} : (k : Type u_1) →
+  {K : Type u_2} →
+    [inst : Field k] →
+      [inst_1 : Field K] → [Algebra k K] → {ι : Type u_3} → [Fintype ι] → (ι → K) → ℝ → Submodule k (ι → k) :=
+fun k {K} [Field k] [Field K] [Algebra k K] {ι} [Fintype ι] α h => relSpan (linEval α) (fun x => 1) (Real.exp h)
+def ArithmeticRigidity.AssertionB.relProd.{u_1, u_2, u_3} : (k : Type u_1) →
+  {K : Type u_2} →
+    [inst : Field k] →
+      [inst_1 : Field K] → [Algebra k K] → {ι : Type u_3} → [Fintype ι] → (ι → K) → ℝ → Submodule k (ι × ι → k) :=
+fun k {K} [Field k] [Field K] [Algebra k K] {ι} [Fintype ι] α h => relSpan (prodEval α) (fun x => 1) (Real.exp h)
+structure ArithmeticRigidity.AssertionB.QuotCoords.{u_1, u_2} {k : Type u_1} [Field k] {s : Type u_2} [DecidableEq s]
+  (V : Submodule k (s → k)) (B : ℝ) : Type (max u_1 u_2)
+number of parameters: 6
+fields:
+  ArithmeticRigidity.AssertionB.QuotCoords.S : Finset s
+  ArithmeticRigidity.AssertionB.QuotCoords.π : (s → k) →ₗ[k] s → k
+  ArithmeticRigidity.AssertionB.QuotCoords.supp : ∀ (x : s → k), ∀ l ∉ self.S, self.π x l = 0
+  ArithmeticRigidity.AssertionB.QuotCoords.sub_mem : ∀ (x : s → k), x - self.π x ∈ V
+  ArithmeticRigidity.AssertionB.QuotCoords.indep : ∀ (y : s → k), (∀ l ∉ self.S, y l = 0) → y ∈ V → y = 0
+  ArithmeticRigidity.AssertionB.QuotCoords.D : ℕ
+  ArithmeticRigidity.AssertionB.QuotCoords.one_le : 1 ≤ self.D
+  ArithmeticRigidity.AssertionB.QuotCoords.D_le : ↑self.D ≤ B
+  ArithmeticRigidity.AssertionB.QuotCoords.int : ∀ (i l : s), IsIntegral ℤ (↑self.D * self.π (Pi.single i 1) l)
+  ArithmeticRigidity.AssertionB.QuotCoords.bound : ∀ (i l : s) (σ : k →+* ℂ),
+      ‖σ (↑self.D * self.π (Pi.single i 1) l)‖ ≤ B
+constructor:
+  ArithmeticRigidity.AssertionB.QuotCoords.mk.{u_1, u_2} {k : Type u_1} [Field k] {s : Type u_2} [DecidableEq s]
+    {V : Submodule k (s → k)} {B : ℝ} (S : Finset s) (π : (s → k) →ₗ[k] s → k)
+    (supp : ∀ (x : s → k), ∀ l ∉ S, π x l = 0) (sub_mem : ∀ (x : s → k), x - π x ∈ V)
+    (indep : ∀ (y : s → k), (∀ l ∉ S, y l = 0) → y ∈ V → y = 0) (D : ℕ) (one_le : 1 ≤ D) (D_le : ↑D ≤ B)
+    (int : ∀ (i l : s), IsIntegral ℤ (↑D * π (Pi.single i 1) l))
+    (bound : ∀ (i l : s) (σ : k →+* ℂ), ‖σ (↑D * π (Pi.single i 1) l)‖ ≤ B) : QuotCoords V B
+@exists_stable_pair : ∀ {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]
+  {ι : Type u_3} [inst_3 : Fintype ι] (α : ι → K) {h₀ G : ℝ},
+  0 ≤ h₀ →
+    1 ≤ G →
+      ∃ j ≤ Fintype.card ι + Fintype.card ι ^ 2,
+        relLin k α (h₀ * G ^ j) = relLin k α (h₀ * G ^ j * G) ∧ relProd k α (h₀ * G ^ j) = relProd k α (h₀ * G ^ j * G)
+@exists_quotCoords_relLin : ∀ {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : NumberField k] [inst_2 : Field K]
+  [inst_3 : Algebra k K] {ι : Type u_3} [inst_4 : Fintype ι] [inst_5 : DecidableEq ι] (α : ι → K) {h : ℝ},
+  0 ≤ h →
+    Nonempty
+      (QuotCoords (relLin k α h) ((↑(Fintype.card ι).factorial * Real.exp h ^ Fintype.card ι) ^ Module.finrank ℚ k))
+@exists_quotCoords_relProd : ∀ {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : NumberField k]
+  [inst_2 : Field K] [inst_3 : Algebra k K] {ι : Type u_3} [inst_4 : Fintype ι] [inst_5 : DecidableEq ι] (α : ι → K)
+  {h : ℝ},
+  0 ≤ h →
+    Nonempty
+      (QuotCoords (relProd k α h)
+        ((↑(Fintype.card ι ^ 2).factorial * Real.exp h ^ Fintype.card ι ^ 2) ^ Module.finrank ℚ k))
+@proj_eq_zero_of_prodEval : ∀ {k : Type u_1} {K : Type u_2} [inst : Field k] [inst_1 : Field K] [inst_2 : Algebra k K]
+  {ι : Type u_3} [inst_3 : DecidableEq ι] [inst_4 : Fintype ι] {α : ι → K} {h B₂ : ℝ}
+  (c₂ : QuotCoords (relProd k α h) B₂) {h' : ℝ},
+  relProd k α h = relProd k α h' →
+    ∀ {z : ι × ι → k},
+      (prodEval α) z = 0 →
+        ∀ {N : k},
+          N ≠ 0 →
+            (∀ (p : ι × ι), IsIntegral ℤ (N * z p)) →
+              (∀ (p : ι × ι) (σ : k →+* ℂ), ‖σ (N * z p)‖ ≤ Real.exp h') → c₂.π z = 0
+@zeros_finite_of_bounded : ∀ {σ : Type u_1} [inst : Fintype σ] (S : Set (MvPolynomial σ ℂ)) (R : ℝ),
+  (∀ x ∈ zeros S, ‖x‖ ≤ R) → (zeros S).Finite
+@finite_fiber : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [Fintype κ] [DecidableEq ι] (μ : ι → ι → κ → ℂ),
+  (∀ (c d : ι → ℂ), bil μ c d = 0 → c = 0 ∨ d = 0) →
+    ∀ (f : κ → ℂ), f ≠ 0 → ∀ (j : ι), {p | p.1 j = 1 ∧ bil μ p.1 p.2 = f}.Finite
+def ArithmeticRigidity.AssertionB.SmallSolutions : Prop :=
+∀ (C₀ : ℝ),
+  ∃ C,
+    ∀ (k : Type) [inst : Field k] [inst_1 : NumberField k] (σ : k →+* ℂ) (ν J : Type) [inst_2 : Fintype ν]
+      [inst_3 : Fintype J] (f : J → MvPolynomial ν k) (h : ℝ),
+      0 ≤ h →
+        ↑(Fintype.card J) ≤ C₀ * (↑(Fintype.card ν) + 1) ^ 4 →
+          (∀ (j : J), (f j).totalDegree ≤ 4) →
+            (∀ (j : J) (μ : ν →₀ ℕ), IsIntegral ℤ ((f j).coeff μ) ∧ ∀ (τ : k →+* ℂ), ‖τ ((f j).coeff μ)‖ ≤ Real.exp h) →
+              (∃ y, ∀ (j : J), MvPolynomial.eval₂ σ y (f j) = 0) →
+                ∃ y,
+                  (∀ (j : J), MvPolynomial.eval₂ σ y (f j) = 0) ∧
+                    ∃ D,
+                      1 ≤ D ∧
+                        ∀ (i : ν),
+                          ↑(minpoly ℚ (y i)).natDegree ≤
+                              ↑(Module.finrank ℚ k) * Real.exp (C * (↑(Fintype.card ν) + 1) ^ 2) ∧
+                            IsIntegral ℤ (↑D * y i) ∧
+                              ∀ (w : ℂ),
+                                (Polynomial.aeval w) (minpoly ℚ (↑D * y i)) = 0 →
+                                  ‖w‖ ≤
+                                    Real.exp
+                                      (↑(Module.finrank ℚ k) ^ C * Real.exp (C * (↑(Fintype.card ν) + 1) ^ 2) * (1 + h))
+def ArithmeticRigidity.AssertionB.zdBound : ℝ → ℕ → ℕ → ℝ → ℝ :=
+fun C d m B =>
+  (↑d * Real.exp (C * (2 * ↑m + 1) ^ 2)) ^ m *
+    Real.exp (↑d ^ C * Real.exp (C * (2 * ↑m + 1) ^ 2) * (1 + Real.log (↑m ^ 2 * B + 2)))
+@false_of_algebraic_relation : ∀ {K : IntermediateField ℚ ℂ} [NumberField ↥K] (k : IntermediateField ℚ ↥K)
+  {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (α : ι → ↥K) {h h' hk B₁ X E : ℝ}
+  (c₁ : QuotCoords (relLin (↥k) α h) B₁),
+  relLin (↥k) α h = relLin (↥k) α h' →
+    (∀ (z : ↥K), IsIntegral ℤ z → (∀ (ρ : ↥K →+* ℂ), ‖ρ z‖ ≤ Real.exp hk) → z ∈ k) →
+      ∀ (z : ι → ℂ),
+        (∀ i ∉ c₁.S, z i = 0) →
+          ∀ (s₀ : ι),
+            z s₀ = 1 →
+              (∀ (i : ι), ↑(minpoly ℚ (z i)).natDegree ≤ X) →
+                ∀ (D : ℕ),
+                  1 ≤ D →
+                    (∀ (i : ι), IsIntegral ℤ (↑D * z i)) →
+                      (∀ (i : ι) (w : ℂ), (Polynomial.aeval w) (minpoly ℚ (↑D * z i)) = 0 → ‖w‖ ≤ E) →
+                        X ^ Fintype.card ι * E ≤ Real.exp h' →
+                          X ^ Fintype.card ι * E ≤ Real.exp hk → ∑ i, z i * ↑(α i) = 0 → False
+no_zero_divisors : SmallSolutions →
+  ∃ C,
+    ∀ (K : IntermediateField ℚ ℂ) [NumberField ↥K] (k : IntermediateField ℚ ↥K) {ι : Type} [inst : Fintype ι]
+      [inst_1 : DecidableEq ι] (α : ι → ↥K) {h h' hk B₁ B₂ : ℝ} (c₁ : QuotCoords (relLin (↥k) α h) B₁)
+      (c₂ : QuotCoords (relProd (↥k) α h) B₂),
+      relLin (↥k) α h = relLin (↥k) α h' →
+        (∀ (z : ↥K), IsIntegral ℤ z → (∀ (ρ : ↥K →+* ℂ), ‖ρ z‖ ≤ Real.exp hk) → z ∈ k) →
+          zdBound C (Module.finrank ℚ ↥k) (Fintype.card ι) B₂ ≤ Real.exp h' →
+            zdBound C (Module.finrank ℚ ↥k) (Fintype.card ι) B₂ ≤ Real.exp hk →
+              ∀ (σ : ↥k →+* ℂ) (c c' : ι → ℂ),
+                (∀ i ∉ c₁.S, c i = 0) →
+                  (∀ i ∉ c₁.S, c' i = 0) →
+                    (∀ (u : ι × ι), ∑ i, ∑ j, c i * c' j * σ (c₂.π (Pi.single (i, j) 1) u) = 0) → c = 0 ∨ c' = 0
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
