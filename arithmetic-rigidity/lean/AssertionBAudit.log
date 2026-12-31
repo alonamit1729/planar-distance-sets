@@ -391,6 +391,19 @@ PASS ArithmeticRigidity.AssertionB.prod_lineRadius_pow_le [propext, Classical.ch
 PASS ArithmeticRigidity.AssertionB.apply_le_mul_lineRadius [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.wCls_ne_zero [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.prod_lineRadius_le_explicit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_eq_sum_card_rows [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_row_card_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_row_card_ge_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exp_add_four_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.discr_exponent_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finrank_longSpan_eq_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_box_point [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_abs_discr_adjoin_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_abs_discr_adjoin_le_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.box_exponent_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_exp_mul_radii_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.box_of_relation_param [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.box_of_relation_explicit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -3341,6 +3354,149 @@ fun {E} {K} {ι} [Field E] [AddCommGroup K] [_root_.Module E K] [DecidableEq ι]
           (∀ (i : ι) (σ : E →+* ℂ), ‖σ (x i)‖ ≤ s * M i) →
             Submodule.Quotient.mk x = z • wCls α M H i₀ →
               ∀ (w : NumberField.InfinitePlace E), w z ≤ s * lineRadius α M H i₀ w
+@card_eq_sum_card_rows : ∀ {α : Type u_1} [inst : DecidableEq α] {P : Finset α} {Erel : Finset (α × α)},
+  Erel ⊆ P ×ˢ P → Erel.card = ∑ q ∈ P, {p ∈ P | (p, q) ∈ Erel}.card
+@exists_row_card_ge : ∀ {α : Type u_1} [inst : DecidableEq α] {P : Finset α},
+  P.Nonempty → ∀ {Erel : Finset (α × α)}, Erel ⊆ P ×ˢ P → ∃ q ∈ P, Erel.card ≤ P.card * {p ∈ P | (p, q) ∈ Erel}.card
+@exists_row_card_ge_mul : ∀ {α : Type u_1} [inst : DecidableEq α] {P : Finset α},
+  P.Nonempty →
+    ∀ {Erel : Finset (α × α)},
+      Erel ⊆ P ×ˢ P → ∀ {b : ℝ}, b * ↑P.card ^ 2 ≤ ↑Erel.card → ∃ q ∈ P, b * ↑P.card ≤ ↑{p ∈ P | (p, q) ∈ Erel}.card
+@exists_box_point : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : Field K]
+  [inst_2 : Algebra E K] [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {α : (ι → E) →ₗ[E] K} {M : ι → ℕ} {H : ℝ}
+  {Lg : Set ι} [inst_5 : NumberField E] [inst_6 : NumberField K] [inst_7 : DecidableEq K] {U : Finset K} {𝒰 : Finset E}
+  {𝒪 : Finset (K × K)} {P A : Finset K} {sOf : K → K} {xOf : K → ι → ℤ} {R : ℝ},
+  4 * ↑(Module.finrank ℚ E) + 3 ≤ R →
+    (∀ u ∈ 𝒰, rotHeight K ((algebraMap E K) u) ≤ R ^ 2) →
+      (∀ p ∈ P, sOf p ∈ A ∧ (∀ (i : ι), |xOf p i| ≤ 2 * ↑(M i)) ∧ p = sOf p + α (intVec E (xOf p))) →
+        ∀ {i₀ : ι},
+          i₀ ∈ Lg →
+            ∀ (hw : wCls α (fun i => ↑(M i)) H i₀ ≠ 0) {p q : K},
+              (p, q) ∈
+                  rel P (ptLabel α M H Lg sOf xOf)
+                    (relLabels α M H Lg U 𝒰 𝒪 (Finset.image (ptLabel α M H Lg sOf xOf) P)) →
+                ∃ z,
+                  p - q = z • α (Pi.single i₀ 1) ∧
+                    (∀ (w : NumberField.InfinitePlace E),
+                        w z ≤ Real.exp (2 * R ^ 3) * lineRadius α (fun i => ↑(M i)) H i₀ w) ∧
+                      ∃ m, 1 ≤ m ∧ ↑m ≤ Real.exp (R ^ 3) ∧ ↑m * z ∈ lineIdeal α (fun i => ↑(M i)) H hw
+@log_abs_discr_adjoin_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] {S : Set K} {R : ℝ},
+  (∀ u ∈ S, rotHeight K u ≤ R ^ 2) →
+    Real.log |↑(NumberField.discr ↥(IntermediateField.adjoin ℚ S))| ≤
+      2 * ↑(Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S)) *
+          (↑(Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S)) - 1) +
+        2 * ↑(Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S)) *
+          (2 * (↑(Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S)) - 1) * R ^ 2)
+@log_abs_discr_adjoin_le_pow : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] {S : Set K} {R : ℝ} {d : ℕ},
+  Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ≤ d →
+    8 * ↑d ≤ R →
+      (∀ u ∈ S, rotHeight K u ≤ R ^ 2) → Real.log |↑(NumberField.discr ↥(IntermediateField.adjoin ℚ S))| ≤ R ^ 10
+@prod_exp_mul_radii_le : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {R n N : ℝ} {d : ℕ},
+  0 ≤ n →
+    0 ≤ N →
+      Module.finrank ℚ E ≤ d →
+        8 * ↑d ≤ R →
+          Real.log |↑(NumberField.discr E)| ≤ R ^ 10 →
+            ∀ {T : NumberField.InfinitePlace E → ℝ},
+              ∏ σ, T (NumberField.InfinitePlace.mk σ) ≤ n * Real.exp (R ^ 7) * √|↑(NumberField.discr E)| * N →
+                ∏ σ, Real.exp (2 * R ^ 3) * T (NumberField.InfinitePlace.mk σ) ≤ n * Real.exp (R ^ 20) * N
+@box_of_relation_param : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : Fintype ι] [inst_6 : DecidableEq ι]
+  [inst_7 : DecidableEq K] {α : (ι → E) →ₗ[E] K} {M : ι → ℕ} {H : ℝ} {Lg : Set ι} {U : Finset K} {𝒰 : Finset E}
+  {𝒪 : Finset (K × K)} {P A : Finset K} {sOf : K → K} {xOf : K → ι → ℤ} {R : ℝ} {d : ℕ},
+  Module.finrank ℚ E ≤ d →
+    8 * ↑d ≤ R →
+      (∀ u ∈ 𝒰, rotHeight K ((algebraMap E K) u) ≤ R ^ 2) →
+        (∀ p ∈ P, sOf p ∈ A ∧ (∀ (i : ι), |xOf p i| ≤ 2 * ↑(M i)) ∧ p = sOf p + α (intVec E (xOf p))) →
+          ∀ {i₀ : ι},
+            i₀ ∈ Lg →
+              1 ≤ M i₀ →
+                ∀ (hw : wCls α (fun i => ↑(M i)) H i₀ ≠ 0),
+                  Real.log |↑(NumberField.discr E)| ≤ R ^ 10 →
+                    ∏ σ, lineRadius α (fun i => ↑(M i)) H i₀ (NumberField.InfinitePlace.mk σ) ≤
+                        ↑P.card * Real.exp (R ^ 7) * √|↑(NumberField.discr E)| *
+                          ↑(FractionalIdeal.absNorm (lineIdeal α (fun i => ↑(M i)) H hw)) →
+                      ∃ 𝔞,
+                        𝔞 ≠ 0 ∧
+                          ∃ ρ,
+                            (∀ (w : NumberField.InfinitePlace E), 0 < ρ w) ∧
+                              Real.log |↑(NumberField.discr E)| ≤ R ^ 20 ∧
+                                ∏ σ, ρ (NumberField.InfinitePlace.mk σ) ≤
+                                    ↑P.card * Real.exp (R ^ 20) * ↑(FractionalIdeal.absNorm 𝔞) ∧
+                                  ∀ (p q : K),
+                                    (p, q) ∈
+                                        rel P (ptLabel α M H Lg sOf xOf)
+                                          (relLabels α M H Lg U 𝒰 𝒪 (Finset.image (ptLabel α M H Lg sOf xOf) P)) →
+                                      ∃ z,
+                                        p - q = z • α (Pi.single i₀ 1) ∧
+                                          (∀ (σ : E →+* ℂ), ‖σ z‖ ≤ ρ (NumberField.InfinitePlace.mk σ)) ∧
+                                            ∃ m, 1 ≤ m ∧ ↑m ≤ Real.exp (R ^ 20) ∧ ↑m * z ∈ 𝔞
+@box_of_relation_explicit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K]
+  {ι : Type u_2} [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] {P : Finset K} {S : Set K} {κ R : ℝ} {d : ℕ},
+  P.Nonempty →
+    Module.finrank ℚ ↥(IntermediateField.adjoin ℚ S) ≤ d →
+      2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+        8 * ↑d ≤ R →
+          κ ≤ R ^ 4 →
+            ↑(P - P).card ≤ Real.exp κ * ↑P.card →
+              (∀ u ∈ S,
+                  u ≠ 0 ∧
+                    rotHeight K u ≤ R ^ 2 ∧
+                      ∃ t, ↑P.card * Real.exp (-R ^ 4) ≤ ↑(P ∩ Finset.image (fun x => u * x + t) P).card) →
+                ∀ (β : ι → K) (M : ι → ℕ),
+                  prog β M ⊆ P - P + (P - P) →
+                    ∀ {H : ℝ},
+                      Real.exp (R ^ 5) ≤ H →
+                        H ≤ Real.exp (2 * R ^ 5) →
+                          relSpan (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β) (fun i => ↑(M i)) H =
+                              relSpan (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β) (fun i => ↑(M i))
+                                (H * Real.exp (2 * R ^ 3)) →
+                            ∀ {Lg : Set ι} {i₀ : ι},
+                              i₀ ∈ Lg →
+                                1 ≤ M i₀ →
+                                  β i₀ ≠ 0 →
+                                    ∀ {U : Finset K} {𝒰 : Finset ↥(IntermediateField.adjoin ℚ S)},
+                                      (∀ u ∈ 𝒰,
+                                          rotHeight K ((algebraMap (↥(IntermediateField.adjoin ℚ S)) K) u) ≤ R ^ 2) →
+                                        ∀ {𝒪 : Finset (K × K)} {A : Finset K} {sOf : K → K} {xOf : K → ι → ℤ},
+                                          (∀ p ∈ P,
+                                              sOf p ∈ A ∧
+                                                (∀ (i : ι), |xOf p i| ≤ 2 * ↑(M i)) ∧
+                                                  p =
+                                                    sOf p +
+                                                      (Fintype.linearCombination (↥(IntermediateField.adjoin ℚ S)) β)
+                                                        (intVec (↥(IntermediateField.adjoin ℚ S)) (xOf p))) →
+                                            ∃ 𝔞,
+                                              𝔞 ≠ 0 ∧
+                                                ∃ ρ,
+                                                  (∀ (w : NumberField.InfinitePlace ↥(IntermediateField.adjoin ℚ S)),
+                                                      0 < ρ w) ∧
+                                                    Real.log |↑(NumberField.discr ↥(IntermediateField.adjoin ℚ S))| ≤
+                                                        R ^ 20 ∧
+                                                      ∏ σ, ρ (NumberField.InfinitePlace.mk σ) ≤
+                                                          ↑P.card * Real.exp (R ^ 20) * ↑(FractionalIdeal.absNorm 𝔞) ∧
+                                                        ∀ (p q : K),
+                                                          (p, q) ∈
+                                                              rel P
+                                                                (ptLabel
+                                                                  (Fintype.linearCombination
+                                                                    (↥(IntermediateField.adjoin ℚ S)) β)
+                                                                  M H Lg sOf xOf)
+                                                                (relLabels
+                                                                  (Fintype.linearCombination
+                                                                    (↥(IntermediateField.adjoin ℚ S)) β)
+                                                                  M H Lg U 𝒰 𝒪
+                                                                  (Finset.image
+                                                                    (ptLabel
+                                                                      (Fintype.linearCombination
+                                                                        (↥(IntermediateField.adjoin ℚ S)) β)
+                                                                      M H Lg sOf xOf)
+                                                                    P)) →
+                                                            ∃ z,
+                                                              p - q = z • β i₀ ∧
+                                                                (∀ (σ : ↥(IntermediateField.adjoin ℚ S) →+* ℂ),
+                                                                    ‖σ z‖ ≤ ρ (NumberField.InfinitePlace.mk σ)) ∧
+                                                                  ∃ m, 1 ≤ m ∧ ↑m ≤ Real.exp (R ^ 20) ∧ ↑m * z ∈ 𝔞
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

@@ -1,5 +1,6 @@
 import ArithmeticRigidity.AssertionB.Box
 import ArithmeticRigidity.AssertionB.BoxCongruences
+import ArithmeticRigidity.AssertionB.BoxPoints
 import ArithmeticRigidity.AssertionB.Chain
 import ArithmeticRigidity.AssertionB.ClearedProjection
 import ArithmeticRigidity.AssertionB.ComparisonCost

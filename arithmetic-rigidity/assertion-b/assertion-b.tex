@@ -71,9 +71,9 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, on the
 theorem of Guth and Katz on rich motions, which another Lean project proves, Sections
-22.3 to~22.5, Section~22.6 apart from 2 passages that Assertion~B does not use, and the
-first 2 paragraphs of Section~22.7. The last sections describe them, state what a formal
-proof still has to supply, and list what remains to be done.
+22.3 to~22.5, Section~22.6 apart from 2 passages that Assertion~B does not use, and
+Section~22.7. The last sections describe them, state what a formal proof still has to
+supply, and list what remains to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -238,11 +238,21 @@ theorem for many lattice points, give
    \prod_\sigma T_\sigma\ \le\ n\,e^{R^7}\sqrt{|\disc E|}\;\Nm_E\fa .
 \]
 The manuscript has a further factor $\exp(O(d\log(2d)))$ on the right; the proof in Lean
-does without it.
+does without it. The twentieth is the last paragraph of Section~22.7, which builds the
+box. For every pair $(p,q)$ of the relation $\cE$ the number $z=(p-q)/\gamma$ lies in $E$,
+where $\gamma$ is the value of the evaluation at $w_*$; its conjugates are at most
+$e^{2R^3}T_\sigma$, and $m\,z\in\fa$ for an integer $1\le m\le e^{R^3}$. With
+$\log|\disc E|\le R^{10}$, which is the discriminant bound of Section~22.3, these are box
+parameters at most $R^{20}$. A point $q$ with at least the average number of partners has
+at least $|\cE|/n$ of them. So the counts and estimates of Sections 22.2 to~22.7 that
+Assertion~B uses are now all theorems in Lean. Each has hypotheses of its own, among them
+the theorem of Guth and Katz in Section~22.2 and the stability of $E$ under complex
+conjugation. The derivation of these hypotheses in one setting, which would assemble the
+theorems into Proposition~22.1, is not formalized.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 19
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 20
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1008,17 +1018,18 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Nineteen passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Twenty passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 16 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 17 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
 Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
 count of Section~22.5 for one pair of offsets, the fourteenth and the fifteenth are
 its second count for one pair of offsets, the sixteenth is the sum over the pairs of
 offsets, which ends that section, the seventeenth is the first step of Section~22.6,
 the cost of the comparisons in the exceptional cases, the eighteenth is the rest of
-that section, the relation (22.12), and the nineteenth is the first 2 paragraphs of
-Section~22.7, the fractional ideal and the radii. The thirteenth also contains the one
+that section, the relation (22.12), the nineteenth is the first 2 paragraphs of
+Section~22.7, the fractional ideal and the radii, and the twentieth is its last
+paragraph, the points of the box. The thirteenth also contains the one
 count of Section~22.2 that item~5 leaves out. Their proofs use
 additive combinatorics, linear algebra, the arithmetic of the number field and, in the
 nineteenth, the geometry of numbers.
@@ -1538,8 +1549,8 @@ factor $e^{2R^3}$ absorbs it. The second is $1+rHe^{R^3}\le e^{R^6}$ for
 $H\le e^{2R^5}$, which holds because $1+r\le e^R$ and $R+R^3+2R^5\le R^6$ for $R\ge8$;
 it places the lifts within the range of the count of evaluations. The count in Lean is of
 classes in $W_*$. That the body $\mathcal K$ is compact and convex is not used for (22.5)
-and is not formalized. Section~22.7 appeals to both properties; its proof in item~19
-does without them.
+and is not formalized. Section~22.7 appeals to both properties; its proof in items 19
+and~20 does without them.
 \item \emph{Section~22.3: the long indices.} The files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Cramer.lean}{Cramer.lean}
 and
@@ -1606,8 +1617,8 @@ $\log D\le d\,r\,(r+2R^5+R^8)\le R^{10}$; the 2 conditions $2rd\le R$ and $8d\le
 those of items 9 and~10. With this item every statement of Section~22.3 has a formal proof,
 apart from the remark that $\mathcal K$ is compact and convex. The section is used in
 Section~22.5, whose first count is items 12 and~13 and whose second count is items 14
-and~15, with the sum over the pairs of offsets in item~16, and in Section~22.7, whose
-first 2 paragraphs are item~19.
+and~15, with the sum over the pairs of offsets in item~16, and in Section~22.7, which
+is items 19 and~20.
 \item \emph{Section~22.5, first count: the fibers of the projection, estimate (22.9), and
 the coordinate that carries the denominator.} The files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ProjectionFibers.lean}{ProjectionFibers.lean}
@@ -2622,7 +2633,7 @@ is now $c_2+12\,C_1C+3$, with $c_2$ the constant of~(a), $C_1$ the constant of t
 line of \eqref{eq:22-2}, and $C$ the constant of Guth and Katz. Fourth, item~1 ends with
 one point $q$ that has at least the average number of partners, as Section~22.7 does
 (``Fix $q$ with at least the average number of first partners in $\cE$''). The theorems
-of this item give the number of pairs of $\cE$, from which that point is taken.
+of this item give the number of pairs of $\cE$, from which that point is taken (item~20).
 
 With this item the count of item~1 has no hypothesis left on the labels or on the
 comparisons outside $\cE$, and Section~22.6 is formalized as far as Assertion~B needs it.
@@ -2758,21 +2769,94 @@ maximum. Nothing more is used, so the compactness of $\mathcal C$ and the convex
 $\mathcal K$, which item~10 left aside, are not needed. Third, the radii are indexed by
 the places of $E$, which makes them equal at conjugate embeddings.
 
-Not formalized yet: the last paragraph of Section~22.7. It takes a pair $(p,q)\in\cE$
-to the number $z=(p-q)/\gamma\in E$ with $m_0z\in\fa$ and $|\sigma z|\le e^{2R^3}T_\sigma$,
-bounds the parameters of the box by $R^{20}$ with the discriminant bound of item~9, and
-fixes the point $q$.
+The last paragraph of Section~22.7 is item~20.
+\item \emph{Section~22.7, last paragraph: the points of the box.} The file is
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/BoxPoints.lean}{BoxPoints.lean}.
+The paragraph reads: ``For $p,q$ satisfying (22.12), take $x=x_p-x_q$. Then $[c+x]$
+belongs to $W_0$, is in $e^{2R^3}\mathcal K$ by \S22.4, and becomes an element of $\Lambda$
+upon multiplication by $m_0\le e^{R^3}$. Evaluating gives $z=(p-q)/\gamma\in E$, since
+$\alpha c=s$, with $m_0z\in\fa$ and $|\sigma z|\le e^{2R^3}T_\sigma$ for every embedding.
+By the discriminant bound of \S22.3 and the volume estimate these are box parameters at
+most $R^{20}$. Fix $q$ with at least the average number of first partners in $\cE$. The
+two size conclusions of Proposition~22.1 follow.'' Here $c$ is the lift of the pair of
+offsets of $p$ and $q$ (item~16), and $\gamma=\varphi(w_*)=\alpha e_{i_0}$ for the
+generator $w_*=w_{i_0}$ of item~19.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exists\_box\_point}: in the notation of item~18, with
+$|x_{p,i}|\le2M_i$ for every point $p$ and every $i$, let $(p,q)\in\cE$, let $i_0$ be a
+long index with $w_{i_0}\ne0$, let the rotations of $\mathcal U$ have height at most
+$R^2$, and let $R\ge4\,[E:\Q]+3$. Then there is $z\in E$ with $p-q=z\,\gamma$, with
+$|z|_w\le e^{2R^3}T_w$ at every place $w$ of $E$, and with $m\,z\in\fa$ for an integer
+$1\le m\le e^{R^3}$.
+\item \texttt{log\_abs\_discr\_adjoin\_le}, \texttt{log\_abs\_discr\_adjoin\_le\_pow}:
+for $E=\Q(S)$ of degree $d$, where the elements of $S$ have height at most $R^2$,
+\[
+   \log|\disc E|\ \le\ 2\,d\,(d-1)\,(1+2R^2),
+\]
+and this is at most $R^{10}$ when $8d\le R$.
+\item \texttt{prod\_exp\_mul\_radii\_le}: if $8\,[E:\Q]\le R$, $\log|\disc E|\le R^{10}$
+and $\prod_\sigma T_\sigma\le n\,e^{R^7}\sqrt{|\disc E|}\,N$, then
+$\prod_\sigma e^{2R^3}T_\sigma\le n\,e^{R^{20}}N$.
+\item \texttt{box\_of\_relation\_param} and \texttt{box\_of\_relation\_explicit}: there
+are a nonzero fractional ideal $\fa$ of $E$ and positive radii $\rho_\sigma$, equal at
+conjugate embeddings, with
+\[
+   \log|\disc E|\le R^{20},\qquad \prod_\sigma\rho_\sigma\le n\,e^{R^{20}}\,\Nm\fa ,
+\]
+such that for every pair $(p,q)\in\cE$ there is $z\in E$ with $p-q=z\,\gamma$, with
+$|\sigma z|\le\rho_\sigma$ for every embedding $\sigma$, and with $m\,z\in\fa$ for an
+integer $1\le m\le e^{R^{20}}$. The ideal is that of item~19 and
+$\rho_\sigma=e^{2R^3}T_\sigma$. The first theorem takes the discriminant bound and the
+volume estimate as hypotheses. The second is in the setting of estimate (22.5), with
+$E=\Q(S)$ for a set $S$ of significant rotations; there the discriminant bound is the
+theorem above and the volume estimate is item~19. Its hypotheses on the generator are that
+$i_0$ is long, $M_{i_0}\ge1$ and $\gamma=\beta_{i_0}\ne0$, so that $z=(p-q)/\gamma$.
+\item \texttt{card\_eq\_sum\_card\_rows}, \texttt{exists\_row\_card\_ge},
+\texttt{exists\_row\_card\_ge\_mul}: a relation on $P$ has as many pairs as the sum over
+$q\in P$ of the number of first partners of $q$; so some $q$ has at least $|\cE|/n$ first
+partners, and at least $b\,n$ of them if $|\cE|\ge b\,n^2$.
+\end{itemize}
+The proof of the first theorem follows the 3 sentences. By the definition of $\cE$ in
+item~18, the labels of $p$ and $q$ satisfy $s_p-s_q=s$ and
+$\psi([x_p])-\psi([x_q])=-\psi([c])$ for a pair of offsets $(s,t)$ with lift $c$. So
+$\psi([c+x])=0$, which says that $[c+x]\in W_0$. As $W_0$ is a line, $[c+x]=z\,w_*$ for
+some $z\in E$ (item~19). Evaluation gives $z\,\gamma=\alpha(c+x)=s+\alpha x=p-q$, because
+$\alpha c=s$ (item~16). The integer $m_0\le e^{R^3}$ of Section~22.4 (item~8) makes
+$m_0c$ integral with conjugates at most $e^{R^3}M_i$. So $m_0(c+x)$ is an integral vector
+with class $m_0z\,w_*$, which is the statement $m_0z\in\fa$. As $m_0\ge1$ and
+$|x_i|\le4M_i$, the conjugates of $c_i+x_i$ are at most
+$(e^{R^3}+4)\,M_i\le e^{2R^3}M_i$, so $|z|_w\le e^{2R^3}T_w$ by the last theorem of
+item~19.
+
+The discriminant bound is the sentence of Section~22.3 quoted in item~9, with
+$2d(d-1)(1+2R^2)$ for its $O((d+2)^5(R^2+1))$: the integral basis $\gamma_j$ of that
+item has conjugates at most $G=e^{2(d-1)R^2}$, its discriminant $\Delta$ has
+$|\Delta|\le d!\,(dG^2)^d$, and $|\disc E|\le|\Delta|$. For the parameters,
+$\sqrt{|\disc E|}\le e^{R^{10}/2}$, the product of the factors $e^{2R^3}$ over the
+embeddings is $e^{2R^3[E:\Q]}$, and $2R^3\,[E:\Q]+R^7+R^{10}/2\le R^{20}$.
+
+Two remarks. The bound for the product of the radii has $n=|P|$, the size of the whole
+set, as in Lemma~\ref{lem:pairs}; the passage to the size of the set that is put into the
+box is the last paragraph of the proof (item~3). And of the 2 size conclusions of
+Proposition~22.1, the one that Assertion~B uses is now a consequence of formal statements:
+item~18 gives $C_1\,|\cE|\ge(\theta-o(1))\,n^2$, and the last theorem above then gives a
+point $q$ with at least $(\theta/C_1-o(1))\,n$ first partners, which the similarity
+$p\mapsto(p-q)/\gamma$ puts into the box. These statements are not yet joined in one
+theorem, because each has its own hypotheses; that is the assembly described below. The
+second size conclusion, $(1-O(R^{-0.04}))\,n$ points under the additional hypotheses, is
+not formalized (see item~18).
+
+With this item every paragraph of Section~22.7 has a formal proof.
 \end{enumerate}
 Of what the theorem of item~1 takes as hypotheses, the count of the comparisons and the
 structure of the labels are now theorems (item~18, which rests on items 4 to~17: items 4,
 5 and~13 cover Section~22.2, items 6, 7 and 9 to~11 Section~22.3, item~8 Section~22.4,
-items 12 to~16 Section~22.5, and items 17 and~18 Section~22.6). Each of these theorems
+items 12 to~16 Section~22.5, and items 17 and~18 Section~22.6), and so is the box for the
+partners of one point (items 19 and~20, Section~22.7). Each of these theorems
 has hypotheses of its own on the field $E$, the rotations, the level $H$ and the long
 indices, and their derivation in one setting from the hypotheses (22.1) to (22.3) of
 Proposition~22.1 is not formalized. Nor are the bound \eqref{eq:22-2}, the retained
-segments with their colours, the estimate (25.6), and the last paragraph of
-Section~22.7, which builds the box from the relation $\cE$ with the ideal and the radii of
-item~19. So the formal target
+segments with their colours, and the estimate (25.6). So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
 moved.
 
@@ -2825,17 +2909,16 @@ draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13),
 theorem of Guth and Katz, which has a formal proof outside the project.
 Section~22.3 is done (items 6, 7 and 9 to~11), Section~22.4 is done (item~8), and
 Section~22.5 is done (items 12 to~16), and Section~22.6 is done as far as Assertion~B
-uses it (items 17 and~18). Of Section~22.7 the first 2 paragraphs are done (item~19): the
-fractional ideal, the radii and the volume estimate. What is left of that proposition is
-the last paragraph of Section~22.7, which builds the box from the relation $\cE$, and the
-assembly: the theorems of items 4 to~19 have hypotheses of their own, and these have to be
-derived in one setting from the hypotheses of the proposition.
+uses it (items 17 and~18). Section~22.7 is done (items 19 and~20): the fractional ideal,
+the radii, the volume estimate and the points of the box. What is left of that
+proposition is the assembly: the theorems of items 4 to~20 have hypotheses of their own,
+and these have to be derived in one setting from the hypotheses of the proposition.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 19 passages of
+assistant. So far a proof assistant has checked the 20 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

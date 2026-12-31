@@ -485,6 +485,21 @@ standard_only apply_le_mul_lineRadius
 standard_only wCls_ne_zero
 standard_only prod_lineRadius_le_explicit
 
+-- The points of the box, Section 22.7, last paragraph (`AssertionB/BoxPoints.lean`).
+standard_only card_eq_sum_card_rows
+standard_only exists_row_card_ge
+standard_only exists_row_card_ge_mul
+standard_only exp_add_four_le
+standard_only discr_exponent_le
+standard_only finrank_longSpan_eq_one
+standard_only exists_box_point
+standard_only log_abs_discr_adjoin_le
+standard_only log_abs_discr_adjoin_le_pow
+standard_only box_exponent_le
+standard_only prod_exp_mul_radii_le
+standard_only box_of_relation_param
+standard_only box_of_relation_explicit
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -735,5 +750,20 @@ set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @prod_lineRadius_le_explicit
 #check @apply_le_mul_lineRadius
+#check @card_eq_sum_card_rows
+#check @exists_row_card_ge
+#check @exists_row_card_ge_mul
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_box_point
+#check @log_abs_discr_adjoin_le
+#check @log_abs_discr_adjoin_le_pow
+#check @prod_exp_mul_radii_le
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @box_of_relation_param
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @box_of_relation_explicit
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
