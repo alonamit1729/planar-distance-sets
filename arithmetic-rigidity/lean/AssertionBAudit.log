@@ -945,6 +945,34 @@ PASS ArithmeticRigidity.AssertionB.listsOfLevels_of_markedParts [propext, Classi
 PASS ArithmeticRigidity.AssertionB.orderPatterns_of_marked [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_marked [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_compressed_of_marked [propext, Classical.choice, Quot.sound]
+PASS PointLineBridge.point_line [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pointLineBound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_comparisons [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motionOf_apply_fst [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motionOf_apply_snd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_motionOf [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_le_card_matchSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_translations_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_markedMatches_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_markedMatches_le_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_partOf_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_marked_le_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pow_rpow_of_mul_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.holder_parts [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.level_algebra [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.level_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cutoff_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_cube_root_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_inv_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.upper_cutoff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_cutoff_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.final_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.markedPartsWith_of_bounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.markedParts [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.listsOfLevels [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.orderPatterns_of_characteristics [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_characteristics [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_compressed_of_characteristics [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -6099,6 +6127,48 @@ exists_compressed_of_marked : Sanders →
                                                 Finset.image (⇑(algebraMap ↥K ℂ)) V' =
                                                     Finset.image (fun z => lam * z + mu) V ∧
                                                   ∃ r β M A, Compressed K V' β M A a ρ
+def ArithmeticRigidity.AssertionB.PointLineBound : ℝ → Prop :=
+fun C =>
+  ∀ (Q : Finset ℂ) (S E : Finset (ℂ × ℂ)),
+    (∀ g ∈ S, ‖g.1‖ = 1 ∧ g.1 ≠ 1) →
+      E ⊆ Q ×ˢ Q →
+        ∑ g ∈ S, ↑{m ∈ E | g.1 * m.1 + g.2 = m.2}.card ≤
+          C *
+            (↑S.card ^ (1 / 2) * ↑E.card ^ (3 / 4) + ↑S.card ^ (2 / 3) * ↑E.card ^ (1 / 3) * ↑Q.card ^ (1 / 3) +
+                ↑S.card +
+              ↑E.card)
+pointLineBound : ∃ C, 1 ≤ C ∧ PointLineBound C
+@markedPartsWith_of_bounds : ∀ {CI CG : ℝ},
+  1 ≤ CI → PointLineBound CI → 0 ≤ CG → (∀ (Q : Finset ℂ), RichMotionTail Q CG) → MarkedPartsWith (100 * CI * (CG + 1))
+markedParts : MarkedParts
+listsOfLevels : ListsOfLevels
+smallDifferenceSets_of_characteristics : LargeCharacteristics → SmallCharacteristics → SmallDifferenceSets
+exists_compressed_of_characteristics : Sanders →
+  LargeCharacteristics →
+    SmallCharacteristics →
+      SmallSolutions →
+        EliminationEstimate →
+          ∀ (C : ℝ) {a ρ ε : ℝ},
+            0 < a →
+              0 < ρ →
+                ρ + 0.4 * a < 0.2 →
+                  0 < ε →
+                    ∃ n₀,
+                      ∀ (P : Finset ℂ),
+                        n₀ ≤ P.card →
+                          FewDistances C P →
+                            LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                              ∃ V ⊆ P,
+                                (1 - ε) * ↑P.card ≤ ↑V.card ∧
+                                  ∃ lam mu,
+                                    lam ≠ 0 ∧
+                                      ∃ K,
+                                        FiniteDimensional ℚ ↥K ∧
+                                          ↑(Module.finrank ℚ ↥K) ≤ 100 * Wof P ^ 2 ∧
+                                            ∃ V',
+                                              Finset.image (⇑(algebraMap ↥K ℂ)) V' =
+                                                  Finset.image (fun z => lam * z + mu) V ∧
+                                                ∃ r β M A, Compressed K V' β M A a ρ
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

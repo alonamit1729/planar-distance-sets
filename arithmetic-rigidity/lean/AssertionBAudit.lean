@@ -1101,6 +1101,39 @@ standard_only orderPatterns_of_marked
 standard_only smallDifferenceSets_of_marked
 standard_only exists_compressed_of_marked
 
+-- Estimate (2.6), a theorem: the point-line theorem of Section 2.1 from the Lean package of
+-- Assertion A (`AssertionB/PointLineBound.lean`); the count by motions, Cauchy–Schwarz and
+-- Hölder over the parts, estimate (2.7) for one dyadic range, the cutoffs, and (2.6) from the
+-- point-line theorem and (2.1) (`AssertionB/MarkedParts.lean`).
+standard_only PointLineBridge.point_line
+standard_only pointLineBound
+standard_only mem_comparisons
+standard_only motionOf_apply_fst
+standard_only motionOf_apply_snd
+standard_only norm_motionOf
+standard_only two_le_card_matchSet
+standard_only card_translations_le
+standard_only card_markedMatches_le
+standard_only card_markedMatches_le_sum
+standard_only sum_card_partOf_le
+standard_only card_marked_le_sum
+standard_only pow_rpow_of_mul_eq
+standard_only holder_parts
+standard_only level_algebra
+standard_only level_bound
+standard_only cutoff_pow
+standard_only sum_cube_root_le
+standard_only sum_inv_pow_le
+standard_only upper_cutoff
+standard_only log_cutoff_le
+standard_only final_arith
+standard_only markedPartsWith_of_bounds
+standard_only markedParts
+standard_only listsOfLevels
+standard_only orderPatterns_of_characteristics
+standard_only smallDifferenceSets_of_characteristics
+standard_only exists_compressed_of_characteristics
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1669,6 +1702,17 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_compressed_of_marked
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print PointLineBound
+#check @pointLineBound
+#check @markedPartsWith_of_bounds
+#check @markedParts
+#check @listsOfLevels
+#check @smallDifferenceSets_of_characteristics
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_compressed_of_characteristics
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

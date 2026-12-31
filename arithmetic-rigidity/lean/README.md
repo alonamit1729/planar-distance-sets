@@ -118,9 +118,10 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   statements: Proposition 16.1 (`LargeCharacteristics`), Proposition 17.1 with Section 17.5
   (`SmallCharacteristics`) and the lists of levels of Section 18.1 (`ListsOfLevels`).
   `BallTree.lean` and `LevelLists.lean` prove Section 18.1, the third, from estimate (2.6) of Section
-  2.3 (`MarkedParts`), a statement and not proved. So what is missing of Assertion B is the theorem of
-  Sanders, Propositions 16.1 and 17.1 (Sections 9 to 17), estimate (2.6), the 2 elimination
-  estimates, and Sections 23 to 25. Report:
+  2.3 (`MarkedParts`), and `PointLineBound.lean` and `MarkedParts.lean` prove (2.6) from the
+  point-line theorem of Section 2.1 and the bound (2.1), both from the second dependency. So what is
+  missing of Assertion B is the theorem of Sanders, Propositions 16.1 and 17.1 (Sections 9 to 17), the
+  2 elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -593,6 +594,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `admitsBox_of_progression` (**Proposition 22.1, first conclusion, with no hypothesis from outside
     the proposition**) and `admitsBox_of_sanders` (the same with `|P − P| ≤ exp(R^0.001) |P|` in place
     of `ProgressionHyp`, on the theorem of Sanders alone).
+  - `PointLineBound.lean`: the point-line theorem of Section 2.1 for direct motions, from the second
+    dependency. `PointLineBound C` (for a finite `Q ⊆ ℂ`, a set `S` of motions `z ↦ uz + t` with
+    `|u| = 1`, `u ≠ 1`, and a set `E ⊆ Q × Q`: at most
+    `C(|S|^{1/2}|E|^{3/4} + |S|^{2/3}|E|^{1/3}|Q|^{1/3} + |S| + |E|)` pairs `(g, m)` with `g(m₁) = m₂`),
+    `PointLineBridge.point_line` (composed from 2 of its theorems, `exists_spatial_bound` and
+    `planar_incidence`) and `pointLineBound : ∃ C ≥ 1, PointLineBound C`.
   - `DoublingProgression.lean`: estimate (5.3) of Section 5.1, the progression of a set with small
     doubling, and the hypotheses (22.1) from it. `SandersBR K C` is Theorem 1.1 of T. Sanders, *On the
     Bogolyubov–Ruzsa lemma*, for the additive group of a field `K` in the case without a subgroup,
@@ -628,8 +635,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `HeightsFromCover` (the height assertion of Section 21.2) are statements, not theorems; the first
     is proved from `OrderPatterns` in `DisplacementCount.lean`, from Propositions 16.1 and 17.1
     and the lists of Section 18.1 in `PatternCount.lean`, and from Propositions 16.1 and 17.1 and
-    estimate (2.6) in `LevelLists.lean`, the second from the elimination estimates in
-    `HeightAssertion.lean`.
+    estimate (2.6) in `LevelLists.lean`, and from Propositions 16.1 and 17.1 alone in
+    `MarkedParts.lean`, the second from the elimination estimates in `HeightAssertion.lean`.
     `exists_clear_denominator`, `exists_integral_similarity` (the last similarity: division by a
     difference and multiplication by its norm), `prog_map`, `ProperCover.map`, `coverSize_map`,
     `exists_coverHyp_of_doubling` (the covering (21.3) by (5.3)), `conjStable_ratioField` (by
@@ -768,17 +775,31 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     level of the pair and belongs to fewer than `b` points).
   - `LevelLists.lean`: Section 18.1 from estimate (2.6). `comparisons`, `motionOf` (the comparisons of a
     finite set and the direct motion of one), `MarkedPartsWith`, `MarkedParts` (**estimate (2.6)** for
-    marked parts, a statement), `sq_card_le_D_mul` (Cauchy–Schwarz on lengths), `bad_pairs_count` (the
-    pairs off the lists of integer ultrametrics at a finite list of coordinates, counted through (2.6)
-    with 2 partitions per coordinate), `ordLevel`, `isUltra_ordLevel`, `ordLevel_shift` (the orders at
-    a place: an ultrametric that shifts by the order of the multiplier), `linkGraph`, `linkLevel`,
-    `linkLevel_bounds`, `isUltra_linkLevel`, `linkLevel_shift`, `floor_log_sub_linkLevel_mem` (the
-    single-linkage level at an embedding: `log|σ(x−y)| − log n ≤ level < log|σ(x−y)| + 1`, an
-    ultrametric whose shift lies within `log n + 1` of `log|σ(u)|`), `eventually_lists_arith` (the
-    arithmetic), `listsOfLevels_of_markedParts` (**Section 18.1**, `ListsOfLevels`, from (2.6)),
-    `orderPatterns_of_marked`, `smallDifferenceSets_of_marked` (**Proposition 18.1** from Propositions
-    16.1 and 17.1 and (2.6)) and `exists_compressed_of_marked` (Proposition 21.1 with Section 21.5 from
-    the theorem of Sanders, Propositions 16.1 and 17.1, (2.6) and the 2 elimination estimates).
+    marked parts, a statement, proved in `MarkedParts.lean`), `sq_card_le_D_mul` (Cauchy–Schwarz on
+    lengths), `bad_pairs_count` (the pairs off the lists of integer ultrametrics at a finite list of
+    coordinates, counted through (2.6) with 2 partitions per coordinate), `ordLevel`,
+    `isUltra_ordLevel`, `ordLevel_shift` (the orders at a place: an ultrametric that shifts by the order
+    of the multiplier), `linkGraph`, `linkLevel`, `linkLevel_bounds`, `isUltra_linkLevel`,
+    `linkLevel_shift`, `floor_log_sub_linkLevel_mem` (the single-linkage level at an embedding:
+    `log|σ(x−y)| − log n ≤ level < log|σ(x−y)| + 1`, an ultrametric whose shift lies within `log n + 1`
+    of `log|σ(u)|`), `eventually_lists_arith` (the arithmetic), `listsOfLevels_of_markedParts`
+    (**Section 18.1**, `ListsOfLevels`, from (2.6)), `orderPatterns_of_marked`,
+    `smallDifferenceSets_of_marked` (**Proposition 18.1** from Propositions 16.1 and 17.1 and (2.6)) and
+    `exists_compressed_of_marked` (Proposition 21.1 with Section 21.5 from the theorem of Sanders,
+    Propositions 16.1 and 17.1, (2.6) and the 2 elimination estimates).
+  - `MarkedParts.lean`: estimate (2.6) of Section 2.3, with (2.7) for one dyadic range, as in the
+    manuscript. `card_translations_le` (the translations: at most `n³`), `markedMatches`,
+    `card_marked_le_sum` (the other comparisons with a marked first match, at most the sum over their
+    motions of marked matches times matches), `holder_parts` (Cauchy–Schwarz and Hölder with the
+    exponents 3/2 and 3 over the parts), `level_bound` (**(2.7)**: the point-line bound on each part
+    for the motions with `2^s ≤ k_g < 2^{s+1}`), `sum_cube_root_le`, `sum_inv_pow_le`, `upper_cutoff`,
+    `log_cutoff_le` (the sums over the middle ranges, from `2^{6m} > J⁶` to `n/J²`), `final_arith`,
+    `markedPartsWith_of_bounds` (**(2.6)** with the constant `100 C_I (C + 1)` from the point-line bound
+    and (2.1)), `markedParts : MarkedParts`, `listsOfLevels : ListsOfLevels`, and
+    `orderPatterns_of_characteristics`, `smallDifferenceSets_of_characteristics` (**Proposition 18.1**
+    from Propositions 16.1 and 17.1 alone) and `exists_compressed_of_characteristics` (Proposition 21.1
+    with Section 21.5 from the theorem of Sanders, Propositions 16.1 and 17.1 and the 2 elimination
+    estimates).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

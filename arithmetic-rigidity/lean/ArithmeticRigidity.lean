@@ -41,6 +41,7 @@ import ArithmeticRigidity.AssertionB.LevelBounds
 import ArithmeticRigidity.AssertionB.LevelLists
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LongIndices
+import ArithmeticRigidity.AssertionB.MarkedParts
 import ArithmeticRigidity.AssertionB.ModuleOverE
 import ArithmeticRigidity.AssertionB.MovingFactors
 import ArithmeticRigidity.AssertionB.MovingProduct
@@ -49,6 +50,7 @@ import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairComparisons
 import ArithmeticRigidity.AssertionB.PairsToPoints
 import ArithmeticRigidity.AssertionB.PatternCount
+import ArithmeticRigidity.AssertionB.PointLineBound
 import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.RichMotions
