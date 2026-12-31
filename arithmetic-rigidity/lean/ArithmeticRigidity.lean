@@ -2,6 +2,7 @@ import ArithmeticRigidity.AssertionA
 import ArithmeticRigidity.AssertionB.AffineContent
 import ArithmeticRigidity.AssertionB.AffineScalars
 import ArithmeticRigidity.AssertionB.BadSegments
+import ArithmeticRigidity.AssertionB.BallTree
 import ArithmeticRigidity.AssertionB.Box
 import ArithmeticRigidity.AssertionB.BoxCongruences
 import ArithmeticRigidity.AssertionB.BoxFromRotations
@@ -37,6 +38,7 @@ import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.LatticePoints
 import ArithmeticRigidity.AssertionB.LengthComparisons
 import ArithmeticRigidity.AssertionB.LevelBounds
+import ArithmeticRigidity.AssertionB.LevelLists
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.ModuleOverE
