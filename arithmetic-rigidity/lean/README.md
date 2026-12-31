@@ -124,9 +124,11 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   (`SmallResidueClasses`). `ResidueClasses.lean`, `ComparisonCounts.lean`, `JointClasses.lean`,
   `GreedyRemoval.lean` and `HeavyClasses.lean` prove Section 17.4: Proposition 17.1 with both
   coordinates at each place (`ResidueClasses`, which gives `SmallResidueClasses`) from what Sections
-  17.1 to 17.3 give it, a statement (`ClassesStart`). So what is missing of Assertion B is the theorem
-  of Sanders, Proposition 16.1 and Sections 17.1 to 17.3 (Sections 9 to 17.3), the 2 elimination
-  estimates, and Sections 23 to 25. Report:
+  17.1 to 17.3 give it, a statement (`ClassesStart`). `MiddleRange.lean`, `SampledPrimes.lean` and
+  `OutlierCounts.lean` prove Section 17.3, and with it `ClassesStart`, from the outputs of Sections
+  17.1 and 17.2, statements (`GoodStart`, `ListComparisons`). So what is missing of Assertion B is the
+  theorem of Sanders, Proposition 16.1 and Sections 17.1 and 17.2 (Sections 9 to 17.2), the 2
+  elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -837,6 +839,22 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     Proposition 16.1 and `ClassesStart`) and `exists_compressed_of_start` (Proposition 21.1 with
     Section 21.5 from the theorem of Sanders, Proposition 16.1, `ClassesStart` and the 2 elimination
     estimates).
+  - `MiddleRange.lean`, `SampledPrimes.lean`, `OutlierCounts.lean`: Section 17.3, with estimate (13.1).
+    `card_translations_mid_le`, `card_mid_marked_C`, `MidRange`, `card_mid_marked_le`,
+    `card_mid_marked_snd_le` (**estimate (13.1)** in the middle range `K₀ ≤ k_g ≤ n/K₀`, from (2.7)
+    summed over the dyadic ranges, for points of the field, the first or the second match in one
+    prescribed part per motion), `card_cmp_not_mid_le` (both ends of the middle range in both target
+    orders: at most `4Cn³(4 + 6 log K₀)`). `sampleWeight`, `sum_sampleWeight_sq_dev` (independent
+    sampling: weights, mean and variance of a sampled count), `exists_sample` (Chebyshev with
+    averaging), `exists_records` (the records of Section 17.3), `exists_dyadic`. `Vset` (the sets
+    `V_J` of (17.2)), `outs`, `segs`, `listCmp`, `GoodStart` (the output of Section 17.1; a
+    statement), `ListComparisons` (estimate (17.3), the output of Section 17.2; a statement),
+    `outlier_of_cmp`, `outs_subset_union` ((17.4)), `card_midCmp_records_le`, `card_shared_le`,
+    `card_midCmp_remainder_le` (the 2 cases), `card_segs_ge` (the partner count), `false_of_segs`,
+    `false_of_many_outliers` (the contradiction with the rectangle bound), `classesStart_of_good`
+    (**`ClassesStart`** from `GoodStart` and `ListComparisons`, with `β = min(η/10, 10^−5)` and
+    `b₀ = 400a`), `residueClasses_of_good` (**Proposition 17.1**) and `smallDifferenceSets_of_good`
+    (**Proposition 18.1** from Proposition 16.1, `GoodStart` and `ListComparisons`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
