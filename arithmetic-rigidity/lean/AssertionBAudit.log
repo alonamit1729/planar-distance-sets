@@ -895,6 +895,22 @@ PASS ArithmeticRigidity.AssertionB.smallDifferenceSetsInField_of_orderPatterns [
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_inField [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_orderPatterns [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_compressed_of_patterns [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resChar_place_prime [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_resChar_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_places_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_places_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_places_support [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_absNorm_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_choose_le_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_near_base_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natCast_pow_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_patterns_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.patterns_count_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.loss_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.orderPatterns_of_sections [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_sections [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_compressed_of_sections [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -5910,6 +5926,99 @@ exists_compressed_of_patterns : Sanders →
                                             Finset.image (⇑(algebraMap ↥K ℂ)) V' =
                                                 Finset.image (fun z => lam * z + mu) V ∧
                                               ∃ r β M A, Compressed K V' β M A a ρ
+def ArithmeticRigidity.AssertionB.LargeCharacteristics : Prop :=
+∀ (C θ δ : ℝ),
+  0 < θ →
+    θ < 1 / 2 →
+      0 < δ →
+        ∃ A n₀,
+          ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+            n₀ ≤ P.card →
+              ConjStable K →
+                ↑(Module.finrank ℚ ↥K) ≤ Real.log (2 * ↑P.card) ^ (θ / 10) →
+                  FewDistances C (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                    ∀ (Λ : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                      (∀ 𝔭 ∈ Λ, Real.log (2 * ↑P.card) ^ A < ↑(resChar 𝔭.asIdeal)) →
+                        ∃ U ⊆ P,
+                          ∃ S ⊆ U.offDiag,
+                            (1 - δ) * ↑P.card ≤ ↑U.card ∧
+                              ↑(U.offDiag \ S).card ≤ δ * ↑P.card ^ 2 ∧
+                                ∀ (r : ℝ),
+                                  ↑(Finset.image (fun p 𝔭 => orderVector (↥K) (p.2 - p.1) ↑𝔭)
+                                          ({p ∈ S | ‖(algebraMap ↥K ℂ) (p.2 - p.1)‖ = r})).card ≤
+                                    Real.exp (Real.log (2 * ↑P.card) ^ θ)
+def ArithmeticRigidity.AssertionB.SmallCharacteristics : Prop :=
+∀ (C γ A : ℝ),
+  0 < γ →
+    γ < 1 →
+      1 < A →
+        ∃ c β n₀,
+          0 < β ∧
+            ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+              n₀ ≤ P.card →
+                ConjStable K →
+                  ↑(Module.finrank ℚ ↥K) ≤ 100 * Real.log (Real.log (2 * ↑P.card)) ^ 2 →
+                    FewDistances C (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                      ∀ (Λ : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                        Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑Λ →
+                          (∀ 𝔭 ∈ Λ,
+                              Real.log (2 * ↑P.card) ^ (γ / 10) ≤ ↑(resChar 𝔭.asIdeal) ∧
+                                ↑(resChar 𝔭.asIdeal) ≤ Real.log (2 * ↑P.card) ^ A ∧
+                                  Real.log ↑(Ideal.absNorm 𝔭.asIdeal) ≤ √(Real.log (2 * ↑P.card) ^ (1 / 200))) →
+                            ∃ U ⊆ P,
+                              ∃ S ⊆ U.offDiag,
+                                ↑(P \ U).card ≤ c * ↑P.card * Real.log (2 * ↑P.card) ^ (-β) ∧
+                                  ↑(U.offDiag \ S).card ≤ c * ↑P.card ^ 2 * Real.log (2 * ↑P.card) ^ (-3) ∧
+                                    ∃ base,
+                                      ∀ p ∈ S,
+                                        ↑{𝔭 ∈ Λ | orderVector (↥K) (p.2 - p.1) 𝔭 ≠ base 𝔭}.card ≤
+                                          c * Real.log (2 * ↑P.card) ^ (γ / 3)
+def ArithmeticRigidity.AssertionB.ListsOfLevels : Prop :=
+∀ (C A δ : ℝ),
+  1 < A →
+    0 < δ →
+      ∃ B n₀,
+        ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+          n₀ ≤ P.card →
+            ConjStable K →
+              ↑(Module.finrank ℚ ↥K) ≤ 100 * Real.log (Real.log (2 * ↑P.card)) ^ 2 →
+                FewDistances C (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                  ∃ S ⊆ P.offDiag,
+                    ↑(P.offDiag \ S).card ≤ δ * ↑P.card ^ 2 ∧
+                      (∀ (𝔭 : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)),
+                          ↑(resChar 𝔭.asIdeal) ≤ Real.log (2 * ↑P.card) ^ A →
+                            ∃ O, ↑O.card ≤ Real.log (2 * ↑P.card) ^ B ∧ ∀ p ∈ S, orderVector (↥K) (p.2 - p.1) 𝔭 ∈ O) ∧
+                        ∀ (σ : ↥K →+* ℂ),
+                          ∃ I, ↑I.card ≤ Real.log (2 * ↑P.card) ^ B ∧ ∀ p ∈ S, ⌊Real.log ‖σ (p.2 - p.1)‖⌋ ∈ I
+orderPatterns_of_sections : LargeCharacteristics → SmallCharacteristics → ListsOfLevels → OrderPatterns
+smallDifferenceSets_of_sections : LargeCharacteristics → SmallCharacteristics → ListsOfLevels → SmallDifferenceSets
+exists_compressed_of_sections : Sanders →
+  LargeCharacteristics →
+    SmallCharacteristics →
+      ListsOfLevels →
+        SmallSolutions →
+          EliminationEstimate →
+            ∀ (C : ℝ) {a ρ ε : ℝ},
+              0 < a →
+                0 < ρ →
+                  ρ + 0.4 * a < 0.2 →
+                    0 < ε →
+                      ∃ n₀,
+                        ∀ (P : Finset ℂ),
+                          n₀ ≤ P.card →
+                            FewDistances C P →
+                              LiesInFieldOfDegLE P (100 * Wof P ^ 2) →
+                                ∃ V ⊆ P,
+                                  (1 - ε) * ↑P.card ≤ ↑V.card ∧
+                                    ∃ lam mu,
+                                      lam ≠ 0 ∧
+                                        ∃ K,
+                                          FiniteDimensional ℚ ↥K ∧
+                                            ↑(Module.finrank ℚ ↥K) ≤ 100 * Wof P ^ 2 ∧
+                                              ∃ V',
+                                                Finset.image (⇑(algebraMap ↥K ℂ)) V' =
+                                                    Finset.image (fun z => lam * z + mu) V ∧
+                                                  ∃ r β M A, Compressed K V' β M A a ρ
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

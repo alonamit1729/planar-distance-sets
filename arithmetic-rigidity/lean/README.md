@@ -114,9 +114,11 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   21.3, and with them the height assertion `HeightsFromCover` from the 2 elimination estimates.
   `DisplacementCount.lean` proves the end of Section 18.2, and with it Proposition 18.1
   (`SmallDifferenceSets`), from what Sections 16 and 17 and Section 18.1 give that section, a statement
-  (`OrderPatterns`) and not proved. So what is missing of Assertion B is the theorem of Sanders, the
-  order patterns `OrderPatterns` (Sections 9 to 18.1), the 2 elimination estimates, and Sections 23 to
-  25. Report:
+  (`OrderPatterns`). `PatternCount.lean` proves the rest of Section 18.2, that statement, from 3
+  statements that are not proved: Proposition 16.1 (`LargeCharacteristics`), Proposition 17.1 with
+  Section 17.5 (`SmallCharacteristics`) and the lists of levels of Section 18.1 (`ListsOfLevels`). So
+  what is missing of Assertion B is the theorem of Sanders, these 3 statements (Sections 9 to 18.1),
+  the 2 elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -622,7 +624,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `R = L^a`, to any fixed generator generate `ratioField P`).
   - `HeightCompression.lean`: Section 21.4. `SmallDifferenceSets` (Proposition 18.1) and
     `HeightsFromCover` (the height assertion of Section 21.2) are statements, not theorems; the first
-    is proved from `OrderPatterns` in `DisplacementCount.lean`, the second from the elimination
+    is proved from `OrderPatterns` in `DisplacementCount.lean`, and from Propositions 16.1 and 17.1
+    and the lists of Section 18.1 in `PatternCount.lean`, the second from the elimination
     estimates in `HeightAssertion.lean`.
     `exists_clear_denominator`, `exists_integral_similarity` (the last similarity: division by a
     difference and multiplication by its norm), `prog_map`, `ProperCover.map`, `coverSize_map`,
@@ -739,6 +742,18 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `smallDifferenceSets_of_orderPatterns` (**Proposition 18.1** from `OrderPatterns`), and
     `exists_compressed_of_patterns` (Proposition 21.1 with Section 21.5 from the theorem of Sanders,
     `OrderPatterns` and the 2 elimination estimates).
+  - `PatternCount.lean`: the rest of Section 18.2. `card_filter_resChar_le` (at most `d` places above
+    a prime), `card_places_le` and `exists_places_le` (at most `d(X+1)` places above the primes
+    `p ≤ X`), `exists_places_support` (the places where some difference has nonzero order),
+    `log_absNorm_le` (`log N𝔭 ≤ d log p`), `exists_classes` (`d` classes with one place per prime),
+    `sum_choose_le_pow`, `card_image_near_base_le` (functions near a fixed one with values in short
+    lists: at most `(|F|N+1)^m` of them), `LargeCharacteristics` (Proposition 16.1),
+    `SmallCharacteristics` (Proposition 17.1 with Section 17.5, at `S = L`, `H = L^0.005`, `ϵ = γ/10`),
+    `ListsOfLevels` (the lists of Section 18.1), three statements, `eventually_patterns_arith`,
+    `patterns_count_arith`, `loss_arith` (the arithmetic), `orderPatterns_of_sections`
+    (**`OrderPatterns`** from the 3 statements), `smallDifferenceSets_of_sections` (**Proposition
+    18.1** from them), and `exists_compressed_of_sections` (Proposition 21.1 with Section 21.5 from
+    the theorem of Sanders, the 3 statements and the 2 elimination estimates).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

@@ -24,7 +24,8 @@ leaves `V` of size `(1 − o(1))n`. For `x, y ∈ V` at least `|U|/2` points `z 
 * `card_displacementSet_le`: the count of displacements, summed over the lengths, with the count
   of units of modulus at most `e` of `FixedIdeal.lean`.
 * `OrderPatterns`: what Sections 16 and 17 and Section 18.1 give Section 18.2, as a statement;
-  it is not proved here.
+  `PatternCount.lean` proves it (`orderPatterns_of_sections`) from Propositions 16.1 and 17.1
+  and the lists of Section 18.1.
 * `smallDifferenceSets_of_orderPatterns`: **Proposition 18.1** (`SmallDifferenceSets` of
   `HeightCompression.lean`) from `OrderPatterns`, through `SmallDifferenceSetsInField`, the
   proposition as the manuscript states it, for points of the field.
@@ -386,7 +387,9 @@ length ("Thus outside the combined exclusions, this ideal has at most `exp(2L^γ
 per squared length"), and at each embedding `σ` the integer parts of `log |σ(y − x)|` lie in a
 list of at most `L^A` integers ("There are at most `exp(O_A(dW))` choices of log-size intervals
 at all embeddings by §18.1"). The points lie in a conjugation-stable field of degree at most
-`100W²` and have at most `Cn/√L` distances. It is not proved in this library. -/
+`100W²` and have at most `Cn/√L` distances. `orderPatterns_of_sections` (in `PatternCount.lean`)
+proves it from Proposition 16.1, Proposition 17.1 with Section 17.5, and the lists of Section
+18.1, three statements. -/
 def OrderPatterns : Prop :=
   ∀ C γ δ : ℝ, 0 < γ → 0 < δ → ∃ (A : ℝ) (n₀ : ℕ),
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K), n₀ ≤ #P → ConjStable K →
