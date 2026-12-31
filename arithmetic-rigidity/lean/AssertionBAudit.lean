@@ -364,6 +364,30 @@ standard_only exists_modulus_smul_mk_eq
 standard_only exists_modulus_card_sourcesProj_zero_le
 standard_only exists_modulus_card_sourcesProj_zero_le_primePart
 
+-- The sum over the rotations in the second count, Section 22.5
+-- (`AssertionB/ZeroProjectionSum.lean`).
+standard_only le_mul_rpow_mul_rpow
+standard_only sum_Icc_rpow_le
+standard_only primePart_dvd
+standard_only not_dvd_div_primePart
+standard_only card_divisors_le_two_pow
+standard_only pow_card_normalizedFactors_le_absNorm
+standard_only card_ideals_natCast_mem_pow_le
+standard_only natCast_mem_placeDen
+standard_only primePart_mem_placeDen
+standard_only intDen_mem_denIdeal
+standard_only denIdeal_eq_inf_three
+standard_only natCast_pow_mem_placeDen
+standard_only finrank_le_finrank_of_algebra
+standard_only pow_thirteen_le_rpow
+standard_only sum_normWeight_le_exp_one_of_pow_mem
+standard_only sum_rpow_le_four_of_natCast_mem
+standard_only sum_rotations_roughPart_weight_le
+standard_only exp_neg_height_div_le
+standard_only exists_long_index_of_finrank_pos
+standard_only sum_card_sourcesProj_zero_le
+standard_only card_pairs_zero_le
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -534,5 +558,17 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @exists_modulus_smul_mk_eq
 #check @exists_modulus_card_sourcesProj_zero_le
 #check @exists_modulus_card_sourcesProj_zero_le_primePart
+#check @le_mul_rpow_mul_rpow
+#check @sum_Icc_rpow_le
+#check @card_ideals_natCast_mem_pow_le
+#print PlaceAbove
+#check @primePart_mem_placeDen
+#check @denIdeal_eq_inf_three
+#check @natCast_pow_mem_placeDen
+#check @sum_normWeight_le_exp_one_of_pow_mem
+#check @sum_rpow_le_four_of_natCast_mem
+#check @sum_rotations_roughPart_weight_le
+#check @sum_card_sourcesProj_zero_le
+#check @card_pairs_zero_le
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions

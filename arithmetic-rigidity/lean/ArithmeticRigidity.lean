@@ -23,6 +23,7 @@ import ArithmeticRigidity.AssertionB.Rounding
 import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.AssertionB.ValuationBasis
 import ArithmeticRigidity.AssertionB.ZeroProjection
+import ArithmeticRigidity.AssertionB.ZeroProjectionSum
 import ArithmeticRigidity.Constants
 import ArithmeticRigidity.Defs
 import ArithmeticRigidity.ErdosFishburn
