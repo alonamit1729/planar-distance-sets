@@ -711,6 +711,62 @@ standard_only eventually_content_param
 standard_only exists_content_count
 standard_only exists_scalar_count
 
+-- Sections 19.2 to 19.4: the coefficient field, the model of a list and its products, the finite
+-- fibres, and Lemma 19.1 from the elimination estimate (19.2) (`AssertionB/CoefficientField.lean`,
+-- `AssertionB/ShortModel.lean`, `AssertionB/FiniteFibers.lean`, `AssertionB/ZeroDivisors.lean`).
+standard_only LogSize.mono
+standard_only smallField_mono
+standard_only mem_smallField
+standard_only exists_eq_succ_of_doubling
+standard_only exists_coefficientField
+standard_only exists_extend_embedding
+standard_only linEval_apply
+standard_only prodEval_apply
+standard_only prodEval_tens
+standard_only exists_stable_pair
+standard_only QuotCoords.map_eq_zero_of_mem
+standard_only QuotCoords.map_eq_zero_iff
+standard_only QuotCoords.map_of_supp
+standard_only QuotCoords.map_map
+standard_only QuotCoords.map_eq_iff
+standard_only exists_quotCoords
+standard_only tens_single_single
+standard_only eq_sum_single
+standard_only tens_single_mem
+standard_only tens_mem_relProd
+standard_only proj_tens
+standard_only linEval_proj
+standard_only prodEval_proj
+standard_only prodEval_proj_tens
+standard_only proj_eq_zero_of_prodEval
+standard_only proj_eq_zero_of_linEval
+standard_only exists_quotCoords_relLin
+standard_only exists_quotCoords_relProd
+standard_only eval_eq_zero_of_mem_span
+standard_only zeros_finite_of_bounded
+standard_only rankLeOne_tensC
+standard_only exists_eq_tensC
+standard_only linT_tensC
+standard_only exists_bound_tensC
+standard_only mem_zeros_fiberEqs
+standard_only finite_fiber
+standard_only exists_transport
+standard_only finrank_adjoin_le_prod
+standard_only norm_trace_le
+standard_only CoeffBound.add
+standard_only CoeffBound.sub
+standard_only CoeffBound.sum
+standard_only coeffBound_monomial
+standard_only minpoly_eq_of_forall
+standard_only forall_natCast_mul
+standard_only isIntegral_of_forall
+standard_only isIntegral_rat_of_natCast_mul
+standard_only aeval_ringHom_eq_zero
+standard_only false_of_algebraic_relation
+standard_only eval₂_monomial_pair
+standard_only totalDegree_monomial_pair_le
+standard_only no_zero_divisors
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1164,6 +1220,28 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @exists_scalar_count
+#print LogSize
+#print smallField
+#check @exists_coefficientField
+#print relLin
+#print relProd
+#print QuotCoords
+#check @exists_stable_pair
+#check @exists_quotCoords_relLin
+#check @exists_quotCoords_relProd
+#check @proj_eq_zero_of_prodEval
+#check @zeros_finite_of_bounded
+#check @finite_fiber
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print SmallSolutions
+#print zdBound
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @false_of_algebraic_relation
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @no_zero_divisors
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
