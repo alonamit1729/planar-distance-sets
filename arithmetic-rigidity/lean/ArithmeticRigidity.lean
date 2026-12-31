@@ -15,6 +15,7 @@ import ArithmeticRigidity.AssertionB.CoefficientField
 import ArithmeticRigidity.AssertionB.ComparisonCost
 import ArithmeticRigidity.AssertionB.ComparisonCounts
 import ArithmeticRigidity.AssertionB.ComparisonModel
+import ArithmeticRigidity.AssertionB.CosetClasses
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.DenominatorSum
@@ -59,6 +60,7 @@ import ArithmeticRigidity.AssertionB.PairsToPoints
 import ArithmeticRigidity.AssertionB.PatternCount
 import ArithmeticRigidity.AssertionB.PointLineBound
 import ArithmeticRigidity.AssertionB.PolynomialFactors
+import ArithmeticRigidity.AssertionB.PrescribedLists
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.ResidueClasses
 import ArithmeticRigidity.AssertionB.RichMotions
