@@ -325,6 +325,45 @@ standard_only sum_card_sourcesProj_nonzero_le
 standard_only card_pairs_le_sum
 standard_only card_pairs_nonzero_le
 
+-- The second exceptional count, Section 22.5: a basis among the long generators over a
+-- valuation ring, and the 2 selected coordinates (`AssertionB/ValuationBasis.lean`).
+standard_only exists_valuation_basis
+standard_only coord_eq_of_smul_sum_eq
+standard_only valuation_mul_le_one_of_smul_sum_eq
+standard_only valuation_natCast_le_one
+standard_only valuation_intCast_le_one
+standard_only valuation_intCast_eq_one
+standard_only valuation_natCast_eq_one
+standard_only pow_succ_dvd_of_valuation_le_one
+standard_only exists_two_coordinates
+
+-- The integer points of a box under congruences on 2 coordinates, Section 22.5
+-- (`AssertionB/BoxCongruences.lean`).
+standard_only coordModulus_pos
+standard_only pow_dvd_coordModulus
+standard_only prod_ite_two_mul_sq
+standard_only prod_coordModulus_mul_sq
+standard_only card_mul_sq_le_of_congruences
+
+-- Estimate (22.11) for one rotation, Section 22.5 (`AssertionB/ZeroProjection.lean`).
+standard_only prime_of_mem_support_filter_factorization
+standard_only factorization_primePart
+standard_only primePart_ne_zero
+standard_only factorization_primePart_of_dvd
+standard_only isIntegral_absNorm_denIdeal_mul
+standard_only exists_pos_isIntegral_natCast_mul
+standard_only intDen_pos
+standard_only isIntegral_intDen_mul
+standard_only intDen_le
+standard_only intDen_le_absNorm_denIdeal
+standard_only intDen_le_exp_rotHeight
+standard_only exists_valuation_of_minimal
+standard_only exists_valuation_of_prime_dvd_intDen
+standard_only mk_eq_sum_wCls_of_eq_zero
+standard_only exists_modulus_smul_mk_eq
+standard_only exists_modulus_card_sourcesProj_zero_le
+standard_only exists_modulus_card_sourcesProj_zero_le_primePart
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -482,5 +521,18 @@ standard_only erdos_fishburn_strong_large_k_of_assertions
 #check @exp_neg_height_le
 #check @sum_card_sourcesProj_nonzero_le
 #check @card_pairs_nonzero_le
+#check @exists_valuation_basis
+#check @pow_succ_dvd_of_valuation_le_one
+#check @exists_two_coordinates
+#print coordModulus
+#check @card_mul_sq_le_of_congruences
+#print primePart
+#check @factorization_primePart_of_dvd
+#print intDen
+#check @intDen_le_exp_rotHeight
+#check @exists_valuation_of_prime_dvd_intDen
+#check @exists_modulus_smul_mk_eq
+#check @exists_modulus_card_sourcesProj_zero_le
+#check @exists_modulus_card_sourcesProj_zero_le_primePart
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions

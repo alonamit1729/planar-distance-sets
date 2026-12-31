@@ -50,9 +50,10 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   towards those estimates (with the theorem of Guth and Katz on rich motions as a hypothesis).
   `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean`, `Evaluations.lean`, `Rounding.lean`,
   `LatticeCount.lean`, `Cramer.lean` and `LongIndices.lean` prove Section 22.3, `Lifting.lean`
-  proves Section 22.4, and `ProjectionFibers.lean`, `ClearedProjection.lean`, `DenominatorSum.lean`
+  proves Section 22.4, `ProjectionFibers.lean`, `ClearedProjection.lean`, `DenominatorSum.lean`
   and `NonzeroProjection.lean` prove the first of the 2 counts of Section 22.5 for one pair of
-  offsets. The other estimates are not formalized. Report:
+  offsets, and `ValuationBasis.lean`, `BoxCongruences.lean` and `ZeroProjection.lean` prove
+  estimate (22.11) of the second count. The other estimates are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -295,7 +296,50 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `9^r |B| exp(18 r − F₀/(28 d)) (2R² + 2)^m e^{9m²} · e · #T`, `m = [E:ℚ]`, `d = [K:ℚ]`);
     `card_pairs_nonzero_le` (the same bound for any finite set of pairs `(u, v)` with `u ∈ 𝒰`
     and `v` a source displacement of nonzero class). Not formalized: the sum over the pairs of
-    offsets, and the second count of Section 22.5.
+    offsets.
+  - `ValuationBasis.lean`: Section 22.5, second count, the algebra at one prime, with no
+    localization. `exists_valuation_basis` (among finitely many vectors `g_i` of a vector space
+    over a field with a valuation `v` there is an independent subfamily `I` such that every `g_i`
+    is a combination of it with coefficients of valuation at most 1; a smallest subfamily with
+    the second property works); `coord_eq_of_smul_sum_eq` and
+    `valuation_mul_le_one_of_smul_sum_eq` (if `μ ∑ δ_i g_i = ∑ η_i g_i` with `v(η_i) ≤ 1`, and
+    `v(μ δ_i) ≤ 1` outside `I`, then `v(μ δ_a) ≤ 1` for `a ∈ I`); `valuation_natCast_eq_one`,
+    `valuation_intCast_eq_one` (an integer prime to `p` is a unit at a prime of `E` above `p`);
+    `pow_succ_dvd_of_valuation_le_one` (if `u p^k` is not integral at such a prime, `p ∤ m` and
+    `m u n` is integral there, then `p^{k+1} ∣ n`); `exists_two_coordinates` (if the `g_i` span
+    a space of dimension at least 2, `u p^{k+1}` is integral at the prime and `u p^k` is not,
+    there are `a ≠ b` such that, whenever `m u ∑ δ_i g_i` is a combination of the `g_i` with
+    coefficients in `𝒪_E` and `p^{k+1}` divides the integers `δ_i`, `i ≠ a, b`, it divides
+    `δ_a` and `δ_b`).
+  - `BoxCongruences.lean`: Section 22.5, second count, the count in the box.
+    `card_mul_sq_le_of_congruences` (let `X` be a set of integer vectors with `|x_i| ≤ L_i`, `S`
+    a set of coordinates and `Q > 0`; if for every prime power `p^j ∥ Q` there are coordinates
+    `a ≠ b` outside `S` such that two members of `X` that agree on `S` and are congruent modulo
+    `p^j` outside `S ∪ {a, b}` are congruent modulo `p^j` at `a` and `b`, then
+    `#X · Q² ≤ ∏_{i ∈ S} (2L_i + 1) · ∏_{i ∉ S} (2L_i + Q)`); `coordModulus` (the modulus `N_i`
+    of the coordinate `i`: the product of the `p^j` for which `i` is not one of the 2
+    coordinates) and `prod_coordModulus_mul_sq` (`∏_{i ∉ S} N_i · Q² = Q^n` for the number `n`
+    of coordinates outside `S`). The proof is one injection: the coordinates in `S`, the
+    residues modulo `N_i` and the quotients of `x_i + L_i` by `Q` determine `x`.
+  - `ZeroProjection.lean`: Section 22.5, second count, estimate (22.11) for one rotation.
+    `primePart P n` (the part of `n` at the primes with the property `P`) with
+    `factorization_primePart_of_dvd`; `intDen u` (the least positive integer `q` with `q u`
+    integral, the `∏ p^{j_p}` of the manuscript; the equality with the formula for `j_p` is not
+    formalized) with `intDen_le_absNorm_denIdeal`, `intDen_le_exp_rotHeight`
+    (`∏ p^{j_p} ≤ N_E den_E u ≤ e^{h(u)}`) and `exists_valuation_of_prime_dvd_intDen` (for
+    `p^j ∥ intDen u` a prime of `E` above `p` at which `u p^j` is integral and `u p^{j−1}` is
+    not); `exists_modulus_smul_mk_eq` (one integer `1 ≤ m ≤ e^{R¹⁰ + R³}`, the product of `m₀`
+    of Section 22.4 and `D` of Section 22.3, such that for every solution of (22.6) with
+    `ψ([c + x]) = 0` the class `m u [c + x]` is the class of a vector of `𝒪_E^r` that vanishes at
+    the short indices); `exists_modulus_card_sourcesProj_zero_le` (**(22.11)**: if
+    `dim_E W₀ ≥ 2`, the short widths are at most `e^{R⁸}` and the long ones at least `e^{R⁸}`,
+    then for every `u` of height at most `R²` and every `Q` whose primes do not divide `m` and
+    have the same exponent in `Q` as in `intDen u`,
+    `#(sourcesProj … u 0) · Q² ≤ 8^r ∏_i (2M_i + 1)`);
+    `exists_modulus_card_sourcesProj_zero_le_primePart` (the same for `Q = ∏_{p ∤ m} p^{j_p}`).
+    Properness of the progression is not used; for a proper one `∏_i (2M_i + 1) = |B|`. Not
+    formalized: the combination with (22.4) to the powers 3/4 and 1/4 and the sum over the
+    rotations, which complete the second count.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
     for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
     `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the

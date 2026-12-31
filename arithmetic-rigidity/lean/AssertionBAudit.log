@@ -255,6 +255,39 @@ PASS ArithmeticRigidity.AssertionB.exp_neg_height_le [propext, Classical.choice,
 PASS ArithmeticRigidity.AssertionB.sum_card_sourcesProj_nonzero_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_pairs_le_sum [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_pairs_nonzero_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_valuation_basis [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coord_eq_of_smul_sum_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.valuation_mul_le_one_of_smul_sum_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.valuation_natCast_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.valuation_intCast_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.valuation_intCast_eq_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.valuation_natCast_eq_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pow_succ_dvd_of_valuation_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_two_coordinates [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coordModulus_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pow_dvd_coordModulus [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_ite_two_mul_sq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_coordModulus_mul_sq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_sq_le_of_congruences [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prime_of_mem_support_filter_factorization [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.factorization_primePart [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.primePart_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.factorization_primePart_of_dvd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_absNorm_denIdeal_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_pos_isIntegral_natCast_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intDen_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.isIntegral_intDen_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intDen_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intDen_le_absNorm_denIdeal [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intDen_le_exp_rotHeight [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_valuation_of_minimal [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_valuation_of_prime_dvd_intDen [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mk_eq_sum_wCls_of_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_modulus_smul_mk_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_modulus_card_sourcesProj_zero_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_modulus_card_sourcesProj_zero_le_primePart [propext,
+ Classical.choice,
+ Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -1744,6 +1777,180 @@ fun {E} [Field E] [NumberField E] θ => { toFun := fun I => ↑(Ideal.absNorm I)
                                                         ((2 * R ^ 2 + 2) ^ Module.finrank ℚ E *
                                                             Real.exp (9 * ↑(Module.finrank ℚ E) ^ 2) *
                                                           (Real.exp 1 * ↑T.card))
+@exists_valuation_basis : ∀ {E : Type u_1} {V : Type u_2} {ι : Type u_3} {Γ₀ : Type u_4} [inst : Field E]
+  [inst_1 : AddCommGroup V] [inst_2 : _root_.Module E V] [inst_3 : LinearOrderedCommGroupWithZero Γ₀]
+  (v : Valuation E Γ₀) [inst_4 : DecidableEq ι] (g : ι → V) (s : Finset ι),
+  ∃ I ⊆ s,
+    LinearIndepOn E g ↑I ∧
+      ∃ c,
+        (∀ (i j : ι), v (c i j) ≤ 1) ∧
+          (∀ i ∈ s, g i = ∑ j ∈ I, c i j • g j) ∧ ∀ i ∈ I, ∀ (j : ι), c i j = if j = i then 1 else 0
+@pow_succ_dvd_of_valuation_le_one : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E]
+  {v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)} {p : ℕ},
+  Nat.Prime p →
+    ↑p ∈ v.asIdeal →
+      ∀ {u : E} {k : ℕ},
+        1 < (IsDedekindDomain.HeightOneSpectrum.valuation E v) (u * ↑p ^ k) →
+          ∀ {m : ℕ},
+            ¬p ∣ m → ∀ {n : ℤ}, (IsDedekindDomain.HeightOneSpectrum.valuation E v) (↑m * u * ↑n) ≤ 1 → ↑p ^ (k + 1) ∣ n
+@exists_two_coordinates : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {V : Type u_2} {ι : Type u_3}
+  [inst_2 : AddCommGroup V] [inst_3 : _root_.Module E V] [DecidableEq ι] (g : ι → V) (s : Finset ι),
+  2 ≤ Module.finrank E ↥(Submodule.span E (g '' ↑s)) →
+    ∀ (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)) {p : ℕ},
+      Nat.Prime p →
+        ↑p ∈ v.asIdeal →
+          ∀ {u : E} {k : ℕ},
+            1 < (IsDedekindDomain.HeightOneSpectrum.valuation E v) (u * ↑p ^ k) →
+              (IsDedekindDomain.HeightOneSpectrum.valuation E v) (u * ↑p ^ (k + 1)) ≤ 1 →
+                ∀ {m : ℕ},
+                  ¬p ∣ m →
+                    ∃ a ∈ s,
+                      ∃ b ∈ s,
+                        a ≠ b ∧
+                          ∀ (δ : ι → ℤ) (η : ι → E),
+                            (∀ i ∈ s, IsIntegral ℤ (η i)) →
+                              (↑m * u) • ∑ i ∈ s, ↑(δ i) • g i = ∑ i ∈ s, η i • g i →
+                                (∀ i ∈ s, i ≠ a → i ≠ b → ↑p ^ (k + 1) ∣ δ i) → ↑p ^ (k + 1) ∣ δ a ∧ ↑p ^ (k + 1) ∣ δ b
+def ArithmeticRigidity.AssertionB.coordModulus.{u_1} : {ι : Type u_1} →
+  [DecidableEq ι] → ℕ → (ℕ → ι) → (ℕ → ι) → ι → ℕ :=
+fun {ι} [DecidableEq ι] Q a b i => ∏ p ∈ Q.primeFactors, if i = a p ∨ i = b p then 1 else p ^ Q.factorization p
+@card_mul_sq_le_of_congruences : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (L : ι → ℕ) (S : Finset ι)
+  {Q : ℕ},
+  Q ≠ 0 →
+    ∀ X ⊆ AssertionB.intBox L,
+      (∀ p ∈ Q.primeFactors,
+          ∃ a b,
+            a ≠ b ∧
+              a ∉ S ∧
+                b ∉ S ∧
+                  ∀ x ∈ X,
+                    ∀ x' ∈ X,
+                      (∀ i ∈ S, x i = x' i) →
+                        (∀ i ∉ S, i ≠ a → i ≠ b → ↑p ^ Q.factorization p ∣ x i - x' i) →
+                          ↑p ^ Q.factorization p ∣ x a - x' a ∧ ↑p ^ Q.factorization p ∣ x b - x' b) →
+        X.card * Q ^ 2 ≤ (∏ i ∈ S, (2 * L i + 1)) * ∏ i ∈ Sᶜ, (2 * L i + Q)
+def ArithmeticRigidity.AssertionB.primePart : (ℕ → Prop) → ℕ → ℕ :=
+fun P n => (Finsupp.filter P n.factorization).prod fun x1 x2 => x1 ^ x2
+factorization_primePart_of_dvd : ∀ (P : ℕ → Prop) {n p : ℕ},
+  Nat.Prime p → p ∣ primePart P n → P p ∧ (primePart P n).factorization p = n.factorization p
+def ArithmeticRigidity.AssertionB.intDen.{u_1} : {E : Type u_1} → [inst : Field E] → [NumberField E] → E → ℕ :=
+fun {E} [Field E] [NumberField E] u => Nat.find ⋯
+@intDen_le_exp_rotHeight : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {K : Type u_2} [inst_2 : Field K]
+  [inst_3 : NumberField K] [inst_4 : Algebra E K] (u : E), ↑(intDen u) ≤ Real.exp (rotHeight K ((algebraMap E K) u))
+@exists_valuation_of_prime_dvd_intDen : ∀ {E : Type u_1} [inst : Field E] [inst_1 : NumberField E] {u : E} {p : ℕ},
+  Nat.Prime p →
+    p ∣ intDen u →
+      ∃ v,
+        ↑p ∈ v.asIdeal ∧
+          (IsDedekindDomain.HeightOneSpectrum.valuation E v) (u * ↑p ^ (intDen u).factorization p) ≤ 1 ∧
+            1 < (IsDedekindDomain.HeightOneSpectrum.valuation E v) (u * ↑p ^ ((intDen u).factorization p - 1))
+@exists_modulus_smul_mk_eq : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E] [inst_1 : NumberField E]
+  [inst_2 : AddCommGroup K] [inst_3 : _root_.Module E K] [inst_4 : Fintype ι] [inst_5 : DecidableEq ι]
+  (α : (ι → E) →ₗ[E] K) {M : ι → ℝ} {R H : ℝ} {d : ℕ} (Lg : Set ι),
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, M i ≤ Real.exp (R ^ 8)) →
+              ∀ {u₁ u₂ : E},
+                u₁ ≠ u₂ →
+                  ClearedBy u₁ (Real.exp (R ^ 2)) →
+                    ClearedBy u₂ (Real.exp (R ^ 2)) →
+                      ∀ {s t : K} {x₁ y₁ x₂ y₂ : ι → E},
+                        (IntBounded x₁ fun i => 4 * M i) →
+                          (IntBounded y₁ fun i => 4 * M i) →
+                            (IntBounded x₂ fun i => 4 * M i) →
+                              (IntBounded y₂ fun i => 4 * M i) →
+                                t + α y₁ = u₁ • (s + α x₁) →
+                                  t + α y₂ = u₂ • (s + α x₂) →
+                                    ∃ m,
+                                      1 ≤ m ∧
+                                        ↑m ≤ Real.exp (R ^ 10 + R ^ 3) ∧
+                                          ∀ (u : E) (x y : ι → E),
+                                            ClearedBy u (Real.exp (R ^ 2)) →
+                                              (IntBounded x fun i => 4 * M i) →
+                                                (IntBounded y fun i => 4 * M i) →
+                                                  t + α y = u • (s + α x) →
+                                                    (projLong α M H Lg)
+                                                          (Submodule.Quotient.mk (liftC u₁ u₂ x₁ y₁ x₂ y₂ + x)) =
+                                                        0 →
+                                                      ∃ η,
+                                                        (∀ (i : ι), IsIntegral ℤ (η i)) ∧
+                                                          (∀ i ∉ Lg, η i = 0) ∧
+                                                            (↑m * u) •
+                                                                Submodule.Quotient.mk (liftC u₁ u₂ x₁ y₁ x₂ y₂ + x) =
+                                                              Submodule.Quotient.mk η
+@exists_modulus_card_sourcesProj_zero_le : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : NumberField E] [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K]
+  [inst_6 : Fintype ι] [inst_7 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H : ℝ} {d : ℕ} (Lg : Set ι),
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              (∀ i ∈ Lg, Real.exp (R ^ 8) ≤ ↑(M i)) →
+                2 ≤ Module.finrank E ↥(longSpan α (fun i => ↑(M i)) H Lg) →
+                  ∀ {u₁ u₂ : E},
+                    u₁ ≠ u₂ →
+                      rotHeight K ((algebraMap E K) u₁) ≤ R ^ 2 →
+                        rotHeight K ((algebraMap E K) u₂) ≤ R ^ 2 →
+                          ∀ {s t : K} {x₁ y₁ x₂ y₂ : ι → ℤ},
+                            (∀ (i : ι), |x₁ i| ≤ 4 * ↑(M i)) →
+                              (∀ (i : ι), |y₁ i| ≤ 4 * ↑(M i)) →
+                                (∀ (i : ι), |x₂ i| ≤ 4 * ↑(M i)) →
+                                  (∀ (i : ι), |y₂ i| ≤ 4 * ↑(M i)) →
+                                    t + α (intVec E y₁) = u₁ • (s + α (intVec E x₁)) →
+                                      t + α (intVec E y₂) = u₂ • (s + α (intVec E x₂)) →
+                                        ∃ m,
+                                          1 ≤ m ∧
+                                            ↑m ≤ Real.exp (R ^ 10 + R ^ 3) ∧
+                                              ∀ (u : E) (Q : ℕ),
+                                                rotHeight K ((algebraMap E K) u) ≤ R ^ 2 →
+                                                  (∀ (p : ℕ),
+                                                      Nat.Prime p →
+                                                        p ∣ Q →
+                                                          ¬p ∣ m ∧ Q.factorization p = (intDen u).factorization p) →
+                                                    (sourcesProj α M H Lg
+                                                            (liftC u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂)
+                                                              (intVec E y₂))
+                                                            s t u 0).card *
+                                                        Q ^ 2 ≤
+                                                      8 ^ Fintype.card ι * ∏ i, (2 * M i + 1)
+@exists_modulus_card_sourcesProj_zero_le_primePart : ∀ {E : Type u_1} {K : Type u_2} {ι : Type u_3} [inst : Field E]
+  [inst_1 : NumberField E] [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra E K] [inst_5 : DecidableEq K]
+  [inst_6 : Fintype ι] [inst_7 : DecidableEq ι] (α : (ι → E) →ₗ[E] K) (M : ι → ℕ) {R H : ℝ} {d : ℕ} (Lg : Set ι),
+  Module.finrank ℚ E ≤ d →
+    2 * (↑(Fintype.card ι) * ↑d) ≤ R →
+      8 * ↑d ≤ R →
+        Real.exp (R ^ 5) ≤ H →
+          H ≤ Real.exp (2 * R ^ 5) →
+            (∀ i ∉ Lg, ↑(M i) ≤ Real.exp (R ^ 8)) →
+              (∀ i ∈ Lg, Real.exp (R ^ 8) ≤ ↑(M i)) →
+                2 ≤ Module.finrank E ↥(longSpan α (fun i => ↑(M i)) H Lg) →
+                  ∀ {u₁ u₂ : E},
+                    u₁ ≠ u₂ →
+                      rotHeight K ((algebraMap E K) u₁) ≤ R ^ 2 →
+                        rotHeight K ((algebraMap E K) u₂) ≤ R ^ 2 →
+                          ∀ {s t : K} {x₁ y₁ x₂ y₂ : ι → ℤ},
+                            (∀ (i : ι), |x₁ i| ≤ 4 * ↑(M i)) →
+                              (∀ (i : ι), |y₁ i| ≤ 4 * ↑(M i)) →
+                                (∀ (i : ι), |x₂ i| ≤ 4 * ↑(M i)) →
+                                  (∀ (i : ι), |y₂ i| ≤ 4 * ↑(M i)) →
+                                    t + α (intVec E y₁) = u₁ • (s + α (intVec E x₁)) →
+                                      t + α (intVec E y₂) = u₂ • (s + α (intVec E x₂)) →
+                                        ∃ m,
+                                          1 ≤ m ∧
+                                            ↑m ≤ Real.exp (R ^ 10 + R ^ 3) ∧
+                                              ∀ (u : E),
+                                                rotHeight K ((algebraMap E K) u) ≤ R ^ 2 →
+                                                  (sourcesProj α M H Lg
+                                                          (liftC u₁ u₂ (intVec E x₁) (intVec E y₁) (intVec E x₂)
+                                                            (intVec E y₂))
+                                                          s t u 0).card *
+                                                      primePart (fun p => ¬p ∣ m) (intDen u) ^ 2 ≤
+                                                    8 ^ Fintype.card ι * ∏ i, (2 * M i + 1)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

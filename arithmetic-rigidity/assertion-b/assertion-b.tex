@@ -71,9 +71,9 @@ manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
 3 finite counts that decide the proportion, Section~22.2 with explicit constants, on the
 theorem of Guth and Katz on rich motions, which another Lean project proves, Sections 22.3
-and~22.4, and the first of the 2 counts of Section~22.5 for one pair of offsets. The last
-sections describe them, state what a formal proof still has to supply, and list what remains
-to be done.
+and~22.4, the first of the 2 counts of Section~22.5 for one pair of offsets, and the main
+estimate (22.11) of the second. The last sections describe them, state what a formal proof
+still has to supply, and list what remains to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -188,11 +188,20 @@ with $z\ne0$ number at most
 \]
 where $B$ is the progression, $d=[K:\Q]$, $m$ is the degree of the field of rotations and
 $\ell$ is the length of the list. In the ranges of the manuscript this is
-$|B|\,e^{-R^{0.2-o(1)}}$.
+$|B|\,e^{-R^{0.2-o(1)}}$. The fourteenth is the main estimate of the second count,
+(22.11), which is for the class $z=0$ when the long directions span a space of dimension
+at least 2. For a rotation $u$ let $q(u)$ be the least positive integer $q$ with $q\,u$
+integral. Then the displacements of this class for $u$ number at most
+\[
+   8^r\,\prod_i(2M_i+1)\cdot Q^{-2},
+\]
+where $Q$ is the part of $q(u)$ prime to one integer $m\le e^{R^{10}+R^3}$ that does not
+depend on $u$, and the product, over the widths $M_i$ of the progression, is $|B|$ when
+the progression is proper.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 13
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 14
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -958,12 +967,13 @@ every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
 \texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
 structure theorem has to be restated for one constant. This has not been done.
 
-\textbf{Thirteen passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Fourteen passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 10 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
+The other 11 belong to the proof of Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
-Section~22.3, the eighth is Section~22.4, and the twelfth and the thirteenth are the first
-count of Section~22.5 for one pair of offsets. The thirteenth also contains the one count
+Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
+count of Section~22.5 for one pair of offsets, and the fourteenth is estimate (22.11) of
+its second count. The thirteenth also contains the one count
 of Section~22.2 that item~5 leaves out. Their proofs use
 additive combinatorics, linear algebra and the arithmetic of the number field.
 The files are in the folder
@@ -1548,8 +1558,8 @@ One integer $D$ serves in both consequences, as the manuscript indicates with th
 $\log D\le d\,r\,(r+2R^5+R^8)\le R^{10}$; the 2 conditions $2rd\le R$ and $8d\le R$ are
 those of items 9 and~10. With this item every statement of Section~22.3 has a formal proof,
 apart from the remark that $\mathcal K$ is compact and convex. The section is used in
-Section~22.5, whose first count is items 12 and~13, and in Section~22.7, which is not
-formalized.
+Section~22.5, whose first count is items 12 and~13 and whose second count begins in
+item~14, and in Section~22.7, which is not formalized.
 \item \emph{Section~22.5, first count: the fibers of the projection, estimate (22.9), and
 the coordinate that carries the denominator.} The files are
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ProjectionFibers.lean}{ProjectionFibers.lean}
@@ -1846,16 +1856,170 @@ and $d=R^{o(1)}$, so the right-hand side is $|B|\,e^{-R^{0.2-o(1)}}$, and
 $|B|\le n\,e^{R^{0.01}}$ by (22.1). This is the bound $n\exp(-R^{0.18})$ of Section~22.5
 for one pair of offsets and large $R$.
 
-Not formalized of Section~22.5: the sum of this count, and of the count for one rotation
-(item~8), over the pairs of offsets; and the second count, for $z=0$ and $\dim_EW_0\ge2$,
-with estimate (22.11). That complex conjugation restricts to an automorphism $\tau$ of $E$
-is used as a hypothesis here.
+Not formalized of the first count: its sum over the pairs of offsets. That complex
+conjugation restricts to an automorphism $\tau$ of $E$ is used as a hypothesis here. The
+second count, for $z=0$ and $\dim_EW_0\ge2$, begins in item~14.
+\item \emph{Section~22.5, second count: estimate (22.11) for one rotation.} The files
+are, in the order of the proof,
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ValuationBasis.lean}{ValuationBasis.lean},
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/BoxCongruences.lean}{BoxCongruences.lean}
+and
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/ZeroProjection.lean}{ZeroProjection.lean}.
+The second count of Section~22.5 is for the class $z=0$. It begins: ``Suppose
+$\dim_EW_0\ge2$, $z=0$. Both classes in (22.7) belong to $W_0$ and become elements of
+$\Lambda_0$ on multiplication by $m_0D_0$. At a prime ideal $\mathfrak p$ in
+$\mathfrak b=\mathrm{den}_E\,u$, the source element $m_0D_0[c+x]$ therefore belongs locally
+to $\mathfrak b\Lambda_0$, by (22.7). For each rational prime put
+$j_p=\max_{\mathfrak p\mid p}\lceil v_{\mathfrak p}(\mathfrak b)/e(\mathfrak p/p)\rceil$
+with ramification index $e(\mathfrak p/p)$. Then
+$\prod p^{j_p}\le N_E\mathfrak b\le e^{R^2}$. For $p\nmid m_0D_0$, $j_p>0$, use one
+maximizing $\mathfrak p$. Two of the long generators are independent modulo $\mathfrak p$
+in the module $\Lambda_0$. Indeed the localization is a free module of rank at least two
+over the discrete valuation ring, as a finitely generated torsion-free module. Its
+generators span the residue vector space, and one can choose a basis among them by taking a
+determinant that is a unit. Fix the short coordinates giving zero projection. In the
+resulting affine expression in long variables, the constant after multiplication by
+$m_0D_0$ lies in $\Lambda_0$, by \S22.3. Fixing all other long variables, each of the two
+selected integers is prescribed modulo $p^{j_p}$ if possible, by reading its basis
+coordinate modulo $\mathfrak p^{v_{\mathfrak p}(\mathfrak b)}$. Indeed two possible
+integers have difference of order at least that exponent and $m_0D_0$ is a unit. The
+constraint depends only on residues of all the long variables modulo $p^{j_p}$. Thus its
+density there is at most $p^{-2j_p}$. The chosen generators can vary with $p$. By the
+Chinese remainder theorem and $M_i\ge e^{R^8}$ on long variables, the number of possible
+source displacements is at most
+\[
+   n\,e^{O(r+R^{0.01})}\prod_{p\nmid m_0D_0}p^{-2j_p}. \tag{22.11}
+\]
+Indeed the entire displacement box has the indicated prefactor, and counting uniform
+residues in the long intervals loses at most a factor $2^r$.''
+
+The formal proof follows these steps, and it forms no localization. As in item~11,
+$w_i=[e_i]$ is the class of the $i$-th standard vector, $W_0$ is the span of the $w_i$ with
+$i$ long, and $S_{u,0}$ is the set of item~12 for the class $z=0$.
+
+\emph{A basis among the generators} is in the first file. Its first 2 theorems are about a
+field $E$ with a valuation $v$, a vector space over $E$ and finitely many vectors $g_i$,
+$i\in s$, in it; the last 2 are about a prime ideal $\mathfrak p$ of a number field $E$
+above the rational prime $p$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{exists\_valuation\_basis}: there is an independent subfamily $g_j$, $j\in I$,
+such that every $g_i$, $i\in s$, is a combination of the $g_j$, $j\in I$, with
+coefficients in the valuation ring of $v$. This is the ``basis among them''. The proof
+takes a subfamily of least size with the second property. A linear relation among its
+members would express the member whose coefficient has the least order through the
+others, with coefficients in the valuation ring, and that member could be left out.
+\item \texttt{valuation\_mul\_le\_one\_of\_smul\_sum\_eq}: for such an $I$, let
+$\mu\sum_{i\in s}\delta_ig_i=\sum_{i\in s}\eta_ig_i$ with $\mu,\delta_i\in E$ and with
+$\eta_i$ in the valuation ring. If $\mu\delta_i$ lies in the valuation ring for every
+$i\in s$ outside $I$, then it does for every $i\in I$. This is ``reading its basis
+coordinate''.
+\item \texttt{pow\_succ\_dvd\_of\_valuation\_le\_one}: let $u\in E$ and $k\ge0$ be such
+that $u\,p^k$ is not integral at $\mathfrak p$, and let $m$ and $n$ be integers with
+$p\nmid m$ such that $m\,u\,n$ is integral at $\mathfrak p$. Then $p^{k+1}$ divides $n$.
+This is ``two possible integers have difference of order at least that exponent and
+$m_0D_0$ is a unit''.
+\item \texttt{exists\_two\_coordinates}: the two selected integers. Let the $g_i$,
+$i\in s$, span a space of dimension at least 2, let $u\,p^{k+1}$ be integral at
+$\mathfrak p$ and $u\,p^k$ not, and let $p\nmid m$. Then there are $a\ne b$ in $s$ with
+this property: for all integers $\delta_i$ such that $m\,u\sum_{i\in s}\delta_ig_i$ is a
+combination of the $g_i$ with coefficients in $\mathcal O_E$, if $p^{k+1}$ divides
+$\delta_i$ for every $i$ other than $a$ and $b$, then it divides $\delta_a$ and $\delta_b$.
+\end{itemize}
+
+\emph{The count in the box} is in the second file. It is about integer vectors only.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_mul\_sq\_le\_of\_congruences}: let $X$ be a set of integer vectors $x$
+with $|x_i|\le L_i$, let $S$ be a set of coordinates, and let $Q=\prod_pp^{j_p}$ be a
+positive integer. Suppose that for every prime $p\mid Q$ there are coordinates
+$a_p\ne b_p$ outside $S$ such that two members of $X$ that agree on $S$, and are congruent
+modulo $p^{j_p}$ in every coordinate outside $S$ other than $a_p$ and $b_p$, are congruent
+modulo $p^{j_p}$ in $a_p$ and $b_p$ as well. Then
+\[
+   |X|\cdot Q^2\ \le\ \prod_{i\in S}(2L_i+1)\ \prod_{i\notin S}(2L_i+Q).
+\]
+\end{itemize}
+The proof is one injection. A member $x$ of $X$ is determined by its coordinates in $S$,
+by the residue of $x_i$ modulo $N_i$ for each $i\notin S$, where $N_i$ is the product of
+the $p^{j_p}$ over the primes $p\mid Q$ with $i\ne a_p,b_p$ (\texttt{coordModulus}), and by
+the integer part of $(x_i+L_i)/Q$ for each $i\notin S$. Indeed the residues give the
+congruences modulo $p^{j_p}$ outside $a_p$ and $b_p$, the hypothesis gives them at $a_p$
+and $b_p$, the Chinese remainder theorem then gives $x_i$ modulo $Q$, and the integer part
+gives $x_i$. Each $p^{j_p}$ is missing from exactly 2 of the $N_i$, so
+$\prod_{i\notin S}N_i\cdot Q^2=Q^{\,n}$ for the number $n$ of coordinates outside $S$
+(\texttt{prod\_coordModulus\_mul\_sq}), and the number of the data is at most the right-hand
+side divided by $Q^2$. So the density is $Q^{-2}$, with coordinates $a_p,b_p$ that vary
+with $p$. For $Q\le2L_i+2$ the factor $2L_i+Q$ is at most $2\,(2L_i+1)$, which is the loss
+of ``at most a factor $2^r$''.
+
+\emph{Estimate (22.11)} is in the third file. For $u\in E$ let $q(u)$ be the least
+positive integer $q$ with $q\,u\in\mathcal O_E$ (\texttt{intDen}). It is the number
+$\prod_pp^{j_p}$ of the manuscript, because $q\,u$ is integral exactly when
+$v_{\mathfrak p}(q)\ge v_{\mathfrak p}(\mathfrak b)$ at every prime ideal $\mathfrak p$.
+This equality with the formula for $j_p$ is not formalized. The count uses 2 properties
+of the number, and they are proved for $q(u)$ as defined here.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{intDen\_le\_absNorm\_denIdeal}, \texttt{intDen\_le\_exp\_rotHeight}:
+$q(u)\le N_E\,\mathrm{den}_E(u)\le e^{h(u)}$, for the height $h$ of $K$. This is
+``$\prod p^{j_p}\le N_E\mathfrak b\le e^{R^2}$''.
+\item \texttt{exists\_valuation\_of\_prime\_dvd\_intDen}: if $p^j$ is the exact power of
+the prime $p$ in $q(u)$ and $j\ge1$, there is a prime ideal $\mathfrak p$ of $E$ above $p$
+at which $u\,p^j$ is integral and $u\,p^{j-1}$ is not. This is the ``maximizing
+$\mathfrak p$''.
+\item \texttt{exists\_modulus\_smul\_mk\_eq}: under the conditions of item~12 there is an
+integer $1\le m\le e^{R^{10}+R^3}$, the product of the integer $m_0$ of item~8 and the
+integer $D$ of item~11, such that for every solution of (22.6) with $\psi([c+x])=0$, whose
+rotation $u$ has an integer denominator at most $e^{R^2}$ and conjugates at most
+$e^{R^2}$, the class $m\,u\,[c+x]$ is the class of a vector of $\mathcal O_E^{\,r}$ that is
+zero at the short indices. Indeed $u\,[c+x]=[c'+y]$ by (22.7), this class lies in $W_0$,
+the vector $m_0(c'+y)$ has entries in $\mathcal O_E$, and the second consequence of
+item~11 applies to it.
+\item \texttt{exists\_modulus\_card\_sourcesProj\_zero\_le}: estimate (22.11). Assume the
+conditions of item~12 on the offsets, on $H$ and on $R$: a two-witness offset pair $(s,t)$,
+$e^{R^5}\le H\le e^{2R^5}$, and $2rd'\le R$, $8d'\le R$ for some $d'\ge d_E$. Let the short
+widths be at most $e^{R^8}$ and the long widths at least $e^{R^8}$, and let
+$\dim_EW_0\ge2$. Then there is an integer $1\le m\le e^{R^{10}+R^3}$ such that for every
+$u\in E$ with $h(u)\le R^2$ and every positive integer $Q$ in which each prime $p$ does
+not divide $m$ and has the same exponent as in $q(u)$,
+\[
+   |S_{u,0}|\cdot Q^2\ \le\ 8^r\prod_{i}(2M_i+1).
+\]
+\item \texttt{exists\_modulus\_card\_sourcesProj\_zero\_le\_primePart}: the same for
+$Q=\prod_{p\nmid m}p^{j_p}$, the product of (22.11) (\texttt{primePart}).
+\end{itemize}
+For the proof let $x$ and $x'$ be the vectors of 2 solutions with rotation $u$ and class
+0 that have the same short coordinates. By the third theorem,
+\[
+   m\,u\sum_{i\ \mathrm{long}}(x_i-x'_i)\,w_i\ =\ \sum_{i\ \mathrm{long}}\eta_i\,w_i
+   \qquad\text{with }\eta_i\in\mathcal O_E .
+\]
+For a prime $p\mid Q$ with exact power $p^j$, the theorem on the two coordinates applies
+to the $w_i$ with $i$ long, with $k=j-1$ and the prime ideal of the second theorem. So the
+count in the box applies with $L_i=4M_i$ and with $S$ the set of the short indices. At a
+long index $Q\le q(u)\le e^{R^2}\le M_i$, so every factor on its right-hand side is at
+most $8\,(2M_i+1)$.
+
+Three things differ from the text. No localization is formed: the basis is found among
+the $w_i$ in the vector space $W_0$, with coefficients in the valuation ring of
+$\mathfrak p$. The manuscript fixes the short coordinates and uses that the constant of
+the resulting affine expression lies in $\Lambda_0$ after multiplication by $m_0D_0$; the
+formal proof compares 2 solutions with the same short coordinates, so that constant
+cancels, and only the target class of (22.7) is cleared. And the prefactor is
+$8^r\prod_i(2M_i+1)$. The product is the number of integer points of the box of $B$. It
+equals $|B|$ when the progression is proper, which the theorem does not assume, and then
+it is at most $n\,e^{R^{0.01}}$ by (22.1). The integer $Q$ may be any part of the product
+of (22.11); the sum over the rotations needs the part at the primes $p>R^J$.
+
+Not formalized of Section~22.5 after this item: the rest of the second count, which
+combines (22.11) with (22.4) to the powers $\frac34$ and $\frac14$ and sums over the
+rotations; and the sums over the pairs of offsets, for both counts and for the count for
+one rotation (item~8).
 \end{enumerate}
 What the theorems of items 1 to~3 take as hypotheses is not formalized: the bound
 \eqref{eq:22-2}, the count of comparisons and the structure of the labels (Sections 22.1
 to~22.5 of \cite{P}, of which items 4, 5 and~13 cover Section~22.2, items 6, 7 and 9
-to~11 Section~22.3, item~8 Section~22.4, and items 12 and~13 the first count of
-Section~22.5 for one pair of offsets), the estimate
+to~11 Section~22.3, item~8 Section~22.4, items 12 and~13 the first count of
+Section~22.5 for one pair of offsets, and item~14 estimate (22.11) of its second count),
+the estimate
 (25.6), and the construction of
 the box in Section~22.7. So the formal target
 for Sections 9 to~25 is now \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut
@@ -1909,16 +2073,17 @@ with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Ass
 draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13), on the
 theorem of Guth and Katz, which has a formal proof outside the project.
 Section~22.3 is done (items 6, 7 and 9 to~11), and Section~22.4 is done (item~8). Of
-Section~22.5 the first count is done for one pair of offsets (items 12 and~13). What is
-left of that proposition is the rest of Section~22.5, namely the sum over the pairs of
-offsets and the second count, then the assembly of Section~22.6 from it, and
+Section~22.5 the first count is done for one pair of offsets (items 12 and~13), and of
+the second count estimate (22.11) is done (item~14). What is left of that proposition is
+the rest of Section~22.5, namely the sum over the rotations in the second count and the
+sums over the pairs of offsets, then the assembly of Section~22.6 from it, and
 Section~22.7.
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 13 passages of
+assistant. So far a proof assistant has checked the 14 passages of
 Section~\ref{sec:lean}. Three readings by sessions of Claude agree, and a fourth of the same kind would
 add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
