@@ -18,15 +18,15 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,306 jobs. 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,310 jobs. 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
 
 A limit to know about on Linux. A process there may hold 65,530 memory maps unless the system is told
 otherwise. Lean uses 1 for each compiled file of this library that it loads, and 5 for each file of
-Mathlib and of the packages. A file that imports the whole library, as the three audits do, is at 64,679
-(31 December 2026; 4,115 of them come from the second dependency), so there is room for about 850 more
+Mathlib and of the packages. A file that imports the whole library, as the three audits do, is at 64,689
+(31 December 2026; 4,115 of them come from the second dependency), so there is room for about 840 more
 files of ours, and none for a further large package or for `import Lean` in full. If Lean stops with
 `failed to allocate … the process may have reached its memory mapping limit`, raise the limit as root:
 `sysctl -w vm.max_map_count=1048576`.
@@ -64,16 +64,21 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
 - `PriceB.lean` (30 December 2026): the statement `PriceB c` that a formal proof of Price's Assertion B
   should target (every fixed constant in the bound on distances, every proportion below `c`), as read
   from the proof in [`../assertion-b/`](../assertion-b). `PriceB` is a definition and is not proved; the
-  parts of the proof of Assertion B that are formalized are in `AssertionB/` (next item). Proved from it: `priceP2_of_priceB` (`PriceB (9/10)` gives (P2) of the
-  Price hypothesis for every `δ₀ > 0`) and `prop39_of_priceB` ((P1) and `PriceB c`, `c > 1/5`, give
-  Goel's `Prop39 1 δ` for every `δ > 0`), with `priceBoxIn_of_admitsBoxWithField` (our boxes are Goel's
-  `PriceBoxIn`).
+  parts of the proof of Assertion B that are formalized are in `AssertionB/` (next item). Proved from it:
+  `priceP2_of_priceB` (`PriceB (9/10)` gives (P2) of the Price hypothesis for every `δ₀ > 0`) and
+  `prop39_of_priceB` ((P1) and `PriceB c`, `c > 1/5`, give Goel's `Prop39 1 δ` for every `δ > 0`), with
+  `priceBoxIn_of_admitsBoxWithField` (our boxes are Goel's `PriceBoxIn`). Since 31 December 2026, with
+  Assertion A a theorem at every constant: `liesInField_of_fewDistances` (its field for sets with at most
+  `C n / √(log 2n)` distances, `C` any real number), `prop39_of_priceB_of_constant` (`PriceB c`, `c > 1/5`,
+  alone gives `Prop39 C δ` for every `C` and every `δ > 0`) and `goelInputA_of_priceB` (`PriceB c` and
+  `Prop45 C` for every `C ≥ 1` give `GoelInputA`).
 - `AssertionB/` (from 30 December 2026): the passages of the proof of Price's Assertion B that are
   formalized, proved with explicit constants and no `sorry`. The first three files hold the passages
   that decide the proportion of points: finite counts and inequalities between real numbers, which take
   the estimates of the manuscript as hypotheses. `Overlap.lean`, `HeightCount.lean`,
   `SmallMatches.lean`, `RichMotions.lean` and `FixedIdeal.lean` prove Section 22.2, the first step
-  towards those estimates (with the theorem of Guth and Katz on rich motions as a hypothesis).
+  towards those estimates (with the theorem of Guth and Katz on rich motions as a hypothesis, which
+  `GuthKatzBound.lean` proves from the second dependency).
   `RotatedSums.lean`, `ModuleOverE.lean`, `IntegralBasis.lean`, `Evaluations.lean`, `Rounding.lean`,
   `LatticeCount.lean`, `Cramer.lean` and `LongIndices.lean` prove Section 22.3, `Lifting.lean`
   proves Section 22.4, `ProjectionFibers.lean`, `ClearedProjection.lean`, `DenominatorSum.lean`
@@ -89,9 +94,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   the points of the box. The theorems for Sections 22.2 to 22.7 each have hypotheses of their own;
   `RotationField.lean`, `BoxTransport.lean` and `BoxFromRotations.lean` derive them in one setting
   from the hypotheses of Section 22.1 and join the theorems, which proves the first conclusion of
-  Proposition 22.1 on the theorem of Guth and Katz (`admitsBox_of_guthKatz`). The hypotheses of
-  that proposition, which Sections 9 to 21 and 23 to 25 of the manuscript supply, and the other
-  estimates are not formalized. Report:
+  Proposition 22.1 on the theorem of Guth and Katz (`admitsBox_of_guthKatz`), and without that
+  hypothesis in `GuthKatzBound.lean` (`admitsBox_of_progression`). `DoublingProgression.lean`
+  proves estimate (5.3) of Section 5.1 on a theorem of Sanders, which is a hypothesis; it gives the
+  progression among the hypotheses of the proposition from a bound for `|P − P|`. That bound and the
+  other hypotheses of the proposition, which Sections 9 to 21 and 23 to 25 of the manuscript supply,
+  are not formalized. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -148,11 +156,7 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `∑ k_g² ≤ C |P|³ (4 + 6 log(|P|/l))` over motions with `|ι u| = 1` and `k_g ≥ l ≥ 2`.
     `small_height_cost_of_tail`: at most `(1 + 6 C₁ C (R^0.21 + 1)) ω n³` comparisons with ratio of
     height at most `R^0.2`, when the ratios are rotations under `ι` and `|P| ≥ 2 e^{R^0.21}`. The
-    theorem of Guth and Katz is not proved in this project. PriceEntropy24, Astra's Lean proof of
-    Price's Assertion A (public since 31 December 2026, in [`../assertion-a/`](../assertion-a), and a
-    dependency of this project), proves `∃ C, 0 ≤ C ∧ ∀ Q, RichMotionTail Q C` with our
-    definitions copied line for line; the check is in
-    [`../assertion-b/guth-katz-bridge/`](../assertion-b/guth-katz-bridge).
+    theorem of Guth and Katz is a hypothesis in this file; `GuthKatzBound.lean` proves it.
   - `RotatedSums.lean`: the second paragraph of Section 22.3, for any field. Let `|P - P| ≤ K₀ |P|`.
     `card_sub_image_mul_card_inter_le` (`|P - uP| · |P ∩ (uP + t)| ≤ |P - P|²`) and
     `card_sub_image_mul_le` (`|P - uvP| · |P| ≤ |P - uP| · |P - vP|`) are Ruzsa's triangle inequality;
@@ -460,11 +464,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `c = c₂ + 12 C₁ C + 3`, at least `(θ − √(c C* R^−0.15)) ω n²` retained segments are in the
     relation, `(θ − √(c C* R^−0.15) − e^{−R} − 2 e^{−R^0.01}) n² ≤ C₁ |𝓔|`, and
     `dim_E W₀ = 1` if `√(c C* R^−0.15) < θ`). Hypotheses that are not proved: the bound (22.2),
-    the theorem of Guth and Katz (`RichMotionTail`), the retained segments with their colours
-    and the exceptions to (22.3), and that `𝒰` contains every rotation of height above `R^0.2`
-    that satisfies (22.3) and occurs in a motion with at least `n e^{−R⁴}` point matches. Not
-    formalized: the 2 passages of Section 22.6 on the additional hypotheses of
-    Proposition 22.1, which Assertion B does not use.
+    the retained segments with their colours and the exceptions to (22.3). Two more hypotheses are
+    proved in other files: the theorem of Guth and Katz (`RichMotionTail`; `GuthKatzBound.lean`),
+    and that `𝒰` contains every rotation of height above `R^0.2` that satisfies (22.3) and occurs in
+    a motion with at least `n e^{−R⁴}` point matches (`exists_mem_listedRot` in
+    `RotationField.lean`). Not formalized: the 2 passages of Section 22.6 on the additional
+    hypotheses of Proposition 22.1, which Assertion B does not use.
   - `LatticePoints.lean`: lattice points with multiplicity, for Section 22.7 (Mathlib has
     Blichfeldt's principle and Minkowski's theorem for one lattice point).
     `sum_measure_le_mul_of_card_le`, `exists_card_lt_forall_mem_vadd` (if `k μ(F) < μ(s)` for a
@@ -535,7 +540,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     (22.1)) with `card_prog`, `sizes`, `exists_rep` and `exists_long` (**a long index exists**:
     some `M_i ≥ e^{R⁸}` when `e^{R^100} ≤ 2n` and `R ≥ 2`); `SieveHyp` (the passing pairs with
     (22.2), the retained segments, the colours, the list and the exceptions to (22.3));
-    `GuthKatz` (the theorem of Guth and Katz for all finite sets, a hypothesis here);
+    `GuthKatz` (the theorem of Guth and Katz for all finite sets, a hypothesis in this file and
+    the theorem `guthKatz` of `GuthKatzBound.lean`);
     `exp_pow_le_of_le_rpow_log` (`R ≤ L^0.01` gives `e^{R^100} ≤ 2n`), `one_lt_mul_exp_neg`,
     `eventually_mul_log_pow_le`, `loss_le`, `degree_conditions`, `eventually_box_conditions`
     (**one threshold for all conditions on `R`**), `assembly_arith`;
@@ -556,12 +562,45 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     admits a box of parameter `R²⁰` with field `rotFieldC`, counted with `n`). `K` is not
     assumed stable under conjugation. The second conclusion of the proposition is not
     formalized.
-  - `Chain.lean`: `erdos_fishburn_strong_large_k_of_assertions`, the strong Erdős-Fishburn conjecture
-    for large `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceP1`,
-    `PriceBCore (9/10)` and `PriceP3 δ₀`. These 5 statements are what a machine-checked proof on the
-    route of Theorem C still has to supply. Of the 5, `PriceP1` is proved since 31 December 2026
-    (`price_P1`, from `AssertionA.lean`), so 4 are left; `AssertionAAudit.lean` states the theorem with
-    that hypothesis supplied (`audit_erdos_fishburn`).
+  - `GuthKatzBound.lean`: the theorem of Guth and Katz on rich motions, from the second dependency.
+    `GuthKatzBridge.rich_motions` (the bound in the vocabulary of `priceEntropy24`, composed from 7 of
+    its theorems), `GuthKatzBridge.guthKatz_richMotions` (`∃ C ≥ 0, ∀ Q, RichMotionTail Q C`), both
+    as in the check of 30 December in
+    [`../assertion-b/guth-katz-bridge/`](../assertion-b/guth-katz-bridge); `guthKatz : GuthKatz`;
+    `admitsBox_of_progression` (**Proposition 22.1, first conclusion, with no hypothesis from outside
+    the proposition**) and `admitsBox_of_sanders` (the same with `|P − P| ≤ exp(R^0.001) |P|` in place
+    of `ProgressionHyp`, on the theorem of Sanders alone).
+  - `DoublingProgression.lean`: estimate (5.3) of Section 5.1, the progression of a set with small
+    doubling, and the hypotheses (22.1) from it. `SandersBR K C` is Theorem 1.1 of T. Sanders, *On the
+    Bogolyubov–Ruzsa lemma*, for the additive group of a field `K` in the case without a subgroup,
+    with the constant `C`, and `Sanders` says that it holds for `ℂ` with some `C ≥ 0`; these are
+    hypotheses, not proved. `card_nsmul_sub_nsmul_le` ((5.2), from Mathlib's Plünnecke–Ruzsa
+    inequality: `|U − U| ≤ e^κ |U|` gives `|mU − nU| ≤ e^{(m+n)κ} |U|`);
+    `exists_cover_of_large_subset` (in any abelian group: for `B ⊆ 2(U − U)` with `|B| ≥ e^{−h} |U|`
+    there is `A ⊆ U` with `U ⊆ A + (B − B)`, `|log(|B|/|U|)| ≤ max(4κ, h)` and
+    `log(2|A|) ≤ log 2 + 5κ + h`, by Mathlib's Ruzsa covering lemma); `neg_prog`, `prog_sub_prog`,
+    `prog_comp_of_width_zero`, `ne_zero_of_injOn` (progressions are symmetric, generators of width 0
+    can be left out, the others are nonzero when the progression is proper); `SandersBR.comap`
+    (Sanders's theorem passes to a field that embeds); `exists_progression_of_doubling` (**(5.3) with
+    its constants**: rank at most `C s⁶` with `s = κ + log 2`, and
+    `|log(|B|/|U|)| + log(2|A|) ≤ 9κ + log 2 + 2 C s⁶ log(2s)`), `exists_progression_of_doubling'`
+    (for `κ ≥ 1`: `25 C κ⁶` and `(100 C + 10) κ⁶ log(2 + κ)`), `exists_progression_of_doubling_pow`
+    (for `|U − U| ≤ e^t |U|` with `225 C + 20 ≤ t³`, all of it at most `t^10`),
+    `exists_progressionHyp_of_doubling` (**the hypotheses (22.1)** from `|P − P| ≤ exp(R^0.001) |P|`,
+    for `225 C + 20 ≤ R^0.003`); `admitsBox_of_doubling` and `admitsBox_of_guthKatz_of_sanders`
+    (Proposition 22.1 with that bound in place of the progression).
+  - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
+    `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
+    `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
+    has to supply. `erdos_fishburn_strong_large_k_of_assertions` is the same with `PriceP1` as a fifth
+    hypothesis; it is proved since 31 December 2026 (`price_P1`). `priceHypothesis_of_BC`,
+    `theoremC_of_BC`, `corollaryE_of_BC` (the Price hypothesis, Theorem C and Corollary E for
+    `ϑ > c_△/(0.9 c_□)` from the same statements). On the route through Goel's structure theorem:
+    `goelHypothesis_of_BC` (Goel's Theorem 6.1 from `PriceBCore (9/10)` and `Prop45 C` for every
+    `C ≥ 1`), `theoremD_of_BC` (Theorem D, with `Asm5.Remaining5`), `corollaryE_full_of_BC`
+    (Corollary E for every `ϑ > c_△/c_□`, with Bernays's theorem as well). `exists_priceP3_of_prop45`:
+    `Prop45 1` gives `PriceP3 δ₀` for some `δ₀ > 0`, so Goel's Proposition 4.5 is the only form of
+    Assertion C that is needed.
   - `AssertionBAudit.lean` (beside `GoelAudit.lean`, not part of the library) checks the axioms of all
     of these; its output is `AssertionBAudit.log`.
 
@@ -577,7 +616,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
 What is still assumed for the final theorems. Theorem D (`Asm5.theoremD_of_literature`) and
 Corollary E, the Erdős-Fishburn statement for large `k`, now follow from
 
-1. `GoelInputA`: Goel's Propositions 3.9 and 4.5, i.e. Price's Assertions B and C with fixed constants;
+1. `GoelInputA`: Goel's Propositions 3.9 and 4.5, i.e. Price's Assertions B and C with fixed constants.
+   The first follows from `PriceBCore (9/10)`, so `theoremD_of_BC` and `corollaryE_full_of_BC`
+   (`AssertionB/Chain.lean`) have that and `Prop45 C` for `C ≥ 1` in place of `GoelInputA`;
 2. the classical literature list `Asm5.Remaining5` (see `LITERATURE-CHECK.md`), and for
    Corollary E also `PartI.BernaysTheorem`.
 

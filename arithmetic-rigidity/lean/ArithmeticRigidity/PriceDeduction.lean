@@ -366,13 +366,14 @@ theorem fewDistances_subset {c θ : ℝ} {P Q : Finset ℂ} (hQP : Q ⊆ P) (hF 
         div_le_div_of_nonneg_left (by positivity) hs1 (Real.sqrt_le_sqrt hl2)
     _ ≤ θ * Q.card / Real.sqrt (Real.log (2 * Q.card)) := div_le_div_of_nonneg_right h hs1.le
 
-/-- (P1) for sets that are not normalized: a similarity moves two points to `0` and `1`. -/
-theorem liesInField_of_P1 {nA : ℕ}
-    (h1 : ∀ P : Finset ℂ, nA ≤ P.card → FewDistances 1 P → (0 : ℂ) ∈ P → (1 : ℂ) ∈ P →
+/-- (P1) for sets that are not normalized: a similarity moves two points to `0` and `1`. The
+constant `C` in the bound on distances is `1` in (P1); the argument is the same for every `C`. -/
+theorem liesInField_of_P1 {C : ℝ} {nA : ℕ}
+    (h1 : ∀ P : Finset ℂ, nA ≤ P.card → FewDistances C P → (0 : ℂ) ∈ P → (1 : ℂ) ∈ P →
       FiniteDimensional ℚ (IntermediateField.adjoin ℚ (P : Set ℂ)) ∧
       ConjStable (IntermediateField.adjoin ℚ (P : Set ℂ)) ∧
       (Module.finrank ℚ (IntermediateField.adjoin ℚ (P : Set ℂ)) : ℝ) ≤ 100 * Wof P ^ 2)
-    (P : Finset ℂ) (hn : nA ≤ P.card) (h2 : 2 ≤ P.card) (hF : FewDistances 1 P) :
+    (P : Finset ℂ) (hn : nA ≤ P.card) (h2 : 2 ≤ P.card) (hF : FewDistances C P) :
     LiesInFieldOfDegLE P (100 * Wof P ^ 2) := by
   obtain ⟨p, hp, q, hq, hpq⟩ := Finset.one_lt_card.mp h2
   have hqp : q - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hpq)
@@ -383,7 +384,7 @@ theorem liesInField_of_P1 {nA : ℕ}
     Finset.mem_image.mpr ⟨p, hp, by ring⟩
   have h1' : (1 : ℂ) ∈ P.image fun z => (q - p)⁻¹ * z + -p * (q - p)⁻¹ :=
     Finset.mem_image.mpr ⟨q, hq, by field_simp; ring⟩
-  have hF' : FewDistances 1 (P.image fun z => (q - p)⁻¹ * z + -p * (q - p)⁻¹) := by
+  have hF' : FewDistances C (P.image fun z => (q - p)⁻¹ * z + -p * (q - p)⁻¹) := by
     unfold FewDistances
     rw [D_image_similarity P _ _ ha, hcard]
     exact hF

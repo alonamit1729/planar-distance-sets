@@ -456,6 +456,29 @@ PASS ArithmeticRigidity.AssertionB.admitsBoxCounted_of_inBox [propext, Classical
 PASS ArithmeticRigidity.AssertionB.priceBCore_iff_admitsBoxCounted [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.admitsBox_of_rotations [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.admitsBox_of_guthKatz [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_nsmul_sub_nsmul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_add_sub_eq_nsmul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.add_sub_add_sub_eq_nsmul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_cover_of_large_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.neg_prog [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prog_sub_prog [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ne_zero_of_injOn [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_comp_of_injective [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prog_comp_of_width_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.image_sub_ringHom [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.SandersBR.comap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_progression_of_doubling [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.doubling_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_progression_of_doubling' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_progression_of_doubling_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_progressionHyp_of_doubling [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.admitsBox_of_doubling [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.admitsBox_of_guthKatz_of_sanders [propext, Classical.choice, Quot.sound]
+PASS GuthKatzBridge.rich_motions [propext, Classical.choice, Quot.sound]
+PASS GuthKatzBridge.guthKatz_richMotions [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.guthKatz [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.admitsBox_of_progression [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.admitsBox_of_sanders [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -463,6 +486,19 @@ PASS ArithmeticRigidity.AssertionB.priceHypothesis_of_assertions [propext, Class
 PASS ArithmeticRigidity.AssertionB.theoremC_of_assertions [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.corollaryE_of_assertions [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.erdos_fishburn_strong_large_k_of_assertions [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.PriceDeduction.liesInField_of_P1 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.liesInField_of_fewDistances [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.prop39_of_priceB_of_constant [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.goelInputA_of_priceB [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.priceHypothesis_of_BC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.theoremC_of_BC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corollaryE_of_BC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.erdos_fishburn_strong_large_k_of_BC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.admitsBoxWithField_of_priceBoxIn [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_priceP3_of_prop45 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.goelHypothesis_of_BC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.theoremD_of_BC [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corollaryE_full_of_BC [propext, Classical.choice, Quot.sound]
 def ArithmeticRigidity.PriceB : ℝ → Prop :=
 fun c =>
   ∀ (C δ : ℝ),
@@ -3860,6 +3896,185 @@ admitsBox_of_guthKatz : GuthKatz →
                           b * C₁ ≤ θ - ε →
                             ∃ S' ⊆ Finset.image (⇑emb) P,
                               b * ↑P.card ≤ ↑S'.card ∧ AdmitsBoxCounted S' (↑P.card) (R ^ 20) (rotFieldC emb P R)
+def ArithmeticRigidity.AssertionB.SandersBR.{u_2} : (K : Type u_2) → [Field K] → [DecidableEq K] → ℝ → Prop :=
+fun K [Field K] [DecidableEq K] C =>
+  ∀ (A S : Finset K) (Q : ℝ),
+    A.Nonempty →
+      S.Nonempty →
+        ↑(A + S).card ≤ Q * min ↑A.card ↑S.card →
+          ∃ r x N,
+            ↑r ≤ C * Real.log (2 * Q) ^ 6 ∧
+              Set.InjOn (fun l => ∑ i, ↑(l i) * x i) ↑(AssertionB.intBox N) ∧
+                prog x N ⊆ A - A + (S - S) ∧
+                  Real.exp (-(C * Real.log (2 * Q) ^ 6 * Real.log (2 * Real.log (2 * Q)))) * ↑(A + S).card ≤
+                    ↑(prog x N).card
+def ArithmeticRigidity.AssertionB.Sanders : Prop :=
+∃ C, 0 ≤ C ∧ SandersBR ℂ C
+@SandersBR.comap : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {K' : Type u_2} [inst_2 : Field K']
+  [inst_3 : DecidableEq K'] {C : ℝ}, SandersBR K' C → ∀ (f : K →+* K'), SandersBR K C
+@card_nsmul_sub_nsmul_le : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : DecidableEq G] {U : Finset G} {κ : ℝ},
+  U.Nonempty →
+    ↑(U - U).card ≤ Real.exp κ * ↑U.card → ∀ (m n : ℕ), ↑(m • U - n • U).card ≤ Real.exp (↑(m + n) * κ) * ↑U.card
+@exists_cover_of_large_subset : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : DecidableEq G] {U B : Finset G}
+  {κ h : ℝ},
+  U.Nonempty →
+    ↑(U - U).card ≤ Real.exp κ * ↑U.card →
+      B ⊆ U - U + (U - U) →
+        Real.exp (-h) * ↑U.card ≤ ↑B.card →
+          ∃ A ⊆ U,
+            A.Nonempty ∧
+              U ⊆ A + (B - B) ∧
+                |Real.log (↑B.card / ↑U.card)| ≤ max (4 * κ) h ∧ Real.log (2 * ↑A.card) ≤ Real.log 2 + 5 * κ + h
+@neg_prog : ∀ {K : Type u_1} [inst : CommRing K] [inst_1 : DecidableEq K] {ι : Type u_2} [inst_2 : Fintype ι]
+  [inst_3 : DecidableEq ι] (β : ι → K) (M : ι → ℕ), -prog β M = prog β M
+@prog_sub_prog : ∀ {K : Type u_1} [inst : CommRing K] [inst_1 : DecidableEq K] {ι : Type u_2} [inst_2 : Fintype ι]
+  [inst_3 : DecidableEq ι] (β : ι → K) (M : ι → ℕ), prog β M - prog β M = prog β M + prog β M
+@ne_zero_of_injOn : ∀ {K : Type u_1} [inst : CommRing K] {ι : Type u_2} [inst_1 : Fintype ι] [inst_2 : DecidableEq ι]
+  {β : ι → K} {M : ι → ℕ}, Set.InjOn (fun x => ∑ i, ↑(x i) * β i) ↑(AssertionB.intBox M) → ∀ {i : ι}, 1 ≤ M i → β i ≠ 0
+@prog_comp_of_width_zero : ∀ {K : Type u_1} [inst : CommRing K] [inst_1 : DecidableEq K] {ι : Type u_2}
+  [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] {ι' : Type u_3} [inst_4 : Fintype ι'] [inst_5 : DecidableEq ι']
+  (β : ι → K) (M : ι → ℕ) {f : ι' → ι},
+  Function.Injective f →
+    (∀ i ∉ Set.range f, M i = 0) →
+      prog (β ∘ f) (M ∘ f) = prog β M ∧
+        (Set.InjOn (fun x => ∑ i, ↑(x i) * β i) ↑(AssertionB.intBox M) →
+          Set.InjOn (fun x => ∑ j, ↑(x j) * (β ∘ f) j) ↑(AssertionB.intBox (M ∘ f)))
+@exists_progression_of_doubling : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {C : ℝ},
+  0 ≤ C →
+    SandersBR K C →
+      ∀ {U : Finset K} {κ : ℝ},
+        U.Nonempty →
+          ↑(U - U).card ≤ Real.exp κ * ↑U.card →
+            ∃ r β M A,
+              (∀ (i : Fin r), 1 ≤ M i) ∧
+                (∀ (i : Fin r), β i ≠ 0) ∧
+                  Set.InjOn (fun x => ∑ i, ↑(x i) * β i) ↑(AssertionB.intBox M) ∧
+                    prog β M ⊆ U - U + (U - U) ∧
+                      U ⊆ A + (prog β M + prog β M) ∧
+                        A ⊆ U ∧
+                          A.Nonempty ∧
+                            ↑r ≤ C * (κ + Real.log 2) ^ 6 ∧
+                              |Real.log (↑(prog β M).card / ↑U.card)| + Real.log (2 * ↑A.card) ≤
+                                9 * κ + Real.log 2 + 2 * (C * (κ + Real.log 2) ^ 6 * Real.log (2 * (κ + Real.log 2)))
+@exists_progression_of_doubling' : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {C : ℝ},
+  0 ≤ C →
+    SandersBR K C →
+      ∀ {U : Finset K} {κ : ℝ},
+        U.Nonempty →
+          1 ≤ κ →
+            ↑(U - U).card ≤ Real.exp κ * ↑U.card →
+              ∃ r β M A,
+                (∀ (i : Fin r), 1 ≤ M i) ∧
+                  (∀ (i : Fin r), β i ≠ 0) ∧
+                    Set.InjOn (fun x => ∑ i, ↑(x i) * β i) ↑(AssertionB.intBox M) ∧
+                      prog β M ⊆ U - U + (U - U) ∧
+                        U ⊆ A + (prog β M + prog β M) ∧
+                          A ⊆ U ∧
+                            A.Nonempty ∧
+                              ↑r ≤ 25 * C * κ ^ 6 ∧
+                                |Real.log (↑(prog β M).card / ↑U.card)| + Real.log (2 * ↑A.card) ≤
+                                  (100 * C + 10) * κ ^ 6 * Real.log (2 + κ)
+@exists_progression_of_doubling_pow : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {C : ℝ},
+  0 ≤ C →
+    SandersBR K C →
+      ∀ {U : Finset K} {t : ℝ},
+        U.Nonempty →
+          1 ≤ t →
+            225 * C + 20 ≤ t ^ 3 →
+              ↑(U - U).card ≤ Real.exp t * ↑U.card →
+                ∃ r β M A,
+                  (∀ (i : Fin r), 1 ≤ M i) ∧
+                    (∀ (i : Fin r), β i ≠ 0) ∧
+                      Set.InjOn (fun x => ∑ i, ↑(x i) * β i) ↑(AssertionB.intBox M) ∧
+                        prog β M ⊆ U - U + (U - U) ∧
+                          U ⊆ A + (prog β M + prog β M) ∧
+                            A ⊆ U ∧
+                              A.Nonempty ∧
+                                ↑r + |Real.log (↑(prog β M).card / ↑U.card)| + Real.log (2 * ↑A.card) ≤ t ^ 10
+@exists_progressionHyp_of_doubling : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {C : ℝ},
+  0 ≤ C →
+    SandersBR K C →
+      ∀ {P : Finset K} {R : ℝ},
+        1 ≤ R →
+          225 * C + 20 ≤ R ^ 3e-3 →
+            P.Nonempty → ↑(P - P).card ≤ Real.exp (R ^ 1e-3) * ↑P.card → ∃ r β M A, ProgressionHyp P β M A R ∧ A ⊆ P
+admitsBox_of_doubling : GuthKatz →
+  ∀ {Csa : ℝ},
+    0 ≤ Csa →
+      ∀ (Cs C₀ C₁ c₂ A₁ : ℝ) {ε : ℝ},
+        0 < ε →
+          0 < C₁ →
+            ∃ R₀,
+              ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (γ : Type u_2)
+                [inst_3 : DecidableEq γ] (emb : K →+* ℂ) (P : Finset K) (R ω θ D : ℝ) (pass S : Finset (K × K))
+                (col : K × K → γ) (T : Finset K),
+                SandersBR K Csa →
+                  R₀ ≤ R →
+                    R ≤ Real.log (2 * ↑P.card) ^ 1e-2 →
+                      ↑(Module.finrank ℚ K) ≤ A₁ * Real.log R ^ 2 →
+                        ↑(P - P).card ≤ Real.exp (R ^ 1e-3) * ↑P.card →
+                          SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+                            D ≤ Cs * ↑P.card / √(Real.log (2 * ↑P.card)) →
+                              ∀ (b : ℝ),
+                                b * C₁ ≤ θ - ε →
+                                  ∃ S' ⊆ Finset.image (⇑emb) P,
+                                    b * ↑P.card ≤ ↑S'.card ∧ AdmitsBoxCounted S' (↑P.card) (R ^ 20) (rotFieldC emb P R)
+admitsBox_of_guthKatz_of_sanders : GuthKatz →
+  Sanders →
+    ∀ (Cs C₀ C₁ c₂ A₁ : ℝ) {ε : ℝ},
+      0 < ε →
+        0 < C₁ →
+          ∃ R₀,
+            ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (γ : Type u_2)
+              [inst_3 : DecidableEq γ] (emb : K →+* ℂ) (P : Finset K) (R ω θ D : ℝ) (pass S : Finset (K × K))
+              (col : K × K → γ) (T : Finset K),
+              R₀ ≤ R →
+                R ≤ Real.log (2 * ↑P.card) ^ 1e-2 →
+                  ↑(Module.finrank ℚ K) ≤ A₁ * Real.log R ^ 2 →
+                    ↑(P - P).card ≤ Real.exp (R ^ 1e-3) * ↑P.card →
+                      SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+                        D ≤ Cs * ↑P.card / √(Real.log (2 * ↑P.card)) →
+                          ∀ (b : ℝ),
+                            b * C₁ ≤ θ - ε →
+                              ∃ S' ⊆ Finset.image (⇑emb) P,
+                                b * ↑P.card ≤ ↑S'.card ∧ AdmitsBoxCounted S' (↑P.card) (R ^ 20) (rotFieldC emb P R)
+guthKatz : GuthKatz
+admitsBox_of_progression : ∀ (Cs C₀ C₁ c₂ A₁ : ℝ) {ε : ℝ},
+  0 < ε →
+    0 < C₁ →
+      ∃ R₀,
+        ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (ι : Type u_2)
+          [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] (γ : Type u_3) [inst_5 : DecidableEq γ] (emb : K →+* ℂ)
+          (P : Finset K) (β : ι → K) (M : ι → ℕ) (A : Finset K) (R ω θ D : ℝ) (pass S : Finset (K × K))
+          (col : K × K → γ) (T : Finset K),
+          R₀ ≤ R →
+            R ≤ Real.log (2 * ↑P.card) ^ 1e-2 →
+              ↑(Module.finrank ℚ K) ≤ A₁ * Real.log R ^ 2 →
+                ProgressionHyp P β M A R →
+                  SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+                    D ≤ Cs * ↑P.card / √(Real.log (2 * ↑P.card)) →
+                      ∀ (b : ℝ),
+                        b * C₁ ≤ θ - ε →
+                          ∃ S' ⊆ Finset.image (⇑emb) P,
+                            b * ↑P.card ≤ ↑S'.card ∧ AdmitsBoxCounted S' (↑P.card) (R ^ 20) (rotFieldC emb P R)
+admitsBox_of_sanders : Sanders →
+  ∀ (Cs C₀ C₁ c₂ A₁ : ℝ) {ε : ℝ},
+    0 < ε →
+      0 < C₁ →
+        ∃ R₀,
+          ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] [inst_2 : DecidableEq K] (γ : Type u_2)
+            [inst_3 : DecidableEq γ] (emb : K →+* ℂ) (P : Finset K) (R ω θ D : ℝ) (pass S : Finset (K × K))
+            (col : K × K → γ) (T : Finset K),
+            R₀ ≤ R →
+              R ≤ Real.log (2 * ↑P.card) ^ 1e-2 →
+                ↑(Module.finrank ℚ K) ≤ A₁ * Real.log R ^ 2 →
+                  ↑(P - P).card ≤ Real.exp (R ^ 1e-3) * ↑P.card →
+                    SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+                      D ≤ Cs * ↑P.card / √(Real.log (2 * ↑P.card)) →
+                        ∀ (b : ℝ),
+                          b * C₁ ≤ θ - ε →
+                            ∃ S' ⊆ Finset.image (⇑emb) P,
+                              b * ↑P.card ≤ ↑S'.card ∧ AdmitsBoxCounted S' (↑P.card) (R ^ 20) (rotFieldC emb P R)
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
@@ -3873,3 +4088,27 @@ erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
                   k₀ ≤ k →
                     ∀ (P : Finset ℂ),
                       D P = k → (∀ (Q : Finset ℂ), D Q = k → Q.card ≤ P.card) → SimilarToSubsetOfTriLattice P
+liesInField_of_fewDistances : ∀ (C : ℝ),
+  ∃ nA, ∀ (P : Finset ℂ), nA ≤ P.card → FewDistances C P → LiesInFieldOfDegLE P (100 * Wof P ^ 2)
+@prop39_of_priceB_of_constant : ∀ {c : ℝ},
+  1 / 5 < c → PriceB c → ∀ (C : ℝ) {δ : ℝ}, 0 < δ → PlanarDistinctDistances.Prop39 C δ
+@goelInputA_of_priceB : ∀ {c : ℝ},
+  1 / 5 < c → PriceB c → (∀ (C : ℝ), 1 ≤ C → PlanarDistinctDistances.Prop45 C) → GoelInputA
+erdos_fishburn_strong_large_k_of_BC : Asm5.Remaining5 →
+  PartI.BernaysTheorem →
+    PriceBCore (9 / 10) →
+      ∀ {δ₀ : ℝ},
+        0 < δ₀ →
+          PriceP3 δ₀ →
+            ∃ k₀,
+              ∀ (k : ℕ),
+                k₀ ≤ k →
+                  ∀ (P : Finset ℂ),
+                    D P = k → (∀ (Q : Finset ℂ), D Q = k → Q.card ≤ P.card) → SimilarToSubsetOfTriLattice P
+exists_priceP3_of_prop45 : PlanarDistinctDistances.Prop45 1 → ∃ δ₀, 0 < δ₀ ∧ PriceP3 δ₀
+theoremD_of_BC : Asm5.Remaining5 →
+  PriceBCore (9 / 10) → (∀ (C : ℝ), 1 ≤ C → PlanarDistinctDistances.Prop45 C) → RigidityBelow cSq
+corollaryE_full_of_BC : Asm5.Remaining5 →
+  PartI.BernaysTheorem →
+    PriceBCore (9 / 10) →
+      (∀ (C : ℝ), 1 ≤ C → PlanarDistinctDistances.Prop45 C) → ∀ (ϑ : ℝ), cTri / cSq < ϑ → PartI.CorollaryEMain ϑ

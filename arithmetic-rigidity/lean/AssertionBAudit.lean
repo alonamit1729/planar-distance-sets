@@ -561,6 +561,36 @@ standard_only priceBCore_iff_admitsBoxCounted
 standard_only admitsBox_of_rotations
 standard_only admitsBox_of_guthKatz
 
+-- Estimate (5.3) of Section 5.1 from the theorem of Sanders, the hypotheses (22.1) from a bound
+-- for the difference set, and Proposition 22.1 with that bound
+-- (`AssertionB/DoublingProgression.lean`).
+standard_only card_nsmul_sub_nsmul_le
+standard_only sub_add_sub_eq_nsmul
+standard_only add_sub_add_sub_eq_nsmul
+standard_only exists_cover_of_large_subset
+standard_only neg_prog
+standard_only prog_sub_prog
+standard_only ne_zero_of_injOn
+standard_only sum_comp_of_injective
+standard_only prog_comp_of_width_zero
+standard_only image_sub_ringHom
+standard_only SandersBR.comap
+standard_only exists_progression_of_doubling
+standard_only doubling_arith
+standard_only exists_progression_of_doubling'
+standard_only exists_progression_of_doubling_pow
+standard_only exists_progressionHyp_of_doubling
+standard_only admitsBox_of_doubling
+standard_only admitsBox_of_guthKatz_of_sanders
+
+-- The theorem of Guth and Katz, from the package `priceEntropy24` of ChatGPT (GPT-6.3 Astra), and
+-- Proposition 22.1 with it supplied (`AssertionB/GuthKatzBound.lean`).
+standard_only GuthKatzBridge.rich_motions
+standard_only GuthKatzBridge.guthKatz_richMotions
+standard_only guthKatz
+standard_only admitsBox_of_progression
+standard_only admitsBox_of_sanders
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -571,6 +601,23 @@ standard_only priceHypothesis_of_assertions
 standard_only theoremC_of_assertions
 standard_only corollaryE_of_assertions
 standard_only erdos_fishburn_strong_large_k_of_assertions
+
+-- Assertion A at every constant, from the same package, in the field hypothesis of `PriceB` and in
+-- Goel's Proposition 3.9 (`PriceB.lean`), and the end theorems without Assertion A as a hypothesis
+-- (`AssertionB/Chain.lean`).
+standard_only PriceDeduction.liesInField_of_P1
+standard_only liesInField_of_fewDistances
+standard_only prop39_of_priceB_of_constant
+standard_only goelInputA_of_priceB
+standard_only priceHypothesis_of_BC
+standard_only theoremC_of_BC
+standard_only corollaryE_of_BC
+standard_only erdos_fishburn_strong_large_k_of_BC
+standard_only admitsBoxWithField_of_priceBoxIn
+standard_only exists_priceP3_of_prop45
+standard_only goelHypothesis_of_BC
+standard_only theoremD_of_BC
+standard_only corollaryE_full_of_BC
 
 -- The statements.
 #print PriceB
@@ -870,5 +917,44 @@ set_option pp.maxSteps 1000000 in
 set_option pp.deepTerms true in
 set_option pp.maxSteps 1000000 in
 #check @admitsBox_of_guthKatz
+#print SandersBR
+#print Sanders
+#check @SandersBR.comap
+#check @card_nsmul_sub_nsmul_le
+#check @exists_cover_of_large_subset
+#check @neg_prog
+#check @prog_sub_prog
+#check @ne_zero_of_injOn
+#check @prog_comp_of_width_zero
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_progression_of_doubling
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_progression_of_doubling'
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @exists_progression_of_doubling_pow
+#check @exists_progressionHyp_of_doubling
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @admitsBox_of_doubling
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @admitsBox_of_guthKatz_of_sanders
+#check @guthKatz
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @admitsBox_of_progression
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @admitsBox_of_sanders
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
+#check @liesInField_of_fewDistances
+#check @prop39_of_priceB_of_constant
+#check @goelInputA_of_priceB
+#check @erdos_fishburn_strong_large_k_of_BC
+#check @exists_priceP3_of_prop45
+#check @theoremD_of_BC
+#check @corollaryE_full_of_BC

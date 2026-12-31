@@ -78,12 +78,12 @@ compared with their sources and agree. The proportion $\frac9{10}$ comes from on
 Section~25 of \cite{P}; moving the cut gives $1-\frac1{5770}$ with the parameters of the
 manuscript and $1-\varepsilon$ after one parameter is made smaller. Both changes had been
 proposed before, and this reading confirms them. Parts of the proof are proved in Lean: the
-3 finite counts that decide the proportion, and Proposition~22.1 of \cite{P} in the form
-that Assertion~B uses, which is Sections 22.2 to~22.7 apart from 2 passages of Section~22.6.
-The proposition is proved with explicit constants, from the hypotheses of Section~22.1 and
-the theorem of Guth and Katz on rich motions, which another Lean project proves. The last
-sections describe these proofs, state what a formal proof still has to supply, and list
-what remains to be done.
+3 finite counts that decide the proportion; Proposition~22.1 of \cite{P} in the form that
+Assertion~B uses, which is Sections 22.2 to~22.7 apart from 2 passages of Section~22.6,
+with explicit constants and from the hypotheses of Section~22.1 alone; and estimate (5.3),
+from a theorem of Sanders, which provides the progression among these hypotheses when the
+difference set is small. The last sections describe these proofs, state what a formal proof
+still has to supply, and list what remains to be done.
 \end{abstract}
 
 \section{Summary}\label{sec:summary}
@@ -123,7 +123,8 @@ and~D), are not used by Assertion~B and were not read.
 \item \emph{No error and no gap.} Every step of the 68 pages was followed, and every
 inequality was recomputed by hand with its constants, with one exception: the estimate
 (5.3) is a direct application of a theorem of Sanders, which was compared with its source
-and not re-proved. The record of the checks, step by step, is the reading log
+and not re-proved. (The application is now proved in Lean, item~22 of
+Section~\ref{sec:lean}; the theorem of Sanders is not.) The record of the checks, step by step, is the reading log
 \gfile{arithmetic-rigidity/assertion-b/reading-log.md}{reading-log.md}. The two readings of
 19 December reached the same verdict. A few slips of wording are listed in
 Section~\ref{sec:remarks}; none affects a proof.
@@ -163,8 +164,8 @@ explicit constants $C=4$ and $c=\frac1{14}$, together with the step of Section~2
 rests on it. The rest of Section~22.2 followed: at most $e^{7d^2(q+1)}$ elements of a number
 field of degree $d$ have height at most $q$, and the omissions of that section are derived
 from this count, the last of them on the theorem of Guth and Katz on rich motions. That
-theorem is a hypothesis in our project. ChatGPT's formal proof of Assertion~A contains a
-proof of it, and that proof gives our hypothesis word for word. A sixth passage is the
+theorem is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
+since 31 December 2026, so it is a theorem of our project as well. A sixth passage is the
 additive estimate of Section~22.3: the sum of the copies of the progression rotated by a
 basis of the field of rotations has at most $n\,e^{40d^3R^4}$ elements. The seventh and
 the eighth are the algebra around it: the basis itself, made of products of at most $d-1$
@@ -265,23 +266,31 @@ hypotheses of Section~22.1, with $[K:\Q]\le A_1(\log R)^2$, for $R\ge R_0$ and e
 with $b\,C_1\le\theta-\varepsilon$, a similarity puts at least $b\,n$ of the points into a
 box of parameter $R^{20}$ in a conjugation-stable subfield, with $n$ in the bound for the
 product of the radii. Here $\theta$ is the constant in the number of retained segments and
-$C_1$ that of the first line of \eqref{eq:22-2}. The one hypothesis from outside the
-proposition is the theorem of Guth and Katz. So Proposition~22.1 has a formal proof in the
-form in which Assertion~B uses it. Its hypotheses do not: they are what Sections 9 to~21
-and 23 to~25 of \cite{P} supply.
+$C_1$ that of the first line of \eqref{eq:22-2}. The proof has no hypothesis from outside
+the proposition, because the theorem of Guth and Katz is proved in the project. So
+Proposition~22.1 has a formal proof in the form in which Assertion~B uses it. Its
+hypotheses do not: they are what Sections 9 to~21 and 23 to~25 of \cite{P} supply. The
+twenty-second passage is a first step towards them. It is estimate (5.3) of Section~5.1: a
+finite set $U$ with $|U-U|\le e^\kappa|U|$, $\kappa\ge1$, is covered by translates of $2B$
+for a proper progression $B\subseteq2(U-U)$ of rank at most $25\,C\kappa^6$, where $C$ is the
+constant of a theorem of Sanders, which is the one hypothesis. With it the progression
+among the hypotheses of Proposition~22.1 is replaced by the single bound
+$|P-P|\le\exp(R^{0.001})\,|P|$.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 21
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 22
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
 with their sources, not re-proved. Assertion~A, which supplies the number field that
 Assertion~B starts from, was not read here; a formal proof of it, written by ChatGPT, was
-replayed in full on the day of this note (Section~\ref{sec:lean}). Assertion~C was not read.
+replayed in full on the day of this note and is part of our Lean project since
+31 December 2026 (Section~\ref{sec:lean}). Assertion~C was not read.
 For a constant $\Cs>1$ the
 field hypothesis of Statement~$\mathrm B(c)$ is not supplied by Assertion~A as printed; Goel
-proves that case as his Proposition~3.4, which was not read either.
+proves that case as his Proposition~3.4, which was not read either. The formal proof covers
+it: it gives Assertion~A at every constant.
 Section~\ref{sec:open} lists what remains.
 
 \section{Statements}\label{sec:statements}
@@ -382,7 +391,8 @@ points that admits a box of parameter $L^\delta$ and degree at most $100W^2$. It
 field statement (Assertion~A with the constant $C$, his Proposition~3.4) with Assertion~B at
 the constant $C$. The second part is $\mathrm B(\frac9{10})$, with $\frac9{10}-o(1)$ in place
 of his $\frac15$. For $C=1$ the first part is Assertion~A as printed. For $C>1$ it is
-Proposition~3.4 of \cite{G}, which is outside this reading.
+Proposition~3.4 of \cite{G}, which is outside this reading; it follows from the formal
+proof of Assertion~A, which covers every constant (Section~\ref{sec:lean}).
 
 \emph{What Theorem~D of \cite{AR} uses.} In the Lean project the deduction of Theorem~D calls
 Goel's Theorem~6.1 at the constant $C=1$ only
@@ -681,8 +691,7 @@ The proof shows where a constant could have been lost and is not: the first line
 \eqref{eq:22-2} is applied once to each product, the products are disjoint, and nothing is
 multiplied by the number of labels. Steps 1 to~4 are a finite count, and this count is proved
 in Lean with every constant explicit (Section~\ref{sec:lean}). Since 31 December 2026 the
-lemma itself is a theorem in Lean, on the theorem of Guth and Katz (item~21 of that
-section).
+lemma itself is a theorem in Lean (item~21 of that section).
 
 Lemma~\ref{lem:pairs} is not new. It is reading~(c) of Remark~3.8 of \cite{AR}, which both
 readers of Sections 18 to~22 derived from the proof of the proposition on 19 December
@@ -860,7 +869,8 @@ agrees\\
 (5.3) & Sanders \cite{Sa}, Theorem~1.1 & If $|A+S|\le K\min(|A|,|S|)$ then $(A-A)+(S-S)$
 contains a proper symmetric coset progression of dimension $O(\log^62K)$ and size at least
 $\exp(-O(\log^62K\log2\log2K))|A+S|$. & agrees; in a torsion-free group a coset
-progression is a progression\\
+progression is a progression. The step from this theorem to (5.3) has a formal proof
+(Section~\ref{sec:lean}, item~22)\\
 Lemma 9.1 & Guth and Katz \cite{GK}, Theorem~2.10 & $N^2$ lines in $\R^3$, at most $N$ in
 a plane and $O(N)$ in a regulus, have $O(N^3)$ points of intersection. & agrees\\
 \S10.3 & Wolff \cite{Wo}, in the form of Yu \cite{Yu}, Theorem~3.1 & The circular means of
@@ -1019,7 +1029,7 @@ $C=1$. The definition is in the file
 which compiles with Lean 4.37.1 and the Mathlib of the project. The statement
 \texttt{PriceB} itself is not proved.
 
-\textbf{Two deductions} connect it to what the project assumes today. Both are proved in
+\textbf{Three deductions} connect it to what the project assumes today. They are proved in
 the same file, with no \texttt{sorry} and no axiom beyond the 3 standard ones of Lean.
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \texttt{priceP2\_of\_priceB}: \texttt{PriceB (9/10)} implies \texttt{PriceP2 δ₀} for
@@ -1030,19 +1040,23 @@ similar to a set that contains 0 and~1; \texttt{PriceP1} then gives the field;
 \texttt{PriceB} with $c_0=\frac15$ gives the subset and its box; and Goel's
 \texttt{PriceBoxIn} is \texttt{AdmitsBoxWithField} written with the similarity as an
 argument (\texttt{priceBoxIn\_of\_admitsBoxWithField}).
+\item \texttt{prop39\_of\_priceB\_of\_constant}, \texttt{goelInputA\_of\_priceB}:
+\texttt{PriceB c} with $c>\frac15$ alone implies \texttt{Prop39 C δ} for every constant $C$
+and every $\delta>0$. The field comes from Assertion~A at the constant $C$
+(\texttt{AssertionA.every\_constant}), which is a theorem of the project since
+31 December 2026: ChatGPT's formal proof gives the conclusion of Assertion~A for all large
+sets with $D(P)\le n/L^{9/20}$, and $C\,n/\sqrt L$ is below that bound for large $n$.
 \end{enumerate}
-So the part of the hypothesis \texttt{GoelInputA} of
-\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/GoelBridge.lean}{GoelBridge.lean} that
-concerns Assertion~B at the constant 1 follows from \texttt{PriceP1} and
-\texttt{PriceB (9/10)}. The deduction of Theorem~D uses Goel's structure theorem at the
-constant 1 only (Section~\ref{sec:consequences}), but the project states that theorem for
-every constant $C\ge1$. To replace \texttt{GoelInputA} by \texttt{PriceP1},
-\texttt{PriceB (9/10)} and \texttt{Prop45 10} in the list of what Theorem~D assumes, the
-structure theorem has to be restated for one constant. This has not been done.
+The hypothesis \texttt{GoelInputA} of
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/GoelBridge.lean}{GoelBridge.lean}, the
+one input of Goel's structure theorem that the project does not prove, consists of his
+Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the first of
+the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
+Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Twenty-one passages of the proof are formalized.} The first 3 are finite counts and
+\textbf{Twenty-two passages of the proof are formalized.} The first 3 are finite counts and
 inequalities between real numbers, and they are the passages that decide the proportion.
-The other 18 are Proposition~22.1 of \cite{P}: the fourth and the fifth
+The next 18 are Proposition~22.1 of \cite{P}: the fourth and the fifth
 are Section~22.2, its first step, the sixth, the seventh and the ninth to the eleventh are
 Section~22.3, the eighth is Section~22.4, the twelfth and the thirteenth are the first
 count of Section~22.5 for one pair of offsets, the fourteenth and the fifteenth are
@@ -1053,7 +1067,9 @@ that section, the relation (22.12), the nineteenth is the first 2 paragraphs of
 Section~22.7, the fractional ideal and the radii, the twentieth is its last
 paragraph, the points of the box, and the twenty-first joins the others into the
 proposition, with its hypotheses as in Section~22.1. The thirteenth also contains the one
-count of Section~22.2 that item~5 leaves out. Their proofs use
+count of Section~22.2 that item~5 leaves out. The last passage is estimate (5.3) of
+Section~5.1, which provides the progression among the hypotheses of the proposition. The
+proofs use
 additive combinatorics, linear algebra, the arithmetic of the number field and, in the
 nineteenth, the geometry of numbers.
 The files are in the folder
@@ -1241,27 +1257,28 @@ Its hypotheses, besides \eqref{eq:22-2} and the inequality above, are that the r
 rotations under an embedding $\iota$ of $K$ into $\C$, that $n\ge2\,e^{R^{0.21}}$, and that
 \texttt{RichMotionTail} holds for the set $\iota(P)$ with the constant $C$.
 
-The theorem of Guth and Katz is not proved in the project, where it stays a hypothesis. It
-does have a formal proof. The Lean project PriceEntropy24, ChatGPT's proof of Assertion~A,
-proves it on the way, and the file
-\gfile{arithmetic-rigidity/assertion-b/guth-katz-bridge/GuthKatzBridge/Bridge.lean}{Bridge.lean}
-derives from that project the statement
+The theorem of Guth and Katz is proved as well, though not by us. The Lean package
+PriceEntropy24, ChatGPT's proof of Assertion~A, proves it on the way. Since 31 December 2026
+the package is public, in the folder
+\gdir{arithmetic-rigidity/assertion-a}{assertion-a} of this repository, and our project
+depends on it. The file
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/GuthKatzBound.lean}{GuthKatzBound.lean}
+derives from it the theorem \texttt{guthKatz}, which is the statement \texttt{GuthKatz}:
 \[
-   \exists\,C\ge0\ \ \forall\,Q\subset\C\ \text{finite}:\quad \texttt{RichMotionTail Q C},
+   \exists\,C\ge0\ \ \forall\,Q\subset\C\ \text{finite}:\quad \texttt{RichMotionTail Q C}.
 \]
-with the definition of \texttt{RichMotionTail} copied from our project line for line. Lean's
-kernel and a second kernel, written independently, each accepted this theorem from an empty
-environment, with the 34,133 declarations beneath it. PriceEntropy24 was written for
-another version of Lean. On 30 December 2026 a port of it to our version arrived, and the
-two files of the bridge compile against the port unchanged, with the same results. The
-port is private, as PriceEntropy24 is, so in the public project the theorem stays a
-hypothesis. The checks and their limits are described in
+The derivation only changes vocabulary. It was written on 30 December and checked then
+outside the project, where Lean's kernel and a second kernel, written independently, each
+accepted the theorem from an empty environment, with the 34,133 declarations beneath it.
+The checks and their limits are described in
 \gfile{arithmetic-rigidity/assertion-b/guth-katz-bridge/README.md}{guth-katz-bridge/README.md}.
+The theorems of this item and the following ones keep the bound as a hypothesis, and
+item~21 supplies it.
 
 One more count of Section~22.2 is not in these files: the count of the rotations with a
 given denominator ideal, $\exp(O(d^2+d\log(2+q)))$. Section~22.5 uses it, and it is proved
-in item~13. With it every count and every estimate of Section~22.2 has a formal proof, the
-last omission on the theorem of Guth and Katz. The section ends with the remark that the
+in item~13. With it every count and every estimate of Section~22.2 has a formal proof. The
+section ends with the remark that the
 field $E$ generated by the significant rotations is stable under complex conjugation,
 because the conjugate of a rotation is its inverse. This remark is proved in item~21;
 items 13 to~20 take the automorphism of $E$ that it provides as given.
@@ -2881,8 +2898,9 @@ Items 4 to~20 prove the steps of the proof of Proposition~22.1, and each of thei
 has hypotheses of its own on the field $E$, the set $\mathcal U$ of rotations, the
 automorphism $\tau$ of $E$, the level $H$ and the long indices. This item derives all of
 them from the hypotheses of Section~22.1 of \cite{P} and joins the theorems. The result is
-Lemma~\ref{lem:pairs} as a theorem in Lean, with the theorem of Guth and Katz as its one
-hypothesis from outside the proposition.
+Lemma~\ref{lem:pairs} as a theorem in Lean, with no hypothesis from outside the
+proposition: the theorem of Guth and Katz, which the proof uses, is a theorem of the
+project (item~5).
 
 \emph{The hypotheses.} $K$ is a number field with an embedding $\iota\colon K\to\C$
 (\texttt{emb} in the files), $P$ is a set of $n$ points of $K$, $L=\log 2n$, and a rotation
@@ -3048,7 +3066,10 @@ theorem admitsBox_of_guthKatz.{u, v, w} (hGK : GuthKatz)
 }
 \noindent In this statement the type \texttt{ι} indexes the generators of the progression,
 the type \texttt{γ} is that of the colours, \texttt{\#P} is the number of points of $P$, and
-the constant of Guth and Katz is inside \texttt{GuthKatz}.
+the constant of Guth and Katz is inside \texttt{GuthKatz}. The theorem
+\texttt{admitsBox\_of\_progression} of
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/GuthKatzBound.lean}{GuthKatzBound.lean}
+is the same statement without the hypothesis \texttt{hGK}, which \texttt{guthKatz} supplies.
 
 Seven remarks on the statement. First, the manuscript assumes that $K$ is stable under
 conjugation, that $\omega\le1$, and that the passing pairs are pairs of points of $P$. The
@@ -3067,18 +3088,157 @@ $T+u$ when $n\le e^u\,|S'|$; this is the last paragraph of the proof (item~3). F
 field of the box is a subfield of $\C$ while $E$ is a subfield of the abstract field $K$,
 which is why the box is carried along $\iota$. The manuscript works in one field
 $K\subset\C$ and has no such step. Sixth, the theorem of Guth and Katz is the only
-hypothesis of \texttt{admitsBox\_of\_guthKatz} that Section~22.1 does not list. It has a
-formal proof outside the project, which proves the statement \texttt{GuthKatz} word for
-word (item~5). Seventh, the proposition has a second conclusion, ``for all but
+hypothesis of \texttt{admitsBox\_of\_guthKatz} that Section~22.1 does not list, and
+\texttt{admitsBox\_of\_progression} has only those that it lists. Seventh, the proposition
+has a second conclusion, ``for all but
 $O(nR^{-0.03})$ points'' under 2 more hypotheses. It is not formalized; Assertion~B does
 not use it (see item~18).
 
 With this item Proposition~22.1 has a formal proof in the form in which Assertion~B uses
-it, on the theorem of Guth and Katz. Its hypotheses are what the rest of the proof of
+it. Its hypotheses are what the rest of the proof of
 Assertion~B has to supply: Sections 9 to~21 produce the progression of (22.1), and Sections
 23 to~25 produce the passing pairs, the retained segments with their colours and the list.
 In the 2 cases of Section~25 the constants are $C_1=1$ with $\theta=1-o(1)$, and every
 fixed $C_1>1$ with $\theta=\frac9{10}-o(1)$ (Section~\ref{sec:two-cases}).
+\item \emph{Estimate (5.3) of Section~5.1: the progression of a set with small doubling, and
+the hypotheses (22.1) from a bound for the difference set}, in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/DoublingProgression.lean}{DoublingProgression.lean}.
+Proposition~22.1 assumes the progression of (22.1). The manuscript takes it from
+Proposition~21.1, whose proof ends with the sentence ``Relabeling sizes and taking a fresh
+proper progression from (5.3) now proves (21.1)'', and Section~25 notes that (22.1) then
+holds. Estimate (5.3) reads: ``For $U$ finite with $\kappa\ge1$, $|U-U|\le e^\kappa|U|$, we
+will repeatedly use a proper symmetric coset progression
+\begin{gather*}
+   B=H+\Bigl\{\sum_{i=1}^rx_i\beta_i:\ x_i\in\Z,\ |x_i|\le M_i\Bigr\}\subseteq2(U-U),\qquad
+   U\subseteq A+2B,\qquad A\subseteq U,\\
+   r\ll\kappa^6,\qquad \bigl|\log(|B|/|U|)\bigr|+\log(2|A|)\ll\kappa^6\log(2+\kappa).
+\end{gather*}
+Here $H$ is a finite subgroup, trivial in torsion-free groups, the $M_i$ are positive
+integers, and properness means the parametrization including $H$ is injective. Use the
+Bogolyubov--Ruzsa theorem of Sanders [10, Theorem~1.1] with $U$, $-U$ to get the
+progression, rank and lower bound on $|B|$. The upper bounds on $|B|$, $|U+B|$ follow by
+(5.2), and the cover follows by (5.1).'' Here (5.1) is the covering lemma of Ruzsa and (5.2)
+the inequality of Pl\"unnecke and Ruzsa. Both are in Lean's mathematical library. The
+theorem of Sanders is not, and it is a hypothesis of this item. Everything else in the
+quoted passage is proved, in the additive group of a field, with the constants of the two
+bounds explicit.
+
+\emph{The theorem of Sanders} (row (5.3) of Table~\ref{tab:lit}): if $A$ and $S$ are finite
+non-empty subsets of an abelian group with $|A+S|\le K\min(|A|,|S|)$, then $(A-A)+(S-S)$
+contains a proper symmetric coset progression of dimension $d(K)=O(\log^62K)$ and of size
+$\exp(-h(K))\,|A+S|$, with $h(K)=O(\log^62K\,\log(2\log2K))$. In the file this is the
+statement \texttt{SandersBR K C}, for a field $K$ and a real constant $C$: for all finite
+non-empty $A,S\subseteq K$ and every real $Q$ with $|A+S|\le Q\min(|A|,|S|)$ there are a
+natural number $r$, elements $x_1,\dots,x_r$ of $K$ and natural numbers $N_1,\dots,N_r$
+such that
+\begin{itemize}
+\item $r\le C\log^6(2Q)$;
+\item the sums $\sum_il_ix_i$ with $l\in\Z^r$ and $|l_i|\le N_i$ are distinct and lie in
+$(A-A)+(S-S)$;
+\item their number is at least $\exp\bigl(-C\log^6(2Q)\,\log(2\log(2Q))\bigr)\,|A+S|$.
+\end{itemize}
+No subgroup $H$ occurs. The additive group of a field of characteristic zero has no
+torsion, so its only finite subgroup is $0$, and for such a field the theorem of Sanders
+says that \texttt{SandersBR K C} holds with an absolute constant $C$. A width $N_i=0$ is
+allowed, which makes the hypothesis weaker. The statement \texttt{Sanders} says that
+\texttt{SandersBR ℂ C} holds for some $C\ge0$, and \texttt{SandersBR.comap} carries
+\texttt{SandersBR} from a field to every field that maps into it, so \texttt{Sanders} gives
+\texttt{SandersBR K C} for every number field $K$.
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{card\_nsmul\_sub\_nsmul\_le}: if $|U-U|\le e^\kappa|U|$ then
+$|mU-nU|\le e^{(m+n)\kappa}|U|$ for all $m$ and $n$. This is (5.2).
+\item \texttt{exists\_cover\_of\_large\_subset}: \emph{the cover and the sizes.} Let $U$ be
+a finite non-empty subset of an abelian group with $|U-U|\le e^\kappa|U|$, and let
+$B\subseteq2(U-U)$ be any set with $|B|\ge e^{-h}|U|$. Then there is $A\subseteq U$ with
+\[
+   U\subseteq A+(B-B),\qquad \bigl|\log(|B|/|U|)\bigr|\le\max(4\kappa,h),\qquad
+   \log(2|A|)\le\log2+5\kappa+h .
+\]
+The proof is that of the manuscript: $|B|\le|2U-2U|\le e^{4\kappa}|U|$, and
+$|U+B|\le|3U-2U|\le e^{5\kappa}|U|\le e^{5\kappa+h}|B|$, so the covering lemma gives
+$A\subseteq U$ with $|A|\le e^{5\kappa+h}$ and $U\subseteq A+B-B$. That $B$ is a
+progression is not used.
+\item \texttt{neg\_prog}, \texttt{prog\_sub\_prog}: a progression $B$ is symmetric, so
+$B-B=B+B$, which is the $2B$ of the cover. \texttt{prog\_comp\_of\_width\_zero}: leaving out
+the generators of width 0 changes neither the progression nor its properness.
+\texttt{ne\_zero\_of\_injOn}: a generator of positive width of a proper progression is not
+zero. These give the ``positive integers'' $M_i$ of (5.3) and the $\beta_i\ne0$ of (22.1).
+\item \texttt{exists\_progression\_of\_doubling}: \emph{estimate (5.3) with its constants.}
+Let $K$ be a field with \texttt{SandersBR K C}, $C\ge0$, and let $U\subset K$ be finite and
+non-empty with $|U-U|\le e^\kappa|U|$. Put $s=\kappa+\log2$. Then there are $r$, generators
+$\beta_i\ne0$, widths $M_i\ge1$ and a non-empty set $A$ such that $B$ is proper,
+\begin{gather*}
+   B\subseteq2(U-U),\qquad U\subseteq A+2B,\qquad A\subseteq U,\qquad r\le C\,s^6,\\
+   \bigl|\log(|B|/|U|)\bigr|+\log(2|A|)\le9\kappa+\log2+2\,C\,s^6\log(2s).
+\end{gather*}
+The theorem of Sanders is applied to $U$ and $-U$ with $Q=e^\kappa$, so that
+$\log(2Q)=s$, and the previous theorem with $h=C\,s^6\log(2s)$.
+\item \texttt{exists\_progression\_of\_doubling'}: for $\kappa\ge1$ the two bounds are
+\[
+   r\le25\,C\,\kappa^6,\qquad
+   \bigl|\log(|B|/|U|)\bigr|+\log(2|A|)\le(100\,C+10)\,\kappa^6\log(2+\kappa),
+\]
+which is (5.3) with the constants $25\,C$ and $100\,C+10$ in place of its two signs $\ll$.
+They come from $s\le1.7\,\kappa$, $1.7^6<25$ and $\log(2s)\le2\log(2+\kappa)$.
+\item \texttt{exists\_progression\_of\_doubling\_pow}: if $|U-U|\le e^t|U|$ with $t\ge1$ and
+$225\,C+20\le t^3$, then $r+|\log(|B|/|U|)|+\log(2|A|)\le t^{10}$.
+\item \texttt{exists\_progressionHyp\_of\_doubling}: \emph{the hypotheses (22.1).} Let
+$R\ge1$ with $225\,C+20\le R^{0.003}$, and let $P\subset K$ be finite and non-empty with
+\[
+   |P-P|\le\exp(R^{0.001})\,|P| .
+\]
+Then there are generators, widths and a set $A\subseteq P$ with \texttt{ProgressionHyp} of
+item~21 for the parameter $R$. This is the previous theorem with $t=R^{0.001}$. In
+Section~25 the parameter is $R=L^a$ and Proposition~21.1 gives $\kappa\le L^\rho$ with
+$\rho<a/10^9$, so the bound holds there.
+\item \emph{Proposition~22.1 with the bound for the difference set in place of (22.1)}, in 3
+forms. \texttt{admitsBox\_of\_doubling} has the hypotheses \texttt{GuthKatz} and
+\texttt{SandersBR K C}, and\\ \texttt{admitsBox\_of\_guthKatz\_of\_sanders} has
+\texttt{GuthKatz} and \texttt{Sanders}. The third, \texttt{admitsBox\_of\_sanders}, is in
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/GuthKatzBound.lean}{GuthKatzBound.lean}
+and has \texttt{Sanders} alone:
+\end{itemize}
+{\small
+\begin{verbatim}
+theorem admitsBox_of_sanders.{u, w} (hSa : Sanders)
+    (Cs C₀ C₁ c₂ A₁ : ℝ) {ε : ℝ} (hε : 0 < ε) (hC₁ : 0 < C₁) :
+    ∃ R₀ : ℝ, ∀ (K : Type u) [Field K] [NumberField K] [DecidableEq K]
+      (γ : Type w) [DecidableEq γ] (emb : K →+* ℂ) (P : Finset K)
+      (R ω θ D : ℝ) (pass S : Finset (K × K)) (col : K × K → γ)
+      (T : Finset K),
+      R₀ ≤ R → R ≤ Real.log (2 * #P) ^ (0.01 : ℝ) →
+      (finrank ℚ K : ℝ) ≤ A₁ * Real.log R ^ 2 →
+      (#(P - P) : ℝ) ≤ Real.exp (R ^ (0.001 : ℝ)) * #P →
+      SieveHyp emb P R ω C₁ C₀ θ c₂ D pass S col T →
+      D ≤ Cs * #P / Real.sqrt (Real.log (2 * #P)) →
+      ∀ b : ℝ, b * C₁ ≤ θ - ε →
+        ∃ S' ⊆ P.image emb, b * #P ≤ #S' ∧
+          AdmitsBoxCounted S' #P (R ^ 20) (rotFieldC emb P R)
+\end{verbatim}
+}
+\noindent The threshold $R_0$ of item~21 is raised here so that $R_0\ge1$ and
+$225\,C+20\le R_0^{0.003}$ for the constant $C$ of Sanders.
+
+Four remarks. First, the generality. The manuscript states (5.3) for a finite subset of any
+abelian group, and uses it in 6 places: in Sections 6, 8 and~10 for sets of labels, in
+Section~12.1 in a finite group, where the subgroup $H$ is present, in Section~21.4 for
+(21.3) and (21.1), and in Section~31.1 for the data of (22.1) in the proof of Assertion~C.
+The Lean
+statement is for the additive group of a field in which the theorem of Sanders holds
+without a subgroup. This covers Sections 21.4 and~31.1 and not the other 4 uses, although
+\texttt{exists\_cover\_of\_large\_subset} is proved for every abelian group. Second, the
+exponent 6 is that of Theorem~1.1 of \cite{Sa}. For torsion-free groups Theorem~11.3 of
+the same paper has the exponent 4; the manuscript does not use it and neither does this
+item. Third, the theorem of Sanders is the only hypothesis of this item, and it is a named
+hypothesis of the project like the classical statements at the end of this section. We know
+of no formal proof of it. Fourth, what this item does not supply.
+The bound for $|P-P|$ is the conclusion of Proposition~18.1, the work of Sections 9
+to~18, and it is not formalized. Nor are the other parts of (21.1): the integrality of the
+points, the bound for their heights, and the property of Section~21.5 that the ratios of
+the generators of large width generate the field. Proposition~22.1 does not use them;
+Sections 23 to~25 do.
 \end{enumerate}
 Of what the theorem of item~1 takes as hypotheses, the count of the comparisons and the
 structure of the labels are now theorems (item~18, which rests on items 4 to~17: items 4,
@@ -3088,47 +3248,54 @@ partners of one point (items 19 and~20, Section~22.7). Each of these theorems
 has hypotheses of its own on the field $E$, the rotations, the level $H$ and the long
 indices, and item~21 derives them in one setting from the hypotheses (22.1) to (22.3) of
 Proposition~22.1. So that proposition is a theorem in Lean in the form in which
-Assertion~B uses it, on the theorem of Guth and Katz. Its hypotheses are not formalized
+Assertion~B uses it. Its hypotheses are not formalized
 where Section~25 applies it: the progression of (22.1), which Sections 9 to~21 produce,
 and the bound \eqref{eq:22-2}, the retained segments with their colours and the estimate
-(25.6), which Sections 23 to~25 produce. The formal target for Sections 9 to~25 stays
+(25.6), which Sections 23 to~25 produce. Item~22 reduces the first of them to a bound for
+the difference set, on the theorem of Sanders. The formal target for Sections 9 to~25 stays
 \texttt{PriceBCore (9/10)}, or \texttt{PriceBCore 1} with the cut moved; its conclusion is
 the statement \texttt{AdmitsBoxCounted} of item~21 with the parameter $L^{\delta/5}$, and
 the $R^{20}$ of Section~25 is at most $L^{\delta/5}$ (Section~\ref{sec:two-cases}).
 
 \textbf{What a machine-checked proof still has to supply.} The file
 \gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionB/Chain.lean}{Chain.lean} joins
-these results to the rest of the project. Its last theorem,
+these results to the rest of the project. Its theorem
 \begin{center}
-\texttt{erdos\_fishburn\_strong\_large\_k\_of\_assertions},
+\texttt{erdos\_fishburn\_strong\_large\_k\_of\_BC}
 \end{center}
 concludes the strong conjecture of Erd\H{o}s and Fishburn for all large $k$: every planar set
 with exactly $k$ distinct distances and the largest possible number of points is similar to
 a subset of the triangular lattice.
-It has 5 hypotheses, none of them proved in the project, and everything between them and the
+It has 4 hypotheses, none of them proved in the project, and everything between them and the
 conclusion is proved there:
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
 \item \texttt{Asm5.Remaining5}, the classical statements from the literature that the proofs
 of Theorems A and~B of \cite{AR} use;
 \item \texttt{PartI.BernaysTheorem}, the theorem of Bernays on the integers of the form
 $a^2+ab+b^2$;
-\item \texttt{PriceP1}, which is Assertion~A as printed. Since 30 December 2026 this
-statement has a formal proof outside the project: ChatGPT's proof of Assertion~A in Lean was
-rebuilt in full, and it gives \texttt{PriceP1} word for word
-(\gfile{requests-for-astra/2026-12-30-reply/replay/REPLAY.md}{REPLAY.md}). That proof was written for
-another version of Lean and of its library. A port of it to our version arrived on the same
-day. The proof and its port are private, so in the public project the hypothesis stays;
 \item \texttt{PriceBCore (9/10)};
 \item \texttt{PriceP3 δ₀} for some $\delta_0>0$, which is Assertion~C for every constant
 below~1, part (P3) of the hypothesis of \cite{AR}.
 \end{itemize}
-So on this route a machine-checked proof now lacks 4 things: the classical statements of the
-first 2 items, the proof of Assertion~A in a place from which the project can import it,
-Assertion~B in the form
-\texttt{PriceBCore (9/10)}, and Assertion~C.
-This is the route of Theorem~C of \cite{AR}, through Price's manuscript alone. The route of
-Theorem~D, through Goel's structure theorem, needs Assertion~C at the constant 10 instead
-(Section~\ref{sec:consequences}).
+Until 31 December 2026 there was a fifth, \texttt{PriceP1}, which is Assertion~A as printed.
+It is now the theorem \texttt{price\_P1} of
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/Price.lean}{Price.lean}. Its proof is
+ChatGPT's proof of Assertion~A in Lean, which was rebuilt in full on 30 December and is
+published in the folder \gdir{arithmetic-rigidity/assertion-a}{assertion-a} of this
+repository. So on this route a machine-checked proof now lacks 3 things: the classical
+statements of the first 2 items, Assertion~B in the form \texttt{PriceBCore (9/10)}, and
+Assertion~C. This is the route of Theorem~C of \cite{AR}, through Price's manuscript alone.
+
+The route of Theorem~D, through Goel's structure theorem, lacks the same 3 things, with
+Assertion~C at larger constants in place of the constants below~1. The theorem
+\texttt{theoremD\_of\_BC} of the same file concludes Theorem~D of \cite{AR} from
+\texttt{Asm5.Remaining5}, \texttt{PriceBCore (9/10)} and \texttt{Prop45 C} for every
+$C\ge1$, and \texttt{corollaryE\_full\_of\_BC} adds the theorem of Bernays and concludes the
+stronger form of the conjecture, for sets of at least a proportion $\vartheta$ of the largest
+size, $\vartheta>\ctri/\csq=0.72401\ldots$\,. The statement \texttt{Prop45 C} is
+Goel's Proposition~4.5, that is Assertion~C at the constant $C$. The first route needs it at
+$C=1$ only (\texttt{exists\_priceP3\_of\_prop45}), and the second uses it at $C=10$ where it
+is applied (Section~\ref{sec:consequences}).
 
 \textbf{The shape of the work.} The proof of Assertion~B is about twice as long as the proof
 of Assertion~A (57 pages for Sections 9 to 25, against 32 for Sections 2 to~8), and it uses
@@ -3141,8 +3308,7 @@ Section~23 (number fields, 2 quoted statements) borrows only a count of units fr
 Section~18.2 and the covolume of an ideal from Section~22.7. Of Proposition~22.1 the count
 that decides the proportion is done (item~1 above), in the form of Lemma~\ref{lem:pairs}
 with the constants $\theta$ and $C_1$ explicit, because both Assertion~B and Assertion~C
-draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13), on the
-theorem of Guth and Katz, which has a formal proof outside the project.
+draw their proportion from it. Section~22.2 is done as well (items 4, 5 and~13).
 Section~22.3 is done (items 6, 7 and 9 to~11), Section~22.4 is done (item~8), and
 Section~22.5 is done (items 12 to~16), and Section~22.6 is done as far as Assertion~B
 uses it (items 17 and~18). Section~22.7 is done (items 19 and~20): the fractional ideal,
@@ -3151,15 +3317,17 @@ the radii, the volume estimate and the points of the box. The assembly is done a
 from the hypotheses of the proposition, so Proposition~22.1 is a theorem in the form in
 which Assertion~B uses it. What is left of the proof of Assertion~B is on either side of
 it: Sections 9 to~21, which produce the progression of (22.1), and Sections 23 to~25,
-which produce the sieve and apply the proposition.
+which produce the sieve and apply the proposition. The last step before the proposition,
+estimate (5.3), is done on the theorem of Sanders (item~22).
 
 \section{What remains}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 21 passages of
-Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it. Three readings by sessions of Claude agree, and a fourth of the same kind would
-add little. The places where a slip would be hardest to see are the long case analyses of
+assistant. So far a proof assistant has checked the 22 passages of
+Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it and the
+estimate (5.3) before it. Three readings by sessions of Claude agree, and a fourth of the
+same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would
 most plausibly hide, and the second reader went through each of them again. These 12 steps
@@ -3173,9 +3341,12 @@ Lemma~19.1; the second count of Section~22.5 with Section~22.6; Lemma~23.3; the 
 \item \emph{A decision on Proposition~\ref{prop:raise}.} It has now been checked three
 times, by readers of the same kind. Whether \cite{AR} should rely on a proportion above
 $\frac9{10}$ on that basis is a decision for its author.
-\item \emph{The field hypothesis.} For $\Cs=1$ it is Assertion~A, which was not read here
-and now has a formal proof (Section~\ref{sec:lean}). For $\Cs>1$ it is Proposition~3.4 of
-\cite{G}, which was not read here; the formal proof covers the constant 1 only.
+\item \emph{The field hypothesis.} For $\Cs=1$ it is Assertion~A, which was not read here.
+For $\Cs>1$ it is Proposition~3.4 of \cite{G}, which was not read here either. Both have a
+formal proof (Section~\ref{sec:lean}), so what is left is a reading of that proof's
+statements, not of its steps: they are the theorems \texttt{as\_printed} and
+\texttt{every\_constant} of
+\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/AssertionA.lean}{AssertionA.lean}.
 \item \emph{Assertion~C} (Sections 26 to 32 of \cite{P}), which also uses Sections 11 to~17
 and Proposition~22.1 in a second range of parameters.
 \item \emph{The quoted statements} of Table~\ref{tab:lit} were compared with their sources

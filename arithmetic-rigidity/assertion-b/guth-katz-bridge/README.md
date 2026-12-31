@@ -1,5 +1,12 @@
 # The theorem of Guth and Katz on rich motions: our statement, proved in PriceEntropy24
 
+**Since 31 December 2026 this is part of our project.** The port of PriceEntropy24 to Lean 4.37.1 and its
+extension are public, in [`../../assertion-a/`](../../assertion-a), and our Lean project depends on the
+extension. The 2 theorems of `Bridge.lean` are now in
+[`GuthKatzBound.lean`](../../lean/ArithmeticRigidity/AssertionB/GuthKatzBound.lean), where the second one is the
+theorem `guthKatz`, and Proposition 22.1 of Price's manuscript is stated there without this hypothesis. The rest
+of this note is the check of 30 December, when the package was private and our project assumed the theorem.
+
 **Result.** Our Lean project assumes the theorem of Guth and Katz on rich motions as the statement
 `RichMotionTail`. The Lean project PriceEntropy24, Astra's formal proof of Price's Assertion A, proves
 that statement word for word, for every finite set of complex numbers and with one constant:
@@ -48,7 +55,7 @@ bounds the number of these motions by `C |Q|³ / r²`. The threshold `r` is any 
 
 In our project `RichMotionTail (ι P) C` is a hypothesis of the theorem `small_height_cost_of_tail`, where
 `P` is a finite subset of a number field and `ι` an embedding of the field into the complex numbers.
-The theorem of Guth and Katz is not proved in that project.
+On 30 December the theorem of Guth and Katz was not proved in that project.
 
 ## The checks
 
@@ -153,10 +160,9 @@ its checks, belongs to that session.
 
 ## What this does not show
 
-- **Our public project still assumes the theorem.** PriceEntropy24 and its port to Lean 4.37.1 are
-  private; our project is public. So `RichMotionTail` stays a hypothesis of `small_height_cost_of_tail`
-  in our project. What is shown is that the hypothesis is a theorem with a machine-checked proof, in
-  our version of Lean as well. Joining the two in public needs a decision on where Astra's files live.
+- **On 30 December our public project still assumed the theorem**, because PriceEntropy24 and its port
+  were private. What this check shows is that the hypothesis is a theorem with a machine-checked proof, in
+  our version of Lean as well. The two were joined in public on 31 December (see the top of this note).
 - **The proof was not read.** The theorem of Guth and Katz is deep, and its proof in PriceEntropy24 is
   spread over many of the 126 files. No one here has read that proof. The claim rests on the kernels,
   and on the statement, which is short and is shown above in full.
@@ -166,7 +172,9 @@ its checks, belongs to that session.
 
 ## How to run it again
 
-It needs the private archive.
+The theorem itself: `lake build ArithmeticRigidity.AssertionB.GuthKatzBound` in
+[`../../lean/`](../../lean) builds it from public files. The checks of this note on Lean 4.36.0 need the
+private archive.
 
 1. Take PriceEntropy24 at commit `b133d9b` of the archive branch, install Lean 4.36.0, copy the
    `lake-manifest.json` of the replay into the folder, and run `lake exe cache get`.
@@ -189,5 +197,6 @@ It needs the private archive.
 
 ## Privacy
 
-`erdos-fishburn-research` is private, and so is the port. This folder holds only files written here: the
-names of modules and declarations of PriceEntropy24, digests and counts, and none of its source.
+`erdos-fishburn-research` is private. The port was private when this was written, and is public since 31 December
+2026. This folder holds only files written here: the names of modules and declarations of PriceEntropy24, digests
+and counts, and none of its source.
