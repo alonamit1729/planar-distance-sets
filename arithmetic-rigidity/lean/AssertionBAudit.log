@@ -2009,6 +2009,35 @@ PASS ArithmeticRigidity.AssertionB.childEstimate_depths [propext, Classical.choi
 PASS ArithmeticRigidity.AssertionB.comparisonEstimate_depths [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.ncoord_direct [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.val_dslope [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_div_card_fiber [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_sum_le_div_mul_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sqrt_mul_le_of_lopsided [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.LabelBij.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_labMatches [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelPop_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelPop_eq_of_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_label_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_card_big_labels_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_singBig_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_repLop [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labMatches_eq_cell [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.repLop_filter_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.repLop_filter_eq' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_wt_div_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_l_div_wt_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_cells_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_card_repLop_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_lopsided_rep_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.MassIn.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lopsided_or_of_bad [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_le_of_bad [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.median_comparison [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_lop_matches_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_bad_pair_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_midCmp_bad_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sqrt_mul_rpow_neg_25 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_masses_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.massesComparable [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9199,6 +9228,51 @@ comparisonEstimate_depths : ∃ C₀,
                                         ∑ g ∈ G,
                                             ↑{x ∈ A | g.1 * x + g.2 ∈ A'}.card * ↑{x ∈ B | g.1 * x + g.2 ∈ B'}.card ≤
                                           C₀ * ↑P.card ^ 3 * (Real.log (2 * ↑P.card) * √lam + K₀ ^ (-(1 / 4)))
+@sum_lopsided_rep_le : ∀ {K : IntermediateField ℚ ℂ} {Λ : Type u_1} {Λ' : Type u_2} [inst : DecidableEq Λ]
+  [inst_1 : DecidableEq Λ'] {X W : Finset ↥K} {ℓ : ↥K → Λ} {ℓ' : ↥K → Λ'} {T c Γ : ℝ},
+  0 < T →
+    0 ≤ c →
+      (∀ Y ⊆ X, ↑(cmpBetween Y.offDiag Y.offDiag).card ≤ c * ↑Y.card ^ 3) →
+        (∀ Y ⊆ W, ↑(cmpBetween Y.offDiag Y.offDiag).card ≤ c * ↑Y.card ^ 3) →
+          ∀ (G : Finset (↥K × ↥K)),
+            (∀ g ∈ G, ‖↑g.1‖ = 1 ∧ LabelBij X W ℓ ℓ' g) →
+              ∀ (k : ↥K × ↥K → ℝ),
+                ∑ g ∈ G, k g ^ 2 ≤ Γ →
+                  ∑ g ∈ G, ↑(repLop X W ℓ ℓ' T g).card * k g ≤
+                    √((↑X.card + ↑W.card) / √T * (2 * c * ↑X.card * ↑W.card)) * √Γ
+massesComparable : ∀ (Cd C D : ℝ),
+  0 ≤ C →
+    8 * (C + 1) ≤ D →
+      ∃ n₀,
+        ∀ (K : IntermediateField ℚ ℂ) (P : Finset ↥K),
+          n₀ ≤ P.card →
+            FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+              ∀ (R : Finset (Finset ↥K × Finset ↥K)),
+                ↑R.card ≤ Real.log (2 * ↑P.card) ^ C →
+                  (∀ ρ ∈ R, ρ.1 ⊆ P ∧ ρ.2 ⊆ P ∧ Disjoint ρ.1 ρ.2) →
+                    (∀ ρ ∈ R, ∀ ρ' ∈ R, ρ ≠ ρ' → Disjoint (ρ.1 ×ˢ ρ.2) (ρ'.1 ×ˢ ρ'.2)) →
+                      ∀ {𝒟 : Type u_1} {Λ : Type u_2} [inst : DecidableEq Λ] (lab : 𝒟 → Finset ↥K × Finset ↥K → ↥K → Λ),
+                        (∀ (d : 𝒟),
+                            ∀ ρ ∈ R,
+                              ∀ ρ' ∈ R,
+                                ∀ q ∈ cmpBetween (ρ.1 ×ˢ ρ.2) (ρ'.1 ×ˢ ρ'.2),
+                                  LabelBij P P (lab d ρ) (lab d ρ') (motK q) ∧
+                                    LabelBij P P (lab d ρ) (lab d ρ') (motK (q.1, q.2.swap))) →
+                          ∃ Rb ⊆ R,
+                            ∑ ρ ∈ Rb, ↑ρ.1.card * ↑ρ.2.card ≤ Real.log (2 * ↑P.card) ^ (-(3 / 200)) * ↑P.card ^ 2 ∧
+                              ∀ ρ ∈ R,
+                                ρ ∉ Rb →
+                                  ∀ (d : 𝒟) (v : ℝ),
+                                    MedianOf ρ.1 (labelPop ρ.1 (lab d ρ)) v →
+                                      Real.exp (-Real.log (2 * ↑P.card) ^ (1 / 10)) * ↑P.card ≤ v →
+                                        ↑{x ∈ ρ.1 |
+                                                  ¬MassIn ((Real.log (2 * ↑P.card) ^ D) ^ 4) v
+                                                      (labelPop ρ.1 (lab d ρ) x)}.card ≤
+                                            4 * Real.log (2 * ↑P.card) ^ (-(1 / 200)) * ↑ρ.1.card ∧
+                                          ↑{y ∈ ρ.2 |
+                                                  ¬MassIn ((Real.log (2 * ↑P.card) ^ D) ^ 4) v
+                                                      (labelPop ρ.2 (lab d ρ) y)}.card ≤
+                                            4 * Real.log (2 * ↑P.card) ^ (-(1 / 200)) * ↑ρ.2.card
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

@@ -2297,6 +2297,42 @@ standard_only comparisonEstimate_depths
 standard_only ncoord_direct
 standard_only val_dslope
 
+-- Estimates (5.4)-(5.5) of Section 5.2 for labels with a partial bijection (Section 11.2):
+-- the repeated lopsided matches and the singletons (`AssertionB/LopsidedMatches.lean`).
+standard_only sum_div_card_fiber
+standard_only sq_sum_le_div_mul_sum
+standard_only sqrt_mul_le_of_lopsided
+standard_only LabelBij.mono
+standard_only mem_labMatches
+standard_only labelPop_pos
+standard_only labelPop_eq_of_eq
+standard_only sum_card_label_le
+standard_only mul_card_big_labels_le
+standard_only card_singBig_le
+standard_only mem_repLop
+standard_only labMatches_eq_cell
+standard_only repLop_filter_eq
+standard_only repLop_filter_eq'
+standard_only sum_wt_div_le
+standard_only sum_l_div_wt_le
+standard_only sum_cells_le
+standard_only sq_card_repLop_le
+standard_only sum_lopsided_rep_le
+
+-- Estimate (11.2) of Section 11.2: the bad segments, the lopsided match, the comparison of the
+-- halves, the comparisons of bad segments, the numerics and (11.2) at S = L
+-- (`AssertionB/ComparingMasses.lean`).
+standard_only MassIn.mono
+standard_only lopsided_or_of_bad
+standard_only card_mul_le_of_bad
+standard_only median_comparison
+standard_only sum_lop_matches_le
+standard_only card_cmp_bad_pair_le
+standard_only card_midCmp_bad_le
+standard_only sqrt_mul_rpow_neg_25
+standard_only eventually_masses_arith
+standard_only massesComparable
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3111,6 +3147,8 @@ set_option pp.maxSteps 1000000 in
 #check @childEstimate
 #check @childEstimate_depths
 #check @comparisonEstimate_depths
+#check @sum_lopsided_rep_le
+#check @massesComparable
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
