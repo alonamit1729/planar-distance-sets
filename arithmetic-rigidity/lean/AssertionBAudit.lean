@@ -2441,6 +2441,36 @@ standard_only unpop_bound_le
 standard_only eventually_extract_arith
 standard_only labelExtraction
 
+-- Section 11.5, one pair of rectangles: the reference motion, (11.7), comparability
+-- (`AssertionB/ReferenceMotion.lean`).
+standard_only card_sub_images_mul_le
+standard_only card_sub_image_le_of_comp
+standard_only card_mul_card_image_le_of_subset
+standard_only dmul_apply
+standard_only labQ_motion
+standard_only dmul_dmul
+standard_only dmul_injective
+standard_only depthBound_anti
+standard_only depthSubgroup_anti
+standard_only coarsen_labQ
+standard_only key_arith
+standard_only sq_bound_arith
+standard_only jlab_motion
+standard_only card_image_jlab_le_of_rst
+standard_only exists_refMotion
+
+-- Section 11.5 over all rectangles: both restrictions, the pigeonhole of a pair
+-- (`AssertionB/ReferencePair.lean`).
+standard_only motK_rev_apply
+standard_only card_matchSet_rev
+standard_only motK_swap_swap
+standard_only rev_mem_midCmp
+standard_only card_le_of_pairs
+standard_only cost_le_three
+standard_only card_cmp_unrestricted_jlab_le
+standard_only eventually_ref_arith
+standard_only refPair
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3263,6 +3293,8 @@ set_option pp.maxSteps 1000000 in
 #check @card_cmp_unpop_pair_le
 #check @addExtraction_keep
 #check @labelExtraction
+#check @exists_refMotion
+#check @refPair
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

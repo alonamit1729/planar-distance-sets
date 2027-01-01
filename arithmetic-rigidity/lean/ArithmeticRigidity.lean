@@ -108,6 +108,8 @@ import ArithmeticRigidity.AssertionB.PrimeReciprocals
 import ArithmeticRigidity.AssertionB.ProjectedSums
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.PureTranslations
+import ArithmeticRigidity.AssertionB.ReferenceMotion
+import ArithmeticRigidity.AssertionB.ReferencePair
 import ArithmeticRigidity.AssertionB.ReferenceSegments
 import ArithmeticRigidity.AssertionB.RemovalBounds
 import ArithmeticRigidity.AssertionB.RemovalOrder

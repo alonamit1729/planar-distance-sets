@@ -2125,6 +2125,30 @@ PASS ArithmeticRigidity.AssertionB.thr_nonneg [propext, Classical.choice, Quot.s
 PASS ArithmeticRigidity.AssertionB.unpop_bound_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.eventually_extract_arith [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.labelExtraction [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_images_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_image_le_of_comp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_card_image_le_of_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dmul_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labQ_motion [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dmul_dmul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dmul_injective [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthBound_anti [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthSubgroup_anti [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coarsen_labQ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.key_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_bound_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.jlab_motion [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_jlab_le_of_rst [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_refMotion [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motK_rev_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_matchSet_rev [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motK_swap_swap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rev_mem_midCmp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_pairs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cost_le_three [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_unrestricted_jlab_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_ref_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.refPair [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9580,6 +9604,124 @@ labelExtraction : ∀ (Cd C D : ℝ),
                                                             ↑(Finset.image (fun s => s k)
                                                                   (Finset.image (jlab hK J (a ρ) (z ρ) fun k => ↑(h k))
                                                                     A)).card
+@exists_refMotion : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))} {P A B A' B' : Finset ↥K}
+  {a z a' z' : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K} {h : ↥J × Fin 2 → ℤ}
+  {T v : ℝ},
+  1 ≤ T →
+    0 < v →
+      0 < P.card →
+        A ⊆ P →
+          A' ⊆ P →
+            (∀ (k : ↥J × Fin 2),
+                a (↑k.1) k.2 ≠ 0 ∧
+                  ∀ x ∈ A,
+                    ∀ y ∈ B,
+                      (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1)
+                          ((coordHom hK k.2) x - (coordHom hK k.2) y) =
+                        (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (a (↑k.1) k.2)) →
+              (∀ (k : ↥J × Fin 2),
+                  a' (↑k.1) k.2 ≠ 0 ∧
+                    ∀ x ∈ A',
+                      ∀ y ∈ B',
+                        (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1)
+                            ((coordHom hK k.2) x - (coordHom hK k.2) y) =
+                          (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (a' (↑k.1) k.2)) →
+                (∀ x ∈ A, MassIn (T ^ 4) v (labelPop A (jlab hK J a z h) x)) →
+                  ↑(Finset.image (jlab hK J a z h) A).card * v ≤ T ^ 4 * ↑A.card →
+                    ↑(Finset.image (jlab hK J a z h) A - Finset.image (jlab hK J a z h) A).card ≤
+                        81 * T ^ 1332 * ↑(Finset.image (jlab hK J a z h) A).card →
+                      ∀ (𝒮 : Finset ((↥K × ↥K) × ↥K × ↥K)),
+                        𝒮.Nonempty →
+                          (∀ q ∈ 𝒮,
+                              q ∈ cmpBetween (A ×ˢ B) (A' ×ˢ B') ∧
+                                0 < (matchSet P (motK q).1 (motK q).2).card ∧
+                                  Restricted P A A' (jlab hK J a z h) (jlab hK J a' z' h) T (motK q) q.1.1) →
+                            ∃ q₀ ∈ 𝒮,
+                              ∃ M ⊆ 𝒮,
+                                ↑𝒮.card ≤ 2 * T ^ 25 * ↑M.card ∧
+                                  ∀ q ∈ M,
+                                    ↑(Finset.image (jlab hK J a z h) A -
+                                            Finset.image
+                                              (⇑(dmul (fun k => IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) h
+                                                  fun k => motSlope hK a a' (motK q) k / motSlope hK a a' (motK q₀) k))
+                                              (Finset.image (jlab hK J a z h) A)).card ≤
+                                      13122 * T ^ 2689 * ↑(Finset.image (jlab hK J a z h) A).card
+refPair : ∀ (Cd C D : ℝ),
+  1 ≤ C →
+    8 * (C + 1) ≤ D →
+      ∀ (m : ℕ),
+        ∃ n₀,
+          ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+            n₀ ≤ P.card →
+              ∀ (hK : ConjStable K),
+                FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                  ∀ (J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                    J.Nonempty →
+                      J.card ≤ m →
+                        ∀ (R : Finset (Finset ↥K × Finset ↥K))
+                          (a z :
+                            Finset ↥K × Finset ↥K →
+                              IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K),
+                          ↑R.card ≤ Real.log (2 * ↑P.card) ^ C →
+                            (∀ ρ ∈ R, ρ.1 ⊆ P ∧ ρ.2 ⊆ P) →
+                              (∀ ρ ∈ R, ∀ ρ' ∈ R, ρ ≠ ρ' → Disjoint (ρ.1 ×ˢ ρ.2) (ρ'.1 ×ˢ ρ'.2)) →
+                                (∀ ρ ∈ R,
+                                    ∀ 𝔭 ∈ J,
+                                      ∀ (c : Fin 2),
+                                        a ρ 𝔭 c ≠ 0 ∧
+                                          ∀ x ∈ ρ.1,
+                                            ∀ y ∈ ρ.2,
+                                              (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭)
+                                                  ((coordHom hK c) x - (coordHom hK c) y) =
+                                                (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭) (a ρ 𝔭 c)) →
+                                  ∀ (h : Finset ↥K × Finset ↥K → ↥J × Fin 2 → ℤ) (v : Finset ↥K × Finset ↥K → ℝ) (δ : ℝ)
+                                    (A B A₁ B₁ : Finset ↥K × Finset ↥K → Finset ↥K),
+                                    (∀ ρ ∈ R,
+                                        Real.exp (-(20 * ↑J.card * Real.log (2 * ↑P.card) ^ (1 / 200))) * ↑P.card ≤
+                                          v ρ) →
+                                      (∀ ρ ∈ R,
+                                          AddExtraction ρ.1 ρ.2 (jlab hK J (a ρ) (z ρ) (h ρ))
+                                            (Real.log (2 * ↑P.card) ^ D) δ (v ρ) (A ρ) (B ρ)) →
+                                        (∀ ρ ∈ R, A₁ ρ ⊆ A ρ ∧ B₁ ρ ⊆ B ρ) →
+                                          Real.log (2 * ↑P.card) ^ (-(1 / 250)) * ↑P.card ^ 2 ≤
+                                              ∑ ρ ∈ R, ↑(A₁ ρ).card * ↑(B₁ ρ).card →
+                                            ∃ ρ ∈ R,
+                                              ∃ ρ' ∈ R,
+                                                ∃ q₀ ∈ cmpBetween (A ρ ×ˢ B ρ) (A ρ' ×ˢ B ρ'),
+                                                  ∃ M ⊆ cmpBetween (A₁ ρ ×ˢ B₁ ρ) (A₁ ρ' ×ˢ B₁ ρ'),
+                                                    ↑P.card ^ 3 ≤ Real.log (2 * ↑P.card) ^ (2 * C + 25 * D) * ↑M.card ∧
+                                                      (∀ q ∈ M,
+                                                          MidRange P (Real.exp (Real.log (2 * ↑P.card) ^ (3 / 20)))
+                                                              (motK q) ∧
+                                                            MidRange P (Real.exp (Real.log (2 * ↑P.card) ^ (3 / 20)))
+                                                              (motK (q.1, q.2.swap))) ∧
+                                                        (∀ q ∈ M,
+                                                            ↑(Finset.image (jlab hK J (a ρ) (z ρ) (h ρ)) (A ρ) -
+                                                                    Finset.image
+                                                                      (⇑(dmul
+                                                                          (fun k =>
+                                                                            IsDedekindDomain.HeightOneSpectrum.valuation
+                                                                              ↥K ↑⋯)
+                                                                          (h ρ) fun k =>
+                                                                          motSlope hK (a ρ) (a ρ') (motK q) k /
+                                                                            motSlope hK (a ρ) (a ρ') (motK q₀) k))
+                                                                      (Finset.image (jlab hK J (a ρ) (z ρ) (h ρ))
+                                                                        (A ρ))).card ≤
+                                                              13122 * (Real.log (2 * ↑P.card) ^ D) ^ 2689 *
+                                                                ↑(Finset.image (jlab hK J (a ρ) (z ρ) (h ρ))
+                                                                      (A ρ)).card) ∧
+                                                          ∀ (δ' : ↥J × Fin 2 → ℤ),
+                                                            (∀ (k : ↥J × Fin 2), δ' k ≤ h ρ k ∧ δ' k ≤ h ρ' k) →
+                                                              ↑(Finset.image (jlab hK J (a ρ) (z ρ) δ') (A ρ)).card ≤
+                                                                  81 * (Real.log (2 * ↑P.card) ^ D) ^ 1344 *
+                                                                    ↑(Finset.image (jlab hK J (a ρ') (z ρ') δ')
+                                                                          (A ρ')).card ∧
+                                                                ↑(Finset.image (jlab hK J (a ρ') (z ρ') δ')
+                                                                        (A ρ')).card ≤
+                                                                  81 * (Real.log (2 * ↑P.card) ^ D) ^ 1344 *
+                                                                    ↑(Finset.image (jlab hK J (a ρ) (z ρ) δ')
+                                                                          (A ρ)).card
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
