@@ -1840,6 +1840,71 @@ PASS ArithmeticRigidity.AssertionB.exists_pure_transl [propext, Classical.choice
 PASS ArithmeticRigidity.AssertionB.mem_largeCoords [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.three_le_growCost [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_pure_transl_all [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_comm_pairs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_lines_mul_of_ne [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_lines_mul_self [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_nonvertical_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_line_pairs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.add_mem_line [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.neg_mem_line [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_mem_line [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_dirSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_sclSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zero_mem_dirSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dirSet_empty [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sclSet_empty [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.add_mem_dirSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.neg_mem_dirSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_mem_dirSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_mem_dirSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_dirSet_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_dirSet_insert [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sclSet_insert [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_dirSet_insert [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_dirSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.update_mul_add_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.free_action [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.slopeKey_mem_sclSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smul_add_dirSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_mul_smul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_sum_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_dirSet_shift [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.heavy_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.light_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exc_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sq_mul_le_pairs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_cor_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cor_add3 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.count_cosets [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_biUnion_le_sums [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cor_ge_of_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.CorrBounds.of_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corrBounds_abs_removeAt' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.starDirs_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.remNorm_starDirs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_line_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_line_sub_avgL [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.removeAt_starDirs_line_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_sub_removeAt_starDirs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_six_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_single_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_sum_mem_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_key_fiber_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.count_of_approxGroup [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_add_pow_le_nine_eighths [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairMap_smul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairMap_inj [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cor_pairMap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_le_of_corrBounds [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_removed [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_approx_group [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.count_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_lt_of_exponents [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.growCost_le_pureCost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_pureCost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.affCorr_exponents [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.affineCorrelations_of_taoBSG [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_tao [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -8653,6 +8718,188 @@ fun J m => growCost (J + 1) * (2 * growCost (J + 1) + 1) ^ m
                                               (∀ (k : ι), k ≠ j → (d k).t = 0) ∧ (d j).t ∈ line (e j)) ∧
                                           ringChar (F j) ≤
                                             (D j).card * (Y.card ^ (2 * pureCost J (Fintype.card ι))) ^ Fintype.card ι
+def ArithmeticRigidity.AssertionB.dirSet.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {F : ι → Type u_2} →
+        [inst : (i : ι) → Field (F i)] →
+          [(i : ι) → Fintype (F i)] →
+            [(i : ι) → DecidableEq (F i)] →
+              [∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))] → Finset ι → ((i : ι) → F i) → Finset ((i : ι) → F i) :=
+fun {ι} [Fintype ι] [DecidableEq ι] {F} [(i : ι) → Field (F i)] [(i : ι) → Fintype (F i)] [(i : ι) → DecidableEq (F i)]
+    [∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))] I e =>
+  {w | ∀ (i : ι), (i ∈ I → w i ∈ line (e i)) ∧ (i ∉ I → w i = 0)}
+def ArithmeticRigidity.AssertionB.starDirs.{u_1, u_2} : {ι : Type u_1} →
+  [DecidableEq ι] →
+    {F : ι → Type u_2} →
+      [inst : (i : ι) → Field (F i)] →
+        [(i : ι) → DecidableEq (F i)] →
+          [∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))] →
+            Finset ι → ((i : ι) → F i) → (i : ι) → Finset (Finset (F i)) :=
+fun {ι} [DecidableEq ι] {F} [(i : ι) → Field (F i)] [(i : ι) → DecidableEq (F i)]
+    [∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))] I e i =>
+  if i ∈ I then {line (e i)} else ∅
+def ArithmeticRigidity.AssertionB.pairMap.{u_1, u_2} : {ι : Type u_1} →
+  {F : ι → Type u_2} →
+    [inst : (i : ι) → Field (F i)] → [(i : ι) → DecidableEq (F i)] → ((i : ι) → F i × F i) → (i : ι) → AffMap (F i) :=
+fun {ι} {F} [(i : ι) → Field (F i)] [(i : ι) → DecidableEq (F i)] g i =>
+  if h : (g i).1 = 0 then 1 else { s := Units.mk0 (g i).1 h, t := (g i).2 }
+@free_action : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → Fintype (F i)] [inst_4 : (i : ι) → DecidableEq (F i)]
+  [inst_5 : ∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))] (e : (i : ι) → F i) (I : Finset ι),
+  (∀ i ∈ I, e i ≠ 0) →
+    ∀ (M : ((i : ι) → F i) → ((i : ι) → F i) → ℝ),
+      (∀ i ∈ I, ∀ (s w : (i : ι) → F i), ∑ a ∈ line (e i), M (s + Pi.single i a) w = 0) →
+        ∑ σ ∈ sclSet I, ∑ t ∈ dirSet I e, (∑ s ∈ dirSet I e, M s (σ * s + t)) ^ 2 ≤
+          ↑(dirSet I e).card * ∑ s ∈ dirSet I e, ∑ w ∈ dirSet I e, M s w ^ 2
+@count_cosets : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → Fintype (F i)] [inst_4 : (i : ι) → DecidableEq (F i)]
+  [inst_5 : ∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))] {I : Finset ι} {e : (i : ι) → F i},
+  (∀ i ∈ I, e i ≠ 0) →
+    ∀ (B D : Finset ((i : ι) → AffMap (F i))),
+      (∀ h ∈ B, ∀ i ∈ I, ↑(h i).s ∈ line 1) →
+        (∀ d ∈ D, ∃ t ∈ dirSet I e, transl t = d) →
+          ∀ (f g : ((i : ι) → F i) → ℝ),
+            (∀ i ∈ I, ∀ (x : (i : ι) → F i), ∑ a ∈ line (e i), f (x + Pi.single i a) = 0) →
+              ∀ {θ : ℝ},
+                0 < θ →
+                  (∀ b ∈ B, θ ≤ cor f g b) →
+                    ∀ (E : Finset ((i : ι) → F i)),
+                      (∀ (x s : (i : ι) → F i), s ∈ dirSet I e → (x + s ∈ E ↔ x ∈ E)) →
+                        ∀ {N : ℕ},
+                          (∀ z ∉ E,
+                              ∀ (κ : ((i : ι) → F i) × ((i : ι) → F i)), {h ∈ B | (slopeKey I h, h • z) = κ}.card ≤ N) →
+                            ∀ {M : ℝ},
+                              (∀ (x : (i : ι) → F i), |g x| ≤ M) →
+                                12 * ↑(dirSet I e).card * (M * ∑ x ∈ E, |f x|) ^ 2 * ↑(D * B).card ≤
+                                    θ ^ 2 * ↑B.card * ↑D.card →
+                                  θ ^ 4 * ↑B.card ^ 3 * ↑D.card ^ 2 ≤
+                                    (72 * ↑(dirSet I e).card ^ 2 * ↑(D * B).card ^ 2 * ↑N * (∑ x, f x ^ 2) ^ 2 *
+                                        ∑ x, g x ^ 2) *
+                                      (∑ x, |g x|) ^ 2
+@count_of_approxGroup : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → Fintype (F i)] [inst_4 : (i : ι) → DecidableEq (F i)]
+  [inst_5 : ∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))] {H Y B : Finset ((i : ι) → AffMap (F i))}
+  {x₀ : (i : ι) → AffMap (F i)},
+  1 ∈ H →
+    H⁻¹ = H →
+      H * H ⊆ Y * H →
+        B ⊆ x₀ • H →
+          (Function.Injective fun i => ringChar (F i)) →
+            ∀ (f : ((i : ι) → F i) → ℝ) {r P X θ Φ β Pτ : ℝ} {J : ℕ},
+              0 ≤ r →
+                0 < P →
+                  CorrBounds (fun x => |f x|) r P X →
+                    ∑ x, f x ^ 2 ≤ Φ →
+                      0 ≤ β →
+                        (∀ (i : ι), ∀ V ∈ lines (F i), ∑ x, avgL i V f x ^ 2 ≤ β) →
+                          0 < θ →
+                            (∀ b ∈ B, θ ≤ cor f f b) →
+                              1 < Pτ →
+                                ↑(Y.card ^ (2 * growCost J) * H.card) < 2 * (Pτ / 2) ^ 2 ^ J →
+                                  (∀ (j : ι),
+                                      ↑Y.card ^ (4 * pureCost J (Fintype.card ι)) * ↑H.card *
+                                            (r * X * (↑(ringChar (F j)) * X)) *
+                                          (↑Y.card ^ (2 * pureCost J (Fintype.card ι))) ^ Fintype.card ι <
+                                        ↑(ringChar (F j)) ^ 2 * (↑B.card * θ)) →
+                                    8 * 8 ^ Fintype.card ι * ↑(Fintype.card ι) * β * Φ ≤ θ ^ 2 →
+                                      12 * X ^ 2 * (↑(Fintype.card ι) * (2 ^ Fintype.card ι * (r * X / P))) ^ 2 *
+                                              (↑Y.card ^ (4 * pureCost J (Fintype.card ι) * Fintype.card ι) * ↑H.card) *
+                                            ((↑Y.card ^ (2 * pureCost J (Fintype.card ι))) ^ Fintype.card ι) ^
+                                              Fintype.card ι ≤
+                                          (θ / 2) ^ 2 * ↑B.card →
+                                        (θ / 2) ^ 4 * ↑B.card ^ 3 ≤
+                                          72 *
+                                                      (((↑Y.card ^ (2 * pureCost J (Fintype.card ι))) ^
+                                                            Fintype.card ι) ^
+                                                          Fintype.card ι) ^
+                                                        2 *
+                                                    (↑Y.card ^ (4 * pureCost J (Fintype.card ι) * Fintype.card ι) *
+                                                        ↑H.card) ^
+                                                      2 *
+                                                  ↑(⌊Pτ⌋₊ + Y.card ^ 3) ^ Fintype.card ι *
+                                                (4 ^ Fintype.card ι * Φ) ^ 2 *
+                                              Φ *
+                                            (r * X) ^ 2
+@card_lt_of_exponents : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type}
+  [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → Fintype (F i)] [inst_4 : (i : ι) → DecidableEq (F i)] {C : ℝ},
+  TaoBSGBound C →
+    ∀ {C₀ : ℕ},
+      C ≤ ↑C₀ →
+        ∀ {m : ℕ},
+          Fintype.card ι = m →
+            (Function.Injective fun i => ringChar (F i)) →
+              ∀ {Q r η : ℝ} {D e z n t J B c E w y : ℕ},
+                c = pureCost J m →
+                  E = m * (3 + e) →
+                    w = 7 * 2 ^ n →
+                      y = z * C₀ + 1 →
+                        (∀ (i : ι), Q ^ D ≤ ↑(ringChar (F i))) →
+                          0 < r →
+                            r ≤ Q ^ (2 * m * D) →
+                              ∀ {a b : ((i : ι) → F i) → ℝ},
+                                CorrBounds a r (Q ^ D) Q →
+                                  CorrBounds b r (Q ^ D) Q →
+                                    Q⁻¹ ≤ η →
+                                      ∀ (S : Finset ((i : ι) → F i × F i)),
+                                        (∀ g ∈ S, CorrMap a b m η r g) →
+                                          32 ≤ Q →
+                                            ↑C₀ + 1 ≤ Q →
+                                              36 * (2 ^ m) ^ 5 * ↑m ^ 2 ≤ Q →
+                                                1 ≤ m →
+                                                  1 ≤ n →
+                                                    1 ≤ t →
+                                                      3 + e ≤ D →
+                                                        4 * E + 3 + e ≤ D →
+                                                          w ≤ z →
+                                                            2 * E + w + 1 ≤ D →
+                                                              2 * m * D + 4 * E + 3 * w ≤ z * n + B →
+                                                                y * (2 * growCost J + 1) + 4 * m * D + 4 * E + 2 * w ≤
+                                                                    (t - 1) * 2 ^ J →
+                                                                  y * (4 * c + 2 + 2 * c * m) + 2 * E + w ≤ D →
+                                                                    2 * w + 1 ≤ e + 2 →
+                                                                      4 * E + y * (4 * c * m + 2 + 2 * c * m ^ 2) +
+                                                                              2 * w +
+                                                                            1 ≤
+                                                                          2 * D →
+                                                                        1 + y * ⋯ + t * m + 2 * E + w * (n + 4) < B →
+                                                                          ↑S.card < r * Q ^ B
+@affCorr_exponents : ∀ {m N C₀ c g J A n e E w S₀ u z y V B D t : ℕ},
+  1 ≤ m →
+    1 ≤ N →
+      1 ≤ C₀ →
+        1 ≤ c →
+          g ≤ c →
+            J = 64 * m ^ 2 * N →
+              A = 16 * c * m ^ 2 + 16 →
+                n = 4 * m * N * C₀ * A + 1 →
+                  e = 14 * 2 ^ n + 1 →
+                    E = m * (3 + e) →
+                      w = 7 * 2 ^ n →
+                        S₀ = 8 * E + 8 * 2 ^ n * (n + 4) + 8 →
+                          u = A + m + S₀ + 1 →
+                            z = 2 * m * u →
+                              y = z * C₀ + 1 →
+                                V = u * C₀ * A →
+                                  B = 4 * m * V →
+                                    D = N * B →
+                                      t = V + 1 →
+                                        3 + e ≤ D ∧
+                                          4 * E + 3 + e ≤ D ∧
+                                            w ≤ z ∧
+                                              2 * E + w + 1 ≤ D ∧
+                                                2 * m * D + 4 * E + 3 * w ≤ z * n + B ∧
+                                                  y * (2 * g + 1) + 4 * m * D + 4 * E + 2 * w ≤ (t - 1) * 2 ^ J ∧
+                                                    y * (4 * c + 2 + 2 * c * m) + 2 * E + w ≤ D ∧
+                                                      2 * w + 1 ≤ e + 2 ∧
+                                                        4 * E + y * (4 * c * m + 2 + 2 * c * m ^ 2) + 2 * w + 1 ≤
+                                                            2 * D ∧
+                                                          1 + y * (4 * c * m ^ 2 + 8 * c * m + 5 + 3 * m) + t * m +
+                                                                2 * E +
+                                                              w * (n + 4) <
+                                                            B
+affineCorrelations_of_taoBSG : TaoBSG → AffineCorrelations
+smallDifferenceSets_of_tao : NormalizedSet → StevensDeZeeuw → MurphyEtAl → TaoBSG → JointTest → SmallDifferenceSets
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

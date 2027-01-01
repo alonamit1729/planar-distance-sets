@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,478 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,490 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -147,14 +147,16 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `IsoscelesTriangles.lean` and `TestThreeCount.lean` the count of test 3 from the last assertion of
   Theorem 4 of Murphy, Petridis, Pham, Rudnev and Stevens, stated as a hypothesis (`MurphyEtAl`), and
   `AffineCorrelations.lean`, `LabelArrays.lean` and `TestTwoCount.lean` the count of test 2 from Lemma 14.1
-  of the manuscript, stated as a hypothesis (`AffineCorrelations`). `TaoBSG.lean`, `CorrelationGrowth.lean`,
+  of the manuscript, a statement (`AffineCorrelations`). `TaoBSG.lean`, `CorrelationGrowth.lean`,
   `AffineMaps.lean`, `LineAverages.lean`, `LineRemoval.lean` and `RemovalBounds.lean` prove Sections 14.1
   and 14.2 of the proof of that lemma, from Tao's noncommutative Balog–Szemerédi–Gowers theorem, stated as a
-  hypothesis (`TaoBSG`), and `Translations.lean`, `FieldGrowth.lean` and `PureTranslations.lean` prove
-  Section 14.3, with no hypothesis. So what is missing of Assertion B is the theorems of Sanders, of Stevens and de
-  Zeeuw, of Murphy, Petridis, Pham, Rudnev and Stevens and of Tao, `NormalizedSet`, Lemma 14.1
-  (`AffineCorrelations`; Section 14.4 of its proof and the assembly), the joint test (12.1) (Sections 9 to 14), the 2
-  elimination estimates, and Sections 23 to 25. Report:
+  hypothesis (`TaoBSG`), `Translations.lean`, `FieldGrowth.lean` and `PureTranslations.lean` prove
+  Section 14.3, with no hypothesis, and `FreeAction.lean`, `CosetCount.lean`, `ZeroLineSums.lean`,
+  `CountFromGroup.lean`, `AffineCorrCount.lean` and `AffineCorrProof.lean` prove Section 14.4 and put the
+  lemma together: Lemma 14.1 is a theorem from `TaoBSG` (`affineCorrelations_of_taoBSG`). So what is missing
+  of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
+  Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
+  estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -1079,6 +1081,24 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     (**separation of coordinates**), `exists_pure_transl_of_sep`, `card_mul_pure_le`, `exists_pure_transl`
     (**translations purely at one coordinate, and the slopes in the prime field**), `largeCoords`,
     `pureCost`, `exists_pure_transl_all` (**Section 14.3 as Section 14.4 uses it**).
+  - `FreeAction.lean`, `CosetCount.lean`, `ZeroLineSums.lean`, `CountFromGroup.lean`: **Section 14.4** of
+    the proof of Lemma 14.1, with no hypothesis, in physical space (no Fourier analysis).
+    `sum_sq_nonvertical_le`, `sum_sq_line_pairs_le`, `dirSet`, `sclSet`, `card_dirSet`, `free_action`
+    (**the free action**: for `M` with zero sums on the lines `s + 𝔽_(p_i)e_i` in its first variable,
+    `∑_σ ∑_t (∑_s M(s, σs + t))² ≤ |V| ∑ M²`); `slopeKey`, `heavy_bound`, `light_bound`, `exc_bound`,
+    `card_sq_mul_le_pairs`, `sum_sq_cor_ge`, `count_cosets` (**the count on the cosets of `V`**);
+    `starDirs`, `removeAt_starDirs_line_sum`, `sum_sq_sub_removeAt_starDirs_le` (**the function `f*`**: zero
+    line sums, and its cost), `cor_ge_of_sub`, `corrBounds_abs_removeAt'`; `card_key_fiber_le`,
+    `count_of_approxGroup` (**Sections 14.3 and 14.4 together**:
+    `(θ/2)⁴|B|³ ≤ 72L²(|Y|^(4cm)|H|)²(⌊P_τ⌋ + |Y|³)^m(4^mΦ)²Φ(rX)²`).
+  - `AffineCorrCount.lean`, `AffineCorrProof.lean`: **the assembly of Lemma 14.1**. `pairMap`,
+    `cor_pairMap` (a pair array as a map of `∏_i Aff(F_i)`), `exists_removed` (**Section 14.1** with
+    `P = Q^D`, the loss `Q` and `η ≥ 1/Q`), `exists_approx_group` (**Section 14.2 and (14.5)** from
+    `TaoBSGBound`), `count_bound`, `card_lt_of_exponents` (**Lemma 14.1 with explicit exponents**: fewer
+    than `rQ^B` maps when 11 linear inequalities hold), `affCorr_exponents` (one choice of the exponents),
+    `affineCorrelations_of_taoBSG` (**Lemma 14.1 from Tao's theorem**: `κ = 1/D`, `P₀ = Q₀^D`),
+    `smallDifferenceSets_of_tao` (**Proposition 18.1** from `NormalizedSet`, `StevensDeZeeuw`,
+    `MurphyEtAl`, `TaoBSG` and `JointTest`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

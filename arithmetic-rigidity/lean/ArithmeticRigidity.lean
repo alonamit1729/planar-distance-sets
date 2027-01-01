@@ -1,5 +1,7 @@
 import ArithmeticRigidity.AssertionA
 import ArithmeticRigidity.AssertionB.AffineContent
+import ArithmeticRigidity.AssertionB.AffineCorrCount
+import ArithmeticRigidity.AssertionB.AffineCorrProof
 import ArithmeticRigidity.AssertionB.AffineCorrelations
 import ArithmeticRigidity.AssertionB.AffineMaps
 import ArithmeticRigidity.AssertionB.AffineScalars
@@ -20,6 +22,8 @@ import ArithmeticRigidity.AssertionB.ComparisonCounts
 import ArithmeticRigidity.AssertionB.ComparisonModel
 import ArithmeticRigidity.AssertionB.CorrelationGrowth
 import ArithmeticRigidity.AssertionB.CosetClasses
+import ArithmeticRigidity.AssertionB.CosetCount
+import ArithmeticRigidity.AssertionB.CountFromGroup
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.DenominatorSum
@@ -33,6 +37,7 @@ import ArithmeticRigidity.AssertionB.FieldGrowth
 import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FirstRuleCosts
 import ArithmeticRigidity.AssertionB.FixedIdeal
+import ArithmeticRigidity.AssertionB.FreeAction
 import ArithmeticRigidity.AssertionB.GoodPlaces
 import ArithmeticRigidity.AssertionB.GreedyRemoval
 import ArithmeticRigidity.AssertionB.GridIncidences
@@ -118,6 +123,7 @@ import ArithmeticRigidity.AssertionB.Translations
 import ArithmeticRigidity.AssertionB.ValuationBasis
 import ArithmeticRigidity.AssertionB.WideGenerators
 import ArithmeticRigidity.AssertionB.ZeroDivisors
+import ArithmeticRigidity.AssertionB.ZeroLineSums
 import ArithmeticRigidity.AssertionB.ZeroProjection
 import ArithmeticRigidity.AssertionB.ZeroProjectionSum
 import ArithmeticRigidity.Constants
