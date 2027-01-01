@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,506 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,510 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -158,7 +158,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   abstract statements (the choice of the unit, the atom bound (12.4) and the collision argument), and
   `PopularSums.lean` and `ProjectedSums.lean` its additive combinatorics (Sections 11.4 and 11.5, (12.2)), and
   `PartIncidences.lean`, `CellPartition.lean` and `ChildEstimate.lean` the estimates (2.9) and (11.3) that it uses,
-  and `DepthClasses.lean` the parents, children and parts of Sections 11.1 and 11.3, with (11.3) for points of a field.
+  `DepthClasses.lean` the parents, children and parts of Sections 11.1 and 11.3, with (11.3) for points of a field,
+  and `LopsidedMatches.lean` and `ComparingMasses.lean` the comparison of masses (11.2) of Section 11.2.
   So what is missing
   of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
   Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
@@ -1142,6 +1143,14 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     point**), `childEstimate_depths` (**(11.3) for points of a field**), `comparisonEstimate_depths`
     (the comparisons as (12.3) uses them), `ncoord_direct`, `val_dslope` (direct motions between 2
     normalizations in a number field).
+  - `LopsidedMatches.lean`, `ComparingMasses.lean`: **the comparison of masses (11.2)** (Section 11.2, with
+    (5.4) and (5.5) of Section 5.2 for labels), from the bound of Guth and Katz (`guthKatz`) of the Lean proof
+    of Assertion A. `labelPop` (populations), `LabelBij` (the partial bijection), `Lopsided`, `repLop`,
+    `singBig`, `sum_lopsided_rep_le` (**(5.4)–(5.5) for labels**, on arbitrary sides), `card_singBig_le`
+    (the singletons); `badSegs`, `MedianOf`, `MassIn`, `lopsided_or_of_bad` (**a bad segment gives a
+    lopsided match**), `median_comparison` (**the halves**), `card_cmp_bad_pair_le`, `card_midCmp_bad_le`
+    (the comparisons of bad segments), `eventually_masses_arith`, `massesComparable` (**(11.2)** at `S = L`,
+    for every system of labels in partial bijection).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

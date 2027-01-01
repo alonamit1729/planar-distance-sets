@@ -20,6 +20,7 @@ import ArithmeticRigidity.AssertionB.ChildEstimate
 import ArithmeticRigidity.AssertionB.ClearedProjection
 import ArithmeticRigidity.AssertionB.CoefficientField
 import ArithmeticRigidity.AssertionB.Collision
+import ArithmeticRigidity.AssertionB.ComparingMasses
 import ArithmeticRigidity.AssertionB.ComparisonCost
 import ArithmeticRigidity.AssertionB.ComparisonCounts
 import ArithmeticRigidity.AssertionB.ComparisonModel
@@ -74,6 +75,7 @@ import ArithmeticRigidity.AssertionB.LineAverages
 import ArithmeticRigidity.AssertionB.LineRemoval
 import ArithmeticRigidity.AssertionB.ListClasses
 import ArithmeticRigidity.AssertionB.LongIndices
+import ArithmeticRigidity.AssertionB.LopsidedMatches
 import ArithmeticRigidity.AssertionB.MapCounts
 import ArithmeticRigidity.AssertionB.MarkedParts
 import ArithmeticRigidity.AssertionB.MassRanges
