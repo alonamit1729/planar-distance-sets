@@ -1520,6 +1520,132 @@ standard_only vec_total_le
 standard_only largeCharacteristics_of_classes
 standard_only smallDifferenceSets_of_classes
 
+-- Section 15, Proposition 15.1 (residue classes in large characteristics) as Section 16 uses it
+-- (`LargeResidueClasses`), from the named hypotheses `NormalizedSet` (Propositions 10.1 and 13.1
+-- with Section 10.9) and `TestIncidences` (the incidence bound (15.4)): classes of a partition,
+-- target partitions and motions between classes (`AssertionB/TestClasses.lean`); runs of removals
+-- and (15.8) (`AssertionB/RemovalOrder.lean`); the costs of the two rules of Section 15.3
+-- (`AssertionB/GroupCosts.lean`, `AssertionB/FirstRuleCosts.lean`); runs until a test passes
+-- (`AssertionB/TestRuns.lean`); the numerics at the parameters of Section 15
+-- (`AssertionB/TestNumerics.lean`); the runs of test 1 and of each interval
+-- (`AssertionB/TestPhases.lean`); the stop rule of Section 15.4 (`AssertionB/StopRule.lean`); the
+-- groups, (15.2), the assembly, and Propositions 16.1 and 18.1 from the two named hypotheses
+-- (`AssertionB/ResidueTests.lean`)
+standard_only shiftFn_injective
+standard_only mem_zcls
+standard_only zcls_subset
+standard_only zcls_mono
+standard_only sameRes_self
+standard_only self_mem_zcls
+standard_only zcls_eq_of_mem
+standard_only zcls_mem_zclasses
+standard_only pairwiseDisjoint_zclasses
+standard_only sum_card_le_of_subset_zclasses
+standard_only fin_two_add_add
+standard_only shiftFn_shiftFn
+standard_only mem_zshift
+standard_only zshift_zshift
+standard_only coordHom_invol
+standard_only mem_ointo
+standard_only ointo_self
+standard_only ointo_mono
+standard_only oinv_apply
+standard_only apply_oinv
+standard_only oinv_oinv
+standard_only oinv_fst_ne_zero
+standard_only norm_oinv
+standard_only card_ointo_oinv
+standard_only card_omatch_oinv
+standard_only conj_mul_a_mul
+standard_only val_mul_of_oUnit
+standard_only sameRes_omotion_iff
+standard_only forall_sameRes_omotion_iff
+standard_only sameRes_of_contracting
+standard_only exists_forced_out
+standard_only exists_forced_pair
+standard_only card_cmp_self_le_of_card_le
+standard_only card_ointo_offDiag
+standard_only sum_offDiag_ointo_le
+standard_only sum_offDiag_le_classes
+standard_only inRange_oinv
+standard_only RunTo.subset
+standard_only RunTo.trans
+standard_only StepOK.mono
+standard_only RunTo.mono
+standard_only StepOK.kappa_nonneg
+standard_only sq_omatch_union_le
+standard_only sum_sq_run_le
+standard_only sum_biUnion_le_sum_sum
+standard_only sum_card_mul_le
+standard_only sum_card_mul_card_le
+standard_only sum_card_big_zclasses
+standard_only sum_zclasses_sqrt_le
+standard_only sum_zclasses_sqrt_le_of_le
+standard_only sum_sq_range_le
+standard_only sum_range_le
+standard_only card_range_le
+standard_only graphFn_injective
+standard_only mem_graphZ
+standard_only forall_mem_graphZ
+standard_only graphZ_congr
+standard_only graphZ_singleton
+standard_only mem_bothZ
+standard_only forall_mem_bothZ
+standard_only zshift_bothZ
+standard_only exists_target_graphZ
+standard_only exists_target_unit
+standard_only exists_forced_classes
+standard_only sum_offDiag_le_families
+standard_only sum_offDiag_nonunit_le
+standard_only rule2_list_cost
+standard_only rule2_double_cost
+standard_only sum_le_filter_add
+standard_only sq_sum_le_sum_div_mul
+standard_only light_cost
+standard_only sq_card_le_offDiag
+standard_only rule1_cost
+standard_only ListConcl.mono
+standard_only DblConcl.mono
+standard_only exists_run
+standard_only exists_run_all
+standard_only list_step
+standard_only dbl_step
+standard_only rpow_neg_natCast_eq
+standard_only const_le_K₀
+standard_only sq_K₀_ge
+standard_only c_le
+standard_only Γ_le
+standard_only pow_fifty_ge
+standard_only rule1_num
+standard_only rule2_sqrt_num
+standard_only range_moment_num
+standard_only dbl_nonunit_num
+standard_only IvConcl.mono
+standard_only TestSetting.four_le
+standard_only TestSetting.one_le_n
+standard_only TestSetting.resChar_pos
+standard_only TestSetting.pow_le_resChar
+standard_only TestSetting.md_le
+standard_only TestSetting.listConcl_empty
+standard_only TestSetting.list_step'
+standard_only TestSetting.dbl_step'
+standard_only TestSetting.phase_one
+standard_only TestSetting.interval_run
+standard_only stop_num
+standard_only cmp_subset_of_subset
+standard_only card_sdiff_run_lt
+standard_only eventually_pow_le_exp
+standard_only eventually_resArith
+standard_only pow_thousand_le_bigFL
+standard_only exists_numIntervals
+standard_only listThr_eq
+standard_only dblThr_eq
+standard_only card_sdiff_phase_lt
+standard_only TestSetting.exists_groups
+standard_only largeResidueClasses_of_tests
+standard_only largeCharacteristics_of_tests
+standard_only smallDifferenceSets_of_tests
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -2150,6 +2276,30 @@ set_option pp.maxSteps 1000000 in
 #print LargeResidueClasses
 #check @largeCharacteristics_of_classes
 #check @smallDifferenceSets_of_classes
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print NormalizedSet
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print TestIncidences
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print IncTests
+#print IncBound
+#print InRange
+#print heavyMatches
+#print ListConcl
+#print DblConcl
+#print listThr
+#print dblThr
+#print zcls
+#print graphZ
+#print bothZ
+#print zshift
+#print OUnit
+#check @largeResidueClasses_of_tests
+#check @largeCharacteristics_of_tests
+#check @smallDifferenceSets_of_tests
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
