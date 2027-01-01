@@ -1415,6 +1415,111 @@ standard_only goodStart_of_jointTest
 standard_only residueClasses_of_jointTest
 standard_only smallDifferenceSets_of_jointTest
 
+-- Section 16, Proposition 16.1 (order allocations in large characteristics) from the named
+-- hypothesis `LargeResidueClasses` (Propositions 10.1, 13.1, 15.1 with Section 10.9,
+-- `AssertionB/LargeClasses.lean`) and Guth-Katz: oriented motions and the forced input residue
+-- (`AssertionB/OrientedMotions.lean`); the sums of `1/p` (`AssertionB/PrimeReciprocals.lean`);
+-- the segment exclusions and (16.1) (`AssertionB/SegmentExclusions.lean`); selected motions
+-- (`AssertionB/SelectedMotions.lean`); reference segments (`AssertionB/ReferenceSegments.lean`);
+-- one group at a time (`AssertionB/GroupSegments.lean`); the intervals and the inequalities in
+-- `L` (`AssertionB/OrderNumerics.lean`); the bound for one group (`AssertionB/GroupBounds.lean`);
+-- the assembly, and Proposition 18.1 from `LargeResidueClasses` and (12.1)
+-- (`AssertionB/OrderAllocations.lean`)
+standard_only mem_omatch
+standard_only omatch_subset
+standard_only omatch_mono
+standard_only omotion_fst
+standard_only omotion_snd
+standard_only omotion_sub
+standard_only coordHom_coordHom
+standard_only norm_coordHom
+standard_only norm_omotion
+standard_only sameRes_of_expanding
+standard_only mul_a_swap
+standard_only exists_forced_coord
+standard_only val_sub_of_oUnit
+standard_only sqLen_eq
+standard_only val_sub_two
+standard_only val_sqLen_of_no_hit
+standard_only val_pred_of_no_hit
+standard_only card_omatch_le
+standard_only sum_sq_omatch_le
+standard_only card_cmp_motion_le
+standard_only card_cmp_motions_le
+standard_only primeInv_nonneg
+standard_only card_primes_block_le
+standard_only sum_inv_primes_block_le
+standard_only sum_primeInv_two_pow_le
+standard_only sum_inv_primes_le
+standard_only card_filter_prod_le
+standard_only exists_injOn_subset
+standard_only sum_inv_places_le
+standard_only card_dbl_le
+standard_only sum_card_hitPlaces_le
+standard_only card_many_hits_le
+standard_only choose_card_hitPrimes_le
+standard_only card_sel_le
+standard_only sum_choose_hitPrimes_le
+standard_only card_many_primes_le
+standard_only card_image_near_base_le'
+standard_only card_places_le_finrank_mul
+standard_only oUnit_of_small_classes
+standard_only card_nonunit_primes_lt
+standard_only hitAt_of_not_oUnit
+standard_only card_vectors_le
+standard_only exists_refs
+standard_only sum_sq_omatch_le'
+standard_only card_cmp_bad_le
+standard_only card_unselected_le
+standard_only mem_remSegs
+standard_only card_sdiff_remSegs_le
+standard_only nonunit_places
+standard_only exists_group_good
+standard_only log_two_mul_nonneg
+standard_only ivStart_zero
+standard_only ivStart_succ
+standard_only ivStart_mono
+standard_only ivStart_nonneg
+standard_only exists_interval
+standard_only one_le_bigF
+standard_only bigF_pos
+standard_only eligBound_le_sqrt
+standard_only two_le_kStar
+standard_only card_intervals_le
+standard_only bigF_eq
+standard_only sigL_le
+standard_only sigL_nonneg
+standard_only le_bigFL
+standard_only choose_floor_ge
+standard_only segCost_le
+standard_only cmpCost_le
+standard_only eventually_orderArith
+standard_only mem_grp
+standard_only mem_sfx
+standard_only mem_gsegs
+standard_only grp_subset_sfx
+standard_only mem_ivPl
+standard_only mem_actPl
+standard_only actPl_subset
+standard_only ivPl_subset_actPl
+standard_only four_le_of_log
+standard_only rpow_mul_bigF_lt
+standard_only ineligible_lt
+standard_only inactive_classes
+standard_only sqrt_le_prod_of_large
+standard_only prod_le_sqrt_of_small
+standard_only large_classes
+standard_only active_facts
+standard_only sum_inv_le_sigL
+standard_only card_sdiff_rem_le
+standard_only sqrt_cost_le
+standard_only exists_group_bound
+standard_only segCost_nonneg
+standard_only cmpCost_nonneg
+standard_only vec_total_le
+standard_only largeCharacteristics_of_classes
+standard_only smallDifferenceSets_of_classes
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -2040,6 +2145,11 @@ set_option pp.maxSteps 1000000 in
 #check @goodStart_of_jointTest
 #check @residueClasses_of_jointTest
 #check @smallDifferenceSets_of_jointTest
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print LargeResidueClasses
+#check @largeCharacteristics_of_classes
+#check @smallDifferenceSets_of_classes
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

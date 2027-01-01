@@ -1222,6 +1222,100 @@ PASS ArithmeticRigidity.AssertionB.goodPlaces_of_jointTest [propext, Classical.c
 PASS ArithmeticRigidity.AssertionB.goodStart_of_jointTest [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.residueClasses_of_jointTest [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_jointTest [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_omatch [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.omatch_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.omatch_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.omotion_fst [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.omotion_snd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.omotion_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coordHom_coordHom [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_coordHom [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_omotion [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameRes_of_expanding [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_a_swap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_forced_coord [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_sub_of_oUnit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sqLen_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_sub_two [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_sqLen_of_no_hit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_pred_of_no_hit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_omatch_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_omatch_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_motion_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_motions_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.primeInv_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_primes_block_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_inv_primes_block_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_primeInv_two_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_inv_primes_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_prod_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_injOn_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_inv_places_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_dbl_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_hitPlaces_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_many_hits_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.choose_card_hitPrimes_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sel_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_choose_hitPrimes_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_many_primes_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_near_base_le' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_places_le_finrank_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.oUnit_of_small_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_nonunit_primes_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.hitAt_of_not_oUnit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_vectors_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_refs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_omatch_le' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_bad_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_unselected_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_remSegs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_remSegs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.nonunit_places [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_group_good [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_two_mul_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ivStart_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ivStart_succ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ivStart_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ivStart_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_interval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_bigF [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bigF_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eligBound_le_sqrt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.two_le_kStar [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_intervals_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bigF_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sigL_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sigL_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_bigFL [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.choose_floor_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.segCost_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cmpCost_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_orderArith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_grp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_sfx [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_gsegs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.grp_subset_sfx [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_ivPl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_actPl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.actPl_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ivPl_subset_actPl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.four_le_of_log [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rpow_mul_bigF_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ineligible_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.inactive_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sqrt_le_prod_of_large [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_le_sqrt_of_small [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.large_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.active_facts [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_inv_le_sigL [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_rem_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sqrt_cost_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_group_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.segCost_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cmpCost_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vec_total_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.largeCharacteristics_of_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_classes [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -6767,6 +6861,95 @@ goodPlaces_of_jointTest : JointTest → GoodPlaces
 goodStart_of_jointTest : JointTest → GoodStart
 residueClasses_of_jointTest : JointTest → ResidueClasses
 smallDifferenceSets_of_jointTest : LargeCharacteristics → JointTest → SmallDifferenceSets
+def ArithmeticRigidity.AssertionB.LargeResidueClasses : Prop :=
+∀ (Cd : ℝ),
+  ∃ Cp,
+    ∀ (b : ℕ),
+      2 ≤ b →
+        ∃ A₀,
+          ∀ (A : ℝ),
+            A₀ ≤ A →
+              ∃ Cb,
+                ∀ (δ : ℝ),
+                  0 < δ →
+                    ∃ n₀,
+                      ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+                        n₀ ≤ P.card →
+                          ∀ (hK : ConjStable K),
+                            FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                              ∀ (Λ : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                                (∀ 𝔭 ∈ Λ, Real.log (2 * ↑P.card) ^ A < ↑(resChar 𝔭.asIdeal)) →
+                                  ∃ a z₀ P₀ U ix N,
+                                    U ⊆ P₀ ∧
+                                      P₀ ⊆ P ∧
+                                        ↑(P \ U).card ≤ δ * ↑P.card ∧
+                                          (∀ 𝔭 ∈ Λ, ∀ (c : Fin 2), a 𝔭 c ≠ 0) ∧
+                                            (∀ x ∈ P₀, ∀ 𝔭 ∈ Λ, ∀ (c : Fin 2), NInt hK a z₀ 𝔭 c x) ∧
+                                              (∀ (i : ℕ), i < N ↔ ivStart P.card A i ≤ eligBound P.card) ∧
+                                                (∀ x ∈ U, ix x ≤ N) ∧
+                                                  (∀ 𝔭 ∈ Λ,
+                                                      ∀ (c : Fin 2),
+                                                        ∀ x ∈ U,
+                                                          ↑{y ∈ U | SameRes hK a 𝔭 c x y}.card ≤
+                                                            ↑P.card * Real.log (2 * ↑P.card) ^ Cp /
+                                                              min ↑(resChar 𝔭.asIdeal) √↑P.card) ∧
+                                                    (∀ j ≤ N,
+                                                        ∀ i < j,
+                                                          ∀ J ⊆ Λ,
+                                                            (∀ 𝔭 ∈ J, InIv P.card A i (resChar 𝔭.asIdeal)) →
+                                                              J.card ≤ b →
+                                                                Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+                                                                  ∀
+                                                                    (c :
+                                                                      IsDedekindDomain.HeightOneSpectrum
+                                                                          (NumberField.RingOfIntegers ↥K) →
+                                                                        Fin 2),
+                                                                    ∀ x ∈ U,
+                                                                      j ≤ ix x →
+                                                                        ↑{y ∈ U |
+                                                                                j ≤ ix y ∧
+                                                                                  ∀ 𝔭 ∈ J,
+                                                                                    SameRes hK a 𝔭 (c 𝔭) x y}.card ≤
+                                                                          ↑P.card * Real.log (2 * ↑P.card) ^ Cp /
+                                                                            min (∏ 𝔭 ∈ J, ↑(resChar 𝔭.asIdeal))
+                                                                              √↑P.card) ∧
+                                                      (∀ j ≤ N,
+                                                          ∀ i < j,
+                                                            ∀ 𝔭 ∈ Λ,
+                                                              InIv P.card A i (resChar 𝔭.asIdeal) →
+                                                                ∀ x ∈ U,
+                                                                  j ≤ ix x →
+                                                                    ↑{y ∈ U |
+                                                                            j ≤ ix y ∧
+                                                                              SameRes hK a 𝔭 0 x y ∧
+                                                                                SameRes hK a 𝔭 1 x y}.card ≤
+                                                                      ↑P.card /
+                                                                        (↑(resChar 𝔭.asIdeal) *
+                                                                          Real.log (2 * ↑P.card) ^ 100)) ∧
+                                                        (∀ j < N,
+                                                            ∀ (ε : Fin 2) (M : Finset (↥K × ↥K)),
+                                                              (∀ g ∈ M,
+                                                                  ‖↑g.1‖ = 1 ∧
+                                                                    kStar P.card ≤ ↑(omatch hK P₀ ε g).card ∧
+                                                                      ↑(omatch hK P₀ ε g).card ≤
+                                                                        ↑P.card / ivStart P.card A j ^ (1 / 2)) →
+                                                                ∑ g ∈ M,
+                                                                    ↑(omatch hK ({x ∈ U | ix x = j}) ε g).card ^ 2 ≤
+                                                                  Cb * ↑P.card ^ 3 * Real.log (2 * ↑P.card) ^ (-29)) ∧
+                                                          ↑{q ∈ P₀.offDiag |
+                                                                    RichSeg P₀ (Real.log (2 * ↑P.card) ^ (1 / 10))
+                                                                      q}.card ≤
+                                                              Cb * ↑P.card ^ 2 * Real.log (2 * ↑P.card) ^ (-1 / 10) ∧
+                                                            ↑{q ∈ cmpBetween P₀.offDiag P₀.offDiag |
+                                                                    ¬RichSeg P₀ (Real.log (2 * ↑P.card) ^ (1 / 10))
+                                                                          q.1 ∧
+                                                                      ↑(omatch hK P₀ 0 (omotion hK 0 q)).card ≤
+                                                                          kStar P.card ∧
+                                                                        ↑(omatch hK P₀ 1 (omotion hK 1 q)).card ≤
+                                                                          kStar P.card}.card ≤
+                                                              Cb * ↑P.card ^ 3 * Real.log (2 * ↑P.card) ^ (1 / 10)
+largeCharacteristics_of_classes : LargeResidueClasses → LargeCharacteristics
+smallDifferenceSets_of_classes : LargeResidueClasses → JointTest → SmallDifferenceSets
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

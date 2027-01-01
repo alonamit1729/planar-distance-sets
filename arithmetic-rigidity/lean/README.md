@@ -131,8 +131,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `ListClasses.lean` prove the second half of Section 17.1, and with it the first of them, from the joint
   test (12.1) of Proposition 12.1 and the good places of Section 17.1, statements (`JointTest`,
   `GoodPlaces`), and `BallRectangles.lean` and `GoodPlaces.lean` prove the first half, the good places,
-  from the joint test. So what is missing of Assertion B is the theorem of Sanders, Proposition 16.1, the
-  joint test (12.1) (Sections 9 to 16), the 2 elimination estimates, and Sections 23 to 25. Report:
+  from the joint test. `OrientedMotions.lean`, `PrimeReciprocals.lean`, `LargeClasses.lean`,
+  `SegmentExclusions.lean`, `SelectedMotions.lean`, `ReferenceSegments.lean`, `GroupSegments.lean`,
+  `OrderNumerics.lean`, `GroupBounds.lean` and `OrderAllocations.lean` prove Section 16, Proposition 16.1,
+  from Propositions 10.1, 13.1 and 15.1 in the form that Section 16 uses them, a statement
+  (`LargeResidueClasses`). So what is missing of Assertion B is the theorem of Sanders, that statement, the
+  joint test (12.1) (Sections 9 to 15), the 2 elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -905,6 +909,25 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `b₂ = max(1, ⌈(C₀(40) + 45)/ϵ⌉)`, `η = min(ϵ/8, 1/(8000(b₂ + 1)))`, `m = ⌈L^−η n⌉`),
     `goodStart_of_jointTest`, `residueClasses_of_jointTest` (**Proposition 17.1** from (12.1)) and
     `smallDifferenceSets_of_jointTest` (**Proposition 18.1** from Proposition 16.1 and (12.1)).
+  - `OrientedMotions.lean`, `PrimeReciprocals.lean`, `LargeClasses.lean`, `SegmentExclusions.lean`,
+    `SelectedMotions.lean`, `ReferenceSegments.lean`, `GroupSegments.lean`, `OrderNumerics.lean`,
+    `GroupBounds.lean`, `OrderAllocations.lean`: Section 16, Proposition 16.1. `omatch`, `omotion`
+    (motions `w ↦ u σ_ε(w) + t` of either orientation, the in-order motion of a comparison), `OUnit`,
+    `exists_forced_coord` (**the forced input residue** at a nonunit place), `val_sub_of_oUnit`,
+    `val_sub_two` (the 2 allocations), `sum_sq_omatch_le` (Guth and Katz for both orientations);
+    `sum_inv_primes_le` (`∑_{p ≤ n} 1/p ≤ 4(1 + log(2 log 2n))`, from Chebyshev); `bigF`, `kStar`,
+    `eligBound`, `ivStart`, `InIv`, `RichSeg` and `LargeResidueClasses` (**Propositions 10.1, 13.1 and
+    15.1** in the unrestricted range with the 2 consequences of Section 10.9, as Section 16 uses them; a
+    statement); `hitPlaces`, `hitPrimes`, `sum_choose_hitPrimes_le` (**(16.1)**), `card_many_primes_le`,
+    `sum_inv_places_le`; `oUnit_of_small_classes`, `card_nonunit_primes_lt`, `card_vectors_le` (at most
+    `2(2|H| + 1)^m` vectors); `exists_refs`, `card_cmp_bad_le`, `card_unselected_le` (the reference
+    segments); `remSegs`, `card_sdiff_remSegs_le`, `nonunit_places`, `exists_group_good` (one group);
+    `card_intervals_le` (at most `11 log L + 1` intervals), `OrderArith`, `eventually_orderArith` (the
+    inequalities in `L`); `ClassesOut`, `grp`, `sfx`, `gsegs`, `actPl`, `inactive_classes`,
+    `large_classes`, `card_sdiff_rem_le`, `sqrt_cost_le`, `exists_group_bound` (the bound for one group
+    with the manuscript's numbers); `vec_total_le`, `largeCharacteristics_of_classes` (**Proposition 16.1
+    from `LargeResidueClasses`**, with `ζ = θ/10`, `b = 2s`, `ζs ≥ |C| + 1`, `A = max(A₀, 3|C| + 20)`)
+    and `smallDifferenceSets_of_classes` (**Proposition 18.1** from `LargeResidueClasses` and (12.1)).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
