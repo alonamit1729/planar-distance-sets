@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,490 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,494 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -153,7 +153,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   hypothesis (`TaoBSG`), `Translations.lean`, `FieldGrowth.lean` and `PureTranslations.lean` prove
   Section 14.3, with no hypothesis, and `FreeAction.lean`, `CosetCount.lean`, `ZeroLineSums.lean`,
   `CountFromGroup.lean`, `AffineCorrCount.lean` and `AffineCorrProof.lean` prove Section 14.4 and put the
-  lemma together: Lemma 14.1 is a theorem from `TaoBSG` (`affineCorrelations_of_taoBSG`). So what is missing
+  lemma together: Lemma 14.1 is a theorem from `TaoBSG` (`affineCorrelations_of_taoBSG`). `PreservedLines.lean`
+  and `Collision.lean` prove Sections 12.2 and 12.3, the last 2 parts of the proof of the joint test (12.1), as
+  abstract statements (the choice of the unit, the atom bound (12.4) and the collision argument). So what is missing
   of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
   Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
   estimates, and Sections 23 to 25. Report:
@@ -1099,6 +1101,15 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `affineCorrelations_of_taoBSG` (**Lemma 14.1 from Tao's theorem**: `κ = 1/D`, `P₀ = Q₀^D`),
     `smallDifferenceSets_of_tao` (**Proposition 18.1** from `NormalizedSet`, `StevensDeZeeuw`,
     `MurphyEtAl`, `TaoBSG` and `JointTest`).
+  - `PreservedLines.lean`, `Collision.lean`: **Sections 12.2 and 12.3** of the proof of the joint test
+    (12.1), as abstract statements about vectors of first residues in products of fields, with the
+    probabilities written as counts over a finite set of comparisons. `twistHom` (the action of
+    `(w, w⁻¹)` on a pair of residues), `prime_le_card`, `card_sup_twist` (**a line is preserved only by
+    `±1`**), `count_pm_le`, `exists_good_unit` (**the choice of `s`**), `atom_bound_of_unit`,
+    `atom_bound` (**(12.4)** from (12.3) for `B` and for `B + sB`); `restrTo` (the projection `π_I`),
+    `card_fiber_mul_card_image_le` (the fiber bound of (11.6)), `prod_le_of_support` ((12.5) from
+    (12.4)), `collision_lower`, `collision_upper`, `collision_bound` (**the collision argument**:
+    `q_J ≤ 8^b K¹³ |E|`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

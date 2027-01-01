@@ -17,6 +17,7 @@ import ArithmeticRigidity.AssertionB.BoxTransport
 import ArithmeticRigidity.AssertionB.Chain
 import ArithmeticRigidity.AssertionB.ClearedProjection
 import ArithmeticRigidity.AssertionB.CoefficientField
+import ArithmeticRigidity.AssertionB.Collision
 import ArithmeticRigidity.AssertionB.ComparisonCost
 import ArithmeticRigidity.AssertionB.ComparisonCounts
 import ArithmeticRigidity.AssertionB.ComparisonModel
@@ -90,6 +91,7 @@ import ArithmeticRigidity.AssertionB.PointLineBound
 import ArithmeticRigidity.AssertionB.PointLineStep
 import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.PrescribedLists
+import ArithmeticRigidity.AssertionB.PreservedLines
 import ArithmeticRigidity.AssertionB.PrimeReciprocals
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.PureTranslations

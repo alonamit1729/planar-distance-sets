@@ -208,7 +208,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~48). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~49). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -218,7 +218,8 @@ and de~Zeeuw and of Murphy, Petridis, Pham, Rudnev and Stevens and 3 statements:
 10.1 and~13.1 in the form that Section~15 uses them, Lemma~14.1 on affine maps of products of
 finite fields, and the joint test (12.1) of Proposition~12.1. Lemma~14.1 is proved in full
 (items 46 to~48), with the noncommutative Balog--Szemer\'edi--Gowers theorem of Tao as a
-hypothesis. The estimate (2.6)
+hypothesis. Of the joint test, the last 2 parts of its proof, Sections 12.2 and~12.3, are
+proved as abstract statements about vectors of first residues (item~49). The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -236,7 +237,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 48
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 49
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1085,6 +1086,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 46 & 14.1, 14.2 & The first 2 parts of the proof of Lemma~14.1, with the theorem of Tao: the growth argument of Section~14.2 and the size of the sets of maps; the averages on additive lines, the function $f$ with the bounds (14.1), the number of chosen directions, (14.3) and (14.4) & \lfile{TaoBSG.lean} \lfile{CorrelationGrowth.lean} \lfile{AffineMaps.lean} \lfile{LineAverages.lean} \lfile{LineRemoval.lean} \lfile{RemovalBounds.lean}\\
 47 & 14.3 & Section~14.3 of the proof of Lemma~14.1: translations, commutators and the covering; the count outside $I$; bounded expressions in the slopes; the growth fact in finite fields; growth, separation and translations purely at each coordinate of $I$; the slopes in the prime field & \lfile{Translations.lean} \lfile{FieldGrowth.lean} \lfile{PureTranslations.lean}\\
 48 & 14.4, 14 & Section~14.4 of the proof of Lemma~14.1 and the assembly of the lemma, with the theorem of Tao: the free action of the slopes, in physical space; the function $f^*$; the count on the cosets of $V$; Sections 14.3 and~14.4 together; Sections 14.1 and~14.2 with explicit exponents; the choice of the exponents; Lemma~14.1, and Proposition~18.1 with the theorem of Tao in its place & \lfile{FreeAction.lean} \lfile{CosetCount.lean} \lfile{ZeroLineSums.lean} \lfile{CountFromGroup.lean} \lfile{AffineCorrCount.lean} \lfile{AffineCorrProof.lean}\\
+49 & 12.2, 12.3 & The last 2 parts of the proof of the joint test (12.1), as abstract statements: a line is preserved only by $\pm1$, the choice of the unit $s$ and the atom bound (12.4); the collision argument, with the fiber bound of (11.6) and (12.5) from (12.4) & \lfile{PreservedLines.lean} \lfile{Collision.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -5607,6 +5609,69 @@ $1/\kappa=D$ is at least $2^{3^{3^J}}$. Of the hypotheses of the lemma, the uppe
 $p_i\le P^{1.1}$, the lower bound $r\ge P^{0.8}$ (beyond $r>0$, and for $m=0$) and $\eta\le1$
 are not used. With this item, Lemma~14.1 is no longer a hypothesis of Proposition~18.1; the
 theorem of Tao is.
+\item \begin{sloppypar}\emph{Sections 12.2 and~12.3: the unit and the collision argument.}
+This item is the first of the pieces of the joint test (12.1) of Proposition~12.1, the
+statement \texttt{JointTest} that items 38 and~39 use. It proves the last 2 parts of the proof
+of the joint test, as abstract statements about vectors of first residues, in the 2 files that
+Table~\ref{tab:passages} lists. The manuscript: ``If $V_i$ has dimension one, it is spanned by a
+vector nonzero in both entries. Any $s_i$ preserving it has $v_i^2=1$. [\dots] Drawing $s$ anew
+under the original uniform comparison law gives $\max_v\Pr\{s_I=v\}\le S^{O_C(1)}/q_I$ (12.4).
+[\dots] Choose $J_0\subseteq J$ maximizing $q_{J_0}/r_{J_0}$. [\dots] Maximality gives
+$r_J\ge q_JS^{-O_C(1)}$.''\end{sloppypar}
+
+\emph{What is proved}, with the probabilities written as counts over a finite set $M$ of
+comparisons, $w_m$ the vector of first residues of the unit of $m\in M$ (one entry in each
+position $i$ of the list), $q_I=\prod_{i\in I}p_i$, $b$ the length of the list, and all the
+powers $S^{O_C(1)}$ one constant $K$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{A line is preserved only by $\pm1$} (\texttt{card\_sup\_twist}): if $V$ is an
+additive subgroup of $F\times F$, for a finite field $F$ of characteristic $p$, with both
+projections nonzero, and $w^2\ne1$, then $V+(w,w^{-1})V$ has at least $p^2$ elements. If
+$|V|=p$, a generator of $V$ has both entries nonzero, and $(w,w^{-1})V=V$ would make $w$ and
+$w^{-1}$ the same integer.
+\item \emph{The choice of $s$} (\texttt{exists\_good\_unit}): if every atom of the restriction
+of $w$ to any sublist $I$ has at most $K|M|/(\prod_{i\in I}|V_i|)^{1/2}$ elements of $M$ (the
+bound (12.3) for $B$), some $m_0\in M$ has $\prod p_i<(2\cdot4^bK)^2$ over the positions where
+$|V_i|=p_i$ and $w_{m_0,i}=\pm1$. The comparisons with $w_{m,i}=\pm1$ on all of $I$ fill at most
+$2^{|I|}$ atoms (\texttt{count\_pm\_le}).
+\item \emph{The atom bound (12.4)} (\texttt{atom\_bound}): if moreover, for every $m_0\in M$,
+every atom has at most $K|M|/(\prod_{i\in I}|V_i+s_{m_0}V_i|)^{1/2}$ elements (the bound (12.3)
+for $B+s_{m_0}B$), then every atom of the restriction to $I$ has at most
+$2\cdot4^bK^2|M|/q_I$ elements.
+\item \emph{The collision argument} (\texttt{collision\_bound}): let $E$ be a finite set of
+vectors in $\prod_iF_i$, $\pi_I$ the projection to the coordinates of $I$ and $r_I=|\pi_IE|$.
+If every atom of the restriction to $I$ has at most $K|M|/q_I$ elements (12.4), $q_I\le Kr_I^2$
+(12.5), $|\pi_IE-\pi_IE|\le Kr_I$ and $|\pi_IE-w_m\pi_IE|\le Kr_I$ for every $m$ and $I$
+(Section~11.5 and (11.7)), then $q_J\le8^bK^{13}|E|$ for the whole list $J$, which is
+$r_J\ge q_JS^{-O_C(1)}$. The lower count is Cauchy--Schwarz for the collisions of $a-sz$
+(\texttt{collision\_lower}); the upper count splits by the zero set of $z-z'$
+(\texttt{collision\_upper}), with the fiber bound obtained by subtracting representatives, as in
+(11.6) (\texttt{card\_fiber\_mul\_card\_image\_le}); and (12.5) follows from (12.4) and the size
+of the support of $s_I$ (\texttt{prod\_le\_of\_support}).
+{\small
+\begin{verbatim}
+theorem collision_bound (hE : E.Nonempty) (hM : M.Nonempty)
+    (w : alpha -> forall i, F i) (p : iota -> Real)
+    (hp : forall i, 0 < p i) (hK : 1 <= K)
+    (hatom : forall I v, #{m in M | restrTo I (w m)
+      = restrTo I v} <= K * #M / prod i in I, p i)
+    (hq : forall I, prod i in I, p i <= K * r I ^ 2)
+    (hdiff : forall I, #(E_I - E_I) <= K * r I)
+    (hmix : forall m in M, forall I,
+      #(E_I - w m * E_I) <= K * r I) :
+    prod i, p i <= 8 ^ Fintype.card iota * K ^ 13 * #E
+-- with E_I = E.image (restrTo I) and r I = #E_I;
+-- and likewise atom_bound, atom_bound_of_unit,
+--   exists_good_unit, card_sup_twist, count_pm_le,
+--   collision_lower, collision_upper, prod_le_of_support
+\end{verbatim}
+}
+\end{itemize}
+The factors $4^b$ and $8^b$ come from the sums over the sublists of the list, which the
+manuscript absorbs by $2^b\le S$; the list length $b$ is fixed in Proposition~12.1. The
+hypotheses of these statements are what Sections 11 and~12.1 provide: the bound (12.3), the
+spans $V_i$ with both projections nonzero, and the bounds of Section~11.5 with (11.7) for the
+first residues. They are not proved yet, so the joint test is not either.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -5627,7 +5692,9 @@ the joint test (12.1) of Proposition~12.1. Its proof
 also uses Sections 15 to~17, which items 34 to~45 prove, the estimate (13.1)
 in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3, which item~33
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A.
-Items 46 to~48 prove Lemma~14.1, all of Section~14, from the theorem of Tao. What is left of
+Items 46 to~48 prove Lemma~14.1, all of Section~14, from the theorem of Tao. Item~49 proves
+Sections 12.2 and~12.3, the last 2 parts of the proof of the joint test, as abstract
+statements. What is left of
 the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
 (12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
 Pham, Rudnev and Stevens and of Tao.
@@ -5698,7 +5765,7 @@ Proposition~22.1 followed. What is left of the proof of Assertion~B is on either
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
 test (12.1) and the 2 elimination estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~48), and
+Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~49), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -5706,14 +5773,14 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 48 passages of
+assistant. So far a proof assistant has checked the 49 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
 (Proposition~18.1 from Propositions 10.1 and~13.1, the theorems of Stevens and de~Zeeuw and of
 Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)), the counts
 of the 3 tests of Section~15.2, Lemma~14.1 (all of Section~14, with the
-theorem of Tao as a hypothesis), and the
+theorem of Tao as a hypothesis), Sections 12.2 and~12.3 as abstract statements, and the
 estimates (2.6), (2.7), (2.10), (5.3), (13.1), (14.3), (14.4), (14.5), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
