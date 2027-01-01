@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,472 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,478 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -150,9 +150,10 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   of the manuscript, stated as a hypothesis (`AffineCorrelations`). `TaoBSG.lean`, `CorrelationGrowth.lean`,
   `AffineMaps.lean`, `LineAverages.lean`, `LineRemoval.lean` and `RemovalBounds.lean` prove Sections 14.1
   and 14.2 of the proof of that lemma, from Tao's noncommutative Balog–Szemerédi–Gowers theorem, stated as a
-  hypothesis (`TaoBSG`). So what is missing of Assertion B is the theorems of Sanders, of Stevens and de
+  hypothesis (`TaoBSG`), and `Translations.lean`, `FieldGrowth.lean` and `PureTranslations.lean` prove
+  Section 14.3, with no hypothesis. So what is missing of Assertion B is the theorems of Sanders, of Stevens and de
   Zeeuw, of Murphy, Petridis, Pham, Rudnev and Stevens and of Tao, `NormalizedSet`, Lemma 14.1
-  (`AffineCorrelations`; Sections 14.3 and 14.4 of its proof), the joint test (12.1) (Sections 9 to 14), the 2
+  (`AffineCorrelations`; Section 14.4 of its proof and the assembly), the joint test (12.1) (Sections 9 to 14), the 2
   elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
@@ -1065,6 +1066,19 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `card_mul_le_of_sel'` (**the number of chosen directions**), `affPair`, `sum_corr_translate`,
     `sum_prod_mul_corr`, `sum_powerset_corr_le`, `corr_removeAt_ge` (**(14.4)**), `selDirs`,
     `removal_of_selection` (**Section 14.1** for `𝒱_i = {V : ‖E_Va‖² ≥ θ}`).
+  - `Translations.lean`, `FieldGrowth.lean`, `PureTranslations.lean`: **Section 14.3** of the proof of
+    Lemma 14.1, with no hypothesis. `transl`, `tvec`, `slopeVec`, `translSubgroup` (the translations of
+    `∏_i Aff(F_i)`), `conj_transl`, `commutator_eq_transl` (**translations and commutators**),
+    `exists_transl_cover`, `card_tvec_pow_le` (**the covering**: `H^k ∩ N ⊆ n(H² ∩ N)` with
+    `|n| ≤ |Y|^(k−1)`), `AffMap.card_fiber_le_slopes`, `card_fiber_le_of_comm` (**the count outside `I`**),
+    `bexpr` (the vectors of cost `c`), `slopeVec_mem_bexpr`, `card_le_of_bexpr` (**in place of (14.6)**);
+    `qset`, `stepSet`, `quotSet`, `QuotClosed`, `card_stepSet_of_not_quotClosed`, `card_stepSet_mul_le`,
+    `growIter`, `exists_subfield_of_growth`, `natCast_mem_of_closed`, `card_sq_le_of_not_mem_line`
+    (**the growth fact in finite fields and the prime field**); `bval`, `growCost`, `slopeSet`,
+    `exists_closed_bval` (**growth at a coordinate**), `exists_sep_of_char`, `exists_sep_of_slopes`
+    (**separation of coordinates**), `exists_pure_transl_of_sep`, `card_mul_pure_le`, `exists_pure_transl`
+    (**translations purely at one coordinate, and the slopes in the prime field**), `largeCoords`,
+    `pureCost`, `exists_pure_transl_all` (**Section 14.3 as Section 14.4 uses it**).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

@@ -191,7 +191,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Forty-six passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Forty-seven passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -207,7 +207,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~46). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~47). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -216,7 +216,7 @@ estimate (2.6) of Section~2.3 for marked parts (items 30 to~45), from the theore
 and de~Zeeuw and of Murphy, Petridis, Pham, Rudnev and Stevens and 3 statements: Propositions
 10.1 and~13.1 in the form that Section~15 uses them, Lemma~14.1 on affine maps of products of
 finite fields, and the joint test (12.1) of Proposition~12.1. Of the proof of Lemma~14.1,
-Sections 14.1 and~14.2 are proved (item~46), with the noncommutative
+Sections 14.1 to~14.3 are proved (items 46 and~47), with the noncommutative
 Balog--Szemer\'edi--Gowers theorem of Tao as a hypothesis. The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
@@ -235,7 +235,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 46
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 47
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1013,10 +1013,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Forty-six passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Forty-seven passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~46 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~47 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1082,6 +1082,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 44 & 15.2 & The count of reduced maps of test~3 from the theorem of Murphy, Petridis, Pham, Rudnev and Stevens: the form $XY$ over the algebraic closure, the comparisons by Cauchy--Schwarz over apexes, the maps with reciprocal slopes, the labels of both coordinates and their multiplicity & \lfile{IsoscelesTriangles.lean} \lfile{TestThreeCount.lean}\\
 45 & 14, 15.2 & The count of assigned maps of test~2 from Lemma~14.1: the arrays of labels on products of residue fields, the bounds (14.1) from (15.7), the inclusion-minimal lists, the lemma on each projection and the sum over the lists & \lfile{AffineCorrelations.lean} \lfile{LabelArrays.lean} \lfile{TestTwoCount.lean}\\
 46 & 14.1, 14.2 & The first 2 parts of the proof of Lemma~14.1, with the theorem of Tao: the growth argument of Section~14.2 and the size of the sets of maps; the averages on additive lines, the function $f$ with the bounds (14.1), the number of chosen directions, (14.3) and (14.4) & \lfile{TaoBSG.lean} \lfile{CorrelationGrowth.lean} \lfile{AffineMaps.lean} \lfile{LineAverages.lean} \lfile{LineRemoval.lean} \lfile{RemovalBounds.lean}\\
+47 & 14.3 & Section~14.3 of the proof of Lemma~14.1: translations, commutators and the covering; the count outside $I$; bounded expressions in the slopes; the growth fact in finite fields; growth, separation and translations purely at each coordinate of $I$; the slopes in the prime field & \lfile{Translations.lean} \lfile{FieldGrowth.lean} \lfile{PureTranslations.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -5417,6 +5418,100 @@ bounds ($\alpha_0$ for the first step, and $\|u\|_2^2$ for every inner product) 
 the forms $r\eta_j$; the choice of $\epsilon$, of the number of steps and of the constants is
 left to the assembly of the lemma. What is left of Lemma~14.1 after this item is Sections 14.3
 and~14.4 of its proof, and that assembly.
+
+\item \begin{sloppypar}\emph{Section~14.3: translations in a single coordinate.} This item proves
+the third of the 4 parts of the proof of Lemma~14.1, in the 3 files that
+Table~\ref{tab:passages} lists, with no hypothesis. The manuscript: ``Let $N$ be the normal
+subgroup of translations, $T=H^4\cap N$, identifying translations with vectors. Write $T_i$ for
+its coordinate projection and $U_i$ for the set of slopes of elements of $H$ at $i$. For any
+fixed $k$, $H^k\cap N$ is covered by $P^{o(1)}$ translates in $N$ of $T$. [\dots] At $i\notin I$,
+for each input value except possibly one, an input and output pair permits at most $P^{o(1)}$
+different projected maps of $x_0H$. [\dots] We show that for each $i\in I$ the slopes $U_i$ lie
+in $\mathbb F_{p_i}^\times$ and there is a direction $V_i$ at $i$ of which at least
+$p_iP^{-o(1)}$ translations belong to $H^k$ for a fixed $k$. Importantly, these translations
+have all other coordinates zero. [\dots] Since $|E_i|$ is a positive power of $p_i$, it is
+$p_i$. This proves the assertion about $V_i$, $D_i$.''\end{sloppypar}
+
+\emph{What is proved}, in the group $G=\prod_i\mathrm{Aff}(F_i)$, for a symmetric set $H\ni1$
+with $HH\subseteq YH$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{Translations and commutators}: conjugating the translation by $w$ by a map with
+slopes $s$ gives the translation by $sw$ (\texttt{conj\_transl}); the commutator of maps equal
+at $i$ to $z\mapsto uz+c$ and $z\mapsto vz+d$ is a translation with $i$-component
+$(u-1)d-(v-1)c$ (\texttt{commutator\_eq\_transl}), and for 2 elements of $H$ it lies in $H^4$.
+\item \emph{The covering}: for any subgroup $N$, $H^k\cap N$ lies in $n(H^2\cap N)$ for a set
+$n\subseteq N$ of at most $|Y|^{k-1}$ elements (\texttt{exists\_transl\_cover}), so the
+$i$-components of the translations of $H^k$ number at most $|Y|^{k-1}$ times those of $H^2$
+(\texttt{card\_tvec\_pow\_le}). The manuscript covers by translates of $T=H^4\cap N$; $H^2\cap N$
+suffices, since $H^{-1}H=H^2$.
+\item \emph{The count outside $I$}: the maps of a set taking a given input to a given output
+number at most its slopes (\texttt{AffMap.card\_fiber\_le\_slopes}); given $h_1\in H$ equal at
+$i$ to $z\mapsto uz+c$ with $u\ne1$, and an input $x\ne-c/(u-1)$, the maps at $i$ of elements of
+$H$ taking $x$ to a given output number at most the $i$-components of the translations of $H^4$
+(\texttt{card\_fiber\_le\_of\_comm}).
+\item \emph{Bounded expressions}: a vector $\lambda$ has cost $c$ if multiplying by $\lambda$
+takes every translation of $H^k$ to one of $H^{ck}$, for every $k$. Then $0$ and $1$ cost 1,
+costs add under $+$ and $-$ and multiply under $\times$, and the slope vector of an element of
+$H$ costs 3 (\texttt{slopeVec\_mem\_bexpr}). In place of (14.6): if $H^2$ has a translation
+$t_0$ with $t_{0,i}\ne0$, the values at $i$ of expressions of cost $c$ number at most the
+$i$-components of the translations of $H^{2c}$, as $\lambda\mapsto\lambda_it_{0,i}$ is injective
+(\texttt{card\_le\_of\_bexpr}).
+\item \emph{The growth fact} in a field: with $Q(A)=(A-A)(A-A)+(A-A)(A-A)$, the step
+$A\mapsto\{xp+qy:x,y\in A,\ p,q\in Q(A)\}$ and $D=(A-A)/(A-A)$, if $D$ is not closed under sums
+and products the step has at least $|A|^2$ elements (\texttt{card\_stepSet\_of\_not\_quotClosed}),
+and otherwise averaging over $s\in D$ gives $|A|^4|D|\le|\mathrm{step}(A)|(|A|^2|D|+|A|^4)$
+(\texttt{card\_stepSet\_mul\_le}). So if $J$ steps from $A_0\ni0,1$ stay of size at most
+$M<2(|A_0|/2)^{2^J}$, the next step contains a set $E\supseteq A_0$ closed under sums and products
+(\texttt{exists\_subfield\_of\_growth}); such a set with a point off the prime field has at least
+$p^2$ elements (\texttt{card\_sq\_le\_of\_not\_mem\_line}).
+\item \emph{Growth at a coordinate} $i$ with at least $P_\tau$ slopes and a translation of $H^2$
+nonzero at $i$: from $A_0=U_i\cup\{0,1\}$, whose members cost 3, a step takes the cost $c$ to
+$16c^3$, and by the bound in place of (14.6) and the covering the sets have at most
+$M=|Y|^{2c_J}|H|$ elements (\texttt{exists\_closed\_bval}).
+\item \emph{Separation of coordinates}: if the natural numbers at $k$ are values of expressions
+of cost $c$ and $p_j\ne p_k$, an expression of cost $2c+1$ vanishes at $k$ and not at $j$;
+otherwise the representatives of $0$, and those of $n+1$ minus those of $n$ and of $1$, would
+vanish at $j$, so the representative of $n$ would have the value $n$ at $j$, and $p_k$ would
+vanish in $F_j$ (\texttt{exists\_sep\_of\_char}). If $H$ has fewer slopes at $k$ than at $j$,
+the difference of 2 slope vectors does it (\texttt{exists\_sep\_of\_slopes}).
+\item \emph{Translations purely at one coordinate}: multiplying the product $\mu$ of the
+separating expressions and representatives $\lambda_e$ of the members of a set $E$ at $j$ into
+$t_0$, then fixing by pigeonhole the values at the coordinates where the translations of $H^2$
+vanish and taking differences, gives at least $|E|/(|Y|^{2c})^m$ translations of $H^{4c}$ purely
+at $j$, with $j$-components $(e-e_0)\mu_jt_{0,j}$ (\texttt{exists\_pure\_transl\_of\_sep}). They
+are few: if every map $b$ of a set $B$ has $\langle bu,u\rangle\ge\theta$ and $D$ consists of
+translations at $i$, then $|B||D|\theta\le|BD|\,\|u\|_1M_i$, with $M_i$ the largest sum of $|u|$
+on a line in direction $i$ (\texttt{card\_mul\_pure\_le}).
+\item \emph{Section~14.3 as Section~14.4 uses it} (\texttt{exists\_pure\_transl\_all}): let $I$
+be the coordinates with at least $P_\tau$ slopes of $H$ and a translation of $H^2$ nonzero
+there. If $|Y|^{2c_J}|H|<2(P_\tau/2)^{2^J}$ and $|Y|^{4c}|H|\,\|u\|_1M_jL<p_j^2|B|\theta$ for
+every $j$, where $B\subseteq x_0H$, $c$ depends only on $J$ and $m$, and $L=(|Y|^{2c})^m$, then
+at every $j\in I$ the slopes of $H$ lie in $\mathbb F_{p_j}$, and there are $e_j\ne0$ and
+translations $D_j\subseteq H^{4c}$ purely at $j$, on the line $\mathbb F_{p_j}e_j$, with
+$p_j\le|D_j|L$.
+{\small
+\begin{verbatim}
+theorem exists_pure_transl_all (h1 : 1 in H) (hinv : H^-1 = H)
+    (hHY : H * H <= Y * H) (hBH : B <= x0 * H) (htheta : 0 < theta)
+    (hB : forall b in B, theta <= cor u u b)
+    (hbig : #Y ^ (2 * growCost J) * #H < 2 * (Ptau / 2) ^ (2 ^ J))
+    (hsmall : forall j, #Y ^ (4 * c) * #H * (|u|_1 * M j) * L
+        < p_j ^ 2 * (#B * theta)) : ...
+-- and likewise exists_pure_transl, card_mul_pure_le,
+--   exists_sep_of_char, exists_sep_of_slopes, exists_closed_bval,
+--   exists_subfield_of_growth, card_le_of_bexpr, exists_transl_cover
+\end{verbatim}
+}
+\end{itemize}
+The proof follows the manuscript with 3 changes. The subsequence limits are replaced by one
+scale $P_\tau$: a coordinate outside $I$ has fewer than $P_\tau$ slopes or no translation of
+$H^2$ nonzero there, which is what Section~14.4 needs, and a coordinate $k\notin I$ is separated
+from $j\in I$ by slopes, since $|U_k|<P_\tau\le|U_j|$. The bound (14.6) and the quotients of
+differences of $T_i$ are replaced by the injectivity of $\lambda\mapsto\lambda_it_{0,i}$. The
+field homomorphism is replaced by representatives of the natural numbers only. As in the
+manuscript, $E_i$ is the prime field because $|D_i|$ is at most $p_i$ times a loss, while a
+point of $E_i$ off the prime field would give $|E_i|\ge p_i^2$. What is left of Lemma~14.1 after
+this item is Section~14.4 of its proof and the assembly.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -5438,8 +5533,8 @@ also uses Sections 15 to~17, which items 34 to~45 prove, the estimate (13.1)
 in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3, which item~33
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A. What
 is left of it is these 3 statements and those 2 theorems, that is Sections 9 to~14. Of
-Lemma~14.1, item~46 proves Sections 14.1 and~14.2 of its proof, with the theorem of Tao as a
-hypothesis; Sections 14.3 and~14.4 remain.
+Lemma~14.1, items 46 and~47 prove Sections 14.1 to~14.3 of its proof, with the theorem of Tao
+as a hypothesis; Section~14.4 and the assembly of the lemma remain.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -5499,8 +5594,8 @@ Section~23 (number fields, 2 quoted statements) borrows only a count of units fr
 Section~18.2, which is part of item~13, and the covolume of an ideal from Section~22.7. Of the
 second block everything is done but the 2 elimination estimates of Section~19.1, which are
 stated as hypotheses: Section~20.3 (item~25), Sections 19.2 to~19.4 with Lemma~19.1 (item~27),
-and Lemma~20.1 (item~28). Of the first block, Sections 14.1 and~14.2 are done (item~46), with
-the theorem of Tao as a hypothesis. The count that decides the proportion was done first
+and Lemma~20.1 (item~28). Of the first block, Sections 14.1 to~14.3 are done (items 46
+and~47), with the theorem of Tao as a hypothesis. The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
@@ -5515,13 +5610,13 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 46 passages of
+assistant. So far a proof assistant has checked the 47 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
 (Proposition~18.1 from Propositions 10.1 and~13.1, the theorems of Stevens and de~Zeeuw and of
 Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)), the counts
-of the 3 tests of Section~15.2, Sections 14.1 and~14.2 of the proof of Lemma~14.1 (with the
+of the 3 tests of Section~15.2, Sections 14.1 to~14.3 of the proof of Lemma~14.1 (with the
 theorem of Tao as a hypothesis), and the
 estimates (2.6), (2.7), (2.10), (5.3), (13.1), (14.3), (14.4), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
