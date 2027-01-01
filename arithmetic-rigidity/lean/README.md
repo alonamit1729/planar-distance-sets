@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,320 jobs. 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,434 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -135,8 +135,13 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `SegmentExclusions.lean`, `SelectedMotions.lean`, `ReferenceSegments.lean`, `GroupSegments.lean`,
   `OrderNumerics.lean`, `GroupBounds.lean` and `OrderAllocations.lean` prove Section 16, Proposition 16.1,
   from Propositions 10.1, 13.1 and 15.1 in the form that Section 16 uses them, a statement
-  (`LargeResidueClasses`). So what is missing of Assertion B is the theorem of Sanders, that statement, the
-  joint test (12.1) (Sections 9 to 15), the 2 elimination estimates, and Sections 23 to 25. Report:
+  (`LargeResidueClasses`). `TestClasses.lean`, `RemovalOrder.lean`, `GroupCosts.lean`,
+  `FirstRuleCosts.lean`, `TestRuns.lean`, `TestNumerics.lean`, `TestPhases.lean`, `StopRule.lean` and
+  `ResidueTests.lean` prove Sections 15.3 and 15.4, and with them that statement, from Propositions 10.1
+  and 13.1 in the form that Section 15 uses them and the incidence bound (15.4) of Section 15.1,
+  statements (`NormalizedSet`, `TestIncidences`). So what is missing of Assertion B is the theorem of
+  Sanders, these 2 statements, the joint test (12.1) (Sections 9 to 14, 15.1 and 15.2), the 2 elimination
+  estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -928,6 +933,30 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     with the manuscript's numbers); `vec_total_le`, `largeCharacteristics_of_classes` (**Proposition 16.1
     from `LargeResidueClasses`**, with `ζ = θ/10`, `b = 2s`, `ζs ≥ |C| + 1`, `A = max(A₀, 3|C| + 20)`)
     and `smallDifferenceSets_of_classes` (**Proposition 18.1** from `LargeResidueClasses` and (12.1)).
+  - `TestClasses.lean`, `RemovalOrder.lean`, `GroupCosts.lean`, `FirstRuleCosts.lean`, `TestRuns.lean`,
+    `TestNumerics.lean`, `TestPhases.lean`, `StopRule.lean`, `ResidueTests.lean`: Sections 15.3 and 15.4,
+    Proposition 15.1 as Section 16 uses it. `zcls`, `zclasses`, `zshift` (the classes of a partition, a
+    set of pairs of a place and a coordinate, and the target partition of a motion), `zcls_omotion` (a
+    unit motion maps a class into a single class), `exists_forced_pair`, `ointo`, `oinv`,
+    `sum_offDiag_ointo_le` (**(15.3)** in either orientation, from Guth and Katz); `InRange`, `StepOK`,
+    `RunTo`, `sum_sq_run_le` (**(15.8) for a run of removals**, `∑ k_g(U₀)² ≤ 8κ|U₀|`);
+    `sum_card_mul_le` (the split at `e ≥ 2`), `sum_sq_range_le`, `graphZ`, `exists_target_graph`,
+    `rule2_list_cost`, `rule2_double_cost`, `sum_offDiag_nonunit_le`, `heavyMatches`, `light_cost` (the
+    mass-ratio estimate (5.5)), `rule1_cost` (the costs of the 2 rules of Section 15.3); `listThr`,
+    `dblThr`, `ListConcl`, `DblConcl`, `exists_run_all`, `list_step`, `dbl_step` (the 2 rules give a removal
+    of cost at most `κ` per point); `rule1_num`, `rule2_sqrt_num`, `range_moment_num`, `dbl_nonunit_num`
+    (the numbers, `κ = K₀n²L^−49`, `K₀ = 240(C_G + 1)2^b`, `A ≥ 15000150`); `IncBound`, `IncTests`
+    (**the incidence bound (15.4)** for the 3 tests), `TestSetting`, `TestSetting.phase_one` (test 1 at all
+    places), `TestSetting.interval_run` (one interval: test 3, then test 2 by list length); `stop_num`,
+    `card_sdiff_run_lt` (**the stop rule of Section 15.4**, by Cauchy–Schwarz on distances with Section
+    10.9); `NormalizedSet` (**Propositions 10.1 and 13.1** in the unrestricted range with the 2
+    consequences of Section 10.9, as Section 15 uses them; a statement), `TestIncidences` (**(15.4)**, a
+    statement), `ResArith`, `eventually_resArith` (the inequalities in `L`), `card_sdiff_phase_lt` (test 1
+    removes fewer than `nL^−1/50` points), `runSeq`, `TestSetting.exists_groups` (the groups `U_j`,
+    property 2 and (15.2)), `largeResidueClasses_of_tests` (**`LargeResidueClasses` from `NormalizedSet`
+    and `TestIncidences`**, `C = 10⁷`, `C_b = max(8K₀, C_b')`), `largeCharacteristics_of_tests`
+    (**Proposition 16.1**) and `smallDifferenceSets_of_tests` (**Proposition 18.1** from the 2 statements
+    and (12.1)).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

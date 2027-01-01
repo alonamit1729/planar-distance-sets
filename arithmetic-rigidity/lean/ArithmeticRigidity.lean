@@ -27,10 +27,12 @@ import ArithmeticRigidity.AssertionB.Evaluations
 import ArithmeticRigidity.AssertionB.ExceptionalPairs
 import ArithmeticRigidity.AssertionB.FactorBounds
 import ArithmeticRigidity.AssertionB.FiniteFibers
+import ArithmeticRigidity.AssertionB.FirstRuleCosts
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.GoodPlaces
 import ArithmeticRigidity.AssertionB.GreedyRemoval
 import ArithmeticRigidity.AssertionB.GroupBounds
+import ArithmeticRigidity.AssertionB.GroupCosts
 import ArithmeticRigidity.AssertionB.GroupSegments
 import ArithmeticRigidity.AssertionB.GuthKatzBound
 import ArithmeticRigidity.AssertionB.HeavyClasses
@@ -73,7 +75,9 @@ import ArithmeticRigidity.AssertionB.PrescribedLists
 import ArithmeticRigidity.AssertionB.PrimeReciprocals
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.ReferenceSegments
+import ArithmeticRigidity.AssertionB.RemovalOrder
 import ArithmeticRigidity.AssertionB.ResidueClasses
+import ArithmeticRigidity.AssertionB.ResidueTests
 import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.RotationField
@@ -84,6 +88,11 @@ import ArithmeticRigidity.AssertionB.SelectedMotions
 import ArithmeticRigidity.AssertionB.SeparatedPairs
 import ArithmeticRigidity.AssertionB.ShortModel
 import ArithmeticRigidity.AssertionB.SmallMatches
+import ArithmeticRigidity.AssertionB.StopRule
+import ArithmeticRigidity.AssertionB.TestClasses
+import ArithmeticRigidity.AssertionB.TestNumerics
+import ArithmeticRigidity.AssertionB.TestPhases
+import ArithmeticRigidity.AssertionB.TestRuns
 import ArithmeticRigidity.AssertionB.ValuationBasis
 import ArithmeticRigidity.AssertionB.WideGenerators
 import ArithmeticRigidity.AssertionB.ZeroDivisors

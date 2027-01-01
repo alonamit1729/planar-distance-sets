@@ -1316,6 +1316,120 @@ PASS ArithmeticRigidity.AssertionB.cmpCost_nonneg [propext, Classical.choice, Qu
 PASS ArithmeticRigidity.AssertionB.vec_total_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.largeCharacteristics_of_classes [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.shiftFn_injective [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_zcls [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zcls_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zcls_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameRes_self [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.self_mem_zcls [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zcls_eq_of_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zcls_mem_zclasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairwiseDisjoint_zclasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_le_of_subset_zclasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.fin_two_add_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.shiftFn_shiftFn [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_zshift [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zshift_zshift [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coordHom_invol [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_ointo [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ointo_self [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ointo_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.oinv_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.apply_oinv [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.oinv_oinv [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.oinv_fst_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.norm_oinv [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_ointo_oinv [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_omatch_oinv [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.conj_mul_a_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_mul_of_oUnit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameRes_omotion_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.forall_sameRes_omotion_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameRes_of_contracting [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_forced_out [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_forced_pair [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_self_le_of_card_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_ointo_offDiag [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_offDiag_ointo_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_offDiag_le_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.inRange_oinv [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.RunTo.subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.RunTo.trans [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.StepOK.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.RunTo.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.StepOK.kappa_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_omatch_union_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_run_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_biUnion_le_sum_sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_mul_card_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_big_zclasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_zclasses_sqrt_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_zclasses_sqrt_le_of_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_range_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_range_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_range_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.graphFn_injective [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_graphZ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.forall_mem_graphZ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.graphZ_congr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.graphZ_singleton [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_bothZ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.forall_mem_bothZ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zshift_bothZ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_target_graphZ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_target_unit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_forced_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_offDiag_le_families [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_offDiag_nonunit_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rule2_list_cost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rule2_double_cost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_le_filter_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_sum_le_sum_div_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.light_cost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_card_le_offDiag [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rule1_cost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ListConcl.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.DblConcl.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_run [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_run_all [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.list_step [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dbl_step [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rpow_neg_natCast_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.const_le_K₀ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_K₀_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.c_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.Γ_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pow_fifty_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rule1_num [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rule2_sqrt_num [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.range_moment_num [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dbl_nonunit_num [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.IvConcl.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.four_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.one_le_n [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.resChar_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.pow_le_resChar [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.md_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.listConcl_empty [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.list_step' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.dbl_step' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.phase_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.interval_run [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.stop_num [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cmp_subset_of_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_run_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_pow_le_exp [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_resArith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pow_thousand_le_bigFL [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_numIntervals [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.listThr_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dblThr_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_phase_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.TestSetting.exists_groups [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.largeResidueClasses_of_tests [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.largeCharacteristics_of_tests [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_tests [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -6950,6 +7064,167 @@ def ArithmeticRigidity.AssertionB.LargeResidueClasses : Prop :=
                                                               Cb * ↑P.card ^ 3 * Real.log (2 * ↑P.card) ^ (1 / 10)
 largeCharacteristics_of_classes : LargeResidueClasses → LargeCharacteristics
 smallDifferenceSets_of_classes : LargeResidueClasses → JointTest → SmallDifferenceSets
+def ArithmeticRigidity.AssertionB.NormalizedSet : Prop :=
+∀ (Cd : ℝ),
+  ∃ A₁,
+    ∀ (A : ℝ),
+      A₁ ≤ A →
+        ∃ Cb,
+          ∀ (δ : ℝ),
+            0 < δ →
+              ∃ n₀,
+                ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+                  n₀ ≤ P.card →
+                    ∀ (hK : ConjStable K),
+                      FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                        ∀ (Λ : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                          (∀ 𝔭 ∈ Λ, Real.log (2 * ↑P.card) ^ A < ↑(resChar 𝔭.asIdeal)) →
+                            ∃ a z₀,
+                              ∃ P₀ ⊆ P,
+                                ↑(P \ P₀).card ≤ δ * ↑P.card ∧
+                                  (∀ 𝔭 ∈ Λ, ∀ (c : Fin 2), a 𝔭 c ≠ 0) ∧
+                                    (∀ x ∈ P₀, ∀ 𝔭 ∈ Λ, ∀ (c : Fin 2), NInt hK a z₀ 𝔭 c x) ∧
+                                      (∀ 𝔭 ∈ Λ,
+                                          ∀ (c : Fin 2),
+                                            ∀ x ∈ P₀,
+                                              ↑{y ∈ P₀ | SameRes hK a 𝔭 c x y}.card ≤
+                                                ↑P.card * Real.log (2 * ↑P.card) ^ (-10 ^ 8)) ∧
+                                        ↑{q ∈ P₀.offDiag | RichSeg P₀ (Real.log (2 * ↑P.card) ^ (1 / 10)) q}.card ≤
+                                            Cb * ↑P.card ^ 2 * Real.log (2 * ↑P.card) ^ (-1 / 10) ∧
+                                          ↑{q ∈ cmpBetween P₀.offDiag P₀.offDiag |
+                                                  ¬RichSeg P₀ (Real.log (2 * ↑P.card) ^ (1 / 10)) q.1 ∧
+                                                    ↑(omatch hK P₀ 0 (omotion hK 0 q)).card ≤ kStar P.card ∧
+                                                      ↑(omatch hK P₀ 1 (omotion hK 1 q)).card ≤ kStar P.card}.card ≤
+                                            Cb * ↑P.card ^ 3 * Real.log (2 * ↑P.card) ^ (1 / 10)
+def ArithmeticRigidity.AssertionB.TestIncidences : Prop :=
+∀ (Cd : ℝ) (b : ℕ),
+  2 ≤ b →
+    ∃ A₀,
+      ∀ (A : ℝ),
+        A₀ ≤ A →
+          ∃ Cb n₀,
+            ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+              n₀ ≤ P.card →
+                ∀ (hK : ConjStable K),
+                  FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                    ∀ (Λ : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                      (∀ 𝔭 ∈ Λ, Real.log (2 * ↑P.card) ^ A < ↑(resChar 𝔭.asIdeal)) →
+                        ∀ (a z₀ : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K),
+                          ∀ P₀ ⊆ P,
+                            ↑P.card ≤ 2 * ↑P₀.card →
+                              (∀ 𝔭 ∈ Λ, ∀ (c : Fin 2), a 𝔭 c ≠ 0) →
+                                (∀ x ∈ P₀, ∀ 𝔭 ∈ Λ, ∀ (c : Fin 2), NInt hK a z₀ 𝔭 c x) →
+                                  (∀ 𝔭 ∈ Λ,
+                                      ∀ (c : Fin 2),
+                                        ∀ x ∈ P₀,
+                                          ↑{y ∈ P₀ | SameRes hK a 𝔭 c x y}.card ≤
+                                            ↑P.card * Real.log (2 * ↑P.card) ^ (-10 ^ 8)) →
+                                    IncTests hK a P₀ Λ P.card b A Cb
+def ArithmeticRigidity.AssertionB.IncTests : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        Finset ↥K →
+          Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) → ℕ → ℕ → ℝ → ℝ → Prop :=
+fun {K} [NumberField ↥K] hK a P₀ Λ n b A Cb =>
+  ∀ W ⊆ P₀,
+    (∀ 𝔭 ∈ Λ,
+        ¬ListConcl hK a W {𝔭} (listThr n {𝔭}) →
+          ∀ (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2),
+            IncBound hK a P₀ W (graphZ {𝔭} c) {𝔭} (kStar n) (↑n / Real.log (2 * ↑n) ^ 1000000)
+              (listThr n {𝔭} / Real.log (2 * ↑n) ^ 1000) (Cb * ↑n ^ 3 * Real.log (2 * ↑n) ^ (-499))) ∧
+      (∀ (i : ℕ),
+          ∀ J ⊆ Λ,
+            (∀ 𝔭 ∈ J, InIv n A i (resChar 𝔭.asIdeal)) →
+              2 ≤ J.card →
+                J.card ≤ b →
+                  Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+                    (∀ I ⊂ J, ListConcl hK a W I (listThr n I)) →
+                      ¬ListConcl hK a W J (listThr n J) →
+                        ∀ (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2),
+                          IncBound hK a P₀ W (graphZ J c) J (kStar n) (↑n / ivStart n A i ^ (1 / 2))
+                            (listThr n J / Real.log (2 * ↑n) ^ 1000) (Cb * ↑n ^ 3 * Real.log (2 * ↑n) ^ (-499))) ∧
+        ∀ (i : ℕ),
+          ∀ 𝔭 ∈ Λ,
+            InIv n A i (resChar 𝔭.asIdeal) →
+              ListConcl hK a W {𝔭} (listThr n {𝔭}) →
+                ¬DblConcl hK a W 𝔭 (dblThr n 𝔭) →
+                  IncBound hK a P₀ W (bothZ 𝔭) {𝔭} (kStar n) (↑n / ivStart n A i ^ (1 / 2))
+                    (dblThr n 𝔭 / Real.log (2 * ↑n) ^ 1000) (Cb * ↑n ^ 3 * Real.log (2 * ↑n) ^ (-499))
+def ArithmeticRigidity.AssertionB.IncBound : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        Finset ↥K →
+          Finset ↥K →
+            Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) × Fin 2) →
+              Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun {K} [NumberField ↥K] hK a P₀ W Z J K₁ up mh X =>
+  ∀ (ε : Fin 2) (M : Finset (↥K × ↥K)),
+    (∀ g ∈ M, InRange hK P₀ ε K₁ up g ∧ ∀ 𝔭 ∈ J, OUnit a 𝔭 ε g.1) →
+      ∑ g ∈ M, ↑(omatch hK P₀ ε g).card * ↑(heavyMatches hK a W Z ε mh g).card ≤ X
+def ArithmeticRigidity.AssertionB.InRange : {K : IntermediateField ℚ ℂ} →
+  ConjStable K → Finset ↥K → Fin 2 → ℝ → ℝ → ↥K × ↥K → Prop :=
+fun {K} hK P₀ ε K₁ up g => ‖↑g.1‖ = 1 ∧ K₁ ≤ ↑(omatch hK P₀ ε g).card ∧ ↑(omatch hK P₀ ε g).card ≤ up
+def ArithmeticRigidity.AssertionB.heavyMatches : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        Finset ↥K →
+          Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) × Fin 2) →
+            Fin 2 → ℝ → ↥K × ↥K → Finset ↥K :=
+fun {K} [NumberField ↥K] hK a W Z ε m g =>
+  {x ∈ omatch hK W ε g |
+    m < ↑(zcls hK a W Z x).card ∧ m < ↑(zcls hK a W (zshift ε Z) (g.1 * (coordHom hK ε) x + g.2)).card}
+def ArithmeticRigidity.AssertionB.ListConcl : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        Finset ↥K → Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) → ℝ → Prop :=
+fun {K} [NumberField ↥K] hK a W J t =>
+  ∀ (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2),
+    ∀ x ∈ W, ↑(zcls hK a W (graphZ J c) x).card ≤ t
+def ArithmeticRigidity.AssertionB.DblConcl : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        Finset ↥K → IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → ℝ → Prop :=
+fun {K} [NumberField ↥K] hK a W 𝔭 t => ∀ x ∈ W, ↑(zcls hK a W (bothZ 𝔭) x).card ≤ t
+@[irreducible] def ArithmeticRigidity.AssertionB.listThr : {K : IntermediateField ℚ ℂ} →
+  ℕ → Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) → ℝ :=
+fun {K} n J => ↑n * Real.log (2 * ↑n) ^ 10000000 / min (∏ 𝔭 ∈ J, ↑(resChar 𝔭.asIdeal)) √↑n
+@[irreducible] def ArithmeticRigidity.AssertionB.dblThr : {K : IntermediateField ℚ ℂ} →
+  ℕ → IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → ℝ :=
+fun {K} n 𝔭 => ↑n / (↑(resChar 𝔭.asIdeal) * Real.log (2 * ↑n) ^ 100)
+def ArithmeticRigidity.AssertionB.zcls : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        Finset ↥K →
+          Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) × Fin 2) → ↥K → Finset ↥K :=
+fun {K} [NumberField ↥K] hK a W Z x => {y ∈ W | ∀ q ∈ Z, SameRes hK a q.1 q.2 x y}
+def ArithmeticRigidity.AssertionB.graphZ : {K : IntermediateField ℚ ℂ} →
+  Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) →
+    (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2) →
+      Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) × Fin 2) :=
+fun {K} J c => Finset.map { toFun := fun 𝔭 => (𝔭, c 𝔭), inj' := ⋯ } J
+def ArithmeticRigidity.AssertionB.bothZ : {K : IntermediateField ℚ ℂ} →
+  IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) →
+    Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) × Fin 2) :=
+fun {K} 𝔭 => {𝔭} ×ˢ Finset.univ
+def ArithmeticRigidity.AssertionB.zshift : {K : IntermediateField ℚ ℂ} →
+  Fin 2 →
+    Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) × Fin 2) →
+      Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) × Fin 2) :=
+fun {K} ε Z => Finset.map { toFun := shiftFn ε, inj' := ⋯ } Z
+def ArithmeticRigidity.AssertionB.OUnit : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+      IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K → Prop :=
+fun {K} [NumberField ↥K] a 𝔭 ε u => (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭) (u * a 𝔭 ε / a 𝔭 0) = 1
+largeResidueClasses_of_tests : NormalizedSet → TestIncidences → LargeResidueClasses
+largeCharacteristics_of_tests : NormalizedSet → TestIncidences → LargeCharacteristics
+smallDifferenceSets_of_tests : NormalizedSet → TestIncidences → JointTest → SmallDifferenceSets
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
