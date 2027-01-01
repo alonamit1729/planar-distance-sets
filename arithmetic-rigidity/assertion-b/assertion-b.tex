@@ -192,7 +192,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Fifty-six passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Fifty-seven passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -208,7 +208,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~56). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~57). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -225,8 +225,10 @@ of Section~2.1 and the bound (2.1), (11.3) also for points of a number field wit
 children and parts (items 51 and~52); the comparison of masses (11.2) of Section~11.2 is proved
 from the bound (2.1) (item~53), the choice of depths (11.4) of Section~11.3 from (11.2)
 (item~54), the restrictions of Section~11.4 with the count of the comparisons at unpopular
-sums for a pair of rectangles from (5.4) and (5.5) (item~55), and Proposition~11.1, the
-extraction of additive label sets, at $S=L$ from these and the rectangle bound (item~56). The
+sums for a pair of rectangles from (5.4) and (5.5) (item~55), Proposition~11.1, the
+extraction of additive label sets, at $S=L$ from these and the rectangle bound (item~56), and
+the family $M$ with (11.7) and the comparability at first residues of Section~11.5 from (11.1)
+and the rectangle bound (item~57). The
 estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
@@ -245,7 +247,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 56
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 57
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1023,10 +1025,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Fifty-six passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Fifty-seven passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~56 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~57 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1102,6 +1104,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 54 & 11.3 & The choice of depths (11.4) and the joint depth: medians and the last depth; the alphabet bound; the step of setting~1; the joint median; the partial bijection of depth labels at every comparison; the projections & \lfile{DepthChoice.lean} \lfile{DepthLabels.lean}\\
 55 & 11.4 & The restrictions of Section~11.4 and their cost; estimate (11.5) and the number of label pairs; labels as elements of the quotients at the depths, and the label sum read off the swapped motion; the comparisons at unpopular sums for one motion and for one pair of rectangles & \lfile{LabelSums.lean} \lfile{RestrictedMatches.lean} \lfile{UnpopularSums.lean}\\
 56 & 11.1, 11.4 & Proposition~11.1, the extraction of additive label sets, at $S=L$: on one rectangle, the deletion of the points with unpopular sums, the popular partners and triples, the bounds for $|X-X|$, $|Y-Y|$, $|X+Y|$ and $|X-Y|$ and the masses; over all rectangles, the area of the unpopular segments from the rectangle bound, and the single-coordinate projections & \lfile{PopularLabels.lean} \lfile{LabelExtraction.lean}\\
+57 & 11.5 & The second part of Section~11.5 at $S=L$: motions act on labels by diagonal units; the triangle estimate through a common part and the fiber bound; the comparability of the label sets from a restricted first match; the reference motion and (11.7) for one pair of rectangles; reversal, the costs of both restrictions and the pigeonhole of a pair over all rectangles & \lfile{ReferenceMotion.lean} \lfile{ReferencePair.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -6210,7 +6213,101 @@ of the retained labels are stated as populations within the factor $T^4$ of the 
 $v\ge e^{-20|J|H}n$, with the number of labels within $T^4$ of $|A|/v$; this gives the masses of
 the manuscript and $\log r_\rho=O_b(H)$. The rectangles of area below $L^{-C-3}n^2$, of total
 area at most $L^{-3}n^2$, are omitted as in Section~11.2. The family $M$ and (11.7) of
-Section~11.5 come in the next part of this piece.
+Section~11.5 are item~57.
+\item \begin{sloppypar}\emph{Section 11.5: the reference motion, (11.7) and comparability.}
+This item is the third and last part of the seventh of the pieces of the joint test (12.1). It
+proves, in the 2 files that Table~\ref{tab:passages} lists, the second part of Section~11.5 at
+$S=L$, in setting~1 with both coordinates at every place of $J$, from the conclusions (11.1) of
+item~56, the restrictions of item~55, the estimates (5.1) and (5.2) of item~50 and the
+rectangle bound (item~53). The manuscript: ``Second, after any further removal of $o(1)$ of
+each retained side, one can choose two rectangles $\rho,\rho'$, a family $M$ of at least
+$n^3LS^{-O_C(1)}$ comparisons between these rectangles after the removals, and a reference
+in-order motion $g_0$ from this rectangle pair. For the in-order motion $g$ of every comparison
+in $M$ we have the middle range and, with $X=X_\rho$, $|X-G_{g_0}^{-1}G_gX|\le S^{O_C(1)}|X|$
+(11.7). Moreover for any sublist of coordinates the sizes of the projections of $X_\rho$ and
+$X_{\rho'}$ at first residues are comparable within $S^{O_C(1)}$. [\dots] Pigeonhole a
+rectangle pair with $\ge n^3LS^{-O_C(1)}$ surviving comparisons. [\dots] Use the triangle
+estimate in (5.1) between the two affine images through their intersection, and apply
+$G_{g_0}^{-1}$ after removing the translations. This proves (11.7).''\end{sloppypar}
+
+\emph{What is proved}, with the notation of items 53 to~56 and $T=L^D$ with $D\ge8(C+1)$; the
+labels of both rectangles of a comparison are read at the depths $h$ of the source rectangle.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{Motions act on labels} (\texttt{dmul}, \texttt{labQ\_motion},
+\texttt{jlab\_motion}, \texttt{coarsen}): a comparison between two normalized rectangles maps
+the label $w$ of a source point to the label $G_gw+\tau_g$ of its image, where $G_g$ multiplies
+the coordinate $k$ by the unit $\mu_g(k)$ (\texttt{motSlope}), an automorphism of the label
+group; labels at the depths $h$ map onto the labels at any smaller depths.
+\item \begin{sloppypar}\emph{The triangle estimate through a common part}
+(\texttt{card\_sub\_images\_mul\_le}, \texttt{card\_sub\_image\_le\_of\_comp}): if $U$ lies
+in $GX+t$ and in $G_0X+t_0$, then $|GX-G_0X|\,|U|\le|X-X|^2$, and $|X-sX|\le|GX-G_0X|$ when
+$G_0s=G$.\end{sloppypar}
+\item \begin{sloppypar}\emph{Comparability} (\texttt{card\_mul\_card\_image\_le\_of\_subset},
+\texttt{card\_image\_jlab\_le\_of\_rst}): for $Z\subseteq X$ and a projection $\pi$,
+$|Z|\,|\pi X|\le|\pi Z|\,|X-X|$ (the fiber bound). So if the first match of a comparison is
+restricted, the restricted matches occupy at least $n/(T^8v)$ source labels, and at any depths
+below $h$ the label set of the source side is at most $81T^{1344}$ times that of the target
+side.\end{sloppypar}
+\item \emph{One pair of rectangles} (\texttt{exists\_refMotion}): among comparisons whose first
+match is restricted, the target labels $U_g$ of the restricted matches number at least
+$n/(T^8v)$ and lie among the at most $nT^5/v$ labels of population at least $v/T^5$. A
+comparison $q_0$ and at least the fraction $1/(2T^{25})$ of the comparisons, the family $M$,
+satisfy $|X-sX|\le13122\,T^{2689}|X|$ with $s=G_{g_0}^{-1}G_g$, the diagonal unit
+$\mu_g/\mu_{g_0}$.
+\item \begin{sloppypar}\emph{Reversal and the costs} (\texttt{card\_matchSet\_rev},
+\texttt{rev\_mem\_midCmp}, \texttt{card\_cmp\_unrestricted\_jlab\_le}): the reversed comparison
+has the inverse motion and as many matches, so the comparisons in the middle range of both
+orders are closed under reversal, and the inverse restriction of a comparison is the restriction
+of its reversal. The comparisons between two rectangles whose first match is not restricted
+number at most the cost of item~55.\end{sloppypar}
+\item \emph{All rectangles} (\texttt{refPair}), for $n$ large: for any subsets $A_1\subseteq A$,
+$B_1\subseteq B$ of the sides of (11.1) with total area at least $L^{-1/250}n^2$, there are
+rectangles $\rho$, $\rho'$, a comparison $q_0$ between their sides of (11.1) and a family $M$ of
+at least $n^3L^{-2C-25D}$ comparisons between the subsets, all in the middle range of both
+orders, with (11.7) as above and, at any depths below those of both rectangles, the label sets
+of $A_\rho$ and $A_{\rho'}$ comparable within the factor $81T^{1344}$. The comparisons that fail
+the restriction or the inverse restriction number at most
+$2|R|^2\cdot16cn^3(L^{-D/4}+T^4e^{20mH}/K_0)$, so the rectangle bound leaves at least $2n^3$
+that pass both, and the pair of rectangles with the most of them has at least $2n^3/|R|^2$.
+{\small
+\begin{verbatim}
+theorem refPair (Cd C D : R) (hC : 1 <= C)
+    (hD : 8 * (C + 1) <= D) (m : N) :
+  exists n0, forall K P, n0 <= #P -> ...
+    -- rectangles R as in item 56, with the
+    -- conclusions AddExtraction of (11.1) at
+    -- depths h r, medians v r, sides A r, B r,
+    -- and subsets A1 r, B1 r of total area
+    -- at least L ^ (-1/250) * #P ^ 2
+    exists r in R, exists r' in R,
+      exists q0 in cmpBetween (A r x B r) (A r' x B r'),
+      exists M subset
+        cmpBetween (A1 r x B1 r) (A1 r' x B1 r'),
+      #P ^ 3 <= L ^ (2 * C + 25 * D) * #M /\
+      (forall q in M, MidRange P K0 (motK q) /\
+        MidRange P K0 (motK (q.1, q.2.swap))) /\
+      (forall q in M, #(X - X.image (dmul .. s q))
+        <= 13122 * T ^ 2689 * #X) /\
+      forall d, (forall k, d k <= h r k /\ d k <= h r' k)
+        -> #((A r).image (jlab (a r) (z r) d))
+             <= 81 * T ^ 1344 * #((A r').image ..)
+           /\ the same with r and r' exchanged
+-- with L = log (2 * #P), T = L ^ D, K0 = exp (L ^ (3/20)),
+-- X the labels of A r at the depths h r and s q the
+-- unit mu q / mu q0; and likewise exists_refMotion,
+--   card_image_jlab_le_of_rst
+\end{verbatim}
+}
+\end{itemize}
+Three things differ from the manuscript, none of them a gap. The bounds are explicit powers of
+$T$, and $M$ has at least $n^3L^{-2C-25D}$ elements in place of $n^3LS^{-O_C(1)}$. The further
+removals are any subsets of the sides of (11.1) whose total area is at least $L^{-1/250}n^2$,
+which a removal of $o(1)$ of each side leaves of the total area $L^{-1/500}n^2$ of the joint
+test. And comparability is stated for the label sets at any depths below those of both
+rectangles: at depth 1 on a sublist of coordinates and 0 elsewhere these are the projections to
+first residues, since the normalized coordinates are integral. As in the manuscript, the
+restriction of $q_0$ at the source depths gives one direction and its inverse restriction at the
+target depths the other.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -6236,8 +6333,9 @@ prove Sections 12.2 and~12.3, the last 2 parts of the proof of the joint test, a
 combinatorics of Sections 11.4 and~11.5, as abstract statements, items 51 to~53 the
 estimates (2.9), (11.3) and (11.2) that the joint test uses, (11.3) also for points of a number
 field, item~54 the choice of depths (11.4) of Section~11.3, item~55 the restrictions of
-Section~11.4 and the count of the comparisons at unpopular sums, and item~56 Proposition~11.1
-at $S=L$. What is left of
+Section~11.4 and the count of the comparisons at unpopular sums, item~56 Proposition~11.1
+at $S=L$, and item~57 the family $M$ with (11.7) and the comparability at first residues of
+Section~11.5. What is left of
 the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
 (12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
 Pham, Rudnev and Stevens and of Tao.
@@ -6308,7 +6406,7 @@ Proposition~22.1 followed. What is left of the proof of Assertion~B is on either
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
 test (12.1) and the 2 elimination estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~56), and
+Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~57), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -6316,7 +6414,7 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 56 passages of
+assistant. So far a proof assistant has checked the 57 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
@@ -6324,8 +6422,9 @@ Section~21.2 from both), Sections 15 to~18
 Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)), the counts
 of the 3 tests of Section~15.2, Lemma~14.1 (all of Section~14, with the
 theorem of Tao as a hypothesis), Sections 12.2 and~12.3 and the additive combinatorics of
-Sections 11.4 and~11.5 as abstract statements, Proposition~11.1 at $S=L$, and the
-estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.1), (11.2), (11.3), (11.4), (11.5), (13.1), (14.3), (14.4), (14.5), (15.2),
+Sections 11.4 and~11.5 as abstract statements, Proposition~11.1 and the second part of
+Section~11.5 at $S=L$, and the
+estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.1), (11.2), (11.3), (11.4), (11.5), (11.7), (13.1), (14.3), (14.4), (14.5), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

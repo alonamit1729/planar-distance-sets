@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,524 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,528 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -163,7 +163,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `DepthChoice.lean` and `DepthLabels.lean` the choice of depths (11.4) and the joint depth of Section 11.3,
   and `LabelSums.lean`, `RestrictedMatches.lean` and `UnpopularSums.lean` the restrictions of Section 11.4 with
   the count of the comparisons at unpopular sums for a pair of rectangles, and `PopularLabels.lean` and
-  `LabelExtraction.lean` Proposition 11.1, the extraction of additive label sets (11.1), at `S = L`.
+  `LabelExtraction.lean` Proposition 11.1, the extraction of additive label sets (11.1), at `S = L`, and
+  `ReferenceMotion.lean` and `ReferencePair.lean` the second part of Section 11.5 (the family `M`, (11.7) and
+  the comparability at first residues), at `S = L`.
   So what is missing
   of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
   Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
@@ -1180,6 +1182,16 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     rectangles of area `2L^(−3/200)n²`, every rectangle of area at least `L^(−C−3)n²` has depths, a median
     `v ≥ e^(−20|J|H)n` and the conclusions of (11.1) at `δ = 24L^(−1/200)`, with projections of size at least
     `e^(3H)`).
+  - `ReferenceMotion.lean`, `ReferencePair.lean`: **the second part of Section 11.5** at `S = L`, from (11.1),
+    the restrictions, (5.1)–(5.2) and the rectangle bound. `dmul`, `labQ_motion`, `jlab_motion`, `coarsen` (a
+    motion maps labels by `w ↦ G_g w + τ_g`, `G_g` the diagonal multiplication by units), `card_sub_images_mul_le`
+    (**the triangle estimate through a common part**), `card_mul_card_image_le_of_subset` (the fiber bound),
+    `card_image_jlab_le_of_rst` (**comparability** at any smaller depths from a restricted first match),
+    `exists_refMotion` (**one pair of rectangles**: `q₀` and the family `M`, at least `1/(2T²⁵)` of the
+    comparisons, with **(11.7)** `|X − sX| ≤ 13122T²⁶⁸⁹|X|`), `card_matchSet_rev`, `rev_mem_midCmp` (reversal),
+    `card_cmp_unrestricted_jlab_le` (the cost of a restriction), `refPair` (**all rectangles**: for subsets of
+    total area at least `L^(−1/250)n²`, two rectangles, `q₀` and at least `n³L^(−2C−25D)` comparisons in the
+    middle range with (11.7), and the label sets of the two first sides comparable within `81T¹³⁴⁴`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
