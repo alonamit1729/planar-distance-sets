@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,528 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,534 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -165,7 +165,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   the count of the comparisons at unpopular sums for a pair of rectangles, and `PopularLabels.lean` and
   `LabelExtraction.lean` Proposition 11.1, the extraction of additive label sets (11.1), at `S = L`, and
   `ReferenceMotion.lean` and `ReferencePair.lean` the second part of Section 11.5 (the family `M`, (11.7) and
-  the comparability at first residues), at `S = L`.
+  the comparability at first residues), at `S = L`, and `CosetProgressions.lean`, `LongDirections.lean` and
+  `DigitMaps.lean` the first part of Section 12 itself (estimate (5.3) in every abelian group, the long
+  directions, (12.2) and the spaces `V_i` of Sections 12.1 and 12.2).
   So what is missing
   of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
   Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
@@ -1192,6 +1194,18 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `card_cmp_unrestricted_jlab_le` (the cost of a restriction), `refPair` (**all rectangles**: for subsets of
     total area at least `L^(−1/250)n²`, two rectangles, `q₀` and at least `n³L^(−2C−25D)` comparisons in the
     middle range with (11.7), and the label sets of the two first sides comparable within `81T¹³⁴⁴`).
+  - `CosetProgressions.lean`, `LongDirections.lean`, `DigitMaps.lean`: **Sections 12.1 and 12.2, first
+    part**. `SandersAb`, `SandersGroups` (Theorem 1.1 of Sanders in every abelian group, with a finite
+    subgroup `H`; the one hypothesis on Sanders), `sanders_of_sandersGroups` (it gives `Sanders`, the form in
+    `ℂ` used since `DoublingProgression.lean`), `exists_cosetProg_of_doubling` (**(5.3) in a group**),
+    `card_image_le_of_short` (a coordinate without long directions has at most `|A|(4M_ℓ + 1)^r` values),
+    `cov_add`, `cov_neg`, `cov_sub`, `card_image_le_of_cov` (the projected sum bound of Section 11.5),
+    `card_parents_mul_children_le_of_cov` (**(12.2)**: parents times children at parent zero at most
+    `|F|K^(m+n)|π₊X|`), `Vanish`, `qdigit`, `parentDepth`, `parentDepth_lt`, `exists_not_vanish` (**digits and
+    parent depths**), `dirSpace`, `exists_dirSpace_fst_ne_zero`, `exists_dirSpace_snd_ne_zero` (**the spaces
+    `V_i`**, both projections nonzero), `exists_attained`, `card_children_ge`, `card_children_twist_ge` (**the
+    product is attained at zero parents**, by the Chinese remainder theorem: at least `∏|V_i|` children of
+    `Z₀`, and `∏|V_i + s_iV_i|` of `Z₀ + sZ₀`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
