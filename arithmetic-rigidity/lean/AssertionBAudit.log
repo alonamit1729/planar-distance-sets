@@ -1589,6 +1589,62 @@ PASS ArithmeticRigidity.AssertionB.testIncidences_of_mpprs [propext, Classical.c
 PASS ArithmeticRigidity.AssertionB.largeResidueClasses_of_mpprs [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.largeCharacteristics_of_mpprs [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_mpprs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.CorrBounds.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.AffCorrAt.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.finite_residueField_of_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_labArr_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_filter_labArr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_labArr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corr_labArr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zshift_graphZ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labs_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labs_injOn [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_le_of_labs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pairsAt_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corr_labArr_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rangeHits_le_pairsAt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pairsAt_le_left [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pairsAt_le_right [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.projLines_eq_lines [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_projLines_le_of_classes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.graphZ_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zcls_anti [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ListConcl.mono_list [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.charProd_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.charProd_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.charProd_sdiff_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_charProd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.charProd_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.charProd_lt_sqrt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.listThr_of_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.div_le_listThr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_minimal_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_biUnion_le_of_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sums_le_of_card [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corr_div [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corr_scArr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.map_univ_subtype [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_ringChar_sdiff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_prod_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.charProd_le_of_range [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.corrBounds_scArr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pairsAt_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rmaps_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_projLines_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.theta_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_theta [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sums_proj_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sums_le_of_parts [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_le_of_thr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lineSums_test2 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.test2_numbers [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mapCounts2_of_affine [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mapCounts23_of_affine [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mapCounts_of_affine [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.testIncidences_of_affine [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.largeResidueClasses_of_affine [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.largeCharacteristics_of_affine [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_affine [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -7758,6 +7814,205 @@ largeResidueClasses_of_mpprs : NormalizedSet → StevensDeZeeuw → MurphyEtAl �
 largeCharacteristics_of_mpprs : NormalizedSet → StevensDeZeeuw → MurphyEtAl → MapCounts2 → LargeCharacteristics
 smallDifferenceSets_of_mpprs : NormalizedSet →
   StevensDeZeeuw → MurphyEtAl → MapCounts2 → JointTest → SmallDifferenceSets
+def ArithmeticRigidity.AssertionB.AffineCorrelations : Prop :=
+∀ (m : ℕ) (δ : ℝ), 0 < δ → ∃ κ, 0 < κ ∧ ∃ P₀, AffCorrAt m δ κ P₀
+def ArithmeticRigidity.AssertionB.AffCorrAt : ℕ → ℝ → ℝ → ℝ → Prop :=
+fun m δ κ P₀ =>
+  ∀ (P : ℝ),
+    P₀ ≤ P →
+      ∀ (ι : Type) [inst : Fintype ι] [inst_1 : DecidableEq ι],
+        Fintype.card ι = m →
+          ∀ (F : ι → Type) [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → Fintype (F i)]
+            [inst_4 : (i : ι) → DecidableEq (F i)],
+            (∀ (i : ι), P ≤ ↑(ringChar (F i)) ∧ ↑(ringChar (F i)) ≤ P ^ (11 / 10)) →
+              (Function.Injective fun i => ringChar (F i)) →
+                ∀ (r : ℝ),
+                  P ^ (4 / 5) ≤ r →
+                    r ≤ P ^ (2 * ↑m) →
+                      ∀ (a b : ((i : ι) → F i) → ℝ),
+                        CorrBounds a r P (P ^ κ) →
+                          CorrBounds b r P (P ^ κ) →
+                            ∀ (η : ℝ),
+                              P ^ (-κ) ≤ η →
+                                η ≤ 1 →
+                                  ∀ (S : Finset ((i : ι) → F i × F i)),
+                                    (∀ g ∈ S, CorrMap a b m η r g) → ↑S.card < r * P ^ δ
+def ArithmeticRigidity.AssertionB.CorrBounds.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {F : ι → Type u_2} →
+        [(i : ι) → Field (F i)] →
+          [(i : ι) → Fintype (F i)] → [(i : ι) → DecidableEq (F i)] → (((i : ι) → F i) → ℝ) → ℝ → ℝ → ℝ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {F} [(i : ι) → Field (F i)] [(i : ι) → Fintype (F i)] [(i : ι) → DecidableEq (F i)]
+    a r P X =>
+  (∀ (x : (i : ι) → F i), 0 ≤ a x) ∧
+    ∑ x, a x ≤ r * X ∧
+      (∀ (x : (i : ι) → F i), a x ≤ X) ∧
+        (∀ (i : ι) (t : F i), ∑ x with x i = t, a x ≤ r * X / P) ∧
+          ∀ (i : ι) (v : (i : ι) → F i), ∑ x with ∀ (j : ι), j ≠ i → x j = v j, a x ≤ ↑(ringChar (F i)) * X
+def ArithmeticRigidity.AssertionB.CorrMap.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {F : ι → Type u_2} →
+        [(i : ι) → Field (F i)] →
+          [(i : ι) → Fintype (F i)] →
+            [(i : ι) → DecidableEq (F i)] →
+              (((i : ι) → F i) → ℝ) → (((i : ι) → F i) → ℝ) → ℕ → ℝ → ℝ → ((i : ι) → F i × F i) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {F} [(i : ι) → Field (F i)] [(i : ι) → Fintype (F i)] [(i : ι) → DecidableEq (F i)]
+    a b m η r g =>
+  (∀ (i : ι), (g i).1 ≠ 0) ∧
+    η * r ≤ corr Finset.univ g a b ∧
+      ∀ J ⊂ Finset.univ, corr J g a b ≤ (100⁻¹ ^ m * ∏ i ∈ Finset.univ \ J, ↑(ringChar (F i))) * corr Finset.univ g a b
+def ArithmeticRigidity.AssertionB.corr.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {F : ι → Type u_2} →
+        [(i : ι) → Field (F i)] →
+          [(i : ι) → Fintype (F i)] →
+            [(i : ι) → DecidableEq (F i)] →
+              Finset ι → ((i : ι) → F i × F i) → (((i : ι) → F i) → ℝ) → (((i : ι) → F i) → ℝ) → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {F} [(i : ι) → Field (F i)] [(i : ι) → Fintype (F i)] [(i : ι) → DecidableEq (F i)]
+    J g a b =>
+  ∑ x, ∑ y, if ∀ i ∈ J, (g i).1 * x i + (g i).2 = y i then a x * b y else 0
+def ArithmeticRigidity.AssertionB.labs : {K : IntermediateField ℚ ℂ} →
+  [inst : NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+          (I : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))) →
+            (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2) →
+              Finset ↥K → (𝔭 : ↥I) → resFld ↑𝔭 :=
+fun {K} [NumberField ↥K] hK a z₀ I e C 𝔭 => clsLab hK a z₀ (↑𝔭) (e ↑𝔭) C
+def ArithmeticRigidity.AssertionB.labArr : {K : IntermediateField ℚ ℂ} →
+  [inst : NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+          (I : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))) →
+            (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2) →
+              Finset (Finset ↥K) → ((𝔭 : ↥I) → resFld ↑𝔭) → ℝ :=
+fun {K} [NumberField ↥K] hK a z₀ I e 𝒞 w => ↑{C ∈ 𝒞 | labs hK a z₀ I e C = w}.card
+def ArithmeticRigidity.AssertionB.rmaps : {K : IntermediateField ℚ ℂ} →
+  [inst : NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+          (I : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))) →
+            (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2) →
+              Fin 2 → ↥K × ↥K → (𝔭 : ↥I) → resFld ↑𝔭 × resFld ↑𝔭 :=
+fun {K} [NumberField ↥K] hK a z₀ I e ε g 𝔭 => rmap hK a z₀ (↑𝔭) (e ↑𝔭) ε g
+def ArithmeticRigidity.AssertionB.pairsAt : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+          Finset ↥K →
+            Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) →
+              Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) →
+                (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2) →
+                  Fin 2 → ℝ → ℕ → ℝ → ℝ → ↥K × ↥K → Finset (Finset ↥K × Finset ↥K) :=
+fun {K} [NumberField ↥K] hK a z₀ W J I c ε mh n r₁ r₂ g =>
+  {m ∈ massRange hK a W (graphZ J c) mh n r₁ ×ˢ massRange hK a W (zshift ε (graphZ J c)) mh n r₂ |
+    ∀ 𝔭 ∈ I,
+      (rmap hK a z₀ 𝔭 (c 𝔭) ε g).1 * clsLab hK a z₀ 𝔭 (c 𝔭) m.1 + (rmap hK a z₀ 𝔭 (c 𝔭) ε g).2 =
+        clsLab hK a z₀ 𝔭 (c 𝔭 + ε) m.2}
+def ArithmeticRigidity.AssertionB.charProd : {K : IntermediateField ℚ ℂ} →
+  Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) → ℝ :=
+fun {K} I => ∏ 𝔭 ∈ I, ↑(resChar 𝔭.asIdeal)
+def ArithmeticRigidity.AssertionB.scArr : {K : IntermediateField ℚ ℂ} →
+  [inst : NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+          (I : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))) →
+            (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2) →
+              Finset (Finset ↥K) → ℝ → ((𝔭 : ↥I) → resFld ↑𝔭) → ℝ :=
+fun {K} [NumberField ↥K] hK a z₀ I e 𝒞 s w => labArr hK a z₀ I e 𝒞 w / s
+@card_rmaps_lt : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {a z₀ : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K} {W : Finset ↥K}
+  {J I : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))},
+  I ⊆ J →
+    ∀ {δ κ Pst : ℝ},
+      AffCorrAt I.card δ κ Pst →
+        ∀ {R : ℝ},
+          Pst ≤ R →
+            (∀ 𝔭 ∈ J, R ≤ ↑(resChar 𝔭.asIdeal) ∧ ↑(resChar 𝔭.asIdeal) ≤ R ^ (11 / 10)) →
+              Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+                ∀ (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2) (ε : Fin 2) (mh : ℝ)
+                  (n : ℕ) (r₁ r₂ : ℝ),
+                  (∀ 𝔭 ∈ J, ∀ (c : Fin 2), a 𝔭 c ≠ 0) →
+                    ∀ {r η : ℝ},
+                      0 < charProd (J \ I) →
+                        R ^ (4 / 5) ≤ r / charProd (J \ I) →
+                          r / charProd (J \ I) ≤ R ^ (2 * ↑I.card) →
+                            CorrBounds (scArr hK a z₀ I c (massRange hK a W (graphZ J c) mh n r₁) (charProd (J \ I)))
+                                (r / charProd (J \ I)) R (R ^ κ) →
+                              CorrBounds
+                                  (scArr hK a z₀ I (fun 𝔭 => c 𝔭 + ε) (massRange hK a W (zshift ε (graphZ J c)) mh n r₂)
+                                    (charProd (J \ I)))
+                                  (r / charProd (J \ I)) R (R ^ κ) →
+                                R ^ (-κ) ≤ η →
+                                  η ≤ 1 →
+                                    ∀ {G : Finset (↥K × ↥K)},
+                                      (∀ g ∈ G, ‖↑g.1‖ = 1) →
+                                        (∀ g ∈ G, ∀ 𝔭 ∈ J, OUnit a 𝔭 ε g.1) →
+                                          (∀ g ∈ G,
+                                              η * r * charProd (J \ I) ≤
+                                                ↑(pairsAt hK a z₀ W J I c ε mh n r₁ r₂ g).card) →
+                                            (∀ g ∈ G,
+                                                ∀ J'' ⊂ I,
+                                                  ↑(pairsAt hK a z₀ W J J'' c ε mh n r₁ r₂ g).card ≤
+                                                    100⁻¹ ^ I.card * charProd (I \ J'') *
+                                                      ↑(pairsAt hK a z₀ W J I c ε mh n r₁ r₂ g).card) →
+                                              ↑(Finset.image (rmaps hK a z₀ I c ε) G).card <
+                                                r / charProd (J \ I) * R ^ δ
+@lineSums_test2 : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {a z₀ : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K} {P₀ W : Finset ↥K},
+  W ⊆ P₀ →
+    ∀ {n : ℕ},
+      0 < n →
+        W.card ≤ n →
+          ∀ {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))},
+            2 ≤ J.card →
+              ∀ {R : ℝ},
+                1 ≤ R →
+                  (∀ 𝔭 ∈ J, R ≤ ↑(resChar 𝔭.asIdeal) ∧ ↑(resChar 𝔭.asIdeal) ≤ R ^ (11 / 10)) →
+                    Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+                      (∀ 𝔭 ∈ J, ∀ (c : Fin 2), a 𝔭 c ≠ 0) →
+                        (∀ x ∈ P₀, ∀ 𝔭 ∈ J, ∀ (c : Fin 2), NInt hK a z₀ 𝔭 c x) →
+                          (∀ I ⊂ J, ListConcl hK a W I (listThr n I)) →
+                            ¬ListConcl hK a W J (listThr n J) →
+                              ∀ (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2)
+                                {δ κ Pst : ℝ},
+                                (∀ (m : ℕ), 1 ≤ m → m ≤ J.card → AffCorrAt m δ κ Pst) →
+                                  Pst ≤ R →
+                                    1 ≤ Real.log (2 * ↑n) →
+                                      2 * Real.log (2 * ↑n) ^ 1000 ≤ R ^ κ →
+                                        Real.log (2 * ↑n) ^ 10000000 ≤ R ^ κ →
+                                          R ^ (-κ) ≤ (Real.log (2 * ↑n) ^ (-4000)) ^ 2 * (100⁻¹ ^ J.card) ^ J.card →
+                                            R ^ (4 / 5) * Real.log (2 * ↑n) ^ 10000000 ≤
+                                                (Real.log (2 * ↑n) ^ (-4000)) ^ 2 * (100⁻¹ ^ J.card) ^ J.card * R →
+                                              2 * Real.log (2 * ↑n) ^ 1000 ≤ Real.log (2 * ↑n) ^ 10000000 →
+                                                4 * Real.log (2 * ↑n) ^ 1000 ≤
+                                                    (Real.log (2 * ↑n) ^ (-4000)) ^ 2 * (100⁻¹ ^ J.card) ^ J.card *
+                                                      Real.log (2 * ↑n) ^ 10000000 →
+                                                  ∀ {K₁ up X₁ X₂ : ℝ},
+                                                    0 < K₁ →
+                                                      2 ^ J.card * (2 * Real.log (2 * ↑n) ^ 1000 * R ^ δ) ≤ X₁ →
+                                                        2 ^ J.card *
+                                                              (2 * Real.log (2 * ↑n) ^ 1000 * R ^ δ *
+                                                                (2 * √(Real.log (2 * ↑n) ^ 10000000) / √R)) ≤
+                                                            X₂ →
+                                                          LineSums hK a P₀ W (graphZ J c) J n K₁ up
+                                                            (listThr n J / Real.log (2 * ↑n) ^ 1000) X₁ X₂
+mapCounts2_of_affine : AffineCorrelations → MapCounts2
+mapCounts23_of_affine : MurphyEtAl → AffineCorrelations → MapCounts23
+mapCounts_of_affine : StevensDeZeeuw → MurphyEtAl → AffineCorrelations → MapCounts
+testIncidences_of_affine : StevensDeZeeuw → MurphyEtAl → AffineCorrelations → TestIncidences
+largeResidueClasses_of_affine : NormalizedSet → StevensDeZeeuw → MurphyEtAl → AffineCorrelations → LargeResidueClasses
+largeCharacteristics_of_affine : NormalizedSet → StevensDeZeeuw → MurphyEtAl → AffineCorrelations → LargeCharacteristics
+smallDifferenceSets_of_affine : NormalizedSet →
+  StevensDeZeeuw → MurphyEtAl → AffineCorrelations → JointTest → SmallDifferenceSets
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

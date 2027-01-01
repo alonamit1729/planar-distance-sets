@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,454 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,460 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -145,10 +145,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `ResidueFields.lean`, `GridIncidences.lean` and `TestOneCount.lean` prove the count of test 1 in it from
   Theorem 4 of Stevens and de Zeeuw, stated as a hypothesis (`StevensDeZeeuw`), and
   `IsoscelesTriangles.lean` and `TestThreeCount.lean` the count of test 3 from the last assertion of
-  Theorem 4 of Murphy, Petridis, Pham, Rudnev and Stevens, stated as a hypothesis (`MurphyEtAl`). So what
-  is missing of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw and of Murphy, Petridis,
-  Pham, Rudnev and Stevens, `NormalizedSet`, the count of test 2 of Section 15.2 (`MapCounts2`), the joint
-  test (12.1) (Sections 9 to 14 and that count), the 2 elimination estimates, and Sections 23 to 25. Report:
+  Theorem 4 of Murphy, Petridis, Pham, Rudnev and Stevens, stated as a hypothesis (`MurphyEtAl`), and
+  `AffineCorrelations.lean`, `LabelArrays.lean` and `TestTwoCount.lean` the count of test 2 from Lemma 14.1
+  of the manuscript, stated as a hypothesis (`AffineCorrelations`). So what is missing of Assertion B is the
+  theorems of Sanders, of Stevens and de Zeeuw and of Murphy, Petridis, Pham, Rudnev and Stevens,
+  `NormalizedSet`, Lemma 14.1 (`AffineCorrelations`), the joint test (12.1) (Sections 9 to 14), the 2
+  elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -1013,11 +1015,34 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     slopes multiply to `uū = 1`), `sameRes_both_iff`, `projLines_eq_filter2`,
     `card_filter_clsLab_mul_le` (a single coordinate repeats at most `r₁L^−(10⁸)` times),
     `four_mul_lt_rpow`, `mapCount_test3` (**at most `32(C + 1)r^(4/3)L^16000` sets of lines**, for
-    `A ≥ 3301` and `log 2n ≥ 64`), `MapTests2`, `MapCounts2` (the count of test 2; a statement),
+    `A ≥ 3301` and `log 2n ≥ 64`), `MapTests2`, `MapCounts2` (the count of test 2; a statement, proved
+    from Lemma 14.1 in `TestTwoCount.lean`),
     `mapCounts23_of_mpprs` (**`MapCounts23` from `MurphyEtAl` and `MapCounts2`**, constant
     `max(C₁, 32(C + 1))`), `mapCounts_of_mpprs`, `testIncidences_of_mpprs`,
     `largeResidueClasses_of_mpprs`, `largeCharacteristics_of_mpprs` and `smallDifferenceSets_of_mpprs`
     (**Proposition 18.1** from `NormalizedSet`, `StevensDeZeeuw`, `MurphyEtAl`, `MapCounts2` and (12.1)).
+  - `AffineCorrelations.lean`, `LabelArrays.lean`, `TestTwoCount.lean`: Section 15.2, **the count of test 2**
+    from Lemma 14.1. `corr` (the correlation `M_J(g) = ⟨g_J a_J, b_J⟩` of 2 arrays on a product of finite
+    fields under a family of affine maps), `CorrBounds` (the bounds (14.1) with the loss `X`), `CorrMap` (the
+    maps of (14.2)), `AffCorrAt`, `AffineCorrelations` (**Lemma 14.1** in uniform form: for every `m` and
+    `δ > 0` there are `κ > 0` and `P₀` such that for `P ≥ P₀` fewer than `rP^δ` maps satisfy (14.2) when the
+    bounds (14.1) hold with the loss `P^κ` and `P^−κ ≤ η ≤ 1`; a hypothesis), `CorrBounds.mono`,
+    `AffCorrAt.mono`; `finite_resFld` (the residue fields are finite), `labs`, `labArr`, `rmaps` (labels,
+    arrays of classes and reduced maps at the places of a sublist `I`), `corr_labArr`, `pairsAt`,
+    `corr_labArr_eq` (**the correlation `M_I` counts the pairs of classes whose labels the reduced maps
+    match**), `rangeHits_le_pairsAt` (the count of (15.5) is at most `M_J`), `projLines_eq_lines`,
+    `card_projLines_le_of_classes`, `charProd` (`q_I`), `charProd_lt_sqrt`, `listThr_of_lt`,
+    `card_mul_prod_le` (**(15.7)**), `charProd_le_of_range` (the minimum mass per label), `scArr`,
+    `corrBounds_scArr` (**the bounds (14.1) for the arrays divided by `q_(J∖I)`**), `card_pairsAt_mul_le`,
+    `exists_minimal_subset`, `sums_le_of_card`; `card_rmaps_lt` (**Lemma 14.1 on one projection**),
+    `card_image_projLines_le`, `theta_le`, `le_theta` (the thresholds of the minimal lists), `sums_proj_le`
+    (the line sums of one projection), `sums_le_of_parts`, `lineSums_test2` (**the line sums of test 2**,
+    with the numbers as hypotheses), `test2_numbers`, `mapCounts2_of_affine` (**`MapCounts2` from
+    `AffineCorrelations`**, `δ = 1/100`, `C₁ = 4·2^b`, `A ≥ max(6·10⁷, 10⁷/κ)`,
+    `log 2n ≥ max(4, 100^(b²), P₀)`), `mapCounts23_of_affine`, `mapCounts_of_affine`,
+    `testIncidences_of_affine`, `largeResidueClasses_of_affine`, `largeCharacteristics_of_affine` and
+    `smallDifferenceSets_of_affine` (**Proposition 18.1** from `NormalizedSet`, `StevensDeZeeuw`,
+    `MurphyEtAl`, `AffineCorrelations` and (12.1)).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

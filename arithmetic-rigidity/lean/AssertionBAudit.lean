@@ -1826,6 +1826,69 @@ standard_only largeResidueClasses_of_mpprs
 standard_only largeCharacteristics_of_mpprs
 standard_only smallDifferenceSets_of_mpprs
 
+-- Section 15.2, test 2: the count of reduced maps from the named hypothesis
+-- `AffineCorrelations` (Lemma 14.1 in uniform form, `AssertionB/AffineCorrelations.lean`): the
+-- label arrays on products of residue fields, their correlations and the bounds (14.1) from
+-- (15.7) (`AssertionB/LabelArrays.lean`); the lemma on each projection, the inclusion-minimal
+-- lists, the line sums, the numbers, `MapCounts2` from the lemma, and Propositions 15.1, 16.1 and
+-- 18.1 with the three tests proved (`AssertionB/TestTwoCount.lean`).
+standard_only CorrBounds.mono
+standard_only AffCorrAt.mono
+standard_only finite_residueField_of_eq
+standard_only sum_labArr_mul
+standard_only sum_filter_labArr
+standard_only sum_labArr
+standard_only corr_labArr
+standard_only zshift_graphZ
+standard_only labs_eq
+standard_only labs_injOn
+standard_only card_mul_le_of_labs
+standard_only pairsAt_subset
+standard_only corr_labArr_eq
+standard_only rangeHits_le_pairsAt
+standard_only card_pairsAt_le_left
+standard_only card_pairsAt_le_right
+standard_only projLines_eq_lines
+standard_only card_projLines_le_of_classes
+standard_only graphZ_mono
+standard_only zcls_anti
+standard_only ListConcl.mono_list
+standard_only charProd_pos
+standard_only charProd_mono
+standard_only charProd_sdiff_mul
+standard_only le_charProd
+standard_only charProd_le
+standard_only charProd_lt_sqrt
+standard_only listThr_of_lt
+standard_only div_le_listThr
+standard_only exists_minimal_subset
+standard_only sum_biUnion_le_of_nonneg
+standard_only sums_le_of_card
+standard_only corr_div
+standard_only corr_scArr
+standard_only map_univ_subtype
+standard_only prod_ringChar_sdiff
+standard_only card_mul_prod_le
+standard_only charProd_le_of_range
+standard_only corrBounds_scArr
+standard_only card_pairsAt_mul_le
+standard_only card_rmaps_lt
+standard_only card_image_projLines_le
+standard_only theta_le
+standard_only le_theta
+standard_only sums_proj_le
+standard_only sums_le_of_parts
+standard_only mul_le_of_thr
+standard_only lineSums_test2
+standard_only test2_numbers
+standard_only mapCounts2_of_affine
+standard_only mapCounts23_of_affine
+standard_only mapCounts_of_affine
+standard_only testIncidences_of_affine
+standard_only largeResidueClasses_of_affine
+standard_only largeCharacteristics_of_affine
+standard_only smallDifferenceSets_of_affine
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -2537,6 +2600,28 @@ set_option pp.maxSteps 1000000 in
 #check @largeResidueClasses_of_mpprs
 #check @largeCharacteristics_of_mpprs
 #check @smallDifferenceSets_of_mpprs
+#print AffineCorrelations
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print AffCorrAt
+#print CorrBounds
+#print CorrMap
+#print corr
+#print labs
+#print labArr
+#print rmaps
+#print pairsAt
+#print charProd
+#print scArr
+#check @card_rmaps_lt
+#check @lineSums_test2
+#check @mapCounts2_of_affine
+#check @mapCounts23_of_affine
+#check @mapCounts_of_affine
+#check @testIncidences_of_affine
+#check @largeResidueClasses_of_affine
+#check @largeCharacteristics_of_affine
+#check @smallDifferenceSets_of_affine
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
