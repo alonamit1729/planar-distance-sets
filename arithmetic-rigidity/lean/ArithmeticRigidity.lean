@@ -27,6 +27,7 @@ import ArithmeticRigidity.AssertionB.ComparisonModel
 import ArithmeticRigidity.AssertionB.CorrelationGrowth
 import ArithmeticRigidity.AssertionB.CosetClasses
 import ArithmeticRigidity.AssertionB.CosetCount
+import ArithmeticRigidity.AssertionB.CosetProgressions
 import ArithmeticRigidity.AssertionB.CountFromGroup
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
@@ -34,6 +35,7 @@ import ArithmeticRigidity.AssertionB.DenominatorSum
 import ArithmeticRigidity.AssertionB.DepthChoice
 import ArithmeticRigidity.AssertionB.DepthClasses
 import ArithmeticRigidity.AssertionB.DepthLabels
+import ArithmeticRigidity.AssertionB.DigitMaps
 import ArithmeticRigidity.AssertionB.DisplacementCount
 import ArithmeticRigidity.AssertionB.DoublingProgression
 import ArithmeticRigidity.AssertionB.Elimination
@@ -78,6 +80,7 @@ import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.LineAverages
 import ArithmeticRigidity.AssertionB.LineRemoval
 import ArithmeticRigidity.AssertionB.ListClasses
+import ArithmeticRigidity.AssertionB.LongDirections
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.LopsidedMatches
 import ArithmeticRigidity.AssertionB.MapCounts

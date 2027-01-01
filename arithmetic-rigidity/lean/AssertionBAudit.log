@@ -2149,6 +2149,64 @@ PASS ArithmeticRigidity.AssertionB.cost_le_three [propext, Classical.choice, Quo
 PASS ArithmeticRigidity.AssertionB.card_cmp_unrestricted_jlab_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.eventually_ref_arith [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.refPair [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_cprog [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.IsSubgroupSet.neg_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.IsSubgroupSet.add_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.IsSubgroupSet.nsmul_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.IsSubgroupSet.zsmul_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.IsSubgroupSet.sum_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.neg_sub_neg_finset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eq_zero_of_mem_complex [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sandersBR_of_sandersAb [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sanders_of_sandersGroups [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_cosetProg_of_doubling [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_le_of_short [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cov_self [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cov_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cov_neg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cov_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_cov [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_le_of_cov [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_parents_mul_children_le_of_cov [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthBound_succ_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_depthBound_succ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vanish_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.Vanish.add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.Vanish.neg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.Vanish.zsmul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.Vanish.sum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.Vanish.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.Vanish.eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.selHom_apply_mk [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.selHom_labQ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthBound_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_zsmul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_sum_zsmul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_unif [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_unif_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_div_unif_pow_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_div_unif_pow_lt_one_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.qdigit_mk [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.qdigit_mk_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.charP_resFld [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resChar_prime' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zsmul_eq_of_modEq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_sum_dir [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_attained [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vanish_parentDepth [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.parentDepth_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_not_vanish [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_dirSpace_fst_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_dirSpace_snd_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.childHom_apply_mk [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.parentHom_childHom_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.childDigits_childHom [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_children_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.reps_add_dmul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_add_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_add_mul_div [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_children_twist_ge [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9722,6 +9780,72 @@ refPair : ∀ (Cd C D : ℝ),
                                                                   81 * (Real.log (2 * ↑P.card) ^ D) ^ 1344 *
                                                                     ↑(Finset.image (jlab hK J (a ρ) (z ρ) δ')
                                                                           (A ρ)).card
+sanders_of_sandersGroups : SandersGroups → Sanders
+@exists_cosetProg_of_doubling : ∀ {G : Type} [inst : AddCommGroup G] [inst_1 : DecidableEq G] {C : ℝ},
+  SandersAb C →
+    ∀ {U : Finset G},
+      U.Nonempty →
+        ∀ {κ : ℝ},
+          ↑(U - U).card ≤ Real.exp κ * ↑U.card →
+            ∃ H r β M A,
+              IsSubgroupSet H ∧
+                H + cprog β M ⊆ U - U + (U - U) ∧
+                  A ⊆ U ∧
+                    U ⊆ A + (H + cprog β M - (H + cprog β M)) ∧
+                      ↑r ≤ C * (κ + Real.log 2) ^ 6 ∧
+                        Real.log (2 * ↑A.card) ≤
+                          Real.log 2 + 5 * κ + C * (κ + Real.log 2) ^ 6 * Real.log (2 * (κ + Real.log 2))
+@card_parents_mul_children_le_of_cov : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : DecidableEq G] {H : Type u_2}
+  {H' : Type u_3} [inst_2 : AddCommGroup H] [inst_3 : DecidableEq H] [inst_4 : AddCommGroup H']
+  [inst_5 : DecidableEq H'] (πc : G →+ H) (πp : H →+ H') {X Z F : Finset G},
+  X.Nonempty →
+    ∀ {K : ℝ},
+      ↑(X - X).card ≤ K * ↑X.card →
+        ∀ {m n : ℕ},
+          X + Z + X ⊆ F + (m • X - n • X) →
+            ↑(Finset.image (⇑πp) (Finset.image (⇑πc) X)).card * ↑{c ∈ Finset.image (⇑πc) Z | πp c = 0}.card ≤
+              ↑F.card * K ^ (m + n) * ↑(Finset.image (⇑πc) X).card
+@card_children_ge : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K]
+  {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))} {ιD : Type u_1}
+  [inst_1 : Fintype ιD] {h pd : ↥J × Fin 2 → ℕ}
+  (dir : ιD → (k : ↥J × Fin 2) → ↥K ⧸ depthSubgroup (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) ↑(h k))
+  {Z₀ : Finset ((k : ↥J × Fin 2) → ↥K ⧸ depthSubgroup (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) ↑(h k))}
+  {Mℓ : ℕ},
+  Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+    ∏ 𝔭 ∈ J, resChar 𝔭.asIdeal ≤ Mℓ →
+      (∀ (N : ιD → ℤ), (∀ (z : ιD), 0 ≤ N z ∧ N z < ↑Mℓ) → ∑ z, N z • dir z ∈ Z₀) →
+        (∀ (z : ιD) (k : ↥J × Fin 2),
+            Vanish (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (↑(pd k)) (dir z k)) →
+          (∀ (k : ↥J × Fin 2), ↑(pd k) + 1 ≤ ↑(h k)) →
+            ∀ (I : Finset ↥J) (hδ : ∀ (k : ↥I × Fin 2), ↑(pd (↑k.1, k.2)) + 1 ≤ ↑(h (↑k.1, k.2))),
+              ∏ i ∈ I, Nat.card ↥(dirSpace pd dir i) ≤
+                {w ∈ Finset.image (⇑(childHom pd I hδ)) Z₀ | (parentHom pd I) w = 0}.card
+@card_children_twist_ge : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K]
+  {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))} {ιD : Type u_1}
+  [inst_1 : Fintype ιD] {h pd : ↥J × Fin 2 → ℕ}
+  (dir : ιD → (k : ↥J × Fin 2) → ↥K ⧸ depthSubgroup (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) ↑(h k))
+  {Z₀ : Finset ((k : ↥J × Fin 2) → ↥K ⧸ depthSubgroup (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) ↑(h k))}
+  {Mℓ : ℕ},
+  Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+    ∏ 𝔭 ∈ J, resChar 𝔭.asIdeal ≤ Mℓ →
+      (∀ (N : ιD → ℤ), (∀ (z : ιD), 0 ≤ N z ∧ N z < ↑Mℓ) → ∑ z, N z • dir z ∈ Z₀) →
+        (∀ (z : ιD) (k : ↥J × Fin 2),
+            Vanish (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (↑(pd k)) (dir z k)) →
+          (∀ (k : ↥J × Fin 2), ↑(pd k) + 1 ≤ ↑(h k)) →
+            ∀ (I : Finset ↥J) (hδ : ∀ (k : ↥I × Fin 2), ↑(pd (↑k.1, k.2)) + 1 ≤ ↑(h (↑k.1, k.2))) {μ : ↥J × Fin 2 → ↥K},
+              (∀ (k : ↥J × Fin 2), (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (μ k) = 1) →
+                ∀ {w : (i : ↥J) → resFld ↑i},
+                  (∀ (i : ↥J), redAt (↑i) (μ (i, 0)) = w i) →
+                    (∀ (i : ↥J), redAt (↑i) (μ (i, 1)) = (w i)⁻¹) →
+                      ∏ i ∈ I, Nat.card ↥(dirSpace pd dir i ⊔ AddSubgroup.map (twistHom (w i)) (dirSpace pd dir i)) ≤
+                        {x ∈
+                              Finset.image (⇑(childHom pd I hδ))
+                                (Z₀ +
+                                  Finset.image
+                                    (⇑(dmul (fun k => IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1)
+                                        (fun k => ↑(h k)) μ))
+                                    Z₀) |
+                            (parentHom pd I) x = 0}.card
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

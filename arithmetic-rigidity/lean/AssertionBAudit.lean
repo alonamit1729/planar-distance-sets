@@ -2471,6 +2471,73 @@ standard_only card_cmp_unrestricted_jlab_le
 standard_only eventually_ref_arith
 standard_only refPair
 
+-- Estimate (5.3) in an abelian group from Sanders's theorem for abelian groups, the
+-- coordinates without long directions (`AssertionB/CosetProgressions.lean`).
+standard_only mem_cprog
+standard_only IsSubgroupSet.neg_mem
+standard_only IsSubgroupSet.add_mem
+standard_only IsSubgroupSet.nsmul_mem
+standard_only IsSubgroupSet.zsmul_mem
+standard_only IsSubgroupSet.sum_mem
+standard_only neg_sub_neg_finset
+standard_only eq_zero_of_mem_complex
+standard_only sandersBR_of_sandersAb
+standard_only sanders_of_sandersGroups
+standard_only exists_cosetProg_of_doubling
+standard_only card_image_le_of_short
+
+-- Estimate (12.2) in a group, with the projected sum bounds of Section 11.5
+-- (`AssertionB/LongDirections.lean`).
+standard_only cov_self
+standard_only cov_add
+standard_only cov_neg
+standard_only cov_sub
+standard_only card_le_of_cov
+standard_only card_image_le_of_cov
+standard_only card_parents_mul_children_le_of_cov
+
+-- Parent depths, digits, the spaces V_i of Section 12.2 and the children they give
+-- (`AssertionB/DigitMaps.lean`).
+standard_only depthBound_succ_lt
+standard_only le_depthBound_succ
+standard_only vanish_zero
+standard_only Vanish.add
+standard_only Vanish.neg
+standard_only Vanish.zsmul
+standard_only Vanish.sum
+standard_only Vanish.mono
+standard_only Vanish.eq_zero
+standard_only selHom_apply_mk
+standard_only selHom_labQ
+standard_only depthBound_pos
+standard_only redAt_zero
+standard_only redAt_zsmul
+standard_only redAt_sum_zsmul
+standard_only val_unif
+standard_only val_unif_pow
+standard_only val_div_unif_pow_le_one
+standard_only val_div_unif_pow_lt_one_iff
+standard_only qdigit_mk
+standard_only qdigit_mk_ne_zero
+standard_only charP_resFld
+standard_only resChar_prime'
+standard_only zsmul_eq_of_modEq
+standard_only redAt_sum_dir
+standard_only exists_attained
+standard_only vanish_parentDepth
+standard_only parentDepth_lt
+standard_only exists_not_vanish
+standard_only exists_dirSpace_fst_ne_zero
+standard_only exists_dirSpace_snd_ne_zero
+standard_only childHom_apply_mk
+standard_only parentHom_childHom_eq_zero
+standard_only childDigits_childHom
+standard_only card_children_ge
+standard_only reps_add_dmul
+standard_only val_add_mul_le
+standard_only redAt_add_mul_div
+standard_only card_children_twist_ge
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3295,6 +3362,11 @@ set_option pp.maxSteps 1000000 in
 #check @labelExtraction
 #check @exists_refMotion
 #check @refPair
+#check @sanders_of_sandersGroups
+#check @exists_cosetProg_of_doubling
+#check @card_parents_mul_children_le_of_cov
+#check @card_children_ge
+#check @card_children_twist_ge
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

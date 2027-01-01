@@ -192,7 +192,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Fifty-seven passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Fifty-eight passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -208,8 +208,8 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~57). Estimate (5.3) is proved from a theorem
-of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
+\item \emph{The way to its hypotheses} (items 22 to~58). Estimate (5.3) is proved from a theorem
+of Sanders, the one hypothesis, which since item~58 is stated for every abelian group. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
 result of Sections 19 to~21.3. The first is proved with Sections 15 to~18 and the
@@ -228,7 +228,9 @@ from the bound (2.1) (item~53), the choice of depths (11.4) of Section~11.3 from
 sums for a pair of rectangles from (5.4) and (5.5) (item~55), Proposition~11.1, the
 extraction of additive label sets, at $S=L$ from these and the rectangle bound (item~56), and
 the family $M$ with (11.7) and the comparability at first residues of Section~11.5 from (11.1)
-and the rectangle bound (item~57). The
+and the rectangle bound (item~57). Of Section~12 itself, the long directions and parent depths
+of Section~12.1, the bound (12.2) and the spaces $V_i$ of Section~12.2 with the children they
+give are proved (item~58). The
 estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
@@ -247,7 +249,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 57
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 58
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -838,7 +840,7 @@ agrees\\
 contains a proper symmetric coset progression of dimension $O(\log^62K)$ and size at least
 $\exp(-O(\log^62K\log2\log2K))|A+S|$. & agrees; in a torsion-free group a coset
 progression is a progression. The step from this theorem to (5.3) has a formal proof
-(Section~\ref{sec:lean}, item~22)\\
+(Section~\ref{sec:lean}, item~22, and in every abelian group item~58)\\
 Lemma 9.1 & Guth and Katz \cite{GK}, Theorem~2.10 & $N^2$ lines in $\R^3$, at most $N$ in
 a plane and $O(N)$ in a regulus, have $O(N^3)$ points of intersection. & agrees\\
 \S10.3 & Wolff \cite{Wo}, in the form of Yu \cite{Yu}, Theorem~3.1 & The circular means of
@@ -1025,10 +1027,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Fifty-seven passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Fifty-eight passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~57 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~58 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1105,6 +1107,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 55 & 11.4 & The restrictions of Section~11.4 and their cost; estimate (11.5) and the number of label pairs; labels as elements of the quotients at the depths, and the label sum read off the swapped motion; the comparisons at unpopular sums for one motion and for one pair of rectangles & \lfile{LabelSums.lean} \lfile{RestrictedMatches.lean} \lfile{UnpopularSums.lean}\\
 56 & 11.1, 11.4 & Proposition~11.1, the extraction of additive label sets, at $S=L$: on one rectangle, the deletion of the points with unpopular sums, the popular partners and triples, the bounds for $|X-X|$, $|Y-Y|$, $|X+Y|$ and $|X-Y|$ and the masses; over all rectangles, the area of the unpopular segments from the rectangle bound, and the single-coordinate projections & \lfile{PopularLabels.lean} \lfile{LabelExtraction.lean}\\
 57 & 11.5 & The second part of Section~11.5 at $S=L$: motions act on labels by diagonal units; the triangle estimate through a common part and the fiber bound; the comparability of the label sets from a restricted first match; the reference motion and (11.7) for one pair of rectangles; reversal, the costs of both restrictions and the pigeonhole of a pair over all rectangles & \lfile{ReferenceMotion.lean} \lfile{ReferencePair.lean}\\
+58 & 5.1, 12.1, 12.2 & Estimate (5.3) in every abelian group from the theorem of Sanders for abelian groups; the coordinates without long directions; (12.2) in a group with the projected sum bound; parent depths, digits and the spaces $V_i$ with the children they give at zero parent & \lfile{CosetProgressions.lean} \lfile{LongDirections.lean} \lfile{DigitMaps.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -6308,6 +6311,93 @@ rectangles: at depth 1 on a sublist of coordinates and 0 elsewhere these are the
 first residues, since the normalized coordinates are integral. As in the manuscript, the
 restriction of $q_0$ at the source depths gives one direction and its inverse restriction at the
 target depths the other.
+\item \begin{sloppypar}\emph{Sections 12.1 and 12.2: long directions, (12.2) and the spaces
+$V_i$.} This item is the first part of the eighth and last of the pieces of the joint test
+(12.1), Section~12 itself. It proves, in the 3 files that Table~\ref{tab:passages} lists,
+estimate (5.3) in every abelian group from the theorem of Sanders for abelian groups, the bound
+(12.2) in a group, and the parent depths, digits and spaces $V_i$ of Sections 12.1 and~12.2
+with the count of children that (12.2) takes as input. The manuscript: ``For each source label
+set $X=X_\rho$ take the progression of (5.3) in its finite additive group,
+$B=H_0+\{\sum_{j=1}^ka_jz_j:a_j\in\Z,\ |a_j|\le M_j\}\subseteq2(X-X)$, $X\subseteq A+2B$.
+[\dots] Call a generator long if $M_j\ge M$. In each scalar coordinate at least one long
+generator or element of $H_0$ is nonzero. Otherwise its projection has log size at most
+$\log|A|+k\log(5M)=o(H)$, contrary to Section~11. For each scalar coordinate take as parent
+depth the minimum order of long generators and subgroup elements in that coordinate, giving zero
+the order of the full label depth. [\dots] If $N$ distinct children at zero parent occur in
+$\pi_+B$, then $|\pi_+X|/|\pi_-X|\ge NS^{-O_C(1)}$ (12.2). [\dots] For the joint test write
+$V_i$ for the $\mathbb F_{p_i}$-span of the pairs of child digits of the long generators and
+subgroup elements over $p_i$. It is a subspace of a pair of residue fields, with both
+projections nonzero. The product of these spaces is attained at zero parents by $B$. Indeed one
+may prescribe each long coefficient modulo all the distinct $p_i$ independently by the Chinese
+remainder theorem.''\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \begin{sloppypar}\emph{The theorem of Sanders for abelian groups} (\texttt{SandersAb},
+\texttt{SandersGroups}, \texttt{sanders\_of\_sandersGroups}): Theorem~1.1 of \cite{Sa} in every
+abelian group, in the form of item~22 with a finite subgroup $H$ added: if
+$|A+S|\le Q\min(|A|,|S|)$, then $(A-A)+(S-S)$ contains $H+P$ with $P$ a progression of rank at
+most $C\log^6(2Q)$, the parametrization of $H+P$ injective, and
+$|H+P|\ge\exp(-C\log^6(2Q)\log(2\log(2Q)))|A+S|$. A finite subgroup of $\C$ is $0$, so this
+gives the statement \texttt{Sanders} used since item~22, and one hypothesis on the theorem of
+Sanders remains.\end{sloppypar}
+\item \emph{Estimate (5.3) in a group} (\texttt{exists\_cosetProg\_of\_doubling}): if
+$|U-U|\le e^\kappa|U|$, there are a finite subgroup $H$, a progression $P$ of rank at most
+$Cs^6$, $s=\kappa+\log2$, with $H+P\subseteq2(U-U)$, and $A\subseteq U$ with
+$U\subseteq A+((H+P)-(H+P))$ and $\log(2|A|)\le\log2+5\kappa+Cs^6\log(2s)$.
+\item \emph{A coordinate without long directions} (\texttt{card\_image\_le\_of\_short}): an
+additive map that kills $H$ and every generator of width at least $M_\ell$ maps $U$ onto at most
+$|A|(4M_\ell+1)^r$ elements.
+\item \begin{sloppypar}\emph{(12.2)} (\texttt{card\_image\_le\_of\_cov},
+\texttt{card\_parents\_mul\_children\_le\_of\_cov}): in a group with $|X-X|\le K|X|$, if
+$U+X\subseteq F+(mX-nX)$ then $|\pi U|\le|F|K^{m+n}|\pi X|$ (the projected sum bound of
+Section~11.5), and if $X+Z+X\subseteq F+(mX-nX)$, the parents $|\pi_-X|$ times the children
+with parent zero in $\pi_+Z$ are at most $|F|K^{m+n}|\pi_+X|$. Sums, negatives and differences
+of such covered sets are covered (\texttt{cov\_add}, \texttt{cov\_neg},
+\texttt{cov\_sub}).\end{sloppypar}
+\item \begin{sloppypar}\emph{Digits and parent depths} (\texttt{Vanish}, \texttt{qdigit},
+\texttt{parentDepth}, \texttt{parentDepth\_lt}, \texttt{exists\_not\_vanish}): a label
+vanishes at depth $d$ if it has a representative of depth $d$, and its digit there is the residue
+of $y/\varpi^d$ for a representative $y$ and a uniformizer $\varpi$. The parent depth of a
+coordinate is the largest depth at most the label depth at which all directions vanish. It is
+below the label depth when some direction is nonzero in the coordinate, and then some direction
+does not vanish one depth further, so its digit is nonzero.\end{sloppypar}
+\item \begin{sloppypar}\emph{The spaces $V_i$} (\texttt{dirSpace},
+\texttt{exists\_dirSpace\_fst\_ne\_zero}, \texttt{exists\_dirSpace\_snd\_ne\_zero}): $V_i$ is
+generated by the pairs of digits of the directions at the two coordinates of the place $i$, and
+both its projections are nonzero.\end{sloppypar}
+\item \begin{sloppypar}\emph{The product is attained at zero parents}
+(\texttt{exists\_attained}, \texttt{card\_children\_ge}, \texttt{card\_children\_twist\_ge}): if
+every combination of the directions with coefficients in $[0,M_\ell)$ lies in a set $Z_0$, and
+$M_\ell$ is at least the product of the distinct primes $p_i$, then every vector of
+$\prod_{i\in I}V_i$ is the digit vector of an element of $Z_0$ with parent zero, by the Chinese
+remainder theorem. So the children with parent zero in $\pi_+Z_0$ number at least
+$\prod_{i\in I}|V_i|$, and in $\pi_+(Z_0+sZ_0)$ at least $\prod_{i\in I}|V_i+s_iV_i|$ for a
+diagonal unit $s$ whose first residues at the two coordinates of each place are $w_i$ and
+$w_i^{-1}$.\end{sloppypar}
+{\small
+\begin{verbatim}
+theorem card_children_ge (dir : D -> labels at depths h)
+    (hJ : the primes p i of J are distinct)
+    (hM : prod p in J, resChar p <= Ml)
+    (hZ : forall N : D -> Z, (forall z, 0 <= N z < Ml)
+      -> sum z, N z * dir z in Z0)
+    (hvan : every dir z vanishes at the depths pd)
+    (hpd : forall k, pd k + 1 <= h k) (I : Finset J) .. :
+  prod i in I, Nat.card (dirSpace pd dir i)
+    <= #((Z0.image (childHom pd I _)).filter
+          fun w => parentHom pd I w = 0)
+-- and likewise card_children_twist_ge for Z0 + s Z0,
+--   with Nat.card (V i + twist (w i) V i)
+\end{verbatim}
+}
+\end{itemize}
+Three things differ from the manuscript, none of them a gap. The directions are any finite
+family whose combinations with coefficients in $[0,M_\ell)$ lie in $Z_0$; for the progression
+of (5.3) they are the elements of $H$ and the long generators, and $Z_0=2(X-X)$, which is
+joined to the rest in the next item. The parent depth is the largest depth at which every
+direction vanishes, which is the minimum order of the manuscript. And the bounds of (12.2) are
+stated for covered sets, with the factor $|F|K^{m+n}$ explicit in place of $S^{O_C(1)}$.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -6334,8 +6424,9 @@ combinatorics of Sections 11.4 and~11.5, as abstract statements, items 51 to~53 
 estimates (2.9), (11.3) and (11.2) that the joint test uses, (11.3) also for points of a number
 field, item~54 the choice of depths (11.4) of Section~11.3, item~55 the restrictions of
 Section~11.4 and the count of the comparisons at unpopular sums, item~56 Proposition~11.1
-at $S=L$, and item~57 the family $M$ with (11.7) and the comparability at first residues of
-Section~11.5. What is left of
+at $S=L$, item~57 the family $M$ with (11.7) and the comparability at first residues of
+Section~11.5, and item~58 the long directions, (12.2) and the spaces $V_i$ of Sections 12.1
+and~12.2. What is left of
 the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
 (12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
 Pham, Rudnev and Stevens and of Tao.
@@ -6406,7 +6497,7 @@ Proposition~22.1 followed. What is left of the proof of Assertion~B is on either
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
 test (12.1) and the 2 elimination estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~57), and
+Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~58), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -6414,7 +6505,7 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 57 passages of
+assistant. So far a proof assistant has checked the 58 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
@@ -6423,8 +6514,9 @@ Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)
 of the 3 tests of Section~15.2, Lemma~14.1 (all of Section~14, with the
 theorem of Tao as a hypothesis), Sections 12.2 and~12.3 and the additive combinatorics of
 Sections 11.4 and~11.5 as abstract statements, Proposition~11.1 and the second part of
-Section~11.5 at $S=L$, and the
-estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.1), (11.2), (11.3), (11.4), (11.5), (11.7), (13.1), (14.3), (14.4), (14.5), (15.2),
+Section~11.5 at $S=L$, the long directions, (12.2) and the spaces $V_i$ of Sections 12.1
+and~12.2, and the
+estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.1), (11.2), (11.3), (11.4), (11.5), (11.7), (12.2), (13.1), (14.3), (14.4), (14.5), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
