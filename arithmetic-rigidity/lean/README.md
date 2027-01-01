@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,520 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,524 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -162,7 +162,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `LopsidedMatches.lean` and `ComparingMasses.lean` the comparison of masses (11.2) of Section 11.2, and
   `DepthChoice.lean` and `DepthLabels.lean` the choice of depths (11.4) and the joint depth of Section 11.3,
   and `LabelSums.lean`, `RestrictedMatches.lean` and `UnpopularSums.lean` the restrictions of Section 11.4 with
-  the count of the comparisons at unpopular sums for a pair of rectangles.
+  the count of the comparisons at unpopular sums for a pair of rectangles, and `PopularLabels.lean` and
+  `LabelExtraction.lean` Proposition 11.1, the extraction of additive label sets (11.1), at `S = L`.
   So what is missing
   of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
   Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
@@ -1169,6 +1170,16 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     cost**), `sum_rst_le_of_restricted` (**(11.5)**), `card_rst_image_ge` (the number of label pairs);
     `repCount`, `card_unpop_fiber_le` (the comparisons at one motion with an unpopular sum: at most
     `k_g²/T³⁵`), `card_cmp_unpop_pair_le` (**one pair of rectangles**: 3 times the cost plus `Γ/T³⁵`).
+  - `PopularLabels.lean`, `LabelExtraction.lean`: **Proposition 11.1** at `S = L` (the end of Section 11.4),
+    from the files above, (5.1)–(5.2) and the rectangle bound. `unpopSegs`, `keepFst`, `keepSnd`, `popSums`,
+    `card_sub_kept_le`, `card_add_kept_le` (popular partners and popular triples), `AddExtraction` (the
+    conclusions of (11.1): `1 − δ` of each side, populations within `T⁴` of `v`, `|X − X|`, `|X + Y|`,
+    `|X − Y| ≤ 81T¹³³²|X|`, `|Y − Y| ≤ 81T¹³³²|Y|`), `addExtraction_keep` (**one rectangle**),
+    `card_cmp_unpop_jlab_le`, `card_cmp_unpopSegs_le` (the comparisons of unpopular segments of 2 normalized
+    rectangles), `card_image_jlab_proj` (the projections), `labelExtraction` (**Proposition 11.1**: outside
+    rectangles of area `2L^(−3/200)n²`, every rectangle of area at least `L^(−C−3)n²` has depths, a median
+    `v ≥ e^(−20|J|H)n` and the conclusions of (11.1) at `δ = 24L^(−1/200)`, with projections of size at least
+    `e^(3H)`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
