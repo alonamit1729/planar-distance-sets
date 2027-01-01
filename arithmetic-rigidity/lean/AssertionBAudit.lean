@@ -2333,6 +2333,37 @@ standard_only sqrt_mul_rpow_neg_25
 standard_only eventually_masses_arith
 standard_only massesComparable
 
+-- The choice of depths of Section 11.3 in the abstract: medians, the last depth, the step of
+-- setting 1, the joint median and the projections (`AssertionB/DepthChoice.lean`).
+standard_only exists_minimizer
+standard_only medianOf_medHi
+standard_only le_medHi
+standard_only exists_step
+standard_only card_image_le_of_factor
+standard_only card_small_pop_le
+standard_only med_le_of_alphabet
+standard_only card_small_joint_le
+standard_only card_image_ge_of_upper
+standard_only medGe_of_few_labels
+standard_only not_medGe_of_singletons
+
+-- The choice of depths (11.4) and the joint depth of Section 11.3 for points of a number field:
+-- the size of the residue fields, the alphabet bound, the partial bijections of depth labels,
+-- the numerics and the choice at S = L (`AssertionB/DepthLabels.lean`).
+standard_only natCard_resFld
+standard_only card_resFld
+standard_only exists_uniformizer
+standard_only depthBound_one_pow
+standard_only card_children_le
+standard_only absNorm_pos
+standard_only eventually_sameDepth_eq
+standard_only dlab_eq_iff
+standard_only labelBij_dlab
+standard_only val_motK_unit
+standard_only labelBij_dlab_motK
+standard_only eventually_depth_arith
+standard_only depthChoice
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3149,6 +3180,7 @@ set_option pp.maxSteps 1000000 in
 #check @comparisonEstimate_depths
 #check @sum_lopsided_rep_le
 #check @massesComparable
+#check @depthChoice
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
