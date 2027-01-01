@@ -192,7 +192,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Fifty-three passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Fifty-four passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -208,7 +208,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~53). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~54). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -223,7 +223,8 @@ additive combinatorics of Sections 11.4 and~11.5 are proved as abstract statemen
 and~50), and the estimates (2.9) and (11.3) that it uses are proved from the point-line theorem
 of Section~2.1 and the bound (2.1), (11.3) also for points of a number field with its parents,
 children and parts (items 51 and~52); the comparison of masses (11.2) of Section~11.2 is proved
-from the bound (2.1) (item~53). The estimate (2.6)
+from the bound (2.1) (item~53), and the choice of depths (11.4) of Section~11.3 from (11.2)
+(item~54). The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -241,7 +242,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 53
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 54
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1019,10 +1020,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Fifty-three passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Fifty-four passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~53 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~54 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1095,6 +1096,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 51 & 2.4, 11.3 & Estimate (2.9) for a partition within each pair of parent cells, from the point-line theorem of Section~2.1 with the plane bound given by the targets and the bound (2.1); the child estimate (11.3) & \lfile{PartIncidences.lean} \lfile{CellPartition.lean} \lfile{ChildEstimate.lean}\\
 52 & 11.1, 11.3 & Parents, children and parts at depths: the partial bijection, one part per parent pair and the child fractions; estimate (11.3) for points of a field, and the comparisons as (12.3) uses them; direct motions between 2 normalizations & \lfile{DepthClasses.lean}\\
 53 & 5.2, 11.2 & Estimate (11.2): the estimates (5.4) and (5.5) for labels in partial bijection, on arbitrary sides; bad segments and the lopsided match; the comparison of the halves with the median; the comparisons of bad segments over all pairs of rectangles; the numerics and the rectangle bound & \lfile{LopsidedMatches.lean} \lfile{ComparingMasses.lean}\\
+54 & 11.3 & The choice of depths (11.4) and the joint depth: medians and the last depth; the alphabet bound; the step of setting~1; the joint median; the partial bijection of depth labels at every comparison; the projections & \lfile{DepthChoice.lean} \lfile{DepthLabels.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -5970,6 +5972,85 @@ area are omitted first, since the rectangle bound applies to any set of segments
 Section~11.3, the parents at the chosen depths of item~52 with the partial bijection from
 \texttt{sameDepth\_map\_iff} and \texttt{val\_dslope}, and the choice of depths (11.4) come in
 the next piece.
+\item \begin{sloppypar}\emph{Section 11.3: the choice of depths.} This item is the sixth of the
+pieces of the joint test (12.1). It proves the choice of depths (11.4) and of the joint depth, in
+the 2 files that Table~\ref{tab:passages} lists, from estimate (11.2) of item~53, with no
+hypothesis. The manuscript: ``For each individual coordinate take the last depth $h$ of
+first-side median $v\ge e^{-8H}$. [\dots] In setting~1, if $v>e^{-4H}$, the comparable parents
+in (11.2) number $\le e^{4H}S^{6D}$. Their children of mass $<e^{-8H}$ therefore have negligible
+total mass by the alphabet bound. This contradicts the next median. [\dots] Now take the joint
+depth given by these individual choices. Its first-side median is at least
+$e^{-10bH}$.''\end{sloppypar}
+
+\emph{What is proved}, with the notation of item~53 and $H=L^{1/200}$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{Medians and the last depth} (\texttt{medHi}, \texttt{medianOf\_medHi},
+\texttt{le\_medHi}, \texttt{exists\_step}): the largest population with at least half of the
+side at or above it is a median, and it is at least $\theta$ as soon as half of the side has
+populations at least $\theta$. A property of depths that holds at depth~1 and fails at some depth
+holds at some depth $h\ge1$ and fails at $h+1$; such an $h$ is what the proof uses of the last
+depth.
+\item \emph{The alphabet bound} (\texttt{card\_children\_le}, \texttt{natCard\_resFld}): the
+residue field at a place $\mathfrak p$ has $N\mathfrak p$ elements, and a parent at depth $h$ in
+one coordinate at $\mathfrak p$ has at most $N\mathfrak p$ children at depth $h+1$: subtract a
+point of the parent, divide by the $h$-th power of a uniformizer and reduce.
+\item \emph{The step of setting~1} (\texttt{med\_le\_of\_alphabet}): if each parent has at most
+$N$ children, all but $\delta|A|$ points of $A$ have parent populations within the factor $T$ of
+the median $v$, and fewer than half of $A$ have child populations at least $\theta$, then
+$v\le\theta'$ as soon as $\delta+NT\theta/\theta'\le1/2$.
+\item \emph{The joint median} (\texttt{card\_small\_joint\_le}): if the joint label is
+determined by the $b$ labels of the coordinates, and in each coordinate all but $\delta|A|$ points
+have populations at least $w$, then at most $b\delta|A|+(|A|/w)^b\theta_J$ points have joint
+populations below $\theta_J$.
+\item \emph{The depth labels} (\texttt{dlab}, \texttt{labelBij\_dlab\_motK}): the label of a
+point at the depths $d$ is its class in $P$, 2 points being in one class when in every
+coordinate, one of $z,\bar z$ at a place of the list, their normalized coordinates differ by an
+element of valuation at most $e^{-d}$. Every comparison between 2 rectangles puts these labels in
+partial bijection, in both target orders and at all depths.
+\item \emph{The choice} (\texttt{depthChoice}): for $n$ large, a nonempty list $J$ of at most
+$m$ places of norm at most $e^{\sqrt H}$, and the rectangles and $D$ of item~53 with $C\ge1$ and
+normalizations as in the joint test: except on the rectangles of total area at most
+$L^{-3/200}n^2$ of (11.2), every rectangle of area at least $L^{-C-3}n^2$ has depths $h_k\ge1$,
+one for each of the $b=2|J|$ coordinates, such that each coordinate alone has a first-side median
+in $[e^{-8H}n,e^{-4H}n]$, which is (11.4); the joint median $v_J$ at these depths is at least
+$e^{-10bH}n$; all but a fraction $4L^{-1/200}$ of each side have joint populations within the
+factor $T^4$ of $v_J$, which is (11.2) at the joint depth; and on any subset of at least half of
+the first side each coordinate takes at least $e^{3H}$ labels at its own depth.
+{\small
+\begin{verbatim}
+theorem depthChoice (Cd C D : Real) (hC : 1 <= C)
+    (hD : 8 * (C + 1) <= D) (m : Nat) : exists n0 : Nat,
+  forall K [NumberField K] (P : Finset K), n0 <= #P ->
+  forall hK, FewDistances Cd (P.image (algebraMap K Complex))
+  -> forall J, J.Nonempty -> #J <= m ->
+  (forall p in J, log (absNorm p) <= sqrt H) ->
+  forall R a z, #R <= L ^ C -> ... ->
+  exists Rb, Rb subset R /\
+    sum r in Rb, #r.1 * #r.2 <= L ^ (-3/200) * #P ^ 2 /\
+    forall r in R, r notin Rb ->
+    L ^ (-C - 3) * #P ^ 2 <= #r.1 * #r.2 ->
+    exists h, (forall k, 1 <= h k) /\
+      (forall k, exists v, MedianOf r.1 (pop (single k)) v
+        /\ exp (-8 * H) * #P <= v
+        /\ v <= exp (-4 * H) * #P) /\
+      exists vJ, MedianOf r.1 (pop h) vJ /\
+      exp (-20 * #J * H) * #P <= vJ /\ (11.2 at h) /\
+      forall A'' subset r.1, #r.1 <= 2 * #A'' ->
+        forall k, exp (3 * H) <= #(A''.image (lab (single k)))
+-- with L = log (2 * #P), H = L ^ (1/200), pop d the
+-- populations of the labels dlab at the depths d, single k
+-- the depth h k at k and 0 elsewhere; and likewise
+--   med_le_of_alphabet, card_small_joint_le,
+--   card_children_le, labelBij_dlab_motK
+\end{verbatim}
+}
+\end{itemize}
+Two things differ from the manuscript, none of them a gap. The window is $T^4=S^{4D}$, as in
+item~53, in place of $S^{6D}$; and the projections are bounded below on every subset of at least
+half of the first side, which includes every $1-o(1)$ fraction of the retained side $A^0$.
+Setting~2 of Section~11.1 is not needed for the joint test and is not in this item. The popular
+sums of Section~11.4, which give (11.1), the family $M$ and (11.7) of Section~11.5, and
+Section~12.1 with the assembly of the joint test come in the next 2 pieces.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -5992,9 +6073,9 @@ in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A.
 Items 46 to~48 prove Lemma~14.1, all of Section~14, from the theorem of Tao. Items 49 and~50
 prove Sections 12.2 and~12.3, the last 2 parts of the proof of the joint test, and the additive
-combinatorics of Sections 11.4 and~11.5, as abstract statements, and items 51 to~53 the
+combinatorics of Sections 11.4 and~11.5, as abstract statements, items 51 to~53 the
 estimates (2.9), (11.3) and (11.2) that the joint test uses, (11.3) also for points of a number
-field. What is left of
+field, and item~54 the choice of depths (11.4) of Section~11.3. What is left of
 the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
 (12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
 Pham, Rudnev and Stevens and of Tao.
@@ -6065,7 +6146,7 @@ Proposition~22.1 followed. What is left of the proof of Assertion~B is on either
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
 test (12.1) and the 2 elimination estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~53), and
+Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~54), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -6073,7 +6154,7 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 53 passages of
+assistant. So far a proof assistant has checked the 54 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
@@ -6082,7 +6163,7 @@ Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)
 of the 3 tests of Section~15.2, Lemma~14.1 (all of Section~14, with the
 theorem of Tao as a hypothesis), Sections 12.2 and~12.3 and the additive combinatorics of
 Sections 11.4 and~11.5 as abstract statements, and the
-estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.2), (11.3), (13.1), (14.3), (14.4), (14.5), (15.2),
+estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.2), (11.3), (11.4), (13.1), (14.3), (14.4), (14.5), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

@@ -2038,6 +2038,30 @@ PASS ArithmeticRigidity.AssertionB.card_midCmp_bad_le [propext, Classical.choice
 PASS ArithmeticRigidity.AssertionB.sqrt_mul_rpow_neg_25 [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.eventually_masses_arith [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.massesComparable [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_minimizer [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.medianOf_medHi [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_medHi [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_step [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_le_of_factor [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_small_pop_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.med_le_of_alphabet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_small_joint_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_ge_of_upper [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.medGe_of_few_labels [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.not_medGe_of_singletons [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natCard_resFld [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_resFld [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_uniformizer [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthBound_one_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_children_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.absNorm_pos [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_sameDepth_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.dlab_eq_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelBij_dlab [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_motK_unit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelBij_dlab_motK [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_depth_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthChoice [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9273,6 +9297,84 @@ massesComparable : ∀ (Cd C D : ℝ),
                                                   ¬MassIn ((Real.log (2 * ↑P.card) ^ D) ^ 4) v
                                                       (labelPop ρ.2 (lab d ρ) y)}.card ≤
                                             4 * Real.log (2 * ↑P.card) ^ (-(1 / 200)) * ↑ρ.2.card
+depthChoice : ∀ (Cd C D : ℝ),
+  1 ≤ C →
+    8 * (C + 1) ≤ D →
+      ∀ (m : ℕ),
+        ∃ n₀,
+          ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+            n₀ ≤ P.card →
+              ∀ (hK : ConjStable K),
+                FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                  ∀ (J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                    J.Nonempty →
+                      J.card ≤ m →
+                        (∀ 𝔭 ∈ J, Real.log ↑(Ideal.absNorm 𝔭.asIdeal) ≤ √(Real.log (2 * ↑P.card) ^ (1 / 200))) →
+                          ∀ (R : Finset (Finset ↥K × Finset ↥K))
+                            (a z :
+                              Finset ↥K × Finset ↥K →
+                                IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K),
+                            ↑R.card ≤ Real.log (2 * ↑P.card) ^ C →
+                              (∀ ρ ∈ R, ρ.1 ⊆ P ∧ ρ.2 ⊆ P) →
+                                (∀ ρ ∈ R, ∀ ρ' ∈ R, ρ ≠ ρ' → Disjoint (ρ.1 ×ˢ ρ.2) (ρ'.1 ×ˢ ρ'.2)) →
+                                  (∀ ρ ∈ R,
+                                      ∀ 𝔭 ∈ J,
+                                        ∀ (c : Fin 2),
+                                          a ρ 𝔭 c ≠ 0 ∧
+                                            (∀ x ∈ ρ.1, NInt hK (a ρ) (z ρ) 𝔭 c x) ∧
+                                              (∀ y ∈ ρ.2, NInt hK (a ρ) (z ρ) 𝔭 c y) ∧
+                                                ∀ x ∈ ρ.1,
+                                                  ∀ y ∈ ρ.2,
+                                                    (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭)
+                                                        ((coordHom hK c) x - (coordHom hK c) y) =
+                                                      (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭) (a ρ 𝔭 c)) →
+                                    ∃ Rb ⊆ R,
+                                      ∑ ρ ∈ Rb, ↑ρ.1.card * ↑ρ.2.card ≤
+                                          Real.log (2 * ↑P.card) ^ (-(3 / 200)) * ↑P.card ^ 2 ∧
+                                        ∀ ρ ∈ R,
+                                          ρ ∉ Rb →
+                                            Real.log (2 * ↑P.card) ^ (-C - 3) * ↑P.card ^ 2 ≤ ↑ρ.1.card * ↑ρ.2.card →
+                                              ∃ h,
+                                                (∀ (k : ↥J × Fin 2), 1 ≤ h k) ∧
+                                                  (∀ (k : ↥J × Fin 2),
+                                                      ∃ v,
+                                                        MedianOf ρ.1
+                                                            (labelPop ρ.1
+                                                              (dlab hK P J (a ρ) (z ρ) (Pi.single k ↑(h k))))
+                                                            v ∧
+                                                          Real.exp (-(8 * Real.log (2 * ↑P.card) ^ (1 / 200))) *
+                                                                ↑P.card ≤
+                                                              v ∧
+                                                            v ≤
+                                                              Real.exp (-(4 * Real.log (2 * ↑P.card) ^ (1 / 200))) *
+                                                                ↑P.card) ∧
+                                                    ∃ vJ,
+                                                      MedianOf ρ.1
+                                                          (labelPop ρ.1 (dlab hK P J (a ρ) (z ρ) fun k => ↑(h k))) vJ ∧
+                                                        Real.exp
+                                                                (-(20 * ↑J.card * Real.log (2 * ↑P.card) ^ (1 / 200))) *
+                                                              ↑P.card ≤
+                                                            vJ ∧
+                                                          ↑{x ∈ ρ.1 |
+                                                                    ¬MassIn ((Real.log (2 * ↑P.card) ^ D) ^ 4) vJ
+                                                                        (labelPop ρ.1
+                                                                          (dlab hK P J (a ρ) (z ρ) fun k => ↑(h k))
+                                                                          x)}.card ≤
+                                                              4 * Real.log (2 * ↑P.card) ^ (-(1 / 200)) * ↑ρ.1.card ∧
+                                                            ↑{y ∈ ρ.2 |
+                                                                      ¬MassIn ((Real.log (2 * ↑P.card) ^ D) ^ 4) vJ
+                                                                          (labelPop ρ.2
+                                                                            (dlab hK P J (a ρ) (z ρ) fun k => ↑(h k))
+                                                                            y)}.card ≤
+                                                                4 * Real.log (2 * ↑P.card) ^ (-(1 / 200)) * ↑ρ.2.card ∧
+                                                              ∀ A'' ⊆ ρ.1,
+                                                                ↑ρ.1.card ≤ 2 * ↑A''.card →
+                                                                  ∀ (k : ↥J × Fin 2),
+                                                                    Real.exp (3 * Real.log (2 * ↑P.card) ^ (1 / 200)) ≤
+                                                                      ↑(Finset.image
+                                                                            (dlab hK P J (a ρ) (z ρ)
+                                                                              (Pi.single k ↑(h k)))
+                                                                            A'').card
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

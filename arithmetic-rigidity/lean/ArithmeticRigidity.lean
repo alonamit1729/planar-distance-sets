@@ -31,7 +31,9 @@ import ArithmeticRigidity.AssertionB.CountFromGroup
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
 import ArithmeticRigidity.AssertionB.DenominatorSum
+import ArithmeticRigidity.AssertionB.DepthChoice
 import ArithmeticRigidity.AssertionB.DepthClasses
+import ArithmeticRigidity.AssertionB.DepthLabels
 import ArithmeticRigidity.AssertionB.DisplacementCount
 import ArithmeticRigidity.AssertionB.DoublingProgression
 import ArithmeticRigidity.AssertionB.Elimination
