@@ -1269,7 +1269,7 @@ Theorems whose proof is `sorry` in the files of Part I, with a tag:
 | statement | file | tag |
 |---|---|---|
 | `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants |
-| `price_P2_P3` | Price.lean | PRICE: Assertions B and C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P`. Assertion A, `price_P1`, was in this row until 31 December 2026 and is now proved |
+| `price_P2_P3` | Price.lean | PRICE: Assertions B and C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P`. Assertion A, `price_P1`, was in this row until 31 December 2026 and is now proved. Since 1 January 2027 this statement, copied word for word, is proved in Lean 4.35.0 from Price's own Lean library in [`../price-library/`](../price-library); the `sorry` stays here because this project cannot import that library |
 | `paper_dense_subsets_and_gap`, `paper_dense_subsets_general` | Inputs.lean, Price.lean | PAPER: Theorems A and B (Parts II to IV); superseded by `Asm5.inputs_of_literature` |
 | `paper_exact_k_construction` | Inputs.lean | PAPER: Lemma `qr:lem:exactk`; superseded by `PartI.exactKConstruction_of_bernays` |
 
