@@ -1905,6 +1905,28 @@ PASS ArithmeticRigidity.AssertionB.one_le_pureCost [propext, Classical.choice, Q
 PASS ArithmeticRigidity.AssertionB.affCorr_exponents [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.affineCorrelations_of_taoBSG [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_tao [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fiber_mul_card_image_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_pairs_mul_card_image_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_card_le_card_image_mul_pairs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.restrTo_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.restrTo_restrTo [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.restrTo_univ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.restrTo_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.image_restrTo_restrTo [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.image_restrTo_univ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_le_of_support [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.collision_lower [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_zeroSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.collision_upper [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.collision_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.twistHom_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_card_eq_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prime_le_card [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sup_twist [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.count_pm_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_good_unit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.atom_bound_of_unit [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.atom_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -8900,6 +8922,55 @@ fun {ι} {F} [(i : ι) → Field (F i)] [(i : ι) → DecidableEq (F i)] g i =>
                                                             B
 affineCorrelations_of_taoBSG : TaoBSG → AffineCorrelations
 smallDifferenceSets_of_tao : NormalizedSet → StevensDeZeeuw → MurphyEtAl → TaoBSG → JointTest → SmallDifferenceSets
+def ArithmeticRigidity.AssertionB.restrTo.{u_1, u_2} : {ι : Type u_1} →
+  [DecidableEq ι] → {F : ι → Type u_2} → [inst : (i : ι) → Field (F i)] → Finset ι → ((i : ι) → F i) →+ (i : ι) → F i :=
+fun {ι} [DecidableEq ι] {F} [(i : ι) → Field (F i)] I =>
+  { toFun := fun e i => if i ∈ I then e i else 0, map_zero' := ⋯, map_add' := ⋯ }
+def ArithmeticRigidity.AssertionB.twistHom.{u_1} : {F : Type u_1} → [inst : Field F] → F → F × F →+ F × F :=
+fun {F} [Field F] w => { toFun := fun v => (w * v.1, w⁻¹ * v.2), map_zero' := ⋯, map_add' := ⋯ }
+@atom_bound : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_2 : (i : ι) → Field (F i)] [(i : ι) → Fintype (F i)] [inst_4 : (i : ι) → DecidableEq (F i)] {α : Type u_3}
+  {M : Finset α},
+  M.Nonempty →
+    ∀ (w : α → (i : ι) → F i),
+      (∀ m ∈ M, ∀ (i : ι), w m i ≠ 0) →
+        ∀ (p : ι → ℕ) [∀ (i : ι), Fact (Nat.Prime (p i))] [∀ (i : ι), CharP (F i) (p i)]
+          (V : (i : ι) → AddSubgroup (F i × F i)),
+          (∀ (i : ι), ∃ v ∈ V i, v.1 ≠ 0) →
+            (∀ (i : ι), ∃ v ∈ V i, v.2 ≠ 0) →
+              ∀ {K : ℝ},
+                0 < K →
+                  (∀ (I : Finset ι) (v : (i : ι) → F i),
+                      ↑{m ∈ M | (restrTo I) (w m) = (restrTo I) v}.card ≤
+                        K * ↑M.card / √(∏ i ∈ I, ↑(Nat.card ↥(V i)))) →
+                    (∀ m₀ ∈ M,
+                        ∀ (I : Finset ι) (v : (i : ι) → F i),
+                          ↑{m ∈ M | (restrTo I) (w m) = (restrTo I) v}.card ≤
+                            K * ↑M.card / √(∏ i ∈ I, ↑(Nat.card ↥(V i ⊔ AddSubgroup.map (twistHom (w m₀ i)) (V i))))) →
+                      ∀ (I : Finset ι) (v : (i : ι) → F i),
+                        ↑{m ∈ M | (restrTo I) (w m) = (restrTo I) v}.card ≤
+                          2 * 4 ^ Fintype.card ι * K ^ 2 * ↑M.card / ∏ i ∈ I, ↑(p i)
+@collision_bound : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → DecidableEq (F i)] {α : Type u_3} {E : Finset ((i : ι) → F i)},
+  E.Nonempty →
+    ∀ {M : Finset α},
+      M.Nonempty →
+        ∀ (σ : α → (i : ι) → F i) (p : ι → ℝ),
+          (∀ (i : ι), 0 < p i) →
+            ∀ {K : ℝ},
+              1 ≤ K →
+                (∀ (I : Finset ι) (v : (i : ι) → F i),
+                    ↑{m ∈ M | (restrTo I) (σ m) = (restrTo I) v}.card ≤ K * ↑M.card / ∏ i ∈ I, p i) →
+                  (∀ (I : Finset ι), ∏ i ∈ I, p i ≤ K * ↑(Finset.image (⇑(restrTo I)) E).card ^ 2) →
+                    (∀ (I : Finset ι),
+                        ↑(Finset.image (⇑(restrTo I)) E - Finset.image (⇑(restrTo I)) E).card ≤
+                          K * ↑(Finset.image (⇑(restrTo I)) E).card) →
+                      (∀ m ∈ M,
+                          ∀ (I : Finset ι),
+                            ↑(Finset.image (⇑(restrTo I)) E -
+                                    Finset.image (fun x => σ m * x) (Finset.image (⇑(restrTo I)) E)).card ≤
+                              K * ↑(Finset.image (⇑(restrTo I)) E).card) →
+                        ∏ i, p i ≤ 8 ^ Fintype.card ι * K ^ 13 * ↑E.card
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

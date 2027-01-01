@@ -2173,6 +2173,33 @@ standard_only affCorr_exponents
 standard_only affineCorrelations_of_taoBSG
 standard_only smallDifferenceSets_of_tao
 
+-- Sections 12.2 and 12.3 (the joint test (12.1)), as abstract statements: the spans `V_i`, the
+-- choice of the unit `s` and the atom bound (12.4) (`AssertionB/PreservedLines.lean`); the
+-- collision argument: `q_J ≤ 8^b K^13 r_J` from (12.4), (12.5) and the difference bounds of
+-- Section 11.5 (`AssertionB/Collision.lean`).
+standard_only card_fiber_mul_card_image_le
+standard_only card_pairs_mul_card_image_le
+standard_only sq_card_le_card_image_mul_pairs
+standard_only restrTo_apply
+standard_only restrTo_restrTo
+standard_only restrTo_univ
+standard_only restrTo_mul
+standard_only image_restrTo_restrTo
+standard_only image_restrTo_univ
+standard_only prod_le_of_support
+standard_only collision_lower
+standard_only mem_zeroSet
+standard_only collision_upper
+standard_only collision_bound
+standard_only twistHom_apply
+standard_only exists_card_eq_pow
+standard_only prime_le_card
+standard_only card_sup_twist
+standard_only count_pm_le
+standard_only exists_good_unit
+standard_only atom_bound_of_unit
+standard_only atom_bound
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -2975,6 +3002,10 @@ set_option pp.maxSteps 1000000 in
 #check @affCorr_exponents
 #check @affineCorrelations_of_taoBSG
 #check @smallDifferenceSets_of_tao
+#print restrTo
+#print twistHom
+#check @atom_bound
+#check @collision_bound
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
