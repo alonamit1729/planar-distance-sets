@@ -46,6 +46,7 @@ import ArithmeticRigidity.AssertionB.IdealRadii
 import ArithmeticRigidity.AssertionB.IncidenceBound
 import ArithmeticRigidity.AssertionB.IntegralBasis
 import ArithmeticRigidity.AssertionB.IntegralRoots
+import ArithmeticRigidity.AssertionB.IsoscelesTriangles
 import ArithmeticRigidity.AssertionB.JointClasses
 import ArithmeticRigidity.AssertionB.LabelRelation
 import ArithmeticRigidity.AssertionB.LargeClasses
@@ -101,6 +102,7 @@ import ArithmeticRigidity.AssertionB.TestNumerics
 import ArithmeticRigidity.AssertionB.TestOneCount
 import ArithmeticRigidity.AssertionB.TestPhases
 import ArithmeticRigidity.AssertionB.TestRuns
+import ArithmeticRigidity.AssertionB.TestThreeCount
 import ArithmeticRigidity.AssertionB.ValuationBasis
 import ArithmeticRigidity.AssertionB.WideGenerators
 import ArithmeticRigidity.AssertionB.ZeroDivisors
