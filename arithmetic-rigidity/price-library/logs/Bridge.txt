@@ -1,0 +1,3 @@
+'PriceBridge.priceP3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBridge.exists_priceP3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos89.box_improvement_theta' depends on axioms: [propext, Classical.choice, Quot.sound]

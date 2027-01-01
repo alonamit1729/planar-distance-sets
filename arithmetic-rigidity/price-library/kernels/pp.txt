@@ -1,0 +1,144 @@
+theorem PriceBridge.price_P2_P3 :
+  Exists
+    (fun (δ₀ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ₀)
+      (And (ArithmeticRigidity.PriceP2 δ₀) (ArithmeticRigidity.PriceP3 δ₀))) :=
+  _
+
+def ArithmeticRigidity.PriceP2 (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (c₁ : Real),
+  LT.lt c₁ (OfNat.ofNat 1) → (forall (c₀ : Real),
+  LT.lt c₀ (OfScientific.ofScientific 9 Bool.true 1) → Exists
+    (fun (δ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ)
+      (And (LT.lt δ (HDiv.hDiv a._@._internal._hyg.0 (OfNat.ofNat 3)))
+        (Exists
+          (fun (n₁ : Nat) =>
+          forall (P : Finset Complex),
+          LE.le n₁ (Finset.card P) → ArithmeticRigidity.FewDistances c₁ P →
+          ArithmeticRigidity.LiesInFieldOfDegLE P
+              (HMul.hMul (OfNat.ofNat 100)
+                (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2))) →
+          Exists
+            (fun (S : Finset Complex) =>
+            And (LE.le S P)
+              (And (LE.le (HMul.hMul c₀ (Nat.cast (Finset.card P))) (Nat.cast (Finset.card S)))
+                (ArithmeticRigidity.AdmitsBoxDegLE S (HPow.hPow (ArithmeticRigidity.Lof P) δ)
+                  (HMul.hMul (OfNat.ofNat 100)
+                    (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2)))))))))))
+
+def ArithmeticRigidity.PriceP3 (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (θ : Real),
+  LT.lt θ (OfNat.ofNat 1) → Exists
+    (fun (C₀ : Real) =>
+    Exists
+      (fun (Tθ : Real) =>
+      forall (P : Finset Complex) (T : Real) (d : Nat),
+      ArithmeticRigidity.FewDistances θ P → ArithmeticRigidity.AdmitsBox P T d → LE.le
+          (Nat.cast d) (HPow.hPow (Real.log T) (OfNat.ofNat 3)) →
+      LE.le Tθ T → LE.le T (HPow.hPow (ArithmeticRigidity.Lof P) a._@._internal._hyg.0) →
+      Exists
+        (fun (S : Finset Complex) =>
+        And (LE.le S P)
+          (And
+            (LE.le
+              (HMul.hMul (Nat.cast (Finset.card P))
+                (HSub.hSub (OfNat.ofNat 1)
+                  (HDiv.hDiv C₀ (HPow.hPow (Real.log T) (OfNat.ofNat 4)))))
+              (Nat.cast (Finset.card S)))
+            (ArithmeticRigidity.AdmitsBoxDegLE S (Real.sqrt T)
+              (HPow.hPow (Real.log (Real.sqrt T)) (OfNat.ofNat 3)))))))
+
+def ArithmeticRigidity.LiesInFieldOfDegLE (P : Finset Complex) (a._@._internal._hyg.0 : Real) :
+  Prop :=
+  Exists
+    (fun (a : Complex) =>
+    Exists
+      (fun (b : Complex) =>
+      And (Ne a (OfNat.ofNat 0))
+        (Exists
+          (fun (K : IntermediateField Rat Complex) =>
+          And (FiniteDimensional Rat (Subtype (fun (x : Complex) => Membership.mem K x)))
+            (And (ArithmeticRigidity.ConjStable K)
+              (And
+                (LE.le
+                  (Nat.cast
+                    (Module.finrank Rat (Subtype (fun (x : Complex) => Membership.mem K x))))
+                  a._@._internal._hyg.0)
+                (forall (z : Complex),
+                Membership.mem P z → Membership.mem K (HAdd.hAdd (HMul.hMul a z) b))))))))
+
+def ArithmeticRigidity.AdmitsBoxDegLE (P : Finset Complex)
+  (a._@._internal._hyg.0 a._@._internal._hyg.0 : Real) :
+  Prop :=
+  Exists
+    (fun (d : Nat) =>
+    And (LE.le (Nat.cast d) a._@._internal._hyg.0)
+      (ArithmeticRigidity.AdmitsBox P a._@._internal._hyg.0 d))
+
+def ArithmeticRigidity.FewDistances (q : Real) (a._@._internal._hyg.0 : Finset Complex) : Prop :=
+  LE.le (Nat.cast (ArithmeticRigidity.D a._@._internal._hyg.0))
+    (HDiv.hDiv (HMul.hMul q (Nat.cast (Finset.card a._@._internal._hyg.0)))
+      (Real.sqrt
+        (Real.log (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card a._@._internal._hyg.0))))))
+
+theorem Erdos89.first_box_theta :
+  forall {δ θ c₀ : Real},
+  LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfScientific.ofScientific 1 Bool.true 2) → LT.lt θ
+      (OfNat.ofNat 1) →
+  LT.lt c₀ (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 10)) → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (P : Finset Complex),
+    Eq (Finset.card P) n → LE.le (Erdos89.ratio P) θ → Exists
+      (fun (Q : Finset Complex) =>
+      And (LE.le Q P)
+        (And (LE.le (HMul.hMul c₀ (Nat.cast n)) (Nat.cast (Finset.card Q)))
+          (Erdos89.InBox Q (Real.exp (HMul.hMul δ (Erdos89.W n)))
+            (HMul.hMul (OfNat.ofNat 100) (HPow.hPow (Erdos89.W n) (OfNat.ofNat 2)))))))
+    Filter.atTop :=
+  _
+
+theorem Erdos89.first_box_finite :
+  forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfScientific.ofScientific 1 Bool.true 2) →
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (P : Finset Complex),
+    Eq (Finset.card P) n → LE.le (Erdos89.ratio P) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) →
+    Exists
+      (fun (Q : Finset Complex) =>
+      And (LE.le Q P)
+        (And
+          (LE.le (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 80)) (Nat.cast n))
+            (Nat.cast (Finset.card Q)))
+          (Erdos89.InBox Q (Real.exp (HMul.hMul δ (Erdos89.W n)))
+            (HMul.hMul (OfNat.ofNat 100) (HPow.hPow (Erdos89.W n) (OfNat.ofNat 2)))))))
+    Filter.atTop :=
+  _
+
+theorem Erdos89.box_improvement_theta :
+  forall {θ : Real},
+  LT.lt θ (OfNat.ofNat 1) → Filter.Eventually
+    (fun (t : Real) =>
+    forall (P : Finset Complex),
+    Erdos89.Admissible P Erdos89.Rotation.Signal.Wide.Terminal.Rebox.exponent t → LE.le
+        (Erdos89.ratio P) θ →
+    Exists
+      (fun (Q : Finset Complex) =>
+      And (LE.le Q P)
+        (And
+          (LE.le
+            (HMul.hMul (Nat.cast (Finset.card P))
+              (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow t (OfNat.ofNat 4)))))
+            (Nat.cast (Finset.card Q)))
+          (Erdos89.InBox Q (Real.exp (HDiv.hDiv t (OfNat.ofNat 2)))
+            (HPow.hPow (HDiv.hDiv t (OfNat.ofNat 2)) (OfNat.ofNat 3)))))) Filter.atTop :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
