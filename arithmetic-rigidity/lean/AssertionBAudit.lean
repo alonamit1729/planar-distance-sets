@@ -2100,6 +2100,79 @@ standard_only mem_largeCoords
 standard_only three_le_growCost
 standard_only exists_pure_transl_all
 
+-- Section 14.4 of the proof of Lemma 14.1: lines, the sets of directions and the free action of
+-- the slopes on functions with zero line sums (`AssertionB/FreeAction.lean`); the count of the
+-- cosets of the pure translations (`AssertionB/CosetCount.lean`); the removal of the averages
+-- in the chosen directions (`AssertionB/ZeroLineSums.lean`); the count of the maps from the
+-- approximate group (`AssertionB/CountFromGroup.lean`). The assembly: Sections 14.1 and 14.2 with
+-- explicit exponents (`AssertionB/AffineCorrCount.lean`), and Lemma 14.1 from Tao's theorem,
+-- with Proposition 18.1 from it (`AssertionB/AffineCorrProof.lean`).
+standard_only sum_comm_pairs
+standard_only sum_lines_mul_of_ne
+standard_only sum_lines_mul_self
+standard_only sum_sq_nonvertical_le
+standard_only sum_sq_line_pairs_le
+standard_only add_mem_line
+standard_only neg_mem_line
+standard_only mul_mem_line
+standard_only mem_dirSet
+standard_only mem_sclSet
+standard_only zero_mem_dirSet
+standard_only dirSet_empty
+standard_only sclSet_empty
+standard_only add_mem_dirSet
+standard_only neg_mem_dirSet
+standard_only sub_mem_dirSet
+standard_only mul_mem_dirSet
+standard_only sum_dirSet_add
+standard_only sum_dirSet_insert
+standard_only sum_sclSet_insert
+standard_only card_dirSet_insert
+standard_only card_dirSet
+standard_only update_mul_add_single
+standard_only free_action
+standard_only slopeKey_mem_sclSet
+standard_only smul_add_dirSet
+standard_only transl_mul_smul
+standard_only card_mul_sum_eq
+standard_only sum_dirSet_shift
+standard_only heavy_bound
+standard_only light_bound
+standard_only exc_bound
+standard_only card_sq_mul_le_pairs
+standard_only sum_sq_cor_ge
+standard_only cor_add3
+standard_only count_cosets
+standard_only sum_biUnion_le_sums
+standard_only cor_ge_of_sub
+standard_only CorrBounds.of_le
+standard_only corrBounds_abs_removeAt'
+standard_only starDirs_subset
+standard_only remNorm_starDirs_le
+standard_only sum_line_add
+standard_only sum_line_sub_avgL
+standard_only removeAt_starDirs_line_sum
+standard_only sum_sq_sub_removeAt_starDirs_le
+standard_only prod_six_le
+standard_only transl_single_eq
+standard_only transl_sum_mem_pow
+standard_only card_key_fiber_le
+standard_only count_of_approxGroup
+standard_only one_add_pow_le_nine_eighths
+standard_only pairMap_smul
+standard_only pairMap_inj
+standard_only cor_pairMap
+standard_only sum_sq_le_of_corrBounds
+standard_only exists_removed
+standard_only exists_approx_group
+standard_only count_bound
+standard_only card_lt_of_exponents
+standard_only growCost_le_pureCost
+standard_only one_le_pureCost
+standard_only affCorr_exponents
+standard_only affineCorrelations_of_taoBSG
+standard_only smallDifferenceSets_of_tao
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -2892,6 +2965,16 @@ set_option pp.maxSteps 1000000 in
 #check @card_mul_pure_le
 #check @exists_pure_transl
 #check @exists_pure_transl_all
+#print dirSet
+#print starDirs
+#print pairMap
+#check @free_action
+#check @count_cosets
+#check @count_of_approxGroup
+#check @card_lt_of_exponents
+#check @affCorr_exponents
+#check @affineCorrelations_of_taoBSG
+#check @smallDifferenceSets_of_tao
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

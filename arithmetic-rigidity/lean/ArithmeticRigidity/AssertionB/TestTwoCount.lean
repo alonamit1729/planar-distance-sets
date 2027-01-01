@@ -1,6 +1,6 @@
 /-
 The count of test 2 of Section 15.2 of Price's manuscript (Hexagon 2612.03581v1), from Lemma 14.1
-(`AffineCorrelations.lean`, a named hypothesis).
+(`AffineCorrelations.lean`; proved from Tao's theorem in `AffineCorrProof.lean`).
 
 Section 15.2, test 2: "We select projections giving `U1 ≤ R^{0.05}`, `U2 ≤ R^{−0.2}` for
 sufficiently large `A` and then sufficiently large `S`. ... For each reduced map choose an
@@ -787,7 +787,7 @@ theorem test2_numbers {L R κ : ℝ} {b j : ℕ} (hL4 : 4 ≤ L) (hLb : (100 : �
 
 end Numbers
 
-/-- **The map count of test 2 of Section 15.2 from Lemma 14.1** (the named hypothesis
+/-- **The map count of test 2 of Section 15.2 from Lemma 14.1** (the statement
 `AffineCorrelations`): `δ = 1/100`; `κ` the least of the loss exponents and `P₀` the largest of
 the starts of Lemma 14.1 for `m ≤ b` primes; `A ≥ max(6·10⁷, 10⁷/κ)`, `C₁ = 4·2^b`, and `n` so
 large that `log 2n ≥ max(4, 100^{b²}, 1, P₀)`. -/

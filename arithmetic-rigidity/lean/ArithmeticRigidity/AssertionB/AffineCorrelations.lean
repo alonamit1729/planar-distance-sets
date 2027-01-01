@@ -36,7 +36,8 @@ THIS FILE (Claude):
   This is equivalent to the asymptotic form of the manuscript: along a sequence whose losses
   `P^{o(1)}` and `η^{−1}` are eventually below `P^κ`, the uniform form applies; and if the
   uniform form failed for some `m` and `δ`, counterexamples for `κ = 1/k` and `P ≥ k` would form a
-  sequence contradicting the lemma. It is a named hypothesis; it is not proved in this library.
+  sequence contradicting the lemma. It is proved from Tao's theorem (`TaoBSG`) in
+  `AffineCorrProof.lean` (`affineCorrelations_of_taoBSG`).
 * `CorrBounds.mono`, `AffCorrAt.mono`: a smaller loss exponent and a later start keep the lemma.
 -/
 import ArithmeticRigidity.Defs
@@ -91,8 +92,8 @@ def AffCorrAt (m : ℕ) (δ κ P₀ : ℝ) : Prop :=
       (#S : ℝ) < r * P ^ δ
 
 /-- **Lemma 14.1 of the manuscript** (affine correlations on products of finite fields), in
-uniform form: for every `m` and `δ > 0` there are `κ > 0` and `P₀` with `AffCorrAt m δ κ P₀`. A
-named hypothesis; it is not proved in this library. -/
+uniform form: for every `m` and `δ > 0` there are `κ > 0` and `P₀` with `AffCorrAt m δ κ P₀`.
+Proved from Tao's theorem in `AffineCorrProof.lean` (`affineCorrelations_of_taoBSG`). -/
 def AffineCorrelations : Prop :=
   ∀ (m : ℕ) (δ : ℝ), 0 < δ → ∃ κ : ℝ, 0 < κ ∧ ∃ P₀ : ℝ, AffCorrAt m δ κ P₀
 
