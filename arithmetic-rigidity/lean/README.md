@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,514 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,520 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -160,7 +160,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `PartIncidences.lean`, `CellPartition.lean` and `ChildEstimate.lean` the estimates (2.9) and (11.3) that it uses,
   `DepthClasses.lean` the parents, children and parts of Sections 11.1 and 11.3, with (11.3) for points of a field,
   `LopsidedMatches.lean` and `ComparingMasses.lean` the comparison of masses (11.2) of Section 11.2, and
-  `DepthChoice.lean` and `DepthLabels.lean` the choice of depths (11.4) and the joint depth of Section 11.3.
+  `DepthChoice.lean` and `DepthLabels.lean` the choice of depths (11.4) and the joint depth of Section 11.3,
+  and `LabelSums.lean`, `RestrictedMatches.lean` and `UnpopularSums.lean` the restrictions of Section 11.4 with
+  the count of the comparisons at unpopular sums for a pair of rectangles.
   So what is missing
   of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
   Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
@@ -1160,6 +1162,13 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `dlab`, `labelBij_dlab_motK` (depth labels in partial bijection under every comparison),
     `eventually_depth_arith`, `depthChoice` (**(11.4)**, the joint median at least `e^(−10bH)n` and (11.2) at
     the joint depth, at `S = L`, `H = L^(1/200)`, both coordinates at every place of the list).
+  - `LabelSums.lean`, `RestrictedMatches.lean`, `UnpopularSums.lean`: **the restrictions and the unpopular
+    sums** (Section 11.4), from (5.4)–(5.5). `jlab`, `jlab_eq_iff_dlab`, `labelBij_jlab` (labels as elements of
+    the quotients at the depths), `jlab_add_eq_pairSum` (**the label sum** `ℓx + ℓy` read off any match of the
+    swapped motion); `rstMatch`, `motWt`, `Restricted`, `card_unrestricted_le` (**the restrictions and their
+    cost**), `sum_rst_le_of_restricted` (**(11.5)**), `card_rst_image_ge` (the number of label pairs);
+    `repCount`, `card_unpop_fiber_le` (the comparisons at one motion with an unpopular sum: at most
+    `k_g²/T³⁵`), `card_cmp_unpop_pair_le` (**one pair of rectangles**: 3 times the cost plus `Γ/T³⁵`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
