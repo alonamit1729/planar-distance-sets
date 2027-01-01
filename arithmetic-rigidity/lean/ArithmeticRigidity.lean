@@ -3,6 +3,7 @@ import ArithmeticRigidity.AssertionB.AffineContent
 import ArithmeticRigidity.AssertionB.AffineScalars
 import ArithmeticRigidity.AssertionB.AgreementCount
 import ArithmeticRigidity.AssertionB.BadSegments
+import ArithmeticRigidity.AssertionB.BallRectangles
 import ArithmeticRigidity.AssertionB.BallTree
 import ArithmeticRigidity.AssertionB.Box
 import ArithmeticRigidity.AssertionB.BoxCongruences
@@ -27,6 +28,7 @@ import ArithmeticRigidity.AssertionB.ExceptionalPairs
 import ArithmeticRigidity.AssertionB.FactorBounds
 import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FixedIdeal
+import ArithmeticRigidity.AssertionB.GoodPlaces
 import ArithmeticRigidity.AssertionB.GreedyRemoval
 import ArithmeticRigidity.AssertionB.GuthKatzBound
 import ArithmeticRigidity.AssertionB.HeavyClasses
