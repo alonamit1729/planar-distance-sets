@@ -14,7 +14,9 @@ import ArithmeticRigidity.AssertionB.BoxCongruences
 import ArithmeticRigidity.AssertionB.BoxFromRotations
 import ArithmeticRigidity.AssertionB.BoxPoints
 import ArithmeticRigidity.AssertionB.BoxTransport
+import ArithmeticRigidity.AssertionB.CellPartition
 import ArithmeticRigidity.AssertionB.Chain
+import ArithmeticRigidity.AssertionB.ChildEstimate
 import ArithmeticRigidity.AssertionB.ClearedProjection
 import ArithmeticRigidity.AssertionB.CoefficientField
 import ArithmeticRigidity.AssertionB.Collision
@@ -86,6 +88,7 @@ import ArithmeticRigidity.AssertionB.OutlierCounts
 import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairComparisons
 import ArithmeticRigidity.AssertionB.PairsToPoints
+import ArithmeticRigidity.AssertionB.PartIncidences
 import ArithmeticRigidity.AssertionB.PatternCount
 import ArithmeticRigidity.AssertionB.PointLineBound
 import ArithmeticRigidity.AssertionB.PointLineStep
