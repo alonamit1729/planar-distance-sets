@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,498 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,504 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -156,7 +156,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   lemma together: Lemma 14.1 is a theorem from `TaoBSG` (`affineCorrelations_of_taoBSG`). `PreservedLines.lean`
   and `Collision.lean` prove Sections 12.2 and 12.3, the last 2 parts of the proof of the joint test (12.1), as
   abstract statements (the choice of the unit, the atom bound (12.4) and the collision argument), and
-  `PopularSums.lean` and `ProjectedSums.lean` its additive combinatorics (Sections 11.4 and 11.5, (12.2)).
+  `PopularSums.lean` and `ProjectedSums.lean` its additive combinatorics (Sections 11.4 and 11.5, (12.2)), and
+  `PartIncidences.lean`, `CellPartition.lean` and `ChildEstimate.lean` the estimates (2.9) and (11.3) that it uses.
   So what is missing
   of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
   Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
@@ -1121,6 +1122,17 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `card_image_mul_card_le` (comparability), `card_parents_mul_children_le` (**(12.2)**),
     `card_sub_mul_le_of_common` (the triangle estimate for (11.7)), `sum_sum_card_inter`,
     `exists_ref_of_sets` (**the choice of `g₀`**).
+  - `PartIncidences.lean`, `CellPartition.lean`, `ChildEstimate.lean`: **estimates (2.9) and (11.3)**
+    (Sections 2.4 and 11.3), from the point-line theorem (`SpatialBound`, `exists_spatial_bound`) and the
+    bound of Guth and Katz (`guthKatz`) of the Lean proof of Assertion A. `heightFlip`,
+    `matchLine_plane_target`, `planeCap_targets` (**the plane bound by the targets**), `through_pairs`,
+    `le_of_incidence`, `card_rich_rotations_le`, `sum_sq_le_of_tail3`, `sum_sq_part_le` (**one part**);
+    `card_cellPairs_le`, `sum_sqrt_cells_le`, `sum_sq_translations_le`, `sum_sq_part_le_log`,
+    `sum_parts_le`, `sum_products_le`, `sum_small_le`, `sq_big_le`, `cell_final_arith`,
+    `sum_sq_counted_le` (**(2.9)**, with `C₀ = 576C² + 1 + 20C_G + 3456C³ + 96C` and the factor `b⁴`),
+    `cellPartition` (one absolute constant); `sideMatches`, `card_part_le_of_child`,
+    `card_tgt_image_le_one`, `card_src_image_le_one`, `card_part_image_le_one`, `sum_sq_child_le`,
+    `childEstimate` (**(11.3)**, which is (2.9) with `b = 1`), `sum_mul_le_of_sum_sq_le`.
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

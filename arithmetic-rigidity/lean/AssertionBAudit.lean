@@ -2222,6 +2222,55 @@ standard_only card_sub_mul_le_of_common
 standard_only sum_sum_card_inter
 standard_only exists_ref_of_sets
 
+-- Estimates (2.9) and (11.3): the incidence step of Section 2.4 with the plane bound given by the
+-- targets (`AssertionB/PartIncidences.lean`), estimate (2.9) for a partition within each pair of
+-- parent cells (`AssertionB/CellPartition.lean`) and the child estimate (11.3) of Section 11.3
+-- (`AssertionB/ChildEstimate.lean`), from the point-line theorem and the bound of Guth and Katz
+-- in the Lean proof of Assertion A.
+standard_only heightFlip_apply
+standard_only heightFlip_heightFlip
+standard_only matchLine_plane_target
+standard_only matchLine_pair_injective
+standard_only planeCap_targets
+standard_only through_pairs
+standard_only le_of_incidence
+standard_only incidence_terms
+standard_only card_rich_rotations_le
+standard_only sum_sq_le_of_tail3_dyadic
+standard_only sum_sq_le_of_tail3
+standard_only sum_sq_part_le
+standard_only card_cellPairs_filter_fst_le
+standard_only card_cellPairs_filter_snd_le
+standard_only card_cellPairs_le
+standard_only sum_card_cells
+standard_only sum_sqrt_cells_le
+standard_only mem_partMatches
+standard_only card_le_card_matchSet
+standard_only card_partMatches_le_targets
+standard_only sum_sq_translations_le
+standard_only sum_sq_part_le_log
+standard_only sum_parts_le
+standard_only sum_products_le
+standard_only richSq_nonneg
+standard_only sum_richSq
+standard_only card_eq_sum_cellMatches
+standard_only sum_small_le
+standard_only sq_big_le
+standard_only cell_final_arith
+standard_only sum_card_cellParts
+standard_only card_image_snd_cellPart_le
+standard_only sum_sq_counted_le
+standard_only cellPartition
+standard_only mem_sideMatches
+standard_only card_sideMatches
+standard_only card_part_le_of_child
+standard_only card_tgt_image_le_one
+standard_only card_src_image_le_one
+standard_only card_part_image_le_one
+standard_only sum_sq_child_le
+standard_only childEstimate
+standard_only sum_mul_le_of_sum_sq_le
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3031,6 +3080,9 @@ set_option pp.maxSteps 1000000 in
 #check @card_sub_le_of_add
 #check @card_parents_mul_children_le
 #check @exists_ref_of_sets
+#check @sum_sq_part_le
+#check @cellPartition
+#check @childEstimate
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

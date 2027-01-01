@@ -1944,6 +1944,49 @@ PASS ArithmeticRigidity.AssertionB.card_parents_mul_children_le [propext, Classi
 PASS ArithmeticRigidity.AssertionB.card_sub_mul_le_of_common [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.sum_sum_card_inter [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.exists_ref_of_sets [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.heightFlip_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.heightFlip_heightFlip [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.matchLine_plane_target [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.matchLine_pair_injective [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.planeCap_targets [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.through_pairs [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_of_incidence [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.incidence_terms [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rich_rotations_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_le_of_tail3_dyadic [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_le_of_tail3 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_part_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cellPairs_filter_fst_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cellPairs_filter_snd_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cellPairs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_cells [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sqrt_cells_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_partMatches [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_card_matchSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_partMatches_le_targets [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_translations_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_part_le_log [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_parts_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_products_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.richSq_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_richSq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_eq_sum_cellMatches [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_small_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_big_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cell_final_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_cellParts [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_snd_cellPart_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_counted_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cellPartition [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_sideMatches [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sideMatches [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_part_le_of_child [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_tgt_image_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_src_image_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_part_image_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sq_child_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.childEstimate [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_mul_le_of_sum_sq_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9006,6 +9049,78 @@ fun {F} [Field F] w => { toFun := fun v => (w * v.1, w⁻¹ * v.2), map_zero' :=
                 (∀ g ∈ M, ↑(U g).card ≤ r) →
                   ∃ g₀ ∈ M,
                     ↑M.card * a ^ 2 / (2 * ↑V.card * r) ≤ ↑{g ∈ M | a ^ 2 / (2 * ↑V.card) ≤ ↑(U g ∩ U g₀).card}.card
+@sum_sq_part_le : ∀ {C : ℝ},
+  1 ≤ C →
+    PriceEntropy.SpatialBound C →
+      ∀ (E G : Finset (ℂ × ℂ)),
+        (∀ g ∈ G, ‖g.1‖ = 1 ∧ g.1 ≠ 1) →
+          ∀ {h₀ H : ℝ},
+            2 * C ≤ h₀ →
+              h₀ ≤ H →
+                (∀ g ∈ G, h₀ ≤ ↑{a ∈ E | g.1 * a.1 + g.2 = a.2}.card ∧ ↑{a ∈ E | g.1 * a.1 + g.2 = a.2}.card ≤ H) →
+                  ∑ g ∈ G, ↑{a ∈ E | g.1 * a.1 + g.2 = a.2}.card ^ 2 ≤
+                    144 * C ^ 2 * ↑E.card ^ (3 / 2) * (Real.logb 2 (H / h₀) + 1) +
+                        1728 * C ^ 3 * ↑E.card * ↑(Finset.image Prod.snd E).card / h₀ +
+                      48 * C * ↑E.card * H
+cellPartition : ∃ C₀,
+  1 ≤ C₀ ∧
+    ∀ {ι : Type u_1} {κ : Type u_2} {γ : Type u_3} [inst : DecidableEq ι] [inst_1 : DecidableEq κ]
+      [inst_2 : DecidableEq γ] {Q A B : Finset ℂ},
+      A ⊆ Q →
+        B ⊆ Q →
+          ∀ (src : ℂ → ι) (tgt : ℂ → κ) (part : ℂ × ℂ → γ) {lam K₀ : ℝ} {b : ℕ},
+            1 ≤ b →
+              0 ≤ lam →
+                ↑(Finset.image src A).card ≤ K₀ ^ (1 / 10) →
+                  Real.log (2 * ↑Q.card) ≤ K₀ ^ (1 / 100) →
+                    C₀ * ↑b ^ 2 ≤ K₀ →
+                      (∀ (i : ι) (j : κ) (c : γ),
+                          ↑{m ∈ A ×ˢ B | src m.1 = i ∧ tgt m.2 = j ∧ part m = c}.card ≤
+                            lam * ↑{x ∈ A | src x = i}.card * ↑{y ∈ B | tgt y = j}.card) →
+                        ∀ (G : Finset (ℂ × ℂ)) (E : ℂ × ℂ → Finset (ℂ × ℂ)),
+                          (∀ g ∈ G,
+                              ‖g.1‖ = 1 ∧ K₀ ≤ ↑(matchSet Q g.1 g.2).card ∧ ↑(matchSet Q g.1 g.2).card ≤ ↑Q.card / K₀) →
+                            (∀ g ∈ G, ∀ m ∈ E g, m.1 ∈ A ∧ m.2 ∈ B ∧ g.1 * m.1 + g.2 = m.2) →
+                              (∀ g ∈ G,
+                                  ∀ (i : ι), (Finset.image (fun m => tgt m.2) ({m ∈ E g | src m.1 = i})).card ≤ b) →
+                                (∀ g ∈ G,
+                                    ∀ (j : κ), (Finset.image (fun m => src m.1) ({m ∈ E g | tgt m.2 = j})).card ≤ b) →
+                                  (∀ g ∈ G,
+                                      ∀ (i : ι) (j : κ),
+                                        (Finset.image part ({m ∈ E g | src m.1 = i ∧ tgt m.2 = j})).card ≤ b) →
+                                    ∑ g ∈ G, ↑(E g).card ^ 2 ≤
+                                      C₀ * ↑b ^ 4 * ↑Q.card ^ 3 * (Real.log (2 * ↑Q.card) * √lam + K₀ ^ (-(1 / 4)))
+childEstimate : ∃ C₀,
+  1 ≤ C₀ ∧
+    ∀ {ι : Type u_1} {κ : Type u_2} {γ : Type u_3} [inst : DecidableEq ι] [DecidableEq κ] [inst_2 : DecidableEq γ]
+      {Q A B : Finset ℂ},
+      A ⊆ Q →
+        B ⊆ Q →
+          ∀ (par : ℂ → ι) (par' : ℂ → κ) (part : ℂ × ℂ → γ) {lam K₀ : ℝ},
+            0 ≤ lam →
+              ↑(Finset.image par A).card ≤ K₀ ^ (1 / 10) →
+                Real.log (2 * ↑Q.card) ≤ K₀ ^ (1 / 100) →
+                  C₀ ≤ K₀ →
+                    (∀ (i : ι),
+                        ∀ y ∈ B,
+                          ∀ (c : γ), ↑{x ∈ A | par x = i ∧ part (x, y) = c}.card ≤ lam * ↑{x ∈ A | par x = i}.card) →
+                      ∀ (G : Finset (ℂ × ℂ)),
+                        (∀ g ∈ G,
+                            ‖g.1‖ = 1 ∧ K₀ ≤ ↑(matchSet Q g.1 g.2).card ∧ ↑(matchSet Q g.1 g.2).card ≤ ↑Q.card / K₀) →
+                          (∀ g ∈ G,
+                              ∀ x ∈ A,
+                                ∀ x' ∈ A,
+                                  g.1 * x + g.2 ∈ B →
+                                    g.1 * x' + g.2 ∈ B →
+                                      (par x = par x' ↔ par' (g.1 * x + g.2) = par' (g.1 * x' + g.2))) →
+                            (∀ g ∈ G,
+                                ∀ x ∈ A,
+                                  ∀ x' ∈ A,
+                                    g.1 * x + g.2 ∈ B →
+                                      g.1 * x' + g.2 ∈ B →
+                                        par x = par x' → part (x, g.1 * x + g.2) = part (x', g.1 * x' + g.2)) →
+                              ∑ g ∈ G, ↑{x ∈ A | g.1 * x + g.2 ∈ B}.card ^ 2 ≤
+                                C₀ * ↑Q.card ^ 3 * (Real.log (2 * ↑Q.card) * √lam + K₀ ^ (-(1 / 4)))
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

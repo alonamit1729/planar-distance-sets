@@ -192,7 +192,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Forty-eight passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Fifty-one passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -208,7 +208,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~50). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~51). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -220,7 +220,8 @@ finite fields, and the joint test (12.1) of Proposition~12.1. Lemma~14.1 is prov
 (items 46 to~48), with the noncommutative Balog--Szemer\'edi--Gowers theorem of Tao as a
 hypothesis. Of the joint test, the last 2 parts of its proof, Sections 12.2 and~12.3, and the
 additive combinatorics of Sections 11.4 and~11.5 are proved as abstract statements (items 49
-and~50). The estimate (2.6)
+and~50), and the estimates (2.9) and (11.3) that it uses are proved from the point-line theorem
+of Section~2.1 and the bound (2.1) (item 51). The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -238,7 +239,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 50
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 51
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1016,10 +1017,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Forty-eight passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Fifty-one passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~48 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~51 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1089,6 +1090,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 48 & 14.4, 14 & Section~14.4 of the proof of Lemma~14.1 and the assembly of the lemma, with the theorem of Tao: the free action of the slopes, in physical space; the function $f^*$; the count on the cosets of $V$; Sections 14.3 and~14.4 together; Sections 14.1 and~14.2 with explicit exponents; the choice of the exponents; Lemma~14.1, and Proposition~18.1 with the theorem of Tao in its place & \lfile{FreeAction.lean} \lfile{CosetCount.lean} \lfile{ZeroLineSums.lean} \lfile{CountFromGroup.lean} \lfile{AffineCorrCount.lean} \lfile{AffineCorrProof.lean}\\
 49 & 12.2, 12.3 & The last 2 parts of the proof of the joint test (12.1), as abstract statements: a line is preserved only by $\pm1$, the choice of the unit $s$ and the atom bound (12.4); the collision argument, with the fiber bound of (11.6) and (12.5) from (12.4) & \lfile{PreservedLines.lean} \lfile{Collision.lean}\\
 50 & 11.4, 11.5, 12.1 & The additive combinatorics of the joint test, in abelian groups: the bounds for $|X-X|$, $|X+Y|$ and $|X-Y|$ from popular sums with (5.1) and (5.2); projections, the fiber bound (11.6) and the children count (12.2); the triangle estimate and the choice of the reference motion for (11.7) & \lfile{PopularSums.lean} \lfile{ProjectedSums.lean}\\
+51 & 2.4, 11.3 & Estimate (2.9) for a partition within each pair of parent cells, from the point-line theorem of Section~2.1 with the plane bound given by the targets and the bound (2.1); the child estimate (11.3) & \lfile{PartIncidences.lean} \lfile{CellPartition.lean} \lfile{ChildEstimate.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -5727,6 +5729,84 @@ theorem card_parents_mul_children_le (pc : G ->+ H)
 The counts with masses that produce the hypotheses (the deletions of Section~11.4, the common
 partners and the pairs with 3 popular sums) and the incidence restrictions that produce the
 family $M$ are not in this item. They come with Sections 11.2 to~11.4.
+\item \begin{sloppypar}\emph{Sections 2.4 and~11.3: estimate (2.9) and the child estimate
+(11.3).} This item is the third of the pieces of the joint test (12.1). It proves estimate (2.9)
+of Section~2.4, for a partition within each pair of parent cells, and its application, the child
+estimate (11.3) of Section~11.3, in the 3 files that Table~\ref{tab:passages} lists. The
+manuscript: ``Take disjoint source cells and disjoint target cells in $P$ [\dots] If $b$ is
+fixed, $R\le K_0^{0.1}$ and $L\le K_0^{0.01}$, for the number $l_g$ of these matches we have
+$\sum_gl_g^2\ll_bn^3(L\sqrt\lambda+K_0^{-1/4})$ (2.9).'' And: ``Partition potential matches by
+target digit vector minus the prescribed diagonal times source digit vector. Each part has
+fraction $\le\lambda$ by fixing the target point. Each motion uses one part in a parent pair and
+has the partial bijection property. This proves (11.3).''\end{sloppypar}
+
+\emph{What is proved}, for a finite set $Q$ of $n$ complex numbers, $L=\log(2n)$, motions
+$g=(u,t)$ with $|u|=1$ in the middle range $K_0\le k_g\le n/K_0$, source cells the fibers of a
+map on $A\subseteq Q$, target cells the fibers of a map on $B\subseteq Q$, and the parts of the
+product of 2 cells the fibers of a map on pairs, so that cells and parts are disjoint by
+construction. $C\ge1$ is the constant of the point-line theorem of Section~2.1 and $C_G$ that of
+the bound (2.1) of Guth and Katz, both proved in ChatGPT's formal proof of Assertion~A.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{The plane bound by the targets} (\texttt{matchLine\_plane\_target},
+\texttt{planeCap\_targets}): a plane contains at most one line of matches with a given target,
+so at most as many lines of a set $E$ of pairs as $E$ has targets. This is the skew-line
+observation of Section~2.1 with the target fixed; the reflection $s\mapsto-s$ exchanges the
+lines of $(x,y)$ and $(y,x)$. It is the bound that the proof needs, since only the number of
+source cells is bounded.
+\item \emph{One part} (\texttt{card\_rich\_rotations\_le}, \texttt{sum\_sq\_part\_le}): at most
+$36C^2M^{3/2}/r^2+216C^3MT/r^3+6CM/r$ rotations have at least $r\ge2C$ matches in a set of $M$
+pairs with $T$ targets; summed over dyadic ranges, the squares of the counts in $[h_0,H]$ add up
+to at most $144C^2M^{3/2}(\log_2(H/h_0)+1)+1728C^3MT/h_0+48CMH$.
+\item \emph{Estimate (2.9)} (\texttt{sum\_sq\_counted\_le}, \texttt{cellPartition}): suppose
+every part of the product of the cells $i$ and~$j$ has at most $\lambda|A_i||B_j|$ pairs, at most
+$R\le K_0^{1/10}$ source cells are occupied, $L\le K_0^{1/100}$ and $K_0\ge(2Cb)^2$, and at each
+motion $g$ the counted matches $E_g$ relate each source cell to at most $b$ target cells and
+each target cell to at most $b$ source cells, and meet at most $b$ parts in each product. Then
+$\sum_g|E_g|^2\le C_0b^4n^3(L\sqrt\lambda+K_0^{-1/4})$ with
+$C_0=576C^2+1+20C_G+3456C^3+96C$. The proof follows the manuscript: the translations cost at
+most $n^3/K_0$; the cell pairs with fewer than $\sqrt{K_0}$ counted matches at a motion are
+handled by (2.1); for the others, Cauchy--Schwarz with the weights $\sqrt{|A_i||B_j|}$, whose sum
+is at most $bn$, one part with at least $1/b$ of the counted matches of the pair, the bound for
+one part with $h_0=\sqrt{K_0}/b$ and $H=\sqrt{n|B_j|/K_0}$, and the sums over the parts and the
+products. \texttt{cellPartition} gives one absolute constant, which also bounds the threshold:
+$K_0\ge C_0b^2$.
+\item \emph{The child estimate (11.3)} (\texttt{sum\_sq\_child\_le}, \texttt{childEstimate}):
+with parents $\mathrm{par}$ on $A$, target parents $\mathrm{par}'$ on $B$ and the part of a pair
+as a label, suppose that for every target point $y$ the points of a parent whose pair with $y$
+lies in one part are at most $\lambda$ of the parent, that every motion of the family gives a
+partial bijection between parents and target parents and uses one part in a parent pair, and
+that at most $K_0^{1/10}$ parents are occupied. Then $\sum_gl_g^2\le C_0n^3(L\sqrt\lambda+
+K_0^{-1/4})$ for $l_g=|\{x\in A:gx\in B\}|$ and $K_0\ge C_0$. This is (2.9) with $b=1$.
+Cauchy--Schwarz for the comparisons between 2 rectangles (\texttt{sum\_mul\_le\_of\_sum\_sq\_le})
+gives the 2 consequences that the manuscript draws.
+{\small
+\begin{verbatim}
+theorem childEstimate : exists C0 : Real, 1 <= C0 /\
+  forall ... (par : C -> iota) (par' : C -> kappa)
+    (part : C x C -> gamma) ...
+    (hchild : forall i, forall y in B, forall c,
+      #{x in A | par x = i /\ part (x, y) = c}
+        <= lam * #{x in A | par x = i})
+    (hpb : forall g in G, forall x in A, forall x' in A,
+      g x in B -> g x' in B ->
+        (par x = par x' <-> par' (g x) = par' (g x')))
+    (hone : forall g in G, forall x in A, forall x' in A,
+      g x in B -> g x' in B -> par x = par x' ->
+        part (x, g x) = part (x', g x')),
+    sum g in G, #{x in A | g x in B} ^ 2
+      <= C0 * #Q ^ 3 * (log (2 * #Q) * sqrt lam
+        + K0 ^ (-1/4))
+-- with g x = g.1 * x + g.2, A and B in Q, K0 >= C0,
+-- at most K0^(1/10) parents, log (2 * #Q) <= K0^(1/100)
+-- and the motions of G in the middle range; and likewise
+--   cellPartition, sum_sq_counted_le, sum_sq_part_le,
+--   card_rich_rotations_le, planeCap_targets
+\end{verbatim}
+}
+\end{itemize}
+The digits of Section~11.3 (subtracting representatives, dividing by
+powers of the uniformizer and reducing to first residues), which give the 3 hypotheses of the
+child estimate, come with the labels and depths of the next piece.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -5749,7 +5829,8 @@ in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A.
 Items 46 to~48 prove Lemma~14.1, all of Section~14, from the theorem of Tao. Items 49 and~50
 prove Sections 12.2 and~12.3, the last 2 parts of the proof of the joint test, and the additive
-combinatorics of Sections 11.4 and~11.5, as abstract statements. What is left of
+combinatorics of Sections 11.4 and~11.5, as abstract statements, and item~51 the estimates (2.9)
+and (11.3) that the joint test uses. What is left of
 the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
 (12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
 Pham, Rudnev and Stevens and of Tao.
@@ -5820,7 +5901,7 @@ Proposition~22.1 followed. What is left of the proof of Assertion~B is on either
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
 test (12.1) and the 2 elimination estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~50), and
+Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~51), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -5828,7 +5909,7 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 50 passages of
+assistant. So far a proof assistant has checked the 51 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
@@ -5837,7 +5918,7 @@ Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)
 of the 3 tests of Section~15.2, Lemma~14.1 (all of Section~14, with the
 theorem of Tao as a hypothesis), Sections 12.2 and~12.3 and the additive combinatorics of
 Sections 11.4 and~11.5 as abstract statements, and the
-estimates (2.6), (2.7), (2.10), (5.3), (13.1), (14.3), (14.4), (14.5), (15.2),
+estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.3), (13.1), (14.3), (14.4), (14.5), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
