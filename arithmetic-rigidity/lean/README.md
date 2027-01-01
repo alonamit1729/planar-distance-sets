@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,434 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,444 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -139,9 +139,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `FirstRuleCosts.lean`, `TestRuns.lean`, `TestNumerics.lean`, `TestPhases.lean`, `StopRule.lean` and
   `ResidueTests.lean` prove Sections 15.3 and 15.4, and with them that statement, from Propositions 10.1
   and 13.1 in the form that Section 15 uses them and the incidence bound (15.4) of Section 15.1,
-  statements (`NormalizedSet`, `TestIncidences`). So what is missing of Assertion B is the theorem of
-  Sanders, these 2 statements, the joint test (12.1) (Sections 9 to 14, 15.1 and 15.2), the 2 elimination
-  estimates, and Sections 23 to 25. Report:
+  statements (`NormalizedSet`, `TestIncidences`). `MassRanges.lean`, `RepeatedMatches.lean`,
+  `PointLineStep.lean`, `IncidenceBound.lean` and `MapCounts.lean` prove Sections 15.1 and 15.2, and with
+  them the second of these, from the counts of assigned maps of Section 15.2, a statement (`MapCounts`).
+  So what is missing of Assertion B is the theorem of Sanders, `NormalizedSet`, `MapCounts`, the joint
+  test (12.1) (Sections 9 to 14 and the counts of Section 15.2), the 2 elimination estimates, and
+  Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -957,6 +960,23 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     and `TestIncidences`**, `C = 10⁷`, `C_b = max(8K₀, C_b')`), `largeCharacteristics_of_tests`
     (**Proposition 16.1**) and `smallDifferenceSets_of_tests` (**Proposition 18.1** from the 2 statements
     and (12.1)).
+  - `MassRanges.lean`, `RepeatedMatches.lean`, `PointLineStep.lean`, `IncidenceBound.lean`, `MapCounts.lean`:
+    Sections 15.1 and 15.2, the incidence bound (15.4). `massRange` (the heavy classes `C` of a partition with
+    `n < r|C| ≤ 2n`), `rangeHits` (the count `m` of (15.5): classes of the source range with at least 2
+    matches into the target range), `projLines` (the point-pair lines of a motion for a projection),
+    `card_projLines_full_le` (`r|Λ| ≤ 2n²` in the full projection); `heavyCls`, `cellWeight` (`A'_g`),
+    `sum_cellWeight_le` (`∑_g A'_g ≤ C_G(4 + 6 log 2n)n²`, by (15.3)), `card_heavyMatches_le` (at most
+    `n/m_h` singletons), `massIdx`, `repPart`, `sq_card_repPart_le` (**Cauchy–Schwarz for (15.5)**);
+    `count_le_of_incidences` (`N ≤ c²M^(3/2) + c³QM + cM` from the point-line bound of Section 2.1),
+    `sum_sq_bin_le` (one dyadic range of `k_g`, in place of (15.6)), `sum_translations_le`; `LineSums`,
+    `MapCount`, `lineSums_of_mapCount` (the sums `U₁`, `U₂` from a count of reduced maps),
+    `incBound_of_lineSums` (**(15.4) for one test** from its line sums); `incConst`, `inc_arith`,
+    `incBound_of_lineSums_L` (the parameters `θ = L^−1000`, `θ₁ = L^1000`), `MapArith`, `incBound_test1`,
+    `incBound_test2`, `incBound_test3` (the 3 tests), `MapTests`, `MapCounts` (**the counts of assigned maps
+    of Section 15.2**; a statement), `testIncidences_of_mapCounts` (**`TestIncidences` from `MapCounts`**,
+    `C_b = incConst C_G C_I`, `A ≥ max(A₀, 15000150)`), `largeResidueClasses_of_maps`,
+    `largeCharacteristics_of_maps` and `smallDifferenceSets_of_maps` (**Proposition 18.1** from
+    `NormalizedSet`, `MapCounts` and (12.1)).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

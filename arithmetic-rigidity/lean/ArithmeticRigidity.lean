@@ -42,6 +42,7 @@ import ArithmeticRigidity.AssertionB.HeightConditions
 import ArithmeticRigidity.AssertionB.HeightCount
 import ArithmeticRigidity.AssertionB.HeightsOfPairs
 import ArithmeticRigidity.AssertionB.IdealRadii
+import ArithmeticRigidity.AssertionB.IncidenceBound
 import ArithmeticRigidity.AssertionB.IntegralBasis
 import ArithmeticRigidity.AssertionB.IntegralRoots
 import ArithmeticRigidity.AssertionB.JointClasses
@@ -55,7 +56,9 @@ import ArithmeticRigidity.AssertionB.LevelLists
 import ArithmeticRigidity.AssertionB.Lifting
 import ArithmeticRigidity.AssertionB.ListClasses
 import ArithmeticRigidity.AssertionB.LongIndices
+import ArithmeticRigidity.AssertionB.MapCounts
 import ArithmeticRigidity.AssertionB.MarkedParts
+import ArithmeticRigidity.AssertionB.MassRanges
 import ArithmeticRigidity.AssertionB.MiddleRange
 import ArithmeticRigidity.AssertionB.ModuleOverE
 import ArithmeticRigidity.AssertionB.MovingFactors
@@ -70,12 +73,14 @@ import ArithmeticRigidity.AssertionB.PairComparisons
 import ArithmeticRigidity.AssertionB.PairsToPoints
 import ArithmeticRigidity.AssertionB.PatternCount
 import ArithmeticRigidity.AssertionB.PointLineBound
+import ArithmeticRigidity.AssertionB.PointLineStep
 import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.PrescribedLists
 import ArithmeticRigidity.AssertionB.PrimeReciprocals
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.ReferenceSegments
 import ArithmeticRigidity.AssertionB.RemovalOrder
+import ArithmeticRigidity.AssertionB.RepeatedMatches
 import ArithmeticRigidity.AssertionB.ResidueClasses
 import ArithmeticRigidity.AssertionB.ResidueTests
 import ArithmeticRigidity.AssertionB.RichMotions
