@@ -31,6 +31,7 @@ import ArithmeticRigidity.AssertionB.FirstRuleCosts
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.GoodPlaces
 import ArithmeticRigidity.AssertionB.GreedyRemoval
+import ArithmeticRigidity.AssertionB.GridIncidences
 import ArithmeticRigidity.AssertionB.GroupBounds
 import ArithmeticRigidity.AssertionB.GroupCosts
 import ArithmeticRigidity.AssertionB.GroupSegments
@@ -82,6 +83,7 @@ import ArithmeticRigidity.AssertionB.ReferenceSegments
 import ArithmeticRigidity.AssertionB.RemovalOrder
 import ArithmeticRigidity.AssertionB.RepeatedMatches
 import ArithmeticRigidity.AssertionB.ResidueClasses
+import ArithmeticRigidity.AssertionB.ResidueFields
 import ArithmeticRigidity.AssertionB.ResidueTests
 import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
@@ -96,6 +98,7 @@ import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.AssertionB.StopRule
 import ArithmeticRigidity.AssertionB.TestClasses
 import ArithmeticRigidity.AssertionB.TestNumerics
+import ArithmeticRigidity.AssertionB.TestOneCount
 import ArithmeticRigidity.AssertionB.TestPhases
 import ArithmeticRigidity.AssertionB.TestRuns
 import ArithmeticRigidity.AssertionB.ValuationBasis

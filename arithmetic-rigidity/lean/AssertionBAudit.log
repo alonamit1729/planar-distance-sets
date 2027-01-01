@@ -1506,6 +1506,47 @@ PASS ArithmeticRigidity.AssertionB.testIncidences_of_mapCounts [propext, Classic
 PASS ArithmeticRigidity.AssertionB.largeResidueClasses_of_maps [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.largeCharacteristics_of_maps [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_maps [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_of_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_maximalIdeal_valRing [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_eq_redAt_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.intRes_eq_zero_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ringChar_resFld [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.nInt_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameRes_iff_ncoord [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lab_eq_lab_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncoord_omotion [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_rslope [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_rshift_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rmap_fst_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameRes_iff_rmap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_le_gridInc [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_pad [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_lt_of_sdz [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rpow_div_four_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sdz_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_graphZ_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_zshift_graphZ_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.nonempty_of_mem_zclasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_of_mem_zclasses [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.clsLab_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_massRange_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_massRange_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.projLines_eq_filter [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rangeHits_le_incidences [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_le_of_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_mul_max_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.listThr_single_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_pow_le_of_massRange [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mapCount_test1 [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.MapCount.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mapCounts_of_sdz [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.testIncidences_of_sdz [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.largeResidueClasses_of_sdz [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.largeCharacteristics_of_sdz [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_sdz [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -7441,6 +7482,136 @@ testIncidences_of_mapCounts : MapCounts → TestIncidences
 largeResidueClasses_of_maps : NormalizedSet → MapCounts → LargeResidueClasses
 largeCharacteristics_of_maps : NormalizedSet → MapCounts → LargeCharacteristics
 smallDifferenceSets_of_maps : NormalizedSet → MapCounts → JointTest → SmallDifferenceSets
+def ArithmeticRigidity.AssertionB.StevensDeZeeuw : Prop :=
+∃ c₀, 0 < c₀ ∧ ∃ C, SdZBound c₀ C
+def ArithmeticRigidity.AssertionB.SdZBound : ℝ → ℝ → Prop :=
+fun c₀ C =>
+  ∀ (F : Type) [inst : Field F] [inst_1 : DecidableEq F] (A B : Finset F) (Ls : Finset (F × F)),
+    A.card ≤ B.card →
+      A.card * B.card ^ 2 ≤ Ls.card ^ 3 →
+        ↑A.card * ↑Ls.card ≤ c₀ * ↑(ringChar F) ^ 2 →
+          ↑(gridInc A B Ls) ≤ C * (↑A.card ^ (3 / 4) * ↑B.card ^ (1 / 2) * ↑Ls.card ^ (3 / 4) + ↑Ls.card)
+def ArithmeticRigidity.AssertionB.gridInc.{u_1} : {F : Type u_1} →
+  [Field F] → [DecidableEq F] → Finset F → Finset F → Finset (F × F) → ℕ :=
+fun {F} [Field F] [DecidableEq F] A B Ls => {q ∈ (A ×ˢ B) ×ˢ Ls | q.1.2 = q.2.1 * q.1.1 + q.2.2}.card
+def ArithmeticRigidity.AssertionB.MapCounts23 : Prop :=
+∀ (Cd : ℝ) (b : ℕ),
+  2 ≤ b →
+    ∃ A₀,
+      ∀ (A : ℝ),
+        A₀ ≤ A →
+          ∃ C₁ n₀,
+            ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+              n₀ ≤ P.card →
+                ∀ (hK : ConjStable K),
+                  FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                    ∀ (Λ : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                      (∀ 𝔭 ∈ Λ, Real.log (2 * ↑P.card) ^ A < ↑(resChar 𝔭.asIdeal)) →
+                        ∀ (a z₀ : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K),
+                          ∀ P₀ ⊆ P,
+                            ↑P.card ≤ 2 * ↑P₀.card →
+                              (∀ 𝔭 ∈ Λ, ∀ (c : Fin 2), a 𝔭 c ≠ 0) →
+                                (∀ x ∈ P₀, ∀ 𝔭 ∈ Λ, ∀ (c : Fin 2), NInt hK a z₀ 𝔭 c x) →
+                                  (∀ 𝔭 ∈ Λ,
+                                      ∀ (c : Fin 2),
+                                        ∀ x ∈ P₀,
+                                          ↑{y ∈ P₀ | SameRes hK a 𝔭 c x y}.card ≤
+                                            ↑P.card * Real.log (2 * ↑P.card) ^ (-10 ^ 8)) →
+                                    MapTests23 hK a P₀ Λ P.card b A C₁
+def ArithmeticRigidity.AssertionB.MapTests23 : {K : IntermediateField ℚ ℂ} →
+  [NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        Finset ↥K →
+          Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) → ℕ → ℕ → ℝ → ℝ → Prop :=
+fun {K} [NumberField ↥K] hK a P₀ Λ n b A C₁ =>
+  ∀ W ⊆ P₀,
+    (∀ (i : ℕ),
+        ∀ J ⊆ Λ,
+          (∀ 𝔭 ∈ J, InIv n A i (resChar 𝔭.asIdeal)) →
+            2 ≤ J.card →
+              J.card ≤ b →
+                Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+                  (∀ I ⊂ J, ListConcl hK a W I (listThr n I)) →
+                    ¬ListConcl hK a W J (listThr n J) →
+                      ∀ (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2),
+                        LineSums hK a P₀ W (graphZ J c) J n (kStar n) (↑n / ivStart n A i ^ (1 / 2))
+                          (listThr n J / Real.log (2 * ↑n) ^ 1000) (C₁ * ivStart n A i ^ (1 / 20))
+                          (C₁ * ivStart n A i ^ (-1 / 5))) ∧
+      ∀ (i : ℕ),
+        ∀ 𝔭 ∈ Λ,
+          InIv n A i (resChar 𝔭.asIdeal) →
+            ListConcl hK a W {𝔭} (listThr n {𝔭}) →
+              ¬DblConcl hK a W 𝔭 (dblThr n 𝔭) →
+                MapCount hK a P₀ W (bothZ 𝔭) {𝔭} n (kStar n) (↑n / ivStart n A i ^ (1 / 2))
+                  (dblThr n 𝔭 / Real.log (2 * ↑n) ^ 1000) fun r => C₁ * r ^ (4 / 3) * Real.log (2 * ↑n) ^ 16000
+def ArithmeticRigidity.AssertionB.redAt : {K : IntermediateField ℚ ℂ} →
+  [inst : NumberField ↥K] → (𝔭 : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) → ↥K → resFld 𝔭 :=
+fun {K} [NumberField ↥K] 𝔭 y =>
+  if h : (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭) y ≤ 1 then (IsLocalRing.residue ↥(valRing 𝔭)) ⟨y, ⋯⟩
+  else 0
+def ArithmeticRigidity.AssertionB.lab : {K : IntermediateField ℚ ℂ} →
+  [inst : NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+          (𝔭 : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) → Fin 2 → ↥K → resFld 𝔭 :=
+fun {K} [NumberField ↥K] hK a z₀ 𝔭 c x => redAt 𝔭 (ncoord hK a z₀ 𝔭 c x)
+def ArithmeticRigidity.AssertionB.ncoord : {K : IntermediateField ℚ ℂ} →
+  ConjStable K →
+    (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K → ↥K :=
+fun {K} hK a z₀ 𝔭 c x => ((coordHom hK c) x - z₀ 𝔭 c) / a 𝔭 c
+def ArithmeticRigidity.AssertionB.rmap : {K : IntermediateField ℚ ℂ} →
+  [inst : NumberField ↥K] →
+    ConjStable K →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+          (𝔭 : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)) →
+            Fin 2 → Fin 2 → ↥K × ↥K → resFld 𝔭 × resFld 𝔭 :=
+fun {K} [NumberField ↥K] hK a z₀ 𝔭 e ε g => (redAt 𝔭 (rslope hK a 𝔭 e ε g), redAt 𝔭 (rshift hK a z₀ 𝔭 e ε g))
+def ArithmeticRigidity.AssertionB.rslope : {K : IntermediateField ℚ ℂ} →
+  ConjStable K →
+    (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+      IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → Fin 2 → ↥K × ↥K → ↥K :=
+fun {K} hK a 𝔭 e ε g => (coordHom hK (e + ε)) g.1 * a 𝔭 e / a 𝔭 (e + ε)
+def ArithmeticRigidity.AssertionB.rshift : {K : IntermediateField ℚ ℂ} →
+  ConjStable K →
+    (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+      (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K) →
+        IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → Fin 2 → ↥K × ↥K → ↥K :=
+fun {K} hK a z₀ 𝔭 e ε g => ((coordHom hK (e + ε)) g.1 * z₀ 𝔭 e + (coordHom hK (e + ε)) g.2 - z₀ 𝔭 (e + ε)) / a 𝔭 (e + ε)
+@mapCount_test1 : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {a z₀ : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K} {c₀ CS : ℝ},
+  0 < c₀ →
+    SdZBound c₀ CS →
+      ∀ {n : ℕ},
+        0 < n →
+          6 * max CS 1 ≤ Real.log (2 * ↑n) →
+            16 / c₀ ≤ Real.log (2 * ↑n) →
+              4 ≤ Real.log (2 * ↑n) →
+                ∀ {P₀ W : Finset ↥K},
+                  W ⊆ P₀ →
+                    P₀.card ≤ n →
+                      ∀ {𝔭 : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K)},
+                        (∀ (c : Fin 2), a 𝔭 c ≠ 0) →
+                          (∀ x ∈ P₀, ∀ (c : Fin 2), NInt hK a z₀ 𝔭 c x) →
+                            0 < ↑(resChar 𝔭.asIdeal) →
+                              (∀ (c : Fin 2),
+                                  ∀ x ∈ P₀,
+                                    ↑{y ∈ P₀ | SameRes hK a 𝔭 c x y}.card ≤ ↑n * Real.log (2 * ↑n) ^ (-10 ^ 8)) →
+                                ∀ (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2)
+                                  {C₁ : ℝ},
+                                  1 ≤ C₁ →
+                                    MapCount hK a P₀ W (graphZ {𝔭} c) {𝔭} n (kStar n) (↑n / Real.log (2 * ↑n) ^ 1000000)
+                                      (listThr n {𝔭} / Real.log (2 * ↑n) ^ 1000) fun r =>
+                                      C₁ * r * Real.log (2 * ↑n) ^ 40000
+mapCounts_of_sdz : StevensDeZeeuw → MapCounts23 → MapCounts
+testIncidences_of_sdz : StevensDeZeeuw → MapCounts23 → TestIncidences
+largeResidueClasses_of_sdz : NormalizedSet → StevensDeZeeuw → MapCounts23 → LargeResidueClasses
+largeCharacteristics_of_sdz : NormalizedSet → StevensDeZeeuw → MapCounts23 → LargeCharacteristics
+smallDifferenceSets_of_sdz : NormalizedSet → StevensDeZeeuw → MapCounts23 → JointTest → SmallDifferenceSets
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

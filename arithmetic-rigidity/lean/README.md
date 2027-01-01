@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,444 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,450 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -142,9 +142,11 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   statements (`NormalizedSet`, `TestIncidences`). `MassRanges.lean`, `RepeatedMatches.lean`,
   `PointLineStep.lean`, `IncidenceBound.lean` and `MapCounts.lean` prove Sections 15.1 and 15.2, and with
   them the second of these, from the counts of assigned maps of Section 15.2, a statement (`MapCounts`).
-  So what is missing of Assertion B is the theorem of Sanders, `NormalizedSet`, `MapCounts`, the joint
-  test (12.1) (Sections 9 to 14 and the counts of Section 15.2), the 2 elimination estimates, and
-  Sections 23 to 25. Report:
+  `ResidueFields.lean`, `GridIncidences.lean` and `TestOneCount.lean` prove the count of test 1 in it from
+  Theorem 4 of Stevens and de Zeeuw, stated as a hypothesis (`StevensDeZeeuw`). So what is missing of
+  Assertion B is the theorems of Sanders and of Stevens and de Zeeuw, `NormalizedSet`, the counts of tests 2
+  and 3 of Section 15.2 (`MapCounts23`), the joint test (12.1) (Sections 9 to 14 and those counts), the 2
+  elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -977,6 +979,23 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `C_b = incConst C_G C_I`, `A ≥ max(A₀, 15000150)`), `largeResidueClasses_of_maps`,
     `largeCharacteristics_of_maps` and `smallDifferenceSets_of_maps` (**Proposition 18.1** from
     `NormalizedSet`, `MapCounts` and (12.1)).
+  - `ResidueFields.lean`, `GridIncidences.lean`, `TestOneCount.lean`: Section 15.2, **the count of test 1**
+    from the theorem of Stevens and de Zeeuw. `valRing`, `resFld` (the valuation ring of `K` at `𝔭` and its
+    residue field), `redAt` (the residue of an integral element), `ringChar_resFld` (its characteristic is
+    that of `𝓞_K/𝔭`), `ncoord`, `lab` (the label of a point, the residue of its normalized coordinate),
+    `lab_eq_lab_iff` (same label iff same first residue), `rslope`, `rshift`, `rmap` (the reduced map of a
+    motion), `val_rslope` (unit slope), `val_rshift_le` (integral intercept once the motion has a match),
+    `sameRes_iff_rmap` (`g(x)` has the first residue of `y` iff the reduced map sends the label of `x` to
+    that of `y`); `gridInc` (incidences of `A × B` with lines `y = sx + t`), `SdZBound`, `StevensDeZeeuw`
+    (**Theorem 4 of Stevens and de Zeeuw** for lines that are not vertical; a hypothesis), `exists_pad`,
+    `card_lt_of_sdz`, `sdz_arith` (`C(M^(5/4)N^(3/4) + N) < NΛ^−4 r` for `Λ ≥ 6 max(C, 1)`, `r ≥ Λ⁵`);
+    `clsLab`, `card_massRange_le` (at most `r` classes in a mass range), `projLines_eq_filter` (the lines of
+    the full projection from the reduced map), `rangeHits_le_incidences`, `mapCount_test1` (**fewer than
+    `rL^40000` sets of lines** for `log 2n ≥ max(6 max(C, 1), 16/c₀, 4)`), `MapTests23`, `MapCounts23` (the
+    counts of tests 2 and 3; a statement), `mapCounts_of_sdz` (**`MapCounts` from `StevensDeZeeuw` and
+    `MapCounts23`**, constant `max(C₁, 1)`), `testIncidences_of_sdz`, `largeResidueClasses_of_sdz`,
+    `largeCharacteristics_of_sdz` and `smallDifferenceSets_of_sdz` (**Proposition 18.1** from
+    `NormalizedSet`, `StevensDeZeeuw`, `MapCounts23` and (12.1)).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still
