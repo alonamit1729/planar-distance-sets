@@ -192,7 +192,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Fifty-one passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Fifty-two passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -208,7 +208,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~51). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~52). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -221,7 +221,8 @@ finite fields, and the joint test (12.1) of Proposition~12.1. Lemma~14.1 is prov
 hypothesis. Of the joint test, the last 2 parts of its proof, Sections 12.2 and~12.3, and the
 additive combinatorics of Sections 11.4 and~11.5 are proved as abstract statements (items 49
 and~50), and the estimates (2.9) and (11.3) that it uses are proved from the point-line theorem
-of Section~2.1 and the bound (2.1) (item 51). The estimate (2.6)
+of Section~2.1 and the bound (2.1), (11.3) also for points of a number field with its parents,
+children and parts (items 51 and~52). The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -239,7 +240,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 51
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 52
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1017,10 +1018,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Fifty-one passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Fifty-two passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~51 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~52 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1091,6 +1092,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 49 & 12.2, 12.3 & The last 2 parts of the proof of the joint test (12.1), as abstract statements: a line is preserved only by $\pm1$, the choice of the unit $s$ and the atom bound (12.4); the collision argument, with the fiber bound of (11.6) and (12.5) from (12.4) & \lfile{PreservedLines.lean} \lfile{Collision.lean}\\
 50 & 11.4, 11.5, 12.1 & The additive combinatorics of the joint test, in abelian groups: the bounds for $|X-X|$, $|X+Y|$ and $|X-Y|$ from popular sums with (5.1) and (5.2); projections, the fiber bound (11.6) and the children count (12.2); the triangle estimate and the choice of the reference motion for (11.7) & \lfile{PopularSums.lean} \lfile{ProjectedSums.lean}\\
 51 & 2.4, 11.3 & Estimate (2.9) for a partition within each pair of parent cells, from the point-line theorem of Section~2.1 with the plane bound given by the targets and the bound (2.1); the child estimate (11.3) & \lfile{PartIncidences.lean} \lfile{CellPartition.lean} \lfile{ChildEstimate.lean}\\
+52 & 11.1, 11.3 & Parents, children and parts at depths: the partial bijection, one part per parent pair and the child fractions; estimate (11.3) for points of a field, and the comparisons as (12.3) uses them; direct motions between 2 normalizations & \lfile{DepthClasses.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -5806,7 +5808,81 @@ theorem childEstimate : exists C0 : Real, 1 <= C0 /\
 \end{itemize}
 The digits of Section~11.3 (subtracting representatives, dividing by
 powers of the uniformizer and reducing to first residues), which give the 3 hypotheses of the
-child estimate, come with the labels and depths of the next piece.
+child estimate, are item~52.
+\item \begin{sloppypar}\emph{Sections 11.1 and~11.3: parents, children and parts.} This item is
+the fourth of the pieces of the joint test (12.1). It proves, for points of a field with finitely
+many valuations, the facts about labels at depths that the child estimate (11.3) takes from the
+digits, and (11.3) itself for such points, in the file that Table~\ref{tab:passages} lists. The
+manuscript: ``A depth $h$ label on integral elements is reduction modulo $\varpi^hO$, $h\ge0$.
+[\dots] Parents at depth $h$ split into children at $h+1$. Use componentwise depths for tuples of
+coordinates [\dots] Thus each motion gives a partial bijection on those labels, irrespective of
+the target's own depth choices.'' And: ``Within each pair of parents subtract representatives,
+divide each coordinate by the corresponding power of the uniformizer and reduce to first
+residues. Partition potential matches by target digit vector minus the prescribed diagonal times
+source digit vector.''\end{sloppypar}
+
+\emph{What is proved}, for a field $K$ embedded in $\mathbb C$, coordinates $k$ in a finite set,
+each with a discrete valuation $v_k$ (the place), a source coordinate
+$f_k$ and a target coordinate $f'_k$ (the normalized coordinates of 2 rectangles) and depths
+$h_k$; depth $h$ means valuation at most $e^{-h}$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{Parents} (\texttt{SameDepth}, \texttt{depthClass}, \texttt{classRep}): 2 points have
+the same parent when all their coordinates agree to the depths $h$; this is an equivalence
+relation (\texttt{sameDepth\_trans}), and the parent of $x$ in a finite set $A$ is its class
+there, with a chosen representative.
+\item \emph{The partial bijection} (\texttt{sameDepth\_map\_iff}): if $f'_k(gx)=\mu_kf_k(x)+\tau_k$
+with every $\mu_k$ a unit, then $gx$ and $gx'$ have the same parent at the source depths in the
+target coordinates exactly when $x$ and $x'$ have the same parent.
+\item \emph{The parts} (\texttt{partLabel}): the part of a pair $(x,y)$ is, in each coordinate,
+the class of $f'_k(y)-f'_k(y_0)-\mu_{0,k}(f_k(x)-f_k(x_0))$ modulo depth $h_k+1$, with $x_0$,
+$y_0$ the representatives of the parents of $x$ and $y$ and $\mu_0$ the prescribed multipliers.
+Dividing by $\varpi^h$ and reducing to first residues identifies depth $h$ modulo depth $h+1$
+with the residue field, so this is the manuscript's digit vector; no uniformizer is needed.
+\item \emph{One part per parent pair} (\texttt{partLabel\_eq\_of\_match}): if moreover
+$v_k(\mu_k-\mu_{0,k})<1$, the matches of $g$ from one parent have the same part, since a nonunit
+times an element of depth $h$ has depth $h+1$ (\texttt{val\_mul\_le\_depth\_succ}).
+\item \emph{Fixing the target point} (\texttt{sameDepth\_succ\_of\_partLabel\_eq},
+\texttt{card\_part\_le\_depth}): points of one parent whose pairs with the same $y$ lie in one
+part have the same child, so if no child holds more than $\lambda$ of its parent, no part does.
+\item \emph{Estimate (11.3) for points of $K$} (\texttt{childEstimate\_depths}): with at most
+$K_0^{1/10}$ occupied parents and every motion of the family in the middle range with unit
+multipliers of the prescribed first residues, $\sum_gl_g^2\le C_0n^3(L\sqrt\lambda+K_0^{-1/4})$,
+with the constant $C_0$ of item~51; the 3 hypotheses of \texttt{childEstimate} are the facts
+above. \emph{The comparisons} (\texttt{comparisonEstimate\_depths}): with the same hypotheses on
+both sides of a rectangle $A\times B$, the comparisons with a rectangle $A'\times B'$ at these
+multipliers number at most $C_0n^3(L\sqrt\lambda+K_0^{-1/4})$, which is how (12.3) uses (11.3).
+\item \emph{Direct motions in a number field} (\texttt{ncoord\_direct}, \texttt{val\_dslope}): a
+motion $g=(u,t)$ acts on the normalized coordinates of 2 rectangles by
+$f'(ux+t)=\sigma_c(u)\,\frac{a}{a'}\,f(x)+\tau$, and $\sigma_c(u)a/a'$ is a unit as soon as $g$
+maps one segment of the first rectangle onto one of the second, since the cross-differences are
+units.
+{\small
+\begin{verbatim}
+theorem childEstimate_depths : exists C0 : Real, 1 <= C0 /\
+  forall ... (emb : K ->+* Complex)
+    (v : nu -> Valuation K (WithZero (Multiplicative Int)))
+    (f f' : nu -> K -> K) (h : nu -> Int) (mu0 : nu -> K),
+    (forall k, v k (mu0 k) = 1) -> ... ->
+    (forall x in A, #(depthClass A v f (h + 1) x)
+      <= lam * #(depthClass A v f h x)) ->
+    (forall g in G, exists mu tau : nu -> K, forall k,
+      v k (mu k) = 1 /\ v k (mu k - mu0 k) < 1 /\
+      forall x in A, f' k (g.1 * x + g.2)
+        = mu k * f k x + tau k) ->
+    sum g in G, #{x in A | g.1 * x + g.2 in B} ^ 2
+      <= C0 * #P ^ 3 * (log (2 * #P) * sqrt lam
+        + K0 ^ (-1/4))
+-- with A and B in P, K0 >= C0, at most K0^(1/10)
+-- parents on A, log (2 * #P) <= K0^(1/100) and the
+-- motions of G in the middle range; and likewise
+--   comparisonEstimate_depths, sameDepth_map_iff,
+--   partLabel_eq_of_match, card_part_le_depth
+\end{verbatim}
+}
+\end{itemize}
+The depths themselves, chosen in Section~11.3 by (11.2) and (11.4) and in Section~12.1 from the
+long generators, and the child fractions, which come from (11.6) and (12.2), are not in this
+item.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -5829,8 +5905,9 @@ in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A.
 Items 46 to~48 prove Lemma~14.1, all of Section~14, from the theorem of Tao. Items 49 and~50
 prove Sections 12.2 and~12.3, the last 2 parts of the proof of the joint test, and the additive
-combinatorics of Sections 11.4 and~11.5, as abstract statements, and item~51 the estimates (2.9)
-and (11.3) that the joint test uses. What is left of
+combinatorics of Sections 11.4 and~11.5, as abstract statements, and items 51 and~52 the
+estimates (2.9) and (11.3) that the joint test uses, the second also for points of a number
+field. What is left of
 the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
 (12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
 Pham, Rudnev and Stevens and of Tao.
@@ -5901,7 +5978,7 @@ Proposition~22.1 followed. What is left of the proof of Assertion~B is on either
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
 test (12.1) and the 2 elimination estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~51), and
+Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~52), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -5909,7 +5986,7 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 51 passages of
+assistant. So far a proof assistant has checked the 52 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
