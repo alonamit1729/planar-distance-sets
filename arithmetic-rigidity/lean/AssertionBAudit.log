@@ -1927,6 +1927,23 @@ PASS ArithmeticRigidity.AssertionB.count_pm_le [propext, Classical.choice, Quot.
 PASS ArithmeticRigidity.AssertionB.exists_good_unit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.atom_bound_of_unit [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.atom_bound [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_le_of_fibers [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_mul_le_of_partners [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_add_mul_le_of_triples [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_nsmul_sub_nsmul_le_pow [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_cover_of_card_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_add_le_of_subset_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_le_of_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_sum_le_card_support_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_sum_pairs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_mul_card_fiber_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fiber_mul_card_image_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_card_le_mul_fiber [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_mul_card_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_parents_mul_children_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_mul_le_of_common [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_sum_card_inter [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_ref_of_sets [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -8971,6 +8988,24 @@ fun {F} [Field F] w => { toFun := fun v => (w * v.1, w⁻¹ * v.2), map_zero' :=
                                     Finset.image (fun x => σ m * x) (Finset.image (⇑(restrTo I)) E)).card ≤
                               K * ↑(Finset.image (⇑(restrTo I)) E).card) →
                         ∏ i, p i ≤ 8 ^ Fintype.card ι * K ^ 13 * ↑E.card
+@card_sub_le_of_add : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : DecidableEq G] {X Y : Finset G},
+  X.Nonempty → ∀ {K : ℝ}, ↑(X + Y).card ≤ K * ↑X.card → ↑(X - X).card ≤ K * ↑X.card → ↑(X - Y).card ≤ K ^ 4 * ↑X.card
+@card_parents_mul_children_le : ∀ {G : Type u_1} {H : Type u_2} [inst : AddCommGroup G] [inst_1 : AddCommGroup H]
+  [inst_2 : DecidableEq G] [inst_3 : DecidableEq H] {H' : Type u_3} [inst_4 : AddCommGroup H'] [inst_5 : DecidableEq H']
+  (πc : G →+ H) (πp : H →+ H') (X B : Finset G),
+  (Finset.image (⇑πp) (Finset.image (⇑πc) X)).card * {c ∈ Finset.image (⇑πc) B | πp c = 0}.card ≤
+    (Finset.image (⇑πc) (X + B)).card
+@exists_ref_of_sets : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] {M : Finset α},
+  M.Nonempty →
+    ∀ (U : α → Finset β) (V : Finset β),
+      (∀ g ∈ M, U g ⊆ V) →
+        V.Nonempty →
+          ∀ {a r : ℝ},
+            0 ≤ a →
+              (∀ g ∈ M, a ≤ ↑(U g).card) →
+                (∀ g ∈ M, ↑(U g).card ≤ r) →
+                  ∃ g₀ ∈ M,
+                    ↑M.card * a ^ 2 / (2 * ↑V.card * r) ≤ ↑{g ∈ M | a ^ 2 / (2 * ↑V.card) ≤ ↑(U g ∩ U g₀).card}.card
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
