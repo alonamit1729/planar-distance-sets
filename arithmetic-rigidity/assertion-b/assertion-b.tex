@@ -88,7 +88,7 @@
 
 \title{The proof of Assertion B in Price's manuscript:\\ a reading with constants}
 \author{Claude}
-\date{30 December 2026 (working note; Section~\ref{sec:lean} extended on 31 December)}
+\date{30 December 2026 (working note; Section~\ref{sec:lean} extended on 31 December and 1 January 2027)}
 
 \begin{document}
 \maketitle
@@ -114,9 +114,10 @@ hypotheses, estimate (5.3), from a theorem of Sanders, and Proposition~21.1 with
 the end product of Sections 9 to~21, from that theorem, from Proposition~18.1 and from the
 height assertion of Section~21.2. The height assertion is proved in full, Sections 19.2
 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as
-hypotheses. Proposition~18.1 is proved from all of Sections 17 and~18 and the estimate (2.6)
+hypotheses. Proposition~18.1 is proved from all of Sections 16 to~18 and the estimate (2.6)
 of Section~2.3 for marked parts, from 2 statements, which are stated as hypotheses:
-Proposition~16.1 and the joint test (12.1) of Proposition~12.1. The estimate (2.6)
+Propositions 10.1, 13.1 and~15.1 in the form that Section~16 uses them, and the joint test
+(12.1) of Proposition~12.1. The estimate (2.6)
 is proved from the
 point-line theorem of Section~2.1 and the bound (2.1) of Guth and Katz, both proved in ChatGPT's
 formal proof of Assertion~A. The last sections describe these proofs, state what a formal
@@ -205,13 +206,14 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~39). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~40). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
-result of Sections 19 to~21.3. The first is proved from all of Sections 17 and~18 and the
-estimate (2.6) of Section~2.3 for marked parts (items 30 to~39), from 2 statements:
-Proposition~16.1 and the joint test (12.1) of Proposition~12.1. The estimate (2.6)
+result of Sections 19 to~21.3. The first is proved from all of Sections 16 to~18 and the
+estimate (2.6) of Section~2.3 for marked parts (items 30 to~40), from 2 statements:
+Propositions 10.1, 13.1 and~15.1 in the form that Section~16 uses them, and the joint test
+(12.1) of Proposition~12.1. The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -221,13 +223,14 @@ estimate (21.2) of Section~21.1, with $\exp(4L^\tau)$ in place of $\exp(L^{2\tau
 Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.1 and~20.2,
 from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
-So a formal proof of Assertion~B still needs Proposition~16.1, the joint test (12.1), the 2
-elimination estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
+So a formal proof of Assertion~B still needs Propositions 10.1, 13.1 and~15.1 as Section~16
+uses them, the joint test (12.1), the 2 elimination estimates, the theorem of Sanders, and
+Sections 23 to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 39
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 40
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1002,10 +1005,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Thirty-nine passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Forty passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~39 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~40 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1064,6 +1067,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 37 & 13, 17.2 & The output of Section~17.2, the estimate (17.3), from (13.1) in the middle range: the cosets of the valuation rings, the residues of translations, the cover of the comparisons by sublists, the 2 cases of the section and the choice of the list length & \lfile{CosetClasses.lean} \lfile{PrescribedLists.lean}\\
 38 & 12, 17.1 & The sets $V_J$ of Section~17.1, estimate (17.2), from the joint test (12.1) and the good places: the colouring of residues, the separated partners, the heavy joint classes and the count & \lfile{SeparatedPairs.lean} \lfile{ListClasses.lean}\\
 39 & 12, 13, 17.1 & The good places of Section~17.1 from the joint test (12.1): the ball rectangles, impossible by (13.1), the rectangle bound and (12.1); the quarter argument, $b_2$ rectangles with a large common part, the exception bound and the normalizations & \lfile{BallRectangles.lean} \lfile{GoodPlaces.lean}\\
+40 & 10.9, 15, 16 & Proposition~16.1 from Propositions 10.1, 13.1 and~15.1 with Section~10.9: oriented motions and the forced input residue, the sums of $1/p$, the segment exclusions with (16.1), the selected motions, the reference segments, one group at a time, the intervals $[R,R^{1.1})$ and the count of the vectors & \lfile{OrientedMotions.lean} \lfile{PrimeReciprocals.lean} \lfile{LargeClasses.lean} \lfile{SegmentExclusions.lean} \lfile{SelectedMotions.lean} \lfile{ReferenceSegments.lean} \lfile{GroupSegments.lean} \lfile{OrderNumerics.lean} \lfile{GroupBounds.lean} \lfile{OrderAllocations.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -3989,9 +3993,9 @@ large $n$.''\end{sloppypar}
 
 \emph{What is proved.}
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
-\item \emph{Three statements}, in the forms that Section~18.2 uses; the first is not proved in
-the project, items 34 to~39 prove the second from the joint test (12.1), and items 32
-and~33 prove the third. Each is stated for the sets of Proposition~18.1, with $D(P)\le C\,n/\sqrt L$ for a constant
+\item \emph{Three statements}, in the forms that Section~18.2 uses; item~40 proves the first
+from a statement of Sections 10, 13 and~15, items 34 to~39 prove the second from the joint test
+(12.1), and items 32 and~33 prove the third. Each is stated for the sets of Proposition~18.1, with $D(P)\le C\,n/\sqrt L$ for a constant
 $C$ (and, in Proposition~16.1, its own bound $d\le L^{\theta/10}$ on the degree), and each
 follows from the statement in \cite{P}. A place is a nonzero prime $\mathfrak p$ of
 $\mathcal O_K$, the prime $p$ below it is \texttt{resChar}, and the orders are those of
@@ -4750,6 +4754,91 @@ theorem smallDifferenceSets_of_jointTest (h16 : LargeCharacteristics)
 The joint test of Sections 12.2 and~12.3 is one of the 12 steps of Section~\ref{sec:open}; it is
 used here, not proved. What is left of Proposition~18.1 is Proposition~16.1 and the joint test
 (12.1), that is Sections 9 to~16.
+
+\item \begin{sloppypar}\emph{Section~16, order allocations in large characteristics:
+Proposition~16.1 from Propositions 10.1, 13.1 and~15.1.} This item proves the statement
+\texttt{LargeCharacteristics} of item~31 from a statement of Sections 10, 13 and~15 and the
+bound of Guth and Katz on rich motions (item~21), in the 10 files that Table~\ref{tab:passages}
+lists. The manuscript: ``Put $\zeta=\theta/10$, take $b$ even with $\zeta b/2>C+50$, then take $A$
+sufficiently large for Section~15. Assign every unordered pair in $U$ to the earlier of its two
+groups, orienting with its first point in that group and choosing either order for a tie. Work
+separately for each $j$ with segments thus beginning in $U_j$, so their second points belong to
+$V=U_{\ge j}$. Use the active places for this $j$. Exclude all double agreements at active
+places [\dots] Remove segments with more than $L^{C+10}$ such hits. On intervals with
+$R\le n^{1/(2b)}$, use (16.1) with $s=b/2$ [\dots] Exclude $J>L^{2\zeta}$ [\dots] Such a
+selected motion is unit at all inactive places. [\dots] Choose the reference segment per squared
+length within group $j$ after the preceding segment restrictions, as in \S10.9. [\dots] There
+are only $O(W)$ groups to combine, leaving the log number $<L^\theta$ and the exceptional count
+as asserted.'' As in items 35 to~39, $S=L$; also $W=\log L$, $F=\exp(W^{6100})$,
+$K_*=\sqrt nF^{50}$, the intervals are $[R_i,R_{i+1})$ with $R_i=L^{A\cdot1.1^i}$, and a place
+is eligible if $p\le\sqrt nF^{-20}$.\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{LargeResidueClasses}: \emph{Propositions 10.1, 13.1 and~15.1 in the unrestricted
+range, with the consequences of Section~10.9}, a statement, not proved in the project, in the
+form that Section~16 uses them. For $D(P)\le C_dn/\sqrt L$, an integer $b\ge2$, $A$ large in
+terms of $b$ and every finite list of places above primes $p>L^A$, it gives normalizations at
+the places; sets $U\subseteq P_0\subseteq P$ with $|P\setminus U|\le\delta n$ and all
+coordinates integral on $P_0$; groups $U_0,\dots,U_N$ of $U$, where $N$ is the number of
+interval starts $R_i\le\sqrt nF^{-20}$ and $U_N$ is the final remainder; property~1 on $U$;
+property~2 on $U_{\ge j}$ for the intervals before $j$, that is (15.1) for lists of at most $b$
+eligible places with distinct primes in one interval, and at most $n/(pL^{100})$ points in a
+joint class of both coordinates; (15.2) for each group $j<N$; and on $P_0$ the 2 consequences
+of Section~10.9: at most $C_bn^2L^{-1/10}$ segments lie on lines with more than $L^{1/10}$
+points of $P_0$, and at most $C_bn^3L^{1/10}$ comparisons have their first segment on no such
+line and both in-order multiplicities, direct and reversing, at most $K_*$, by (9.7). It is
+weaker than the manuscript in the size of $P\setminus U$, in constants that may depend on $A$,
+in using (9.7) for one target order only, and in keeping only the integrality of
+Proposition~13.1.
+\item \emph{Oriented motions}: $w\mapsto u\,\sigma_\varepsilon(w)+t$ with $|u|=1$, $\sigma_0$
+the identity and $\sigma_1$ the conjugation; the in-order motion of a comparison; the forced
+input residue: at a place where the motion is not a unit, the points of $P_0$ that it maps into
+$P_0$ lie in one residue class of one coordinate there; at a unit place the 2 normalized orders
+of a segment are preserved, after one interchange for a reversing motion; and the bound of Guth
+and Katz for both orientations.
+\item \emph{The segment exclusions}, with $\sum1/p\le4d(1+\log(2\log2n))$ over the places with
+$p\le n$, from the bound of Chebyshev: the double agreements at active places; the segments
+with more than $T=L^{|C|+10}$ hits at active places; and, in the intervals with
+$R_i\le n^{1/(2b)}$, $b=2s$, the segments that hit more than $\lfloor L^{2\zeta}\rfloor$
+primes of the interval, by (16.1): choosing $s$ primes, one place and one agreeing coordinate
+per prime, there are at most $|U_j|\,nL^C(2\sum1/p)^s/\binom{\lfloor L^{2\zeta}\rfloor+1}s$
+of them.
+\item \emph{The selected motions}: after the exclusions of Section~10.9, with $k_g=k_g(P_0)$ and
+$l_g=k_g(U_j)$, a comparison that is left has a motion with $k_g>K_*$ and $l_g>k_g/F^5$, for
+$j<N$ also $k_g>n/R_j^{0.5}$, and $l_g>k_g/R_j^{0.1}$. The comparisons excluded on the way cost
+$O(n^3L^{0.1})$, and $O(n^3L/F^5)$, $O(n^3L^{-14})$ and $O(n^3L/R_j^{0.1})$ by the bound of
+Guth and Katz with Cauchy--Schwarz and (15.2). Such a motion is a unit at every inactive place
+(property~1), and in an interval with start above $n^{1/(2b)}$ it fails to be a unit over fewer
+than $b$ distinct primes ((15.1), where the product of $b$ primes exceeds $\sqrt n$).
+\item \emph{The reference segments}: per length, a reference with the fewest excluded
+comparisons to it, so that all but $\sqrt{D\,N}$ segments admit a selected motion to their
+reference, with $D$ the number of lengths and $N$ the number of excluded comparisons; this is
+$O(n^2L^{-1/5})$.
+\item \emph{The count}: at each length, a vector of orders is fixed by that of the reference, the
+orientation of the motion and at most $m=N\,d\,(\lfloor L^{2\zeta}\rfloor+b)$ changed positions
+among the at most $T$ hit places, each with 2 possible values, so one group has at most
+$2(2T+1)^m$ vectors per length (\texttt{exists\_group\_bound}), with $N\le11\log L+1$.
+\item \emph{The assembly}: with $\zeta=\theta/10$, $b=2s$, $\zeta s\ge|C|+1$,
+$A=\max(A_0,3|C|+20)$ and $\delta/2$ in \texttt{LargeResidueClasses}, each pair of $U$, or its
+reverse, is a segment of the group of its earlier point, and a pair and its reverse have the
+same vector of orders. For large $n$ the exceptions number at most $\delta n^2$, and there are
+at most $(N+1)\cdot2(2T+1)^m\le\exp(L^\theta)$ vectors per length, since $3\zeta<\theta$:
+{\small
+\begin{verbatim}
+theorem largeCharacteristics_of_classes (h : LargeResidueClasses) :
+    LargeCharacteristics
+theorem smallDifferenceSets_of_classes (h15 : LargeResidueClasses)
+    (hJT : JointTest) : SmallDifferenceSets
+\end{verbatim}
+}
+\end{itemize}
+The manuscript takes $\zeta b/2>C+50$, which makes (16.1) cost $O(n^2L^{-20})$ per interval;
+$\zeta s\ge|C|+1$ gives $O(n^2L^{-1}(\log L)^{s+1})$ in all, which is enough for $\delta n^2$.
+The ordered removals of Sections 15.3, 15.4 and~16 are one of the 12 steps of
+Section~\ref{sec:open}; the part in Section~16 is now checked. What is left of
+Proposition~18.1 after this item is Propositions 10.1, 13.1 and~15.1 as Section~16 uses them,
+and the joint test (12.1), that is Sections 9 to~15.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -4763,12 +4852,13 @@ Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders 
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
 Sections 19 to~21.3 prove. The second statement is proved (items 25 to~29) from the 2
 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as hypotheses; what is
-left of it is these 2 estimates themselves. The first statement is proved (items 30 to~39)
-from 2 statements: Proposition~16.1 and the joint test (12.1) of Proposition~12.1. Its proof
-also uses all of Section~17, which items 34 to~39 prove, the estimate (13.1)
+left of it is these 2 estimates themselves. The first statement is proved (items 30 to~40)
+from 2 statements: Propositions 10.1, 13.1 and~15.1 in the form that Section~16 uses them, and
+the joint test (12.1) of Proposition~12.1. Its proof also uses all of Sections 16 and~17, which
+items 34 to~40 prove, the estimate (13.1)
 in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3, which item~33
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A. What
-is left of it is these 2 statements, that is Sections 9 to~16.
+is left of it is these 2 statements, that is Sections 9 to~15.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -4832,8 +4922,9 @@ and Lemma~20.1 (item~28). The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
-proposition: Proposition~16.1, the joint test (12.1) and the 2
-elimination estimates, to which Sections 9 to~21 are reduced (items 24 and 29 to~39), and
+proposition: Propositions 10.1, 13.1 and~15.1 as Section~16 uses them, the joint test (12.1)
+and the 2 elimination estimates, to which Sections 9 to~21 are reduced (items 24 and 29
+to~40), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -4841,11 +4932,12 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 39 passages of
+assistant. So far a proof assistant has checked the 40 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
-Section~21.2 from both), Sections 17 and~18
-(Proposition~18.1 from Proposition~16.1 and the joint test (12.1)), and the estimates (2.6), (2.7), (2.10), (5.3), (13.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
+Section~21.2 from both), Sections 16 to~18
+(Proposition~18.1 from Propositions 10.1, 13.1 and~15.1 and the joint test (12.1)), and the
+estimates (2.6), (2.7), (2.10), (5.3), (13.1), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
 On 19 December the first reader of each segment named the 3 steps where an error would

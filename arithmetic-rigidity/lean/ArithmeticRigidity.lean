@@ -30,6 +30,8 @@ import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FixedIdeal
 import ArithmeticRigidity.AssertionB.GoodPlaces
 import ArithmeticRigidity.AssertionB.GreedyRemoval
+import ArithmeticRigidity.AssertionB.GroupBounds
+import ArithmeticRigidity.AssertionB.GroupSegments
 import ArithmeticRigidity.AssertionB.GuthKatzBound
 import ArithmeticRigidity.AssertionB.HeavyClasses
 import ArithmeticRigidity.AssertionB.HeightAssertion
@@ -42,6 +44,7 @@ import ArithmeticRigidity.AssertionB.IntegralBasis
 import ArithmeticRigidity.AssertionB.IntegralRoots
 import ArithmeticRigidity.AssertionB.JointClasses
 import ArithmeticRigidity.AssertionB.LabelRelation
+import ArithmeticRigidity.AssertionB.LargeClasses
 import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.LatticePoints
 import ArithmeticRigidity.AssertionB.LengthComparisons
@@ -56,6 +59,9 @@ import ArithmeticRigidity.AssertionB.ModuleOverE
 import ArithmeticRigidity.AssertionB.MovingFactors
 import ArithmeticRigidity.AssertionB.MovingProduct
 import ArithmeticRigidity.AssertionB.NonzeroProjection
+import ArithmeticRigidity.AssertionB.OrderAllocations
+import ArithmeticRigidity.AssertionB.OrderNumerics
+import ArithmeticRigidity.AssertionB.OrientedMotions
 import ArithmeticRigidity.AssertionB.OutlierCounts
 import ArithmeticRigidity.AssertionB.Overlap
 import ArithmeticRigidity.AssertionB.PairComparisons
@@ -64,13 +70,17 @@ import ArithmeticRigidity.AssertionB.PatternCount
 import ArithmeticRigidity.AssertionB.PointLineBound
 import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.PrescribedLists
+import ArithmeticRigidity.AssertionB.PrimeReciprocals
 import ArithmeticRigidity.AssertionB.ProjectionFibers
+import ArithmeticRigidity.AssertionB.ReferenceSegments
 import ArithmeticRigidity.AssertionB.ResidueClasses
 import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.RotationField
 import ArithmeticRigidity.AssertionB.Rounding
 import ArithmeticRigidity.AssertionB.SampledPrimes
+import ArithmeticRigidity.AssertionB.SegmentExclusions
+import ArithmeticRigidity.AssertionB.SelectedMotions
 import ArithmeticRigidity.AssertionB.SeparatedPairs
 import ArithmeticRigidity.AssertionB.ShortModel
 import ArithmeticRigidity.AssertionB.SmallMatches
