@@ -1777,6 +1777,55 @@ standard_only largeResidueClasses_of_sdz
 standard_only largeCharacteristics_of_sdz
 standard_only smallDifferenceSets_of_sdz
 
+-- Section 15.2, test 3: the count of reduced maps (`MapCount`) from the named hypothesis
+-- `MurphyEtAl` (Theorem 4 of Murphy, Petridis, Pham, Rudnev and Stevens, last assertion): the
+-- form `XY` on differences over the algebraic closure, the comparisons by Cauchy-Schwarz over
+-- apexes, the maps with reciprocal slopes (`AssertionB/IsoscelesTriangles.lean`); the labels of
+-- both coordinates and the count; `MapCounts` from the two theorems and the named hypothesis
+-- `MapCounts2` (test 2) (`AssertionB/TestThreeCount.lean`).
+standard_only MPPRSBound.mono
+standard_only MurphyEtAl.exists_nonneg
+standard_only div_two_mul_sq
+standard_only sqDist_toSquares
+standard_only toSquares_injective
+standard_only prodTriangles_le
+standard_only card_pairs_eq_sum_sq
+standard_only card_filter_prodDist_eq
+standard_only prodComparisons_le_card_mul_apex
+standard_only prodDist_ne_zero_of
+standard_only apexPairs_le
+standard_only prodTriangles_eq_sum
+standard_only prodComparisons_le
+standard_only prodComparisons_le_of_mpprs
+standard_only prodDist_diagMap
+standard_only card_filter_diagMap_le
+standard_only eq_of_affine_two
+standard_only card_mul_le_prodComparisons
+standard_only sq_card_le_goodPairs
+standard_only fin_two_cases
+standard_only fin_two_add_self
+standard_only fin_two_eq_or
+standard_only mul_fin_two
+standard_only four_mul_lt_rpow
+standard_only rpow_ten_thirds_le
+standard_only redAt_one
+standard_only rslope_mul_rslope
+standard_only rmap2_slope
+standard_only sameRes_both_iff
+standard_only clsLab2_eq
+standard_only projLines_eq_filter2
+standard_only rangeHits_le_card_filter2
+standard_only card_filter_clsLab_mul_le
+standard_only card_filter_fst_le
+standard_only card_filter_snd_le
+standard_only mapCount_test3
+standard_only mapCounts23_of_mpprs
+standard_only mapCounts_of_mpprs
+standard_only testIncidences_of_mpprs
+standard_only largeResidueClasses_of_mpprs
+standard_only largeCharacteristics_of_mpprs
+standard_only smallDifferenceSets_of_mpprs
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -2468,6 +2517,26 @@ set_option pp.maxSteps 1000000 in
 #check @largeResidueClasses_of_sdz
 #check @largeCharacteristics_of_sdz
 #check @smallDifferenceSets_of_sdz
+#print MPPRSBound
+#print MurphyEtAl
+#print isoTriangles
+#print sqDist
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print MapCounts2
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print MapTests2
+#print diagMap
+#print lab2
+#print rmap2
+#check @mapCount_test3
+#check @mapCounts23_of_mpprs
+#check @mapCounts_of_mpprs
+#check @testIncidences_of_mpprs
+#check @largeResidueClasses_of_mpprs
+#check @largeCharacteristics_of_mpprs
+#check @smallDifferenceSets_of_mpprs
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
