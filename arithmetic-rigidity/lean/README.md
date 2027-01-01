@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,460 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,472 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -147,9 +147,12 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `IsoscelesTriangles.lean` and `TestThreeCount.lean` the count of test 3 from the last assertion of
   Theorem 4 of Murphy, Petridis, Pham, Rudnev and Stevens, stated as a hypothesis (`MurphyEtAl`), and
   `AffineCorrelations.lean`, `LabelArrays.lean` and `TestTwoCount.lean` the count of test 2 from Lemma 14.1
-  of the manuscript, stated as a hypothesis (`AffineCorrelations`). So what is missing of Assertion B is the
-  theorems of Sanders, of Stevens and de Zeeuw and of Murphy, Petridis, Pham, Rudnev and Stevens,
-  `NormalizedSet`, Lemma 14.1 (`AffineCorrelations`), the joint test (12.1) (Sections 9 to 14), the 2
+  of the manuscript, stated as a hypothesis (`AffineCorrelations`). `TaoBSG.lean`, `CorrelationGrowth.lean`,
+  `AffineMaps.lean`, `LineAverages.lean`, `LineRemoval.lean` and `RemovalBounds.lean` prove Sections 14.1
+  and 14.2 of the proof of that lemma, from Tao's noncommutative Balog–Szemerédi–Gowers theorem, stated as a
+  hypothesis (`TaoBSG`). So what is missing of Assertion B is the theorems of Sanders, of Stevens and de
+  Zeeuw, of Murphy, Petridis, Pham, Rudnev and Stevens and of Tao, `NormalizedSet`, Lemma 14.1
+  (`AffineCorrelations`; Sections 14.3 and 14.4 of its proof), the joint test (12.1) (Sections 9 to 14), the 2
   elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
@@ -1043,6 +1046,25 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `testIncidences_of_affine`, `largeResidueClasses_of_affine`, `largeCharacteristics_of_affine` and
     `smallDifferenceSets_of_affine` (**Proposition 18.1** from `NormalizedSet`, `StevensDeZeeuw`,
     `MurphyEtAl`, `AffineCorrelations` and (12.1)).
+  - `TaoBSG.lean`, `CorrelationGrowth.lean`, `AffineMaps.lean`, `LineAverages.lean`, `LineRemoval.lean`,
+    `RemovalBounds.lean`: **Sections 14.1 and 14.2** of the proof of Lemma 14.1. `TaoBSGBound`, `TaoBSG`
+    (**Tao's noncommutative Balog–Szemerédi–Gowers theorem**, (ii) ⟹ (iv) of his Theorem 5.4 for finite
+    sets in a group, with the losses written `CK^C`; a hypothesis), `approx_insert_one`, `pow_subset_of_sq`,
+    `card_pow_le_of_sq` (`H^n ⊆ Y^(n−1)H`); `cor` (`⟨gu, w⟩ = ∑_x u(x)w(gx)` for a finite group acting on
+    a finite set), `sum_pairs_cor`, `sum_cor_sq_le`, `cor_le`, `cor_inv`, `card_corPairs` (**one step of
+    the growth argument**), `card_pairs_le_of_mem`, `exists_small_ratio`, `nthr`, `levThr`, `levSet` (the
+    thresholds and the level sets), `card_levSet_ge`, `approxGroup_of_cor` (**the growth argument with
+    Tao's theorem**); `AffMap` (the maps `z ↦ sz + t`, `s ≠ 0`, of a field, a group acting on it),
+    `AffMap.eq_of_two_points`, `affPi_eq_of_two_points`, `sum_maps_le`, `sq_weight_le`, `card_level_le`,
+    `card_corSet_le` (**the size of the sets of strongly correlated maps**, at most `2‖a‖₁⁴/θ²`); `tconv`
+    (weighted translates), `lineK`, `line`, `lines` (the directions `𝔽_p e`), `avgL` (`E_V`),
+    `sum_avgL_mul`, `avgL_avgL`, `avgL_avgL_le`, `sum_sq_avgL_avgL_le` (`‖E_VE_Wa‖² ≤ rX²/P`); `dlt`, `remW`,
+    `remKer`, `removeAt` (`f = removeAt 𝒱 univ a`), `remNorm` (`N = ∏_i (1 + |𝒱_i|)`),
+    `sum_sq_tconv_remW_le`, `sum_sq_removeAt_univ_le`, `sum_sq_avgL_removeAt_le`,
+    `sum_sq_avgL_removeAt_sel_le` (**(14.3)**), `corrBounds_abs_removeAt` (the bounds (14.1) for `|f|`),
+    `card_mul_le_of_sel'` (**the number of chosen directions**), `affPair`, `sum_corr_translate`,
+    `sum_prod_mul_corr`, `sum_powerset_corr_le`, `corr_removeAt_ge` (**(14.4)**), `selDirs`,
+    `removal_of_selection` (**Section 14.1** for `𝒱_i = {V : ‖E_Va‖² ≥ θ}`).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

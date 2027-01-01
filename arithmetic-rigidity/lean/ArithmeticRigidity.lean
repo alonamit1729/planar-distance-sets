@@ -1,6 +1,7 @@
 import ArithmeticRigidity.AssertionA
 import ArithmeticRigidity.AssertionB.AffineContent
 import ArithmeticRigidity.AssertionB.AffineCorrelations
+import ArithmeticRigidity.AssertionB.AffineMaps
 import ArithmeticRigidity.AssertionB.AffineScalars
 import ArithmeticRigidity.AssertionB.AgreementCount
 import ArithmeticRigidity.AssertionB.BadSegments
@@ -17,6 +18,7 @@ import ArithmeticRigidity.AssertionB.CoefficientField
 import ArithmeticRigidity.AssertionB.ComparisonCost
 import ArithmeticRigidity.AssertionB.ComparisonCounts
 import ArithmeticRigidity.AssertionB.ComparisonModel
+import ArithmeticRigidity.AssertionB.CorrelationGrowth
 import ArithmeticRigidity.AssertionB.CosetClasses
 import ArithmeticRigidity.AssertionB.Cramer
 import ArithmeticRigidity.AssertionB.Cut
@@ -58,6 +60,8 @@ import ArithmeticRigidity.AssertionB.LengthComparisons
 import ArithmeticRigidity.AssertionB.LevelBounds
 import ArithmeticRigidity.AssertionB.LevelLists
 import ArithmeticRigidity.AssertionB.Lifting
+import ArithmeticRigidity.AssertionB.LineAverages
+import ArithmeticRigidity.AssertionB.LineRemoval
 import ArithmeticRigidity.AssertionB.ListClasses
 import ArithmeticRigidity.AssertionB.LongIndices
 import ArithmeticRigidity.AssertionB.MapCounts
@@ -83,6 +87,7 @@ import ArithmeticRigidity.AssertionB.PrescribedLists
 import ArithmeticRigidity.AssertionB.PrimeReciprocals
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.ReferenceSegments
+import ArithmeticRigidity.AssertionB.RemovalBounds
 import ArithmeticRigidity.AssertionB.RemovalOrder
 import ArithmeticRigidity.AssertionB.RepeatedMatches
 import ArithmeticRigidity.AssertionB.ResidueClasses
@@ -99,6 +104,7 @@ import ArithmeticRigidity.AssertionB.SeparatedPairs
 import ArithmeticRigidity.AssertionB.ShortModel
 import ArithmeticRigidity.AssertionB.SmallMatches
 import ArithmeticRigidity.AssertionB.StopRule
+import ArithmeticRigidity.AssertionB.TaoBSG
 import ArithmeticRigidity.AssertionB.TestClasses
 import ArithmeticRigidity.AssertionB.TestNumerics
 import ArithmeticRigidity.AssertionB.TestOneCount
