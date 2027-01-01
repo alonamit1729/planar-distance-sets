@@ -18,7 +18,7 @@ Astra), the package `priceEntropy24`. It is in this repository, in [`../assertio
 (see the README there for what it proves and how it was checked), and `lakefile.toml` requires it by
 path, so Lake fetches nothing for it. It uses the same Lean 4.37.1 and the same commit of Mathlib. The
 first `lake build` compiles the 823 of its files that this library needs, about 12 minutes on 4 cores;
-the whole build is then 22,494 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
+the whole build is then 22,498 jobs (1 January 2027). 71 of those files give deprecation warnings, which Lake shows again
 at every later build; `lake build --log-level=error` hides them. The folder that is required,
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
@@ -155,7 +155,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `CountFromGroup.lean`, `AffineCorrCount.lean` and `AffineCorrProof.lean` prove Section 14.4 and put the
   lemma together: Lemma 14.1 is a theorem from `TaoBSG` (`affineCorrelations_of_taoBSG`). `PreservedLines.lean`
   and `Collision.lean` prove Sections 12.2 and 12.3, the last 2 parts of the proof of the joint test (12.1), as
-  abstract statements (the choice of the unit, the atom bound (12.4) and the collision argument). So what is missing
+  abstract statements (the choice of the unit, the atom bound (12.4) and the collision argument), and
+  `PopularSums.lean` and `ProjectedSums.lean` its additive combinatorics (Sections 11.4 and 11.5, (12.2)).
+  So what is missing
   of Assertion B is the theorems of Sanders, of Stevens and de Zeeuw, of Murphy, Petridis, Pham, Rudnev and
   Stevens and of Tao, `NormalizedSet` and the joint test (12.1) (Sections 9 to 13), the 2 elimination
   estimates, and Sections 23 to 25. Report:
@@ -1110,6 +1112,15 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     `card_fiber_mul_card_image_le` (the fiber bound of (11.6)), `prod_le_of_support` ((12.5) from
     (12.4)), `collision_lower`, `collision_upper`, `collision_bound` (**the collision argument**:
     `q_J ≤ 8^b K¹³ |E|`).
+  - `PopularSums.lean`, `ProjectedSums.lean`: **the additive combinatorics of the joint test**
+    (Sections 11.4, 11.5 and (12.2)) in abelian groups. `card_mul_le_of_fibers`,
+    `card_sub_mul_le_of_partners`, `card_add_mul_le_of_triples` (the popular sums),
+    `card_nsmul_sub_nsmul_le_pow` and `exists_cover_of_card_sub_le` ((5.2) and (5.1) from Mathlib),
+    `card_sub_le_of_add` (`|X − Y| ≤ K⁴|X|`), `sq_sum_le_card_support_mul`, `sq_sum_pairs_le`;
+    `card_image_mul_card_fiber_le`, `card_fiber_mul_card_image_sub_le` (the fiber bound (11.6)),
+    `card_image_mul_card_le` (comparability), `card_parents_mul_children_le` (**(12.2)**),
+    `card_sub_mul_le_of_common` (the triangle estimate for (11.7)), `sum_sum_card_inter`,
+    `exists_ref_of_sets` (**the choice of `g₀`**).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

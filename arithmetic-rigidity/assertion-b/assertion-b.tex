@@ -208,7 +208,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~49). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~50). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -218,8 +218,9 @@ and de~Zeeuw and of Murphy, Petridis, Pham, Rudnev and Stevens and 3 statements:
 10.1 and~13.1 in the form that Section~15 uses them, Lemma~14.1 on affine maps of products of
 finite fields, and the joint test (12.1) of Proposition~12.1. Lemma~14.1 is proved in full
 (items 46 to~48), with the noncommutative Balog--Szemer\'edi--Gowers theorem of Tao as a
-hypothesis. Of the joint test, the last 2 parts of its proof, Sections 12.2 and~12.3, are
-proved as abstract statements about vectors of first residues (item~49). The estimate (2.6)
+hypothesis. Of the joint test, the last 2 parts of its proof, Sections 12.2 and~12.3, and the
+additive combinatorics of Sections 11.4 and~11.5 are proved as abstract statements (items 49
+and~50). The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -237,7 +238,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 49
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 50
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1087,6 +1088,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 47 & 14.3 & Section~14.3 of the proof of Lemma~14.1: translations, commutators and the covering; the count outside $I$; bounded expressions in the slopes; the growth fact in finite fields; growth, separation and translations purely at each coordinate of $I$; the slopes in the prime field & \lfile{Translations.lean} \lfile{FieldGrowth.lean} \lfile{PureTranslations.lean}\\
 48 & 14.4, 14 & Section~14.4 of the proof of Lemma~14.1 and the assembly of the lemma, with the theorem of Tao: the free action of the slopes, in physical space; the function $f^*$; the count on the cosets of $V$; Sections 14.3 and~14.4 together; Sections 14.1 and~14.2 with explicit exponents; the choice of the exponents; Lemma~14.1, and Proposition~18.1 with the theorem of Tao in its place & \lfile{FreeAction.lean} \lfile{CosetCount.lean} \lfile{ZeroLineSums.lean} \lfile{CountFromGroup.lean} \lfile{AffineCorrCount.lean} \lfile{AffineCorrProof.lean}\\
 49 & 12.2, 12.3 & The last 2 parts of the proof of the joint test (12.1), as abstract statements: a line is preserved only by $\pm1$, the choice of the unit $s$ and the atom bound (12.4); the collision argument, with the fiber bound of (11.6) and (12.5) from (12.4) & \lfile{PreservedLines.lean} \lfile{Collision.lean}\\
+50 & 11.4, 11.5, 12.1 & The additive combinatorics of the joint test, in abelian groups: the bounds for $|X-X|$, $|X+Y|$ and $|X-Y|$ from popular sums with (5.1) and (5.2); projections, the fiber bound (11.6) and the children count (12.2); the triangle estimate and the choice of the reference motion for (11.7) & \lfile{PopularSums.lean} \lfile{ProjectedSums.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -5672,6 +5674,59 @@ manuscript absorbs by $2^b\le S$; the list length $b$ is fixed in Proposition~12
 hypotheses of these statements are what Sections 11 and~12.1 provide: the bound (12.3), the
 spans $V_i$ with both projections nonzero, and the bounds of Section~11.5 with (11.7) for the
 first residues. They are not proved yet, so the joint test is not either.
+\item \begin{sloppypar}\emph{Sections 11.4 and~11.5: popular sums and projections.} This item is
+the second of the pieces of the joint test (12.1). It proves the additive combinatorics of
+Sections 11.4 and~11.5, and the count (12.2) of Section~12.1, as statements about finite sets in
+abelian groups, in the 2 files that Table~\ref{tab:passages} lists. The manuscript: ``Any two
+retained labels on one side have at least $rS^{-O_C(1)}$ common partner labels giving popular
+sums [\dots] Hence $|X-X|,|Y-Y|\le rS^{O_C(1)}$. [\dots] Cover $Y$ by $S^{O_C(1)}$ translates of
+$X-X$, by (5.1), and use (5.2) to bound $|X-Y|$.'' And: ``The maximum population in a projected
+class on either retained side, as a mass, is $\le S^{O_C(1)}/|\pi X|$ (11.6). Indeed subtract
+from a largest fiber one representative of each image label of $X$.''\end{sloppypar}
+
+\emph{What is proved}, with every power of $S$ an explicit constant $K$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{The popular sums} (\texttt{card\_sub\_mul\_le\_of\_partners},
+\texttt{card\_add\_mul\_le\_of\_triples}): if any two elements of $X$ have at least $m$ common
+partners $y$ with both sums in a set $\Pi$, then $|X-X|\,m\le|\Pi|^2$; if every $x+y$ has at
+least $m$ pairs $x',y'$ with $x+y'$, $x'+y'$ and $x'+y$ in $\Pi$, then $|X+Y|\,m\le|\Pi|^3$.
+\item \emph{The bound for $|X-Y|$} (\texttt{card\_sub\_le\_of\_add}): with Ruzsa's covering lemma
+(5.1) and the Pl\"unnecke--Ruzsa inequality (5.2), both from Mathlib, $|X+Y|\le K|X|$ and
+$|X-X|\le K|X|$ give $|X-Y|\le K^4|X|$.
+\item \emph{Projections} (\texttt{card\_image\_mul\_card\_fiber\_le},
+\texttt{card\_image\_mul\_card\_le}): for an additive map $\pi$,
+$|\pi A|\,|D\cap\pi^{-1}(t)|\le|A+D|$ and $|\pi A|\,|D|\le|\pi D|\,|A+D|$. These give the fiber
+bound (11.6), $|D\cap\pi^{-1}(t)|\,|\pi D'|\le|D-D'|$, the comparability of $|\pi X|$ and
+$|\pi Y|$, and the bound for a fixed sum of projections by the bound in the original group with
+one more summand.
+\item \emph{The children count (12.2)} (\texttt{card\_parents\_mul\_children\_le}): $N$ children at
+parent zero in $\pi_+B$ give $|\pi_-\pi_+X|\,N\le|\pi_+(X+B)|$.
+\item \emph{Toward (11.7)} (\texttt{card\_sub\_mul\_le\_of\_common}, \texttt{exists\_ref\_of\_sets}):
+the triangle estimate $|A-C|\,|U|\le|A-A|\,|C-C|$ for $U\subseteq A\cap C$; and the choice of
+$g_0$: for sets $U_g$ in a fixed set $V$ with $a\le|U_g|\le r$, some $g_0$ has
+$|U_g\cap U_{g_0}|\ge a^2/(2|V|)$ for at least $|M|a^2/(2|V|r)$ of the $g\in M$.
+\item \emph{Cauchy--Schwarz} for the number of label pairs after (11.5) and for the comparisons
+at unpopular sums (\texttt{sq\_sum\_le\_card\_support\_mul}, \texttt{sq\_sum\_pairs\_le}).
+{\small
+\begin{verbatim}
+theorem card_sub_le_of_add (hX : X.Nonempty)
+    (hXY : #(X + Y) <= K * #X) (hXX : #(X - X) <= K * #X) :
+    #(X - Y) <= K ^ 4 * #X
+theorem card_parents_mul_children_le (pc : G ->+ H)
+    (pp : H ->+ H') (X B : Finset G) :
+    #((X.image pc).image pp) *
+      #((B.image pc).filter fun c => pp c = 0)
+      <= #((X + B).image pc)
+-- and likewise card_sub_mul_le_of_partners,
+--   card_add_mul_le_of_triples, card_image_mul_card_le,
+--   card_fiber_mul_card_image_sub_le, exists_ref_of_sets,
+--   card_sub_mul_le_of_common
+\end{verbatim}
+}
+\end{itemize}
+The counts with masses that produce the hypotheses (the deletions of Section~11.4, the common
+partners and the pairs with 3 popular sums) and the incidence restrictions that produce the
+family $M$ are not in this item. They come with Sections 11.2 to~11.4.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -5692,9 +5747,9 @@ the joint test (12.1) of Proposition~12.1. Its proof
 also uses Sections 15 to~17, which items 34 to~45 prove, the estimate (13.1)
 in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3, which item~33
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A.
-Items 46 to~48 prove Lemma~14.1, all of Section~14, from the theorem of Tao. Item~49 proves
-Sections 12.2 and~12.3, the last 2 parts of the proof of the joint test, as abstract
-statements. What is left of
+Items 46 to~48 prove Lemma~14.1, all of Section~14, from the theorem of Tao. Items 49 and~50
+prove Sections 12.2 and~12.3, the last 2 parts of the proof of the joint test, and the additive
+combinatorics of Sections 11.4 and~11.5, as abstract statements. What is left of
 the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
 (12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
 Pham, Rudnev and Stevens and of Tao.
@@ -5765,7 +5820,7 @@ Proposition~22.1 followed. What is left of the proof of Assertion~B is on either
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
 test (12.1) and the 2 elimination estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~49), and
+Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~50), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -5773,14 +5828,15 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 49 passages of
+assistant. So far a proof assistant has checked the 50 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
 (Proposition~18.1 from Propositions 10.1 and~13.1, the theorems of Stevens and de~Zeeuw and of
 Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)), the counts
 of the 3 tests of Section~15.2, Lemma~14.1 (all of Section~14, with the
-theorem of Tao as a hypothesis), Sections 12.2 and~12.3 as abstract statements, and the
+theorem of Tao as a hypothesis), Sections 12.2 and~12.3 and the additive combinatorics of
+Sections 11.4 and~11.5 as abstract statements, and the
 estimates (2.6), (2.7), (2.10), (5.3), (13.1), (14.3), (14.4), (14.5), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of

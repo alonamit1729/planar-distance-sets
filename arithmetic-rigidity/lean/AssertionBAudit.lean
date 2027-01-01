@@ -2200,6 +2200,28 @@ standard_only exists_good_unit
 standard_only atom_bound_of_unit
 standard_only atom_bound
 
+-- Sections 11.4, 11.5 and (12.2), as abstract statements in abelian groups: the popular sums and
+-- the bounds for |X - X|, |X + Y|, |X - Y| with (5.1) and (5.2) (`AssertionB/PopularSums.lean`);
+-- the projections, (11.6), the children count (12.2), the triangle estimate for (11.7) and the
+-- choice of the reference motion (`AssertionB/ProjectedSums.lean`).
+standard_only card_mul_le_of_fibers
+standard_only card_sub_mul_le_of_partners
+standard_only card_add_mul_le_of_triples
+standard_only card_nsmul_sub_nsmul_le_pow
+standard_only exists_cover_of_card_sub_le
+standard_only card_add_le_of_subset_add
+standard_only card_sub_le_of_add
+standard_only sq_sum_le_card_support_mul
+standard_only sq_sum_pairs_le
+standard_only card_image_mul_card_fiber_le
+standard_only card_fiber_mul_card_image_sub_le
+standard_only exists_card_le_mul_fiber
+standard_only card_image_mul_card_le
+standard_only card_parents_mul_children_le
+standard_only card_sub_mul_le_of_common
+standard_only sum_sum_card_inter
+standard_only exists_ref_of_sets
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3006,6 +3028,9 @@ set_option pp.maxSteps 1000000 in
 #print twistHom
 #check @atom_bound
 #check @collision_bound
+#check @card_sub_le_of_add
+#check @card_parents_mul_children_le
+#check @exists_ref_of_sets
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

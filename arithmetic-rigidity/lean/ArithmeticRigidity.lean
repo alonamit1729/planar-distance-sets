@@ -90,9 +90,11 @@ import ArithmeticRigidity.AssertionB.PatternCount
 import ArithmeticRigidity.AssertionB.PointLineBound
 import ArithmeticRigidity.AssertionB.PointLineStep
 import ArithmeticRigidity.AssertionB.PolynomialFactors
+import ArithmeticRigidity.AssertionB.PopularSums
 import ArithmeticRigidity.AssertionB.PrescribedLists
 import ArithmeticRigidity.AssertionB.PreservedLines
 import ArithmeticRigidity.AssertionB.PrimeReciprocals
+import ArithmeticRigidity.AssertionB.ProjectedSums
 import ArithmeticRigidity.AssertionB.ProjectionFibers
 import ArithmeticRigidity.AssertionB.PureTranslations
 import ArithmeticRigidity.AssertionB.ReferenceSegments
