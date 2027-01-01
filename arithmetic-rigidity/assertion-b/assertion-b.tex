@@ -192,7 +192,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Fifty-five passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Fifty-six passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -208,7 +208,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~55). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~56). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -224,8 +224,10 @@ and~50), and the estimates (2.9) and (11.3) that it uses are proved from the poi
 of Section~2.1 and the bound (2.1), (11.3) also for points of a number field with its parents,
 children and parts (items 51 and~52); the comparison of masses (11.2) of Section~11.2 is proved
 from the bound (2.1) (item~53), the choice of depths (11.4) of Section~11.3 from (11.2)
-(item~54), and the restrictions of Section~11.4 with the count of the comparisons at unpopular
-sums for a pair of rectangles from (5.4) and (5.5) (item~55). The estimate (2.6)
+(item~54), the restrictions of Section~11.4 with the count of the comparisons at unpopular
+sums for a pair of rectangles from (5.4) and (5.5) (item~55), and Proposition~11.1, the
+extraction of additive label sets, at $S=L$ from these and the rectangle bound (item~56). The
+estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -243,7 +245,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 55
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 56
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1021,10 +1023,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Fifty-five passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Fifty-six passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~55 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~56 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1099,6 +1101,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 53 & 5.2, 11.2 & Estimate (11.2): the estimates (5.4) and (5.5) for labels in partial bijection, on arbitrary sides; bad segments and the lopsided match; the comparison of the halves with the median; the comparisons of bad segments over all pairs of rectangles; the numerics and the rectangle bound & \lfile{LopsidedMatches.lean} \lfile{ComparingMasses.lean}\\
 54 & 11.3 & The choice of depths (11.4) and the joint depth: medians and the last depth; the alphabet bound; the step of setting~1; the joint median; the partial bijection of depth labels at every comparison; the projections & \lfile{DepthChoice.lean} \lfile{DepthLabels.lean}\\
 55 & 11.4 & The restrictions of Section~11.4 and their cost; estimate (11.5) and the number of label pairs; labels as elements of the quotients at the depths, and the label sum read off the swapped motion; the comparisons at unpopular sums for one motion and for one pair of rectangles & \lfile{LabelSums.lean} \lfile{RestrictedMatches.lean} \lfile{UnpopularSums.lean}\\
+56 & 11.1, 11.4 & Proposition~11.1, the extraction of additive label sets, at $S=L$: on one rectangle, the deletion of the points with unpopular sums, the popular partners and triples, the bounds for $|X-X|$, $|Y-Y|$, $|X+Y|$ and $|X-Y|$ and the masses; over all rectangles, the area of the unpopular segments from the rectangle bound, and the single-coordinate projections & \lfile{PopularLabels.lean} \lfile{LabelExtraction.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -6137,6 +6140,77 @@ $S^D$, $k_gS^{-D}$ and $rS^{-100D}$. The fourth match $y\mapsto x'$ is not restr
 count does not use it. And the count is stated for one pair of rectangles; the sum over the pairs
 with the rectangle bound, the deletion of the points with unpopular sums and (11.1) come in the
 next part of this piece.
+\item \begin{sloppypar}\emph{Section 11.4: Proposition~11.1 at $S=L$.} This item is the second
+part of the seventh of the pieces of the joint test (12.1). It proves, in the 2 files that
+Table~\ref{tab:passages} lists, the deletion of the points with unpopular sums and the
+bounds (11.1) on one rectangle, and Proposition~11.1 over all rectangles at $S=L$, in setting~1
+with both coordinates at every place of $J$, from item~55, the estimates (5.1) and (5.2) of
+item~50, and the rectangle bound that $D(P)\le C_dn/\sqrt L$ gives (item~53). The manuscript:
+``The unpopular segments are a disjoint union of at most $\exp(O_b(H)+O_C(w))$ label rectangles.
+Comparing them with themselves and using the rectangle bound shows their area is $<S^{-0.02}$.
+Apart from rectangles of total area $O(S^{-0.015})$, at most a fraction $S^{-0.005}$ in each are
+unpopular. Delete points with unpopular sums to at least $1/10$ of the opposite side. [\dots]
+Cover $Y$ by $S^{O_C(1)}$ translates of $X-X$, by (5.1), and use (5.2) to bound $|X-Y|$. Since
+$|X|$ is within $S^{O_C(1)}$ of $r$, this proves (11.1) with $r_\rho=|X|$ as
+asserted.''\end{sloppypar}
+
+\emph{What is proved}, with the notation of items 53 to~55, $T=L^D$ with $D\ge8(C+1)$,
+$\varepsilon=L^{-1/200}$ and the threshold $m_0=n/(T^{99}v)$ of popular sums.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \begin{sloppypar}\emph{One rectangle} (\texttt{keepFst}, \texttt{keepSnd},
+\texttt{card\_sub\_kept\_le}, \texttt{card\_add\_kept\_le}, \texttt{addExtraction\_keep}): let the
+populations on the sides $A_0$, $B_0$ lie within the factor $T^4$ of $v$, and let at most
+$\varepsilon|A_0||B_0|$ segments have sums with fewer than $m_0$ representations, where
+$\varepsilon\le1/20$. Keep the points of $A_0$ with unpopular sums to fewer than a tenth of $B_0$,
+and likewise on $B_0$. This keeps whole labels and, by Markov's inequality, all but the
+fraction $10\varepsilon$ of each side. The popular sums number at most $|X_0||Y_0|/m_0$. Two kept
+labels on one side have common partners with popular sums on at least $\frac45$ of $B_0$, which
+gives $|X-X|\le\frac52T^{222}|X|$; at least $(\frac45-\varepsilon)|A_0||B_0|$ pairs make all 3
+sums popular, which gives $|X+Y|\le3T^{333}|X|$; and (5.1) with (5.2) give
+$|X-Y|\le81T^{1332}|X|$.\end{sloppypar}
+\item \emph{The conclusions of (11.1)} (\texttt{AddExtraction}): subsets $A$, $B$ with all but the
+fraction $\delta$ of each side; the populations of their labels within the factor $T^4$ of $v$;
+the numbers of labels within $T^4$ of $|A|/v$ and of $|B|/v$; $|X-X|$, $|X+Y|$ and $|X-Y|$ at
+most $81T^{1332}|X|$, and $|Y-Y|$ at most $81T^{1332}|Y|$.
+\item \emph{All rectangles} (\texttt{card\_cmp\_unpopSegs\_le}, \texttt{card\_image\_jlab\_proj},
+\texttt{labelExtraction}), for $n$ large: the rectangles in which more than the fraction
+$\varepsilon$ of the area is unpopular have total area at most $L^{-3/200}n^2$. Otherwise their
+unpopular segments have area at least $L^{-1/50}n^2$, and the comparisons among them in the middle
+range number at most $|R|^2$ times the bound of item~55 for one pair of rectangles, which is at
+most $16cn^3(L^{-D/4}+T^4e^{20mH}/K_0)$; the rectangle bound excludes this. On every other
+rectangle of area at least $L^{-C-3}n^2$ outside the exceptions of item~54, the first part
+applies with $2\varepsilon$ in place of $\varepsilon$, after the removal of the fraction
+$4\varepsilon$ of each side whose populations lie outside the window.
+{\small
+\begin{verbatim}
+theorem labelExtraction (Cd C D : R) (hC : 1 <= C)
+    (hD : 8 * (C + 1) <= D) (m : N) :
+  exists n0, forall K P, n0 <= #P -> ...
+    -- the hypotheses of depthChoice (item 54)
+    exists Rb subset R,
+      sum r in Rb, #r.1 * #r.2
+        <= 2 * L ^ (-3/200) * #P ^ 2 /\
+      forall r in R, r notin Rb ->
+        L ^ (-C - 3) * #P ^ 2 <= #r.1 * #r.2 ->
+      exists h, (forall k, 1 <= h k) /\
+        exists v A B, exp (-(20 * #J * H)) * #P <= v /\
+        AddExtraction r.1 r.2 (jlab (a r) (z r) h)
+          (L ^ D) (24 * L ^ (-1/200)) v A B /\
+        forall k, exp (3 * H)
+          <= #((A.image (jlab (a r) (z r) h)).image (. k))
+-- with L = log (2 * #P), H = L ^ (1/200); and likewise
+--   addExtraction_keep, card_cmp_unpopSegs_le,
+--   card_image_jlab_proj
+\end{verbatim}
+}
+\end{itemize}
+Two things differ from the manuscript, none of them a gap. The bounds are explicit powers of
+$T$, with $|Y-Y|$ measured against $|Y|\le|X+Y|$, in place of $S^{O_C(1)}r_\rho$. And the masses
+of the retained labels are stated as populations within the factor $T^4$ of the median
+$v\ge e^{-20|J|H}n$, with the number of labels within $T^4$ of $|A|/v$; this gives the masses of
+the manuscript and $\log r_\rho=O_b(H)$. The rectangles of area below $L^{-C-3}n^2$, of total
+area at most $L^{-3}n^2$, are omitted as in Section~11.2. The family $M$ and (11.7) of
+Section~11.5 come in the next part of this piece.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -6161,8 +6235,9 @@ Items 46 to~48 prove Lemma~14.1, all of Section~14, from the theorem of Tao. Ite
 prove Sections 12.2 and~12.3, the last 2 parts of the proof of the joint test, and the additive
 combinatorics of Sections 11.4 and~11.5, as abstract statements, items 51 to~53 the
 estimates (2.9), (11.3) and (11.2) that the joint test uses, (11.3) also for points of a number
-field, item~54 the choice of depths (11.4) of Section~11.3, and item~55 the restrictions of
-Section~11.4 and the count of the comparisons at unpopular sums. What is left of
+field, item~54 the choice of depths (11.4) of Section~11.3, item~55 the restrictions of
+Section~11.4 and the count of the comparisons at unpopular sums, and item~56 Proposition~11.1
+at $S=L$. What is left of
 the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
 (12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
 Pham, Rudnev and Stevens and of Tao.
@@ -6233,7 +6308,7 @@ Proposition~22.1 followed. What is left of the proof of Assertion~B is on either
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
 test (12.1) and the 2 elimination estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~55), and
+Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~56), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -6241,7 +6316,7 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 55 passages of
+assistant. So far a proof assistant has checked the 56 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
@@ -6249,8 +6324,8 @@ Section~21.2 from both), Sections 15 to~18
 Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)), the counts
 of the 3 tests of Section~15.2, Lemma~14.1 (all of Section~14, with the
 theorem of Tao as a hypothesis), Sections 12.2 and~12.3 and the additive combinatorics of
-Sections 11.4 and~11.5 as abstract statements, and the
-estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.2), (11.3), (11.4), (11.5), (13.1), (14.3), (14.4), (14.5), (15.2),
+Sections 11.4 and~11.5 as abstract statements, Proposition~11.1 at $S=L$, and the
+estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.1), (11.2), (11.3), (11.4), (11.5), (13.1), (14.3), (14.4), (14.5), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

@@ -2097,6 +2097,34 @@ PASS ArithmeticRigidity.AssertionB.card_rstPairs_eq [propext, Classical.choice, 
 PASS ArithmeticRigidity.AssertionB.sum_rst_eq_sum_sq [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_unpop_fiber_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_cmp_unpop_pair_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.notMem_popSums_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_unpopSegs_eq_sum_fst [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_unpopSegs_eq_sum_snd [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_markov_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.filter_keepFst_label [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.filter_keepSnd_label [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_card_image_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_popSums_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_kept_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_add_kept_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pop_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.add_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_labels_of_mass [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.addExtraction_keep [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.AddExtraction.enlarge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_eq_of_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelPop_filter_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelPop_massFilter [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_midCmp_biUnion_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.jlab_apply_eq_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_unpop_jlab_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_unpopSegs_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_jlab_proj [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.thr_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.unpop_bound_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_extract_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelExtraction [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9487,6 +9515,71 @@ depthChoice : ∀ (Cd C D : ℝ),
                                                     (↑P.card + ↑P.card) / (v / T ^ 4) * (Γ / K₀)) +
                                                 Γ / T) +
                                             Γ / T ^ 35
+@addExtraction_keep : ∀ {α : Type u_1} {Λ : Type u_2} [inst : AddCommGroup Λ] [inst_1 : DecidableEq Λ] [DecidableEq α]
+  {A₀ B₀ : Finset α} {ℓ : α → Λ} {T v n ε m₀ : ℝ},
+  1 ≤ T →
+    0 < v →
+      ε ≤ 1 / 20 →
+        0 < A₀.card →
+          0 < B₀.card →
+            ↑A₀.card ≤ n →
+              ↑B₀.card ≤ n →
+                m₀ = n / (T ^ 99 * v) →
+                  (∀ x ∈ A₀, MassIn (T ^ 4) v {x' ∈ A₀ | ℓ x' = ℓ x}.card) →
+                    (∀ y ∈ B₀, MassIn (T ^ 4) v {y' ∈ B₀ | ℓ y' = ℓ y}.card) →
+                      ↑(unpopSegs A₀ B₀ ℓ m₀).card ≤ ε * ↑A₀.card * ↑B₀.card →
+                        AddExtraction A₀ B₀ ℓ T (10 * ε) v (keepFst A₀ B₀ ℓ m₀) (keepSnd A₀ B₀ ℓ m₀)
+labelExtraction : ∀ (Cd C D : ℝ),
+  1 ≤ C →
+    8 * (C + 1) ≤ D →
+      ∀ (m : ℕ),
+        ∃ n₀,
+          ∀ (K : IntermediateField ℚ ℂ) [inst : NumberField ↥K] (P : Finset ↥K),
+            n₀ ≤ P.card →
+              ∀ (hK : ConjStable K),
+                FewDistances Cd (Finset.image (⇑(algebraMap ↥K ℂ)) P) →
+                  ∀ (J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))),
+                    J.Nonempty →
+                      J.card ≤ m →
+                        (∀ 𝔭 ∈ J, Real.log ↑(Ideal.absNorm 𝔭.asIdeal) ≤ √(Real.log (2 * ↑P.card) ^ (1 / 200))) →
+                          ∀ (R : Finset (Finset ↥K × Finset ↥K))
+                            (a z :
+                              Finset ↥K × Finset ↥K →
+                                IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K),
+                            ↑R.card ≤ Real.log (2 * ↑P.card) ^ C →
+                              (∀ ρ ∈ R, ρ.1 ⊆ P ∧ ρ.2 ⊆ P) →
+                                (∀ ρ ∈ R, ∀ ρ' ∈ R, ρ ≠ ρ' → Disjoint (ρ.1 ×ˢ ρ.2) (ρ'.1 ×ˢ ρ'.2)) →
+                                  (∀ ρ ∈ R,
+                                      ∀ 𝔭 ∈ J,
+                                        ∀ (c : Fin 2),
+                                          a ρ 𝔭 c ≠ 0 ∧
+                                            (∀ x ∈ ρ.1, NInt hK (a ρ) (z ρ) 𝔭 c x) ∧
+                                              (∀ y ∈ ρ.2, NInt hK (a ρ) (z ρ) 𝔭 c y) ∧
+                                                ∀ x ∈ ρ.1,
+                                                  ∀ y ∈ ρ.2,
+                                                    (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭)
+                                                        ((coordHom hK c) x - (coordHom hK c) y) =
+                                                      (IsDedekindDomain.HeightOneSpectrum.valuation (↥K) 𝔭) (a ρ 𝔭 c)) →
+                                    ∃ Rb ⊆ R,
+                                      ∑ ρ ∈ Rb, ↑ρ.1.card * ↑ρ.2.card ≤
+                                          2 * Real.log (2 * ↑P.card) ^ (-(3 / 200)) * ↑P.card ^ 2 ∧
+                                        ∀ ρ ∈ R,
+                                          ρ ∉ Rb →
+                                            Real.log (2 * ↑P.card) ^ (-C - 3) * ↑P.card ^ 2 ≤ ↑ρ.1.card * ↑ρ.2.card →
+                                              ∃ h,
+                                                (∀ (k : ↥J × Fin 2), 1 ≤ h k) ∧
+                                                  ∃ v A B,
+                                                    Real.exp (-(20 * ↑J.card * Real.log (2 * ↑P.card) ^ (1 / 200))) *
+                                                          ↑P.card ≤
+                                                        v ∧
+                                                      AddExtraction ρ.1 ρ.2 (jlab hK J (a ρ) (z ρ) fun k => ↑(h k))
+                                                          (Real.log (2 * ↑P.card) ^ D)
+                                                          (24 * Real.log (2 * ↑P.card) ^ (-(1 / 200))) v A B ∧
+                                                        ∀ (k : ↥J × Fin 2),
+                                                          Real.exp (3 * Real.log (2 * ↑P.card) ^ (1 / 200)) ≤
+                                                            ↑(Finset.image (fun s => s k)
+                                                                  (Finset.image (jlab hK J (a ρ) (z ρ) fun k => ↑(h k))
+                                                                    A)).card
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

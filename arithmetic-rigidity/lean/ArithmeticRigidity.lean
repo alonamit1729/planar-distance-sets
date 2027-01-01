@@ -65,6 +65,7 @@ import ArithmeticRigidity.AssertionB.IntegralRoots
 import ArithmeticRigidity.AssertionB.IsoscelesTriangles
 import ArithmeticRigidity.AssertionB.JointClasses
 import ArithmeticRigidity.AssertionB.LabelArrays
+import ArithmeticRigidity.AssertionB.LabelExtraction
 import ArithmeticRigidity.AssertionB.LabelRelation
 import ArithmeticRigidity.AssertionB.LabelSums
 import ArithmeticRigidity.AssertionB.LargeClasses
@@ -99,6 +100,7 @@ import ArithmeticRigidity.AssertionB.PatternCount
 import ArithmeticRigidity.AssertionB.PointLineBound
 import ArithmeticRigidity.AssertionB.PointLineStep
 import ArithmeticRigidity.AssertionB.PolynomialFactors
+import ArithmeticRigidity.AssertionB.PopularLabels
 import ArithmeticRigidity.AssertionB.PopularSums
 import ArithmeticRigidity.AssertionB.PrescribedLists
 import ArithmeticRigidity.AssertionB.PreservedLines

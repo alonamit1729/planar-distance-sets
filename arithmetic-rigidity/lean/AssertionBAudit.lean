@@ -2408,6 +2408,39 @@ standard_only sum_rst_eq_sum_sq
 standard_only card_unpop_fiber_le
 standard_only card_cmp_unpop_pair_le
 
+-- The extraction of additive label sets on one rectangle, the end of Section 11.4
+-- (`AssertionB/PopularLabels.lean`).
+standard_only notMem_popSums_iff
+standard_only card_unpopSegs_eq_sum_fst
+standard_only card_unpopSegs_eq_sum_snd
+standard_only card_markov_ge
+standard_only filter_keepFst_label
+standard_only filter_keepSnd_label
+standard_only card_le_card_image_mul
+standard_only card_popSums_mul_le
+standard_only card_sub_kept_le
+standard_only card_add_kept_le
+standard_only pop_arith
+standard_only sub_arith
+standard_only add_arith
+standard_only card_labels_of_mass
+standard_only addExtraction_keep
+standard_only AddExtraction.enlarge
+
+-- Proposition 11.1 at `S = L`, over all rectangles (`AssertionB/LabelExtraction.lean`).
+standard_only card_image_eq_of_iff
+standard_only labelPop_filter_eq
+standard_only labelPop_massFilter
+standard_only card_midCmp_biUnion_le
+standard_only jlab_apply_eq_iff
+standard_only card_cmp_unpop_jlab_le
+standard_only card_cmp_unpopSegs_le
+standard_only card_image_jlab_proj
+standard_only thr_nonneg
+standard_only unpop_bound_le
+standard_only eventually_extract_arith
+standard_only labelExtraction
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3228,6 +3261,8 @@ set_option pp.maxSteps 1000000 in
 #check @jlab_add_eq_pairSum
 #check @card_unrestricted_le
 #check @card_cmp_unpop_pair_le
+#check @addExtraction_keep
+#check @labelExtraction
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
