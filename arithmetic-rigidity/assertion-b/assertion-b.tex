@@ -115,9 +115,10 @@ the end product of Sections 9 to~21, from that theorem, from Proposition~18.1 an
 height assertion of Section~21.2. The height assertion is proved in full, Sections 19.2
 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as
 hypotheses. Proposition~18.1 is proved, with Sections 15 to~18 and the estimate (2.6) of
-Section~2.3 for marked parts, from 3 statements, which are stated as hypotheses:
-Propositions 10.1 and~13.1 in the form that Section~15 uses them, the counts of assigned maps of
-Section~15.2, and the joint test (12.1) of Proposition~12.1. The estimate (2.6)
+Section~2.3 for marked parts, from the theorem of Stevens and de~Zeeuw and 3 statements, which
+are stated as hypotheses: Propositions 10.1 and~13.1 in the form that Section~15 uses them, the
+counts of assigned maps of tests 2 and~3 of Section~15.2, and the joint test (12.1) of
+Proposition~12.1. The estimate (2.6)
 is proved from the
 point-line theorem of Section~2.1 and the bound (2.1) of Guth and Katz, both proved in ChatGPT's
 formal proof of Assertion~A. The last sections describe these proofs, state what a formal
@@ -190,7 +191,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Forty-one passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Forty-three passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -206,14 +207,15 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~42). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~43). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
 result of Sections 19 to~21.3. The first is proved with Sections 15 to~18 and the
-estimate (2.6) of Section~2.3 for marked parts (items 30 to~42), from 3 statements:
-Propositions 10.1 and~13.1 in the form that Section~15 uses them, the counts of assigned maps of
-Section~15.2, and the joint test (12.1) of Proposition~12.1. The estimate (2.6)
+estimate (2.6) of Section~2.3 for marked parts (items 30 to~43), from the theorem of Stevens
+and de~Zeeuw and 3 statements: Propositions 10.1 and~13.1 in the form that Section~15 uses
+them, the counts of assigned maps of tests 2 and~3 of Section~15.2, and the joint test (12.1) of
+Proposition~12.1. The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -224,13 +226,14 @@ Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.
 from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
 So a formal proof of Assertion~B still needs Propositions 10.1 and~13.1 as Section~15
-uses them, the counts of assigned maps of Section~15.2, the joint test (12.1), the 2 elimination
-estimates, the theorem of Sanders, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
+uses them, the counts of assigned maps of tests 2 and~3 of Section~15.2, the joint test (12.1),
+the 2 elimination estimates, the theorems of Sanders and of Stevens and de~Zeeuw, and Sections 23
+to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 42
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 43
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -832,7 +835,8 @@ equivalent, with polynomial losses, to large intersections with translates of an
 approximate group. & agrees\\
 \S15.2 & Stevens and de Zeeuw \cite{SdZ}, Theorem~4 & An incidence bound
 $O(a^{3/4}b^{1/2}n^{3/4}+n)$ for $A\times B$ and $n$ lines over a field of characteristic
-$p$, under 2 side conditions. & agrees; both conditions hold\\
+$p$, under 2 side conditions. & agrees; both conditions hold. The step from this theorem to
+the count of test~1 has a formal proof (Section~\ref{sec:lean}, item~43)\\
 \S15.2 & Murphy, Petridis, Pham, Rudnev and Stevens \cite{MPPRS}, Theorem~4, last assertion &
 A set $A\subset\mathbb F^2$ with $|A|<p^{4/3}$ has $O(|A|^{7/3})$ nondegenerate isosceles
 triangles. & agrees\\
@@ -1005,10 +1009,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Forty-two passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Forty-three passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~42 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~43 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1070,6 +1074,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 40 & 10.9, 15, 16 & Proposition~16.1 from Propositions 10.1, 13.1 and~15.1 with Section~10.9: oriented motions and the forced input residue, the sums of $1/p$, the segment exclusions with (16.1), the selected motions, the reference segments, one group at a time, the intervals $[R,R^{1.1})$ and the count of the vectors & \lfile{OrientedMotions.lean} \lfile{PrimeReciprocals.lean} \lfile{LargeClasses.lean} \lfile{SegmentExclusions.lean} \lfile{SelectedMotions.lean} \lfile{ReferenceSegments.lean} \lfile{GroupSegments.lean} \lfile{OrderNumerics.lean} \lfile{GroupBounds.lean} \lfile{OrderAllocations.lean}\\
 41 & 10.9, 13, 15 & Proposition~15.1 as Section~16 uses it, from Propositions 10.1 and~13.1 with Section~10.9 and the incidence bound (15.4): the classes of the tests and (15.3), runs of removals with (15.8), the 2 rules of Section~15.3 and their costs, the runs of test~1 and of the intervals, the stop rule of Section~15.4, the groups and (15.2) & \lfile{TestClasses.lean} \lfile{RemovalOrder.lean} \lfile{GroupCosts.lean} \lfile{FirstRuleCosts.lean} \lfile{TestRuns.lean} \lfile{TestNumerics.lean} \lfile{TestPhases.lean} \lfile{StopRule.lean} \lfile{ResidueTests.lean}\\
 42 & 15.1, 15.2 & The incidence bound (15.4) from the counts of assigned maps of Section~15.2: the mass ranges, the repeated matches and (15.5), the point-pair lines, the point-line bound of Section~2.1 for each set of lines in place of (15.6), the translations, and the numerics of the 3 tests & \lfile{MassRanges.lean} \lfile{RepeatedMatches.lean} \lfile{PointLineStep.lean} \lfile{IncidenceBound.lean} \lfile{MapCounts.lean}\\
+43 & 15.2 & The count of reduced maps of test~1 from the theorem of Stevens and de~Zeeuw: residues in the residue field, labels and reduced maps, the label sets and (15.5), the padding and the contradiction & \lfile{ResidueFields.lean} \lfile{GridIncidences.lean} \lfile{TestOneCount.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -3306,8 +3311,9 @@ definitions in the file. The first is proved in item~30 from the statement
 \texttt{OrderPatterns}, and that statement in item~31 from Propositions 16.1 and~17.1 and the
 lists of Section~18.1, which item~32 proves from the estimate (2.6), a theorem by item~33;
 items 34 to~39 prove Proposition~17.1, in the form that item~31 uses, from the joint test
-(12.1), and items 40 to~42 prove Proposition~16.1 from Propositions 10.1 and~13.1 and the
-counts of assigned maps of Section~15.2; the
+(12.1), and items 40 to~43 prove Proposition~16.1 from Propositions 10.1 and~13.1, the
+theorem of Stevens and de~Zeeuw and the counts of assigned maps of tests 2 and~3 of
+Section~15.2; the
 second is proved in
 item~29 from the elimination estimates (19.1)
 and (19.2):
@@ -3997,8 +4003,9 @@ large $n$.''\end{sloppypar}
 \emph{What is proved.}
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
 \item \emph{Three statements}, in the forms that Section~18.2 uses; item~40 proves the first
-from a statement of Sections 10, 13 and~15, which items 41 and~42 prove from Propositions 10.1
-and~13.1 and the counts of assigned maps of Section~15.2, items 34 to~39 prove the second from the joint test
+from a statement of Sections 10, 13 and~15, which items 41 to~43 prove from Propositions 10.1
+and~13.1, the theorem of Stevens and de~Zeeuw and the counts of assigned maps of tests 2 and~3
+of Section~15.2, items 34 to~39 prove the second from the joint test
 (12.1), and items 32 and~33 prove the third. Each is stated for the sets of Proposition~18.1, with $D(P)\le C\,n/\sqrt L$ for a constant
 $C$ (and, in Proposition~16.1, its own bound $d\le L^{\theta/10}$ on the degree), and each
 follows from the statement in \cite{P}. A place is a nonzero prime $\mathfrak p$ of
@@ -4781,8 +4788,8 @@ is eligible if $p\le\sqrt nF^{-20}$.\end{sloppypar}
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
 \item \texttt{LargeResidueClasses}: \emph{Propositions 10.1, 13.1 and~15.1 in the unrestricted
 range, with the consequences of Section~10.9}, a statement, in the form that Section~16 uses
-them; items 41 and~42 prove it from Propositions 10.1 and~13.1 and the counts of assigned maps
-of Section~15.2. For $D(P)\le C_dn/\sqrt L$, an integer $b\ge2$, $A$ large in
+them; items 41 to~43 prove it from Propositions 10.1 and~13.1, the theorem of Stevens and
+de~Zeeuw and the counts of assigned maps of tests 2 and~3 of Section~15.2. For $D(P)\le C_dn/\sqrt L$, an integer $b\ge2$, $A$ large in
 terms of $b$ and every finite list of places above primes $p>L^A$, it gives normalizations at
 the places; sets $U\subseteq P_0\subseteq P$ with $|P\setminus U|\le\delta n$ and all
 coordinates integral on $P_0$; groups $U_0,\dots,U_N$ of $U$, where $N$ is the number of
@@ -4877,7 +4884,8 @@ each single first residue class at each place (individual diffuseness), and the 
 of Section~10.9 of item~40. It is weaker than the manuscript in the size of $P\setminus P_0$ and
 in constants that may depend on $A$.
 \item \texttt{TestIncidences}: \emph{the incidence bound (15.4) of Section~15.1}, a statement,
-which item~42 proves from the counts of assigned maps of Section~15.2. For the same sets, $b\ge2$, $A$ large in terms of $b$, and every $P_0$ of
+which items 42 and~43 prove from the theorem of Stevens and de~Zeeuw and the counts of assigned
+maps of tests 2 and~3 of Section~15.2. For the same sets, $b\ge2$, $A$ large in terms of $b$, and every $P_0$ of
 at least $n/2$ points with the integrality and the individual diffuseness above: on every current
 set $W\subseteq P_0$ on which a test fails, with the requirements of the manuscript ((15.1) on
 every proper sublist for test~2, the conclusion of test~1 at the place for test~3), for every
@@ -4990,7 +4998,7 @@ range of the test that are units at its places and satisfy (15.5) in the form
 $m\ge L^{-4000}\sqrt{r_1r_2}$, where $m$ counts the classes of the first range with at least 2
 matches into the second: in test~1 the sets of lines of the full projection number at most
 $C_1rL^{40000}$, $r=\max(r_1,r_2)$, the manuscript's $2rS^{40000}$, from the theorem of Stevens
-and de~Zeeuw; in test~3 at most $C_1r^{4/3}L^{16000}$, from the theorem of Murphy, Petridis, Pham,
+and de~Zeeuw (item~43 proves this count from that theorem); in test~3 at most $C_1r^{4/3}L^{16000}$, from the theorem of Murphy, Petridis, Pham,
 Rudnev and Stevens; and in test~2 there are projections, one for each motion, whose distinct sets
 of lines $\Lambda$ have $\sum|\Lambda|\le C_1R^{1/20}n^2$ and
 $\sum|\Lambda|^{3/2}\le C_1R^{-1/5}n^3$, the manuscript's $U_1\le R^{0.05}$ and
@@ -5056,6 +5064,72 @@ Section~\ref{sec:open}, Lemma~14.1 and its use in Section~15.2 is in the count f
 is still a hypothesis. What is left of Proposition~18.1 after this item is Propositions 10.1
 and~13.1 as Section~15 uses them, the counts of assigned maps of Section~15.2 and the joint test
 (12.1), that is Sections 9 to~14 and those counts.
+
+\item \begin{sloppypar}\emph{Section~15.2, test~1: the count of reduced maps, from the theorem of
+Stevens and de~Zeeuw.} This item proves the count of test~1 in \texttt{MapCounts} (item~42) from
+Theorem~4 of Stevens and de~Zeeuw \cite{SdZ}, stated as a hypothesis, in the 3 files that
+Table~\ref{tab:passages} lists. The manuscript: ``Test 1. There are at most $2rS^{40000}$ reduced
+affine maps satisfying (15.5). Otherwise select $N=\lceil rS^{40000}\rceil$ of their lines
+against $D\times E$, padding the sets to size $\lceil r\rceil$. This is possible since
+$r\le2pS^{1000-C}$, so also $\lceil r\rceil N\ll p^2$ and $\lceil r\rceil^3\le N^3$. By Stevens
+and de Zeeuw [13, Theorem 4] the incidences are $O(r^{5/4}N^{3/4}+N)$, contradicting $NrS^{-8000}$
+by $r\ge S^B$.'' And Section~15.1: ``Call their label sets $D,E$, with $|D|\le r_1$,
+$|E|\le r_2$, $r=\max(r_1,r_2)$. For the reduced map $\rho$ let $m_\rho=|\rho D\cap E|$.'' The
+theorem: ``Let $A,B\subset F$ be sets with $|A|=a$, $|B|=b$, $a\le b$ and $ab^2\le n^3$. Let $L$
+be a finite set of lines of size $n$. If $F$ has positive characteristic $p$, assume $an\ll p^2$.
+Then $I(A\times B,L)\ll a^{3/4}b^{1/2}n^{3/4}+n$.'' There $I(P,L)$ counts the pairs of a point of
+$P$ and a line of $L$ through it, and $\ll$ hides an absolute constant.\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{StevensDeZeeuw}: \emph{Theorem~4 of Stevens and de~Zeeuw}, a hypothesis, for
+lines that are not vertical: there are constants $c_0>0$ and $C$ such that for every field $F$ of
+characteristic $p$, finite sets $A,B\subseteq F$ and a set of $n$ lines $y=sx+t$ with
+$|A|\le|B|$, $|A|\,|B|^2\le n^3$ and $|A|\,n\le c_0p^2$, the pairs of a point of $A\times B$ and
+a line through it number at most $C(|A|^{3/4}|B|^{1/2}n^{3/4}+n)$. In characteristic~0 the last
+condition leaves only empty cases; the theorem is used over residue fields only.
+\item \emph{Residues in a field}: the residue field of the valuation ring of $K$ at
+$\mathfrak p$, whose characteristic is that of $\mathcal O_K/\mathfrak p$; the label of a point
+at a coordinate $c$, the residue of its normalized coordinate $(\sigma_c(x)-z_0)/a$, so that 2
+points of $P_0$ have the same label exactly when they have the same first residue; and the
+reduced map of a motion $g=(u,t)$ of orientation $\varepsilon$ from the source coordinate $e$ to
+the target coordinate $e+\varepsilon$, with slope the residue of
+$\mu=\sigma_{e+\varepsilon}(u)a_e/a_{e+\varepsilon}$ and intercept the residue of
+$\tau=(\sigma_{e+\varepsilon}(u)z_{0,e}+\sigma_{e+\varepsilon}(t)-z_{0,e+\varepsilon})/a_{e+\varepsilon}$.
+If $g$ is a unit at $\mathfrak p$, then $\mu$ is a unit, $\tau$ is integral as soon as $g$ has one
+match on $P_0$, and $g(x)$ has the first residue of $y$ exactly when the reduced map sends the
+label of $x$ to that of $y$. So in the full projection the lines of a motion (item~42) depend only
+on its reduced map.
+\item \emph{The label sets and (15.5)}: $D$ and $E$ are the labels of the classes of the 2 mass
+ranges, so $|D|\le r_1$ and $|E|\le r_2$. The count $m$ of (15.5) is at most the number of labels
+of $D$ that the reduced map sends into $E$, the manuscript's $m_\rho$, which is at most $|D|$ and
+at most $|E|$; hence $m_\rho\ge L^{-8000}r$. By the diffuseness of $P_0$, $r\ge L^{10000}$, and by
+the heavy threshold $rL^{22000}\le2p$, where the manuscript has $r\ge S^B$ and
+$r\le2pS^{1000-C}$.
+\item \emph{The count}: with $\Lambda=L^{2000}$, $N=\lceil r\Lambda^{20}\rceil$ and
+$M=\lceil r\rceil\le p$, if there were $N$ reduced maps, then $N$ of them against $D$ and $E$
+padded to $M$ elements would have at least $Nr/\Lambda^4$ incidences. The theorem applies, since
+$M\le N$ and $MN\le4r^2\Lambda^{20}\le c_0p^2$, and gives at most
+$C(M^{5/4}N^{3/4}+N)<Nr/\Lambda^4$ once $\Lambda\ge6\max(C,1)$. So the reduced maps, and the
+sets of lines, number fewer than $rL^{40000}$, for $\log2n\ge\max(6\max(C,1),16/c_0,4)$.
+\item \emph{The assembly}: \texttt{MapCounts23} is the part of \texttt{MapCounts} for tests 2
+and~3, with the same quantifiers, a statement not proved in the project. With the constant
+$\max(C_1,1)$ for the 3 tests:
+{\small
+\begin{verbatim}
+theorem mapCounts_of_sdz (hS : StevensDeZeeuw)
+    (h23 : MapCounts23) : MapCounts
+theorem smallDifferenceSets_of_sdz (hN : NormalizedSet)
+    (hS : StevensDeZeeuw) (h23 : MapCounts23)
+    (hJT : JointTest) : SmallDifferenceSets
+-- and likewise testIncidences_of_sdz,
+--   largeResidueClasses_of_sdz, largeCharacteristics_of_sdz
+\end{verbatim}
+}
+\end{itemize}
+The proof follows the manuscript. What is left of Proposition~18.1 after this item is
+Propositions 10.1 and~13.1 as Section~15 uses them, the theorem of Stevens and de~Zeeuw, the
+counts of tests 2 and~3 of Section~15.2 and the joint test (12.1).
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -5069,13 +5143,15 @@ Section~21.5. By items 22 to~24 all of this follows from the theorem of Sanders 
 Proposition~18.1, which Sections 9 to~18 prove, and the height assertion of Section~21.2, which
 Sections 19 to~21.3 prove. The second statement is proved (items 25 to~29) from the 2
 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as hypotheses; what is
-left of it is these 2 estimates themselves. The first statement is proved (items 30 to~42)
-from 3 statements: Propositions 10.1 and~13.1 in the form that Section~15 uses them, the
-counts of assigned maps of Section~15.2, and the joint test (12.1) of Proposition~12.1. Its proof
-also uses Sections 15 to~17, which items 34 to~42 prove, the estimate (13.1)
+left of it is these 2 estimates themselves. The first statement is proved (items 30 to~43)
+from the theorem of Stevens and de~Zeeuw and 3 statements: Propositions 10.1 and~13.1 in the
+form that Section~15 uses them, the counts of assigned maps of tests 2 and~3 of Section~15.2, and
+the joint test (12.1) of Proposition~12.1. Its proof
+also uses Sections 15 to~17, which items 34 to~43 prove, the estimate (13.1)
 in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3, which item~33
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A. What
-is left of it is these 3 statements, that is Sections 9 to~14 and the counts of Section~15.2.
+is left of it is these 3 statements and that theorem, that is Sections 9 to~14 and the counts of
+tests 2 and~3 of Section~15.2.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -5140,8 +5216,9 @@ and Lemma~20.1 (item~28). The count that decides the proportion was done first
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
 proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the counts of assigned maps of
-Section~15.2, the joint test (12.1) and the 2 elimination estimates, to which Sections 9 to~21
-are reduced (items 24 and 29 to~42), and
+tests 2 and~3 of Section~15.2, the joint test (12.1) and the 2 elimination estimates, to which
+Sections 9 to~21 are reduced, with the theorem of Stevens and de~Zeeuw (items 24 and 29
+to~43), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -5149,12 +5226,13 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 42 passages of
+assistant. So far a proof assistant has checked the 43 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
-(Proposition~18.1 from Propositions 10.1 and~13.1, the counts of assigned maps of Section~15.2
-and the joint test (12.1)), and the estimates (2.6), (2.7), (2.10), (5.3), (13.1), (15.2),
+(Proposition~18.1 from Propositions 10.1 and~13.1, the theorem of Stevens and de~Zeeuw, the
+counts of assigned maps of tests 2 and~3 of Section~15.2 and the joint test (12.1)), the count
+of test~1 of Section~15.2, and the estimates (2.6), (2.7), (2.10), (5.3), (13.1), (15.2),
 (15.4), (15.5), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

@@ -1731,6 +1731,52 @@ standard_only largeResidueClasses_of_maps
 standard_only largeCharacteristics_of_maps
 standard_only smallDifferenceSets_of_maps
 
+-- Section 15.2, test 1: the count of reduced maps (`MapCount`) from the named hypothesis
+-- `StevensDeZeeuw` (Theorem 4 of Stevens and de Zeeuw), with first residues as elements of the
+-- residue field; `MapCounts` from it and the named hypothesis `MapCounts23` (tests 2 and 3)
+-- (`AssertionB/ResidueFields.lean`, `GridIncidences.lean`, `TestOneCount.lean`).
+standard_only redAt_of_le
+standard_only mem_maximalIdeal_valRing
+standard_only redAt_eq_redAt_iff
+standard_only redAt_add
+standard_only redAt_mul
+standard_only redAt_ne_zero
+standard_only intRes_eq_zero_iff
+standard_only ringChar_resFld
+standard_only nInt_iff
+standard_only sameRes_iff_ncoord
+standard_only lab_eq_lab_iff
+standard_only ncoord_omotion
+standard_only val_rslope
+standard_only val_rshift_le
+standard_only rmap_fst_ne_zero
+standard_only sameRes_iff_rmap
+standard_only sum_le_gridInc
+standard_only exists_pad
+standard_only card_lt_of_sdz
+standard_only rpow_div_four_pow
+standard_only sdz_arith
+standard_only mem_graphZ_single
+standard_only mem_zshift_graphZ_single
+standard_only nonempty_of_mem_zclasses
+standard_only mem_of_mem_zclasses
+standard_only clsLab_eq
+standard_only card_massRange_mul_le
+standard_only card_massRange_le
+standard_only projLines_eq_filter
+standard_only rangeHits_le_incidences
+standard_only card_filter_le_of_ne_zero
+standard_only sq_mul_max_le
+standard_only listThr_single_ge
+standard_only mul_pow_le_of_massRange
+standard_only mapCount_test1
+standard_only MapCount.mono
+standard_only mapCounts_of_sdz
+standard_only testIncidences_of_sdz
+standard_only largeResidueClasses_of_sdz
+standard_only largeCharacteristics_of_sdz
+standard_only smallDifferenceSets_of_sdz
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -2401,6 +2447,27 @@ set_option pp.maxSteps 1000000 in
 #check @largeResidueClasses_of_maps
 #check @largeCharacteristics_of_maps
 #check @smallDifferenceSets_of_maps
+#print StevensDeZeeuw
+#print SdZBound
+#print gridInc
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print MapCounts23
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print MapTests23
+#print redAt
+#print lab
+#print ncoord
+#print rmap
+#print rslope
+#print rshift
+#check @mapCount_test1
+#check @mapCounts_of_sdz
+#check @testIncidences_of_sdz
+#check @largeResidueClasses_of_sdz
+#check @largeCharacteristics_of_sdz
+#check @smallDifferenceSets_of_sdz
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
