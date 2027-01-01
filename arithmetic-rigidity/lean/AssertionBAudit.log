@@ -1756,6 +1756,90 @@ PASS ArithmeticRigidity.AssertionB.sum_powerset_corr_le [propext, Classical.choi
 PASS ArithmeticRigidity.AssertionB.corr_removeAt_ge [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.selDirs_subset [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.removal_of_selection [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_s [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_t [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.tvec_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.slopeVec_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.tvec_transl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_add [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_neg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_translSubgroup [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.transl_tvec [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.tvec_mul_of_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.conj_transl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.commutator_eq_transl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_transl_cover [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_tvec_pow_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.AffMap.card_fiber_le_slopes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.AffMap.card_fiber_le_comm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.comm_mem_pow_four [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fiber_le_of_comm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zero_mem_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_mem_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.add_mem_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_mem_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.neg_mem_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_mem_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bexpr_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.slopeVec_mem_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_of_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_quotSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_mem_sub' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_qset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_qset_of_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_stepSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_mem_qset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zero_mem_qset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.subset_stepSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.add_subset_stepSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.subset_quotSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.neg_mem_quotSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_mem_quotSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.stepSet_subset_quotSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sq_le_card_image_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.injOn_of_not_mem_quotSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_stepSet_of_not_mem_quotSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_stepSet_of_not_quotClosed [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_card_coll_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_stepSet_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.subset_add_self_of_card [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zero_one_mem_growIter [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.growIter_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_subfield_of_growth [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.natCast_mem_of_closed [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sq_le_of_not_mem_line [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zero_mem_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_mem_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.add_mem_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_mem_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sub_mem_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.bval_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.slope_mem_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.stepSet_subset_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_growCost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.growCost_mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.zero_mem_slopeSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_mem_slopeSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.slope_mem_slopeSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_slopes_le_card_slopeSet [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.growIter_subset_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_card_of_sq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_growIter_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_closed_bval [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_sep_of_char [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_sep_of_slopes [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_mem_bexpr [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_pure_transl_of_sep [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smul_add_single [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_cor_single_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_pure_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_le_of_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_pure_transl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_largeCoords [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.three_le_growCost [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_pure_transl_all [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -8331,6 +8415,244 @@ fun {ι} [Fintype ι] [DecidableEq ι] {F} [(i : ι) → Field (F i)] [(i : ι) 
                                 ∏ i, (1 + ↑(selDirs a θ i).card / ↑(ringChar (F i))) ≤ 9 / 8 →
                                   corr Finset.univ g a b / 2 ≤
                                     corr Finset.univ g (removeAt (selDirs a θ) Finset.univ a) b
+def ArithmeticRigidity.AssertionB.transl.{u_1, u_2} : {ι : Type u_1} →
+  {F : ι → Type u_2} → [inst : (i : ι) → Field (F i)] → ((i : ι) → F i) → (i : ι) → AffMap (F i) :=
+fun {ι} {F} [(i : ι) → Field (F i)] w i => { s := 1, t := w i }
+def ArithmeticRigidity.AssertionB.tvec.{u_1, u_2} : {ι : Type u_1} →
+  {F : ι → Type u_2} → [inst : (i : ι) → Field (F i)] → ((i : ι) → AffMap (F i)) → (i : ι) → F i :=
+fun {ι} {F} [(i : ι) → Field (F i)] g i => (g i).t
+def ArithmeticRigidity.AssertionB.slopeVec.{u_1, u_2} : {ι : Type u_1} →
+  {F : ι → Type u_2} → [inst : (i : ι) → Field (F i)] → ((i : ι) → AffMap (F i)) → (i : ι) → F i :=
+fun {ι} {F} [(i : ι) → Field (F i)] g i => ↑(g i).s
+def ArithmeticRigidity.AssertionB.translSubgroup.{u_1, u_2} : {ι : Type u_1} →
+  {F : ι → Type u_2} → [inst : (i : ι) → Field (F i)] → Subgroup ((i : ι) → AffMap (F i)) :=
+fun {ι} {F} [(i : ι) → Field (F i)] =>
+  { carrier := {g | ∀ (i : ι), (g i).s = 1}, mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }
+def ArithmeticRigidity.AssertionB.bexpr.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    {F : ι → Type u_2} →
+      [inst : (i : ι) → Field (F i)] →
+        [(i : ι) → DecidableEq (F i)] → Finset ((i : ι) → AffMap (F i)) → ℕ → Set ((i : ι) → F i) :=
+fun {ι} [Fintype ι] {F} [(i : ι) → Field (F i)] [(i : ι) → DecidableEq (F i)] H c =>
+  {l | ∀ (k : ℕ), ∀ t ∈ H ^ k, t ∈ translSubgroup → transl (l * tvec t) ∈ H ^ (c * k)}
+def ArithmeticRigidity.AssertionB.qset.{u_1} : {K : Type u_1} → [Field K] → [DecidableEq K] → Finset K → Finset K :=
+fun {K} [Field K] [DecidableEq K] A => (A - A) * (A - A) + (A - A) * (A - A)
+def ArithmeticRigidity.AssertionB.stepSet.{u_1} : {K : Type u_1} → [Field K] → [DecidableEq K] → Finset K → Finset K :=
+fun {K} [Field K] [DecidableEq K] A => A * qset A + qset A * A
+def ArithmeticRigidity.AssertionB.quotSet.{u_1} : {K : Type u_1} → [Field K] → [DecidableEq K] → Finset K → Finset K :=
+fun {K} [Field K] [DecidableEq K] A => (A - A) / (A - A).erase 0
+def ArithmeticRigidity.AssertionB.QuotClosed.{u_1} : {K : Type u_1} → [Field K] → [DecidableEq K] → Finset K → Prop :=
+fun {K} [Field K] [DecidableEq K] A => ∀ x ∈ quotSet A, ∀ y ∈ quotSet A, x + y ∈ quotSet A ∧ x * y ∈ quotSet A
+def ArithmeticRigidity.AssertionB.growIter.{u_1} : {K : Type u_1} →
+  [Field K] → [DecidableEq K] → Finset K → ℕ → Finset K :=
+fun {K} [Field K] [DecidableEq K] A₀ x => Nat.brecOn x (growIter._f A₀)
+def ArithmeticRigidity.AssertionB.bval.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    {F : ι → Type u_2} →
+      [inst : (i : ι) → Field (F i)] →
+        [(i : ι) → DecidableEq (F i)] → Finset ((i : ι) → AffMap (F i)) → ℕ → (i : ι) → Set (F i) :=
+fun {ι} [Fintype ι] {F} [(i : ι) → Field (F i)] [(i : ι) → DecidableEq (F i)] H c i => {a | ∃ l ∈ bexpr H c, l i = a}
+def ArithmeticRigidity.AssertionB.growCost : ℕ → ℕ :=
+fun x => Nat.brecOn x growCost._f
+def ArithmeticRigidity.AssertionB.slopeSet.{u_1, u_2} : {ι : Type u_1} →
+  {F : ι → Type u_2} →
+    [inst : (i : ι) → Field (F i)] →
+      [(i : ι) → DecidableEq (F i)] → Finset ((i : ι) → AffMap (F i)) → (i : ι) → Finset (F i) :=
+fun {ι} {F} [(i : ι) → Field (F i)] [(i : ι) → DecidableEq (F i)] H i =>
+  insert 0 (insert 1 (Finset.image (fun h => ↑(h i).s) H))
+def ArithmeticRigidity.AssertionB.largeCoords.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    {F : ι → Type u_2} →
+      [inst : (i : ι) → Field (F i)] → [(i : ι) → DecidableEq (F i)] → Finset ((i : ι) → AffMap (F i)) → ℝ → Finset ι :=
+fun {ι} [Fintype ι] {F} [(i : ι) → Field (F i)] [(i : ι) → DecidableEq (F i)] H Pτ =>
+  {j | Pτ ≤ ↑(Finset.image (fun h => ↑(h j).s) H).card ∧ ∃ t ∈ H ^ 2, t ∈ translSubgroup ∧ (t j).t ≠ 0}
+def ArithmeticRigidity.AssertionB.pureCost : ℕ → ℕ → ℕ :=
+fun J m => growCost (J + 1) * (2 * growCost (J + 1) + 1) ^ m
+@exists_transl_cover : ∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] {H Y : Finset G},
+  H⁻¹ = H →
+    H * H ⊆ Y * H →
+      ∀ (N : Subgroup G) [inst_2 : DecidablePred fun x => x ∈ N] {k : ℕ},
+        k ≠ 0 → ∃ n, n.card ≤ Y.card ^ (k - 1) ∧ (∀ x ∈ n, x ∈ N) ∧ {x ∈ H ^ k | x ∈ N} ⊆ n * {x ∈ H ^ 2 | x ∈ N}
+@card_tvec_pow_le : ∀ {ι : Type u_1} [inst : Fintype ι] {F : ι → Type u_2} [inst_1 : (i : ι) → Field (F i)]
+  [inst_2 : (i : ι) → DecidableEq (F i)] {H Y : Finset ((i : ι) → AffMap (F i))},
+  H⁻¹ = H →
+    H * H ⊆ Y * H →
+      ∀ {k : ℕ},
+        k ≠ 0 →
+          ∀ (i : ι),
+            (Finset.image (fun g => (g i).t) ({x ∈ H ^ k | x ∈ translSubgroup})).card ≤
+              Y.card ^ (k - 1) * (Finset.image (fun g => (g i).t) ({x ∈ H ^ 2 | x ∈ translSubgroup})).card
+@card_fiber_le_of_comm : ∀ {ι : Type u_1} [inst : Fintype ι] {F : ι → Type u_2} [inst_1 : (i : ι) → Field (F i)]
+  [inst_2 : (i : ι) → DecidableEq (F i)] {H : Finset ((i : ι) → AffMap (F i))},
+  H⁻¹ = H →
+    ∀ {h₁ : (i : ι) → AffMap (F i)},
+      h₁ ∈ H →
+        ∀ (i : ι) (x y : F i),
+          (↑(h₁ i).s - 1) * x + (h₁ i).t ≠ 0 →
+            {g ∈ Finset.image (fun x => x i) H | g • x = y}.card ≤
+              (Finset.image (fun g => (g i).t) ({x ∈ H ^ 4 | x ∈ translSubgroup})).card
+@slopeVec_mem_bexpr : ∀ {ι : Type u_1} [inst : Fintype ι] {F : ι → Type u_2} [inst_1 : (i : ι) → Field (F i)]
+  [inst_2 : (i : ι) → DecidableEq (F i)] {H : Finset ((i : ι) → AffMap (F i))},
+  1 ∈ H → H⁻¹ = H → ∀ {h : (i : ι) → AffMap (F i)}, h ∈ H → slopeVec h ∈ bexpr H 3
+@card_le_of_bexpr : ∀ {ι : Type u_1} [inst : Fintype ι] {F : ι → Type u_2} [inst_1 : (i : ι) → Field (F i)]
+  [inst_2 : (i : ι) → DecidableEq (F i)] {H : Finset ((i : ι) → AffMap (F i))} {c : ℕ} {i : ι}
+  {t₀ : (i : ι) → AffMap (F i)},
+  t₀ ∈ H ^ 2 →
+    t₀ ∈ translSubgroup →
+      (t₀ i).t ≠ 0 →
+        ∀ (A : Finset (F i)),
+          (∀ a ∈ A, ∃ l ∈ bexpr H c, l i = a) →
+            A.card ≤ (Finset.image (fun g => (g i).t) ({x ∈ H ^ (2 * c) | x ∈ translSubgroup})).card
+@card_stepSet_of_not_quotClosed : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {A : Finset K},
+  0 ∈ A → ¬QuotClosed A → A.card ^ 2 ≤ (stepSet A).card
+@card_stepSet_mul_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {A : Finset K},
+  0 ∈ A → 1 ∈ A → A.card ^ 4 * (quotSet A).card ≤ (stepSet A).card * (A.card ^ 2 * (quotSet A).card + A.card ^ 4)
+@exists_subfield_of_growth : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] {A₀ : Finset K},
+  0 ∈ A₀ →
+    1 ∈ A₀ →
+      ∀ {J : ℕ} {M : ℝ},
+        (∀ j ≤ J, ↑(growIter A₀ j).card ≤ M) →
+          M < 2 * (↑A₀.card / 2) ^ 2 ^ J →
+            ∃ E, A₀ ⊆ E ∧ (∀ x ∈ E, ∀ y ∈ E, x + y ∈ E ∧ x * y ∈ E) ∧ E ⊆ growIter A₀ (J + 1)
+@card_sq_le_of_not_mem_line : ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K]
+  [inst_2 : Fact (Nat.Prime (ringChar K))] {E : Finset K},
+  0 ∈ E →
+    1 ∈ E →
+      (∀ x ∈ E, ∀ y ∈ E, x + y ∈ E) →
+        (∀ x ∈ E, ∀ y ∈ E, x * y ∈ E) → ∀ {x : K}, x ∈ E → x ∉ line 1 → ringChar K ^ 2 ≤ E.card
+@exists_closed_bval : ∀ {ι : Type u_1} [inst : Fintype ι] {F : ι → Type u_2} [inst_1 : (i : ι) → Field (F i)]
+  [inst_2 : (i : ι) → DecidableEq (F i)] {H Y : Finset ((i : ι) → AffMap (F i))},
+  1 ∈ H →
+    H⁻¹ = H →
+      H * H ⊆ Y * H →
+        ∀ {i : ι} {t₀ : (i : ι) → AffMap (F i)},
+          t₀ ∈ H ^ 2 →
+            t₀ ∈ translSubgroup →
+              (t₀ i).t ≠ 0 →
+                ∀ {J : ℕ},
+                  ↑(Y.card ^ (2 * growCost J) * H.card) < 2 * (↑(slopeSet H i).card / 2) ^ 2 ^ J →
+                    ∃ E,
+                      slopeSet H i ⊆ E ∧
+                        (∀ x ∈ E, ∀ y ∈ E, x + y ∈ E ∧ x * y ∈ E) ∧ ∀ e ∈ E, e ∈ bval H (growCost (J + 1)) i
+@exists_sep_of_char : ∀ {ι : Type u_1} [inst : Fintype ι] {F : ι → Type u_2} [inst_1 : (i : ι) → Field (F i)]
+  [inst_2 : (i : ι) → DecidableEq (F i)] {H : Finset ((i : ι) → AffMap (F i))},
+  1 ∈ H →
+    H⁻¹ = H →
+      ∀ {c : ℕ} {j k : ι},
+        Nat.Prime (ringChar (F k)) →
+          ringChar (F j) ≠ ringChar (F k) → (∀ (n : ℕ), ↑n ∈ bval H c k) → ∃ σ ∈ bexpr H (2 * c + 1), σ k = 0 ∧ σ j ≠ 0
+@exists_sep_of_slopes : ∀ {ι : Type u_1} [inst : Fintype ι] {F : ι → Type u_2} [inst_1 : (i : ι) → Field (F i)]
+  [inst_2 : (i : ι) → DecidableEq (F i)] {H : Finset ((i : ι) → AffMap (F i))},
+  1 ∈ H →
+    H⁻¹ = H →
+      ∀ {j k : ι},
+        (Finset.image (fun h => ↑(h k).s) H).card < (Finset.image (fun h => ↑(h j).s) H).card →
+          ∃ σ ∈ bexpr H 6, σ k = 0 ∧ σ j ≠ 0
+@exists_pure_transl_of_sep : ∀ {ι : Type u_1} [inst : Fintype ι] {F : ι → Type u_2} [inst_1 : (i : ι) → Field (F i)]
+  [inst_2 : (i : ι) → DecidableEq (F i)] {H Y : Finset ((i : ι) → AffMap (F i))},
+  1 ∈ H →
+    H⁻¹ = H →
+      H * H ⊆ Y * H →
+        ∀ {j : ι} {Sep : Finset ι} {cE cμ : ℕ},
+          1 ≤ cE →
+            1 ≤ cμ →
+              ∀ {μ : (i : ι) → F i},
+                μ ∈ bexpr H cμ →
+                  μ j ≠ 0 →
+                    (∀ k ∈ Sep, μ k = 0) →
+                      ∀ {t₀ : (i : ι) → AffMap (F i)},
+                        t₀ ∈ H ^ 2 →
+                          t₀ ∈ translSubgroup →
+                            (t₀ j).t ≠ 0 →
+                              (∀ k ∉ Sep, k ≠ j → ∀ t ∈ H ^ 2, t ∈ translSubgroup → (t k).t = 0) →
+                                ∀ {E : Finset (F j)},
+                                  E.Nonempty →
+                                    (∀ e ∈ E, e ∈ bval H cE j) →
+                                      ∃ e₀ ∈ E,
+                                        ∃ D ⊆ H ^ (4 * (cE * cμ)),
+                                          (∀ d ∈ D,
+                                              d ∈ translSubgroup ∧
+                                                (∀ (k : ι), k ≠ j → (d k).t = 0) ∧
+                                                  ∃ e ∈ E, (d j).t = (e - e₀) * (μ j * (t₀ j).t)) ∧
+                                            E.card ≤ D.card * (Y.card ^ (2 * (cE * cμ))) ^ Fintype.card ι
+@card_mul_pure_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → Fintype (F i)] [inst_4 : (i : ι) → DecidableEq (F i)]
+  (u : ((i : ι) → F i) → ℝ) {B D : Finset ((i : ι) → AffMap (F i))} {θ M : ℝ} {i : ι},
+  (∀ b ∈ B, θ ≤ cor u u b) →
+    (∀ d ∈ D, d ∈ translSubgroup ∧ ∀ (k : ι), k ≠ i → (d k).t = 0) →
+      (∀ (v : (i : ι) → F i), ∑ x with ∀ (k : ι), k ≠ i → x k = v k, |u x| ≤ M) →
+        ↑B.card * ↑D.card * θ ≤ ↑(B * D).card * ((∑ x, |u x|) * M)
+@exists_pure_transl : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → Fintype (F i)] [inst_4 : (i : ι) → DecidableEq (F i)]
+  {H Y : Finset ((i : ι) → AffMap (F i))} [inst_5 : ∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))],
+  1 ∈ H →
+    H⁻¹ = H →
+      H * H ⊆ Y * H →
+        ∀ (u : ((i : ι) → F i) → ℝ) {B : Finset ((i : ι) → AffMap (F i))} {x₀ : (i : ι) → AffMap (F i)} {θ M : ℝ},
+          B ⊆ x₀ • H →
+            0 < θ →
+              (∀ b ∈ B, θ ≤ cor u u b) →
+                ∀ {j : ι},
+                  (∀ (v : (i : ι) → F i), ∑ x with ∀ (k : ι), k ≠ j → x k = v k, |u x| ≤ M) →
+                    ∀ {Sep : Finset ι} {cE cμ : ℕ},
+                      1 ≤ cE →
+                        1 ≤ cμ →
+                          ∀ {μ : (i : ι) → F i},
+                            μ ∈ bexpr H cμ →
+                              μ j ≠ 0 →
+                                (∀ k ∈ Sep, μ k = 0) →
+                                  ∀ {t₀ : (i : ι) → AffMap (F i)},
+                                    t₀ ∈ H ^ 2 →
+                                      t₀ ∈ translSubgroup →
+                                        (t₀ j).t ≠ 0 →
+                                          (∀ k ∉ Sep, k ≠ j → ∀ t ∈ H ^ 2, t ∈ translSubgroup → (t k).t = 0) →
+                                            ∀ {E : Finset (F j)},
+                                              0 ∈ E →
+                                                1 ∈ E →
+                                                  (∀ x ∈ E, ∀ y ∈ E, x + y ∈ E ∧ x * y ∈ E) →
+                                                    (∀ e ∈ E, e ∈ bval H cE j) →
+                                                      ↑Y.card ^ (4 * (cE * cμ)) * ↑H.card * ((∑ x, |u x|) * M) *
+                                                            (↑Y.card ^ (2 * (cE * cμ))) ^ Fintype.card ι <
+                                                          ↑(ringChar (F j)) ^ 2 * (↑B.card * θ) →
+                                                        E ⊆ line 1 ∧
+                                                          ∃ D ⊆ H ^ (4 * (cE * cμ)),
+                                                            (∀ d ∈ D,
+                                                                d ∈ translSubgroup ∧
+                                                                  (∀ (k : ι), k ≠ j → (d k).t = 0) ∧
+                                                                    (d j).t ∈ line (μ j * (t₀ j).t)) ∧
+                                                              ringChar (F j) ≤
+                                                                D.card * (Y.card ^ (2 * (cE * cμ))) ^ Fintype.card ι
+@exists_pure_transl_all : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_2 : (i : ι) → Field (F i)] [inst_3 : (i : ι) → Fintype (F i)] [inst_4 : (i : ι) → DecidableEq (F i)]
+  {H Y : Finset ((i : ι) → AffMap (F i))} [inst_5 : ∀ (i : ι), Fact (Nat.Prime (ringChar (F i)))],
+  1 ∈ H →
+    H⁻¹ = H →
+      H * H ⊆ Y * H →
+        ∀ (u : ((i : ι) → F i) → ℝ) {B : Finset ((i : ι) → AffMap (F i))} {x₀ : (i : ι) → AffMap (F i)} {θ : ℝ}
+          (M : ι → ℝ),
+          B ⊆ x₀ • H →
+            0 < θ →
+              (∀ b ∈ B, θ ≤ cor u u b) →
+                (∀ (j : ι) (v : (i : ι) → F i), ∑ x with ∀ (k : ι), k ≠ j → x k = v k, |u x| ≤ M j) →
+                  (Function.Injective fun i => ringChar (F i)) →
+                    ∀ {Pτ : ℝ},
+                      0 ≤ Pτ →
+                        ∀ {J : ℕ},
+                          ↑(Y.card ^ (2 * growCost J) * H.card) < 2 * (Pτ / 2) ^ 2 ^ J →
+                            (∀ (j : ι),
+                                ↑Y.card ^ (4 * pureCost J (Fintype.card ι)) * ↑H.card * ((∑ x, |u x|) * M j) *
+                                    (↑Y.card ^ (2 * pureCost J (Fintype.card ι))) ^ Fintype.card ι <
+                                  ↑(ringChar (F j)) ^ 2 * (↑B.card * θ)) →
+                              ∃ e D,
+                                ∀ j ∈ largeCoords H Pτ,
+                                  e j ≠ 0 ∧
+                                    (∀ h ∈ H, ↑(h j).s ∈ line 1) ∧
+                                      D j ⊆ H ^ (4 * pureCost J (Fintype.card ι)) ∧
+                                        (∀ d ∈ D j,
+                                            d ∈ translSubgroup ∧
+                                              (∀ (k : ι), k ≠ j → (d k).t = 0) ∧ (d j).t ∈ line (e j)) ∧
+                                          ringChar (F j) ≤
+                                            (D j).card * (Y.card ^ (2 * pureCost J (Fintype.card ι))) ^ Fintype.card ι
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

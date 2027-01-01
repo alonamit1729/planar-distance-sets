@@ -29,6 +29,7 @@ import ArithmeticRigidity.AssertionB.Elimination
 import ArithmeticRigidity.AssertionB.Evaluations
 import ArithmeticRigidity.AssertionB.ExceptionalPairs
 import ArithmeticRigidity.AssertionB.FactorBounds
+import ArithmeticRigidity.AssertionB.FieldGrowth
 import ArithmeticRigidity.AssertionB.FiniteFibers
 import ArithmeticRigidity.AssertionB.FirstRuleCosts
 import ArithmeticRigidity.AssertionB.FixedIdeal
@@ -86,6 +87,7 @@ import ArithmeticRigidity.AssertionB.PolynomialFactors
 import ArithmeticRigidity.AssertionB.PrescribedLists
 import ArithmeticRigidity.AssertionB.PrimeReciprocals
 import ArithmeticRigidity.AssertionB.ProjectionFibers
+import ArithmeticRigidity.AssertionB.PureTranslations
 import ArithmeticRigidity.AssertionB.ReferenceSegments
 import ArithmeticRigidity.AssertionB.RemovalBounds
 import ArithmeticRigidity.AssertionB.RemovalOrder
@@ -112,6 +114,7 @@ import ArithmeticRigidity.AssertionB.TestPhases
 import ArithmeticRigidity.AssertionB.TestRuns
 import ArithmeticRigidity.AssertionB.TestThreeCount
 import ArithmeticRigidity.AssertionB.TestTwoCount
+import ArithmeticRigidity.AssertionB.Translations
 import ArithmeticRigidity.AssertionB.ValuationBasis
 import ArithmeticRigidity.AssertionB.WideGenerators
 import ArithmeticRigidity.AssertionB.ZeroDivisors
