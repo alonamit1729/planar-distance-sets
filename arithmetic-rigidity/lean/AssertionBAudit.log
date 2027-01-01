@@ -2062,6 +2062,41 @@ PASS ArithmeticRigidity.AssertionB.val_motK_unit [propext, Classical.choice, Quo
 PASS ArithmeticRigidity.AssertionB.labelBij_dlab_motK [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.eventually_depth_arith [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.depthChoice [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mul_mem_depthSubgroup [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mulDepth_mk [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labQ_eq_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labQ_add_eq_pairSum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelPop_labQ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelBij_labQ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motK_swap_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.jlab_eq_labQ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.jlab_eq_iff_dlab [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelPop_jlab [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labelBij_jlab [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncoord_add_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncoord_swap [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.jlab_add_eq_pairSum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_rstMatch [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rstMatch_subset_repLop [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motWt_nonneg [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_motWt_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_matches_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_le_sum_sel [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.labMatches_subset_rstMatch [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rstMatch_filter_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_rst_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sq_card_rst_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rst_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_rst_le_of_restricted [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rst_image_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_unrestricted_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_le_of_fibers_real [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fiber_fst_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fiber_snd_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_rstPairs_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_rst_eq_sum_sq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_unpop_fiber_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_cmp_unpop_pair_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9375,6 +9410,83 @@ depthChoice : ∀ (Cd C D : ℝ),
                                                                             (dlab hK P J (a ρ) (z ρ)
                                                                               (Pi.single k ↑(h k)))
                                                                             A'').card
+@jlab_add_eq_pairSum : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))}
+  {a z a' z' : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K}
+  {q : (↥K × ↥K) × ↥K × ↥K},
+  q.1.1 ≠ q.1.2 →
+    (∀ (k : ↥J × Fin 2), a (↑k.1) k.2 ≠ 0) →
+      (∀ (k : ↥J × Fin 2), a' (↑k.1) k.2 ≠ 0) →
+        ∀ {h : ↥J × Fin 2 → ℤ},
+          (∀ (k : ↥J × Fin 2),
+              (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (motSlope hK a a' (motK q) k) = 1) →
+            ∀ (w : ↥K),
+              jlab hK J a z h q.1.1 + jlab hK J a z h q.1.2 =
+                pairSum (fun k => IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) h (motSlope hK a a' (motK q))
+                  (motShift hK z a' z' (motK q))
+                  (jlab hK J a z h w, jlab hK J a' z' h ((motK (q.1, q.2.swap)).1 * w + (motK (q.1, q.2.swap)).2))
+@card_unrestricted_le : ∀ {K : IntermediateField ℚ ℂ} {Λ : Type u_1} [inst : DecidableEq Λ] {X W : Finset ↥K}
+  {ℓ ℓ' : ↥K → Λ} {T : ℝ} {α : Type u_2} {P : Finset ↥K} {c Γ K₀ w : ℝ},
+  1 ≤ T →
+    0 ≤ c →
+      0 < K₀ →
+        0 < w →
+          X ⊆ P →
+            W ⊆ P →
+              (∀ x ∈ X, w ≤ ↑(labelPop X ℓ x)) →
+                (∀ Y ⊆ P, ↑(cmpBetween Y.offDiag Y.offDiag).card ≤ c * ↑Y.card ^ 3) →
+                  (∀ (G : Finset (↥K × ↥K)),
+                      (∀ g ∈ G, ‖↑g.1‖ = 1 ∧ MidRange P K₀ g) → ∑ g ∈ G, ↑(matchSet P g.1 g.2).card ^ 2 ≤ Γ) →
+                    ∀ (𝒬 : Finset α) (μ : α → ↥K × ↥K) (sel : α → ↥K),
+                      (∀ q ∈ 𝒬, sel q ∈ X ∧ (μ q).1 * sel q + (μ q).2 ∈ W) →
+                        (∀ q ∈ 𝒬, ‖↑(μ q).1‖ = 1 ∧ MidRange P K₀ (μ q) ∧ LabelBij X W ℓ ℓ' (μ q)) →
+                          (∀ (g : ↥K × ↥K) (S : Finset ↥K),
+                              {q ∈ {q ∈ 𝒬 | μ q = g} | sel q ∈ S}.card ≤ S.card * (matchSet P g.1 g.2).card) →
+                            ↑{q ∈ 𝒬 | ¬Restricted P X W ℓ ℓ' T (μ q) (sel q)}.card ≤
+                              2 * c * ↑P.card * ↑X.card * ↑W.card / T +
+                                  (√((↑P.card + ↑P.card) / √T * (2 * c * ↑P.card * ↑P.card)) * √Γ +
+                                    (↑P.card + ↑P.card) / w * (Γ / K₀)) +
+                                Γ / T
+@card_cmp_unpop_pair_le : ∀ {K : IntermediateField ℚ ℂ} {Λ : Type u_1} [inst : AddCommGroup Λ] [inst_1 : DecidableEq Λ]
+  {P A B A' B' : Finset ↥K} {ℓ ℓ' : ↥K → Λ} (Φ : ↥K × ↥K → Λ × Λ → Λ) {T c Γ K₀ v m₀ : ℝ},
+  1 ≤ T →
+    0 ≤ c →
+      0 < K₀ →
+        0 < v →
+          0 < P.card →
+            0 ≤ m₀ →
+              m₀ ≤ ↑P.card / (T ^ 99 * v) →
+                A ⊆ P →
+                  B ⊆ P →
+                    A' ⊆ P →
+                      B' ⊆ P →
+                        (∀ x ∈ A, MassIn (T ^ 4) v (labelPop A ℓ x)) →
+                          (∀ y ∈ B, MassIn (T ^ 4) v (labelPop B ℓ y)) →
+                            (∀ Y ⊆ P, ↑(cmpBetween Y.offDiag Y.offDiag).card ≤ c * ↑Y.card ^ 3) →
+                              (∀ (G : Finset (↥K × ↥K)),
+                                  (∀ g ∈ G, ‖↑g.1‖ = 1 ∧ MidRange P K₀ g) →
+                                    ∑ g ∈ G, ↑(matchSet P g.1 g.2).card ^ 2 ≤ Γ) →
+                                ∀ (𝒬 : Finset ((↥K × ↥K) × ↥K × ↥K)),
+                                  (∀ q ∈ 𝒬,
+                                      q ∈ cmpBetween (A ×ˢ B) (A' ×ˢ B') ∧
+                                        q.1.1 ≠ q.1.2 ∧ MidRange P K₀ (motK q) ∧ MidRange P K₀ (motK (q.1, q.2.swap))) →
+                                    (∀ q ∈ 𝒬,
+                                        LabelBij A A' ℓ ℓ' (motK q) ∧
+                                          LabelBij B B' ℓ ℓ' (motK q) ∧ LabelBij A B' ℓ ℓ' (motK (q.1, q.2.swap))) →
+                                      (∀ q ∈ 𝒬,
+                                          ∀ (w : ↥K),
+                                            ℓ q.1.1 + ℓ q.1.2 =
+                                              Φ (motK q)
+                                                (ℓ w, ℓ' ((motK (q.1, q.2.swap)).1 * w + (motK (q.1, q.2.swap)).2))) →
+                                        ↑{q ∈ 𝒬 |
+                                                ↑(repCount (Finset.image ℓ A) (Finset.image ℓ B) (ℓ q.1.1 + ℓ q.1.2)) <
+                                                  m₀}.card ≤
+                                          3 *
+                                              (2 * c * ↑P.card ^ 3 / T +
+                                                  (√((↑P.card + ↑P.card) / √T * (2 * c * ↑P.card * ↑P.card)) * √Γ +
+                                                    (↑P.card + ↑P.card) / (v / T ^ 4) * (Γ / K₀)) +
+                                                Γ / T) +
+                                            Γ / T ^ 35
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →

@@ -2364,6 +2364,50 @@ standard_only labelBij_dlab_motK
 standard_only eventually_depth_arith
 standard_only depthChoice
 
+-- Labels as elements of the product of depth quotients, and the sum of the labels of a segment
+-- read off the swapped motion (Section 11.4) (`AssertionB/LabelSums.lean`).
+standard_only mul_mem_depthSubgroup
+standard_only mulDepth_mk
+standard_only labQ_eq_iff
+standard_only labQ_add_eq_pairSum
+standard_only labelPop_labQ
+standard_only labelBij_labQ
+standard_only motK_swap_apply
+standard_only jlab_eq_labQ
+standard_only jlab_eq_iff_dlab
+standard_only labelPop_jlab
+standard_only labelBij_jlab
+standard_only ncoord_add_sub
+standard_only ncoord_swap
+standard_only jlab_add_eq_pairSum
+
+-- The restrictions of Section 11.4 on the matches of a motion, their cost, (11.5) and the
+-- number of label pairs (`AssertionB/RestrictedMatches.lean`).
+standard_only mem_rstMatch
+standard_only rstMatch_subset_repLop
+standard_only motWt_nonneg
+standard_only sum_motWt_le
+standard_only card_matches_le
+standard_only card_le_sum_sel
+standard_only labMatches_subset_rstMatch
+standard_only rstMatch_filter_eq
+standard_only sum_rst_le
+standard_only sq_card_rst_le
+standard_only card_rst_le
+standard_only sum_rst_le_of_restricted
+standard_only card_rst_image_ge
+standard_only card_unrestricted_le
+
+-- The comparisons at unpopular sums of Section 11.4, for one motion and for one pair of
+-- rectangles (`AssertionB/UnpopularSums.lean`).
+standard_only card_mul_le_of_fibers_real
+standard_only card_fiber_fst_le
+standard_only card_fiber_snd_le
+standard_only card_rstPairs_eq
+standard_only sum_rst_eq_sum_sq
+standard_only card_unpop_fiber_le
+standard_only card_cmp_unpop_pair_le
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3181,6 +3225,9 @@ set_option pp.maxSteps 1000000 in
 #check @sum_lopsided_rep_le
 #check @massesComparable
 #check @depthChoice
+#check @jlab_add_eq_pairSum
+#check @card_unrestricted_le
+#check @card_cmp_unpop_pair_le
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

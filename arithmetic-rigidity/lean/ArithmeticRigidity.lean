@@ -66,6 +66,7 @@ import ArithmeticRigidity.AssertionB.IsoscelesTriangles
 import ArithmeticRigidity.AssertionB.JointClasses
 import ArithmeticRigidity.AssertionB.LabelArrays
 import ArithmeticRigidity.AssertionB.LabelRelation
+import ArithmeticRigidity.AssertionB.LabelSums
 import ArithmeticRigidity.AssertionB.LargeClasses
 import ArithmeticRigidity.AssertionB.LatticeCount
 import ArithmeticRigidity.AssertionB.LatticePoints
@@ -112,6 +113,7 @@ import ArithmeticRigidity.AssertionB.RepeatedMatches
 import ArithmeticRigidity.AssertionB.ResidueClasses
 import ArithmeticRigidity.AssertionB.ResidueFields
 import ArithmeticRigidity.AssertionB.ResidueTests
+import ArithmeticRigidity.AssertionB.RestrictedMatches
 import ArithmeticRigidity.AssertionB.RichMotions
 import ArithmeticRigidity.AssertionB.RotatedSums
 import ArithmeticRigidity.AssertionB.RotationField
@@ -132,6 +134,7 @@ import ArithmeticRigidity.AssertionB.TestRuns
 import ArithmeticRigidity.AssertionB.TestThreeCount
 import ArithmeticRigidity.AssertionB.TestTwoCount
 import ArithmeticRigidity.AssertionB.Translations
+import ArithmeticRigidity.AssertionB.UnpopularSums
 import ArithmeticRigidity.AssertionB.ValuationBasis
 import ArithmeticRigidity.AssertionB.WideGenerators
 import ArithmeticRigidity.AssertionB.ZeroDivisors
