@@ -2271,6 +2271,32 @@ standard_only sum_sq_child_le
 standard_only childEstimate
 standard_only sum_mul_le_of_sum_sq_le
 
+-- Parents, children and parts of Sections 11.1 and 11.3: depths, the partial bijection, one part
+-- per parent pair, the child fractions, estimate (11.3) for points of a field and the comparisons
+-- of (12.3), and direct motions between 2 normalizations (`AssertionB/DepthClasses.lean`).
+standard_only depthBound_zero
+standard_only le_depthBound_one
+standard_only depthBound_mul
+standard_only val_mul_le_depth_succ
+standard_only mem_depthSubgroup
+standard_only sameDepth_refl
+standard_only sameDepth_symm
+standard_only sameDepth_trans
+standard_only SameDepth.mono
+standard_only sameDepth_map_iff
+standard_only mem_depthClass
+standard_only depthClass_eq_iff
+standard_only classRep_mem
+standard_only sameDepth_classRep
+standard_only partLabel_eq_of_match
+standard_only sameDepth_succ_of_partLabel_eq
+standard_only card_part_le_depth
+standard_only card_filter_image_emb
+standard_only childEstimate_depths
+standard_only comparisonEstimate_depths
+standard_only ncoord_direct
+standard_only val_dslope
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3083,6 +3109,8 @@ set_option pp.maxSteps 1000000 in
 #check @sum_sq_part_le
 #check @cellPartition
 #check @childEstimate
+#check @childEstimate_depths
+#check @comparisonEstimate_depths
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

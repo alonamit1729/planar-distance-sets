@@ -1987,6 +1987,28 @@ PASS ArithmeticRigidity.AssertionB.card_part_image_le_one [propext, Classical.ch
 PASS ArithmeticRigidity.AssertionB.sum_sq_child_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.childEstimate [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.sum_mul_le_of_sum_sq_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthBound_zero [propext, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_depthBound_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthBound_mul [propext, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_mul_le_depth_succ [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_depthSubgroup [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameDepth_refl [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameDepth_symm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameDepth_trans [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.SameDepth.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameDepth_map_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_depthClass [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthClass_eq_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.classRep_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameDepth_classRep [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.partLabel_eq_of_match [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sameDepth_succ_of_partLabel_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_part_le_depth [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_image_emb [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.childEstimate_depths [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.comparisonEstimate_depths [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ncoord_direct [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_dslope [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9121,6 +9143,62 @@ childEstimate : ∃ C₀,
                                         par x = par x' → part (x, g.1 * x + g.2) = part (x', g.1 * x' + g.2)) →
                               ∑ g ∈ G, ↑{x ∈ A | g.1 * x + g.2 ∈ B}.card ^ 2 ≤
                                 C₀ * ↑Q.card ^ 3 * (Real.log (2 * ↑Q.card) * √lam + K₀ ^ (-(1 / 4)))
+childEstimate_depths : ∃ C₀,
+  1 ≤ C₀ ∧
+    ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] (emb : K →+* ℂ) {ν : Type u_2} [inst_2 : Fintype ν]
+      (v : ν → Valuation K (WithZero (Multiplicative ℤ))) (f f' : ν → K → K) (h : ν → ℤ) (μ₀ : ν → K),
+      (∀ (k : ν), (v k) (μ₀ k) = 1) →
+        ∀ {P A B : Finset K},
+          A ⊆ P →
+            B ⊆ P →
+              ∀ {lam K₀ : ℝ},
+                0 ≤ lam →
+                  ↑(Finset.image (depthClass A v f h) A).card ≤ K₀ ^ (1 / 10) →
+                    Real.log (2 * ↑P.card) ≤ K₀ ^ (1 / 100) →
+                      C₀ ≤ K₀ →
+                        (∀ x ∈ A, ↑(depthClass A v f (h + 1) x).card ≤ lam * ↑(depthClass A v f h x).card) →
+                          ∀ (G : Finset (K × K)),
+                            (∀ g ∈ G,
+                                ‖emb g.1‖ = 1 ∧
+                                  K₀ ≤ ↑(matchSet P g.1 g.2).card ∧ ↑(matchSet P g.1 g.2).card ≤ ↑P.card / K₀) →
+                              (∀ g ∈ G,
+                                  ∃ μ τ,
+                                    ∀ (k : ν),
+                                      (v k) (μ k) = 1 ∧
+                                        (v k) (μ k - μ₀ k) < 1 ∧ ∀ x ∈ A, f' k (g.1 * x + g.2) = μ k * f k x + τ k) →
+                                ∑ g ∈ G, ↑{x ∈ A | g.1 * x + g.2 ∈ B}.card ^ 2 ≤
+                                  C₀ * ↑P.card ^ 3 * (Real.log (2 * ↑P.card) * √lam + K₀ ^ (-(1 / 4)))
+comparisonEstimate_depths : ∃ C₀,
+  1 ≤ C₀ ∧
+    ∀ {K : Type u_1} [inst : Field K] [inst_1 : DecidableEq K] (emb : K →+* ℂ) {ν : Type u_2} [inst_2 : Fintype ν]
+      (v : ν → Valuation K (WithZero (Multiplicative ℤ))) (f f' : ν → K → K) (h : ν → ℤ) (μ₀ : ν → K),
+      (∀ (k : ν), (v k) (μ₀ k) = 1) →
+        ∀ {P A B A' B' : Finset K},
+          A ⊆ P →
+            B ⊆ P →
+              A' ⊆ P →
+                B' ⊆ P →
+                  ∀ {lam K₀ : ℝ},
+                    0 ≤ lam →
+                      ↑(Finset.image (depthClass A v f h) A).card ≤ K₀ ^ (1 / 10) →
+                        ↑(Finset.image (depthClass B v f h) B).card ≤ K₀ ^ (1 / 10) →
+                          Real.log (2 * ↑P.card) ≤ K₀ ^ (1 / 100) →
+                            C₀ ≤ K₀ →
+                              (∀ x ∈ A, ↑(depthClass A v f (h + 1) x).card ≤ lam * ↑(depthClass A v f h x).card) →
+                                (∀ x ∈ B, ↑(depthClass B v f (h + 1) x).card ≤ lam * ↑(depthClass B v f h x).card) →
+                                  ∀ (G : Finset (K × K)),
+                                    (∀ g ∈ G,
+                                        ‖emb g.1‖ = 1 ∧
+                                          K₀ ≤ ↑(matchSet P g.1 g.2).card ∧ ↑(matchSet P g.1 g.2).card ≤ ↑P.card / K₀) →
+                                      (∀ g ∈ G,
+                                          ∃ μ τ,
+                                            ∀ (k : ν),
+                                              (v k) (μ k) = 1 ∧
+                                                (v k) (μ k - μ₀ k) < 1 ∧
+                                                  ∀ x ∈ A ∪ B, f' k (g.1 * x + g.2) = μ k * f k x + τ k) →
+                                        ∑ g ∈ G,
+                                            ↑{x ∈ A | g.1 * x + g.2 ∈ A'}.card * ↑{x ∈ B | g.1 * x + g.2 ∈ B'}.card ≤
+                                          C₀ * ↑P.card ^ 3 * (Real.log (2 * ↑P.card) * √lam + K₀ ^ (-(1 / 4)))
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
