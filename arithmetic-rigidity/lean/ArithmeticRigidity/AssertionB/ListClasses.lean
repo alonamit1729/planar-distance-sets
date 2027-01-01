@@ -23,6 +23,8 @@ Here `S = L = log(2n)`. Two statements are not proved here:
   normalizations ("This proves the exception bound. For each good prime take in each coordinate
   a smallest ball of mass at least `α`. ... In particular the outliers at any good prime have
   mass `≤ 2α`").
+`JointTest` is proved from Sanders's theorem in `JointTestProof.lean` (`jointTest_of_sanders`),
+and `GoodPlaces` from `JointTest` in `GoodPlaces.lean` (`goodPlaces_of_jointTest`).
 
 * `Pint` (`P_J`), `card_sdiff_Pint_le`; `card_separated_ge`: at least `n/2` separated partners per
   point of `P_J`; `exists_separated_rect_list`: the colouring of residues in this setting.
@@ -53,8 +55,8 @@ at most `S^C` disjoint rectangles `A_ρ × B_ρ ⊆ P²` of total area at least 
 affine change `v ↦ av + c` per rectangle and coordinate making both sides integral and all
 cross-differences units, and `f log p ≤ √H`; the rectangle bound holds by Cauchy–Schwarz when
 `D(P) ≤ Cn/√L`. Here only the whole list is used, with one chosen coordinate `c 𝔭` per place, and
-a joint class is counted in the subset `A′`; Proposition 12.1 gives this. A statement, not proved
-in the project. -/
+a joint class is counted in the subset `A′`; Proposition 12.1 gives this. Proved from Sanders's
+theorem in `JointTestProof.lean` (`jointTest_of_sanders`). -/
 def JointTest : Prop :=
   ∀ Cd C : ℝ, 1 ≤ C → ∃ C₀ : ℝ, ∀ (B : ℝ) (m : ℕ), ∃ n₀ : ℕ,
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K), n₀ ≤ #P →
@@ -82,7 +84,8 @@ def JointTest : Prop :=
 /-- **The first half of the output of Section 17.1** at `S = L`, in the setting of `GoodStart`: at
 most `L^{3η}` places of `Λ` are set aside, and at each of the others (`G`) the two coordinates are
 normalized so that the outliers number at most `2nL^{−η}` and each first residue class of an
-integral coordinate at most `nL^{−η}`. A statement, to be proved from (12.1). -/
+integral coordinate at most `nL^{−η}`. Proved from (12.1) in `GoodPlaces.lean`
+(`goodPlaces_of_jointTest`). -/
 def GoodPlaces : Prop :=
   ∀ C ϵ A : ℝ, 0 < ϵ → ϵ < 1 → 1 < A → ∃ η : ℝ, 0 < η ∧ η < ϵ / 4 ∧ ∃ n₀ : ℕ,
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (P : Finset K), n₀ ≤ #P →

@@ -116,10 +116,11 @@ height assertion of Section~21.2. The height assertion is proved in full, Sectio
 to~21.3, from the 2 elimination estimates (19.1) and (19.2) of Section~19.1, which are stated as
 hypotheses. Proposition~18.1 is proved, with Sections 15 to~18 and the estimate (2.6) of
 Section~2.3 for marked parts, from the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao and 2 statements, which are stated as hypotheses:
-Propositions 10.1 and~13.1 in the form that Section~15 uses them, and the joint test (12.1) of
-Proposition~12.1; Lemma~14.1 on affine maps of products of finite fields is proved in full from
-the theorem of Tao. The estimate (2.6)
+Pham, Rudnev and Stevens, of Tao and of Sanders and one statement, which is stated as a
+hypothesis: Propositions 10.1 and~13.1 in the form that Section~15 uses them. Lemma~14.1 on
+affine maps of products of finite fields is proved in full from the theorem of Tao, and the joint
+test (12.1) of Proposition~12.1, with what it needs of Sections 11 and~12, from the theorem of
+Sanders. The estimate (2.6)
 is proved from the
 point-line theorem of Section~2.1 and the bound (2.1) of Guth and Katz, both proved in ChatGPT's
 formal proof of Assertion~A. The last sections describe these proofs, state what a formal
@@ -192,7 +193,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Fifty-eight passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Fifty-nine passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -208,7 +209,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~58). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~59). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis, which since item~58 is stated for every abelian group. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -230,7 +231,9 @@ extraction of additive label sets, at $S=L$ from these and the rectangle bound (
 the family $M$ with (11.7) and the comparability at first residues of Section~11.5 from (11.1)
 and the rectangle bound (item~57). Of Section~12 itself, the long directions and parent depths
 of Section~12.1, the bound (12.2) and the spaces $V_i$ of Section~12.2 with the children they
-give are proved (item~58). The
+give are proved (item~58), and so is the rest: the omission of light parents, the bounds (12.3),
+(12.4) and (12.5) and the end of Section~12.3 (item~59). So the joint test (12.1) is proved,
+from the theorem of Sanders alone. The
 estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
@@ -242,14 +245,14 @@ Sections 19.2 to~19.4 with Lemma~19.1, from (19.2); Lemma~20.1 with Sections 20.
 from (19.1); and Sections 21.2 and~21.3, which join them.
 \end{itemize}
 So a formal proof of Assertion~B still needs Propositions 10.1 and~13.1 as Section~15
-uses them, the joint test (12.1),
-the 2 elimination estimates, the theorems of Sanders, of Stevens and de~Zeeuw, of Murphy,
+uses them (Sections 9, 10 and~13, with the test of Proposition~12.1 in large characteristic
+that Section~13 uses), the 2 elimination estimates, the theorems of Sanders, of Stevens and de~Zeeuw, of Murphy,
 Petridis, Pham, Rudnev and Stevens and of Tao, and Sections 23 to~25. One more theorem lists what a machine-checked proof of the
 Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 58
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 59
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -1027,10 +1030,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Fifty-eight passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Fifty-nine passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~58 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~59 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1108,6 +1111,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 56 & 11.1, 11.4 & Proposition~11.1, the extraction of additive label sets, at $S=L$: on one rectangle, the deletion of the points with unpopular sums, the popular partners and triples, the bounds for $|X-X|$, $|Y-Y|$, $|X+Y|$ and $|X-Y|$ and the masses; over all rectangles, the area of the unpopular segments from the rectangle bound, and the single-coordinate projections & \lfile{PopularLabels.lean} \lfile{LabelExtraction.lean}\\
 57 & 11.5 & The second part of Section~11.5 at $S=L$: motions act on labels by diagonal units; the triangle estimate through a common part and the fiber bound; the comparability of the label sets from a restricted first match; the reference motion and (11.7) for one pair of rectangles; reversal, the costs of both restrictions and the pigeonhole of a pair over all rectangles & \lfile{ReferenceMotion.lean} \lfile{ReferencePair.lean}\\
 58 & 5.1, 12.1, 12.2 & Estimate (5.3) in every abelian group from the theorem of Sanders for abelian groups; the coordinates without long directions; (12.2) in a group with the projected sum bound; parent depths, digits and the spaces $V_i$ with the children they give at zero parent & \lfile{CosetProgressions.lean} \lfile{LongDirections.lean} \lfile{DigitMaps.lean}\\
+59 & 12.1 to 12.3 & Proposition~12.1, the joint test (12.1), from the theorem of Sanders: the omission of light parents and the child fractions; the bound (12.3); the directions of one rectangle; the atom bound (12.4) for the family $M$; first residues, (12.5) and the end of Section~12.3; the assembly, with the exponent $C_0(C)$ explicit & \lfile{LightParents.lean} \lfile{AtomCounts.lean} \lfile{SandersDirections.lean} \lfile{RectangleData.lean} \lfile{AtomBound.lean} \lfile{FirstResidues.lean} \lfile{PairClasses.lean} \lfile{JointTestProof.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -4671,8 +4675,8 @@ $S=L$.\end{sloppypar}
 
 \emph{What is proved.}
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
-\item \texttt{JointTest}: \emph{the joint test (12.1) of Proposition~12.1}, a statement, not
-proved in the project. It is setting~1 of Section~11.1 at $S=L$, $H=L^{1/200}$: a list $J$ of at
+\item \texttt{JointTest}: \emph{the joint test (12.1) of Proposition~12.1}, a statement,
+which item~59 proves from the theorem of Sanders. It is setting~1 of Section~11.1 at $S=L$, $H=L^{1/200}$: a list $J$ of at
 most $m$ places above distinct primes $p\le L^B$ with $f\log p\le\sqrt H$, at most $L^C$
 disjoint rectangles $A_\rho\times B_\rho\subseteq P^2$ with at least $L^{-1/500}n^2$ pairs in
 all, and in each rectangle, at each place of $J$ and in each coordinate, an affine change that
@@ -4796,7 +4800,7 @@ theorem smallDifferenceSets_of_jointTest (h16 : LargeCharacteristics)
 }
 \end{itemize}
 The joint test of Sections 12.2 and~12.3 is one of the 12 steps of Section~\ref{sec:open}; it is
-used here, not proved. What is left of Proposition~18.1 is Proposition~16.1 and the joint test
+used here and proved in item~59. What is left of Proposition~18.1 is Proposition~16.1 and the joint test
 (12.1), that is Sections 9 to~16.
 
 \item \begin{sloppypar}\emph{Section~16, order allocations in large characteristics:
@@ -5692,7 +5696,7 @@ The factors $4^b$ and $8^b$ come from the sums over the sublists of the list, wh
 manuscript absorbs by $2^b\le S$; the list length $b$ is fixed in Proposition~12.1. The
 hypotheses of these statements are what Sections 11 and~12.1 provide: the bound (12.3), the
 spans $V_i$ with both projections nonzero, and the bounds of Section~11.5 with (11.7) for the
-first residues. They are not proved yet, so the joint test is not either.
+first residues. Items 50 to~59 prove them, and item~59 proves the joint test.
 \item \begin{sloppypar}\emph{Sections 11.4 and~11.5: popular sums and projections.} This item is
 the second of the pieces of the joint test (12.1). It proves the additive combinatorics of
 Sections 11.4 and~11.5, and the count (12.2) of Section~12.1, as statements about finite sets in
@@ -6398,6 +6402,123 @@ of (5.3) they are the elements of $H$ and the long generators, and $Z_0=2(X-X)$,
 joined to the rest in the next item. The parent depth is the largest depth at which every
 direction vanishes, which is the minimum order of the manuscript. And the bounds of (12.2) are
 stated for covered sets, with the factor $|F|K^{m+n}$ explicit in place of $S^{O_C(1)}$.
+\item \begin{sloppypar}\emph{Sections 12.1 to~12.3: Proposition~12.1, the joint test (12.1).}
+This item is the second and last part of the eighth of the pieces of the joint test (12.1), and
+it completes them. It proves, in the 8 files that Table~\ref{tab:passages} lists, the rest of
+Section~12 at $S=L$, in setting~1 with both coordinates at every place: the omission of light
+parents with the child fractions of Section~12.1, the bound (12.3), the atom bound (12.4) for
+the family $M$ of item~57, the count (12.5) and the end of Section~12.3. With items 49 to~58
+this proves the statement \texttt{JointTest} of item~38 from the theorem of Sanders for abelian
+groups alone. The manuscript says: ``For any selection to be tested, omit on each side of the
+rectangle parents with mass less than $S^{-E}/|\pi_-X|$, with $E$ a sufficiently large
+constant depending only on $C$. By the size comparison of \S11.5 this loses $o(1)$ of each side
+even over all sublists. [\dots] On them every child fraction in a retained parent on either
+side is at most $S^{O_C(1)}/N$, by (11.6) and (12.2). [\dots] At prescribed first-residue
+multipliers on the tested coordinates, comparisons from these sides to another rectangle in the
+middle range number at most $O(n^3L(S^{O_C(1)}/\sqrt N+K_0^{-1/4}))$ (12.3) by (11.3) applied
+on both sides.'' It goes on: ``The support of $s_I$ has size at most $S^{O_C(1)}r_I^2$. Indeed
+the numerator and denominator of the multiplier before the fixed normalization are projected
+cross-differences on the target and the source. [\dots] Consequently
+$q_I\le S^{O_C(1)}r_I^2$ (12.5). [\dots] Apply (11.6) to the retained first side in that
+section. This proves (12.1) simultaneously for all choices of entries.''\end{sloppypar}
+
+\emph{What is proved.} The notation is that of items 56 to~58, with $T=L^D$, $D=8(C+1)$,
+$\theta=L^{-E}$ and $E=5328D+1$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \begin{sloppypar}\emph{Light parents} (\texttt{keepPar}, \texttt{card\_sdiff\_keepPar\_le},
+\texttt{card\_child\_mul\_le}). Omitting from a side $A$ the points whose parent holds fewer
+than $\theta|A|/N_-$ points loses at most $\theta|A|N'_-/N_-$ points, where $N'_-$ is the
+number of parents of $A$, and a retained parent is retained whole. In a retained parent a child
+holds at most the fraction $MFN_-/(\theta|A|D)$ of the points when each label holds at most $M$
+points and each fiber of the child projection has at most $F/D$ labels; with $D=|\pi_+X|$ this
+is the fiber bound (11.6).\end{sloppypar}
+\item \begin{sloppypar}\emph{The bound (12.3)} (\texttt{atomConst}, \texttt{card\_atom\_le}).
+A family of comparisons from $A\times B$ into $P\times P$ in the middle range whose multipliers
+have the same first residues at both coordinates of every place of a sublist $I$ has at most
+$C_1n^3(L\sqrt\lambda+K_0^{-1/4})$ elements when each side has at most $K_0^{1/10}$ labels and,
+on both sides, every child holds at most the fraction $\lambda$ of its parent. Here $C_1$ is the
+constant of (11.3) in item~52, which is applied on both sides.\end{sloppypar}
+\item \begin{sloppypar}\emph{The directions of one rectangle} (\texttt{exists\_dirSpaces},
+\texttt{rect\_data}). Suppose that $|X-X|,|X-Y|\le K|X|$, that each label holds at most $M$
+points, and that each coordinate of $X$ takes more than $e^\Lambda(4M_\ell+1)^r$ values, where
+$M_\ell\ge\prod_{i\in J}p_i$ and $\Lambda$ and $r$ bound the log size of the covering set and
+the rank in (5.3) at the doubling $K$ (item~58). Then the theorem of Sanders gives parent depths
+below the label depths and spaces $V_i$ with both projections nonzero. For every sublist $I$
+there are sets $A_2^I\subseteq A$ and $B_2^I\subseteq B$, with the light parents omitted at a
+cost of at most $\theta|A|$ and $\theta K^4|B|$ points (by the size comparison
+$|\pi_-Y|\le K^4|\pi_-X|$), and a child fraction $\lambda_I$ on both with
+$\lambda_I\prod_{i\in I}|V_i|\le c$ and $\lambda_I\prod_{i\in I}|V_i+s_iV_i|\le c$, where
+$c=MK|X|K_s^4K^{14}/(\theta\min(|A|,|B|))$. The second bound holds for every diagonal unit $s$
+whose first residues at the 2 coordinates of each place are $w_i$ and $w_i^{-1}$ and which
+satisfies (11.7) in the form $|X-sX|\le K_s|X|$. Both bounds are (12.2), for $2(X-X)$ and for
+$2(X-X)+s\,2(X-X)$, whose parents times children at zero parent are at most $K^6|\pi_+X|$ and
+$K_s^4K^{14}|\pi_+X|$ (\texttt{card\_par\_mul\_children\_dsum\_le},
+\texttt{card\_par\_mul\_children\_twist\_le}).\end{sloppypar}
+\item \begin{sloppypar}\emph{The atom bound (12.4)} (\texttt{mres}, \texttt{motSlope\_mul},
+\texttt{card\_watom\_le}, \texttt{watoms\_le}). The product of the multipliers at the 2
+coordinates of a place is the same for all comparisons between 2 rectangles, so the relative
+unit $s$ of a comparison of $M$ has first residues $w_i$ and $w_i^{-1}$ there. If
+$n^3\le Q|M|$, then (12.3) on the kept sides of every sublist and \texttt{atom\_bound} of
+item~49 show that every atom of every sublist $I$ has at most $2\cdot4^bK'^2|M|/q_I$
+comparisons, where $K'=C_1Q(L\sqrt c+1)$ and $b$ is the length of the list.\end{sloppypar}
+\item \begin{sloppypar}\emph{First residues and (12.5)} (\texttt{resEmb}, \texttt{fres},
+\texttt{sres}, \texttt{motSlope\_eq\_ratio}, \texttt{card\_image\_piLab1\_eq},
+\texttt{card\_image\_restr\_le\_mul}, \texttt{le\_mul\_card\_image\_of\_atoms}). The residue
+field at a place embeds additively in $K/\mathfrak m$, compatibly with multiplication by units.
+So the vectors of first residues at the chosen coordinates are the labels at depth~1 at those
+coordinates and depth~0 elsewhere, where the comparability of item~57 applies. The multiplier of
+a comparison is the ratio of the normalized cross-differences on the target and on the source,
+so on $I$ the first residues of the multipliers of $M$ take at most $Kr_I^2$ values, and with
+(12.4) this gives (12.5).\end{sloppypar}
+\item \begin{sloppypar}\emph{The end of Section~12.3} (\texttt{pair\_class\_le},
+\texttt{pair\_final}). For the pair of rectangles of item~57, the collision argument
+(\texttt{collision\_bound} of item~49) and the fiber bound (11.6) at first residues show that
+every joint class at first residues of $A_\rho$ has at most $8^bK^{13}MK_x|X|/q_J$ points. Here
+$K=K_wK_x^{10}K_cK_s$ is made of the constants of (12.4), of the doubling, of the comparability
+and of (11.7). Since $M|X|\le T^8n$, the class has at most $n\Lambda_0^{627162}/q_J$ points, with
+$\Lambda_0=L^W$ and $W=2C+25D+E+10$.\end{sloppypar}
+\item \begin{sloppypar}\emph{The joint test} (\texttt{eventually\_jointArith},
+\texttt{jointTest\_of\_sanders}). For $n$ large and a list $J$ that is not empty, the proof takes
+the extraction (11.1) of item~56 and applies the theorem of Sanders to every rectangle that it
+keeps. It omits the light parents of all sublists, takes the pair of rectangles and the family
+$M$ of item~57 for the points that are left, and ends with the previous item, with $A'=A_\rho$;
+as in the manuscript, (12.3) for a sublist uses the larger sets with its own omissions alone.
+When $J$ is empty, a rectangle of at least average area and its whole first side will do. The
+exponent is $C_0(C)=627162\,W$, which is about $2.7\cdot10^{10}(C+1)$. It does not depend on $B$,
+on the length of the list or on the residue fields, as the proposition requires; only the
+threshold for $n$ does. The conditions on $n$ are collected in \texttt{JointArith}, which holds
+for all large $n$.\end{sloppypar}
+\item \begin{sloppypar}\emph{Proposition~18.1} (\texttt{smallDifferenceSets\_of\_sanders}).
+With item~48, Proposition~18.1 follows from the theorems of Stevens and de~Zeeuw, of Murphy,
+Petridis, Pham, Rudnev and Stevens, of Tao and of Sanders and from Propositions 10.1 and~13.1
+as Section~15 uses them. The joint test is no longer a hypothesis.\end{sloppypar}
+{\small
+\begin{verbatim}
+theorem jointTest_of_sanders (hS : SandersGroups) :
+    JointTest
+theorem smallDifferenceSets_of_sanders
+    (hN : NormalizedSet) (hS : StevensDeZeeuw)
+    (hM : MurphyEtAl) (hT : TaoBSG) (hG : SandersGroups) :
+    SmallDifferenceSets
+-- JointTest is the statement of item 38; the proof
+--   takes C0 = 627162 * W, W = 2C + 25D + E + 10,
+--   D = 8(C + 1), E = 5328D + 1; and likewise
+--   rect_data, watoms_le, pair_class_le, pair_final,
+--   eventually_jointArith
+\end{verbatim}
+}
+\end{itemize}
+Four things differ from the manuscript, none of them a gap. The statement is the form of
+item~38, with one choice of coordinates and the whole list at a time, which is what
+Section~17.1 uses, in place of all choices and all sublists at once. The constants are
+explicit: the omissions are made at $\theta=L^{-E}$ with $E=5328D+1$, which makes them cost at
+most $2^b\theta K_x^4\le\frac14$ of each side over all sublists, and every $S^{O_C(1)}$ is a
+power of $\Lambda_0$. The condition $N\le\exp(O_b(\sqrt H))$ of the manuscript, which makes the
+last error of (12.3) negligible, is here $\prod_{i\in I}|V_i|\le K_0^{1/2}$, which holds because
+each residue field has at most $e^{\sqrt H}$ elements. And (12.3) is applied with the numbers of
+labels of both sides at most $K_0^{1/10}$, which (11.1) gives, in place of the source parent
+count alone. The first test of Proposition~12.1, in large characteristic (setting~2 of
+Section~11.1), is not in this item. Section~13.1 uses it, and it will come with Section~13.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -6425,11 +6546,13 @@ estimates (2.9), (11.3) and (11.2) that the joint test uses, (11.3) also for poi
 field, item~54 the choice of depths (11.4) of Section~11.3, item~55 the restrictions of
 Section~11.4 and the count of the comparisons at unpopular sums, item~56 Proposition~11.1
 at $S=L$, item~57 the family $M$ with (11.7) and the comparability at first residues of
-Section~11.5, and item~58 the long directions, (12.2) and the spaces $V_i$ of Sections 12.1
-and~12.2. What is left of
-the first statement is Propositions 10.1 and~13.1 as Section~15 uses them and the joint test
-(12.1), that is Sections 9 to~13, and the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao.
+Section~11.5, item~58 the long directions, (12.2) and the spaces $V_i$ of Sections 12.1
+and~12.2, and item~59 the rest of Section~12 and the joint test (12.1) itself, from the theorem
+of Sanders. What is left of
+the first statement is Propositions 10.1 and~13.1 as Section~15 uses them, that is Sections 9,
+10 and~13 with the test of Proposition~12.1 in large characteristic that Section~13.1 uses, and
+the theorems of Stevens and de~Zeeuw, of Murphy, Petridis, Pham, Rudnev and Stevens, of Tao
+and of Sanders.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -6494,10 +6617,10 @@ the theorem of Tao as a hypothesis. The count that decides the proportion was do
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
-proposition: Propositions 10.1 and~13.1 as Section~15 uses them, the joint
-test (12.1) and the 2 elimination estimates, to which
+proposition: Propositions 10.1 and~13.1 as Section~15 uses them and the 2 elimination
+estimates, to which
 Sections 9 to~21 are reduced, with the theorems of Stevens and de~Zeeuw, of Murphy, Petridis,
-Pham, Rudnev and Stevens and of Tao (items 24 and 29 to~58), and
+Pham, Rudnev and Stevens, of Tao and of Sanders (items 24 and 29 to~59), and
 Sections 23 to~25, which produce
 the sieve and apply the proposition.
 
@@ -6505,7 +6628,7 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 58 passages of
+assistant. So far a proof assistant has checked the 59 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
@@ -6514,9 +6637,9 @@ Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)
 of the 3 tests of Section~15.2, Lemma~14.1 (all of Section~14, with the
 theorem of Tao as a hypothesis), Sections 12.2 and~12.3 and the additive combinatorics of
 Sections 11.4 and~11.5 as abstract statements, Proposition~11.1 and the second part of
-Section~11.5 at $S=L$, the long directions, (12.2) and the spaces $V_i$ of Sections 12.1
-and~12.2, and the
-estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.1), (11.2), (11.3), (11.4), (11.5), (11.7), (12.2), (13.1), (14.3), (14.4), (14.5), (15.2),
+Section~11.5 at $S=L$, all of Section~12 but the test in large characteristic, that is the
+joint test (12.1) from the theorem of Sanders, and the
+estimates (2.6), (2.7), (2.9), (2.10), (5.3), (11.1), (11.2), (11.3), (11.4), (11.5), (11.6), (11.7), (12.1), (12.2), (12.3), (12.4), (12.5), (13.1), (14.3), (14.4), (14.5), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.

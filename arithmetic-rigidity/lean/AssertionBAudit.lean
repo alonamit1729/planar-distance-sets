@@ -2538,6 +2538,140 @@ standard_only val_add_mul_le
 standard_only redAt_add_mul_div
 standard_only card_children_twist_ge
 
+-- Light parents omitted and child fractions bounded, Section 12.1
+-- (`AssertionB/LightParents.lean`).
+standard_only keepPar_subset
+standard_only mem_keepPar
+standard_only parPop_eq_of_par
+standard_only keepPar_filter_par
+standard_only par_mem_parents
+standard_only card_sdiff_keepPar_le
+standard_only card_child_le_fiber
+standard_only card_child_mul_le
+standard_only childHom_jlab_eq_iff
+standard_only parentHom_childHom_jlab_eq_iff
+standard_only depthClass_child_eq
+standard_only depthClass_parent_eq
+standard_only card_image_depthClass_le
+
+-- The comparison estimate at depths as a count of atoms, (12.3)
+-- (`AssertionB/AtomCounts.lean`).
+standard_only one_le_atomConst
+standard_only card_atom_le
+
+-- Sanders's theorem in the label groups: parent depths, the spaces V_i and (12.2),
+-- plain and twisted (`AssertionB/SandersDirections.lean`).
+standard_only image_sub_addHom
+standard_only card_zero_sub_finset
+standard_only cov_dsum
+standard_only card_singleton_add_three
+standard_only card_par_mul_children_dsum_le
+standard_only card_par_mul_children_twist_le
+standard_only card_add_singleton_zero
+standard_only cov_of_card_sub_le
+standard_only card_image_le_of_cov'
+standard_only card_par_snd_le
+standard_only card_image_sub_snd_le
+standard_only card_image_sub_self_le
+standard_only card_image_sub_twist_le
+standard_only vanish_of_mem_dsum
+standard_only one_le_prod_resChar
+standard_only exists_dirSpaces
+
+-- The atom bound, (12.3) to (12.4), for one pair of rectangles
+-- (`AssertionB/AtomBound.lean`).
+standard_only child_frac_le
+standard_only sqrt_atom_le
+standard_only redAt_one
+standard_only redAt_inv_of_val_eq_one
+standard_only redAt_div_of_val_eq_one
+standard_only motSlope_mul
+standard_only mres_ne_zero
+standard_only val_motSlope_sub_lt
+standard_only card_watom_le
+standard_only prod_card_subgroup_le
+standard_only watoms_le
+
+-- First residues in the residue fields, and sizes of restricted label sets
+-- (`AssertionB/FirstResidues.lean`).
+standard_only redAt_sub
+standard_only val_resLift_le
+standard_only redAt_resLift
+standard_only depthBound_one_lt_one
+standard_only mk_eq_mk_of_redAt_eq
+standard_only redAt_eq_of_mk_eq
+standard_only resEmb_apply
+standard_only resEmb_redAt
+standard_only resEmb_injective
+standard_only resEmb_mul
+standard_only image_sub_hom
+standard_only image_restr_eq
+standard_only card_restr_eq
+standard_only card_restr_sub_eq
+standard_only card_restr_twist_eq
+standard_only card_image_restr_le_mul
+standard_only le_mul_card_image_of_atoms
+
+-- (12.5), the collision count of Lemma 5.3 and (11.6) at first residues for one pair
+-- of rectangles (`AssertionB/PairClasses.lean`).
+standard_only lab1_mk
+standard_only piLab1_apply
+standard_only resVec_apply
+standard_only resVec_injective
+standard_only twist1_apply
+standard_only resVec_restr_fres
+standard_only piLab1_dmul
+standard_only resVec_mul
+standard_only motSlope_eq_ratio
+standard_only val_ncoord_sub
+standard_only ne_of_mem_cmpBetween
+standard_only sres_eq
+standard_only restrTo_eq_restrTo_iff
+standard_only card_satom_eq
+standard_only sres_restr_eq
+standard_only jlab_eq_jlab_iff
+standard_only piLab1_eq_iff
+standard_only card_image_piLab1_eq
+standard_only card_fres_restr_eq
+standard_only card_fres_sub_le
+standard_only card_fres_sub_self_le
+standard_only card_fres_twist_le
+standard_only card_fres_restr_cmp_le
+standard_only class_mul_card_le
+standard_only coll_const_le
+standard_only pair_class_le
+
+-- The data of Section 12.1 for one rectangle (`AssertionB/RectangleData.lean`).
+standard_only card_sub_comm
+standard_only card_sdiff_keep_le
+standard_only kept_child_le
+standard_only lam_mul_le
+standard_only vanish_jlab
+standard_only rect_data
+
+-- Proposition 12.1, the joint test (12.1), from Sanders's theorem, and Proposition 18.1
+-- without (12.1) as a hypothesis (`AssertionB/JointTestProof.lean`).
+standard_only cmpBetween_subset
+standard_only sum_good_ge
+standard_only card_filter_all_ge
+standard_only c0_le
+standard_only joint_const_le
+standard_only sanders_arith
+standard_only eventually_jointArith
+standard_only half_sides_ge
+standard_only cR_le
+standard_only class_final
+standard_only area_kept_ge
+standard_only kept_sides_ge
+standard_only lab_le
+standard_only sanders_short
+standard_only log_four_prod_le
+standard_only pair_final
+standard_only res_prod_le
+standard_only firstDepth_le_one
+standard_only jointTest_of_sanders
+standard_only smallDifferenceSets_of_sanders
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -3367,6 +3501,12 @@ set_option pp.maxSteps 1000000 in
 #check @card_parents_mul_children_le_of_cov
 #check @card_children_ge
 #check @card_children_twist_ge
+#check @rect_data
+#check @watoms_le
+#check @pair_class_le
+#check @pair_final
+#check @jointTest_of_sanders
+#check @smallDifferenceSets_of_sanders
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

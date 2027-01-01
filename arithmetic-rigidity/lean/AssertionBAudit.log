@@ -2207,6 +2207,117 @@ PASS ArithmeticRigidity.AssertionB.reps_add_dmul [propext, Classical.choice, Quo
 PASS ArithmeticRigidity.AssertionB.val_add_mul_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.redAt_add_mul_div [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.card_children_twist_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.keepPar_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_keepPar [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.parPop_eq_of_par [propext, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.keepPar_filter_par [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.par_mem_parents [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_keepPar_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_child_le_fiber [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_child_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.childHom_jlab_eq_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.parentHom_childHom_jlab_eq_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthClass_child_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthClass_parent_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_depthClass_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_atomConst [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_atom_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.image_sub_addHom [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_zero_sub_finset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cov_dsum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_singleton_add_three [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_par_mul_children_dsum_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_par_mul_children_twist_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_add_singleton_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cov_of_card_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_le_of_cov' [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_par_snd_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_sub_snd_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_sub_self_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_sub_twist_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vanish_of_mem_dsum [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.one_le_prod_resChar [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_dirSpaces [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.child_frac_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sqrt_atom_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_inv_of_val_eq_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_div_of_val_eq_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motSlope_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mres_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_motSlope_sub_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_watom_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.prod_card_subgroup_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.watoms_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_resLift_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_resLift [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.depthBound_one_lt_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mk_eq_mk_of_redAt_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.redAt_eq_of_mk_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resEmb_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resEmb_redAt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resEmb_injective [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resEmb_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.image_sub_hom [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.image_restr_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_restr_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_restr_sub_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_restr_twist_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_restr_le_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.le_mul_card_image_of_atoms [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lab1_mk [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.piLab1_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resVec_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resVec_injective [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.twist1_apply [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resVec_restr_fres [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.piLab1_dmul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.resVec_mul [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.motSlope_eq_ratio [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.val_ncoord_sub [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ne_of_mem_cmpBetween [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sres_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.restrTo_eq_restrTo_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_satom_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sres_restr_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.jlab_eq_jlab_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.piLab1_eq_iff [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_image_piLab1_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fres_restr_eq [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fres_sub_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fres_sub_self_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fres_twist_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_fres_restr_cmp_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.class_mul_card_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.coll_const_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pair_class_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sub_comm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_sdiff_keep_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.kept_child_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lam_mul_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.vanish_jlab [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rect_data [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cmpBetween_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sum_good_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_all_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.c0_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.joint_const_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sanders_arith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eventually_jointArith [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.half_sides_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.cR_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.class_final [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.area_kept_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.kept_sides_ge [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.lab_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.sanders_short [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.log_four_prod_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.pair_final [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.res_prod_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.firstDepth_le_one [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.jointTest_of_sanders [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_sanders [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -9846,6 +9957,326 @@ sanders_of_sandersGroups : SandersGroups → Sanders
                                         (fun k => ↑(h k)) μ))
                                     Z₀) |
                             (parentHom pd I) x = 0}.card
+@rect_data : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))} {CS : ℝ},
+  SandersAb CS →
+    Set.InjOn (fun 𝔭 => resChar 𝔭.asIdeal) ↑J →
+      ∀ {Mℓ : ℕ},
+        ∏ 𝔭 ∈ J, resChar 𝔭.asIdeal ≤ Mℓ →
+          ∀ {a z : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K} {h : ↥J × Fin 2 → ℕ}
+            {A B : Finset ↥K},
+            A.Nonempty →
+              B.Nonempty →
+                (∀ (k : ↥J × Fin 2),
+                    ∀ x ∈ A, (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (ncoord hK a z (↑k.1) k.2 x) ≤ 1) →
+                  ∀ {Kx Ks Mm θ : ℝ},
+                    1 ≤ Kx →
+                      1 ≤ Ks →
+                        0 < θ →
+                          ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A -
+                                    Finset.image (jlab hK J a z fun k => ↑(h k)) A).card ≤
+                              Kx * ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A).card →
+                            ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A -
+                                      Finset.image (jlab hK J a z fun k => ↑(h k)) B).card ≤
+                                Kx * ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A).card →
+                              (∀ x ∈ A,
+                                  ↑{x' ∈ A |
+                                          jlab hK J a z (fun k => ↑(h k)) x' = jlab hK J a z (fun k => ↑(h k)) x}.card ≤
+                                    Mm) →
+                                (∀ y ∈ B,
+                                    ↑{x' ∈ B |
+                                            jlab hK J a z (fun k => ↑(h k)) x' =
+                                              jlab hK J a z (fun k => ↑(h k)) y}.card ≤
+                                      Mm) →
+                                  ∀ {Λ ρ : ℝ},
+                                    Real.log 2 + 5 * Real.log Kx +
+                                          CS * (Real.log Kx + Real.log 2) ^ 6 *
+                                            Real.log (2 * (Real.log Kx + Real.log 2)) ≤
+                                        Λ →
+                                      CS * (Real.log Kx + Real.log 2) ^ 6 ≤ ρ →
+                                        (∀ (k : ↥J × Fin 2),
+                                            Real.exp Λ * (4 * ↑Mℓ + 1) ^ ρ <
+                                              ↑(Finset.image (fun w => w k)
+                                                    (Finset.image (jlab hK J a z fun k => ↑(h k)) A)).card) →
+                                          ∃ pd,
+                                            (∀ (k : ↥J × Fin 2), ↑(pd k) + 1 ≤ ↑(h k)) ∧
+                                              ∃ V,
+                                                (∀ (i : ↥J), ∃ w ∈ V i, w.1 ≠ 0) ∧
+                                                  (∀ (i : ↥J), ∃ w ∈ V i, w.2 ≠ 0) ∧
+                                                    ∃ A₂ B₂ lam,
+                                                      (∀ (I : Finset ↥J), A₂ I ⊆ A) ∧
+                                                        (∀ (I : Finset ↥J), B₂ I ⊆ B) ∧
+                                                          (∀ (I : Finset ↥J), ↑(A \ A₂ I).card ≤ θ * ↑A.card) ∧
+                                                            (∀ (I : Finset ↥J),
+                                                                ↑(B \ B₂ I).card ≤ θ * Kx ^ 4 * ↑B.card) ∧
+                                                              (∀ (I : Finset ↥J), 0 ≤ lam I) ∧
+                                                                (∀ (I : Finset ↥J)
+                                                                    (hδ :
+                                                                      ∀ (k : ↥I × Fin 2),
+                                                                        ↑(pd (↑k.1, k.2)) + 1 ≤ ↑(h (↑k.1, k.2))),
+                                                                    ∀ x ∈ A₂ I,
+                                                                      ↑{x' ∈ A₂ I |
+                                                                              (childHom pd I hδ) ⋯ =
+                                                                                (childHom pd I hδ) ⋯}.card ≤
+                                                                        lam I * ↑{x' ∈ A₂ I | ⋯ = ⋯}.card) ∧
+                                                                  (∀ (I : Finset ↥J)
+                                                                      (hδ :
+                                                                        ∀ (k : ↥I × Fin 2),
+                                                                          ↑(pd (↑⋯, k.2)) + 1 ≤ ↑(h (↑k.1, k.2))),
+                                                                      ∀ x ∈ B₂ I,
+                                                                        ↑{x' ∈ B₂ I | ⋯ = ⋯}.card ≤
+                                                                          lam I * ↑{x' ∈ B₂ I | ⋯}.card) ∧
+                                                                    (∀ (I : Finset ↥J),
+                                                                        lam I * ∏ i ∈ I, ↑(Nat.card ↥(V i)) ≤
+                                                                          Mm * (Kx * ↑⋯.card) * (Ks ^ 4 * Kx ^ 14) /
+                                                                            (θ * min ↑A.card ↑B.card)) ∧
+                                                                      ∀ (μ : ↥J × Fin 2 → ↥K),
+                                                                        (∀ (k : ↥J × Fin 2),
+                                                                            (IsDedekindDomain.HeightOneSpectrum.valuation
+                                                                                  ↥K ↑k.1)
+                                                                                (μ k) =
+                                                                              1) →
+                                                                          ∀ (w : (i : ↥J) → resFld ↑i),
+                                                                            (∀ (i : ↥J), redAt (↑i) (μ ⋯) = w i) →
+                                                                              (∀ (i : ↥J), redAt ⋯ ⋯ = (w i)⁻¹) →
+                                                                                ↑⋯ ≤ Ks * ⋯ → ∀ (I : Finset ⋯), ⋯ ≤ ⋯
+@watoms_le : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))}
+  {a a' z : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K} {h pd : ↥J × Fin 2 → ℕ},
+  J.Nonempty →
+    ∀ (hpd : ∀ (k : ↥J × Fin 2), ↑(pd k) + 1 ≤ ↑(h k)),
+      (∀ (k : ↥J × Fin 2), a (↑k.1) k.2 ≠ 0) →
+        (∀ (k : ↥J × Fin 2), a' (↑k.1) k.2 ≠ 0) →
+          ∀ {P A B A' B' : Finset ↥K},
+            (∀ (k : ↥J × Fin 2),
+                ∀ x ∈ A,
+                  ∀ y ∈ B,
+                    (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) ((coordHom hK k.2) x - (coordHom hK k.2) y) =
+                      (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (a (↑k.1) k.2)) →
+              (∀ (k : ↥J × Fin 2),
+                  ∀ x ∈ A',
+                    ∀ y ∈ B',
+                      (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1)
+                          ((coordHom hK k.2) x - (coordHom hK k.2) y) =
+                        (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (a' (↑k.1) k.2)) →
+                ∀ (A₂ B₂ : Finset ↥J → Finset ↥K),
+                  (∀ (I : Finset ↥J), A₂ I ⊆ P) →
+                    (∀ (I : Finset ↥J), B₂ I ⊆ P) →
+                      ∀ {lam : Finset ↥J → ℝ} {K₀ c Q : ℝ},
+                        (∀ (I : Finset ↥J), 0 ≤ lam I) →
+                          (∀ (I : Finset ↥J),
+                              ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) (A₂ I)).card ≤ K₀ ^ (1 / 10)) →
+                            (∀ (I : Finset ↥J),
+                                ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) (B₂ I)).card ≤ K₀ ^ (1 / 10)) →
+                              Real.log (2 * ↑P.card) ≤ K₀ ^ (1 / 100) →
+                                atomConst ≤ K₀ →
+                                  (∀ (I : Finset ↥J),
+                                      ∀ x ∈ A₂ I,
+                                        ↑{x' ∈ A₂ I |
+                                                (childHom pd I ⋯) (jlab hK J a z (fun k => ↑(h k)) x) =
+                                                  (childHom pd I ⋯) (jlab hK J a z (fun k => ↑(h k)) x')}.card ≤
+                                          lam I *
+                                            ↑{x' ∈ A₂ I |
+                                                  (parentHom pd I)
+                                                      ((childHom pd I ⋯) (jlab hK J a z (fun k => ↑(h k)) x)) =
+                                                    (parentHom pd I)
+                                                      ((childHom pd I ⋯) (jlab hK J a z (fun k => ↑(h k)) x'))}.card) →
+                                    (∀ (I : Finset ↥J),
+                                        ∀ x ∈ B₂ I,
+                                          ↑{x' ∈ B₂ I |
+                                                  (childHom pd I ⋯) (jlab hK J a z (fun k => ↑(h k)) x) =
+                                                    (childHom pd I ⋯) (jlab hK J a z (fun k => ↑(h k)) x')}.card ≤
+                                            lam I *
+                                              ↑{x' ∈ B₂ I |
+                                                    (parentHom pd I)
+                                                        ((childHom pd I ⋯) (jlab hK J a z (fun k => ↑(h k)) x)) =
+                                                      (parentHom pd I)
+                                                        ((childHom pd I ⋯)
+                                                          (jlab hK J a z (fun k => ↑(h k)) x'))}.card) →
+                                      ∀ {M : Finset ((↥K × ↥K) × ↥K × ↥K)},
+                                        M.Nonempty →
+                                          M ⊆ cmpBetween (A ×ˢ B) (A' ×ˢ B') →
+                                            (∀ (I : Finset ↥J), ∀ q ∈ M, q.1.1 ∈ A₂ I ∧ q.1.2 ∈ B₂ I) →
+                                              (∀ q ∈ M, q.2.1 ∈ P ∧ q.2.2 ∈ P) →
+                                                (∀ q ∈ M, MidRange P K₀ (motK q)) →
+                                                  ∀ {q₀ : (↥K × ↥K) × ↥K × ↥K},
+                                                    q₀ ∈ cmpBetween (A ×ˢ B) (A' ×ˢ B') →
+                                                      ∀ (V : (i : ↥J) → AddSubgroup (resFld ↑i × resFld ↑i)),
+                                                        (∀ (i : ↥J), ∃ w ∈ V i, w.1 ≠ 0) →
+                                                          (∀ (i : ↥J), ∃ w ∈ V i, w.2 ≠ 0) →
+                                                            (∀ (I : Finset ↥J),
+                                                                lam I * ∏ i ∈ I, ↑(Nat.card ↥(V i)) ≤ c) →
+                                                              (∀ m₀ ∈ M,
+                                                                  ∀ (I : Finset ↥J),
+                                                                    lam I *
+                                                                        ∏ i ∈ I,
+                                                                          ↑(Nat.card
+                                                                              ↥(V i ⊔
+                                                                                  AddSubgroup.map
+                                                                                    (twistHom (mres hK a a' q₀ m₀ i))
+                                                                                    (V i))) ≤
+                                                                      c) →
+                                                                0 < K₀ →
+                                                                  ∏ i, ↑(Nat.card (resFld ↑i)) ^ 2 ≤ K₀ ^ (1 / 2) →
+                                                                    0 < Q →
+                                                                      ↑P.card ^ 3 ≤ Q * ↑M.card →
+                                                                        ∀ (I : Finset ↥J) (v : (i : ↥J) → resFld ↑i),
+                                                                          ↑{m ∈ M |
+                                                                                  (restrTo I) (mres hK a a' q₀ m) =
+                                                                                    (restrTo I) v}.card ≤
+                                                                            2 * 4 ^ J.card *
+                                                                                  (atomConst * Q * (⋯ + 1)) ^ 2 *
+                                                                                ↑M.card /
+                                                                              ∏ i ∈ I, ↑(resChar (↑i).asIdeal)
+@pair_class_le : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))}
+  (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2) {h h' : ↥J × Fin 2 → ℕ},
+  (∀ (k : ↥J × Fin 2), 1 ≤ h k) →
+    (∀ (k : ↥J × Fin 2), 1 ≤ h' k) →
+      ∀ {a z a' z' : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2 → ↥K},
+        (∀ (k : ↥J × Fin 2), a (↑k.1) k.2 ≠ 0) →
+          (∀ (k : ↥J × Fin 2), a' (↑k.1) k.2 ≠ 0) →
+            ∀ {A B A' B' : Finset ↥K},
+              A.Nonempty →
+                A'.Nonempty →
+                  (∀ (k : ↥J × Fin 2),
+                      ∀ x ∈ A ∪ B,
+                        (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (ncoord hK a z (↑k.1) k.2 x) ≤ 1) →
+                    (∀ (k : ↥J × Fin 2),
+                        ∀ x ∈ A' ∪ B',
+                          (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (ncoord hK a' z' (↑k.1) k.2 x) ≤ 1) →
+                      (∀ (k : ↥J × Fin 2),
+                          ∀ x ∈ A,
+                            ∀ y ∈ B,
+                              (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1)
+                                  ((coordHom hK k.2) x - (coordHom hK k.2) y) =
+                                (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (a (↑k.1) k.2)) →
+                        (∀ (k : ↥J × Fin 2),
+                            ∀ x ∈ A',
+                              ∀ y ∈ B',
+                                (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1)
+                                    ((coordHom hK k.2) x - (coordHom hK k.2) y) =
+                                  (IsDedekindDomain.HeightOneSpectrum.valuation ↥K ↑k.1) (a' (↑k.1) k.2)) →
+                          ∀ {Kx Ks Kc Kw Mm : ℝ},
+                            1 ≤ Kx →
+                              1 ≤ Ks →
+                                1 ≤ Kc →
+                                  1 ≤ Kw →
+                                    ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A -
+                                              Finset.image (jlab hK J a z fun k => ↑(h k)) A).card ≤
+                                        Kx * ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A).card →
+                                      ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A -
+                                                Finset.image (jlab hK J a z fun k => ↑(h k)) B).card ≤
+                                          Kx * ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A).card →
+                                        ↑(Finset.image (jlab hK J a' z' fun k => ↑(h' k)) A' -
+                                                  Finset.image (jlab hK J a' z' fun k => ↑(h' k)) A').card ≤
+                                            Kx * ↑(Finset.image (jlab hK J a' z' fun k => ↑(h' k)) A').card →
+                                          ↑(Finset.image (jlab hK J a' z' fun k => ↑(h' k)) A' -
+                                                    Finset.image (jlab hK J a' z' fun k => ↑(h' k)) B').card ≤
+                                              Kx * ↑(Finset.image (jlab hK J a' z' fun k => ↑(h' k)) A').card →
+                                            (∀ x ∈ A,
+                                                ↑{x' ∈ A |
+                                                        jlab hK J a z (fun k => ↑(h k)) x' =
+                                                          jlab hK J a z (fun k => ↑(h k)) x}.card ≤
+                                                  Mm) →
+                                              ∀ {M : Finset ((↥K × ↥K) × ↥K × ↥K)},
+                                                M.Nonempty →
+                                                  M ⊆ cmpBetween (A ×ˢ B) (A' ×ˢ B') →
+                                                    ∀ {q₀ : (↥K × ↥K) × ↥K × ↥K},
+                                                      q₀ ∈ cmpBetween (A ×ˢ B) (A' ×ˢ B') →
+                                                        (∀ q ∈ M,
+                                                            ↑(Finset.image (jlab hK J a z fun k => ↑(h k)) A -
+                                                                    Finset.image
+                                                                      (⇑(dmul
+                                                                          (fun k =>
+                                                                            IsDedekindDomain.HeightOneSpectrum.valuation
+                                                                              ↥K ↑k.1)
+                                                                          (fun k => ↑(h k)) fun k =>
+                                                                          motSlope hK a a' (motK q) k /
+                                                                            motSlope hK a a' (motK q₀) k))
+                                                                      (Finset.image (jlab hK J a z fun k => ↑(h k))
+                                                                        A)).card ≤
+                                                              Ks *
+                                                                ↑(Finset.image (jlab hK J a z fun k => ↑(h k))
+                                                                      A).card) →
+                                                          (∀ (I : Finset ↥J),
+                                                              ↑(Finset.image (jlab hK J a' z' (firstDepth c I))
+                                                                      A').card ≤
+                                                                Kc *
+                                                                  ↑(Finset.image (jlab hK J a z (firstDepth c I))
+                                                                        A).card) →
+                                                            (∀ (I : Finset ↥J) (v : (i : ↥J) → resFld ↑i),
+                                                                ↑{m ∈ M |
+                                                                        (restrTo I) (mres hK a a' q₀ m) =
+                                                                          (restrTo I) v}.card ≤
+                                                                  Kw * ↑M.card / ∏ i ∈ I, ↑(resChar (↑i).asIdeal)) →
+                                                              ∀ {x : ↥K},
+                                                                x ∈ A →
+                                                                  ↑{x' ∈ A | ∀ 𝔭 ∈ J, SameRes hK a 𝔭 (c 𝔭) x x'}.card *
+                                                                      ∏ 𝔭 ∈ J, ↑(resChar 𝔭.asIdeal) ≤
+                                                                    8 ^ J.card * (Kw * Kx ^ 10 * Kc * Ks) ^ 13 *
+                                                                      (Mm *
+                                                                        (Kx *
+                                                                          ↑(Finset.image (jlab hK J a z fun k => ↑(h k))
+                                                                                A).card))
+@pair_final : ∀ {K : IntermediateField ℚ ℂ} [inst : NumberField ↥K] {hK : ConjStable K}
+  {J : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K))}
+  (c : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥K) → Fin 2),
+  J.Nonempty →
+    ∀ {P : Finset ↥K},
+      0 < P.card →
+        ∀ {T δ θ t u Λ₀ K₀ Q Kx Ks Kc : ℝ},
+          1 ≤ T →
+            δ ≤ 1 / 2 →
+              0 < θ →
+                0 < t →
+                  2 ≤ u * t →
+                    Kx = 81 * T ^ 1332 →
+                      Ks = 13122 * T ^ 2689 →
+                        Kc = 81 * T ^ 1344 →
+                          0 < K₀ →
+                            1 ≤ Real.log (2 * ↑P.card) →
+                              Real.log (2 * ↑P.card) ≤ K₀ ^ (1 / 100) →
+                                atomConst ≤ K₀ →
+                                  ∏ i, ↑(Nat.card (resFld ↑i)) ^ 2 ≤ K₀ ^ (1 / 2) →
+                                    1 ≤ Q →
+                                      1 ≤ Λ₀ →
+                                        Real.log (2 * ↑P.card) ≤ Λ₀ →
+                                          T ≤ Λ₀ →
+                                            Q ≤ Λ₀ →
+                                              u ≤ Λ₀ →
+                                                1 ≤ θ * Λ₀ →
+                                                  2 * 8 ^ J.card ≤ Λ₀ →
+                                                    atomConst ≤ Λ₀ →
+                                                      13122 ≤ Λ₀ →
+                                                        ∀ {h h' pd : ↥J × Fin 2 → ℕ},
+                                                          (∀ (k : ↥J × Fin 2), 1 ≤ h k) →
+                                                            (∀ (k : ↥J × Fin 2), 1 ≤ h' k) →
+                                                              (∀ (k : ↥J × Fin 2), ↑(pd k) + 1 ≤ ↑(h k)) →
+                                                                ∀
+                                                                  {a z a' z' :
+                                                                    IsDedekindDomain.HeightOneSpectrum
+                                                                        (NumberField.RingOfIntegers ↥K) →
+                                                                      Fin 2 → ↥K},
+                                                                  (∀ (k : ↥J × Fin 2), a (↑k.1) k.2 ≠ 0) →
+                                                                    (∀ (k : ↥J × Fin 2), a' (↑k.1) k.2 ≠ 0) →
+                                                                      ∀ {A₀ B₀ A B A₀' B₀' A' B' : Finset ↥K},
+                                                                        A₀ ⊆ P →
+                                                                          B₀ ⊆ P →
+                                                                            A₀' ⊆ P →
+                                                                              B₀' ⊆ P →
+                                                                                t * ↑P.card ^ 2 ≤ ↑A₀.card * ↑B₀.card →
+                                                                                  (∀ (k : ↥J × Fin 2),
+                                                                                      ∀ x ∈ A₀ ∪ B₀, ⋯ ⋯ ≤ 1) →
+                                                                                    (∀ (k : ↥J × Fin 2),
+                                                                                        ∀ x ∈ ⋯, ⋯ ≤ 1) →
+                                                                                      (∀ (k : ↥J × Fin 2) (x : ↥K),
+                                                                                          ⋯ → ⋯) →
+                                                                                        (∀ (k : ⋯ × Fin 2) (x : ⋯), ⋯) →
+                                                                                          ∀ {v v' : ℝ}, 0 < v → ⋯
+jointTest_of_sanders : SandersGroups → JointTest
+smallDifferenceSets_of_sanders : NormalizedSet →
+  StevensDeZeeuw → MurphyEtAl → TaoBSG → SandersGroups → SmallDifferenceSets
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
