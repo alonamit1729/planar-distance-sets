@@ -130,9 +130,9 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   `PrescribedLists.lean` prove Section 17.2, the second of them. `SeparatedPairs.lean` and
   `ListClasses.lean` prove the second half of Section 17.1, and with it the first of them, from the joint
   test (12.1) of Proposition 12.1 and the good places of Section 17.1, statements (`JointTest`,
-  `GoodPlaces`). So what is missing of Assertion B is the theorem of Sanders, Proposition 16.1, the
-  joint test (12.1) and the good places (Sections 9 to 16 and the first half of 17.1), the 2
-  elimination estimates, and Sections 23 to 25. Report:
+  `GoodPlaces`), and `BallRectangles.lean` and `GoodPlaces.lean` prove the first half, the good places,
+  from the joint test. So what is missing of Assertion B is the theorem of Sanders, Proposition 16.1, the
+  joint test (12.1) (Sections 9 to 16), the 2 elimination estimates, and Sections 23 to 25. Report:
   [`../assertion-b/`](../assertion-b), Section 9.
   - `PairsToPoints.lean`: the count of Section 22.6 (Lemma 1 of the report). `card_pass_inter_rel_le`
     (the passing pairs inside the relation, product by product), `sq_card_le_card_image_mul` and
@@ -889,6 +889,22 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
     from `JointTest` and `GoodPlaces`, with `C∗ = C₀(1) + 10` and `c_V = 2b + 4^b`),
     `residueClasses_of_goodPlaces` (**Proposition 17.1**) and `smallDifferenceSets_of_goodPlaces`
     (**Proposition 18.1** from Proposition 16.1, `JointTest` and `GoodPlaces`).
+  - `BallRectangles.lean`, `GoodPlaces.lean`: Section 17.1, the good places. `ordC` (the order of a
+    coordinate difference at a place), `Tight`, `RowFun`, `ColFun`, `BallRect` (**the rectangles split by
+    balls**), `TestAt` and `JointTest.testAt` (the joint test for one list), `rowCls`, `card_light_rows_lt`
+    (the light vectors of orders give fewer than `ν` segments, by (13.1) in the middle range and the
+    rectangle bound), `card_mul_le_of_disjoint`, `false_of_ballRect` (**a ball rectangle at `b₂` places is
+    impossible** when `ϵb₂ ≥ C₀(40) + 45`, through (12.1) at `C = 40`), `rows_final`, `ballRect_eventually`
+    (numerics). `ballC`, `GoodAt` (no ball with between `m` and `n − m` points), `ordC_le_max`,
+    `ordC_cross` (ultrametric), `exists_min_ball`, `exists_children_half`, `exists_quarter` (**the
+    quarter argument**), `exists_rect_of_bad` (a rectangle of area `≥ m²/16` at a bad place),
+    `exists_common_greedy`, `exists_common_rect` (`b₂` rectangles with common area
+    `≥ (δ/2)(δ/4)^{b₂}|Ω|`, chosen one at a time), `exists_norm_of_good` (the normalization at a good
+    coordinate), `goodPlaces_eventually` (numerics), `card_badPlaces_le` (**the exception bound**, at most
+    `L^{3η}` bad places), `goodPlaces_of_jointTest` (**`GoodPlaces` from `JointTest`**, with
+    `b₂ = max(1, ⌈(C₀(40) + 45)/ϵ⌉)`, `η = min(ϵ/8, 1/(8000(b₂ + 1)))`, `m = ⌈L^−η n⌉`),
+    `goodStart_of_jointTest`, `residueClasses_of_jointTest` (**Proposition 17.1** from (12.1)) and
+    `smallDifferenceSets_of_jointTest` (**Proposition 18.1** from Proposition 16.1 and (12.1)).
   - `Chain.lean`: `erdos_fishburn_strong_large_k_of_BC`, the strong Erdős-Fishburn conjecture for large
     `k` from `Asm5.Remaining5` (classical literature), `PartI.BernaysTheorem`, `PriceBCore (9/10)` and
     `PriceP3 δ₀`. These 4 statements are what a machine-checked proof on the route of Theorem C still

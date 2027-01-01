@@ -1373,6 +1373,48 @@ standard_only goodStart_of_goodPlaces
 standard_only residueClasses_of_goodPlaces
 standard_only smallDifferenceSets_of_goodPlaces
 
+-- Section 17.1, the good places from the joint test (12.1): a rectangle split by balls at many
+-- places is impossible, by (13.1), the rectangle bound and (12.1) at `C = 40`
+-- (`AssertionB/BallRectangles.lean`); the quarter argument, `b₂` rectangles with a common part,
+-- the exception bound, the normalizations and `GoodPlaces` (`AssertionB/GoodPlaces.lean`)
+standard_only rows_final
+standard_only ballRect_eventually
+standard_only ordC_comm
+standard_only ordC_ne_zero
+standard_only BallRect.mono
+standard_only rowFun_of_colFun
+standard_only disjoint_of_tight
+standard_only mem_rowCls
+standard_only mem_rowCls_self
+standard_only rowCls_subset
+standard_only rowCls_eq_of_mem
+standard_only rowCls_eq_of_not_disjoint
+standard_only card_filter_product_le
+standard_only card_mul_le_of_disjoint
+standard_only card_light_rows_lt
+standard_only false_of_ballRect
+standard_only JointTest.testAt
+standard_only ordC_self
+standard_only eq_of_ordC_eq_zero
+standard_only ordC_le_max
+standard_only ordC_lt_of_lt
+standard_only ordC_le_of_le
+standard_only ordC_cross
+standard_only exists_min_ball
+standard_only exists_children_half
+standard_only ordC_eq_of_children
+standard_only exists_quarter
+standard_only exists_rect_of_bad
+standard_only exists_norm_of_good
+standard_only exists_common_greedy
+standard_only exists_common_rect
+standard_only goodPlaces_eventually
+standard_only card_badPlaces_le
+standard_only goodPlaces_of_jointTest
+standard_only goodStart_of_jointTest
+standard_only residueClasses_of_jointTest
+standard_only smallDifferenceSets_of_jointTest
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -1994,6 +2036,10 @@ set_option pp.maxSteps 1000000 in
 #check @goodStart_of_goodPlaces
 #check @residueClasses_of_goodPlaces
 #check @smallDifferenceSets_of_goodPlaces
+#check @goodPlaces_of_jointTest
+#check @goodStart_of_jointTest
+#check @residueClasses_of_jointTest
+#check @smallDifferenceSets_of_jointTest
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances

@@ -1185,6 +1185,43 @@ PASS ArithmeticRigidity.AssertionB.final_le [propext, Classical.choice, Quot.sou
 PASS ArithmeticRigidity.AssertionB.goodStart_of_goodPlaces [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.residueClasses_of_goodPlaces [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_goodPlaces [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rows_final [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ballRect_eventually [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordC_comm [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordC_ne_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.BallRect.mono [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rowFun_of_colFun [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.disjoint_of_tight [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_rowCls [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.mem_rowCls_self [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rowCls_subset [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rowCls_eq_of_mem [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.rowCls_eq_of_not_disjoint [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_filter_product_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_mul_le_of_disjoint [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_light_rows_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.false_of_ballRect [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.JointTest.testAt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordC_self [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.eq_of_ordC_eq_zero [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordC_le_max [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordC_lt_of_lt [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordC_le_of_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordC_cross [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_min_ball [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_children_half [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.ordC_eq_of_children [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_quarter [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_rect_of_bad [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_norm_of_good [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_common_greedy [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.exists_common_rect [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.goodPlaces_eventually [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.card_badPlaces_le [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.goodPlaces_of_jointTest [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.goodStart_of_jointTest [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.residueClasses_of_jointTest [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.AssertionB.smallDifferenceSets_of_jointTest [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.isBoxData_of_bound [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.rpow_fifth_add_one_le [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.AssertionB.priceB_of_core [propext, Classical.choice, Quot.sound]
@@ -6726,6 +6763,10 @@ def ArithmeticRigidity.AssertionB.GoodPlaces : Prop :=
 goodStart_of_goodPlaces : JointTest → GoodPlaces → GoodStart
 residueClasses_of_goodPlaces : JointTest → GoodPlaces → ResidueClasses
 smallDifferenceSets_of_goodPlaces : LargeCharacteristics → JointTest → GoodPlaces → SmallDifferenceSets
+goodPlaces_of_jointTest : JointTest → GoodPlaces
+goodStart_of_jointTest : JointTest → GoodStart
+residueClasses_of_jointTest : JointTest → ResidueClasses
+smallDifferenceSets_of_jointTest : LargeCharacteristics → JointTest → SmallDifferenceSets
 @priceB_of_core : ∀ {c : ℝ}, 1 / 2 < c → PriceBCore c → PriceB c
 erdos_fishburn_strong_large_k_of_assertions : Asm5.Remaining5 →
   PartI.BernaysTheorem →
