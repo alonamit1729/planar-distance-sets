@@ -1646,6 +1646,91 @@ standard_only largeResidueClasses_of_tests
 standard_only largeCharacteristics_of_tests
 standard_only smallDifferenceSets_of_tests
 
+-- Sections 15.1 and 15.2, the incidence bound (15.4) (`TestIncidences`) from the named hypothesis
+-- `MapCounts` (the map counts of Section 15.2), Guth-Katz and the point-line bound of Section 2.1:
+-- mass ranges and the point-pair lines of a motion (`AssertionB/MassRanges.lean`); heavy classes,
+-- repeated matches and the Cauchy-Schwarz step (15.5) (`AssertionB/RepeatedMatches.lean`); the
+-- point-line step, the translations and the dyadic bins (`AssertionB/PointLineStep.lean`); (15.4)
+-- for one test from its line sums (`AssertionB/IncidenceBound.lean`); the numerics, the three
+-- tests, the assembly, and Propositions 15.1, 16.1 and 18.1 from the map counts
+-- (`AssertionB/MapCounts.lean`)
+standard_only mem_massRange
+standard_only massRange_subset
+standard_only biUnion_massRange_subset
+standard_only eq_zcls_of_mem_zclasses
+standard_only mem_projLines
+standard_only projLines_subset
+standard_only mem_projLines_of_mem_ointo
+standard_only mem_zshift_place
+standard_only zcls_eq_of_sameRes
+standard_only sameRes_omotion_zshift_iff
+standard_only zcls_omotion_eq
+standard_only card_le_mul_of_fibers
+standard_only card_projLines_full_le_left
+standard_only card_projLines_full_le_right
+standard_only card_projLines_full_le
+standard_only mem_heavyMatches
+standard_only heavyCls_subset
+standard_only massRange_subset_heavyCls
+standard_only card_le_of_mem_zclasses
+standard_only sum_cellWeight_le
+standard_only card_heavyCls_mul_le
+standard_only card_heavyMatches_le
+standard_only massIdx_spec
+standard_only massIdx_le
+standard_only mem_massRange_massIdx
+standard_only card_repMatches_eq_sum
+standard_only repPart_subset_biUnion
+standard_only repPart_subset_ointo
+standard_only sq_card_le_two_mul_offDiag
+standard_only sq_card_repPart_le
+standard_only rpow_half_mul_self
+standard_only rpow_third_cube
+standard_only rpow_two_thirds
+standard_only sq_rpow_three_quarters
+standard_only count_le_of_incidences
+standard_only sum_lineInc_le
+standard_only card_le_of_lineInc
+standard_only sum_sq_bin_le
+standard_only sum_translations_le
+standard_only sq_rpow_three_halves
+standard_only lineSums_of_mapCount
+standard_only card_repPart_le_lineInc
+standard_only incBound_of_lineSums
+standard_only natLog_two_mul_add_one_le
+standard_only pow_mul_inv_pow_add
+standard_only rpow_neg_natCast'
+standard_only inc_arith
+standard_only rpow_three_halves
+standard_only div_mul_rpow_neg
+standard_only pow_le_rpow_of_le
+standard_only pow_le_ivStart_rpow
+standard_only MapArith.C₂_pow_le
+standard_only MapArith.le_L
+standard_only MapArith.n_pos
+standard_only MapArith.one_le_sqrt
+standard_only MapArith.sqrt_mul_pow_le_kStar
+standard_only MapArith.mul_sqrt_pow_le_kStar
+standard_only MapArith.mul_pow_le_kStar
+standard_only MapArith.kStar_ge
+standard_only two_mul_sqrt_le_listThr
+standard_only LineSums.mono
+standard_only incBound_of_lineSums_L
+standard_only div_lt_of_massRange_nonempty
+standard_only mul_le_of_massRange_nonempty
+standard_only le_of_mul_div_le
+standard_only sqrt_le_kStar
+standard_only sing_of_listThr
+standard_only pow_le_of_massRange_nonempty
+standard_only incBound_test1
+standard_only rpow_four_thirds
+standard_only incBound_test3
+standard_only incBound_test2
+standard_only testIncidences_of_mapCounts
+standard_only largeResidueClasses_of_maps
+standard_only largeCharacteristics_of_maps
+standard_only smallDifferenceSets_of_maps
+
 -- The last paragraph of the proof (`AssertionB/Box.lean`).
 standard_only isBoxData_of_bound
 standard_only rpow_fifth_add_one_le
@@ -2300,6 +2385,22 @@ set_option pp.maxSteps 1000000 in
 #check @largeResidueClasses_of_tests
 #check @largeCharacteristics_of_tests
 #check @smallDifferenceSets_of_tests
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print MapCounts
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#print MapTests
+#print MapCount
+#print LineSums
+#print massRange
+#print rangeHits
+#print projLines
+#print incConst
+#check @testIncidences_of_mapCounts
+#check @largeResidueClasses_of_maps
+#check @largeCharacteristics_of_maps
+#check @smallDifferenceSets_of_maps
 #check @priceB_of_core
 #check @erdos_fishburn_strong_large_k_of_assertions
 #check @liesInField_of_fewDistances
