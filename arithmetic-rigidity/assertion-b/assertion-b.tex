@@ -191,7 +191,7 @@ every $c<\frac9{10}\csq$.
 \item \emph{The quoted statements.} The 68 pages quote 14 statements from other works. Each
 was compared with its source; all agree (Table~\ref{tab:lit}). The readers of 19 December
 had checked 10 of them at the source.
-\item \emph{A formal proof is begun.} Forty-five passages are proved in Lean, with no
+\item \emph{A formal proof is begun.} Forty-six passages are proved in Lean, with no
 \texttt{sorry} and with no axiom beyond the 3 standard ones. Table~\ref{tab:passages} lists
 them, and Section~\ref{sec:lean} describes them one by one. They form 3 groups.
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
@@ -207,7 +207,7 @@ number of retained segments and $C_1$ that of the first line of \eqref{eq:22-2}.
 no hypothesis from outside the proposition: the theorem of Guth and Katz on rich motions, which
 its proof uses, is proved in ChatGPT's formal proof of Assertion~A, on which our project depends
 since 31 December 2026.
-\item \emph{The way to its hypotheses} (items 22 to~45). Estimate (5.3) is proved from a theorem
+\item \emph{The way to its hypotheses} (items 22 to~46). Estimate (5.3) is proved from a theorem
 of Sanders, the one hypothesis. Proposition~21.1 with Section~21.5 is what Sections 9 to~21
 contribute to Assertion~B. It is derived from the theorem of Sanders and 2 statements:
 Proposition~18.1, the result of Sections 9 to~18, and the height assertion of Section~21.2, the
@@ -215,7 +215,9 @@ result of Sections 19 to~21.3. The first is proved with Sections 15 to~18 and th
 estimate (2.6) of Section~2.3 for marked parts (items 30 to~45), from the theorems of Stevens
 and de~Zeeuw and of Murphy, Petridis, Pham, Rudnev and Stevens and 3 statements: Propositions
 10.1 and~13.1 in the form that Section~15 uses them, Lemma~14.1 on affine maps of products of
-finite fields, and the joint test (12.1) of Proposition~12.1. The estimate (2.6)
+finite fields, and the joint test (12.1) of Proposition~12.1. Of the proof of Lemma~14.1,
+Sections 14.1 and~14.2 are proved (item~46), with the noncommutative
+Balog--Szemer\'edi--Gowers theorem of Tao as a hypothesis. The estimate (2.6)
 is proved from the point-line theorem of
 Section~2.1 and the bound (2.1), which ChatGPT's formal proof of Assertion~A proves. The second
 is proved, from the
@@ -233,7 +235,7 @@ Erd\H{o}s--Fishburn conjecture for large $k$ still has to supply.
 \end{enumerate}
 
 \medskip\noindent\textbf{What this reading is not.} It is a reading by a language model
-(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 45
+(Claude, Anthropic's Fable~5.2), with no human check. A proof assistant has checked the 46
 passages of Section~\ref{sec:lean}, and nothing else of the 68 pages. The two earlier
 readings were made by sessions of Claude as well, so the agreement of the three is weaker
 evidence than the agreement of three referees would be. The quoted statements were compared
@@ -832,7 +834,8 @@ $|\hat\mu|^2$ at radius $r$ are at most $C_\varepsilon r^{\varepsilon-s/2}I_s(\m
 $1\le s\le2$ in the plane. & agrees for $s=1.34$; Wolff's paper itself was not consulted\\
 \S14.2 & Tao \cite{Ta}, Theorem~5.4 & Large multiplicative energy of $A$ and $B$ is
 equivalent, with polynomial losses, to large intersections with translates of an
-approximate group. & agrees\\
+approximate group. & agrees. The growth argument of Section~14.2, which applies it, has a
+formal proof (Section~\ref{sec:lean}, item~46)\\
 \S15.2 & Stevens and de Zeeuw \cite{SdZ}, Theorem~4 & An incidence bound
 $O(a^{3/4}b^{1/2}n^{3/4}+n)$ for $A\times B$ and $n$ lines over a field of characteristic
 $p$, under 2 side conditions. & agrees; both conditions hold. The step from this theorem to
@@ -1010,10 +1013,10 @@ Propositions 3.9 and~4.5 for every constant $C\ge1$. By the third deduction the 
 the two follows from \texttt{PriceB (9/10)}. So of Goel's inputs what is left is his
 Proposition~4.5 (\texttt{Prop45 C}), which is Assertion~C at the constant $C$.
 
-\textbf{Forty-five passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
+\textbf{Forty-six passages of the proof are formalized.} Table~\ref{tab:passages} lists them,
 in the order in which they were proved. Items 1 to~3 are finite counts and inequalities between
 real numbers, and they are the passages that decide the proportion. Items 4 to~21 are
-Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~45 are on the way to the
+Proposition~22.1, in the form in which Assertion~B uses it. Items 22 to~46 are on the way to the
 hypotheses of that proposition. The proofs use additive combinatorics, linear algebra, the
 arithmetic of number fields, the $p$-adic method of item~25 and, in item~19, the geometry of
 numbers.
@@ -1078,6 +1081,7 @@ No. & Part of \cite{P} & What is proved & Files\\
 43 & 15.2 & The count of reduced maps of test~1 from the theorem of Stevens and de~Zeeuw: residues in the residue field, labels and reduced maps, the label sets and (15.5), the padding and the contradiction & \lfile{ResidueFields.lean} \lfile{GridIncidences.lean} \lfile{TestOneCount.lean}\\
 44 & 15.2 & The count of reduced maps of test~3 from the theorem of Murphy, Petridis, Pham, Rudnev and Stevens: the form $XY$ over the algebraic closure, the comparisons by Cauchy--Schwarz over apexes, the maps with reciprocal slopes, the labels of both coordinates and their multiplicity & \lfile{IsoscelesTriangles.lean} \lfile{TestThreeCount.lean}\\
 45 & 14, 15.2 & The count of assigned maps of test~2 from Lemma~14.1: the arrays of labels on products of residue fields, the bounds (14.1) from (15.7), the inclusion-minimal lists, the lemma on each projection and the sum over the lists & \lfile{AffineCorrelations.lean} \lfile{LabelArrays.lean} \lfile{TestTwoCount.lean}\\
+46 & 14.1, 14.2 & The first 2 parts of the proof of Lemma~14.1, with the theorem of Tao: the growth argument of Section~14.2 and the size of the sets of maps; the averages on additive lines, the function $f$ with the bounds (14.1), the number of chosen directions, (14.3) and (14.4) & \lfile{TaoBSG.lean} \lfile{CorrelationGrowth.lean} \lfile{AffineMaps.lean} \lfile{LineAverages.lean} \lfile{LineRemoval.lean} \lfile{RemovalBounds.lean}\\
 \end{longtable}
 }
 The files are in the folder
@@ -5319,6 +5323,100 @@ minimal lists is $100^{-|J|}$ for the whole list $J$, which is at most the $10^{
 $q_\emptyset=1$. What is left of Proposition~18.1 after this item is Propositions 10.1
 and~13.1 as Section~15 uses them, the theorems of Stevens and de~Zeeuw and of Murphy, Petridis,
 Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1), that is Sections 9 to~14.
+
+\item \begin{sloppypar}\emph{Sections 14.1 and~14.2: the function $f$ and the growth argument,
+with the theorem of Tao.} This item proves the first 2 of the 4 parts of the proof of
+Lemma~14.1, in the 6 files that Table~\ref{tab:passages} lists, with the noncommutative
+Balog--Szemer\'edi--Gowers theorem of Tao \cite[Theorem~5.4]{Ta} as a hypothesis. The
+manuscript: ``A direction at $i$ is a one-dimensional $\mathbb F_{p_i}$-subspace $V$ of $F_i$,
+embedded in $R$ on coordinate $i$. Write $E_V$ for averaging translations by this subgroup, an
+orthogonal projection. All such projections commute. [\dots] Use
+$\mathcal V_i=\{V:\|E_Va\|_2^2\ge rP^{-\epsilon}\}$,
+$f=\prod_i\bigl(1-\sum_{V\in\mathcal V_i}E_V\bigr)a$. There are $P^{o(1)}$ chosen directions at
+each coordinate. [\dots] We also need the sharper estimates $\|f\|_2\le\sqrt rP^{o(\epsilon)}$,
+$\|E_Vf\|_2\le\sqrt rP^{-\epsilon/3}$ for every direction. (14.3) [\dots] For $g$ as in (14.2),
+$\langle gf,b\rangle\ge M(g)/2$. (14.4) [\dots] First take $S_0$ to be the maps in question. At
+each fixed step a proportion $P^{-o(\epsilon)}$ of the ordered pairs $g,h\in S_j$ have
+$g^{-1}h\in S_{j+1}$, where for $j\ge1$ $S_j=\{g:\langle gf,f\rangle\ge r\eta_j\}$ [\dots] Use
+Tao's noncommutative Balog--Szemer\'edi--Gowers theorem [16, Theorem 5.4] with $S_j^{-1}$,
+$S_j$ and the pairs just selected.''\end{sloppypar}
+
+\emph{What is proved.}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \texttt{TaoBSG}: \emph{the theorem of Tao}, a hypothesis: (ii) implies (iv) in
+Theorem~5.4 of \cite{Ta}, for finite sets in a group, with the implied constants of (ii) equal
+to~1. There is a constant $C$ such that for $K\ge1$, finite nonempty sets $A,B$ and
+$E\subseteq A\times B$ with $|A||B|\le K|E|$ and $|\{ab:(a,b)\in E\}|\le K\sqrt{|A||B|}$ there
+are a nonempty set $H=H^{-1}$, a set $Y$ and an element $x$ with $HH\subseteq YH$,
+$|Y|\le CK^C$, $|H|\le CK^C\sqrt{|A||B|}$ and $|A|\le CK^C|A\cap xH|$. Only part of (iv) is
+kept; Definition~3.8 of \cite{Ta} makes $H$ a $CK^C$-approximate group. Adjoining the identity
+keeps these properties, and $H^k\subseteq Y^{k-1}H$, so $|H^k|\le|Y|^{k-1}|H|$, as in (14.5).
+\item \emph{The growth argument}: for a finite group acting on a finite set, with
+$\langle gu,w\rangle=\sum_xu(x)w(gx)$. If $\langle gu,w\rangle\ge\alpha_0\ge0$ on a set $S$ of
+maps, then by Cauchy--Schwarz against $w$ at least $|S|^2\beta/\|u\|_2^2$ ordered pairs $g,h$
+of $S$ have $\langle h^{-1}gu,u\rangle\ge\beta=\alpha_0^2/(2\|w\|_2^2)$, half the lower bound
+for the average, and pairs with $h^{-1}g$ in a set $S'$ number at most $|S'||S|$. With the
+thresholds $\beta_0=\beta$, $\beta_{k+1}=\beta_k^2/(2\|u\|_2^2)$ and the level sets
+$S_{k+1}=\{g:\langle gu,u\rangle\ge\beta_k\}$, which are symmetric since the correlation is
+real, $|S_{k+1}|\ge|S|(\theta/\|u\|_2^2)^{k+1}$ while the thresholds stay at least $\theta$.
+If the last level set has at most $K^n|S|\theta/\|u\|_2^2$ elements and $\|u\|_2^2\le K\theta$,
+some step $k<n$ grows by at most a factor $K$, and the theorem of Tao applied to $S_{k+1}$,
+itself and its good pairs gives a symmetric set $H\ni1$ with $HH\subseteq YH$,
+$|Y|\le CK^C+1$, $|H|\le CK^C|S_{k+1}|+1$ and $|S_{k+1}|\le CK^C|S_{k+1}\cap xH|$
+(\texttt{approxGroup\_of\_cor}).
+\item \emph{The size of the sets of maps}: the maps $z\mapsto sz+t$ with $s\ne0$ of a field
+form a group acting on it, and a family of such maps of the fields $F_i$ is determined by the
+images of 2 points of $\prod_iF_i$ that differ in every coordinate. So if $0\le a\le M_\infty$
+and every coordinate hyperplane carries mass at most $M_1$, at most $2\|a\|_1^4/\theta^2$
+families have $\sum_xa(x)a(gx)\ge\theta$, for $\theta\ge2mM_\infty M_1$
+(\texttt{card\_level\_le}, \texttt{card\_corSet\_le}): the manuscript's bound $r^2P^{o(1)}$.
+\item \emph{The averages}: the directions at $i$ are the lines $\mathbb F_{p_i}e$, $e\ne0$, of
+$F_i$, and $E_V$ averages over the translations by $V$ at the coordinate $i$. These averages
+are self-adjoint and idempotent and commute with each other; 2 different directions at $i$
+meet only in~0, so $E_VE_Wa(x)$ is at most $p_i^{-2}$ times the sum of $a$ over the points
+that agree with $x$ at every coordinate but~$i$, and $\|E_VE_Wa\|_2^2\le rX^2/P$ under the
+bounds (14.1) with the loss $X$ and $p_i\ge P$ (\texttt{sum\_sq\_avgL\_avgL\_le}).
+\item \emph{The function $f$}, for any sets $\mathcal V_i$ of directions, with
+$N=\prod_i(1+|\mathcal V_i|)$: $|f|$ has the bounds (14.1) with the loss $NX$
+(\texttt{corrBounds\_abs\_removeAt}), and if every direction of $\mathcal V_i$ has
+$\|E_Va\|_2^2\ge\theta\ge2rX^2/P$, then $|\mathcal V_i|\theta\le2rX^2$
+(\texttt{card\_mul\_le\_of\_sel'}): the diagonal and the other directions appear as the
+weights of $\sum_{V\in\mathcal V_i}E_V$ at~0 and elsewhere.
+\item \emph{(14.3)}: if $\|E_VE_Wa\|_2^2\le\beta$ for any 2 different chosen directions at one
+coordinate, then $\|f\|_2^2\le\|a\|_2^2+mN^4\beta$, $\|E_Uf\|_2^2\le\|E_Ua\|_2^2+mN^4\beta$
+for every direction $U$, and $\|E_Uf\|_2^2\le N^4\beta$ for a chosen direction $U$. In place of
+the spectral decomposition, the identity
+$\|(1-\sum_VE_V)w\|_2^2=\|w\|_2^2-\sum_V\|E_Vw\|_2^2+\sum_{V\ne W}\|E_VE_Ww\|_2^2$ at one
+coordinate, and the product taken one coordinate at a time.
+\item \emph{(14.4)} (\texttt{corr\_removeAt\_ge}): if $g$ is as in (14.2) and
+$\prod_i(1+|\mathcal V_i|/p_i)\le9/8$, then $\langle gf,b\rangle\ge M(g)/2$. The product defining $f$ is
+expanded through $|\prod_i(x_i-y_i)-\prod_ix_i|\le\prod_i(x_i+y_i)-\prod_ix_i$ and
+$\sum_{V\in\mathcal V_i}1_V/p_i\le(|\mathcal V_i|1_{\{0\}}+1)/p_i$; its terms are the
+correlations $M_S(g)$ of the sets $S$ of coordinates where the translation vanishes, and each
+proper $S$ costs at most $100^{-m}M(g)$ by (14.2), so the error is at most
+$\frac98(1+\frac1{50})M(g)-M(g)$ in all.
+\item \emph{Section~14.1 as the manuscript states it}: for
+$\mathcal V_i=\{V:\|E_Va\|_2^2\ge\theta\}$ with $\theta\ge2rX^2/P$, all of the above at once,
+with $\|E_Vf\|_2^2\le\theta+mN^4rX^2/P$ for every direction $V$:
+{\small
+\begin{verbatim}
+theorem approxGroup_of_cor (hT : TaoBSGBound C) ...
+theorem removal_of_selection
+    (ha : CorrBounds a r P X) (hr : 0 <= r)
+    (hP : 0 < P) (hp : forall i, P <= ringChar (F i))
+    (htheta : 2 * (r * X ^ 2 / P) <= theta) : ...
+-- and likewise corr_removeAt_ge,
+--   sum_sq_removeAt_univ_le, sum_sq_avgL_removeAt_le,
+--   sum_sq_avgL_removeAt_sel_le, card_corSet_le
+\end{verbatim}
+}
+\end{itemize}
+The proof follows the manuscript with explicit losses in place of $P^{o(1)}$ and
+$P^{o(\epsilon)}$, and with the thresholds of Section~14.2 written through the exact lower
+bounds ($\alpha_0$ for the first step, and $\|u\|_2^2$ for every inner product) in place of
+the forms $r\eta_j$; the choice of $\epsilon$, of the number of steps and of the constants is
+left to the assembly of the lemma. What is left of Lemma~14.1 after this item is Sections 14.3
+and~14.4 of its proof, and that assembly.
 \end{enumerate}
 
 \textbf{What is left of Assertion~B.} Items 4 to~21 make Proposition~22.1 a theorem in Lean in
@@ -5339,7 +5437,9 @@ the joint test (12.1) of Proposition~12.1. Its proof
 also uses Sections 15 to~17, which items 34 to~45 prove, the estimate (13.1)
 in the middle range, which item~36 proves, and the estimate (2.6) of Section~2.3, which item~33
 proves from the incidence bound of Guth and Katz in ChatGPT's formal proof of Assertion~A. What
-is left of it is these 3 statements and those 2 theorems, that is Sections 9 to~14.
+is left of it is these 3 statements and those 2 theorems, that is Sections 9 to~14. Of
+Lemma~14.1, item~46 proves Sections 14.1 and~14.2 of its proof, with the theorem of Tao as a
+hypothesis; Sections 14.3 and~14.4 remain.
 \item \emph{Sections 23 to~25} produce the bound \eqref{eq:22-2}, the retained segments with
 their colours and the estimate (25.6).
 \end{itemize}
@@ -5399,7 +5499,8 @@ Section~23 (number fields, 2 quoted statements) borrows only a count of units fr
 Section~18.2, which is part of item~13, and the covolume of an ideal from Section~22.7. Of the
 second block everything is done but the 2 elimination estimates of Section~19.1, which are
 stated as hypotheses: Section~20.3 (item~25), Sections 19.2 to~19.4 with Lemma~19.1 (item~27),
-and Lemma~20.1 (item~28). The count that decides the proportion was done first
+and Lemma~20.1 (item~28). Of the first block, Sections 14.1 and~14.2 are done (item~46), with
+the theorem of Tao as a hypothesis. The count that decides the proportion was done first
 (item~1), in the form of Lemma~\ref{lem:pairs} with the constants $\theta$ and $C_1$ explicit,
 because both Assertion~B and Assertion~C draw their proportion from it. The rest of
 Proposition~22.1 followed. What is left of the proof of Assertion~B is on either side of the
@@ -5414,14 +5515,15 @@ the sieve and apply the proposition.
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
 \item \emph{A reader of another kind} for the 68 pages: a human referee, or a proof
-assistant. So far a proof assistant has checked the 45 passages of
+assistant. So far a proof assistant has checked the 46 passages of
 Section~\ref{sec:lean}, which cover Section~22 as far as Assertion~B uses it, Sections 19.2
 to~21.5 (with Lemma~19.1 from (19.2), Lemma~20.1 from (19.1), and so the height assertion of
 Section~21.2 from both), Sections 15 to~18
 (Proposition~18.1 from Propositions 10.1 and~13.1, the theorems of Stevens and de~Zeeuw and of
 Murphy, Petridis, Pham, Rudnev and Stevens, Lemma~14.1 and the joint test (12.1)), the counts
-of the 3 tests of Section~15.2, and the
-estimates (2.6), (2.7), (2.10), (5.3), (13.1), (15.2),
+of the 3 tests of Section~15.2, Sections 14.1 and~14.2 of the proof of Lemma~14.1 (with the
+theorem of Tao as a hypothesis), and the
+estimates (2.6), (2.7), (2.10), (5.3), (13.1), (14.3), (14.4), (15.2),
 (15.4), (15.5), (15.7), (15.8), (16.1), (17.2) and (17.3). Three readings by sessions of Claude agree, and a fourth of the
 same kind would add little. The places where a slip would be hardest to see are the long case analyses of
 Sections 10, 15 and 17, and the bookkeeping of exceptional sets in Sections 22.5, 24 and~25.
