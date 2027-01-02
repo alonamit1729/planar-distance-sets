@@ -1,0 +1,53 @@
+167c167
+<       Complex.commRing._proof_7 Complex.commRing._proof_8 Complex.commRing._proof_9 Complex.commRing._proof_10
+---
+>       Complex.commRing._proof_7 Complex.commRing._proof_8 Complex.commRing._proof_12 Complex.commRing._proof_13
+169c169
+<       Complex.commRing._proof_12 Complex.commRing._proof_13)
+---
+>       Complex.commRing._proof_14 Complex.commRing._proof_15)
+817c817
+<               (@Ideal.absNorm.{u_1} R inst inst_1 (@FractionalIdeal.instInfinite.{u_1} R inst inst_1 inst_2))
+---
+>               (@Ideal.absNorm.{u_1} R inst inst_1)
+873c873
+<       (@FractionalIdeal.absNorm._proof_1.{u_1, u_2} R inst inst_1 inst_2 K inst_4 inst_5 inst_6))
+---
+>       (@FractionalIdeal.absNorm._proof_1.{u_1, u_2} R inst inst_1 K inst_4 inst_5 inst_6))
+958,961c958,961
+<     (@FractionalIdeal.coe_zero.{u_1, u_2} R inst S P inst_1 inst_2)
+<     (@FractionalIdeal.coe_one.{u_1, u_2} R inst S P inst_1 inst_2)
+<     (@FractionalIdeal.coe_add.{u_1, u_2} R inst S P inst_1 inst_2)
+<     (@FractionalIdeal.coe_mul.{u_1, u_2} R inst S P inst_1 inst_2)
+---
+>     (@FractionalIdeal.coeToSubmodule_zero.{u_1, u_2} R inst S P inst_1 inst_2)
+>     (@FractionalIdeal.coeToSubmodule_one.{u_1, u_2} R inst S P inst_1 inst_2)
+>     (@FractionalIdeal.coeToSubmodule_add.{u_1, u_2} R inst S P inst_1 inst_2)
+>     (@FractionalIdeal.coeToSubmodule_mul.{u_1, u_2} R inst S P inst_1 inst_2)
+963,965c963,965
+<       @FractionalIdeal.coe_nsmul.{u_1, u_2} R inst S P inst_1 inst_2 x x_1)
+<     (@FractionalIdeal.coe_pow.{u_1, u_2} R inst S P inst_1 inst_2)
+<     (@FractionalIdeal.coe_natCast.{u_1, u_2} R inst S P inst_1 inst_2)
+---
+>       @FractionalIdeal.coeToSubmodule_nsmul.{u_1, u_2} R inst S P inst_1 inst_2 x x_1)
+>     (@FractionalIdeal.coeToSubmodule_pow.{u_1, u_2} R inst S P inst_1 inst_2)
+>     (@FractionalIdeal.coeToSubmodule_natCast.{u_1, u_2} R inst S P inst_1 inst_2)
+2504,2506c2504,2505
+<       (@Subtype.mk.{1} Rat
+<         (fun (q : Rat) => @LE.le.{0} Rat Rat.instLE (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))) q)
+<         (Rat.ofScientific m b d) (Rat.ofScientific_nonneg m b d))
+---
+>       (@Nonneg.mk.{0} Rat (@Zero.ofOfNat0.{0} Rat (@Rat.instOfNat (nat_lit 0))) Rat.instLE (Rat.ofScientific m b d)
+>         (Rat.ofScientific_nonneg m b d))
+2541,2542c2540,2541
+<       (@NonUnitalNonAssocRing.left_distrib.{u_1} α (@NonAssocRing.toNonUnitalNonAssocRing.{u_1} α self))
+<       (@NonUnitalNonAssocRing.right_distrib.{u_1} α (@NonAssocRing.toNonUnitalNonAssocRing.{u_1} α self))
+---
+>       (@NonUnitalNonAssocRing.toLeftDistribClass.{u_1} α (@NonAssocRing.toNonUnitalNonAssocRing.{u_1} α self))
+>       (@NonUnitalNonAssocRing.toRightDistribClass.{u_1} α (@NonAssocRing.toNonUnitalNonAssocRing.{u_1} α self))
+3719,3720c3718,3719
+<       (@Monoid.toMul.{u} α (@Semiring.toMonoid.{u} α self)) (@Semiring.left_distrib.{u} α self)
+<       (@Semiring.right_distrib.{u} α self) (@Semiring.zero_mul.{u} α self) (@Semiring.mul_zero.{u} α self))
+---
+>       (@Monoid.toMul.{u} α (@Semiring.toMonoid.{u} α self)) (@Semiring.toLeftDistribClass.{u} α self)
+>       (@Semiring.toRightDistribClass.{u} α self) (@Semiring.zero_mul.{u} α self) (@Semiring.mul_zero.{u} α self))

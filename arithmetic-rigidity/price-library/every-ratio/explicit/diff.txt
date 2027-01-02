@@ -1,0 +1,24 @@
+25c25
+<               (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ArithmeticRigidity.FewDistances._proof_1))
+---
+>               (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ArithmeticRigidity.ω._proof_1))
+32c32
+<         (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ArithmeticRigidity.FewDistances._proof_1))
+---
+>         (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ArithmeticRigidity.Lof._proof_1))
+4275c4275
+<                                   ArithmeticRigidity.PriceP2._proof_2))
+---
+>                                   ArithmeticRigidity.PriceP1._proof_1))
+4299c4299
+<                                         ArithmeticRigidity.PriceP2._proof_2))
+---
+>                                         ArithmeticRigidity.PriceP1._proof_1))
+4362c4362
+<                             ArithmeticRigidity.PriceP2._proof_2))
+---
+>                             ArithmeticRigidity.PriceB._proof_1))
+4383c4383
+<                                   ArithmeticRigidity.PriceP2._proof_2))
+---
+>                                   ArithmeticRigidity.PriceB._proof_1))

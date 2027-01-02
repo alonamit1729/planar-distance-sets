@@ -1,0 +1,2042 @@
+def PlanarDistinctDistances.distSet : (P : Finset.{0} Complex) → Finset.{0} Real :=
+fun (P : Finset.{0} Complex) =>
+  @Finset.image.{0, 0} (Prod.{0, 0} Complex Complex) Real Real.decidableEq
+    (fun (pq : Prod.{0, 0} Complex Complex) =>
+      @Dist.dist.{0} Complex
+        (@PseudoMetricSpace.toDist.{0} Complex
+          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+        (@Prod.fst.{0, 0} Complex Complex pq) (@Prod.snd.{0, 0} Complex Complex pq))
+    (@Finset.filter.{0} (Prod.{0, 0} Complex Complex)
+      (fun (pq : Prod.{0, 0} Complex Complex) =>
+        @Ne.{1} Complex (@Prod.fst.{0, 0} Complex Complex pq) (@Prod.snd.{0, 0} Complex Complex pq))
+      (fun (a : Prod.{0, 0} Complex Complex) =>
+        @instDecidableNot (@Eq.{1} Complex (@Prod.fst.{0, 0} Complex Complex a) (@Prod.snd.{0, 0} Complex Complex a))
+          (Complex.instDecidableEq (@Prod.fst.{0, 0} Complex Complex a) (@Prod.snd.{0, 0} Complex Complex a)))
+      (@SProd.sprod.{0, 0, 0} (Finset.{0} Complex) (Finset.{0} Complex) (Finset.{0} (Prod.{0, 0} Complex Complex))
+        (@Finset.instSProd.{0, 0} Complex Complex) P P))
+def PlanarDistinctDistances.D : (P : Finset.{0} Complex) → Nat :=
+fun (P : Finset.{0} Complex) => @Finset.card.{0} Real (PlanarDistinctDistances.distSet P)
+def PlanarDistinctDistances.DistBound : (C : Real) → (P : Finset.{0} Complex) → Prop :=
+fun (C : Real) (P : Finset.{0} Complex) =>
+  @LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast (PlanarDistinctDistances.D P))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+        (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{0} Complex P)))
+      (Real.sqrt
+        (Real.log
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@OfNat.ofNat.{0} Real (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast PlanarDistinctDistances.DistBound._proof_1))
+            (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{0} Complex P))))))
+def PlanarDistinctDistances.ConjStable : (K :
+    @IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+        Complex.instCharZero)) →
+  Prop :=
+fun
+    (K :
+      @IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+          Complex.instCharZero)) =>
+  ∀ (z : Complex),
+    @Membership.mem.{0, 0} Complex
+        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero))
+        (@SetLike.instMembership.{0, 0}
+          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero))
+          Complex
+          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)))
+        K z →
+      @Membership.mem.{0, 0} Complex
+        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero))
+        (@SetLike.instMembership.{0, 0}
+          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero))
+          Complex
+          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)))
+        K
+        (@DFunLike.coe.{1, 1, 1}
+          (@RingHom.{0, 0} Complex Complex
+            (@Semiring.toNonAssocSemiring.{0} Complex (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))
+            (@Semiring.toNonAssocSemiring.{0} Complex (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)))
+          Complex (fun (x : Complex) => Complex)
+          (@RingHom.instFunLike.{0, 0} Complex Complex
+            (@Semiring.toNonAssocSemiring.{0} Complex (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))
+            (@Semiring.toNonAssocSemiring.{0} Complex (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)))
+          (@starRingEnd.{0} Complex Complex.instCommSemiring Complex.instStarRing) z)
+def PlanarDistinctDistances.simil : (γ β z : Complex) → Complex :=
+fun (γ β z : Complex) =>
+  @HAdd.hAdd.{0, 0, 0} Complex Complex Complex (@instHAdd.{0} Complex Complex.instAdd)
+    (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul) γ z) β
+def PlanarDistinctDistances.PriceBoxIn : (V : Finset.{0} Complex) →
+  (T : Real) →
+    (K :
+        @IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)) →
+      (γ β : Complex) → Prop :=
+fun (V : ⋯) (T : ⋯) (K : ⋯) (γ β : ⋯) =>
+  @Exists.{0}
+    (@FiniteDimensional.{0, 0} Rat
+      (@Subtype.{1} Complex fun (x : Complex) =>
+        @Membership.mem.{0, 0} Complex
+          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero))
+          (@SetLike.instMembership.{0, 0}
+            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero))
+            Complex
+            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)))
+          K x)
+      Rat.instDivisionRing
+      (@Ring.toAddCommGroup.{0}
+        (@Subtype.{1} Complex fun (x : Complex) =>
+          @Membership.mem.{0, 0} Complex
+            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero))
+            (@SetLike.instMembership.{0, 0}
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              Complex
+              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)))
+            K x)
+        (@DivisionRing.toRing.{0}
+          (@Subtype.{1} Complex fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex
+              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero))
+              (@SetLike.instMembership.{0, 0}
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                Complex
+                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)))
+              K x)
+          (@Field.toDivisionRing.{0}
+            (@Subtype.{1} Complex fun (x : Complex) =>
+              @Membership.mem.{0, 0} Complex
+                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+                (@SetLike.instMembership.{0, 0}
+                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero))
+                  Complex
+                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)))
+                K x)
+            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              K))))
+      (@IntermediateField.module'.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+          Complex.instCharZero)
+        K Rat (@Ring.toSemiring.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing))
+        (@instSMulOfMul.{0} Rat Rat.instMul)
+        (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+          (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))
+            (@normedAlgebraRat.{0} Complex (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)
+              Complex.instCharZero (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+        PlanarDistinctDistances.PriceBoxIn._proof_1))
+    fun (hK : ⋯) =>
+    And (@Ne.{1} Complex γ (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero)))
+      (And (PlanarDistinctDistances.ConjStable K)
+        (And
+          (@LE.le.{0} Real Real.instLE
+            (Real.log
+              (@abs.{0} Real Real.lattice Real.instAddGroup
+                (@Int.cast.{0} Real Real.instIntCast
+                  (@NumberField.discr.{0}
+                    (@Subtype.{1} Complex fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        (@SetLike.instMembership.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                        K x)
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      K)
+                    (PlanarDistinctDistances.PriceBoxIn._proof_2 K hK)))))
+            T)
+          (@Exists.{1}
+            (@FractionalIdeal.{0, 0}
+              (@NumberField.RingOfIntegers.{0}
+                (@Subtype.{1} Complex fun (x : Complex) =>
+                  @Membership.mem.{0, 0} Complex
+                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero))
+                    (@SetLike.instMembership.{0, 0}
+                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero))
+                      Complex
+                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)))
+                    K x)
+                (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  K))
+              (@NumberField.instCommRingRingOfIntegers.{0}
+                (@Subtype.{1} Complex fun (x : Complex) =>
+                  @Membership.mem.{0, 0} Complex
+                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero))
+                    (@SetLike.instMembership.{0, 0}
+                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero))
+                      Complex
+                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)))
+                    K x)
+                (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  K))
+              (@nonZeroDivisors.{0}
+                (@NumberField.RingOfIntegers.{0}
+                  (@Subtype.{1} Complex fun (x : Complex) =>
+                    @Membership.mem.{0, 0} Complex
+                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero))
+                      (@SetLike.instMembership.{0, 0}
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        Complex
+                        (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)))
+                      K x)
+                  (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    K))
+                (@Semiring.toMonoidWithZero.{0}
+                  (@NumberField.RingOfIntegers.{0}
+                    (@Subtype.{1} Complex fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        (@SetLike.instMembership.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                        K x)
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      K))
+                  (@CommSemiring.toSemiring.{0}
+                    (@NumberField.RingOfIntegers.{0}
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        K))
+                    (@CommRing.toCommSemiring.{0}
+                      (@NumberField.RingOfIntegers.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@NumberField.instCommRingRingOfIntegers.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))))))
+              (@Subtype.{1} Complex fun (x : Complex) =>
+                @Membership.mem.{0, 0} Complex
+                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero))
+                  (@SetLike.instMembership.{0, 0}
+                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero))
+                    Complex
+                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)))
+                  K x)
+              (@Field.toCommRing.{0}
+                (@Subtype.{1} Complex fun (x : Complex) =>
+                  @Membership.mem.{0, 0} Complex
+                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero))
+                    (@SetLike.instMembership.{0, 0}
+                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero))
+                      Complex
+                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)))
+                    K x)
+                (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  K))
+              (@NumberField.RingOfIntegers.instAlgebra_1.{0}
+                (@Subtype.{1} Complex fun (x : Complex) =>
+                  @Membership.mem.{0, 0} Complex
+                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero))
+                    (@SetLike.instMembership.{0, 0}
+                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero))
+                      Complex
+                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)))
+                    K x)
+                (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  K)))
+            fun (𝔞 : ⋯) =>
+            And
+              (@Ne.{1}
+                (@FractionalIdeal.{0, 0}
+                  (@NumberField.RingOfIntegers.{0}
+                    (@Subtype.{1} Complex fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        (@SetLike.instMembership.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                        K x)
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      K))
+                  (@NumberField.instCommRingRingOfIntegers.{0}
+                    (@Subtype.{1} Complex fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        (@SetLike.instMembership.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                        K x)
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      K))
+                  (@nonZeroDivisors.{0}
+                    (@NumberField.RingOfIntegers.{0}
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        K))
+                    (@Semiring.toMonoidWithZero.{0}
+                      (@NumberField.RingOfIntegers.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@CommSemiring.toSemiring.{0}
+                        (@NumberField.RingOfIntegers.{0}
+                          (@Subtype.{1} Complex fun (x : Complex) =>
+                            @Membership.mem.{0, 0} Complex
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              (@SetLike.instMembership.{0, 0}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                Complex
+                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                              K x)
+                          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            K))
+                        (@CommRing.toCommSemiring.{0}
+                          (@NumberField.RingOfIntegers.{0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                              K))
+                          (@NumberField.instCommRingRingOfIntegers.{0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                              K))))))
+                  (@Subtype.{1} Complex fun (x : Complex) =>
+                    @Membership.mem.{0, 0} Complex
+                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero))
+                      (@SetLike.instMembership.{0, 0}
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        Complex
+                        (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)))
+                      K x)
+                  (@Field.toCommRing.{0}
+                    (@Subtype.{1} Complex fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        (@SetLike.instMembership.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                        K x)
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      K))
+                  (@NumberField.RingOfIntegers.instAlgebra_1.{0}
+                    (@Subtype.{1} Complex fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        (@SetLike.instMembership.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                        K x)
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      K)))
+                𝔞
+                (@OfNat.ofNat.{0}
+                  (@FractionalIdeal.{0, 0}
+                    (@NumberField.RingOfIntegers.{0}
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        K))
+                    (@NumberField.instCommRingRingOfIntegers.{0}
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        K))
+                    (@nonZeroDivisors.{0}
+                      (@NumberField.RingOfIntegers.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@Semiring.toMonoidWithZero.{0}
+                        (@NumberField.RingOfIntegers.{0}
+                          (@Subtype.{1} Complex fun (x : Complex) =>
+                            @Membership.mem.{0, 0} Complex
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              (@SetLike.instMembership.{0, 0}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                Complex
+                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                              K x)
+                          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            K))
+                        (@CommSemiring.toSemiring.{0}
+                          (@NumberField.RingOfIntegers.{0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                              K))
+                          (@CommRing.toCommSemiring.{0}
+                            (@NumberField.RingOfIntegers.{0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                K))
+                            (@NumberField.instCommRingRingOfIntegers.{0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                K))))))
+                    (@Subtype.{1} Complex fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        (@SetLike.instMembership.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                        K x)
+                    (@Field.toCommRing.{0}
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        K))
+                    (@NumberField.RingOfIntegers.instAlgebra_1.{0}
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        K)))
+                  (nat_lit 0)
+                  (@Zero.toOfNat0.{0}
+                    (@FractionalIdeal.{0, 0}
+                      (@NumberField.RingOfIntegers.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@NumberField.instCommRingRingOfIntegers.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@nonZeroDivisors.{0}
+                        (@NumberField.RingOfIntegers.{0}
+                          (@Subtype.{1} Complex fun (x : Complex) =>
+                            @Membership.mem.{0, 0} Complex
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              (@SetLike.instMembership.{0, 0}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                Complex
+                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                              K x)
+                          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            K))
+                        (@Semiring.toMonoidWithZero.{0}
+                          (@NumberField.RingOfIntegers.{0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                              K))
+                          (@CommSemiring.toSemiring.{0}
+                            (@NumberField.RingOfIntegers.{0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                K))
+                            (@CommRing.toCommSemiring.{0}
+                              (@NumberField.RingOfIntegers.{0}
+                                (@Subtype.{1} Complex fun (x : Complex) =>
+                                  @Membership.mem.{0, 0} Complex
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    (@SetLike.instMembership.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      Complex
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                    K x)
+                                (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                  K))
+                              (@NumberField.instCommRingRingOfIntegers.{0}
+                                (@Subtype.{1} Complex fun (x : Complex) =>
+                                  @Membership.mem.{0, 0} Complex
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    (@SetLike.instMembership.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      Complex
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                    K x)
+                                (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                  K))))))
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@Field.toCommRing.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@NumberField.RingOfIntegers.instAlgebra_1.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K)))
+                    (@FractionalIdeal.instZero.{0, 0}
+                      (@NumberField.RingOfIntegers.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@NumberField.instCommRingRingOfIntegers.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@nonZeroDivisors.{0}
+                        (@NumberField.RingOfIntegers.{0}
+                          (@Subtype.{1} Complex fun (x : Complex) =>
+                            @Membership.mem.{0, 0} Complex
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              (@SetLike.instMembership.{0, 0}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                Complex
+                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                              K x)
+                          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            K))
+                        (@Semiring.toMonoidWithZero.{0}
+                          (@NumberField.RingOfIntegers.{0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                              K))
+                          (@CommSemiring.toSemiring.{0}
+                            (@NumberField.RingOfIntegers.{0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                K))
+                            (@CommRing.toCommSemiring.{0}
+                              (@NumberField.RingOfIntegers.{0}
+                                (@Subtype.{1} Complex fun (x : Complex) =>
+                                  @Membership.mem.{0, 0} Complex
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    (@SetLike.instMembership.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      Complex
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                    K x)
+                                (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                  K))
+                              (@NumberField.instCommRingRingOfIntegers.{0}
+                                (@Subtype.{1} Complex fun (x : Complex) =>
+                                  @Membership.mem.{0, 0} Complex
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    (@SetLike.instMembership.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      Complex
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                    K x)
+                                (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                  K))))))
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@Field.toCommRing.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))
+                      (@NumberField.RingOfIntegers.instAlgebra_1.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          K))))))
+              (@Exists.{1}
+                (@RingHom.{0, 0}
+                    (@Subtype.{1} Complex fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        (@SetLike.instMembership.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                        K x)
+                    Complex
+                    (@Semiring.toNonAssocSemiring.{0}
+                      (@Subtype.{1} Complex fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          (@SetLike.instMembership.{0, 0}
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            Complex
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                          K x)
+                      (@CommSemiring.toSemiring.{0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        (@SubsemiringClass.toCommSemiring.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          K Complex Complex.instCommSemiring
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          PlanarDistinctDistances.PriceBoxIn._proof_3)))
+                    (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring) →
+                  Real)
+                fun (R : ⋯) =>
+                And
+                  (∀
+                    (σ :
+                      @RingHom.{0, 0}
+                        (@Subtype.{1} Complex fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@SetLike.instMembership.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              Complex
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                            K x)
+                        Complex
+                        (@Semiring.toNonAssocSemiring.{0}
+                          (@Subtype.{1} Complex fun (x : Complex) =>
+                            @Membership.mem.{0, 0} Complex
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              (@SetLike.instMembership.{0, 0}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                Complex
+                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                              K x)
+                          (@CommSemiring.toSemiring.{0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            (@SubsemiringClass.toCommSemiring.{0, 0}
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              K Complex Complex.instCommSemiring
+                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              PlanarDistinctDistances.PriceBoxIn._proof_3)))
+                        (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)),
+                    @LT.lt.{0} Real Real.instLT
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (R σ))
+                  (And
+                    (∀
+                      (σ :
+                        @RingHom.{0, 0}
+                          (@Subtype.{1} Complex fun (x : Complex) =>
+                            @Membership.mem.{0, 0} Complex
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              (@SetLike.instMembership.{0, 0}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                Complex
+                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                              K x)
+                          Complex
+                          (@Semiring.toNonAssocSemiring.{0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            (@CommSemiring.toSemiring.{0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              (@SubsemiringClass.toCommSemiring.{0, 0}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                K Complex Complex.instCommSemiring
+                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                PlanarDistinctDistances.PriceBoxIn._proof_3)))
+                          (@Semiring.toNonAssocSemiring.{0} Complex
+                            (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))),
+                      @Eq.{1} Real
+                        (R
+                          (@RingHom.comp.{0, 0, 0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            Complex Complex
+                            (@Semiring.toNonAssocSemiring.{0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              (@CommSemiring.toSemiring.{0}
+                                (@Subtype.{1} Complex fun (x : Complex) =>
+                                  @Membership.mem.{0, 0} Complex
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    (@SetLike.instMembership.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      Complex
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                    K x)
+                                (@SubsemiringClass.toCommSemiring.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  K Complex Complex.instCommSemiring
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  PlanarDistinctDistances.PriceBoxIn._proof_3)))
+                            (@Semiring.toNonAssocSemiring.{0} Complex
+                              (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))
+                            (@Semiring.toNonAssocSemiring.{0} Complex
+                              (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))
+                            (@starRingEnd.{0} Complex Complex.instCommSemiring Complex.instStarRing) σ))
+                        (R σ))
+                    (And
+                      (@LE.le.{0} Real Real.instLE
+                        (@Finset.prod.{0, 0}
+                          (@RingHom.{0, 0}
+                            (@Subtype.{1} Complex fun (x : Complex) =>
+                              @Membership.mem.{0, 0} Complex
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                (@SetLike.instMembership.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  Complex
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                K x)
+                            Complex
+                            (@Semiring.toNonAssocSemiring.{0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              (@CommSemiring.toSemiring.{0}
+                                (@Subtype.{1} Complex fun (x : Complex) =>
+                                  @Membership.mem.{0, 0} Complex
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    (@SetLike.instMembership.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      Complex
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                    K x)
+                                (@SubsemiringClass.toCommSemiring.{0, 0}
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  K Complex Complex.instCommSemiring
+                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  PlanarDistinctDistances.PriceBoxIn._proof_3)))
+                            (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                          Real Real.instCommMonoid
+                          (@Finset.univ.{0}
+                            (@RingHom.{0, 0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              Complex
+                              (@Semiring.toNonAssocSemiring.{0}
+                                (@Subtype.{1} Complex fun (x : Complex) =>
+                                  @Membership.mem.{0, 0} Complex
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    (@SetLike.instMembership.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      Complex
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                    K x)
+                                (@CommSemiring.toSemiring.{0}
+                                  (@Subtype.{1} Complex fun (x : Complex) =>
+                                    @Membership.mem.{0, 0} Complex
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      (@SetLike.instMembership.{0, 0}
+                                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                        Complex
+                                        (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                          Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                            Complex.instCharZero)))
+                                      K x)
+                                  (@SubsemiringClass.toCommSemiring.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    K Complex Complex.instCommSemiring
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    PlanarDistinctDistances.PriceBoxIn._proof_3)))
+                              (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+                            (@NumberField.Embeddings.instFintypeRingHom.{0, 0}
+                              (@Subtype.{1} Complex fun (x : Complex) =>
+                                @Membership.mem.{0, 0} Complex
+                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                      (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                  (@SetLike.instMembership.{0, 0}
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    Complex
+                                    (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                  K x)
+                              (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                K)
+                              Complex Complex.instField Complex.instCharZero
+                              (PlanarDistinctDistances.PriceBoxIn._proof_2 K hK)))
+                          fun
+                            (σ :
+                              @RingHom.{0, 0}
+                                (@Subtype.{1} Complex fun (x : Complex) =>
+                                  @Membership.mem.{0, 0} Complex
+                                    (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                    (@SetLike.instMembership.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      Complex
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                                    K x)
+                                Complex
+                                (@Semiring.toNonAssocSemiring.{0}
+                                  (@Subtype.{1} Complex fun (x : Complex) =>
+                                    @Membership.mem.{0, 0} Complex
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      (@SetLike.instMembership.{0, 0}
+                                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                        Complex
+                                        (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                          Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                            Complex.instCharZero)))
+                                      K x)
+                                  (@CommSemiring.toSemiring.{0}
+                                    (@Subtype.{1} Complex fun (x : Complex) =>
+                                      @Membership.mem.{0, 0} Complex
+                                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                        (@SetLike.instMembership.{0, 0}
+                                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero))
+                                          Complex
+                                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                            Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero)))
+                                        K x)
+                                    (@SubsemiringClass.toCommSemiring.{0, 0}
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      K Complex Complex.instCommSemiring
+                                      (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      PlanarDistinctDistances.PriceBoxIn._proof_3)))
+                                (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) =>
+                          R σ)
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                            (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{0} Complex V)) (Real.exp T))
+                          (@Rat.cast.{0} Real Real.instRatCast
+                            (@DFunLike.coe.{1, 1, 1}
+                              (@MonoidWithZeroHom.{0, 0}
+                                (@FractionalIdeal.{0, 0}
+                                  (@NumberField.RingOfIntegers.{0}
+                                    (@Subtype.{1} Complex fun (x : Complex) =>
+                                      @Membership.mem.{0, 0} Complex
+                                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                        (@SetLike.instMembership.{0, 0}
+                                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero))
+                                          Complex
+                                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                            Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero)))
+                                        K x)
+                                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                      K))
+                                  (@NumberField.instCommRingRingOfIntegers.{0}
+                                    (@Subtype.{1} Complex fun (x : Complex) =>
+                                      @Membership.mem.{0, 0} Complex
+                                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                        (@SetLike.instMembership.{0, 0}
+                                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero))
+                                          Complex
+                                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                            Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero)))
+                                        K x)
+                                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                      K))
+                                  (@nonZeroDivisors.{0}
+                                    (@NumberField.RingOfIntegers.{0}
+                                      (@Subtype.{1} Complex fun (x : Complex) =>
+                                        @Membership.mem.{0, 0} Complex
+                                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero))
+                                          (@SetLike.instMembership.{0, 0}
+                                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                Complex.instCharZero))
+                                            Complex
+                                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                              Complex.instField
+                                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                Complex.instCharZero)))
+                                          K x)
+                                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                        K))
+                                    (@Semiring.toMonoidWithZero.{0}
+                                      (@NumberField.RingOfIntegers.{0}
+                                        (@Subtype.{1} Complex fun (x : Complex) =>
+                                          @Membership.mem.{0, 0} Complex
+                                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                Complex.instCharZero))
+                                            (@SetLike.instMembership.{0, 0}
+                                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                                  (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                  Complex.instCharZero))
+                                              Complex
+                                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                                Complex.instField
+                                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                                  (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                  Complex.instCharZero)))
+                                            K x)
+                                        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                          K))
+                                      (@CommSemiring.toSemiring.{0}
+                                        (@NumberField.RingOfIntegers.{0}
+                                          (@Subtype.{1} Complex fun (x : Complex) =>
+                                            @Membership.mem.{0, 0} Complex
+                                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                                  (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                  Complex.instCharZero))
+                                              (@SetLike.instMembership.{0, 0}
+                                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                                    (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                    Complex.instCharZero))
+                                                Complex
+                                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                                  Complex.instField
+                                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                                    (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                    Complex.instCharZero)))
+                                              K x)
+                                          (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero)
+                                            K))
+                                        (@CommRing.toCommSemiring.{0}
+                                          (@NumberField.RingOfIntegers.{0}
+                                            (@Subtype.{1} Complex fun (x : Complex) =>
+                                              @Membership.mem.{0, 0} Complex
+                                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                                    (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                    Complex.instCharZero))
+                                                (@SetLike.instMembership.{0, 0}
+                                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                                      (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                      Complex.instCharZero))
+                                                  Complex
+                                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                                    Complex.instField
+                                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                                      (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                      Complex.instCharZero)))
+                                                K x)
+                                            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField
+                                              Complex.instField
+                                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                Complex.instCharZero)
+                                              K))
+                                          (@NumberField.instCommRingRingOfIntegers.{0}
+                                            (@Subtype.{1} Complex fun (x : Complex) =>
+                                              @Membership.mem.{0, 0} Complex
+                                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                                    (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                    Complex.instCharZero))
+                                                (@SetLike.instMembership.{0, 0}
+                                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                                      (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                      Complex.instCharZero))
+                                                  Complex
+                                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                                    Complex.instField
+                                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                                      (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                      Complex.instCharZero)))
+                                                K x)
+                                            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField
+                                              Complex.instField
+                                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                Complex.instCharZero)
+                                              K))))))
+                                  (@Subtype.{1} Complex fun (x : Complex) =>
+                                    @Membership.mem.{0, 0} Complex
+                                      (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                      (@SetLike.instMembership.{0, 0}
+                                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                        Complex
+                                        (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                          Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                            Complex.instCharZero)))
+                                      K x)
+                                  (@Field.toCommRing.{0}
+                                    (@Subtype.{1} Complex fun (x : Complex) =>
+                                      @Membership.mem.{0, 0} Complex
+                                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                        (@SetLike.instMembership.{0, 0}
+                                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero))
+                                          Complex
+                                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                            Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero)))
+                                        K x)
+                                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                      K))
+                                  (@NumberField.RingOfIntegers.instAlgebra_1.{0}
+                                    (@Subtype.{1} Complex fun (x : Complex) =>
+                                      @Membership.mem.{0, 0} Complex
+                                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                          (@DivisionRing.toRatAlgebra.{0} Complex
+                                            (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                        (@SetLike.instMembership.{0, 0}
+                                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero))
+                                          Complex
+                                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                            Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero)))
+                                        K x)
+                                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                      K)))
+                                Rat
+                                (@instMulZeroOneClassOfSemiring.{0}
+                                  (@FractionalIdeal.{0, 0}
+                                    (@NumberField.RingOfIntegers.{0}
+                                      (@Subtype.{1} Complex fun (x : Complex) =>
+                                        @Membership.mem.{0, 0} Complex
+                                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                            (@DivisionRing.toRatAlgebra.{0} Complex
+                                              (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                              Complex.instCharZero))
+                                          (@SetLike.instMembership.{0, 0}
+                                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                Complex.instCharZero))
+                                            Complex
+                                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                              Complex.instField
+                                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                Complex.instCharZero)))
+                                          K x)
+                                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                        (@DivisionRing.toRatAlgebra.{0} Complex
+                                          (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                                        K))
+                                    (@NumberField.instCommRingRingOfIntegers.{0} (@Subtype.{1} ⋯ ⋯) ⋯) ⋯ ⋯ ⋯ ⋯)
+                                  ⋯)
+                                ⋯)
+                              ⋯ ⋯ ⋯ ⋯ ⋯))))
+                      ⋯))))))
+def PlanarDistinctDistances.Prop45 : (C : Real) → Prop :=
+fun (C : Real) =>
+  @Exists.{1} Real fun (δ₀ : Real) =>
+    @Exists.{1} Real fun (C₀ : Real) =>
+      @Exists.{1} Real fun (T₃ : Real) =>
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) δ₀)
+          (And
+            (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) C₀)
+            (∀ (P : Finset.{0} Complex) (T : Real)
+              (K :
+                @IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero))
+              (γ β : Complex),
+              PlanarDistinctDistances.DistBound C P →
+                PlanarDistinctDistances.PriceBoxIn P T K γ β →
+                  @LE.le.{0} Real Real.instLE
+                      (@Nat.cast.{0} Real Real.instNatCast
+                        (@Module.finrank.{0, 0} Rat
+                          (@Subtype.{1} Complex fun (x : Complex) =>
+                            @Membership.mem.{0, 0} Complex
+                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                  (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                              (@SetLike.instMembership.{0, 0}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                Complex
+                                (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)))
+                              K x)
+                          Rat.semiring
+                          (@AddSubmonoidClass.toAddCommMonoid.{0, 0} Complex Complex.instAddCommMonoid
+                            (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                            PlanarDistinctDistances.Prop39._proof_3 K)
+                          (@IntermediateField.module'.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            K Rat Rat.semiring (@instSMulOfMul.{0} Rat Rat.instMul)
+                            (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                              (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))
+                                (@normedAlgebraRat.{0} Complex
+                                  (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)
+                                  Complex.instCharZero (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+                            PlanarDistinctDistances.Prop39._proof_4)))
+                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                        (Real.log T) (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) →
+                    @LE.le.{0} Real Real.instLE T₃ T →
+                      @LE.le.{0} Real Real.instLE T
+                          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                            (Real.log
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                (@OfNat.ofNat.{0} Real (nat_lit 2)
+                                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                                    PlanarDistinctDistances.Prop39._proof_2))
+                                (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{0} Complex P))))
+                            δ₀) →
+                        @Exists.{1} (Finset.{0} Complex) fun (P' : Finset.{0} Complex) =>
+                          And
+                            (@LE.le.{0} (Finset.{0} Complex)
+                              (@Preorder.toLE.{0} (Finset.{0} Complex)
+                                (@PartialOrder.toPreorder.{0} (Finset.{0} Complex)
+                                  (@Finset.instPartialOrder.{0} Complex)))
+                              P' P)
+                            (And
+                              (@LE.le.{0} Real Real.instLE
+                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                  (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{0} Complex P))
+                                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) C₀
+                                      (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                        (@instHPow.{0, 0} Real Nat
+                                          (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                        (Real.log T) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))))
+                                (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{0} Complex P')))
+                              (@Exists.{1}
+                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                    (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                                fun
+                                  (K' :
+                                    @IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                      (@DivisionRing.toRatAlgebra.{0} Complex
+                                        (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)) =>
+                                @Exists.{1} Complex fun (γ' : Complex) =>
+                                  @Exists.{1} Complex fun (β' : Complex) =>
+                                    And (PlanarDistinctDistances.PriceBoxIn P' (Real.sqrt T) K' γ' β')
+                                      (@LE.le.{0} Real Real.instLE
+                                        (@Nat.cast.{0} Real Real.instNatCast
+                                          (@Module.finrank.{0, 0} Rat
+                                            (@Subtype.{1} Complex fun (x : Complex) =>
+                                              @Membership.mem.{0, 0} Complex
+                                                (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                  (@DivisionRing.toRatAlgebra.{0} Complex
+                                                    (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                    Complex.instCharZero))
+                                                (@SetLike.instMembership.{0, 0}
+                                                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                                      (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                      Complex.instCharZero))
+                                                  Complex
+                                                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                                    Complex.instField
+                                                    (@DivisionRing.toRatAlgebra.{0} Complex
+                                                      (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                      Complex.instCharZero)))
+                                                K' x)
+                                            Rat.semiring
+                                            (@AddSubmonoidClass.toAddCommMonoid.{0, 0} Complex Complex.instAddCommMonoid
+                                              (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                                  (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                  Complex.instCharZero))
+                                              (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField
+                                                Complex.instField
+                                                (@DivisionRing.toRatAlgebra.{0} Complex
+                                                  (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                  Complex.instCharZero))
+                                              PlanarDistinctDistances.Prop39._proof_3 K')
+                                            (@IntermediateField.module'.{0, 0, 0} Rat Complex Rat.instField
+                                              Complex.instField
+                                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                                Complex.instCharZero)
+                                              K' Rat Rat.semiring (@instSMulOfMul.{0} Rat Rat.instMul)
+                                              (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+                                                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                                                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                                                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                                        (@NormedField.toNormedCommRing.{0} Complex
+                                                          Complex.instNormedField)))))
+                                                (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                                                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                                      (@NormedField.toNormedCommRing.{0} Complex
+                                                        Complex.instNormedField)))
+                                                  (@normedAlgebraRat.{0} Complex
+                                                    (@NormedField.toNormedDivisionRing.{0} Complex
+                                                      Complex.instNormedField)
+                                                    Complex.instCharZero
+                                                    (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+                                              PlanarDistinctDistances.Prop39._proof_4)))
+                                        (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                          (@instHPow.{0, 0} Real Nat
+                                            (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                          (Real.log (Real.sqrt T))
+                                          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))))

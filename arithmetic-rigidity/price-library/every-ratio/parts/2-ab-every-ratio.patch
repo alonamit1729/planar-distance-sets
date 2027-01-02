@@ -1,0 +1,1197 @@
+diff --git a/Erdos89/BudgetScale.lean b/Erdos89/BudgetScale.lean
+index 5ec44fd..675bde8 100644
+--- a/Erdos89/BudgetScale.lean
++++ b/Erdos89/BudgetScale.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.LargeScale
+ 
+ @[expose] public section
+@@ -45,7 +47,7 @@ theorem Large.light (h : Large N q C) :
+   rw [max_def]
+   split <;> linarith [h.size]
+ 
+-theorem Large.list_loss (h : Large N q C) (hd : Cap d (Real.log N - 50*q)) :
++theorem Large.list_loss (h : Large N q C) (hd : Cap d (Real.log N - 49*q)) :
+     Cap (listLoss N d C q) (2*Real.log N - 18*q) := by
+   have h₁ := h.num
+   have h₂ := h.light
+@@ -62,7 +64,7 @@ theorem Large.poly (h : Large N q C) : 10^7*q ≤ exp q := by
+ theorem Large.big (h : Large N q C) : 10^7*q < Real.log N :=
+   h.poly.trans_lt ((exp_le_exp.mpr (by linarith [h.ge] : q ≤ 8*q)).trans_lt h.scale)
+ 
+-theorem Large.discard (h : Large N q C) (hd : Cap d (Real.log N - 50*q)) :
++theorem Large.discard (h : Large N q C) (hd : Cap d (Real.log N - 49*q)) :
+     Cap (discarded N d C q) (2*Real.log N - 16*q) := by
+   have h₁ := h.num
+   have h₂ := h.const
+@@ -74,7 +76,7 @@ theorem Large.discard (h : Large N q C) (hd : Cap d (Real.log N - 50*q)) :
+   simp only [max_def]
+   split_ifs <;> linarith [h.size,h.big]
+ 
+-theorem Large.discard_small (h : Large N q C) (hd : Cap d (Real.log N - 50*q)) :
++theorem Large.discard_small (h : Large N q C) (hd : Cap d (Real.log N - 49*q)) :
+     100*discarded N d C q ≤ (N:ℝ)^2 := by
+   have hh := h.discard hd
+   rw [h.card,← Real.exp_nat_mul]
+diff --git a/Erdos89/ChosenSide.lean b/Erdos89/ChosenSide.lean
+index a4ff978..f5d1bbb 100644
+--- a/Erdos89/ChosenSide.lean
++++ b/Erdos89/ChosenSide.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.PassingDensity
+ 
+ @[expose] public section
+@@ -69,12 +71,12 @@ theorem reference_number (sh : Scene P F b X)
+     (hm : (D.card:ℝ)^2 ≤ distinctDistances P * (exp (0.10*X) * (P.card:ℝ)^3)) :
+     (D.card:ℝ) ≤ exp ((-0.245*b)*X) * (P.card:ℝ)^2 := by
+   have hp : 1 ≤ P.card := by linarith [sh.card]
+-  have hh := (ratio_le_iff hp 1).mp sh.few
+-  rw [one_mul,sh.sqrt_size,div_eq_mul_inv,← exp_neg] at hh
++  have hh := (ratio_le_iff hp _).mp sh.few
++  rw [sh.sqrt_size,mul_div_assoc,div_eq_mul_inv,← exp_neg] at hh
+   apply (pow_le_pow_iff_left₀ (Nat.cast_nonneg _) (by positivity) (by decide : 2 ≠ 0)).mp
+   refine le_trans hm ((mul_le_mul_of_nonneg_right hh (by positivity)).trans ?_)
+-  rw [show (P.card:ℝ)*exp (-(b/2*X))*(exp (0.10*X)*(P.card:ℝ)^3) =
+-    exp (-(b/2*X))*exp (0.10*X)* (P.card:ℝ)^4 by ring,← exp_add,
++  rw [show exp (0.01*X)*((P.card:ℝ)*exp (-(b/2*X)))*(exp (0.10*X)*(P.card:ℝ)^3) =
++    exp (0.01*X+(-(b/2*X))+0.10*X)* (P.card:ℝ)^4 by rw [exp_add,exp_add]; ring,
+     mul_pow,sq (exp _),← exp_add,← pow_mul]
+   exact mul_le_mul_of_nonneg_right (exp_le_exp.mpr
+     (by nlinarith only [mul_le_mul_of_nonneg_right sh.large.le sh.xp,sh.xp])) (by positivity)
+diff --git a/Erdos89/CommonSet.lean b/Erdos89/CommonSet.lean
+index de13fbd..a329046 100644
+--- a/Erdos89/CommonSet.lean
++++ b/Erdos89/CommonSet.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.Band
+ 
+ @[expose] public section
+@@ -84,7 +86,7 @@ theorem Large.common (h : Large P.card q C) {a : ι → Coordinate P}
+     (mem_biUnion.mpr ⟨i,mem_univ _,he⟩))
+ 
+ 
+-theorem Large.family (h : Large P.card q C) (hp : ratio P ≤ 1) (hC : SparseCount C)
++theorem Large.family (h : Large P.card q C) (hp : ratio P ≤ exp q) (hC : SparseCount C)
+     {K : Subfield ℂ} (ho : Over P K) (A : Finset (K →+* ℂ)) (ha : Cap A.card q)
+     (he : ∀ E ∈ conflicts A, ¬Over P E) :
+     ∃ (a : A → Coordinate P) (S : Finset ℂ) (G : Motion → Prop),
+diff --git a/Erdos89/ContractingDifference.lean b/Erdos89/ContractingDifference.lean
+index 405a16d..3e77a93 100644
+--- a/Erdos89/ContractingDifference.lean
++++ b/Erdos89/ContractingDifference.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.Simultaneous
+ 
+ @[expose] public section
+@@ -191,7 +193,7 @@ open Motion Real
+ 
+ variable {P S : Finset ℂ} {K : Subfield ℂ} {q C : ℝ}
+ 
+-theorem Large.family_with_lift (h : Large P.card q C) (hp : ratio P ≤ 1) (hC : SparseCount C)
++theorem Large.family_with_lift (h : Large P.card q C) (hp : ratio P ≤ exp q) (hC : SparseCount C)
+     (f : Lift P K) (ho : Over P K) (A : Finset (K →+* ℂ)) (ha : Cap A.card q)
+     (he : ∀ E ∈ conflicts A, ¬Over P E) :
+     ∃ (a : A → Coordinate P) (S : Finset ℂ) (G : Motion → Prop),
+diff --git a/Erdos89/CoordinateField.lean b/Erdos89/CoordinateField.lean
+index f4213f5..490cb3e 100644
+--- a/Erdos89/CoordinateField.lean
++++ b/Erdos89/CoordinateField.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.Generation
+ 
+ @[expose] public section
+@@ -73,6 +75,22 @@ theorem over_coord (hn : 4 ≤ P.card) (hp : ratio P ≤ 1)
+   obtain ⟨hz,hg,hf⟩ := mem_filter.mp hz
+   exact hf _ (mem_singleton_self _) (Subfield.subset_closure ⟨z,hz,hg,rfl⟩)
+ 
++/-- `over_coord` for `ratio P ≤ K`: `√L` becomes `√L / K`. -/
++theorem over_coord' (hn : 4 ≤ P.card) {K : ℝ} (hK : 0 < K) (hp : ratio P ≤ K)
++    (hC : SparseCount C) (hc : 0 ≤ C) (hH : 2 ≤ H)
++    (hh : 1024 * C * Real.log H ≤ (Real.sqrt (L P.card) / K))
++    (hf : 4194304 ≤ (Real.sqrt (L P.card) / K)) : Over P (coord P H) := by
++  by_contra he
++  have h := many_avoiding' hn hK hp hC hc hH hh {coord P H}
++    (by simpa using And.intro stable_coord he) (by norm_num; exact hf)
++  have ha : 0 < (avoiding P H {coord P H}).card := by
++    have hn' : (0:ℝ) < P.card := by exact_mod_cast (by omega : 0 < P.card)
++    have hf' : 0 < (Real.sqrt (L P.card) / K) := by linarith
++    exact Nat.cast_pos.mp (lt_of_lt_of_le (div_pos (mul_pos (pow_pos hn' 3) hf') (by norm_num)) h)
++  obtain ⟨z,hz⟩ := card_pos.mp ha
++  obtain ⟨hz,hg,hf⟩ := mem_filter.mp hz
++  exact hf _ (mem_singleton_self _) (Subfield.subset_closure ⟨z,hz,hg,rfl⟩)
++
+ /-- Stable subfield testing equality of two embeddings on unit elements. -/
+ def equalizer (σ τ : K →+* ℂ) :=
+   Subfield.closure {u : ℂ | ‖u‖ = 1 ∧ u ∈ (σ.eqLocusField τ).map K.subtype}
+diff --git a/Erdos89/CutPlaces.lean b/Erdos89/CutPlaces.lean
+index c6a4ec6..55cd3b4 100644
+--- a/Erdos89/CutPlaces.lean
++++ b/Erdos89/CutPlaces.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.ChoiceOrders
+ 
+ @[expose] public section
+@@ -43,26 +45,28 @@ theorem power_root (a : ℝ) : ∀ᶠ n in atTop, exp (a*W n) ≤ √(n:ℝ) :=
+ theorem sqrtL (hn : 1 ≤ n) : √(L n) = exp (0.5*W n) := by
+   rw [show (0.5:ℝ)*W n = W n/2 by ring,exp_half,expW hn]
+ 
+-theorem count_dist (hn : 1 ≤ P.card) (hp : ratio P ≤ 1) :
+-    (distinctDistances P:ℝ) ≤ P.card / exp (0.5*W P.card) := by
+-  rwa [ratio_le_iff hn,one_mul,sqrtL hn] at hp
++theorem count_dist (hn : 1 ≤ P.card) (hp : ratio P ≤ exp (W P.card / 100)) :
++    (distinctDistances P:ℝ) ≤ P.card / exp (0.49*W P.card) := by
++  rw [ratio_le_iff hn,sqrtL hn,
++    show (0.5:ℝ)*W P.card = W P.card / 100 + 0.49*W P.card by ring,exp_add] at hp
++  rwa [mul_div_mul_left _ _ (exp_pos _).ne'] at hp
+ 
+ theorem eq_field (n : ℕ) : Spatial.fieldSpread n = big 0.00045 (W n) := by
+   unfold Spatial.fieldSpread Spatial.spreadF Erdos89.Scale.level big
+   congr 2
+   ring
+ 
+-theorem root_price (hn : 1 ≤ P.card) (hp : ratio P ≤ 1) 
++theorem root_price (hn : 1 ≤ P.card) (hp : ratio P ≤ exp (W P.card / 100))
+     {p : ℝ} (hc : p ≤ exp (a*W P.card) * P.card ^ 3)
+-    (hw : 0 ≤ W P.card) (h : a-0.5 ≤ -2*b) :
++    (hw : 0 ≤ W P.card) (h : a-0.49 ≤ -2*b) :
+     √((distinctDistances P:ℝ) * p) ≤ exp (-b*W P.card)*P.card^2 := by
+   apply Real.sqrt_le_iff.mpr
+   refine ⟨by positivity,?_⟩
+   calc
+-    _ ≤ P.card / exp (0.5*W P.card) * (exp (a*W P.card) * P.card ^ 3) :=
++    _ ≤ P.card / exp (0.49*W P.card) * (exp (a*W P.card) * P.card ^ 3) :=
+       (mul_le_mul_of_nonneg_left hc (by positivity)).trans
+         (mul_le_mul_of_nonneg_right (count_dist hn hp) (by positivity))
+-    _ = exp ((a-0.5)*W P.card)*(P.card:ℝ)^4 := by rw [sub_mul,exp_sub]; ring
++    _ = exp ((a-0.49)*W P.card)*(P.card:ℝ)^4 := by rw [sub_mul,exp_sub]; ring
+     _ ≤ exp ((-2*b)*W P.card)*(P.card:ℝ)^4 := by gcongr
+     _ = _ := by rw [mul_pow, pow_scale, show ((2:ℕ):ℝ)* -b = -2*b by push_cast; ring]; ring
+ end Erdos89.Growth
+@@ -93,21 +97,21 @@ theorem lineCap_le (x : ℝ) : (lineCap x:ℝ) ≤ exp (0.08*x)+1 :=
+   (Nat.ceil_lt_add_one (exp_pos _).le).le
+ 
+ theorem line_price :
+-    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ exp (W n / 100) →
+       lineCost P (lineCap (W n)) ≤ exp (-0.06*W n)*n^2 := by
+-  have hr : ∀ᶠ x in atTop, 1 / exp (0.5*x) + (192 / exp (0.08*x) +
+-      (4 / exp (0.5*x)) * (exp (0.08*x) + 1)) ≤ exp (-0.06*x) := by rate_bound
+-  filter_upwards [tendsto_W.eventually hr,power_size 0.5,eventually_ge_atTop 1]
++  have hr : ∀ᶠ x in atTop, 1 / exp (0.49*x) + (192 / exp (0.08*x) +
++      (4 / exp (0.49*x)) * (exp (0.08*x) + 1)) ≤ exp (-0.06*x) := by rate_bound
++  filter_upwards [tendsto_W.eventually hr,power_size 0.49,eventually_ge_atTop 1]
+     with n ht hl hn P hP hp
+   subst n
+-  have hn' : 1 ≤ P.card / exp (0.5*W P.card) := (one_le_div (exp_pos _)).mpr hl
++  have hn' : 1 ≤ P.card / exp (0.49*W P.card) := (one_le_div (exp_pos _)).mpr hl
+   have h₁ := count_dist hn hp
+-  have h₂ : 2*(distinctDistances P:ℝ)+2 ≤ 4 * (P.card/exp (0.5*W P.card)) := by linarith
++  have h₂ : 2*(distinctDistances P:ℝ)+2 ≤ 4 * (P.card/exp (0.49*W P.card)) := by linarith
+   unfold lineCost
+   calc
+-    _ ≤ P.card / exp (0.5*W P.card)*P.card +
++    _ ≤ P.card / exp (0.49*W P.card)*P.card +
+         (192 * (P.card:ℝ)^2 / exp (0.08*W P.card) +
+-        4 * (P.card/exp (0.5*W P.card)) * (P.card * (exp (0.08*W P.card)+1))) := by
++        4 * (P.card/exp (0.49*W P.card)) * (P.card * (exp (0.08*W P.card)+1))) := by
+       refine add_le_add (le_mul_of_one_le_left (by positivity) hn') (add_le_add ?_ ?_)
+       · exact div_le_div_of_nonneg_left (by positivity) (exp_pos _) (lineCap_ge _)
+       · exact mul_le_mul h₂ (mul_le_mul_of_nonneg_left (lineCap_le _) (by positivity))
+@@ -135,7 +139,7 @@ theorem compare_price (_hC : 0 ≤ C) (h₀ : 0 ≤ C₀) :
+   · exact le_of_eq (by ring)
+ 
+ theorem section_price (hC : 0 ≤ C) (h₀ : 0 ≤ C₀) (hg : γ ≤ 0.001) :
+-    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ exp (W n / 100) →
+       4 * exp (γ*W n) * sectionCost P C C₀ (exp (4*W n)) (Spatial.fieldSpread n)
+         (exp (γ*W n)) (lineCap (W n)) ≤ exp (-0.04*W n)*n^2 := by
+   have hr : ∀ᶠ x in atTop, 4 * exp (γ*x) *
+@@ -355,7 +359,8 @@ def Listed (P : Finset ℂ) (A γ : ℝ) :=
+       PerLength D (valuations X id I) (big (6*γ) (W P.card))
+ 
+ theorem all_large (hg : 0 < γ) (hu : γ ≤ 0.001) :
+-    ∃ A : ℝ, 1 ≤ A ∧ ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 → Listed P A γ := by
++    ∃ A : ℝ, 1 ≤ A ∧ ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ exp (W n / 100) →
++      Listed P A γ := by
+   obtain ⟨k,hk,hq⟩ := quotas hg hu
+   obtain ⟨b,hb,hw⟩ := ample_windows (2*k) (by omega)
+   obtain ⟨C,hc,hC⟩ := sparse_count
+diff --git a/Erdos89/DegreeBound.lean b/Erdos89/DegreeBound.lean
+index b572995..9e5e172 100644
+--- a/Erdos89/DegreeBound.lean
++++ b/Erdos89/DegreeBound.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.CompactGraph
+ 
+ @[expose] public section
+@@ -338,8 +340,30 @@ end Erdos89.Scale
+ 
+ namespace Erdos89
+ 
+-/-- The degree reduction, including the high-dimensional obstruction. -/
+-theorem degree_bound : Degree := by
++/-- The degree reduction, including the high-dimensional obstruction, for sets with
++`ratio P ≤ K`, for every constant `K`. -/
++theorem degree_bound_le (K : ℝ) :
++    ∀ᶠ n : ℕ in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ K →
++      FieldModel P (100 * W n ^ 2) := by
++  obtain ⟨C,hc,hC⟩ := Motion.sparse_count
++  have ht := tendsto_W.atTop_div_const (show (0:ℝ)<100 by norm_num)
++  filter_upwards [Scale.eventually_large C (by linarith),ht.eventually (Scale.gap_eventually ℝ),
++    ht.eventually (Scale.gap_eventually ℂ),
++    ht.eventually (eventually_ge_atTop (Real.log (max K 1)))] with n hn g₁ g₂ hk
++  rintro P rfl hp
++  by_contra hd
++  have hK : K ≤ Real.exp (W P.card/100) :=
++    (le_max_left K 1).trans ((Real.exp_log (lt_max_of_lt_right one_pos)).symm.le.trans
++      (Real.exp_le_exp.mpr hk))
++  have hr : Scale.Regime P (W P.card/100) C := ⟨hn,hp.trans hK,hC⟩
++  obtain ⟨D⟩ := hr.real_grid hd
++  exact D.impossible hr (by linarith) g₁ g₂
++
++/-- The degree reduction for sets with `ratio P ≤ exp (W n / 100)`, the ratio bound of
++`Scale.Regime`. -/
++theorem degree_bound_exp :
++    ∀ᶠ n : ℕ in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ Real.exp (W n / 100) →
++      FieldModel P (100 * W n ^ 2) := by
+   obtain ⟨C,hc,hC⟩ := Motion.sparse_count
+   have ht := tendsto_W.atTop_div_const (show (0:ℝ)<100 by norm_num)
+   filter_upwards [Scale.eventually_large C (by linarith),ht.eventually (Scale.gap_eventually ℝ),
+@@ -350,6 +374,9 @@ theorem degree_bound : Degree := by
+   obtain ⟨D⟩ := hr.real_grid hd
+   exact D.impossible hr (by linarith) g₁ g₂
+ 
++/-- The degree reduction, including the high-dimensional obstruction. -/
++theorem degree_bound : Degree := degree_bound_le 1
++
+ end Erdos89
+ 
+ end
+diff --git a/Erdos89/EnergyFloor.lean b/Erdos89/EnergyFloor.lean
+index a36405d..e0f5789 100644
+--- a/Erdos89/EnergyFloor.lean
++++ b/Erdos89/EnergyFloor.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) so that it builds with the fixed-ratio patch (2027-01-01).
++
+ public import Erdos89.DoubleLoss
+ 
+ @[expose] public section
+diff --git a/Erdos89/FirstBox.lean b/Erdos89/FirstBox.lean
+index dd47f11..da9d100 100644
+--- a/Erdos89/FirstBox.lean
++++ b/Erdos89/FirstBox.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.InitialBox
+ 
+ @[expose] public section
+@@ -64,15 +66,17 @@ theorem real_distances (hr : bar F = 1) (hu : ∀ x ∈ P, x ∈ F.K) (hp : P.No
+   exact (card_le_card hs).trans ((card_insert_le ..).trans (Nat.add_le_add_right card_image_le _))
+ 
+ theorem nonreal_of_few :
+-    ∀ᶠ n in atTop, ∀ (P : Finset ℂ), P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ (P : Finset ℂ), P.card = n → ratio P ≤ exp (W n / 100) →
+       ∀ F : StableField, (∀ x ∈ P, x ∈ F.K) → Nonreal F := by
+-  filter_upwards [tendsto_L.eventually (eventually_ge_atTop 16),eventually_ge_atTop 4]
++  filter_upwards [tendsto_W.eventually (eventually_ge_atTop 10),eventually_ge_atTop 4]
+     with n hx hn P he hp F hf
+   subst n
+   have h₁ : (4:ℝ) ≤ P.card := by exact_mod_cast hn
+-  have h₂ : 4 ≤ √(L P.card) := le_sqrt_of_sq_le (by norm_num;exact hx)
+-  have h₃ := (ratio_le_iff (by omega : 1 ≤ P.card) 1).mp hp
+-  rw [one_mul,le_div_iff₀ (by linarith : 0 < √(L P.card))] at h₃
++  have h₂ : 4 ≤ exp (0.49*W P.card) := by
++    have := add_one_le_exp (0.49*W P.card)
++    linarith
++  have h₃ := Growth.count_dist (by omega : 1 ≤ P.card) hp
++  rw [le_div_iff₀ (exp_pos _)] at h₃
+   intro hr
+   have h₄ := Nat.cast_le (α := ℝ) |>.mpr (real_distances hr hf (card_pos.mp (by omega)))
+   rw [Nat.cast_add,Nat.cast_one] at h₄
+@@ -129,7 +133,7 @@ variable {𝒜 𝓑 : Finset (Finset (Place F.K))} {I J : Finset (Place F.K)}
+ def speed (b : ℝ) := 0.00001*(1/b)
+ 
+ theorem setup (hb : 1000 < b) :
+-    ∀ᶠ n in atTop, ∀ (P : Finset ℂ), P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ (P : Finset ℂ), P.card = n → ratio P ≤ exp (0.01*((1/b)*W n)) →
+       ∀ F : StableField, Prepared P F (exp (speed b * W n)) →
+         Nonempty (Scene P F b ((1/b)*W n)) := by
+   have hp : 0 < b := by linarith
+@@ -148,8 +152,16 @@ theorem setup (hb : 1000 < b) :
+     with n hG hL hn hx hs hc P he h F r
+   subst n
+   rw [speed,mul_assoc] at r hs hL hG
+-  have hu := hn P rfl h F (fun _ hp => in_K (whole_in (r.whole _ hp)))
+-  have hg := hG P rfl h r
++  have hW0 : 0 < W P.card := by
++    by_contra hneg
++    have := mul_nonpos_of_nonneg_of_nonpos hv.le (not_lt.mp hneg)
++    linarith
++  have hwide : ratio P ≤ exp (W P.card / 100) := by
++    refine h.trans (exp_le_exp.mpr ?_)
++    have := mul_le_mul_of_nonneg_right (show 1/b ≤ 1 by linarith) hW0.le
++    linarith
++  have hu := hn P rfl hwide F (fun _ hp => in_K (whole_in (r.whole _ hp)))
++  have hg := hG P rfl hwide r
+   obtain ⟨i,hi⟩ := hL P rfl r.toLayout
+   have hr := r.degree.trans hs
+   refine ⟨⟨r,i,?_,?_,hr,?_,hb,hx,hc,h,hu⟩⟩
+@@ -162,7 +174,7 @@ theorem setup (hb : 1000 < b) :
+   rw [← mul_assoc, mul_one_div_cancel hp.ne',one_mul]
+ 
+ theorem prepared_box (hb : 1000 < b) :
+-    ∀ᶠ n in atTop, ∀ (P : Finset ℂ), P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ (P : Finset ℂ), P.card = n → ratio P ≤ exp (0.01*((1/b)*W n)) →
+       ∀ F : StableField, Prepared P F (exp (speed b * W n)) →
+         ∃ Q ⊆ P, 1/20*(P.card:ℝ) ≤ Q.card ∧
+           InBox Q (exp (20*((1/b)*W n))) (100*W n^2) := by
+@@ -261,7 +273,7 @@ theorem toward_first (hb : 1000 < b) :
+   obtain ⟨A,ha,hl,u,v,F,hu,hs,⟨r⟩⟩ := hc P he hr
+   have hk := copy_card A hu v
+   obtain ⟨ht,h₁,h₂⟩ := h (Progress.copy A u v).card (by omega)
+-  obtain ⟨Q,hq,hQ,hb'⟩ := ht _ rfl (by linarith) F r
++  obtain ⟨Q,hq,hQ,hb'⟩ := ht _ rfl (le_trans (by linarith) (one_le_exp (by positivity))) F r
+   obtain ⟨V,hV,hv',H⟩ := lift_box hu hq hb'
+   have hd : (Progress.copy A u v).card ≤ n := by rw [hk,← he];exact card_le_card ha
+   have hw : W (Progress.copy A u v).card ≤ W n := log_le_log (L_pos h₁) (L_mono h₁ hd)
+diff --git a/Erdos89/FirstDoubling.lean b/Erdos89/FirstDoubling.lean
+index 2bdf0e4..4cbd73f 100644
+--- a/Erdos89/FirstDoubling.lean
++++ b/Erdos89/FirstDoubling.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.CutPlaces
+ 
+ @[expose] public section
+@@ -39,23 +41,23 @@ theorem price_estimate (C : ℝ) (hb : 1 ≤ b) :
+     first | rfl | ring
+ 
+ theorem loss_estimate (C : ℝ) (hb : 1 ≤ b) :
+-    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ exp (W n / 100) →
+       Levels.loss P C (exp (10*b*W n)^4) (exp (b*W n)) (exp (2*b*W n)) (exp (10*b*W n))
+         ≤ exp (-0.1*W n)*n^2 := by
+-  have hr : ∀ᶠ x in atTop, exp (b*x) / exp (2*b*x) + 2*exp (-0.2*x) ≤ exp (-0.1*x) := by
++  have hr : ∀ᶠ x in atTop, exp (b*x) / exp (2*b*x) + 2*exp (-0.19*x) ≤ exp (-0.1*x) := by
+     rate_bound
+   filter_upwards [tendsto_W.eventually hr,price_estimate C hb,
+     tendsto_W.eventually (eventually_ge_atTop 0),eventually_ge_atTop 1]
+     with n hr hc hx hn P hP hp
+   subst n
+-  have he := root_price (b := 0.2) hn hp (hc P rfl) hx (by norm_num)
++  have he := root_price (b := 0.19) hn hp (hc P rfl) hx (by norm_num)
+   apply le_trans _ (mul_le_mul_of_nonneg_right hr (sq_nonneg (P.card:ℝ)))
+   unfold Levels.loss
+-  rw [add_mul,mul_assoc 2 (exp (-0.2*W P.card))]
++  rw [add_mul,mul_assoc 2 (exp (-0.19*W P.card))]
+   exact add_le_add (le_of_eq (by ring)) (mul_le_mul_of_nonneg_left he (by norm_num : (0:ℝ) ≤ 2))
+ 
+ theorem small_lists (hA : 1 ≤ A) (hC : SparseCount C) (hc : 0 ≤ C) :
+-    ∀ᶠ n in atTop, ∀ {P : Finset ℂ}, P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ {P : Finset ℂ}, P.card = n → ratio P ≤ exp (W n / 100) →
+       ∀ {F : StableField}, (Module.finrank ℚ F.K:ℝ) ≤ 100*(W n)^3 →
+       ∀ I : Finset (Place F.K), (∀ i ∈ I, (prime i:ℝ) ≤ exp (A*W n)) →
+       (I.card:ℝ) ≤ exp ((A+1)*W n) ∧
+@@ -184,7 +186,7 @@ open scoped Pointwise
+ /-- Chapter 17. The subset has small difference set without a height,
+ integrality or discriminant hypothesis. -/
+ theorem first_doubling (hb : 0 < b) :
+-    ∃ d : ℝ, 0 < d ∧ ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 →
++    ∃ d : ℝ, 0 < d ∧ ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ exp (W n / 100) →
+     ∀ {F : StableField}, Realization P F → (Module.finrank ℚ F.K:ℝ) ≤ 100*(W n)^3 →
+     ∃ V ⊆ P, ((P \ V).card:ℝ) ≤ exp (-d*W n)*n ∧ ((V - V).card:ℝ) ≤ n * big b (W n) := by
+   let γ := min 0.001 (b/7)
+diff --git a/Erdos89/Generation.lean b/Erdos89/Generation.lean
+index 52ace47..648af60 100644
+--- a/Erdos89/Generation.lean
++++ b/Erdos89/Generation.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.FieldLines
+ public import Erdos89.Asymptotics
+ 
+@@ -101,6 +103,30 @@ theorem comparison_lower (hn : 4 ≤ P.card) (hp : ratio P ≤ 1)
+   linarith
+ 
+ 
++/-- `comparison_lower` for `ratio P ≤ K`: `√L` becomes `√L / K`. -/
++theorem comparison_lower' (hn : 4 ≤ P.card) {K : ℝ} (hK : 0 < K) (hp : ratio P ≤ K)
++    {T : Finset Segment} (ht : T ⊆ P.offDiag) (hc : (P.card:ℝ)^2/2 ≤ T.card) :
++    (P.card:ℝ)^3 * (Real.sqrt (L P.card) / K) / 4 ≤ (comparisons T lengthOf).card := by
++  have hn' : (0:ℝ) < P.card := by exact_mod_cast (by omega : 0 < P.card)
++  have h := comparisons_cs (S := T) (f := lengthOf) (B := distanceSet P)
++    fun p h => mem_image_of_mem (fun p => dist p.1 p.2) (ht h)
++  have hd := (ratio_le_iff (by omega : 1 ≤ P.card) K).mp hp
++  have hf : 0 < Real.sqrt (L P.card) / K :=
++    div_pos (Real.sqrt_pos.2 (L_pos (by omega : 1 ≤ P.card))) hK
++  have hd' : (distinctDistances P : ℝ) ≤ (P.card:ℝ) / (Real.sqrt (L P.card) / K) := by
++    rw [div_div_eq_mul_div, mul_comm (P.card:ℝ) K]; exact hd
++  have hb : (P.card:ℝ)^4/4 ≤
++      (P.card:ℝ) / (Real.sqrt (L P.card) / K) * (comparisons T lengthOf).card := by
++    apply le_trans (b := (T.card : ℝ)^2)
++    · nlinarith [pow_le_pow_left₀ (by positivity) hc 2]
++    apply le_trans (b := (distinctDistances P : ℝ) * (comparisons T lengthOf).card)
++    · unfold distinctDistances
++      exact_mod_cast h
++    exact mul_le_mul_of_nonneg_right hd' (Nat.cast_nonneg _)
++  rw [div_mul_eq_mul_div, le_div_iff₀ hf] at hb
++  apply le_of_mul_le_mul_left _ hn'
++  linarith
++
+ /-- Comparisons realized by intermediate motions whose multipliers avoid the
+ specified fields. -/
+ def avoiding (P : Finset ℂ) (H : ℝ) (S : Finset (Subfield ℂ)) : Finset Comparison :=
+@@ -155,4 +181,56 @@ theorem many_avoiding (hn : 4 ≤ P.card) (hp : ratio P ≤ 1)
+   have h0 : 0 ≤ (P.card:ℝ)^3 := by positivity
+   linarith [mul_le_mul_of_nonneg_left hS h0, mul_le_mul_of_nonneg_left hh h0]
+ 
++set_option maxHeartbeats 800000 in
++/-- `many_avoiding` for `ratio P ≤ K`: `√L` becomes `√L / K`. -/
++theorem many_avoiding' (hn : 4 ≤ P.card) {K : ℝ} (hK : 0 < K) (hp : ratio P ≤ K)
++    (hC : SparseCount C) (hc : 0 ≤ C) (hH : 2 ≤ H)
++    (hh : 1024 * C * Real.log H ≤ (Real.sqrt (L P.card) / K))
++    (S : Finset (Subfield ℂ)) (he : ∀ E ∈ S, Stable E ∧ ¬Over P E)
++    (hf : 1048576 * ((S.card:ℝ)+1)^2 ≤ (Real.sqrt (L P.card) / K)) :
++    (P.card:ℝ)^3 * (Real.sqrt (L P.card) / K) / 8 ≤ (avoiding P H S).card := by
++  let t := 2048 * (S.card + 1)
++  obtain ⟨T,ht,hb,hr⟩ := simultaneously (by omega : 2 ≤ P.card) S he
++    (show 0 < t by unfold t; omega)
++  have hn' : (0:ℝ) < P.card := by exact_mod_cast (by omega : 0 < P.card)
++  have hp' : (distinctDistances P : ℝ) * (Real.sqrt (L P.card) / K) ≤ P.card := by
++    have h1 := (div_le_iff₀ hn').mp hp
++    rw [← mul_div_assoc, div_le_iff₀ hK]
++    linarith
++  have ht' : (P.card:ℝ)^2 / 2 ≤ T.card := by
++    rw [offDiag_card, Nat.cast_sub (Nat.le_mul_of_pos_left _ (by omega))] at hb
++    unfold t at hb
++    push_cast at hb
++    exact retained (Nat.cast_nonneg _) (by exact_mod_cast hn) hf hp' hb
++  let A := comparisons T lengthOf
++  let B := A.filter fun z => ¬ Middle P H (ofPair z)
++  let D := A.filter fun z => ∃ E ∈ S, (ofPair z).u ∈ E
++  have hs : A ⊆ all P := comparisons_mono ht _
++  have hcov : A.card ≤ (avoiding P H S).card + B.card + D.card := by
++    apply le_trans (b := ((avoiding P H S ∪ B) ∪ D).card)
++    · apply card_le_card
++      intro z hz
++      by_cases h : Middle P H (ofPair z)
++      · by_cases h' : ∃ E ∈ S, (ofPair z).u ∈ E
++        · exact mem_union_right _ (mem_filter.mpr ⟨hz,h'⟩)
++        push Not at h'
++        exact mem_union_left _ (mem_union_left _ (mem_filter.mpr ⟨hs hz,h,h'⟩))
++      exact mem_union_left _ (mem_union_right _ (mem_filter.mpr ⟨hz,h⟩))
++    exact (card_union_le _ _).trans (Nat.add_le_add_right (card_union_le _ _) _)
++  have hB : (B.card:ℝ) ≤ 64 * C * (P.card:ℝ)^3 * Real.log H :=
++    hC.outside hc hH ((filter_subset _ _).trans hs) (fun _ hz => (mem_filter.mp hz).2)
++  have hD : D.card ≤ S.card * (8 * t * P.card^3) :=
++    hr D ((filter_subset _ _).trans hs)
++      (fun _ hz => (mem_comparisons.mp (mem_filter.mp hz).1).2.1)
++      (fun _ hz => (mem_filter.mp hz).2)
++  have hD' : (D.card:ℝ) ≤ S.card * (8 * (2048 * ((S.card : ℝ)+1)) * (P.card:ℝ)^3) := by
++    unfold t at hD
++    exact_mod_cast hD
++  have hS : (S.card:ℝ) * (8 * (2048 * ((S.card : ℝ)+1))) * 16 ≤ (Real.sqrt (L P.card) / K) := by
++    nlinarith [(Nat.cast_nonneg S.card : (0:ℝ) ≤ S.card)]
++  have hl := (comparison_lower' hn hK hp ht ht').trans (Nat.cast_le.mpr hcov)
++  push_cast at hl
++  have h0 : 0 ≤ (P.card:ℝ)^3 := by positivity
++  linarith [mul_le_mul_of_nonneg_left hS h0, mul_le_mul_of_nonneg_left hh h0]
++
+ end Erdos89.Motion
+diff --git a/Erdos89/HeightPass.lean b/Erdos89/HeightPass.lean
+index 1582aed..a49a637 100644
+--- a/Erdos89/HeightPass.lean
++++ b/Erdos89/HeightPass.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.IntegralImage
+ 
+ @[expose] public section
+@@ -329,12 +331,14 @@ theorem recovery (hC : SparseCount C) (hc : 0 ≤ C) :
+     rw [show log H = exp (0.1*W V.card) by exact log_exp _]
+     linarith only [mul_le_mul_of_nonneg_right hc' (pow_nonneg (Nat.cast_nonneg V.card) 3)]
+   have h₃ := (Real.sqrt_le_sqrt (a.lost_sq hC hc h₂ ha)).trans
+-    (root_price hm (by linarith) hprice hw (show (0.2:ℝ)-0.5 ≤ -2*0.1 by norm_num))
++    (root_price hm (le_trans (by linarith) (one_le_exp_W (hd V.card (by omega)).1)) hprice hw
++      (show (0.2:ℝ)-0.49 ≤ -2*0.1 by norm_num))
+   rw [Real.sqrt_sq (by positivity)] at h₃
+   obtain ⟨x,hx,Q,hq,hq',hr⟩ := a.plenty hm h₃
+   have hhalf := retain_half hq (hq'.trans (mul_le_mul_of_nonneg_right hs (by positivity)))
+   have ht := ratio_half hq hm hhalf (le_refl _) (by unfold ratio; positivity)
+-  exact ⟨Q,hq,hhalf,ht,a.low hq hx ha h₂ hr (by linarith) (hd _ hhalf)⟩
++  exact ⟨Q,hq,hhalf,ht,a.low hq hx ha h₂ hr
++    (le_trans (by linarith) (one_le_exp_W (hd _ hhalf).1)) (hd _ hhalf)⟩
+ end Erdos89.Progress
+ 
+ end
+@@ -394,7 +398,9 @@ theorem height_reduction (hb : 0 < b) (hb' : b < 0.001) (hρ : 200*b < ρ) :
+     with n h₀ h₁ h₂ hs hw hn
+   rintro P rfl hp
+   obtain ⟨F,hF,⟨a⟩⟩ := h₁ P rfl (by linarith)
+-  obtain ⟨V,hv,hl,hu⟩ := h₀ P rfl (by linarith) a (hF.trans (by gcongr;decide))
++  obtain ⟨V,hv,hl,hu⟩ := h₀ P rfl
++    (le_trans (by linarith) (Real.one_le_exp (div_nonneg (by linarith) (by norm_num)))) a
++    (hF.trans (by gcongr;decide))
+   have h₃ := retain_half hv (hl.trans (mul_le_mul_of_nonneg_right hs (by positivity)))
+   have h₄ := ratio_half hv hn h₃ (le_refl _) (by unfold ratio; positivity)
+   obtain ⟨Q,hq,hm,hq',h₅⟩ := h₂ V (card_le_card hv) h₃ (by linarith) hu
+diff --git a/Erdos89/Heights.lean b/Erdos89/Heights.lean
+index 3007490..5f7969b 100644
+--- a/Erdos89/Heights.lean
++++ b/Erdos89/Heights.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.RegularGrid
+ 
+ @[expose] public section
+@@ -92,7 +94,7 @@ theorem Large.two_factor (h : Large N q C) : 2 ≤ factor q := by
+   unfold factor
+   cap_bound;linarith [h.size]
+ 
+-theorem Large.supply_small (h : Large P.card q C) (hp : ratio P ≤ 1)
++theorem Large.supply_small (h : Large P.card q C) (hp : ratio P ≤ exp q)
+     (hv : Limit P q v) (hv' : Limit P q v') :
+     (P.card:ℝ) + 2*expense q P + Real.sqrt ((distinctDistances P:ℝ)*(2*v+v')) ≤
+       exp (-11*q)*P.card^2 := by
+diff --git a/Erdos89/IntegralImage.lean b/Erdos89/IntegralImage.lean
+index ff3d1d0..44191ee 100644
+--- a/Erdos89/IntegralImage.lean
++++ b/Erdos89/IntegralImage.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.ScaleTuple
+ 
+ @[expose] public section
+@@ -207,8 +209,21 @@ theorem minimal_field (h : Over P (coord P H)) (ha : FieldModel P R) :
+   refine ⟨⟨coord P H,stable_coord⟩,?_,fun E he => coord_le he,h⟩
+   exact (Nat.cast_le.mpr (LinearMap.finrank_le_finrank_of_injective hf)).trans hg
+ 
++/-- For `n ≥ 2` the ratio bound `exp (W n / 100)` of `Scale.Regime` is at least `1`. -/
++theorem one_le_exp_W {n : ℕ} (hn : 2 ≤ n) : 1 ≤ Real.exp (W n / 100) := by
++  apply Real.one_le_exp
++  apply div_nonneg _ (by norm_num)
++  unfold W
++  apply Real.log_nonneg
++  have h4 : (4:ℝ) ≤ 2 * (n:ℝ) := by
++    have : (2:ℝ) ≤ n := by exact_mod_cast hn
++    linarith
++  unfold L
++  rw [Real.le_log_iff_exp_le (by linarith)]
++  exact Real.exp_one_lt_d9.le.trans (by linarith)
++
+ def Ready (n : ℕ) : Prop :=
+-  2 ≤ n ∧ Model.Enough n ∧ ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 →
++  2 ≤ n ∧ Model.Enough n ∧ ∀ P : Finset ℂ, P.card = n → ratio P ≤ Real.exp (W n / 100) →
+     ∃ F : StableField, (F.degree:ℝ) ≤ 100 * W n ^ 2 ∧ Minimal P F ∧ Over P F.K
+ 
+ theorem ready : ∀ᶠ n in atTop, Ready n := by
+@@ -217,7 +232,8 @@ theorem ready : ∀ᶠ n in atTop, Ready n := by
+     with n hn ha hs
+   refine ⟨hn,ha,?_⟩
+   rintro P rfl hp
+-  have hr : Scale.Regime P (W P.card / 100) C := ⟨hs,hp,hC⟩
++  have hr : Scale.Regime P (W P.card / 100) C :=
++    ⟨hs,hp,hC⟩
+   exact minimal_field hr.over (ha P rfl hp)
+ 
+ def normalize (p t x : ℂ) := (t-p)⁻¹ * x + (-(t-p)⁻¹*p)
+@@ -278,7 +294,8 @@ def chartHeight (r n m k : ℕ) := (Model.perForm r n (6 * (4 * (m:ℝ)^8)^3))^k
+ 
+ theorem Chart.low (a : Chart P ι) (h : Q ⊆ P) (hx : x ∈ P)
+     (ha : (a.A.card:ℝ)^2 ≤ H) (hh : 2 ≤ H)
+-    (hr : ∀ p ∈ Q, a.Recovers H (a.label p-a.label x)) (hq : ratio Q ≤ 1)
++    (hr : ∀ p ∈ Q, a.Recovers H (a.label p-a.label x))
++    (hq : ratio Q ≤ Real.exp (W Q.card / 100))
+     (hd : Ready Q.card) :
+     Low Q (chartHeight (Fintype.card (Params ι)) Q.card P.card a.A.card) := by
+   obtain ⟨hn,hen,hf⟩ := hd
+diff --git a/Erdos89/LargeDiscriminant.lean b/Erdos89/LargeDiscriminant.lean
+index df8eb3c..9da8caf 100644
+--- a/Erdos89/LargeDiscriminant.lean
++++ b/Erdos89/LargeDiscriminant.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ -- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++-- Modified again in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
+ 
+ public import Erdos89.NormCost
+ 
+@@ -159,6 +160,7 @@ structure Choices (P : Finset ℂ) (D E : Finset Segment) (b X ω : ℝ) : Prop
+   basic : Bounds.coarse P D ω 2 X
+   soft : Bounds.fine P D ω X
+   kept : ω * (1/5) * (P.card:ℝ)^2 ≤ E.card
++  strong : exp (0.41*X) ≤ ω * √(L P.card)
+ 
+ structure Coding [DecidableEq α] (sh : Scene P F b X) (E : Finset Segment)
+     (ω : ℝ) (col : Segment → α) (S : Finset Comparison) : Prop where
+@@ -260,7 +262,7 @@ theorem color_box (b : ℝ) :
+   have ho := hi P F b sh S' (fun _ h => hc.valid _ (mem_filter.mp h).1)
+     (fun _ h => (mem_filter.mp h).2)
+   have hC : Bounds.Data P F X ω 2 D E S' :=
+-    ⟨sh.card,Bounds.dist_budget sh.few sh.card hp.le he.passing,hn P F b sh,⟨_,exp_le_exp.mpr
++    ⟨sh.card,Bounds.dist_budget sh.few sh.card hp.le he.strong,hn P F b sh,⟨_,exp_le_exp.mpr
+       (mul_le_mul_of_nonneg_right (by norm_num) sh.xp),⟨sh.toLayout⟩⟩,hp,he.passing,
+       he.pairs,he.retain,he.basic,he.soft,ho,by_colors col hc.count ha hp.le⟩
+   convert hf P F ω D E S' hC he.kept using 1
+@@ -332,12 +334,14 @@ theorem Scene.full (sh : Scene P F b X) (hs : E ⊆ P.offDiag)
+     Choices P (P ×ˢ P) E b X 1 := by
+   have hb : 0 < b := by linarith [sh.large]
+   have hx := sh.xp
+-  refine ⟨exp_le_one_iff.mpr ?_,?_,Subset.rfl,hs.trans product_off,?_,?_,he⟩
++  refine ⟨exp_le_one_iff.mpr ?_,?_,Subset.rfl,hs.trans product_off,?_,?_,he,?_⟩
+   · exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hb.le) hx
+   · rw [one_mul,sh.sqrt_size]
+     exact exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by linarith [sh.large]) hx)
+   · exact trivial_pass P _ (by norm_num) (mul_self_nonneg _) zero_le_one
+-  exact trivial_pass P _ (by rw [one_mul]; exact big_one' ..) (exp_pos _).le zero_le_one
++  · exact trivial_pass P _ (by rw [one_mul]; exact big_one' ..) (exp_pos _).le zero_le_one
++  rw [one_mul,sh.sqrt_size]
++  exact exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by linarith [sh.large]) hx)
+ 
+ theorem small_constant (ha : 0 < a) (hc : 0 < C) :
+     ∀ᶠ X : ℝ in atTop, exp (-a*X) ≤ C := by
+diff --git a/Erdos89/LargeScale.lean b/Erdos89/LargeScale.lean
+index 6a4c49b..ba5f1b8 100644
+--- a/Erdos89/LargeScale.lean
++++ b/Erdos89/LargeScale.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.Cap
+ public import Erdos89.Disk
+ public import Erdos89.DegreeReduction
+@@ -70,12 +72,14 @@ theorem Large.num (h : Large N q C) : Cap N (Real.log N) :=
+ theorem Large.card (h : Large N q C) : (N:ℝ) = exp (Real.log N) := h.num.le.antisymm
+     (exp_log (Nat.cast_pos.mpr h.pos)).le
+ 
+-theorem Large.distances (h : Large P.card q C) (hp : ratio P ≤ 1) :
+-    Cap (distinctDistances P) (Real.log P.card - 50*q) := by
++theorem Large.distances (h : Large P.card q C) (hp : ratio P ≤ exp q) :
++    Cap (distinctDistances P) (Real.log P.card - 49*q) := by
+   refine ⟨Nat.cast_nonneg _,?_⟩
+   rw [exp_sub,← h.card]
+-  have ht := (ratio_le_iff h.pos 1).mp hp
+-  rw [one_mul,h.log,← Real.exp_half,show 100*q/2 = 50*q by ring] at ht
++  have ht := (ratio_le_iff h.pos (exp q)).mp hp
++  rw [h.log,← Real.exp_half,show 100*q/2 = 50*q by ring] at ht
++  have he : exp (50*q) = exp (49*q) * exp q := by rw [← Real.exp_add]; ring_nf
++  rw [he, mul_comm (exp q), mul_div_mul_right _ _ (exp_pos q).ne'] at ht
+   exact ht
+ 
+ theorem Large.middle_ge (h : Large N q C) : 2 ≤ middle q := by
+diff --git a/Erdos89/LocalCountable.lean b/Erdos89/LocalCountable.lean
+index dfbfb84..1b7427c 100644
+--- a/Erdos89/LocalCountable.lean
++++ b/Erdos89/LocalCountable.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.FractionalModel
+ public import Erdos89.DegreeBound
+ 
+@@ -282,9 +284,9 @@ def Preserves (Q : Finset ℂ) (f : ℂ → ℂ) :=
+   ∀ c ∈ Motion.all Q, dist (f c.1.1) (f c.1.2) = dist (f c.2.1) (f c.2.2)
+ 
+ def Enough (n : ℕ) :=
+-  ∀ Q : Finset ℂ, Q.card = n → ratio Q ≤ 1 → FieldModel Q (100*(W n)^2)
++  ∀ Q : Finset ℂ, Q.card = n → ratio Q ≤ Real.exp (W n / 100) → FieldModel Q (100*(W n)^2)
+ 
+-theorem enough : ∀ᶠ n in atTop, Enough n := degree_bound
++theorem enough : ∀ᶠ n in atTop, Enough n := degree_bound_exp
+ 
+ theorem not_more (he : Preserves Q y₀) :
+     distinctDistances (Q.image y₀) ≤ distinctDistances Q := by
+@@ -306,12 +308,12 @@ theorem not_more (he : Preserves Q y₀) :
+     have e : (g x,g y) ∈ Motion.all Q := mem_comparisons.mpr ⟨hg _ hx,hg _ hy,he'⟩
+     exact (hf x hx).symm.trans ((he _ e).trans (hf y hy))
+ 
+-theorem field_of_preserves (hq : ratio Q ≤ 1) (ha : Enough Q.card)
++theorem field_of_preserves (hq : ratio Q ≤ Real.exp (W Q.card / 100)) (ha : Enough Q.card)
+     (hi : Set.InjOn y₀ (Q : Set ℂ)) (he : Preserves Q y₀)
+     (hp : p ∈ Q) (ht : t ∈ Q) (hz : y₀ p = 0) (ho : y₀ t = 1) :
+     ∃ F : StableField, (F.degree : ℝ) ≤ 100*(W Q.card)^2 ∧ ∀ x ∈ Q, y₀ x ∈ F.K := by
+   have hc := card_image_iff.mpr hi
+-  have hr : ratio (Q.image y₀) ≤ 1 := by
++  have hr : ratio (Q.image y₀) ≤ Real.exp (W Q.card / 100) := by
+     apply le_trans _ hq
+     unfold ratio
+     rw [hc]
+@@ -368,7 +370,7 @@ variable {m₀ : Model Q ι X} {y₀ : ℂ → ℂ} {v w u : ι → ℂ} {I : Fi
+ /-- A choice of parameter values with all free entries fixed, in a
+ configuration normalized at two points. -/
+ structure Anchored (m : Model Q ι X) (I : Finset ι) (v : ι → ℂ) (p t : ℂ) : Prop where
+-  ratio_le : ratio Q ≤ 1
++  ratio_le : ratio Q ≤ Real.exp (W Q.card / 100)
+   size : Enough Q.card
+   first : p ∈ Q
+   second : t ∈ Q
+@@ -380,7 +382,7 @@ structure Anchored (m : Model Q ι X) (I : Finset ι) (v : ι → ℂ) (p t : 
+   one : m.output v t = 1
+   equal : Preserves Q (m.output v)
+ 
+-theorem anchored (hq : ratio Q ≤ 1) (ha : Enough Q.card)
++theorem anchored (hq : ratio Q ≤ Real.exp (W Q.card / 100)) (ha : Enough Q.card)
+     (hi : Set.InjOn y₀ (Q : Set ℂ)) (he : Preserves Q y₀)
+     (hp : p ∈ Q) (ht : t ∈ Q) (hz : y₀ p = 0) (ho : y₀ t = 1)
+     (hv : ∃ v, m₀.Valid y₀ v) :
+diff --git a/Erdos89/Normalization.lean b/Erdos89/Normalization.lean
+index c252453..9794264 100644
+--- a/Erdos89/Normalization.lean
++++ b/Erdos89/Normalization.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.NormalizationCost
+ 
+ @[expose] public section
+@@ -29,7 +31,7 @@ structure Normalized (a : Coordinate P) (q : ℝ) (S : Finset ℂ) : Prop where
+     ((S.filter fun x => exp (400*y)*‖a.val x-c‖ ≤ 1).card:ℝ) < exp (-y)*P.card
+   slopes : ∀ y, Range q y → SlopeBound a S (middle q) (precision y) (exp (-100*y))
+ 
+-theorem Large.normalize (h : Large P.card q C) (hp : ratio P ≤ 1)
++theorem Large.normalize (h : Large P.card q C) (hp : ratio P ≤ exp q)
+     (hC : SparseCount C) (a : Coordinate P) :
+     ∃ b : Coordinate P, ∃ S, Normalized b q S ∧ b.slope = a.slope ∧
+       ∃ r : ℝ, 0 < r ∧ ∃ c : ℂ, ∀ x, b.val x = (a.val x-c)/r := by
+diff --git a/Erdos89/NormalizationCost.lean b/Erdos89/NormalizationCost.lean
+index 12aff7f..fc0045b 100644
+--- a/Erdos89/NormalizationCost.lean
++++ b/Erdos89/NormalizationCost.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.Precision
+ 
+ @[expose] public section
+@@ -31,7 +33,7 @@ theorem Large.w_upper (h : Large N q C) : exp (-7*q) ≤ 1/4 := by
+   cap_bound
+   linarith [h.size]
+ 
+-theorem Large.gap (h : Large P.card q C) (hp : ratio P ≤ 1) :
++theorem Large.gap (h : Large P.card q C) (hp : ratio P ≤ exp q) :
+     (distinctDistances P:ℝ) * gapCost P.card C (middle q) (exp (-200*q))
+       (exp (-100*firstLevel q)) < exp (-7*q)^4 * P.card := by
+   have hc := h.const
+@@ -64,7 +66,7 @@ theorem Large.rad (h : Large N q C) (hy : Range q y) :
+   cap_bound
+   linarith [h.ge,h.poly,hy.2]
+ 
+-theorem Large.disk_cost (h : Large P.card q C) (hp : ratio P ≤ 1) (hy : Range q y) :
++theorem Large.disk_cost (h : Large P.card q C) (hp : ratio P ≤ exp q) (hy : Range q y) :
+     (distinctDistances P:ℝ) * (64*C*Real.log (middle q) +
+       (7744*exp (3000*q)^96/exp (-y))^4*exp (-100*y)) < P.card/16 := by
+   have hc := h.const
+@@ -76,7 +78,7 @@ theorem Large.disk_cost (h : Large P.card q C) (hp : ratio P ≤ 1) (hy : Range
+   split <;> linarith [h.size,large_level h.size hy.1]
+ 
+ theorem Large.loss_bound {s : ℝ} {E : Finset ℂ}
+-    (h : Large P.card q C) (hp : ratio P ≤ 1)
++    (h : Large P.card q C) (hp : ratio P ≤ exp q)
+     (he : Extraction P z (density q) (baseError P q C) (exp (3000*q)) s E) :
+     ((P \ E).card:ℝ) ≤ exp (-10*q)*P.card ∧ 3*P.card ≤ 4*E.card := by
+   have hv := h.discard (h.distances hp)
+diff --git a/Erdos89/PassingDensity.lean b/Erdos89/PassingDensity.lean
+index 84da824..d561e61 100644
+--- a/Erdos89/PassingDensity.lean
++++ b/Erdos89/PassingDensity.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.SampleEstimate
+ 
+ @[expose] public section
+@@ -281,6 +283,14 @@ theorem Half.balance (h : Half F J I) : volume J = 2*volume I := by
+   change volume I + volume (I.image F.mirror.act) = _
+   rw [volume_mirror,two_mul]
+ 
++/-- The passing rate with a margin `exp (0.01*X)` over `half_pass`. -/
++theorem half_pass_strong (h : Mild s₀) (ht : Half F (tests s₀) I) (hx : 100 ≤ X) :
++    exp (0.41*X) ≤ passingRate I * √(L P.card) := by
++  have hl := h.total (tests_fit s₀).range
++  rw [ht.balance] at hl
++  rw [s₀.sqrt_size,passingRate,← exp_add,exp_le_exp]
++  linarith
++
+ theorem half_pass (h : Mild s₀) (ht : Half F (tests s₀) I) (hx : 100 ≤ X) :
+     exp (-(b/2)*X) ≤ passingRate I ∧
+     exp (0.4*X) ≤ passingRate I * √(L P.card) := by
+@@ -559,7 +569,7 @@ theorem passing_choices (hb : 1000 < b) :
+   obtain ⟨ha,hb',hc⟩ := hh P F sh I hm ht
+   have hp := half_pass hm ht hx
+   refine ⟨le_trans (exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by linarith) sh.xp)) hp.1,
+-    hp.2,filter_subset ..,he,ha,hb',?_⟩
++    hp.2,filter_subset ..,he,ha,hb',?_,half_pass_strong hm ht hx⟩
+   have hr := congrArg (Nat.cast (R := ℝ)) (card_sdiff_add_card_eq_card he)
+   rw [Nat.cast_add] at hr
+   linarith only [hr,hc,hl]
+diff --git a/Erdos89/PopulationBand.lean b/Erdos89/PopulationBand.lean
+index 27ed141..2bb775c 100644
+--- a/Erdos89/PopulationBand.lean
++++ b/Erdos89/PopulationBand.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.LabelAction
+ 
+ @[expose] public section
+@@ -228,10 +230,10 @@ theorem card_inner (hs : D ⊆ P ×ˢ P) :
+   have he := card_sdiff_add_card_inter D P.offDiag
+   exact_mod_cast (show D.card ≤ (D ∩ P.offDiag).card + P.card by omega)
+ 
+-theorem rectangle_cs (hn : 0 < P.card) (hp : ratio P ≤ 1)
++theorem rectangle_cs {Kr : ℝ} (hn : 0 < P.card) (hp : ratio P ≤ Kr)
+     (hs : D ⊆ P ×ˢ P) (hw : 0 ≤ W)
+     (ha : (P.card:ℝ)^2 ≤ W * D.card) (hb : 2*W ≤ P.card) :
+-    (P.card:ℝ)^3 * √(L P.card) ≤ 4*W^2*(comparisons (Inner P D) lengthOf).card := by
++    (P.card:ℝ)^3 * √(L P.card) ≤ 4*W^2*Kr*(comparisons (Inner P D) lengthOf).card := by
+   have h₀ : (P.card:ℝ)^2 ≤ 2*W*(Inner P D).card := by
+     linarith only [ha,mul_le_mul_of_nonneg_left (card_inner hs) hw,
+       mul_le_mul_of_nonneg_right hb (Nat.cast_nonneg (α:=ℝ) P.card)]
+@@ -240,20 +242,22 @@ theorem rectangle_cs (hn : 0 < P.card) (hp : ratio P ≤ 1)
+   have h₂ : ((Inner P D).card:ℝ)^2 ≤
+       distinctDistances P * (comparisons (Inner P D) lengthOf).card := by exact_mod_cast h₁
+   unfold ratio at hp
+-  rw [div_le_iff₀ (by positivity),one_mul] at hp
++  rw [div_le_iff₀ (by positivity)] at hp
+   have h₃ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (sq_nonneg _) h₀ 2) (sqrt_nonneg (L P.card))
+   apply le_of_mul_le_mul_left _ (Nat.cast_pos.mpr hn : (0:ℝ) < P.card)
+   linarith only [h₃,mul_le_mul_of_nonneg_right h₂ (by positivity : 0 ≤ W^2*√(L P.card)),
+     mul_le_mul_of_nonneg_right hp
+       (by positivity : 0 ≤ W^2*(comparisons (Inner P D) lengthOf).card)]
+ 
+-theorem Regular.first (r : Regular P C H) (hp : ratio P ≤ 1)
++theorem Regular.first {Kr : ℝ} (r : Regular P C H) (hp : ratio P ≤ Kr)
+     (hw : 0 ≤ W) (hb : 2*W ≤ P.card)
+-    (he : 4*W^2*(d+128*C*P.card^3*log H) < (P.card:ℝ)^3 * √(L P.card)) :
++    (he : 4*W^2*Kr*(d+128*C*P.card^3*log H) < (P.card:ℝ)^3 * √(L P.card)) :
+     RectLaw P H K W d := by
+   intro D hs _ ha
+   apply many_of_bound r
+-  exact lt_of_mul_lt_mul_left (he.trans_le (rectangle_cs r.nonempty hp hs hw ha hb)) (by positivity)
++  have hk : 0 ≤ Kr := le_trans (by unfold ratio; positivity) hp
++  exact lt_of_mul_lt_mul_left (he.trans_le (rectangle_cs r.nonempty hp hs hw ha hb))
++    (by positivity)
+ 
+ end Erdos89.Local
+ 
+diff --git a/Erdos89/Precision.lean b/Erdos89/Precision.lean
+index 37fda0e..84f894c 100644
+--- a/Erdos89/Precision.lean
++++ b/Erdos89/Precision.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.SideScale
+ 
+ @[expose] public section
+@@ -79,7 +81,7 @@ theorem Large.prec_loss (h : Large N q C) (hy : Range q y) :
+ def baseError (P : Finset ℂ) (q C : ℝ) :=
+   discarded P.card (distinctDistances P) C q
+ 
+-theorem Large.slopes (h : Large P.card q C) (hp : ratio P ≤ 1)
++theorem Large.slopes (h : Large P.card q C) (hp : ratio P ≤ exp q)
+     (hC : SparseCount C) (a : Coordinate P) :
+     ∃ s E, Extraction P a.val (density q) (baseError P q C) (exp (3000*q)) s E ∧
+       ∀ y, Range q y → SlopeBound a E (middle q) (precision y) (exp (-100*y)) := by
+diff --git a/Erdos89/Pruning.lean b/Erdos89/Pruning.lean
+index 07d64a3..fd03af1 100644
+--- a/Erdos89/Pruning.lean
++++ b/Erdos89/Pruning.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.WitnessCells
+ 
+ @[expose] public section
+@@ -26,7 +28,7 @@ variable {S U : Finset ℂ} {G G' : Motion → Prop} {u v u' v' : ℝ}
+ variable {R : Finset Comparison} {g : Motion} {T M b : ℝ}
+ 
+ structure Regime (P : Finset ℂ) (q C : ℝ) : Prop extends Large P.card q C where
+-  ratio_le : ratio P ≤ 1
++  ratio_le : ratio P ≤ exp q
+   incidences : SparseCount C
+ 
+ def factor (q : ℝ) := exp (300*q)
+diff --git a/Erdos89/Regular.lean b/Erdos89/Regular.lean
+index 32bcea7..b89ecff 100644
+--- a/Erdos89/Regular.lean
++++ b/Erdos89/Regular.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.Supply
+ 
+ @[expose] public section
+@@ -41,7 +43,7 @@ theorem Large.outside (h : Large P.card q C) (hC : SparseCount C) :
+   cap_bound
+   linarith [h.size]
+ 
+-theorem Large.field_set (h : Large P.card q C) (hp : ratio P ≤ 1)
++theorem Large.field_set (h : Large P.card q C) (hp : ratio P ≤ exp q)
+     (F : Finset (Subfield ℂ)) (hf : ∀ E ∈ F, Stable E ∧ ¬Over P E)
+     (hs : Cap F.card (2*q)) : Supply P (fun g => ∀ E ∈ F, g.u ∉ E)
+       (exp (-17*q)*P.card^2) (exp (23*q)*P.card^3) := by
+@@ -78,7 +80,7 @@ theorem Large.field_set (h : Large P.card q C) (hp : ratio P ≤ 1)
+   linarith [h.size]
+ 
+ 
+-theorem Large.separation (h : Large P.card q C) (hp : ratio P ≤ 1) (hC : SparseCount C)
++theorem Large.separation (h : Large P.card q C) (hp : ratio P ≤ exp q) (hC : SparseCount C)
+     {K : Subfield ℂ} (ho : Over P K)
+     (A : Finset (K →+* ℂ)) (ha : Cap A.card q)
+     (he : ∀ E ∈ conflicts A, ¬Over P E) :
+diff --git a/Erdos89/RotationBox.lean b/Erdos89/RotationBox.lean
+index 777877f..17db8c2 100644
+--- a/Erdos89/RotationBox.lean
++++ b/Erdos89/RotationBox.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ -- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++-- Modified again in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
+ 
+ public import Erdos89.GroupingBox
+ 
+@@ -280,14 +281,21 @@ open Growth Project Passing
+ namespace Bounds
+ variable {ω ε C₀ c₀ ξ : ℝ}
+ 
+-theorem dist_budget (hp : ratio P ≤ 1) (hn : 2 ≤ P.card) (hω : 0 ≤ ω)
+-    (hw : exp (0.4*X) ≤ ω*√(L P.card)) :
++theorem dist_budget (hp : ratio P ≤ exp (0.01*X)) (hn : 2 ≤ P.card) (hω : 0 ≤ ω)
++    (hw : exp (0.41*X) ≤ ω*√(L P.card)) :
+     (distinctDistances P:ℝ)*exp (0.4*X) ≤ P.card*ω := by
+   have hn' : (0:ℝ) < P.card := by exact_mod_cast (show 0 < P.card by omega)
+-  rw [ratio,div_le_iff₀ hn',one_mul] at hp
+-  refine (mul_le_mul_of_nonneg_left hw (Nat.cast_nonneg _)).trans ?_
+-  rw [mul_left_comm, mul_comm ω]
+-  exact mul_le_mul_of_nonneg_right hp hω
++  rw [ratio,div_le_iff₀ hn'] at hp
++  have h : ((distinctDistances P:ℝ)*exp (0.4*X))*exp (0.01*X) ≤ (P.card*ω)*exp (0.01*X) :=
++    calc ((distinctDistances P:ℝ)*exp (0.4*X))*exp (0.01*X)
++        = (distinctDistances P:ℝ)*exp (0.41*X) := by
++          rw [mul_assoc,← exp_add,show (0.4:ℝ)*X+0.01*X = 0.41*X by ring]
++      _ ≤ (distinctDistances P:ℝ)*(ω*√(L P.card)) :=
++          mul_le_mul_of_nonneg_left hw (Nat.cast_nonneg _)
++      _ = ω*((distinctDistances P:ℝ)*√(L P.card)) := by ring
++      _ ≤ ω*(exp (0.01*X)*P.card) := mul_le_mul_of_nonneg_left hp hω
++      _ = (P.card*ω)*exp (0.01*X) := by ring
++  exact le_of_mul_le_mul_right h (exp_pos _)
+ 
+ theorem mass_cs (hd : (distinctDistances P:ℝ)*exp (0.4*X) ≤ P.card*ω) (hω : 0 ≤ ω)
+     (hc : (E.card:ℝ)^2 ≤ (distinctDistances P:ℝ)*exp (0.04*X)*Y)
+diff --git a/Erdos89/ScreenError.lean b/Erdos89/ScreenError.lean
+index b82ad7f..efa7738 100644
+--- a/Erdos89/ScreenError.lean
++++ b/Erdos89/ScreenError.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.PacketTrials
+ 
+ @[expose] public section
+@@ -305,7 +307,7 @@ structure Scene (P : Finset ℂ) (F : StableField) (b X : ℝ)
+   large : 1000 < b
+   pos : 1 ≤ X
+   card : 2 ≤ P.card
+-  few : ratio P ≤ 1
++  few : ratio P ≤ exp (0.01*X)
+   nonreal : Nonreal F
+ 
+ namespace Scene
+diff --git a/Erdos89/Simultaneous.lean b/Erdos89/Simultaneous.lean
+index d1a343f..f25ee1b 100644
+--- a/Erdos89/Simultaneous.lean
++++ b/Erdos89/Simultaneous.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.Flag
+ 
+ @[expose] public section
+@@ -58,10 +60,12 @@ theorem State.action (hs : State a I q S G v) (h : Large N q C) :
+ theorem Regime.over (h : Regime P q C) : Over P (coord P (middle q)) := by
+   have he : √(L P.card) = exp (50*q) := by
+     rw [h.log,← Real.exp_half,show 100*q/2 = 50*q by ring]
+-  apply over_coord h.four h.ratio_le h.incidences h.const.nonneg h.middle_ge
++  have he' : √(L P.card) / exp q = exp (49*q) := by
++    rw [he, ← Real.exp_sub]; ring_nf
++  apply over_coord' h.four (exp_pos q) h.ratio_le h.incidences h.const.nonneg h.middle_ge
+   · have := h.const
+-    rw [he,middle,Real.log_exp];cap_bound;linarith [h.size]
+-  rw [he];cap_bound;linarith [h.size]
++    rw [he',middle,Real.log_exp];cap_bound;linarith [h.size]
++  rw [he'];cap_bound;linarith [h.size]
+ 
+ structure Simultaneous (P : Finset ℂ) (q : ℝ) {K : Subfield ℂ}
+     (A : Finset (K →+* ℂ)) (a : A → Coordinate P) (S : Finset ℂ) (G : Motion → Prop) : Prop where
+diff --git a/Erdos89/SpreadResult.lean b/Erdos89/SpreadResult.lean
+index 0b31c09..419d483 100644
+--- a/Erdos89/SpreadResult.lean
++++ b/Erdos89/SpreadResult.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.LastScale
+ 
+ @[expose] public section
+@@ -173,7 +175,8 @@ def fieldSpread (n : ℕ) := spreadF (W n / 100)
+ /-- Spatial spread and the two-motion estimate, valid on all subsets
+ of the surviving points in the original coordinates. -/
+ theorem spread_result :
+-    ∃ M : ℝ, 1 ≤ M ∧ ∀ᶠ n : ℕ in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 →
++    ∃ M : ℝ, 1 ≤ M ∧ ∀ᶠ n : ℕ in atTop, ∀ P : Finset ℂ, P.card = n →
++      ratio P ≤ Real.exp (W n / 100) →
+     ∃ E ⊆ P, ((P \ E).card:ℝ) ≤ exp (-W n/200)*n ∧
+       LowOn E n (fieldSpread n) M ∧
+       ∃ d c : ℂ, d ≠ 0 ∧ (∀ x ∈ E.image (direct d c), ‖x‖ ≤ 1) ∧
+@@ -186,7 +189,8 @@ theorem spread_result :
+   filter_upwards [Scale.eventually_large C (by linarith),
+     ht.eventually_ge_atTop M,ht.eventually_ge_atTop (1024*credit+64)] with n hn h₁ h₂
+   rintro P rfl hp
+-  have hr : Regime P (W P.card/100) C := ⟨hn,hp,hc⟩
++  have hr : Regime P (W P.card/100) C :=
++    ⟨hn,hp,hc⟩
+   obtain ⟨E,he,hl,d,c,hd,hE,hs⟩ := extended hr hC ⟨by have := credit_pos; positivity,h₂⟩ hm hM h₁
+   exact ⟨E,he,by convert hl using 2; ring_nf,hm.original (root_scale hn) hd (card_le_card he)
+     hE hs,d,c,hd,hE,hs⟩
+diff --git a/Erdos89/UniformPlaces.lean b/Erdos89/UniformPlaces.lean
+index b7e05f3..1a64962 100644
+--- a/Erdos89/UniformPlaces.lean
++++ b/Erdos89/UniformPlaces.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.OrderLayers
+ 
+ @[expose] public section
+@@ -334,9 +336,9 @@ theorem stage_choice (hd : 0 < δ) (hj : 100 ≤ j) :
+   exact mul_le_mul_of_nonneg_right hj' (by linarith)
+ 
+ theorem region_first (C : ℝ) (hc : 1 ≤ C) (hC : SparseCount C) :
+-    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ exp (W n / 100) →
+       ∀ N, big 0.1 (W n) ≤ N → Region P C (big 0.15 (W n)) N 0.1 (W n) := by
+-  have he : ∀ᶠ x in atTop, 4 * (2*exp (0.001*x)*exp (0.001*x)^2)^2 *
++  have he : ∀ᶠ x in atTop, 4 * (2*exp (0.001*x)*exp (0.001*x)^2)^2 * exp (0.01*x) *
+       (C * exp (1*x) / exp (0.7*x) + 128*C*exp (0.15*x)) < exp (0.5*x) := by
+     rate_bound
+   have hu : ∀ᶠ x in atTop, 2 * (2*exp (0.001*x)*exp (0.001*x)^2) ≤ big 0.15 x := by
+@@ -359,7 +361,9 @@ theorem region_first (C : ℝ) (hc : 1 ≤ C) (hC : SparseCount C) :
+     rw [h] at hn
+     linarith
+   have hr : Regular P C (big 0.15 (W P.card)) := ⟨hC,by linarith,h₁,h₂⟩
+-  refine ⟨hr,hc,hn',big_mono hx (by norm_num),hN,hr.first hp (by positivity) (hu.trans hn') ?_⟩
++  have hp' : ratio P ≤ exp (0.01*W P.card) := by
++    rwa [show (0.01:ℝ)*W P.card = W P.card / 100 by ring]
++  refine ⟨hr,hc,hn',big_mono hx (by norm_num),hN,hr.first hp' (by positivity) (hu.trans hn') ?_⟩
+   rw [one_mul,hw,show (0.5:ℝ)*W P.card = W P.card / 2 by ring,Real.exp_half,hw] at he
+   unfold Local.scale big
+   rw [log_exp]
+diff --git a/Erdos89/WideField.lean b/Erdos89/WideField.lean
+index 25f8865..e938c6b 100644
+--- a/Erdos89/WideField.lean
++++ b/Erdos89/WideField.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++
+ public import Erdos89.HeightPass
+ 
+ @[expose] public section
+@@ -401,7 +403,7 @@ theorem long_side (ha : 0 < a) (hb : ρ+a < 1) :
+   exact l.wide (exp_pos _).le (exp_pos _).le (by rw [hp]; exact he.trans hn)
+ 
+ theorem wide_field (ha : 0 < a) (hb : ρ+a < 0.08) :
+-    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ 1 →
++    ∀ᶠ n in atTop, ∀ P : Finset ℂ, P.card = n → ratio P ≤ Real.exp (W n / 100) →
+       ∀ {F : StableField} (l : Prepared P F (exp (ρ*W n))) (z : ℂ), z ≠ 0 →
+         ∀ E : Subfield ℂ, (∀ i, big a (W n) ≤ l.chart.M i → l.chart.β i / z ∈ E) →
+         F.K ≤ E := by
+@@ -409,7 +411,8 @@ theorem wide_field (ha : 0 < a) (hb : ρ+a < 0.08) :
+   filter_upwards [Scale.eventually_large C (by linarith),tendsto_W.eventually (side_estimate ha hb)]
+     with n hn he
+   rintro P rfl hp F l z hz E h
+-  have hr : Scale.Regime P (W P.card / 100) C := ⟨hn,hp,hC⟩
++  have hr : Scale.Regime P (W P.card / 100) C :=
++    ⟨hn,hp,hC⟩
+   have ht := (l.toLayout.labels (exp_pos _).le (exp_pos (a*W P.card)).le).trans_lt he
+   rw [show big 0.08 (W P.card) = Scale.middle (W P.card/100) by
+     unfold big Scale.middle; congr 2; ring] at ht

@@ -1,0 +1,661 @@
+@AddCommGroup.toAddCommMonoid.{u_1} : {G : Type u_1} → [self : AddCommGroup.{u_1} G] → AddCommMonoid.{u_1} G
+@AddCommGroup.toAddGroup.{u_1} : {G : Type u_1} → [self : AddCommGroup.{u_1} G] → AddGroup.{u_1} G
+AddCommGroup.toIntModule.{u_1} : (M : Type u_1) →
+  [inst : AddCommGroup.{u_1} M] → @Module.{0, u_1} Int M Int.instSemiring (@AddCommGroup.toAddCommMonoid.{u_1} M inst)
+@AddCommMonoidWithOne.toAddMonoidWithOne.{u_1} : {R : Type u_1} →
+  [self : AddCommMonoidWithOne.{u_1} R] → AddMonoidWithOne.{u_1} R
+@AddGroup.toSubNegMonoid.{u_1} : {A : Type u_1} → [self : AddGroup.{u_1} A] → SubNegMonoid.{u_1} A
+@AddGroupWithOne.toAddMonoidWithOne.{u_1} : {R : Type u_1} → [self : AddGroupWithOne.{u_1} R] → AddMonoidWithOne.{u_1} R
+@AddMonoid.toAddZeroClass.{u_1} : {M : Type u_1} → [self : AddMonoid.{u_1} M] → AddZeroClass.{u_1} M
+@AddMonoidWithOne.toAddMonoid.{u_1} : {R : Type u_1} → [self : AddMonoidWithOne.{u_1} R] → AddMonoid.{u_1} R
+@AddMonoidWithOne.toNatCast.{u_1} : {R : Type u_1} → [self : AddMonoidWithOne.{u_1} R] → NatCast.{u_1} R
+AddSubmonoidClass.{u_1,
+  u_2} : (S : Type u_1) → (M : outParam.{u_2 + 2} (Type u_2)) → [AddZeroClass.{u_2} M] → [SetLike.{u_1, u_2} S M] → Prop
+@AddSubmonoidClass.toAddCommMonoid.{u_1,
+    u_2} : {M : Type u_2} →
+  [inst : AddCommMonoid.{u_2} M] →
+    {A : Type u_1} →
+      [inst_1 : SetLike.{u_1, u_2} A M] →
+        [@AddSubmonoidClass.{u_1, u_2} A M (@AddMonoid.toAddZeroClass.{u_2} M (@AddCommMonoid.toAddMonoid.{u_2} M inst))
+              inst_1] →
+          (S : A) →
+            AddCommMonoid.{u_2}
+              (@Subtype.{u_2 + 1} M fun (x : M) =>
+                @Membership.mem.{u_2, u_1} M A (@SetLike.instMembership.{u_1, u_2} A M inst_1) S x)
+@AddZero.toZero.{u_1} : {M : Type u_1} → [self : AddZero.{u_1} M] → Zero.{u_1} M
+@AddZeroClass.toAddZero.{u_1} : {M : Type u_1} → [self : AddZeroClass.{u_1} M] → AddZero.{u_1} M
+And : (a b : Prop) → Prop
+Bool.true : Bool
+@CommCStarAlgebra.toNormedCommRing.{u_1} : {A : Type u_1} → [self : CommCStarAlgebra.{u_1} A] → NormedCommRing.{u_1} A
+@CommRing.toCommSemiring.{u_1} : {α : Type u_1} → [s : CommRing.{u_1} α] → CommSemiring.{u_1} α
+@CommRing.toNonAssocCommRing.{u_1} : {α : Type u_1} → [CommRing.{u_1} α] → NonAssocCommRing.{u_1} α
+@CommRing.toRing.{u_1} : {α : Type u_1} → [self : CommRing.{u_1} α] → Ring.{u_1} α
+@CommSemiring.toSemiring.{u_1} : {R : Type u_1} → [self : CommSemiring.{u_1} R] → Semiring.{u_1} R
+Complex : Type
+Complex.addCommGroup : AddCommGroup.{0} Complex
+Complex.commRing : CommRing.{0} Complex
+Complex.instAdd : Add.{0} Complex
+Complex.instAddCommMonoid : AddCommMonoid.{0} Complex
+Complex.instCharZero : @CharZero.{0} Complex (@AddGroupWithOne.toAddMonoidWithOne.{0} Complex Complex.addGroupWithOne)
+Complex.instCommSemiring : CommSemiring.{0} Complex
+Complex.instDecidableEq : DecidableEq.{1} Complex
+Complex.instField : Field.{0} Complex
+Complex.instMul : Mul.{0} Complex
+Complex.instNorm : Norm.{0} Complex
+Complex.instNormedField : NormedField.{0} Complex
+Complex.instRCLike : RCLike.{0} Complex
+Complex.instSemiring : Semiring.{0} Complex
+Complex.instStarRing : @StarRing.{0} Complex
+  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing)))
+Complex.instZero : Zero.{0} Complex
+@DFunLike.coe.{u_1, u_2,
+    u_3} : {F : Sort u_1} →
+  {α : outParam.{u_2 + 1} (Sort u_2)} →
+    {β : outParam.{max u_2 (u_3 + 1)} (α → Sort u_3)} → [self : DFunLike.{u_1, u_2, u_3} F α β] → F → (a : α) → β a
+@Dist.dist.{u_1} : {α : Type u_1} → [self : Dist.{u_1} α] → α → α → Real
+@Distrib.toMul.{u_1} : {R : Type u_1} → [self : Distrib.{u_1} R] → Mul.{u_1} R
+@DistribMulAction.toDistribSMul.{u_1,
+    u_2} : {M : Type u_1} →
+  {A : Type u_2} →
+    [inst : Monoid.{u_1} M] →
+      [inst_1 : AddMonoid.{u_2} A] →
+        [@DistribMulAction.{u_1, u_2} M A inst inst_1] →
+          @DistribSMul.{u_1, u_2} M A (@AddMonoid.toAddZeroClass.{u_2} A inst_1)
+@DistribSMul.toSMulZeroClass.{u_1,
+    u_2} : {M : Type u_1} →
+  {A : Type u_2} →
+    {inst : AddZeroClass.{u_2} A} →
+      [self : @DistribSMul.{u_1, u_2} M A inst] →
+        @SMulZeroClass.{u_1, u_2} M A (@AddZero.toZero.{u_2} A (@AddZeroClass.toAddZero.{u_2} A inst))
+@DivInvMonoid.toDiv.{u_1} : {G : Type u_1} → [self : DivInvMonoid.{u_1} G] → Div.{u_1} G
+@DivisionRing.toRatAlgebra.{u_1} : {R : Type u_1} →
+  [inst : DivisionRing.{u_1} R] →
+    [@CharZero.{u_1} R
+          (@AddGroupWithOne.toAddMonoidWithOne.{u_1} R
+            (@Ring.toAddGroupWithOne.{u_1} R (@DivisionRing.toRing.{u_1} R inst)))] →
+      @Algebra.{0, u_1} Rat R Rat.commSemiring (@Ring.toSemiring.{u_1} R (@DivisionRing.toRing.{u_1} R inst))
+@DivisionRing.toRing.{u_1} : {K : Type u_1} → [self : DivisionRing.{u_1} K] → Ring.{u_1} K
+@Eq.{u_1} : {α : Sort u_1} → α → α → Prop
+@Exists.{u_1} : {α : Sort u_1} → (p : α → Prop) → Prop
+@Field.toCommRing.{u_1} : {K : Type u_1} → [self : Field.{u_1} K] → CommRing.{u_1} K
+@Field.toDivisionRing.{u_1} : {K : Type u_1} → [self : Field.{u_1} K] → DivisionRing.{u_1} K
+@Field.toSemifield.{u_1} : {K : Type u_1} → [Field.{u_1} K] → Semifield.{u_1} K
+FiniteDimensional.{u_1,
+  u_2} : (K : Type u_1) →
+  (V : Type u_2) →
+    [inst : DivisionRing.{u_1} K] →
+      [inst_1 : AddCommGroup.{u_2} V] →
+        [@Module.{u_1, u_2} K V (@Ring.toSemiring.{u_1} K (@DivisionRing.toRing.{u_1} K inst))
+              (@AddCommGroup.toAddCommMonoid.{u_2} V inst_1)] →
+          Prop
+Finset.{u_1} : (α : Type u_1) → Type u_1
+@Finset.card.{u_1} : {α : Type u_1} → (s : Finset.{u_1} α) → Nat
+@Finset.filter.{u_1} : {α : Type u_1} →
+  (p : α → Prop) → [@DecidablePred.{u_1 + 1} α p] → (s : Finset.{u_1} α) → Finset.{u_1} α
+@Finset.image.{u_1,
+    u_2} : {α : Type u_1} →
+  {β : Type u_2} → [DecidableEq.{u_2 + 1} β] → (f : α → β) → (s : Finset.{u_1} α) → Finset.{u_2} β
+@Finset.instPartialOrder.{u_1} : {α : Type u_1} → PartialOrder.{u_1} (Finset.{u_1} α)
+@Finset.instSProd.{u_1,
+    u_2} : {α : Type u_1} →
+  {β : Type u_2} →
+    SProd.{u_1, u_2, max u_2 u_1} (Finset.{u_1} α) (Finset.{u_2} β) (Finset.{max u_2 u_1} (Prod.{u_1, u_2} α β))
+@Finset.instSetLike.{u_1} : {α : Type u_1} → SetLike.{u_1, u_1} (Finset.{u_1} α) α
+@Finset.offDiag.{u_1} : {α : Type u_1} → (s : Finset.{u_1} α) → Finset.{u_1} (Prod.{u_1, u_1} α α)
+@Finset.prod.{u_1,
+    u_2} : {ι : Type u_1} → {M : Type u_2} → [CommMonoid.{u_2} M] → (s : Finset.{u_1} ι) → (f : ι → M) → M
+@Finset.univ.{u_1} : {α : Type u_1} → [Fintype.{u_1} α] → Finset.{u_1} α
+@FractionalIdeal.{u_1,
+    u_2} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    (S :
+        @Submonoid.{u_1} R
+          (@MulZeroOneClass.toMulOneClass.{u_1} R
+            (@instMulZeroOneClassOfSemiring.{u_1} R
+              (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst))))) →
+      (P : Type u_2) →
+        [inst_1 : CommRing.{u_2} P] →
+          [@Algebra.{u_1, u_2} R P (@CommRing.toCommSemiring.{u_1} R inst)
+                (@CommSemiring.toSemiring.{u_2} P (@CommRing.toCommSemiring.{u_2} P inst_1))] →
+            Type u_2
+@FractionalIdeal.absNorm.{u_1,
+    u_2} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    [@IsDedekindDomain.{u_1} R inst] →
+      [@Module.Free.{0, u_1} Int R Int.instSemiring
+            (@Semiring.toAddCommMonoid.{u_1} R
+              (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst)))
+            (@AddCommGroup.toIntModule.{u_1} R (@Ring.toAddCommGroup.{u_1} R (@CommRing.toRing.{u_1} R inst)))] →
+        [@Module.Finite.{0, u_1} Int R Int.instSemiring
+              (@Semiring.toAddCommMonoid.{u_1} R
+                (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst)))
+              (@AddCommGroup.toIntModule.{u_1} R (@Ring.toAddCommGroup.{u_1} R (@CommRing.toRing.{u_1} R inst)))] →
+          {K : Type u_2} →
+            [inst_4 : CommRing.{u_2} K] →
+              [inst_5 :
+                  @Algebra.{u_1, u_2} R K (@CommRing.toCommSemiring.{u_1} R inst)
+                    (@CommSemiring.toSemiring.{u_2} K (@CommRing.toCommSemiring.{u_2} K inst_4))] →
+                [@IsFractionRing.{u_1, u_2} R (@CommRing.toCommSemiring.{u_1} R inst) K
+                      (@CommRing.toCommSemiring.{u_2} K inst_4) inst_5] →
+                  @MonoidWithZeroHom.{u_2, 0}
+                    (@FractionalIdeal.{u_1, u_2} R inst
+                      (@nonZeroDivisors.{u_1} R
+                        (@Semiring.toMonoidWithZero.{u_1} R
+                          (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst))))
+                      K inst_4 inst_5)
+                    Rat
+                    (@instMulZeroOneClassOfSemiring.{u_2}
+                      (@FractionalIdeal.{u_1, u_2} R inst
+                        (@nonZeroDivisors.{u_1} R
+                          (@Semiring.toMonoidWithZero.{u_1} R
+                            (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst))))
+                        K inst_4 inst_5)
+                      (@CommSemiring.toSemiring.{u_2}
+                        (@FractionalIdeal.{u_1, u_2} R inst
+                          (@nonZeroDivisors.{u_1} R
+                            (@Semiring.toMonoidWithZero.{u_1} R
+                              (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst))))
+                          K inst_4 inst_5)
+                        (@FractionalIdeal.commSemiring.{u_1, u_2} R inst
+                          (@nonZeroDivisors.{u_1} R
+                            (@Semiring.toMonoidWithZero.{u_1} R
+                              (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst))))
+                          K inst_4 inst_5)))
+                    (@instMulZeroOneClassOfSemiring.{0} Rat Rat.semiring)
+@FractionalIdeal.commSemiring.{u_1,
+    u_2} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {S :
+        @Submonoid.{u_1} R
+          (@MulZeroOneClass.toMulOneClass.{u_1} R
+            (@instMulZeroOneClassOfSemiring.{u_1} R
+              (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst))))} →
+      {P : Type u_2} →
+        [inst_1 : CommRing.{u_2} P] →
+          [inst_2 :
+              @Algebra.{u_1, u_2} R P (@CommRing.toCommSemiring.{u_1} R inst)
+                (@CommSemiring.toSemiring.{u_2} P (@CommRing.toCommSemiring.{u_2} P inst_1))] →
+            CommSemiring.{u_2} (@FractionalIdeal.{u_1, u_2} R inst S P inst_1 inst_2)
+@FractionalIdeal.instSetLike.{u_1,
+    u_2} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {S :
+        @Submonoid.{u_1} R
+          (@MulZeroOneClass.toMulOneClass.{u_1} R
+            (@instMulZeroOneClassOfSemiring.{u_1} R
+              (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst))))} →
+      {P : Type u_2} →
+        [inst_1 : CommRing.{u_2} P] →
+          [inst_2 :
+              @Algebra.{u_1, u_2} R P (@CommRing.toCommSemiring.{u_1} R inst)
+                (@CommSemiring.toSemiring.{u_2} P (@CommRing.toCommSemiring.{u_2} P inst_1))] →
+            SetLike.{u_2, u_2} (@FractionalIdeal.{u_1, u_2} R inst S P inst_1 inst_2) P
+@FractionalIdeal.instZero.{u_1,
+    u_2} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    (S :
+        @Submonoid.{u_1} R
+          (@MulZeroOneClass.toMulOneClass.{u_1} R
+            (@instMulZeroOneClassOfSemiring.{u_1} R
+              (@CommSemiring.toSemiring.{u_1} R (@CommRing.toCommSemiring.{u_1} R inst))))) →
+      {P : Type u_2} →
+        [inst_1 : CommRing.{u_2} P] →
+          [inst_2 :
+              @Algebra.{u_1, u_2} R P (@CommRing.toCommSemiring.{u_1} R inst)
+                (@CommSemiring.toSemiring.{u_2} P (@CommRing.toCommSemiring.{u_2} P inst_1))] →
+            Zero.{u_2} (@FractionalIdeal.{u_1, u_2} R inst S P inst_1 inst_2)
+@HAdd.hAdd.{u_1, u_2,
+    u_3} : {α : Type u_1} →
+  {β : Type u_2} → {γ : outParam.{u_3 + 2} (Type u_3)} → [self : HAdd.{u_1, u_2, u_3} α β γ] → α → β → γ
+@HDiv.hDiv.{u_1, u_2,
+    u_3} : {α : Type u_1} →
+  {β : Type u_2} → {γ : outParam.{u_3 + 2} (Type u_3)} → [self : HDiv.{u_1, u_2, u_3} α β γ] → α → β → γ
+@HMul.hMul.{u_1, u_2,
+    u_3} : {α : Type u_1} →
+  {β : Type u_2} → {γ : outParam.{u_3 + 2} (Type u_3)} → [self : HMul.{u_1, u_2, u_3} α β γ] → α → β → γ
+@HPow.hPow.{u_1, u_2,
+    u_3} : {α : Type u_1} →
+  {β : Type u_2} → {γ : outParam.{u_3 + 2} (Type u_3)} → [self : HPow.{u_1, u_2, u_3} α β γ] → α → β → γ
+@HSub.hSub.{u_1, u_2,
+    u_3} : {α : Type u_1} →
+  {β : Type u_2} → {γ : outParam.{u_3 + 2} (Type u_3)} → [self : HSub.{u_1, u_2, u_3} α β γ] → α → β → γ
+Int : Type
+@Int.cast.{u_1} : {R : Type u_1} → [IntCast.{u_1} R] → Int → R
+Int.instSemiring : Semiring.{0} Int
+IntermediateField.{u_1,
+  u_2} : (K : Type u_1) →
+  (L : Type u_2) →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Field.{u_2} L] →
+        [@Algebra.{u_1, u_2} K L (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+              (@CommSemiring.toSemiring.{u_2} L
+                (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1)))] →
+          Type u_2
+@IntermediateField.instSetLike.{u_1,
+    u_2} : {K : Type u_1} →
+  {L : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Field.{u_2} L] →
+        [inst_2 :
+            @Algebra.{u_1, u_2} K L (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+              (@CommSemiring.toSemiring.{u_2} L
+                (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1)))] →
+          SetLike.{u_2, u_2} (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) L
+@IntermediateField.instSubfieldClass.{u_1,
+    u_2} : ∀ {K : Type u_1} {L : Type u_2} [inst : Field.{u_1} K] [inst_1 : Field.{u_2} L]
+  [inst_2 :
+    @Algebra.{u_1, u_2} K L (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+      (@CommSemiring.toSemiring.{u_2} L (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1)))],
+  @SubfieldClass.{u_2, u_2} (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) L
+    (@Field.toDivisionRing.{u_2} L inst_1) (@IntermediateField.instSetLike.{u_1, u_2} K L inst inst_1 inst_2)
+@IntermediateField.module'.{u_1, u_2,
+    u_3} : {K : Type u_1} →
+  {L : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Field.{u_2} L] →
+        [inst_2 :
+            @Algebra.{u_1, u_2} K L (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+              (@CommSemiring.toSemiring.{u_2} L
+                (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1)))] →
+          (S : @IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) →
+            {R : Type u_3} →
+              [inst_3 : Semiring.{u_3} R] →
+                [inst_4 : SMul.{u_3, u_1} R K] →
+                  [inst_5 :
+                      @Module.{u_3, u_2} R L inst_3
+                        (@Semiring.toAddCommMonoid.{u_2} L
+                          (@CommSemiring.toSemiring.{u_2} L
+                            (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1))))] →
+                    [@IsScalarTower.{u_3, u_1, u_2} R K L inst_4
+                          (@Algebra.toSMul.{u_1, u_2} K L
+                            (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+                            (@CommSemiring.toSemiring.{u_2} L
+                              (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1)))
+                            inst_2)
+                          (@SMulZeroClass.toSMul.{u_3, u_2} R L
+                            (@AddZero.toZero.{u_2} L
+                              (@AddZeroClass.toAddZero.{u_2} L
+                                (@AddMonoid.toAddZeroClass.{u_2} L
+                                  (@AddMonoidWithOne.toAddMonoid.{u_2} L
+                                    (@AddGroupWithOne.toAddMonoidWithOne.{u_2} L
+                                      (@Ring.toAddGroupWithOne.{u_2} L
+                                        (@DivisionRing.toRing.{u_2} L (@Field.toDivisionRing.{u_2} L inst_1))))))))
+                            (@DistribSMul.toSMulZeroClass.{u_3, u_2} R L
+                              (@AddMonoid.toAddZeroClass.{u_2} L
+                                (@AddMonoidWithOne.toAddMonoid.{u_2} L
+                                  (@AddGroupWithOne.toAddMonoidWithOne.{u_2} L
+                                    (@Ring.toAddGroupWithOne.{u_2} L
+                                      (@DivisionRing.toRing.{u_2} L (@Field.toDivisionRing.{u_2} L inst_1))))))
+                              (@DistribMulAction.toDistribSMul.{u_3, u_2} R L (@Semiring.toMonoid.{u_3} R inst_3)
+                                (@AddMonoidWithOne.toAddMonoid.{u_2} L
+                                  (@AddGroupWithOne.toAddMonoidWithOne.{u_2} L
+                                    (@Ring.toAddGroupWithOne.{u_2} L
+                                      (@DivisionRing.toRing.{u_2} L (@Field.toDivisionRing.{u_2} L inst_1)))))
+                                (@Module.toDistribMulAction.{u_3, u_2} R L inst_3
+                                  (@Semiring.toAddCommMonoid.{u_2} L
+                                    (@CommSemiring.toSemiring.{u_2} L
+                                      (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1))))
+                                  inst_5))))] →
+                      @Module.{u_3, u_2} R
+                        (@Subtype.{u_2 + 1} L fun (x : L) =>
+                          @Membership.mem.{u_2, u_2} L (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2)
+                            (@SetLike.instMembership.{u_2, u_2} (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) L
+                              (@IntermediateField.instSetLike.{u_1, u_2} K L inst inst_1 inst_2))
+                            S x)
+                        inst_3
+                        (@AddSubmonoidClass.toAddCommMonoid.{u_2, u_2} L
+                          (@Semiring.toAddCommMonoid.{u_2} L
+                            (@CommSemiring.toSemiring.{u_2} L
+                              (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1))))
+                          (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2)
+                          (@IntermediateField.instSetLike.{u_1, u_2} K L inst inst_1 inst_2)
+                          (@SubsemiringClass.toAddSubmonoidClass.{u_2, u_2}
+                            (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) L
+                            (@Semiring.toNonAssocSemiring.{u_2} L
+                              (@CommSemiring.toSemiring.{u_2} L
+                                (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1))))
+                            (@IntermediateField.instSetLike.{u_1, u_2} K L inst inst_1 inst_2)
+                            (@SubringClass.toSubsemiringClass.{u_2, u_2}
+                              (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) L
+                              (@NonAssocCommRing.toNonAssocRing.{u_2} L
+                                (@CommRing.toNonAssocCommRing.{u_2} L (@Field.toCommRing.{u_2} L inst_1)))
+                              (@IntermediateField.instSetLike.{u_1, u_2} K L inst inst_1 inst_2)
+                              (@SubfieldClass.toSubringClass.{u_2, u_2}
+                                (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) L
+                                (@Field.toDivisionRing.{u_2} L inst_1)
+                                (@IntermediateField.instSetLike.{u_1, u_2} K L inst inst_1 inst_2)
+                                (@IntermediateField.instSubfieldClass.{u_1, u_2} K L inst inst_1 inst_2))))
+                          S)
+@IntermediateField.toField.{u_1,
+    u_2} : {K : Type u_1} →
+  {L : Type u_2} →
+    [inst : Field.{u_1} K] →
+      [inst_1 : Field.{u_2} L] →
+        [inst_2 :
+            @Algebra.{u_1, u_2} K L (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))
+              (@CommSemiring.toSemiring.{u_2} L
+                (@Semifield.toCommSemiring.{u_2} L (@Field.toSemifield.{u_2} L inst_1)))] →
+          (S : @IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) →
+            Field.{u_2}
+              (@Subtype.{u_2 + 1} L fun (x : L) =>
+                @Membership.mem.{u_2, u_2} L (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2)
+                  (@SetLike.instMembership.{u_2, u_2} (@IntermediateField.{u_1, u_2} K L inst inst_1 inst_2) L
+                    (@IntermediateField.instSetLike.{u_1, u_2} K L inst inst_1 inst_2))
+                  S x)
+IsDedekindDomain.{u_1} : (A : Type u_1) → [CommRing.{u_1} A] → Prop
+IsFractionRing.{u_1,
+  u_2} : (R : Type u_1) →
+  [inst : CommSemiring.{u_1} R] →
+    (K : Type u_2) →
+      [inst_1 : CommSemiring.{u_2} K] → [@Algebra.{u_1, u_2} R K inst (@CommSemiring.toSemiring.{u_2} K inst_1)] → Prop
+IsScalarTower.{u_1, u_2,
+  u_3} : (M : Type u_1) →
+  (N : Type u_2) → (α : Type u_3) → [SMul.{u_1, u_2} M N] → [SMul.{u_2, u_3} N α] → [SMul.{u_1, u_3} M α] → Prop
+@IsScalarTower.rat.{u_1,
+    u_2} : ∀ {R : Type u_1} {M : Type u_2} [inst : Ring.{u_1} R] [inst_1 : AddCommGroup.{u_2} M]
+  [inst_2 : @Module.{u_1, u_2} R M (@Ring.toSemiring.{u_1} R inst) (@AddCommGroup.toAddCommMonoid.{u_2} M inst_1)]
+  [inst_3 : @Module.{0, u_1} Rat R Rat.semiring (@Semiring.toAddCommMonoid.{u_1} R (@Ring.toSemiring.{u_1} R inst))]
+  [inst_4 : @Module.{0, u_2} Rat M Rat.semiring (@AddCommGroup.toAddCommMonoid.{u_2} M inst_1)],
+  @IsScalarTower.{0, u_1, u_2} Rat R M
+    (@SMulZeroClass.toSMul.{0, u_1} Rat R
+      (@AddZero.toZero.{u_1} R
+        (@AddZeroClass.toAddZero.{u_1} R
+          (@AddMonoid.toAddZeroClass.{u_1} R
+            (@AddMonoidWithOne.toAddMonoid.{u_1} R
+              (@AddGroupWithOne.toAddMonoidWithOne.{u_1} R (@Ring.toAddGroupWithOne.{u_1} R inst))))))
+      (@DistribSMul.toSMulZeroClass.{0, u_1} Rat R
+        (@AddMonoid.toAddZeroClass.{u_1} R
+          (@AddMonoidWithOne.toAddMonoid.{u_1} R
+            (@AddGroupWithOne.toAddMonoidWithOne.{u_1} R (@Ring.toAddGroupWithOne.{u_1} R inst))))
+        (@DistribMulAction.toDistribSMul.{0, u_1} Rat R Rat.monoid
+          (@AddMonoidWithOne.toAddMonoid.{u_1} R
+            (@AddGroupWithOne.toAddMonoidWithOne.{u_1} R (@Ring.toAddGroupWithOne.{u_1} R inst)))
+          (@Module.toDistribMulAction.{0, u_1} Rat R Rat.semiring
+            (@Semiring.toAddCommMonoid.{u_1} R (@Ring.toSemiring.{u_1} R inst)) inst_3))))
+    (@SMulZeroClass.toSMul.{u_1, u_2} R M
+      (@AddZero.toZero.{u_2} M
+        (@AddZeroClass.toAddZero.{u_2} M
+          (@AddMonoid.toAddZeroClass.{u_2} M
+            (@SubNegMonoid.toAddMonoid.{u_2} M
+              (@AddGroup.toSubNegMonoid.{u_2} M (@AddCommGroup.toAddGroup.{u_2} M inst_1))))))
+      (@DistribSMul.toSMulZeroClass.{u_1, u_2} R M
+        (@AddMonoid.toAddZeroClass.{u_2} M
+          (@SubNegMonoid.toAddMonoid.{u_2} M
+            (@AddGroup.toSubNegMonoid.{u_2} M (@AddCommGroup.toAddGroup.{u_2} M inst_1))))
+        (@DistribMulAction.toDistribSMul.{u_1, u_2} R M (@Semiring.toMonoid.{u_1} R (@Ring.toSemiring.{u_1} R inst))
+          (@SubNegMonoid.toAddMonoid.{u_2} M
+            (@AddGroup.toSubNegMonoid.{u_2} M (@AddCommGroup.toAddGroup.{u_2} M inst_1)))
+          (@Module.toDistribMulAction.{u_1, u_2} R M (@Ring.toSemiring.{u_1} R inst)
+            (@AddCommGroup.toAddCommMonoid.{u_2} M inst_1) inst_2))))
+    (@SMulZeroClass.toSMul.{0, u_2} Rat M
+      (@AddZero.toZero.{u_2} M
+        (@AddZeroClass.toAddZero.{u_2} M
+          (@AddMonoid.toAddZeroClass.{u_2} M
+            (@SubNegMonoid.toAddMonoid.{u_2} M
+              (@AddGroup.toSubNegMonoid.{u_2} M (@AddCommGroup.toAddGroup.{u_2} M inst_1))))))
+      (@DistribSMul.toSMulZeroClass.{0, u_2} Rat M
+        (@AddMonoid.toAddZeroClass.{u_2} M
+          (@SubNegMonoid.toAddMonoid.{u_2} M
+            (@AddGroup.toSubNegMonoid.{u_2} M (@AddCommGroup.toAddGroup.{u_2} M inst_1))))
+        (@DistribMulAction.toDistribSMul.{0, u_2} Rat M Rat.monoid
+          (@SubNegMonoid.toAddMonoid.{u_2} M
+            (@AddGroup.toSubNegMonoid.{u_2} M (@AddCommGroup.toAddGroup.{u_2} M inst_1)))
+          (@Module.toDistribMulAction.{0, u_2} Rat M Rat.semiring (@AddCommGroup.toAddCommMonoid.{u_2} M inst_1)
+            inst_4))))
+@LE.le.{u_1} : {α : Type u_1} → [self : LE.{u_1} α] → α → α → Prop
+@LT.lt.{u_1} : {α : Type u_1} → [self : LT.{u_1} α] → α → α → Prop
+@Membership.mem.{u_1,
+    u_2} : {α : outParam.{u_1 + 2} (Type u_1)} → {γ : Type u_2} → [self : Membership.{u_1, u_2} α γ] → γ → α → Prop
+Module.Finite.{u_1,
+  u_2} : (R : Type u_1) →
+  (M : Type u_2) →
+    [inst : Semiring.{u_1} R] → [inst_1 : AddCommMonoid.{u_2} M] → [@Module.{u_1, u_2} R M inst inst_1] → Prop
+Module.Free.{u_1,
+  u_2} : (R : Type u_1) →
+  (M : Type u_2) →
+    [inst : Semiring.{u_1} R] → [inst_1 : AddCommMonoid.{u_2} M] → [@Module.{u_1, u_2} R M inst inst_1] → Prop
+Module.finrank.{u_1,
+  u_2} : (R : Type u_1) →
+  (M : Type u_2) →
+    [inst : Semiring.{u_1} R] → [inst_1 : AddCommMonoid.{u_2} M] → [@Module.{u_1, u_2} R M inst inst_1] → Nat
+@Module.toDistribMulAction.{u_1,
+    u_2} : {R : Type u_1} →
+  {M : Type u_2} →
+    {inst : Semiring.{u_1} R} →
+      {inst_1 : AddCommMonoid.{u_2} M} →
+        [self : @Module.{u_1, u_2} R M inst inst_1] →
+          @DistribMulAction.{u_1, u_2} R M (@Semiring.toMonoid.{u_1} R inst) (@AddCommMonoid.toAddMonoid.{u_2} M inst_1)
+@Monoid.toNPow.{u_1} : {M : Type u_1} → [self : Monoid.{u_1} M] → NPow.{u_1} M
+MonoidWithZeroHom.{u_1,
+  u_2} : (α : Type u_1) → (β : Type u_2) → [MulZeroOneClass.{u_1} α] → [MulZeroOneClass.{u_2} β] → Type (max u_1 u_2)
+@MonoidWithZeroHom.funLike.{u_1,
+    u_2} : {α : Type u_1} →
+  {β : Type u_2} →
+    [inst : MulZeroOneClass.{u_1} α] →
+      [inst_1 : MulZeroOneClass.{u_2} β] →
+        FunLike.{max (u_2 + 1) (u_1 + 1), u_1 + 1, u_2 + 1} (@MonoidWithZeroHom.{u_1, u_2} α β inst inst_1) α β
+@NNRatCast.toOfScientific.{u_1} : {K : Type u_1} → [NNRatCast.{u_1} K] → OfScientific.{u_1} K
+@NPow.toPow.{u_1} : {M : Type u_1} → [NPow.{u_1} M] → Pow.{u_1, 0} M Nat
+Nat : Type
+Nat.AtLeastTwo : (n : Nat) → Prop
+@Nat.cast.{u_1} : {R : Type u_1} → [NatCast.{u_1} R] → Nat → R
+@Ne.{u_1} : {α : Sort u_1} → (a b : α) → Prop
+@NonAssocCommRing.toNonAssocRing.{u_1} : {α : Type u_1} → [self : NonAssocCommRing.{u_1} α] → NonAssocRing.{u_1} α
+@NonAssocRing.toNonAssocSemiring.{u_1} : {α : Type u_1} → [self : NonAssocRing.{u_1} α] → NonAssocSemiring.{u_1} α
+@NonAssocSemiring.toAddCommMonoidWithOne.{u_1} : {α : Type u_1} →
+  [self : NonAssocSemiring.{u_1} α] → AddCommMonoidWithOne.{u_1} α
+@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{u_1} : {α : Type u_1} →
+  [self : NonUnitalSeminormedCommRing.{u_1} α] → NonUnitalSeminormedRing.{u_1} α
+@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{u_1} : {α : Type u_1} →
+  [NonUnitalSeminormedRing.{u_1} α] → SeminormedAddCommGroup.{u_1} α
+@Norm.norm.{u_1} : {E : Type u_1} → [self : Norm.{u_1} E] → E → Real
+@NormedAlgebra.toNormedSpace.{u_1,
+    u_2} : {𝕜 : Type u_1} →
+  (𝕜' : Type u_2) →
+    [inst : NormedField.{u_1} 𝕜] →
+      [inst_1 : SeminormedRing.{u_2} 𝕜'] →
+        [@NormedAlgebra.{u_1, u_2} 𝕜 𝕜' inst inst_1] →
+          @NormedSpace.{u_1, u_2} 𝕜 𝕜' inst
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{u_2} 𝕜'
+              (@SeminormedRing.toNonUnitalSeminormedRing.{u_2} 𝕜' inst_1))
+@NormedCommRing.toSeminormedCommRing.{u_1} : {α : Type u_1} → [β : NormedCommRing.{u_1} α] → SeminormedCommRing.{u_1} α
+@NormedField.toNormedCommRing.{u_1} : {α : Type u_1} → [NormedField.{u_1} α] → NormedCommRing.{u_1} α
+@NormedField.toNormedDivisionRing.{u_1} : {α : Type u_1} → [NormedField.{u_1} α] → NormedDivisionRing.{u_1} α
+@NormedSpace.toModule.{u_1,
+    u_2} : {𝕜 : Type u_1} →
+  {E : Type u_2} →
+    {inst : NormedField.{u_1} 𝕜} →
+      {inst_1 : SeminormedAddCommGroup.{u_2} E} →
+        [self : @NormedSpace.{u_1, u_2} 𝕜 E inst inst_1] →
+          @Module.{u_1, u_2} 𝕜 E
+            (@CommSemiring.toSemiring.{u_1} 𝕜
+              (@Semifield.toCommSemiring.{u_1} 𝕜 (@Field.toSemifield.{u_1} 𝕜 (@NormedField.toField.{u_1} 𝕜 inst))))
+            (@AddCommGroup.toAddCommMonoid.{u_2} E (@SeminormedAddCommGroup.toAddCommGroup.{u_2} E inst_1))
+NumberField.{u_1} : (K : Type u_1) → [Field.{u_1} K] → Prop
+@NumberField.ComplexEmbedding.conjugate.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    (φ :
+        @RingHom.{u_1, 0} K Complex
+          (@Semiring.toNonAssocSemiring.{u_1} K
+            (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+          (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)) →
+      @RingHom.{u_1, 0} K Complex
+        (@Semiring.toNonAssocSemiring.{u_1} K
+          (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+        (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)
+NumberField.Embeddings.instFintypeRingHom.{u_1,
+  u_2} : (K : Type u_1) →
+  [inst : Field.{u_1} K] →
+    (A : Type u_2) →
+      [inst_1 : Field.{u_2} A] →
+        [@CharZero.{u_2} A
+              (@AddGroupWithOne.toAddMonoidWithOne.{u_2} A
+                (@Ring.toAddGroupWithOne.{u_2} A
+                  (@DivisionRing.toRing.{u_2} A (@Field.toDivisionRing.{u_2} A inst_1))))] →
+          [@NumberField.{u_1} K inst] →
+            Fintype.{max u_2 u_1}
+              (@RingHom.{u_1, u_2} K A
+                (@Semiring.toNonAssocSemiring.{u_1} K
+                  (@CommSemiring.toSemiring.{u_1} K
+                    (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst))))
+                (@Semiring.toNonAssocSemiring.{u_2} A
+                  (@CommSemiring.toSemiring.{u_2} A
+                    (@Semifield.toCommSemiring.{u_2} A (@Field.toSemifield.{u_2} A inst_1)))))
+NumberField.RingOfIntegers.{u_1} : (K : Type u_1) → [Field.{u_1} K] → Type u_1
+NumberField.RingOfIntegers.instAlgebra_1.{u_1} : (K : Type u_1) →
+  [inst : Field.{u_1} K] →
+    @Algebra.{u_1, u_1} (@NumberField.RingOfIntegers.{u_1} K inst) K
+      (@CommRing.toCommSemiring.{u_1} (@NumberField.RingOfIntegers.{u_1} K inst)
+        (@NumberField.instCommRingRingOfIntegers.{u_1} K inst))
+      (@CommSemiring.toSemiring.{u_1} K (@Semifield.toCommSemiring.{u_1} K (@Field.toSemifield.{u_1} K inst)))
+NumberField.discr.{u_1} : (K : Type u_1) → [inst : Field.{u_1} K] → [@NumberField.{u_1} K inst] → Int
+NumberField.instCommRingRingOfIntegers.{u_1} : (K : Type u_1) →
+  [inst : Field.{u_1} K] → CommRing.{u_1} (@NumberField.RingOfIntegers.{u_1} K inst)
+@OfNat.ofNat.{u_1} : {α : Type u_1} → (x : Nat) → [self : OfNat.{u_1} α x] → α
+@OfScientific.ofScientific.{u_1} : {α : Type u_1} →
+  [self : OfScientific.{u_1} α] → (mantissa : Nat) → (exponentSign : Bool) → (decimalExponent : Nat) → α
+@One.toOfNat1.{u_1} : {α : Type u_1} → [One.{u_1} α] → OfNat.{u_1} α (nat_lit 1)
+@PartialOrder.toPreorder.{u_1} : {α : Type u_1} → [self : PartialOrder.{u_1} α] → Preorder.{u_1} α
+@Preorder.toLE.{u_1} : {α : Type u_1} → [self : Preorder.{u_1} α] → LE.{u_1} α
+Prod.{u_1, u_2} : (α : Type u_1) → (β : Type u_2) → Type (max u_1 u_2)
+@Prod.fst.{u_1, u_2} : {α : Type u_1} → {β : Type u_2} → (self : Prod.{u_1, u_2} α β) → α
+@Prod.snd.{u_1, u_2} : {α : Type u_1} → {β : Type u_2} → (self : Prod.{u_1, u_2} α β) → β
+@PseudoMetricSpace.toDist.{u_1} : {α : Type u_1} → [self : PseudoMetricSpace.{u_1} α] → Dist.{u_1} α
+@RCLike.toNormedAlgebra.{u_1} : {K : semiOutParam.{u_1 + 2} (Type u_1)} →
+  [self : RCLike.{u_1} K] →
+    @NormedAlgebra.{0, u_1} Real K Real.normedField
+      (@SeminormedCommRing.toSeminormedRing.{u_1} K
+        (@NormedCommRing.toSeminormedCommRing.{u_1} K
+          (@NormedField.toNormedCommRing.{u_1} K
+            (@DenselyNormedField.toNormedField.{u_1} K (@RCLike.toDenselyNormedField.{u_1} K self)))))
+Rat : Type
+@Rat.cast.{u_1} : {K : Type u_1} → [RatCast.{u_1} K] → Rat → K
+Rat.instDivisionRing : DivisionRing.{0} Rat
+Rat.instField : Field.{0} Rat
+Rat.instMul : Mul.{0} Rat
+Rat.instNormedField : NormedField.{0} Rat
+Rat.monoid : Monoid.{0} Rat
+Rat.semiring : Semiring.{0} Rat
+Real : Type
+Real.decidableEq : (a b : Real) → Decidable (@Eq.{1} Real a b)
+Real.exp : (x : Real) → Real
+Real.instAddGroup : AddGroup.{0} Real
+Real.instCommMonoid : CommMonoid.{0} Real
+Real.instDivInvMonoid : DivInvMonoid.{0} Real
+Real.instIntCast : IntCast.{0} Real
+Real.instLE : LE.{0} Real
+Real.instLT : LT.{0} Real
+Real.instMonoid : Monoid.{0} Real
+Real.instMul : Mul.{0} Real
+Real.instNNRatCast : NNRatCast.{0} Real
+Real.instNatCast : NatCast.{0} Real
+Real.instOne : One.{0} Real
+Real.instPow : Pow.{0, 0} Real Real
+Real.instRatCast : RatCast.{0} Real
+Real.instSub : Sub.{0} Real
+Real.instZero : Zero.{0} Real
+Real.lattice : Lattice.{0} Real
+Real.log : (x : Real) → Real
+Real.sqrt : (x : Real) → Real
+@Ring.toAddCommGroup.{u_1} : {R : Type u_1} → [self : Ring.{u_1} R] → AddCommGroup.{u_1} R
+@Ring.toAddGroupWithOne.{u_1} : {R : Type u_1} → [self : Ring.{u_1} R] → AddGroupWithOne.{u_1} R
+@Ring.toSemiring.{u_1} : {R : Type u_1} → [self : Ring.{u_1} R] → Semiring.{u_1} R
+RingHom.{u_1,
+  u_2} : (α : Type u_1) → (β : Type u_2) → [NonAssocSemiring.{u_1} α] → [NonAssocSemiring.{u_2} β] → Type (max u_1 u_2)
+@RingHom.comp.{u_1, u_2,
+    u_3} : {α : Type u_1} →
+  {β : Type u_2} →
+    {γ : Type u_3} →
+      {x : NonAssocSemiring.{u_1} α} →
+        {x_1 : NonAssocSemiring.{u_2} β} →
+          {x_2 : NonAssocSemiring.{u_3} γ} →
+            (g : @RingHom.{u_2, u_3} β γ x_1 x_2) → (f : @RingHom.{u_1, u_2} α β x x_1) → @RingHom.{u_1, u_3} α γ x x_2
+@RingHom.instFunLike.{u_1,
+    u_2} : {α : Type u_1} →
+  {β : Type u_2} →
+    {x : NonAssocSemiring.{u_1} α} →
+      {x_1 : NonAssocSemiring.{u_2} β} →
+        FunLike.{max (u_2 + 1) (u_1 + 1), u_1 + 1, u_2 + 1} (@RingHom.{u_1, u_2} α β x x_1) α β
+@SMulZeroClass.toSMul.{u_1,
+    u_2} : {M : Type u_1} →
+  {A : Type u_2} → {inst : Zero.{u_2} A} → [self : @SMulZeroClass.{u_1, u_2} M A inst] → SMul.{u_1, u_2} M A
+@SProd.sprod.{u_1, u_2,
+    u_3} : {α : Type u_1} →
+  {β : Type u_2} → {γ : outParam.{u_3 + 2} (Type u_3)} → [self : SProd.{u_1, u_2, u_3} α β γ] → α → β → γ
+@Semifield.toCommSemiring.{u_1} : {K : Type u_1} → [self : Semifield.{u_1} K] → CommSemiring.{u_1} K
+@SeminormedCommRing.toNonUnitalSeminormedCommRing.{u_1} : {α : Type u_1} →
+  [β : SeminormedCommRing.{u_1} α] → NonUnitalSeminormedCommRing.{u_1} α
+@SeminormedCommRing.toSeminormedRing.{u_1} : {α : Type u_1} →
+  [self : SeminormedCommRing.{u_1} α] → SeminormedRing.{u_1} α
+@SeminormedRing.toPseudoMetricSpace.{u_1} : {α : Type u_1} → [self : SeminormedRing.{u_1} α] → PseudoMetricSpace.{u_1} α
+@Semiring.toAddCommMonoid.{u_1} : {α : Type u_1} → [self : Semiring.{u_1} α] → AddCommMonoid.{u_1} α
+@Semiring.toModule.{u_1} : {R : Type u_1} →
+  [inst : Semiring.{u_1} R] → @Module.{u_1, u_1} R R inst (@Semiring.toAddCommMonoid.{u_1} R inst)
+@Semiring.toMonoid.{u_1} : {α : Type u_1} → [self : Semiring.{u_1} α] → Monoid.{u_1} α
+@Semiring.toMonoidWithZero.{u_1} : {α : Type u_1} → [self : Semiring.{u_1} α] → MonoidWithZero.{u_1} α
+@Semiring.toNonAssocSemiring.{u_1} : {α : Type u_1} → [self : Semiring.{u_1} α] → NonAssocSemiring.{u_1} α
+@SetLike.instMembership.{u_1,
+    u_2} : {A : Type u_1} → {B : Type u_2} → [i : SetLike.{u_1, u_2} A B] → Membership.{u_2, u_1} B A
+@SubNegMonoid.toAddMonoid.{u_1} : {G : Type u_1} → [self : SubNegMonoid.{u_1} G] → AddMonoid.{u_1} G
+@SubfieldClass.toSubringClass.{u_1,
+    u_2} : ∀ {S : Type u_1} {K : Type u_2} {inst : DivisionRing.{u_2} K} {inst_1 : SetLike.{u_1, u_2} S K}
+  [self : @SubfieldClass.{u_1, u_2} S K inst inst_1],
+  @SubringClass.{u_2, u_1} S K (@Ring.toNonAssocRing.{u_2} K (@DivisionRing.toRing.{u_2} K inst)) inst_1
+@SubringClass.toSubsemiringClass.{u_1,
+    u_2} : ∀ {S : Type u_2} {R : outParam.{u_1 + 2} (Type u_1)} {inst : NonAssocRing.{u_1} R}
+  {inst_1 : SetLike.{u_2, u_1} S R} [self : @SubringClass.{u_1, u_2} S R inst inst_1],
+  @SubsemiringClass.{u_1, u_2} S R (@NonAssocRing.toNonAssocSemiring.{u_1} R inst) inst_1
+SubsemiringClass.{u_1,
+  u_2} : (S : Type u_2) →
+  (R : outParam.{u_1 + 2} (Type u_1)) → [NonAssocSemiring.{u_1} R] → [SetLike.{u_2, u_1} S R] → Prop
+@SubsemiringClass.toCommSemiring.{u_1,
+    u_2} : {S : Type u_1} →
+  (s : S) →
+    {R : Type u_2} →
+      [inst : CommSemiring.{u_2} R] →
+        [inst_1 : SetLike.{u_1, u_2} S R] →
+          [@SubsemiringClass.{u_2, u_1} S R
+                (@Semiring.toNonAssocSemiring.{u_2} R (@CommSemiring.toSemiring.{u_2} R inst)) inst_1] →
+            CommSemiring.{u_2}
+              (@Subtype.{u_2 + 1} R fun (x : R) =>
+                @Membership.mem.{u_2, u_1} R S (@SetLike.instMembership.{u_1, u_2} S R inst_1) s x)
+@Subtype.{u_1} : {α : Sort u_1} → (p : α → Prop) → Sort (max 1 u_1)
+@Subtype.mk.{u_1} : {α : Sort u_1} → {p : α → Prop} → (val : α) → (property : p val) → @Subtype.{u_1} α p
+@Zero.toOfNat0.{u_1} : {α : Type u_1} → [Zero.{u_1} α] → OfNat.{u_1} α (nat_lit 0)
+@abs.{u_1} : {α : Type u_1} → [Lattice.{u_1} α] → [AddGroup.{u_1} α] → (a : α) → α
+instAddNat : Add.{0} Nat
+instCommCStarAlgebraComplex : CommCStarAlgebra.{0} Complex
+@instDecidableNot : {p : Prop} → [dp : Decidable p] → Decidable (Not p)
+@instDistribOfSemiring.{u_1} : {α : Type u_1} → [Semiring.{u_1} α] → Distrib.{u_1} α
+@instHAdd.{u_1} : {α : Type u_1} → [Add.{u_1} α] → HAdd.{u_1, u_1, u_1} α α α
+@instHDiv.{u_1} : {α : Type u_1} → [Div.{u_1} α] → HDiv.{u_1, u_1, u_1} α α α
+@instHMul.{u_1} : {α : Type u_1} → [Mul.{u_1} α] → HMul.{u_1, u_1, u_1} α α α
+@instHPow.{u_1, u_2} : {α : Type u_1} → {β : Type u_2} → [Pow.{u_1, u_2} α β] → HPow.{u_1, u_2, u_1} α β α
+@instHSub.{u_1} : {α : Type u_1} → [Sub.{u_1} α] → HSub.{u_1, u_1, u_1} α α α
+instLENat : LE.{0} Nat
+@instMulZeroOneClassOfSemiring.{u_1} : {α : Type u_1} → [Semiring.{u_1} α] → MulZeroOneClass.{u_1} α
+@instOfNatAtLeastTwo.{u_1} : {R : Type u_1} → {n : Nat} → [NatCast.{u_1} R] → [Nat.AtLeastTwo n] → OfNat.{u_1} R n
+instOfNatNat : (n : Nat) → OfNat.{0} Nat n
+@instSMulOfMul.{u_1} : {α : Type u_1} → [Mul.{u_1} α] → SMul.{u_1, u_1} α α
+nonZeroDivisors.{u_1} : (M₀ : Type u_1) →
+  [inst : MonoidWithZero.{u_1} M₀] →
+    @Submonoid.{u_1} M₀ (@MulZeroOneClass.toMulOneClass.{u_1} M₀ (@MonoidWithZero.toMulZeroOneClass.{u_1} M₀ inst))
+@normedAlgebraRat.{u_1} : {𝕜 : Type u_1} →
+  [inst : NormedDivisionRing.{u_1} 𝕜] →
+    [@CharZero.{u_1} 𝕜
+          (@AddGroupWithOne.toAddMonoidWithOne.{u_1} 𝕜
+            (@Ring.toAddGroupWithOne.{u_1} 𝕜
+              (@DivisionRing.toRing.{u_1} 𝕜 (@NormedDivisionRing.toDivisionRing.{u_1} 𝕜 inst))))] →
+      [@NormedAlgebra.{0, u_1} Real 𝕜 Real.normedField
+            (@NormedRing.toSeminormedRing.{u_1} 𝕜 (@NormedDivisionRing.toNormedRing.{u_1} 𝕜 inst))] →
+        @NormedAlgebra.{0, u_1} Rat 𝕜 Rat.instNormedField
+          (@NormedRing.toSeminormedRing.{u_1} 𝕜 (@NormedDivisionRing.toNormedRing.{u_1} 𝕜 inst))
+starRingEnd.{u_1} : (R : Type u_1) →
+  [inst : CommSemiring.{u_1} R] →
+    [@StarRing.{u_1} R
+          (@NonAssocSemiring.toNonUnitalNonAssocSemiring.{u_1} R
+            (@Semiring.toNonAssocSemiring.{u_1} R (@CommSemiring.toSemiring.{u_1} R inst)))] →
+      @RingHom.{u_1, u_1} R R (@Semiring.toNonAssocSemiring.{u_1} R (@CommSemiring.toSemiring.{u_1} R inst))
+        (@Semiring.toNonAssocSemiring.{u_1} R (@CommSemiring.toSemiring.{u_1} R inst))

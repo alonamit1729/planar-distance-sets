@@ -1,0 +1,33 @@
+{
+  "export_file_path": "@EXPORT@",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "PriceKBridge.priceB",
+    "ArithmeticRigidity.PriceB",
+    "PriceCBridge.prop45",
+    "PlanarDistinctDistances.Prop45",
+    "Erdos89.first_box_all",
+    "Erdos89.degree_bound_exp",
+    "Erdos89.box_improvement_fixed"
+  ],
+  "pp_options": {
+    "all": false,
+    "explicit": false,
+    "universes": false,
+    "notation": true,
+    "proofs": false,
+    "indent": 2,
+    "width": 100
+  },
+  "pp_to_stdout": false,
+  "pp_output_path": "@PP@",
+  "print_success_message": true
+}

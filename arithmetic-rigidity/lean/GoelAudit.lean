@@ -29,6 +29,20 @@ theorem audit_corollaryE (h : Asm5.Remaining5) (ha : GoelInputA) (hB : PartI.Ber
     ∀ ϑ : ℝ, cTri / cSq < ϑ → PartI.CorollaryEMain ϑ :=
   (Asm4.corollaryE_full_of_remaining (Asm5.remaining4 h) (goel_structure_of_inputA ha) hB).1
 
+/-- Theorem D from the literature list and the two statements that
+`arithmetic-rigidity/price-library/every-ratio/` proves in Lean 4.35.0 from Price's Lean library
+extended to every ratio bound: `PriceKBridge.priceB` and `PriceCBridge.prop45`. -/
+theorem audit_theoremD_every_ratio (h : Asm5.Remaining5) (hB : PriceB (9 / 10))
+    (hC : ∀ C : ℝ, PlanarDistinctDistances.Prop45 C) : RigidityBelow cSq :=
+  audit_theoremD h (goelInputA_of_priceB (by norm_num) hB fun C _ => hC C)
+
+/-- Corollary E, first statement, from the same two statements, the literature list and Bernays'
+theorem. -/
+theorem audit_corollaryE_every_ratio (h : Asm5.Remaining5) (hB : PriceB (9 / 10))
+    (hC : ∀ C : ℝ, PlanarDistinctDistances.Prop45 C) (hBe : PartI.BernaysTheorem) :
+    ∀ ϑ : ℝ, cTri / cSq < ϑ → PartI.CorollaryEMain ϑ :=
+  audit_corollaryE h (goelInputA_of_priceB (by norm_num) hB fun C _ => hC C) hBe
+
 end ArithmeticRigidity
 
 open ArithmeticRigidity
@@ -44,12 +58,16 @@ standard_only theoremD_of_inputs
 standard_only corollaryE_of_inputs
 standard_only audit_theoremD
 standard_only audit_corollaryE
+standard_only audit_theoremD_every_ratio
+standard_only audit_corollaryE_every_ratio
 
 -- The statement proved, and the statement of Goel's it comes from.
 #print GoelInput56
 #check @PlanarDistinctDistances.thm_5_6_tail
 #check @audit_theoremD
 #check @audit_corollaryE
+#check @audit_theoremD_every_ratio
+#check @audit_corollaryE_every_ratio
 
 -- The closed forms, which still contain `sorry`: the inputs that remain in this chain.
 #print axioms goel_structure_theorem

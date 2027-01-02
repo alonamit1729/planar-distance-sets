@@ -63,8 +63,11 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   (`fewDistances_iff_distBound`, `mem_intBox_iff_boxPt`, `CField.ofGoel`).
 - `PriceB.lean` (30 December 2026): the statement `PriceB c` that a formal proof of Price's Assertion B
   should target (every fixed constant in the bound on distances, every proportion below `c`), as read
-  from the proof in [`../assertion-b/`](../assertion-b). `PriceB` is a definition and is not proved; the
-  parts of the proof of Assertion B that are formalized are in `AssertionB/` (next item). Proved from it:
+  from the proof in [`../assertion-b/`](../assertion-b). `PriceB` is a definition here. Since 2 January 2027,
+  `PriceB (9/10)`, copied word for word, is proved in Lean 4.35.0 from Price's own Lean library extended
+  to every ratio bound ([`../price-library/every-ratio/`](../price-library/every-ratio)); this project
+  cannot import that library. The parts of the manuscript's proof of Assertion B that are formalized here
+  are in `AssertionB/` (next item). Proved from it:
   `priceP2_of_priceB` (`PriceB (9/10)` gives (P2) of the Price hypothesis for every `δ₀ > 0`) and
   `prop39_of_priceB` ((P1) and `PriceB c`, `c > 1/5`, give Goel's `Prop39 1 δ` for every `δ > 0`), with
   `priceBoxIn_of_admitsBoxWithField` (our boxes are Goel's `PriceBoxIn`). Since 31 December 2026, with
@@ -1256,19 +1259,29 @@ Corollary E, the Erdős-Fishburn statement for large `k`, now follow from
 
 1. `GoelInputA`: Goel's Propositions 3.9 and 4.5, i.e. Price's Assertions B and C with fixed constants.
    The first follows from `PriceBCore (9/10)`, so `theoremD_of_BC` and `corollaryE_full_of_BC`
-   (`AssertionB/Chain.lean`) have that and `Prop45 C` for `C ≥ 1` in place of `GoelInputA`;
+   (`AssertionB/Chain.lean`) have that and `Prop45 C` for `C ≥ 1` in place of `GoelInputA`.
+   Since 2 January 2027 both are proved in Lean 4.35.0 from Price's own Lean library extended to every ratio
+   bound ([`../price-library/every-ratio/`](../price-library/every-ratio)): `PriceB (9/10)`, which gives
+   the first through `goelInputA_of_priceB`, and Goel's `Prop45 C` for every `C`. This project cannot
+   import that library, so `goel_inputs_a` keeps its `sorry`, and `audit_theoremD_every_ratio` and
+   `audit_corollaryE_every_ratio` in `GoelAudit.lean` take exactly those two statements as hypotheses;
 2. the classical literature list `Asm5.Remaining5` (see `LITERATURE-CHECK.md`), and for
    Corollary E also `PartI.BernaysTheorem`.
 
-`GoelAudit.lean` states both deductions (`audit_theoremD`, `audit_corollaryE`) and checks their
-axioms; its output is `GoelAudit.log`. The table below lists the older closed statements with
+`GoelAudit.lean` states both deductions (`audit_theoremD`, `audit_corollaryE`), and since 2 January 2027 also
+their forms with `PriceB (9/10)` and `Prop45 C` for every `C` in place of `GoelInputA`
+(`audit_theoremD_every_ratio`, `audit_corollaryE_every_ratio`), and checks their
+axioms; its output is `GoelAudit.log`. On 2 January 2027 one statement of the list in item 2, the sieve lemma
+`FundamentalLemma` as printed in Iwaniec–Kowalski (Lemma 6.3), was found to be false in part of its range; until
+it is repaired that list is inconsistent, so these deductions do not establish Theorem D or Corollary E. The
+table below lists the older closed statements with
 `sorry`; for its two PAPER rows the later rounds (below) give proofs from the literature list.
 
 Theorems whose proof is `sorry` in the files of Part I, with a tag:
 
 | statement | file | tag |
 |---|---|---|
-| `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants |
+| `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants. Since 2 January 2027 both are proved in Lean 4.35.0 from Price's own Lean library extended to every ratio bound, in [`../price-library/every-ratio/`](../price-library/every-ratio): `PriceB (9/10)`, copied word for word, and Goel's `Prop45 C` for every `C`, from which `goelInputA_of_priceB` gives this statement; the `sorry` stays here because this project cannot import that library |
 | `price_P2_P3` | Price.lean | PRICE: Assertions B and C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P`. Assertion A, `price_P1`, was in this row until 31 December 2026 and is now proved. Since 1 January 2027 this statement, copied word for word, is proved in Lean 4.35.0 from Price's own Lean library in [`../price-library/`](../price-library); the `sorry` stays here because this project cannot import that library |
 | `paper_dense_subsets_and_gap`, `paper_dense_subsets_general` | Inputs.lean, Price.lean | PAPER: Theorems A and B (Parts II to IV); superseded by `Asm5.inputs_of_literature` |
 | `paper_exact_k_construction` | Inputs.lean | PAPER: Lemma `qr:lem:exactk`; superseded by `PartI.exactKConstruction_of_bernays` |

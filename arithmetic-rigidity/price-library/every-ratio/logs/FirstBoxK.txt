@@ -1,0 +1,4 @@
+'Erdos89.Rotation.Bounds.first_hon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos89.Progress.compress_hon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos89.Rotation.Signal.Initial.initial_box_hon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos89.first_box_all' depends on axioms: [propext, Classical.choice, Quot.sound]
