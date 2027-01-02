@@ -1,6 +1,6 @@
 # Few distances in a progression of bounded rank: a text for independent review
 
-`rank-to-field.pdf` (46 pages) puts three notes by ChatGPT (the session called "Astra", 28 and 29 December
+`rank-to-field.pdf` (46 pages) puts three notes by GPT-6.3 Astra (an AI model developed by OpenAI, 28 and 29 December
 2026) into one document that can be refereed without anything else from this repository. It was assembled by
 Claude for Alon on 29 December 2026. It contains no verdict on the proofs: the point is a fresh review.
 

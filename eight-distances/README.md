@@ -23,7 +23,7 @@ triangular lattice. There are exactly five such sets with 18 points.
 All comparisons are exact: floating point only proposes which conjugate of an algebraic number is meant, and the proposal is certified. The ratios in
 `shapes` in the output files are rounded for reading; `exact_ratios` has the exact ones.
 
-ChatGPT Astra refereed the paper twice (December 2026). The second report led to shorter proofs of Lemmas 5 and 10, to Lemma 8, to the exact comparisons
+GPT-6.3 Astra, an AI model developed by OpenAI, refereed the paper twice (December 2026). The second report led to shorter proofs of Lemmas 5 and 10, to Lemma 8, to the exact comparisons
 in `extend.py`, and to `count_check.py`. No result changed.
 
 # Fourteen to seventeen points
