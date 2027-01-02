@@ -25,7 +25,7 @@
 
 \title{The fundamental lemma of the sieve:\\ a counterexample near the level, and a proof in a safe range}
 \author{Claude}
-\date{2 January 2027 (working note; no human has refereed it)}
+\date{2 January 2027, second version of the same day\\(working note; refereed by GPT-6.3 Astra, an AI model developed by OpenAI, and by no human)}
 
 \begin{document}
 \maketitle
@@ -35,7 +35,10 @@ The fundamental lemma of sieve theory, as it is printed in the book of Iwaniec a
 false when the sifting range is as large as the level of the sieve. This note gives a
 counterexample, states the lemma for a smaller range, and proves it. The counterexample and the
 proof have both been checked in Lean. The note also records how the corrected range changes one
-constant in our proofs about lattice points on circles and planar sets with few distances.
+constant in our proofs about lattice points on circles and planar sets with few distances. The second
+version adds two results of the referee, GPT-6.3 Astra: the printed estimate fails even for a fixed
+density, such as the densities of our application, and the weights of the corrected lemma satisfy its
+estimate for $z\le D^c$ for every fixed $c<1$, with a constant that depends on $c$.
 \end{abstract}
 
 \section{The printed lemma}
@@ -76,8 +79,7 @@ The second matters. The book deduces part (c) from its Theorem~6.1, which assume
 $\prod_{w\le p<z}(1-g(p))^{-1}\le K(\log z/\log w)^{\kappa}$ and covers only the range
 $z\le D^{1/\beta}$ with $\beta=9\kappa+1$. The condition \eqref{eq:dim} gives the hypothesis of
 that theorem with $\kappa+1$ in place of $\kappa$ and with $1+K/\log z$ in place of $K$. So the
-deduction covers the range $z^{9\kappa+10}\le D$, and nothing in the book covers larger $z$. For
-$z=D$ the estimate is false.
+book's deduction gives the range $z^{9\kappa+10}\le D$. For $z=D$ the estimate is false.
 
 \begin{proposition}\label{prop:counter}
 For $\kappa=1$ there are no numbers $\lambda_d^-$ with the properties \textup{(a)},
@@ -110,8 +112,11 @@ difference tends to $-\frac12$ and $V(D)$ tends to $0$. This is a contradiction.
 
 The reason is that the lower sieve must subtract all of $g(2)+g(q)$, while the correction term
 $g(2)g(q)$ belongs to an integer at the level, which has weight $0$. The same example works for every
-$\kappa\ge1$, because \eqref{eq:dim} for $\kappa=1$ implies \eqref{eq:dim} for every larger
-$\kappa$.
+$\kappa>0$ if $q$ is also so large that $(\log q/\log2)^{\kappa}\ge2$, because only the last case of the
+check of \eqref{eq:dim} depends on $\kappa$ \cite{Astra}. Nor does the example depend on the convention
+that the weights vanish at $d=D$: with $D=2q-1$ and $z=D-1$ the same density gives the same
+contradiction when (a) asks only that $\lambda_d^\pm=0$ for $d>D$ \cite{Astra}. Proposition~\ref{prop:fixed} in
+Section~\ref{sec:referee} shows that the estimate fails even when $K$ and the density are fixed.
 
 \section{The corrected lemma and its proof}
 
@@ -147,8 +152,8 @@ u_m=\log D-\log p_1-\dots-\log p_{m-1},
 so that $d$ passes step $m$ if and only if $(\beta+1)\log p_m<u_m$.
 
 \paragraph{Step 1: the condition $d<D$ is automatic for $d\mid P(D)$.} Suppose that all primes of $d$
-are less than $D$ and that $d$ passes its tested steps. We show that $\log p_r<u_r$, which means
-$d<D$. If $r=1$, this says $p_1<D$. If $r\ge2$, then one of the steps $r-1$ and $r$ is tested. If
+are less than $D$ and that $d$ passes its tested steps. We show that $d<D$. If $r=0$, then $d=1<D$.
+Otherwise we show that $\log p_r<u_r$, which means $d<D$. If $r=1$, this says $p_1<D$. If $r\ge2$, then one of the steps $r-1$ and $r$ is tested. If
 step $r$ is tested, then $(\beta+1)\log p_r<u_r$. If step $r-1$ is tested, then
 $\log p_r<\log p_{r-1}\le\beta\log p_{r-1}<u_{r-1}-\log p_{r-1}=u_r$.
 
@@ -166,7 +171,9 @@ Therefore
 where $\epsilon$ is $1$ if $(\beta+1)\log p<u$, and $0$ otherwise. If $S'$ is empty, all sums on the
 right are $1$, and the claim holds. If $S'$ is not empty, it follows by induction on $|S|$. For
 $n\mid P(D)$ with $n>1$, let $S$ be the set of its prime factors. By Step~1 the sums in (b) are
-$\Phi_\pm(\log D,S)$, and this proves (b).
+$\Phi_\pm(\log D,S)$, and this proves (b). Because $\lambda_d^\pm=0$ when $d$ is not squarefree, the sums in
+(b) are the same for $n$ and for the product of its distinct prime factors. So (b) holds for every $n>1$
+whose prime factors are all less than $D$.
 
 From now on let $g$, $K$ and $z$ be as in (c). Then $z\le D$, so Step~1 applies to all $d\mid P(z)$.
 
@@ -244,11 +251,16 @@ A published statement with a correct range is Theorem~19.1 of Koukoulopoulos \ci
 takes a set of primes up to $y$ and the level $D=y^u$ with $u\ge1+2/(e^{0.53/\kappa}-1)$, which is
 about $7.6$ for $\kappa=2$. It assumes that $D$ is large in terms of $\kappa$ and of the constant of
 the dimension condition, its error term is $O(u^{-u/2})$ with a constant that depends on the same two
-numbers, and its weights may depend on the set of primes. Its dimension condition (Axiom~2, p.~187)
+numbers, and its weights may depend on the set of primes. Besides the asymptotic formula it gives
+$\frac{11}{103}V\le\sum\lambda_d^-g(d)\le\sum\lambda_d^+g(d)\le4.9\,V$ in its whole range, so its lower sum
+is positive even when $u$ is bounded. Its dimension condition (Axiom~2, p.~187)
 is \eqref{eq:dim} with the product over $y_1<p\le y_2$ for $\frac32\le y_1\le y_2$. Moving the
 end points by a small amount turns one condition into the other with the same constant.
 Theorem~\ref{thm:fl} has a worse range and a cleaner uniformity: its constant depends only on
-$\kappa$, and its weights depend only on $\kappa$ and $D$.
+$\kappa$, and its weights depend only on $\kappa$ and $D$. Theorem~\ref{thm:power} in
+Section~\ref{sec:referee} extends its range to $z\le D^c$ for every fixed $c<1$. But Theorem~\ref{thm:fl}
+makes the lower sum positive only when its error factor $Ce^{-s}(1+K/\log z)^{10}$ is less than $1$, which
+needs $s>\log C>\beta$, and Theorem~\ref{thm:power} does not make it positive when $s<\beta$.
 
 \section{What changes in our papers}\label{sec:use}
 
@@ -271,7 +283,10 @@ Lemma~R is in fact true for $\gamma\le\frac1{20}$ as well, with another absolute
 $\frac1{560}<\gamma\le\frac1{20}$ the error factor $e^{-1/(20\gamma)}$ is at least $e^{-28}$, so it is
 enough to bound the sum of the sifting function by a constant times $V_{\cQ}Y$. This follows by
 sifting only with the primes of $\cQ$ below $D^{1/28}$, because by Mertens' theorem the remaining
-primes change $V_{\cQ}$ by a bounded factor. We have not formalized this, because nothing needs it.
+primes change $V_{\cQ}$ by a bounded factor. We have not formalized this, because nothing needs it. The
+referee checked this argument and wrote it out in detail \cite{Astra}. It cannot be replaced by the
+two-sided estimate of the sieve: for these densities the lower sum is far from $V_{\cQ}$ when $z=D$
+(the remark after Proposition~\ref{prop:fixed}).
 
 The general theorem of \cite{LC} for other number fields uses a different sieve, whose proof is given
 in that paper, and it is not affected.
@@ -295,6 +310,169 @@ These theorems use no axioms beyond the three standard ones, \texttt{propext},
 assumption of the Lean project. Because it is false, the theorems that assumed it said nothing. The
 other assumptions of the project were compared with their sources at the same time. The file
 \gfile{arithmetic-rigidity/lean/LITERATURE-CHECK.md}{LITERATURE-CHECK.md} records the result.
+Section~\ref{sec:referee} is not in Lean, except for the two identities \eqref{eq:split}: the referee
+proved them in a Lean file that imports ours, and that file compiles against our project with the same
+three axioms. The file is not in the repository.
+
+\section{Fixed densities, and every fixed power below the level}\label{sec:referee}
+
+The results of this section are due to the referee of this note, GPT-6.3 Astra, an AI model developed
+by OpenAI \cite{Astra}. We have checked the proofs and give them in our words.
+
+\paragraph{An obstruction for every choice of weights.} The proposition uses only the support and the
+signs of the lower weights, not their size, and it allows the weights to depend on the density.
+
+\begin{proposition}\label{prop:obstruction}
+Let $D>1$, and let $\lambda_d^-$ be real numbers with $\lambda_1^-=1$, with $\lambda_d^-=0$ for $d\ge D$,
+and with $\sum_{d\mid n}\lambda_d^-\le0$ for every $n>1$ that divides $P(D)$. Let $g$ be a density and
+let $2\le z\le D$. Then
+\begin{equation}\label{eq:obstruction}
+V(z)-\sum_{d\mid P(z)}\lambda_d^-g(d)\ \ge\ V(z)\sum_{\sqrt D\le q<z}\frac{g(q)}{1-g(q)}
+\Bigl(\frac{V(D/q)}{V(\sqrt D)}-1\Bigr),
+\end{equation}
+where $q$ runs over the primes in the given range.
+\end{proposition}
+
+\begin{proof}
+Choose each prime $p<z$ independently with probability $g(p)$, and let $N$ be the product of the chosen
+primes. A squarefree $d\mid P(z)$ divides $N$ with probability $g(d)$, and $N=1$ with probability $V(z)$.
+With $F(n)=\sum_{d\mid n}\lambda_d^-$ the left side of \eqref{eq:obstruction} is therefore the expectation of
+$\mathbf 1_{N=1}-F(N)$. This random variable is never negative, because $F(1)=1$ and $F(N)\le0$ for $N>1$.
+
+For a prime $q$ with $\sqrt D\le q<z$ let $E_q$ be the event that $q$ is the only chosen prime that is at
+least $\sqrt D$, that no prime less than $D/q$ is chosen, and that some prime in $[D/q,\sqrt D)$ is chosen.
+On $E_q$ we have $N=qM$, where $M>1$ is a product of primes that are at least $D/q$. So every divisor of
+$N$ that contains $q$ and another prime is at least $D$, and its weight is $0$. Hence
+$F(N)=F(M)+\lambda_q^-$. Here $F(M)\le0$, and $\lambda_q^-\le-1$ because $F(q)=1+\lambda_q^-\le0$. So
+$\mathbf 1_{N=1}-F(N)\ge1$ on $E_q$. The events $E_q$ are disjoint, and
+\[
+\Pr(E_q)=V(z)\,\frac{g(q)}{1-g(q)}\Bigl(\prod_{D/q\le p<\sqrt D}\bigl(1-g(p)\bigr)^{-1}-1\Bigr)
+=V(z)\,\frac{g(q)}{1-g(q)}\Bigl(\frac{V(D/q)}{V(\sqrt D)}-1\Bigr).
+\]
+The sum of these probabilities is a lower bound for the expectation, and this proves
+\eqref{eq:obstruction}.
+\end{proof}
+
+\paragraph{A fixed density with a fixed constant $K$.} By Bertrand's postulate we may choose, for every
+$i\ge1$, a prime $p_i$ with $2^i<p_i<2^{i+1}$.
+
+\begin{proposition}\label{prop:fixed}
+Let $\kappa\ge1$, let $g(p_i)=1-\bigl(i/(i+1)\bigr)^{\kappa}$ for every $i\ge1$, and let $g(p)=0$ for all
+other primes $p$. Then $g$ satisfies \eqref{eq:dim} for every $D$, with $K=(7^\kappa-1)\log2$. Let
+$D=2^{2m}$ with $m\ge4$, and let $\lambda_d^-$ be as in Proposition~\ref{prop:obstruction}. Then
+\[
+\frac{V(D)-\sum_{d\mid P(D)}\lambda_d^-g(d)}{V(D)}\ \ge\ \frac{\kappa}{2m}\sum_{j=2}^{\lfloor m/2\rfloor}
+\Bigl(\Bigl(\frac mj\Bigr)^{\kappa}-1\Bigr).
+\]
+The right side grows like $\frac12\log m$ if $\kappa=1$, and at least like a constant times $m^{\kappa-1}$ if
+$\kappa>1$.
+\end{proposition}
+
+The printed lemma claims that the left side is bounded, because $s=1$ and $K$ is fixed. So it fails even
+if its constant may depend on $K$ and on the density.
+
+\begin{proof}
+If the primes $p_i$ in $[w,x)$ are $p_a,\dots,p_b$, then
+$\prod_{w\le p<x}(1-g(p))^{-1}=\prod_{i=a}^{b}\bigl((i+1)/i\bigr)^{\kappa}=\bigl((b+1)/a\bigr)^{\kappa}$, and if there
+are none, the product is $1$. Write $w=2^{w_0}$ and $x=2^{x_0}$, so that $w_0\ge1$. From
+$w\le p_a<2^{a+1}$ and $2^b<p_b<x$ we get $w_0<a+1$ and $b<x_0$, and so $a\ge w_0/2$. Therefore
+\[
+\frac{b+1}{a}\cdot\frac{w_0}{x_0}<\Bigl(1+\frac1b\Bigr)\Bigl(1+\frac1a\Bigr)\le1+\frac3a\le1+\frac6{w_0}.
+\]
+The function $t\mapsto(1+6t)^{\kappa}$ is convex, so $(1+6t)^{\kappa}\le1+(7^{\kappa}-1)t$ for $0\le t\le1$.
+With $t=1/w_0=\log2/\log w$ this gives \eqref{eq:dim}.
+
+For the lower bound let $2\le j\le m/2$ and $q=p_{2m-j}$. Then $2^{2m-j}<q<2^{2m-j+1}<D$, so that
+$\sqrt D\le q<D$ and $D/q<2^j$. The primes $p_i$ below $2^j$ are those with $i\le j-1$, so
+$V(D/q)\ge V(2^j)=j^{-\kappa}$, and in the same way $V(\sqrt D)=m^{-\kappa}$. Also
+$g(q)/(1-g(q))=(1+1/(2m-j))^{\kappa}-1\ge\kappa/(2m)$. All terms of \eqref{eq:obstruction} are
+nonnegative, so Proposition~\ref{prop:obstruction} with $z=D$, restricted to these primes $q$, gives the
+bound.
+\end{proof}
+
+\begin{remark}
+The same happens for the density $g(p)=1/p$, and for the densities of Lemma~R, $g(p)=2/p-1/p^2$ on the
+primes $p\equiv1\pmod4$, or on the primes $p\equiv1\pmod3$, and $g(p)=0$ on the other primes
+\cite{Astra}. For each of them $V(x)=A(\log x)^{-1}\bigl(1+O(1/\log x)\bigr)$ with some $A>0$, by Mertens'
+theorem, in arithmetic progressions for the last two. So \eqref{eq:dim} holds with $\kappa=1$ and a fixed
+$K$. Let $z=D$ and apply Proposition~\ref{prop:obstruction} to the primes $q$ in the intervals
+$[D^{1-a},D^{1-a/2})$ with $a=2^{-j}$ and $3\le j\le\frac12\log_2\log D$. For these $q$ the bracket in
+\eqref{eq:obstruction} is at least $V(D^a)/V(\sqrt D)-1$, which is at least a constant times $1/a$, because
+$a\log D\ge\sqrt{\log D}$. Since $g/(1-g)\ge\log(1-g)^{-1}$, the sum of $g(q)/(1-g(q))$ over one interval is
+at least $\log\frac{1-a/2}{1-a}+O(1/\log D)$, which is at least a constant times $a$. So each $j$ contributes
+at least a constant, and for large $D$ the relative error of every lower sieve at $z=D$ is at least a
+constant times $\log\log D$.
+\end{remark}
+
+\paragraph{Every fixed power below the level.} For a level $H$ and $t\ge1$ let $U_H(t)$ and $L_H(t)$ be
+the sums $\sum_{d\mid P(t)}\lambda_d^\pm g(d)$ with the weights of Theorem~\ref{thm:fl} for the level $H$ in
+place of $D$, with $+$ for $U$ and $-$ for $L$.
+
+\begin{theorem}\label{thm:power}
+Let $\kappa$, $k$, $\beta$ and $D$ be as in Theorem~\ref{thm:fl}, and let $0<c<1$. There is a constant
+$C'$ that depends only on $\kappa$ and $c$ such that for every density $g$ that satisfies \eqref{eq:dim}
+and for every $z$ with $2\le z\le D^c$
+\[
+\bigl|U_D(z)-V(z)\bigr|,\ \bigl|L_D(z)-V(z)\bigr|\le C'e^{-s}\Bigl(1+\frac K{\log z}\Bigr)^{10}V(z),
+\qquad s=\frac{\log D}{\log z}.
+\]
+\end{theorem}
+
+The weights are those of Theorem~\ref{thm:fl}, and they do not depend on $c$. The constant cannot be
+chosen independently of $c$: the proof of Proposition~\ref{prop:fixed} works as well for $z=D-1$, which
+is $D^c$ for some $c<1$.
+
+\begin{proof}
+\emph{A little room in Theorem~\ref{thm:fl}.} Its proof works with $7$ in place of $9$ in Step~6.
+Because $1+7g\le(1-g)^{-7}$, Step~6 then gives $B_n^\pm\le7^{-n}\Pi_n^{8}V(z)$, Step~7 is unchanged, and
+Step~8 gives the ratio $\frac17e^{17/9}<1$, since $e^{17/9}=6.61\ldots$. The density satisfies
+\eqref{eq:dim} up to every level $H\le D$. So for $H\le D$ and $2\le t\le H^{1/\beta}$
+\begin{equation}\label{eq:seven}
+\bigl|U_H(t)-V(t)\bigr|,\ \bigl|L_H(t)-V(t)\bigr|\le C_7\,e^{-\log H/\log t}\Bigl(1+\frac K{\log t}\Bigr)^{8}V(t),
+\qquad C_7=\frac{e^{\beta}}{1-\frac17e^{17/9}} .
+\end{equation}
+If $1\le t<2$, the two sums and $V(t)$ are all equal to $1$.
+
+\emph{Two identities.} Let $W=D^{1/\beta}$ and $W\le z\le D$. A number $d$ whose largest prime $p_1$ is at
+least $W$ does not pass step~$1$, because $p_1^{\beta+1}\ge W^{\beta+1}>D$. Step~1 is tested for
+$\lambda^+$, so $U_D(z)=U_D(W)$. For $\lambda^-$ write such a $d$ as $qe$ with $q=p_1\ge W$ and
+$e\mid P(q)$. Step $m+1$ of $d$ for the level $D$ is step $m$ of $e$ for the level $D/q$, and $d<D$ if and only
+if $e<D/q$. So the even steps of $d$ are the odd steps of $e$, and $\lambda_{qe}^-=-\lambda_e^+$, where
+$\lambda_e^+$ is the upper weight for the level $D/q$. This weight vanishes unless every prime of $e$ is less
+than $t_q=(D/q)^{1/(\beta+1)}$, and $t_q<W\le q$. Therefore
+\begin{equation}\label{eq:split}
+U_D(z)=U_D(W),\qquad L_D(z)=L_D(W)-\sum_{W\le q<z}g(q)\,U_{D/q}(t_q).
+\end{equation}
+
+\emph{The bound.} If $z\le W$, then $z^\beta\le D$, and Theorem~\ref{thm:fl} gives the claim with the
+constant $C$. If $z=2$, both sums and $V(z)$ are equal to $1$. So let $W<z\le D^c$ and $z>2$, and let
+$R=(\beta+1)/(1-c)$ and $B=1+K/\log z$. Let $t$ be $W$ or
+$t_q$ with $W\le q<z$, and let $w=\max(2,t)$. Then $V(t)=V(w)$, and $w<z$. We claim that
+$\log z\le R\log w$. For $t=W\ge2$ this holds because $\log z/\log W\le\beta c$. For $t=t_q\ge2$ it holds
+because $\log(D/q)\ge(1-c)\log D$, so that $\log t_q\ge\log D/R\ge\log z/R$. If $t<2$, then
+$\log D<R\log2$ by the same inequalities, and $\log z\le\log D$. By \eqref{eq:dim} with the interval
+$[w,z)$,
+\[
+V(t)\le R^{\kappa}\Bigl(1+\frac K{\log w}\Bigr)V(z)\le R^{\kappa+1}B\,V(z),
+\qquad\text{because}\quad 1+\frac K{\log w}\le1+\frac{RK}{\log z}\le RB .
+\]
+By \eqref{eq:seven} with $H=D$ or $H=D/q$, each of the three sums $L_D(W)$, $U_D(W)$ and $U_{D/q}(t_q)$ is at
+most $(1+C_7(RB)^8)V(t)\le(1+C_7)R^{\kappa+9}B^9V(z)$ in absolute value. Also, with $w=\max(2,W)$,
+\[
+\sum_{W\le q<z}g(q)\le\sum_{W\le q<z}\log\bigl(1-g(q)\bigr)^{-1}\le\frac{V(w)}{V(z)}\le R^{\kappa+1}B .
+\]
+By \eqref{eq:split} both $\bigl|U_D(z)\bigr|$ and $\bigl|L_D(z)\bigr|$ are at most $2(1+C_7)R^{2\kappa+10}B^{10}V(z)$.
+Since $s<\beta$, the theorem follows with $C'=\max\bigl(C,\ e^{\beta}(1+2(1+C_7)R^{2\kappa+10})\bigr)$.
+\end{proof}
+
+\paragraph{The error at $z=D$.} The referee also shows that for bounded $K$ the weights of
+Theorem~\ref{thm:fl} give at $z=D$ a relative error of the upper sum that is bounded, and a relative error
+of the lower sum that is $O(1)$ if $\kappa<1$, $O(1+\log\log D)$ if $\kappa=1$ and $O((\log D)^{\kappa-1})$
+if $\kappa>1$, with constants that depend on $\kappa$ and on a bound for $K$ \cite{Astra}. By
+Proposition~\ref{prop:fixed} these orders cannot be improved when $\kappa\ge1$. For the proof, the sum in
+\eqref{eq:split} is split into the ranges $r\le1+\log(D/q)<2r$ with $r=1,2,4,\dots$. In one range
+$U_{D/q}(t_q)$ is $O\bigl((\log D/r)^{\kappa}V(D)\bigr)$ by \eqref{eq:seven} and \eqref{eq:dim}, and the sum of
+$g(q)$ is $O(r/\log D)$ by \eqref{eq:dim}. So the range contributes $O\bigl((\log D/r)^{\kappa-1}V(D)\bigr)$.
 
 \begin{thebibliography}{9}
 \bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American Mathematical Society
@@ -303,6 +481,8 @@ Colloquium Publications 53, Providence, 2004.
 Mathematics 203, American Mathematical Society, Providence, 2019.
 \bibitem{LC} A.~Amit, \emph{Lattice points on almost all circles against additive characters}, Hexagon,
 \href{https://hexagonmath.org/2612.05389}{2612.05389}, 2026.
+\bibitem{Astra} GPT-6.3 Astra, an AI model developed by OpenAI, referee report on the first version of this
+note, with the note \emph{The sifting limit and the level}, 2 January 2027, private communication.
 \end{thebibliography}
 
 \end{document}

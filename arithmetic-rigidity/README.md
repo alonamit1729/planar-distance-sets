@@ -72,7 +72,7 @@ the chain rests on Price's unrefereed manuscript.
 | $\kappa_K^2\ge 1.307$ for every non-CM field (packing bound for relative units) | proved; audited; tested on over 11,000 fields | `dense-subsets-nc` Section 12; `journal/R-phase17-packing-audit.md`; `code/R/phase17`, `code/R/phase19` |
 | Earlier partial bounds on $m_K$ (quartic 1.3780; totally real $F$ by certificates and field lists) | audited; no longer needed | `journal/N-phase8-non-cm.md`, `N-phase13-remaining-signatures.md`, `R-phase14-signatures-audit.md` |
 | Literature comparison | search only; Odoni (J. Number Theory 10, 1978) and Erdős–Fishburn (1996) not read | Document 2 Section 13; `journal/L-phase8-literature.md` |
-| The 30 classical theorems that the Lean proof of Theorems C, D and Corollary E assumes agree with their sources; the fundamental lemma of the sieve, the 31st until 2 January 2027, is false as printed in Iwaniec–Kowalski (Lemma 6.3) and is now proved in Lean in a corrected form, with Lemma R for $\gamma\le1/560$ | each statement compared with a source and tested at the ends of its range, by sessions of Claude, 2 January 2027; no human check; the counterexample and the corrected lemma are checked in Lean | [`lean/LITERATURE-CHECK.md`](lean/LITERATURE-CHECK.md); [`sieve-lemma/`](sieve-lemma) |
+| The 30 classical theorems that the Lean proof of Theorems C, D and Corollary E assumes agree with their sources; the fundamental lemma of the sieve, the 31st until 2 January 2027, is false as printed in Iwaniec–Kowalski (Lemma 6.3) and is now proved in Lean in a corrected form, with Lemma R for $\gamma\le1/560$ | each statement compared with a source and tested at the ends of its range, by sessions of Claude, 2 January 2027, and read a second time by GPT-6.3 Astra the same day, which found no false statement; no human check; the counterexample and the corrected lemma are checked in Lean | [`lean/LITERATURE-CHECK.md`](lean/LITERATURE-CHECK.md); [`sieve-lemma/`](sieve-lemma) |
 
 ## Layout
 
@@ -90,7 +90,9 @@ the chain rests on Price's unrefereed manuscript.
 - `sieve-lemma/`: a note of 2 January 2027 on the fundamental lemma of the sieve. As Iwaniec and Kowalski print
   it (Lemma 6.3), it is false when the sifting range is close to the level; the note gives a counterexample, proves
   the lemma in a smaller range, and says what this changes in Lemma R (the range of $\gamma$). Both the
-  counterexample and the proof are checked in Lean.
+  counterexample and the proof are checked in Lean. GPT-6.3 Astra refereed it the same day; the second version
+  makes its clarifications and adds its two results (Section 6): at the level the relative error of every lower
+  sieve is unbounded, already for a fixed density, and the same weights work for $z\le D^c$ for every fixed $c<1$.
 
 ## Checking
 

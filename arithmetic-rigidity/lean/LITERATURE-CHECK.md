@@ -1,6 +1,7 @@
 # Check of the literature statements used by the Lean development
 
-First version 21 December 2026; second version 2 January 2027.
+First version 21 December 2026; second version 2 January 2027, with one sentence corrected the same day after a
+second reading.
 
 Theorems C and D and Corollary E are proved in Lean from a list of classical theorems that the project states
 and does not prove: the structure `Asm5.Remaining5`, and for Corollary E also Bernays' theorem
@@ -21,9 +22,18 @@ modulus, imprimitive characters and small ranges.
    on 2 January 2027. The other two need no source: an estimate of a Bessel function is proved below, and Prachar's
    theorem for `ℤ[ω]` is proved in Lean from Delange's theorem. No comparison rests on memory any more, and no
    further error was found.
+3. **A second reader found no false statement either.** On 2 January 2027 GPT-6.3 Astra, an AI model developed by
+   OpenAI, read the 30 statements in the form in which they were sent to it, as S1 to S30 of
+   [`Statements.lean`](../../requests-for-astra/2027-01-02/1-statements/Statements.lean), before it read this table,
+   and it judged all 30 true as stated. For the statements about `ℤ[i]` and `ℤ[ω]` it gave arguments of its own,
+   which do not rely on the sources named here, and its finite checks of them pass when they are run here. It also
+   refereed the corrected sieve lemma and its proof, and recommended them with minor clarifications, which the note
+   now has. It found one sentence of this file imprecise, in the row of `Classical.PracharTheorem`, and that
+   sentence is corrected. The record is in
+   [`../../requests-for-astra/2027-01-02-reply/`](../../requests-for-astra/2027-01-02-reply).
 
-The comparison was made by sessions of Claude, and no human has checked it. It compares statements and does not
-check the proofs in the sources.
+The comparison was made by sessions of Claude and read a second time by GPT-6.3 Astra, and no human has checked
+it. It compares statements and does not check the proofs in the sources.
 
 ## How the statements are counted
 
@@ -32,7 +42,11 @@ check the proofs in the sources.
 theorem there are 33. Three of these repeat others: `HeckeL` and `HeckeZeta` are assumed both for `K` and for its
 subfield `F = K ∩ ℝ`, and Landau's theorem for `ℤ[ω]` is Bernays' theorem. So there are 30 different statements.
 One of them, Prachar's theorem for `ℤ[ω]`, is proved in Lean from another one, Delange's theorem
-(`PartIV/Asm6Prachar.lean`), so 29 would suffice.
+(`PartIV/Asm6Prachar.lean`), so 29 would suffice. The second reading points to two more reductions, which are
+not in the project. `EQ.CharactersDense` and `PFU.CompactAbelianSeparates` are equivalent, and a Lean proof of
+the equivalence from the two definitions compiles here with the three standard axioms. `Hecke.HeckeMertensWeak`
+follows on paper from `EQ.HeckeL` and `EQ.HeckeZeta`, even with a bounded error. With both, 27 statements would
+suffice.
 
 ## The sieve lemma
 
@@ -82,7 +96,7 @@ another statement of the list.
 |---|---|---|---|
 | `Classical.LandauTheorem` for `ℤ[i]` | Landau 1908; P. Moree, R. Osburn, arXiv math/0604163, Section 2 and its table | The constant is the Landau–Ramanujan constant `0.7642236536 = (π/4) c_□`. | S |
 | `PartI.BernaysTheorem`, and `Eis.Classical.LandauTheorem`, which is the same statement | Bernays 1912; Moree–Osburn, (2.3), Theorem 4 and the table in Section 4 | The constant is `C(X² + XY + Y²) = 0.6389094054 = (π/(2√3)) c_△`. V. Blomer and A. Granville, Duke Math. J. 135 (2006), pp. 261 and 268, give a second source: with `K = 1/2` in their (1.5) and (1.6), `κ_D = (1/(g√π)) L(1, χ_{−D})^(1/2) ∏_{p ∣ D} (1 − 1/p)^(−1/2) ∏_{p inert} (1 − p^(−2))^(−1/2)`. For `D = 3` this gives `κ² = P₃/(2√3)`, which is the square of the Lean limit, and for `D = 4` it gives Landau's `b² = P₄/2`. | S |
-| `Classical.PracharTheorem` for `ℤ[i]` | Prachar 1953, as stated by H. Iwaniec, Acta Arith. 29 (1976), (1.1) on p. 69 and p. 70 | Iwaniec has `B(x, k, l) ~ B_k x/√(log x)` with `B_k = B (4,k)/((2,k) k) ∏ (1 + 1/p)`, the product over the primes `p ≡ 3 (mod 4)` that divide `k`. The Lean limit is `B_k/B`. He assumes `(k, l) = 1` and `l ≡ 1 (mod (4, k))`. If 4 divides the modulus and `c` is not 1 modulo 4, the Lean value is 0, which is elementary because an odd sum of two squares is 1 modulo 4. If 4 does not divide the modulus, the second condition is automatic. For the moduli 1, 2, 3, 4, 5 and 8 the densities of all residue classes add up to 1. | S |
+| `Classical.PracharTheorem` for `ℤ[i]` | Prachar 1953, as stated by H. Iwaniec, Acta Arith. 29 (1976), (1.1) on p. 69 and p. 70 | Iwaniec has `B(x, k, l) ~ B_k x/√(log x)` with `B_k = B (4,k)/((2,k) k) ∏ (1 + 1/p)`, the product over the primes `p ≡ 3 (mod 4)` that divide `k`. The Lean limit is `B_k/B`. He assumes `(k, l) = 1` and `l ≡ 1 (mod (4, k))`. If 4 divides the modulus and `c` is not 1 modulo 4, the Lean value is 0, which is elementary because an odd sum of two squares is 1 modulo 4. If 4 does not divide the modulus, the second condition is automatic. For the moduli 1, 2, 3, 4, 5 and 8 the densities of the classes prime to the modulus add up to the share of the sums of two squares that are prime to it: 1, 1/2, 8/9, 1/2, 4/5 and 1/2. | S |
 | `Eis.Classical.PracharTheorem` for `ℤ[ω]` | none needed | `Eis.pracharTheorem_of_delange` proves it for all moduli from Delange's theorem for the exponent 1/2, which is a case of `EQ.Delange`, and from Mathlib's Dirichlet L-functions. J. Schlitt, arXiv 2308.13959v2, Theorem 1.1, confirms it when the modulus is prime to 6. | L |
 | `Classical.HeckeMertensRayClasses` for `ℤ[i]` and for `ℤ[ω]` (2 statements) | M. Rosen, *A generalization of Mertens' theorem*, J. Ramanujan Math. Soc. 14 (1999), Theorem 4 with equation (29), and p. 12, which quotes Landau, Math. Z. 2 (1918), Satz LXXXIII | For a nontrivial character `χ` of finite order the sum of `χ(P)/N(P)` over `N(P) ≤ x` is bounded, and for the trivial character it is `log log x + O(1)`. The orthogonality relations for the characters of the ray class group modulo `m` give the sum over one ray class. Let `u` be the number of residue classes modulo `m` that contain units of the ring. There are `φ/u` ray classes, and a prime ideal in the ray class of `w` has `4/u` generators that are congruent to `w`. This gives the factor `4/φ`, and in the same way `6/φ` for `ℤ[ω]`. Lean states only the lower bound that is used. The primes of degree 2 and the ramified primes contribute `O(1)`. The moduli 1 and 2, for which units coincide, were checked separately. | D |
 | `HRProof.MertensOneModFour`, `Eis.HRProof.MertensOneModThree` (2 statements) | Rosen, Lemma 2.4, for `ℚ(i)` and `ℚ(ω)` | The sum of `1/N(P)` over `N(P) ≤ x` is `log log x + O(1)`. A prime `p ≡ 1` modulo 4, or modulo 3, has two prime ideals of norm `p` above it, and the other primes contribute `O(1)`. So the sum of `1/p` over these `p ≤ x` is `½ log log x + O(1)`, and Lean keeps the upper bound for `x ≥ 2`. | D |
