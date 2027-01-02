@@ -1,0 +1,29 @@
+PASS Erdos89.erdos_89 [propext, Classical.choice, Quot.sound]
+PASS Erdos89.box_improvement_fixed [propext, Classical.choice, Quot.sound]
+PASS Erdos89.first_box_all [propext, Classical.choice, Quot.sound]
+SAME STATEMENT ArithmeticRigidity.price_P2_P3 PriceLibrary.price_P2_P3
+SAME STATEMENT ArithmeticRigidity.goel_inputs_a PriceLibrary.goelInputA
+PASS PriceLibrary.price_P2_P3 [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.goelInputA [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.priceB [propext, Classical.choice, Quot.sound]
+PASS PriceCBridge.prop45 [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.price_hypothesis [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.goelHypothesis [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.theoremC [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.theoremD [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.theoremD_full [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.spectrum [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.corollaryE [propext, Classical.choice, Quot.sound]
+PASS PriceLibrary.erdos_fishburn_strong_large_k [propext, Classical.choice, Quot.sound]
+price_P2_P3 : ∃ δ₀, 0 < δ₀ ∧ PriceP2 δ₀ ∧ PriceP3 δ₀
+goel_inputs_a : GoelInputA
+PriceLibrary.priceB : PriceB (9 / 10)
+PriceCBridge.prop45 : ∀ (C : ℝ), PlanarDistinctDistances.Prop45 C
+PriceLibrary.theoremC : Asm5.Remaining5 → RigidityBelow' (0.9 * cSq)
+PriceLibrary.theoremD : Asm5.Remaining5 → RigidityBelow cSq
+PriceLibrary.erdos_fishburn_strong_large_k : Asm5.Remaining5 →
+  PartI.BernaysTheorem →
+    ∃ k₀,
+      ∀ (k : ℕ),
+        k₀ ≤ k →
+          ∀ (P : Finset ℂ), D P = k → (∀ (Q : Finset ℂ), D Q = k → Q.card ≤ P.card) → SimilarToSubsetOfTriLattice P

@@ -20,3 +20,7 @@
   [`2c968b4`](https://github.com/david44hello/paper_few-distinct-distances-rich-lines/tree/2c968b4cda0b42ab68978cc5e1605f540eda6145/lean/PlanarDistinctDistances/Defs)
   of his repository. His license and notice are in [`goel-licenses/`](goel-licenses).
 * The scripts, the comparison files and this folder's README were written by Claude for this project.
+* The port of the extended library to Lean 4.37.1 ([`../every-ratio-4.37.1/`](../every-ratio-4.37.1)), which
+  changes 19 files for the newer Mathlib, and the library `PriceLibrary` of our Lean project
+  ([`../../lean/PriceLibrary/`](../../lean/PriceLibrary)), apart from its unchanged copy of `BridgeC.lean`, were
+  written by Claude for this project on 2 January 2027.

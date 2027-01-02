@@ -23,13 +23,23 @@ at every later build; `lake build --log-level=error` hides them. The folder that
 `extended-renamed`, is Astra's package with one lemma renamed: Tau Ceti has a lemma of the same name,
 `MvPolynomial.totalDegree_pderiv_le`, and Lean cannot load both.
 
+Third dependency, since 2 January 2027: Liam Price's Lean library erdos-89 (Apache-2.0), extended to every
+ratio bound and ported to Lean 4.37.1, the package `erdos89`. It is in this repository, in
+[`../price-library/every-ratio-4.37.1/`](../price-library/every-ratio-4.37.1), and `lakefile.toml`
+requires it by path. Only the library `PriceLibrary` of this project ([`PriceLibrary/`](PriceLibrary))
+imports it, so `lake build` alone does not compile it; `lake build PriceLibrary` compiles its 401 files
+and the seven modules of `PriceLibrary`, about 15 minutes on 4 cores, with the memory-map limit raised as
+above.
+
 A limit to know about on Linux. A process there may hold 65,530 memory maps unless the system is told
 otherwise. Lean uses 1 for each compiled file of this library that it loads, and 5 for each file of
 Mathlib and of the packages. A file that imports the whole library, as the three audits do, is at 64,689
 (31 December 2026; 4,115 of them come from the second dependency), so there is room for about 840 more
 files of ours, and none for a further large package or for `import Lean` in full. If Lean stops with
 `failed to allocate … the process may have reached its memory mapping limit`, raise the limit as root:
-`sysctl -w vm.max_map_count=1048576`.
+`sysctl -w vm.max_map_count=1048576`. The library `PriceLibrary` (third dependency below) is over the
+limit: a file that imports it is at 66,620 (2 January 2027), so on Linux `lake build PriceLibrary` and
+`PriceLibraryAudit.lean` need the raised limit.
 
 What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only):
 
@@ -41,6 +51,17 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   Astra)'s package `priceEntropy24` (second dependency above), and the file only translates two of its
   theorems into our vocabulary. `AssertionAAudit.lean` (beside `GoelAudit.lean`, not part of the
   library) checks the axioms and prints the statements; its output is `AssertionAAudit.log`.
+- `PriceLibrary/` (2 January 2027), a library of its own beside `ArithmeticRigidity`: the statements
+  of the two `sorry`s `price_P2_P3` and `goel_inputs_a` below, proved from Price's Lean library
+  extended to every ratio bound (third dependency above) as `PriceLibrary.price_P2_P3` and
+  `PriceLibrary.goelInputA`, and from them Theorems C and D and Corollary E with only the literature
+  list `Asm5.Remaining5` (and Bernays' theorem) as hypotheses: `PriceLibrary.theoremC`, `theoremD`,
+  `theoremD_full` (all statements of Theorem D), `spectrum`, `corollaryE` (all statements of
+  Corollary E) and `erdos_fishburn_strong_large_k`. `PriceLibraryAudit.lean` (not
+  part of the library) checks that the two statements are those of the `sorry`s, as Lean expressions,
+  and the axioms; its output is `PriceLibraryAudit.log`. Two independent kernels accept the final
+  theorems with the 140,516 declarations beneath them (`PriceLibrary/kernels/`). See
+  [`PriceLibrary/README.md`](PriceLibrary/README.md).
 - `Geometry.lean`: invariance and monotonicity of the number of distances; the circumcentre
   lemma; if more than `2 D(P)` points of `P` are mapped into `ℚ(ω)` by a similarity, then `P` is
   similar to a subset of the triangular lattice.
@@ -65,8 +86,8 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   should target (every fixed constant in the bound on distances, every proportion below `c`), as read
   from the proof in [`../assertion-b/`](../assertion-b). `PriceB` is a definition here. Since 2 January 2027,
   `PriceB (9/10)`, copied word for word, is proved in Lean 4.35.0 from Price's own Lean library extended
-  to every ratio bound ([`../price-library/every-ratio/`](../price-library/every-ratio)); this project
-  cannot import that library. The parts of the manuscript's proof of Assertion B that are formalized here
+  to every ratio bound ([`../price-library/every-ratio/`](../price-library/every-ratio)), and since the
+  same day also in this project, from that library ported to Lean 4.37.1 (`PriceLibrary.priceB`). The parts of the manuscript's proof of Assertion B that are formalized here
   are in `AssertionB/` (next item). Proved from it:
   `priceP2_of_priceB` (`PriceB (9/10)` gives (P2) of the Price hypothesis for every `δ₀ > 0`) and
   `prop39_of_priceB` ((P1) and `PriceB c`, `c > 1/5`, give Goel's `Prop39 1 δ` for every `δ > 0`), with
@@ -1262,9 +1283,15 @@ Corollary E, the Erdős-Fishburn statement for large `k`, now follow from
    (`AssertionB/Chain.lean`) have that and `Prop45 C` for `C ≥ 1` in place of `GoelInputA`.
    Since 2 January 2027 both are proved in Lean 4.35.0 from Price's own Lean library extended to every ratio
    bound ([`../price-library/every-ratio/`](../price-library/every-ratio)): `PriceB (9/10)`, which gives
-   the first through `goelInputA_of_priceB`, and Goel's `Prop45 C` for every `C`. This project cannot
-   import that library, so `goel_inputs_a` keeps its `sorry`, and `audit_theoremD_every_ratio` and
-   `audit_corollaryE_every_ratio` in `GoelAudit.lean` take exactly those two statements as hypotheses;
+   the first through `goelInputA_of_priceB`, and Goel's `Prop45 C` for every `C`. `audit_theoremD_every_ratio`
+   and `audit_corollaryE_every_ratio` in `GoelAudit.lean` take exactly those two statements as hypotheses, and
+   so do `audit_theoremD_full_every_ratio`, `audit_corollaryE_full_every_ratio` and
+   `audit_spectrum_every_ratio` there, for all the statements of Theorem D, of Corollary E and of the
+   spectrum theorem.
+   Later on 2 January 2027 that library, ported to Lean 4.37.1, became a package of this project, and
+   `PriceLibrary.goelInputA` proves `GoelInputA` here; so `PriceLibrary.theoremD` and
+   `PriceLibrary.corollaryE` assume only item 2. `goel_inputs_a` keeps its `sorry`, because files that
+   `PriceLibrary` imports import `GoelBridge.lean`;
 2. the classical literature list `Asm5.Remaining5` (see `LITERATURE-CHECK.md`), and for
    Corollary E also `PartI.BernaysTheorem`.
 
@@ -1281,8 +1308,8 @@ Theorems whose proof is `sorry` in the files of Part I, with a tag:
 
 | statement | file | tag |
 |---|---|---|
-| `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants. Since 2 January 2027 both are proved in Lean 4.35.0 from Price's own Lean library extended to every ratio bound, in [`../price-library/every-ratio/`](../price-library/every-ratio): `PriceB (9/10)`, copied word for word, and Goel's `Prop45 C` for every `C`, from which `goelInputA_of_priceB` gives this statement; the `sorry` stays here because this project cannot import that library |
-| `price_P2_P3` | Price.lean | PRICE: Assertions B and C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P`. Assertion A, `price_P1`, was in this row until 31 December 2026 and is now proved. Since 1 January 2027 this statement, copied word for word, is proved in Lean 4.35.0 from Price's own Lean library in [`../price-library/`](../price-library); the `sorry` stays here because this project cannot import that library |
+| `goel_inputs_a` | GoelBridge.lean | PRICE/GOEL: Propositions 3.9 and 4.5 of Goel, i.e. Price's Assertions B and C with fixed constants. Since 2 January 2027 both are proved in Lean 4.35.0 from Price's own Lean library extended to every ratio bound, in [`../price-library/every-ratio/`](../price-library/every-ratio): `PriceB (9/10)`, copied word for word, and Goel's `Prop45 C` for every `C`, from which `goelInputA_of_priceB` gives this statement. Since the same day this statement is also proved in this project, as `PriceLibrary.goelInputA`, from that library ported to Lean 4.37.1; the `sorry` stays here because files that `PriceLibrary` imports import this one |
+| `price_P2_P3` | Price.lean | PRICE: Assertions B and C of Hexagon 2612.03581v1 as read in Hypothesis `qr:hyp:P`. Assertion A, `price_P1`, was in this row until 31 December 2026 and is now proved. Since 1 January 2027 this statement, copied word for word, is proved in Lean 4.35.0 from Price's own Lean library in [`../price-library/`](../price-library). Since 2 January 2027 it is also proved in this project, as `PriceLibrary.price_P2_P3`, from that library extended to every ratio bound and ported to Lean 4.37.1; the `sorry` stays here because files that `PriceLibrary` imports import this one |
 | `paper_dense_subsets_and_gap`, `paper_dense_subsets_general` | Inputs.lean, Price.lean | PAPER: Theorems A and B (Parts II to IV); superseded by `Asm5.inputs_of_literature` |
 | `paper_exact_k_construction` | Inputs.lean | PAPER: Lemma `qr:lem:exactk`; superseded by `PartI.exactKConstruction_of_bernays` |
 

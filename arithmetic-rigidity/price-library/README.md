@@ -24,7 +24,9 @@ Iwaniec–Kowalski (Lemma 6.3), was found on 2 January 2027 to be false in part 
 so until then this deduction does not establish Theorem C. One step is not done by Lean itself: our project (Lean
 4.37.1) cannot import Price's library (Lean 4.35.0), so the statement is copied, and the definitions it uses are
 compared, printed in full, in the two versions (`explicit/`). Nobody has read these proofs as mathematics; the
-kernels check them.
+kernels check them. Since 2 January 2027 that step is gone: the library extended to every ratio bound, ported to
+Lean 4.37.1 in [`every-ratio-4.37.1/`](every-ratio-4.37.1), proves the same statement inside our project
+(`PriceLibrary.price_P2_P3`, in [`../lean/PriceLibrary/`](../lean/PriceLibrary)).
 
 ## What Price's library proves, and what we changed
 
@@ -68,6 +70,7 @@ library itself is used unmodified.
 | [`explicit/`](explicit) | The 15 definitions printed with every implicit argument, instance and universe (`pp.all`), in Lean 4.35.0 from `Statement.lean` and in Lean 4.37.1 from our project, and the difference. |
 | [`LICENSE-erdos-89`](LICENSE-erdos-89) | The license of Price's repository (Apache 2.0), which covers the adapted files. |
 | [`every-ratio/`](every-ratio) | Price's library extended to every ratio bound, and from it our `PriceB (9/10)` and Goel's `Prop45 C` for every `C`, which give `GoelInputA` (added 2 January 2027; its own README). |
+| [`every-ratio-4.37.1/`](every-ratio-4.37.1) | The library of `every-ratio/` ported to Lean 4.37.1, a package of our Lean project, whose library `PriceLibrary` proves `price_P2_P3` and `GoelInputA` there with no step between two versions of Lean (added 2 January 2027; its own README). |
 
 ## How the two statements are matched
 
@@ -105,7 +108,8 @@ that $P$ lies in a number field of degree at most $100W^2$ is not used: Price's 
   and $1/2$, and this folder lifts them only to ratios below $1$. The subfolder [`every-ratio/`](every-ratio)
   extends the library itself to every ratio bound and proves both: our `PriceB (9/10)`, which gives Goel's
   Proposition 3.9 for every constant, and his Proposition 4.5 for every constant.
-* The step between the two versions of Lean, described above.
+* The step between the two versions of Lean, described above, for the files of this folder;
+  [`every-ratio-4.37.1/`](every-ratio-4.37.1) removes it.
 
 ## License
 

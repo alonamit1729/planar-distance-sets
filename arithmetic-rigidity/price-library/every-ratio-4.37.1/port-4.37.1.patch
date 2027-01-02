@@ -1,0 +1,513 @@
+diff --git a/Erdos89/Conjugation.lean b/Erdos89/Conjugation.lean
+index 012b628..832713d 100644
+--- a/Erdos89/Conjugation.lean
++++ b/Erdos89/Conjugation.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.Principal
+ 
+ @[expose] public section
+@@ -21,11 +23,13 @@ namespace Erdos89.Lattice
+ variable {K : Type} [Field K] [NumberField K]
+ 
+ theorem map_size (f : 𝓞 K ≃+* 𝓞 K) (I : Ideal (𝓞 K)) :
+-    Ideal.absNorm (Ideal.map f I) = Ideal.absNorm I :=
+-  Nat.card_congr (Ideal.quotientEquiv I (Ideal.map f I) f rfl).symm.toEquiv
++    Ideal.absNorm (Ideal.map (f : 𝓞 K →+* 𝓞 K) I) = Ideal.absNorm I := by
++  rw [Ideal.absNorm_eq_natCard, Ideal.absNorm_eq_natCard]
++  exact Nat.card_congr
++    (Ideal.quotientEquiv I (Ideal.map (f : 𝓞 K →+* 𝓞 K) I) f rfl).symm.toEquiv
+ 
+ def mapped (f : 𝓞 K ≃+* 𝓞 K) (p : Place K) : Place K where
+-  asIdeal := Ideal.map f p.asIdeal
++  asIdeal := Ideal.map (f : 𝓞 K →+* 𝓞 K) p.asIdeal
+   isPrime := by
+     have := p.isPrime
+     exact Ideal.map_isPrime_of_equiv f
+@@ -55,9 +59,9 @@ theorem ord_span_map (f : 𝓞 K ≃+* 𝓞 K) (p : Place K) {v : 𝓞 K} (hv :
+   have h (m : ℕ) : m ≤ ord (mapped f p) (principal (f v)) ↔ m ≤ ord p (principal v) := by
+     rw [ord_ge _ (principal_ne.mpr hfv),ord_ge _ (principal_ne.mpr hv),
+       principal,principal,Ideal.dvd_span_singleton,Ideal.dvd_span_singleton]
+-    change f v ∈ Ideal.map f p.asIdeal ^ m ↔ _
+-    rw [← Ideal.map_pow,Ideal.mem_map_iff_of_surjective f f.surjective]
+-    simp only [f.injective.eq_iff,exists_eq_right]
++    change f v ∈ Ideal.map (f : 𝓞 K →+* 𝓞 K) p.asIdeal ^ m ↔ _
++    rw [← Ideal.map_pow,Ideal.mem_map_iff_of_surjective (f : 𝓞 K →+* 𝓞 K) f.surjective]
++    exact ⟨fun ⟨x, hx, hfx⟩ => (f.injective hfx) ▸ hx, fun hv' => ⟨v, hv', rfl⟩⟩
+   exact le_antisymm ((h _).mp le_rfl) ((h _).mpr le_rfl)
+ 
+ end Erdos89.Lattice
+@@ -112,8 +116,9 @@ theorem ord_lengthIdeal {v : 𝓞 F.K} (hv : v ≠ 0) (p : Place F.K) :
+ 
+ theorem lengthIdeal_size (v : 𝓞 F.K) :
+     (Ideal.absNorm (F.lengthIdeal v) : ℝ) = (Ideal.absNorm (principal v) : ℝ)^2 := by
+-  have h : principal (F.flip v) = Ideal.map F.flip (principal v) := by
++  have h : principal (F.flip v) = Ideal.map (F.flip : 𝓞 F.K →+* 𝓞 F.K) (principal v) := by
+     simp only [principal,Ideal.map_span,Set.image_singleton]
++    rfl
+   rw [lengthIdeal,h,map_mul,map_size,Nat.cast_mul,sq]
+ 
+ end Erdos89.StableField
+diff --git a/Erdos89/EmbeddingCount.lean b/Erdos89/EmbeddingCount.lean
+index 4adb35c..0e1d5e3 100644
+--- a/Erdos89/EmbeddingCount.lean
++++ b/Erdos89/EmbeddingCount.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Mathlib
+ 
+ @[expose] public section
+@@ -59,7 +61,7 @@ theorem infinite_embeddings_of_transcendental {K : Subfield ℂ} {x : K}
+     have hr := hv.lift_rank_eq_max_lift
+     simp only [lift_id, Complex.rank_rat_complex] at hr
+     exact aleph0_lt_continuum.not_ge (hr.le.trans
+-      (max_le (max_le mk_le_aleph0 mk_lt_aleph0.le) le_rfl))
++      (max_le (max_le mk_le_aleph0 (mk_lt_aleph0 _).le) le_rfl))
+   choose f hf using fun k : S => permute_basis hv (Equiv.swap j k)
+   have hx (k : S) : f k ↑x = k := by simpa using hf k j
+   apply Infinite.of_injective (fun k => (f k).comp K.subtype)
+@@ -82,7 +84,7 @@ theorem numberField_of_finite_embeddings (K : Subfield ℂ) [Finite (K →+* ℂ
+     have he : Function.Injective (fun e : Field.Emb ℚ K => g.comp e.toRingHom) := by
+       intro e f hef
+       exact AlgHom.ext (fun x => g.injective (DFunLike.congr_fun hef x))
+-    have hc := (mk_le_of_injective he).trans_lt mk_lt_aleph0
++    have hc := (mk_le_of_injective he).trans_lt (mk_lt_aleph0 _)
+     rw [Field.Emb.cardinal_eq_two_pow_rank h] at hc
+     exact (h.trans_lt (Cardinal.cantor _)).not_ge hc.le
+   exact ⟨⟩
+diff --git a/Erdos89/ExceptionalDomains.lean b/Erdos89/ExceptionalDomains.lean
+index eb1d783..63d53d6 100644
+--- a/Erdos89/ExceptionalDomains.lean
++++ b/Erdos89/ExceptionalDomains.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.DenominatorSum
+ 
+ @[expose] public section
+@@ -465,7 +467,7 @@ theorem damp (ctx : Conditions P F θ) (ha : 0 ≤ a) (hl : Live P F o g)
+   have h₂ : (k:ℝ) * EFactor F P θ g.u k ^ 5 ≤ P.card *
+       exp (15*exp (3*θ)^2-d) * exp (parameter θ * markedVol F S₀ g.u) * exp (-charge F g.u) := by
+     refine (mul_le_mul_of_nonneg_right hb (by unfold EFactor; positivity)).trans ?_
+-    rw [EFactor,← exp_nat_mul _ 5,mul_assoc,← exp_add,mul_assoc,mul_assoc,← exp_add,← exp_add]
++    rw [EFactor,← exp_natCast_mul 5 _,mul_assoc,← exp_add,mul_assoc,mul_assoc,← exp_add,← exp_add]
+     refine mul_le_mul_of_nonneg_left (exp_le_exp.mpr ?_) (Nat.cast_nonneg _)
+     push_cast
+     unfold S₀ k at *
+diff --git a/Erdos89/External/Grid.lean b/Erdos89/External/Grid.lean
+index 8dbb649..c9aaadb 100644
+--- a/Erdos89/External/Grid.lean
++++ b/Erdos89/External/Grid.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ /-
+ Adapted locally from lefttosolve2/open-math-agents, Apache-2.0, see LICENSE.
+ Source revision a3c0a846f03c683d26c9a163a5392861cf84d3c1
+@@ -393,12 +395,12 @@ lemma admissible_iff (n : ℕ) : adm n ↔ ∀ q, q % 4 = 3 → Even (n.factoriz
+   constructor
+   · intro h q hq
+     by_cases hm : q ∈ n.primeFactors
+-    · rw [Nat.factorization_def _ (Nat.prime_of_mem_primeFactors hm)]
++    · rw [Nat.factorization_def _ (Nat.prime_of_mem_primeFactors hm), ← Nat.padicValNat_def]
+       exact h q hm hq
+     · rw [Finsupp.notMem_support_iff.mp (show q ∉ n.factorization.support from hm)]
+       simp
+   · intro h q hm hq
+-    rw [← Nat.factorization_def _ (Nat.prime_of_mem_primeFactors hm)]
++    rw [Nat.padicValNat_def, ← Nat.factorization_def _ (Nat.prime_of_mem_primeFactors hm)]
+     exact h q hq
+ 
+ lemma admissible_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) (hab : a.Coprime b) :
+@@ -420,7 +422,7 @@ lemma app {p : ℕ} (hp : p.Prime) (k : ℕ) :
+     adm (p^k) ↔ (p % 4 = 3 → Even k) := by
+   rcases eq_or_ne k 0 with rfl | hk
+   · simp [adm]
+-  simp [adm, Nat.primeFactors_prime_pow hk hp, ← Nat.factorization_def _ hp,
++  simp [adm, Nat.primeFactors_prime_pow hk hp, Nat.padicValNat_def, ← Nat.factorization_def _ hp,
+     hp.factorization_self]
+ 
+ noncomputable def wt (s : ℝ) (n : ℕ) : ℝ := 1 / (n : ℝ)^s
+@@ -626,7 +628,7 @@ lemma aoc {n : ℕ} (hn : adm n) (p : ℕ) :
+     adm (ordCompl[p] n) := by
+   intro q hq hmod
+   have hpq := Nat.prime_of_mem_primeFactors hq
+-  rw [← Nat.factorization_def _ hpq, Nat.factorization_ordCompl]
++  rw [Nat.padicValNat_def, ← Nat.factorization_def _ hpq, Nat.factorization_ordCompl]
+   by_cases he : q = p
+   · simp [he]
+   · rw [Finsupp.erase_ne he]
+@@ -634,7 +636,7 @@ lemma aoc {n : ℕ} (hn : adm n) (p : ℕ) :
+       have hne : n ≠ 0 := by rintro rfl; simp at hq
+       exact Nat.mem_primeFactors.mpr ⟨hpq,
+         (Nat.dvd_of_mem_primeFactors hq).trans (Nat.ordCompl_dvd n p), hne⟩
+-    rw [Nat.factorization_def _ hpq]
++    rw [Nat.factorization_def _ hpq, ← Nat.padicValNat_def]
+     exact hn q hqn hmod
+ 
+ lemma component_sum (n : ℕ) :
+diff --git a/Erdos89/FiniteGap.lean b/Erdos89/FiniteGap.lean
+index d078da0..8f99d5f 100644
+--- a/Erdos89/FiniteGap.lean
++++ b/Erdos89/FiniteGap.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.CompactGap
+ 
+ @[expose] public section
+@@ -443,7 +445,7 @@ theorem experiment_distinct {X : Type*} {q : Law X} {M : X → Measure (Line K)}
+     intro e
+     change z.1.1.1 + z.2.1*z.1.2.1 = z.1.1.1 + z.2.2*z.1.2.1 at e
+     exact ht (mul_right_cancel₀ ha (add_left_cancel e))
+-  exact propext (iff_of_true hne (mem_univ z))
++  exact iff_of_true hne (mem_univ z)
+ 
+ theorem Below.asymptotic_thin {M : ℕ → Measure (Label K × Label K)}
+     (h : Below atTop M (fun i => (P i).prod (P i)))
+diff --git a/Erdos89/InvariantIdeal.lean b/Erdos89/InvariantIdeal.lean
+index fbf2382..35cad87 100644
+--- a/Erdos89/InvariantIdeal.lean
++++ b/Erdos89/InvariantIdeal.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.UniformMertens
+ 
+ @[expose] public section
+@@ -118,7 +120,7 @@ abbrev up (F : StableField) := algebraMap (Lower F) (𝓞 F.K)
+ abbrev rise (F : StableField) := algebraMap (base F) F.K
+ 
+ def reflection (F : StableField) : F.K ≃ₐ[base F] F.K :=
+-  AlgEquiv.ofRingEquiv (f := (bar F).toRingEquiv) fun z => (mem_base F _).mp z.property
++  AlgEquiv.ofCommutes (bar F).toRingEquiv fun z => (mem_base F _).mp z.property
+ 
+ theorem autos (h : Nonreal F) :
+     (univ : Finset (F.K ≃ₐ[base F] F.K)) = {1,reflection F} ∧
+@@ -358,9 +360,10 @@ theorem overlap_ne (hv : v₀ ≠ 0) : overlap v₀ ≠ 0 := by
+   apply principal_ne.mpr hv
+   exact le_bot_iff.mp ((le_sup_left : principal v₀ ≤ overlap v₀).trans_eq h)
+ 
+-theorem overlap_fixed (v₀ : 𝓞 F.K) : Ideal.map F.flip (overlap v₀) = overlap v₀ := by
++theorem overlap_fixed (v₀ : 𝓞 F.K) :
++    Ideal.map (F.flip : 𝓞 F.K →+* 𝓞 F.K) (overlap v₀) = overlap v₀ := by
+   simp only [overlap,Ideal.map_sup,Lattice.principal,Ideal.map_span,Set.image_singleton,
+-    F.flip_inv v₀,sup_comm]
++    RingHom.coe_coe,F.flip_inv v₀,sup_comm]
+ 
+ theorem factor_overlap (h : Nonreal F) (hv : v₀ ≠ 0) :
+     ∃ J : Ideal (𝓞 F.K), J ∣ exceptional F ∧ overlap v₀ * J = above (below (overlap v₀)) := by
+@@ -370,7 +373,7 @@ theorem factor_overlap (h : Nonreal F) (hv : v₀ ≠ 0) :
+     intro x hx
+     rw [below,Ideal.mem_comap,trace_int h]
+     apply Ideal.add_mem _ hx
+-    exact (overlap_fixed v₀) ▸ Ideal.mem_map_of_mem F.flip hx
++    exact (overlap_fixed v₀) ▸ Ideal.mem_map_of_mem (F.flip : 𝓞 F.K →+* 𝓞 F.K) hx
+   have hd' : overlap v₀ ∣ above (below (overlap v₀)) :=
+     Ideal.dvd_iff_le.mpr (Ideal.map_le_iff_le_comap.mpr le_rfl)
+   obtain ⟨J,hJ⟩ := hd'
+diff --git a/Erdos89/LabelRigidity.lean b/Erdos89/LabelRigidity.lean
+index 129cbbe..9d5b3ae 100644
+--- a/Erdos89/LabelRigidity.lean
++++ b/Erdos89/LabelRigidity.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.GraphLaw
+ 
+ @[expose] public section
+@@ -462,7 +464,8 @@ theorem ae_sequence {X : Type*} [TopologicalSpace X] [SecondCountableTopology X]
+     rw [Measure.map_apply hf hU.measurableSet] at hpos
+     by_contra h
+     apply hpos.ne'
+-    exact measure_mono_null (fun a ha hsa => h ⟨f a,ha,a,hsa,rfl⟩) hS
++    refine measure_mono_null ?_ hS
++    exact fun a ha hsa => h ⟨f a,ha,a,hsa,rfl⟩
+   obtain ⟨v,hv,hv'⟩ := mem_closure_iff_seq_limit.mp hcl
+   choose u hu he using hv
+   exact ⟨u,hu,by simpa only [he] using hv'⟩
+@@ -719,7 +722,7 @@ theorem fitted_meas {E : Type*} [MeasurableSpace E] (h : Shapes H)
+     (h.b.stronglyMeasurable.integral_kernel (κ:=κ)).measurable.comp measurable_fst
+   have hc : Measurable (fun x : E × K => (meanForm (κ x.1) H).c) :=
+     (h.c.stronglyMeasurable.integral_kernel (κ:=κ)).measurable.comp measurable_fst
+-  simp only [fitted,Form.q,root]
++  simp only [fitted,Form.q,root,Form.scale]
+   fun_prop
+ 
+ theorem meanForm_eq [IsProbabilityMeasure m] {F : Form K}
+diff --git a/Erdos89/LargeElement.lean b/Erdos89/LargeElement.lean
+index 38643a4..8d6765f 100644
+--- a/Erdos89/LargeElement.lean
++++ b/Erdos89/LargeElement.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.RelationBounds
+ 
+ @[expose] public section
+@@ -350,6 +352,7 @@ theorem index_bound {J I : Ideal (𝓞 L₀)} (hI : I ≠ ⊥)
+     exact ⟨(t,⟨y,hy⟩),(Ideal.Quotient.eq.mpr (by rwa [← sub_sub])).symm⟩
+   have hh := Nat.card_le_card_of_surjective g hg
+   rw [Nat.card_prod,Nat.card_eq_fintype_card (α := ↥A),Fintype.card_coe] at hh
++  rw [Ideal.absNorm_eq_natCard, Ideal.absNorm_eq_natCard]
+   exact hh
+ 
+ theorem value_add (F : StableField) (β : ι → ℂ) (x y : ι → 𝓞 F.K) :
+diff --git a/Erdos89/LimitPoint.lean b/Erdos89/LimitPoint.lean
+index cbf1df8..edf6558 100644
+--- a/Erdos89/LimitPoint.lean
++++ b/Erdos89/LimitPoint.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.IndependentRows
+ 
+ @[expose] public section
+@@ -424,6 +426,7 @@ theorem inspect_valid {μ : Measure (Record K)} {ν : Measure (Row K)}
+     exact hν.ae_le (Eventually.and (Measure.quasiMeasurePreserving_fst.ae h)
+       (Measure.quasiMeasurePreserving_snd.ae h))
+   unfold validAt onLine
++  rw [Set.setOf_and]
+   apply MeasurableSet.inter <;> exact (isOpen_ne_fun (by fun_prop) continuous_const).measurableSet
+ 
+ end Erdos89.Pencil
+@@ -686,6 +689,7 @@ theorem avoid (c : K) : ∀ᵐ z ∂P, z.1 ≠ c := by
+           change a.1.1 + z.1*a.2.1 = c at he
+           linear_combination he)))
+       simp only [imp_iff_not_or]
++      rw [Set.setOf_or]
+       apply MeasurableSet.union
+       · exact (measurableSet_eq_fun (by fun_prop) measurable_const).compl
+       exact measurableSet_eq_fun (by fun_prop) measurable_const
+diff --git a/Erdos89/LocalDigits.lean b/Erdos89/LocalDigits.lean
+index 886a8e1..ae8e12d 100644
+--- a/Erdos89/LocalDigits.lean
++++ b/Erdos89/LocalDigits.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.JointTest
+ 
+ public import Erdos89.Conjugation
+@@ -56,6 +58,7 @@ theorem onto (v : Place 𝕜) : Function.Surjective (reduce v) := by
+ theorem card_res (v : Place 𝕜) : Nat.card (Res v) = Ideal.absNorm v.asIdeal := by
+   let _ : v.asIdeal.IsMaximal := v.isMaximal
+   let _ := Ideal.Quotient.field v.asIdeal
++  rw [Ideal.absNorm_eq_natCard]
+   exact Nat.card_congr (Equiv.ofBijective _ ⟨(reduce v).injective, onto v⟩).symm
+ 
+ instance resFinite (v : Place 𝕜) : Finite (Res v) :=
+diff --git a/Erdos89/Packing.lean b/Erdos89/Packing.lean
+index 8ba5282..e39c82a 100644
+--- a/Erdos89/Packing.lean
++++ b/Erdos89/Packing.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.Integral
+ 
+ @[expose] public section
+@@ -73,7 +75,7 @@ theorem card_box_nat {R : ℝ} (K : Type) [Field K] [NumberField K]
+     (box K R).card ≤ m ^ Module.finrank ℚ K := by
+   let I : Ideal (𝓞 K) := Ideal.span {(m : 𝓞 K)}
+   have hc : Nat.card (𝓞 K ⧸ I) = m ^ Module.finrank ℚ K := by
+-    change Ideal.absNorm I = _
++    rw [← Ideal.absNorm_eq_natCard]
+     unfold I
+     rw [Ideal.absNorm_span_natCast,RingOfIntegers.rank]
+   have : Finite (𝓞 K ⧸ I) := Nat.finite_of_card_ne_zero (hc.symm ▸ pow_ne_zero _ hpos)
+diff --git a/Erdos89/Precision.lean b/Erdos89/Precision.lean
+index 84f894c..356695e 100644
+--- a/Erdos89/Precision.lean
++++ b/Erdos89/Precision.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ -- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio) for every ratio bound (2027-01-01).
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
+ 
+ public import Erdos89.SideScale
+ 
+@@ -50,7 +51,7 @@ theorem Large.prec_dispersion (h : Large N q C) (hy : Range q y) :
+     361*exp (10*doubling q)*exp (3000*q)^16 ≤ exp (-120*y)^2 * precision y := by
+   apply le_trans _ (mul_le_mul_of_nonneg_left (prec_low y)
+     (show 0 ≤ exp (-120*y)^2 by positivity))
+-  rw [← Real.exp_nat_mul (-120*y),← Real.exp_add]
++  rw [← Real.exp_natCast_mul _ (-120*y),← Real.exp_add]
+   cap_bound
+   linarith [large_level h.size hy.1,h.k_small,h.ge]
+ 
+diff --git a/Erdos89/ScaledDifference.lean b/Erdos89/ScaledDifference.lean
+index 4d062f4..78e7da0 100644
+--- a/Erdos89/ScaledDifference.lean
++++ b/Erdos89/ScaledDifference.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.SpinningRepresentative
+ 
+ @[expose] public section
+@@ -56,7 +58,7 @@ theorem exists_tuple (b₀ : Module.Basis ι ℤ M₀)
+   let c := b₀.det.toMultilinearMap.compLinearMap (M₁ := fun _ => N) (fun _ => N.subtype)
+   have hz : c = 0 := MultilinearMap.ext_of_span_eq_top
+     (γ := fun _ : ι => S₀) (g := fun {_} => toGenerated S₀) (fun _ => spans S₀) h
+-  have hf := congrArg (fun f : MultilinearMap ℤ (fun _ : ι => N) ℤ => f bN) hz
++  have hf := congrArg (fun f : MultilinearMap (RingHom.id ℤ) (fun _ : ι => N) ℤ => f bN) hz
+   change b₀.det (Subtype.val ∘ bN) = 0 at hf
+   let := N.finiteQuotientOfFreeOfRankEq hg
+   have hn : 0 < Nat.card (M₀ ⧸ N) := Nat.card_pos
+diff --git a/Erdos89/Shifts.lean b/Erdos89/Shifts.lean
+index 34e610c..e6a41bc 100644
+--- a/Erdos89/Shifts.lean
++++ b/Erdos89/Shifts.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.AlmostPeriods
+ 
+ @[expose] public section
+@@ -43,7 +45,7 @@ theorem Dense.parameters (h : Dense A l) (hl : 64 ≤ l) :
+       (Real.exp_pos _) (by positivity)]
+   have hq : 32 * l ≤ Real.exp (3 * (l:ℝ)) := by
+     have hh : Real.exp (3 * (l:ℝ)) = Real.exp (l:ℝ) ^ 3 := by
+-      simpa using Real.exp_nat_mul (l:ℝ) 3
++      simpa using Real.exp_natCast_mul 3 (l:ℝ)
+     rw [hh]
+     have hu : (l:ℝ) ≤ Real.exp l := by linarith [Real.add_one_le_exp (l:ℝ)]
+     apply le_trans _ (pow_le_pow_left₀ hp.le hu 3)
+diff --git a/Erdos89/SideScale.lean b/Erdos89/SideScale.lean
+index 2f58fc7..f9e8658 100644
+--- a/Erdos89/SideScale.lean
++++ b/Erdos89/SideScale.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.BudgetScale
+ 
+ @[expose] public section
+@@ -29,7 +31,7 @@ theorem Large.density_pos (h : Large N q C) : 1 < density q * N := by
+ theorem Large.grid_size (h : Large N q C) :
+     2048000*exp (3000*q)^9 ≤ middle q ^ 2 * density q := by
+   unfold middle density
+-  rw [← Real.exp_nat_mul (exp (8*q)) 2,← Real.exp_add]
++  rw [← Real.exp_natCast_mul 2 (exp (8*q)),← Real.exp_add]
+   cap_bound
+   linarith [exp_le_exp.mpr (show 5*q ≤ 8*q by linarith [h.ge]),
+     exp_le_exp.mpr (show q ≤ 8*q by linarith [h.ge]),h.poly,h.size]
+diff --git a/Erdos89/SmallReps.lean b/Erdos89/SmallReps.lean
+index 0055ef3..faec759 100644
+--- a/Erdos89/SmallReps.lean
++++ b/Erdos89/SmallReps.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.Packing
+ public import Erdos89.Gram
+ 
+@@ -92,7 +94,8 @@ instance (e : Place K → ℕ) (p : Place K) : Fintype (Res e p) :=
+ theorem card_res (e : Place K → ℕ) (p : Place K) :
+     (Fintype.card (Res e p) : ℝ) = normQ e p := by
+   rw [← Nat.card_eq_fintype_card]
+-  rfl
++  unfold normQ Res
++  rw [Ideal.absNorm_eq_natCard]
+ 
+ def residue (e : Place K → ℕ) (p : Place K) (x : 𝓞 K) : Res e p :=
+   Ideal.Quotient.mk (modulus e p) x
+diff --git a/Erdos89/SmoothException.lean b/Erdos89/SmoothException.lean
+index 1653538..772ad1c 100644
+--- a/Erdos89/SmoothException.lean
++++ b/Erdos89/SmoothException.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.HighSieve
+ 
+ @[expose] public section
+@@ -90,7 +92,7 @@ theorem smooth.free (hs : smooth Y I₀.val) (hr : Range S₀ Λ Y) : Free I₀
+ theorem smooth.divisor (hs : smooth Y I) (hy : 0 ≤ Y) (hz : 0 < Z) (hb : Z ≤ logN I) :
+     ∃ J₀ : NZ F.K, J₀.val ∣ I ∧ smooth Y J₀.val ∧ Z ≤ logN J₀.val ∧ logN J₀.val ≤ Z+Y := by
+   induction hN : Ideal.absNorm I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     by_cases ha : logN I ≤ Z+Y
+     · exact ⟨⟨I,mem_nonZeroDivisors_of_ne_zero hs.1⟩,dvd_refl I,hs,hb,ha⟩
+     have hd : ∃ p ∈ below F.K Y, p.asIdeal ∣ I := by
+diff --git a/Erdos89/SpinningRepresentative.lean b/Erdos89/SpinningRepresentative.lean
+index 69e607d..446e444 100644
+--- a/Erdos89/SpinningRepresentative.lean
++++ b/Erdos89/SpinningRepresentative.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.ScaleWeight
+ 
+ @[expose] public section
+@@ -41,8 +43,8 @@ theorem log_principal (x : 𝓞 L₀) :
+ 
+ theorem norm_flip (z : 𝓞 F.K) :
+     logN (principal (F.flip z)) = logN (principal z) := by
+-  have h : principal (F.flip z) = Ideal.map F.flip (principal z) := by
+-    simp only [Lattice.principal,Ideal.map_span,Set.image_singleton]
++  have h : principal (F.flip z) = Ideal.map (F.flip : 𝓞 F.K →+* 𝓞 F.K) (principal z) := by
++    simp only [Lattice.principal,Ideal.map_span,Set.image_singleton,RingHom.coe_coe]
+   rw [h,logN,map_size]; rfl
+ 
+ theorem log_principal_mul {x y : 𝓞 L₀} (hx : x ≠ 0) (hy : y ≠ 0) :
+diff --git a/Erdos89/WallRay.lean b/Erdos89/WallRay.lean
+index 3b81d8e..ac61672 100644
+--- a/Erdos89/WallRay.lean
++++ b/Erdos89/WallRay.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified in planar-distance-sets (arithmetic-rigidity/price-library/every-ratio-4.37.1) for Lean 4.37.1 and its Mathlib (2027-01-02).
++
+ public import Erdos89.External.GuthKatz
+ 
+ @[expose] public section
+@@ -246,7 +248,7 @@ theorem some_partial {f : Poly} (h : f.totalDegree ≠ 0) :
+   · rw [e]
+   obtain ⟨i,hi⟩ := DFunLike.ne_iff.mp (Ne.symm e)
+   have he : Finsupp.single i 1 ≤ s := Finsupp.single_le_iff.mpr
+-    (Nat.one_le_iff_ne_zero.mpr hi)
++    (Nat.one_le_iff_ne_zero.mpr fun h => hi (by simp [h]))
+   have eq := coeff_pderiv (i := i) f (s - Finsupp.single i 1)
+   rw [tsub_add_cancel_of_le he,hn,AddMonoidAlgebra.coeff_zero] at eq
+   exact (mul_eq_zero.mp eq.symm).resolve_right (by positivity)

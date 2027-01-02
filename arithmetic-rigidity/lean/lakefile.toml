@@ -13,6 +13,12 @@ rev = "v4.37.1"
 name = "ArithmeticRigidity"
 allowNonModules = true
 
+# Theorems C and D and Corollary E with (P2), (P3) of Hypothesis P and Goel's Propositions 3.9 and
+# 4.5 proved from Price's Lean library (the package `erdos89` below): see `PriceLibrary/README.md`.
+[[lean_lib]]
+name = "PriceLibrary"
+allowNonModules = true
+
 # D. Goel's Lean development (Apache-2.0), pinned to his commit for Lean 4.37.1. Mathlib and Tau Ceti
 # (which his package requires) are at the same versions there.
 [[require]]
@@ -31,3 +37,11 @@ subDir = "lean"
 [[require]]
 name = "priceEntropy24"
 path = "../assertion-a/extended-renamed"
+
+# L. Price's Lean library `erdos89` (Apache-2.0), extended to every ratio bound in
+# `../price-library/every-ratio/` and ported there to Lean 4.37.1 and this project's Mathlib
+# (see `../price-library/every-ratio-4.37.1/README.md`). The library `PriceLibrary` above proves
+# from it the statements of Price's Assertions B and C that this project assumed.
+[[require]]
+name = "erdos89"
+path = "../price-library/every-ratio-4.37.1"
