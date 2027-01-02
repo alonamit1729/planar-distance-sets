@@ -1,0 +1,409 @@
+diff --git a/Erdos89/BoxImprovement.lean b/Erdos89/BoxImprovement.lean
+index e272eec..0a5e1fa 100644
+--- a/Erdos89/BoxImprovement.lean
++++ b/Erdos89/BoxImprovement.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++
+ public import Erdos89.NormalizeBox
+ public import Erdos89.JointSieve
+ 
+@@ -59,7 +61,7 @@ theorem loss_rates (hd : 0 < d) :
+ 
+ theorem new_block :
+     ∀ᶠ t : ℝ in atTop, ∀ {P V : Finset ℂ} {F : StableField}, Start P F t →
+-      ratio P ≤ 1/2 → V ⊆ P → P.card ≤ 2*V.card →
++      ratio P ≤ exp (0.000001*t)/2 → V ⊆ P → P.card ≤ 2*V.card →
+       ((V-V).card:ℝ) ≤ P.card * big 0.00000000001 t →
+       Nonempty (BlockData V F (innerScale t)) := by
+   have hd : ∀ᶠ t : ℝ in atTop, t^3 ≤ exp (0.000000001*t) := by rate_bound
+@@ -67,8 +69,8 @@ theorem new_block :
+     with t hd hL ht P V F s hr hv hn hΔ
+   have h₀ := s.many
+   obtain ⟨l⟩ := hL V P.card (by omega) hn hΔ
+-  have h₁ : ratio V ≤ 1 :=
+-    (ratio_half hv (by omega) hn hr (by norm_num)).trans (by norm_num)
++  have h₁ : ratio V ≤ exp (0.000001*t) :=
++    (ratio_half hv (by omega) hn hr (by positivity)).trans (by linarith)
+   obtain ⟨ctx⟩ := s.conditions hv hn h₁
+   have hh : Nonempty (Conditions V F (old (innerScale t))) := by
+     rw [old_inner]
+@@ -89,12 +91,12 @@ theorem retained (hv : V ⊆ P) (hx : ((P \ V).card:ℝ) ≤ exp (-d*t)*P.card)
+   linarith only [hx,hs,hn,hp]
+ 
+ theorem improve_normalized :
+-    ∀ᶠ t : ℝ in atTop, ∀ {P : Finset ℂ} {F : StableField}, Start P F t → ratio P ≤ 1/2 →
++    ∀ᶠ t : ℝ in atTop, ∀ {P : Finset ℂ} {F : StableField}, Start P F t → ratio P ≤ exp (0.000001*t)/2 →
+       ∃ Q ⊆ P, (P.card:ℝ)*(1-1/t^4) ≤ Q.card ∧ InBox Q (exp (t/2)) ((t/2)^3) := by
+   obtain ⟨d,hd,hset⟩ := Orders.difference_set (b:=0.00000000001) (by norm_num)
+   filter_upwards [hset,Obstruction.inner_degree,new_block,innerScale_top.eventually rebox,
+     loss_rates hd] with t hset hdeg hB hmodel hl P F s hr
+-  obtain ⟨ctx⟩ := s.conditions Subset.rfl (by omega) (hr.trans (by norm_num))
++  obtain ⟨ctx⟩ := s.conditions Subset.rfl (by omega) (hr.trans (half_le_self (exp_pos _).le))
+   obtain ⟨V,hv,hx,hΔ⟩ := hset ctx
+   have hn := retain_half hv (hx.trans (mul_le_mul_of_nonneg_right hl.1 (Nat.cast_nonneg _)))
+   obtain ⟨q⟩ := hB s hr hv hn hΔ
+@@ -109,13 +111,21 @@ end Erdos89.Rotation.Signal.Wide.Terminal.Rebox
+ namespace Erdos89
+ open Rotation.Signal.Wide.Terminal.Rebox
+ 
+-/-- Assertion C of the manuscript, in logarithmic scale. -/
+-theorem box_improvement : Improvement exponent 1 := by
+-  filter_upwards [normalize_admissible,improve_normalized] with t hn hi P ha hr
+-  obtain ⟨u,v,F,hu,⟨s⟩⟩ := hn P ha (hr.trans (by norm_num))
++/-- Proposed extension with threshold depending on the distance coefficient. -/
++theorem box_improvement_fixed (C : ℝ) :
++    ∀ᶠ t : ℝ in atTop, ∀ P : Finset ℂ, Admissible P exponent t → ratio P ≤ C →
++      ∃ Q ⊆ P, (P.card:ℝ)*(1-1/t^4) ≤ Q.card ∧ InBox Q (exp (t/2)) ((t/2)^3) := by
++  filter_upwards [normalize_admissible,improve_normalized,eventually_ge_atTop (2000000*C)]
++    with t hn hi ht P ha hC
++  have hr : ratio P ≤ exp (0.000001*t)/2 :=
++    hC.trans (by linarith [add_one_le_exp (0.000001*t)])
++  obtain ⟨u,v,F,hu,⟨s⟩⟩ := hn P ha (hr.trans (half_le_self (exp_pos _).le))
+   obtain ⟨Q,hQ,hc,hb⟩ := hi s ((Progress.scaled_ratio P hu v).trans hr)
+   obtain ⟨V,hV,he,hbox⟩ := Rotation.Signal.Initial.lift_box hu hQ hb
+   rw [Progress.copy_card P hu] at hc
+   exact ⟨V,hV,by rwa [he],hbox⟩
+ 
++theorem box_improvement : Improvement exponent 1 :=
++  box_improvement_fixed (1/2)
++
+ end Erdos89
+diff --git a/Erdos89/CommonModel.lean b/Erdos89/CommonModel.lean
+index c738d9d..135c14c 100644
+--- a/Erdos89/CommonModel.lean
++++ b/Erdos89/CommonModel.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++
+ public import Erdos89.OrderRegisters
+ 
+ @[expose] public section
+@@ -696,7 +698,7 @@ structure SieveData (a₁ : WindowData P F X) (S₀ : Finset (Place F.K))
+   base : D ⊆ pass F S₀ P
+   positive : 0 < ω
+   rate : passingRate S₀ ≤ factor X * ω
+-  ample : exp (0.4*X) ≤ ω * √(L P.card)
++  ample : exp (0.41*X) ≤ ω * √(L P.card)
+   tests : approximate P D ω X
+   list : Short P F X (D ∩ a₁.safe S₀)
+ 
+@@ -834,8 +836,22 @@ theorem model_transfer :
+   obtain ⟨S,hs,hs'⟩ := hc a₁ ht inter_subset_right h.rate h.list
+   have he : exp (0.00001*X) ≤ exp (0.11*X) :=
+     exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by norm_num) a₁.pos)
+-  exact hm P F ω D (D ∩ a₁.safe S₀) S ⟨a₁.ctx.many,a₁.ctx.few,hn a₁,
+-    ⟨_,he,⟨a₁.toLayout⟩⟩,h.positive,h.ample,h.base.trans (pass_subset ..),inter_subset_left,
++  have ample : exp (0.4*X) ≤ ω*√(L P.card) :=
++    (exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by norm_num) a₁.pos)).trans h.ample
++  have budget : (distinctDistances P:ℝ)*exp (0.4*X) ≤ P.card*ω := by
++    apply le_of_mul_le_mul_right _ (Real.sqrt_pos.mpr a₁.ctx.Lpos)
++    calc
++      _ = (distinctDistances P:ℝ)*√(L P.card)*exp (0.4*X) := by ring
++      _ ≤ exp (0.000001*old X)*P.card*exp (0.4*X) :=
++        mul_le_mul_of_nonneg_right a₁.ctx.count (exp_pos _).le
++      _ = (P.card:ℝ)*exp (0.41*X) := by
++        rw [mul_comm (exp _), mul_assoc, ← exp_add, old]
++        ring_nf
++      _ ≤ _ := by
++        rw [mul_assoc (P.card:ℝ) ω]
++        exact mul_le_mul_of_nonneg_left h.ample (Nat.cast_nonneg _)
++  exact hm P F ω D (D ∩ a₁.safe S₀) S ⟨a₁.ctx.many,budget,hn a₁,
++    ⟨_,he,⟨a₁.toLayout⟩⟩,h.positive,ample,h.base.trans (pass_subset ..),inter_subset_left,
+     h.tests.1,hf a₁ ht h,hs,hs'⟩ h.tests.2 (hl a₁ ht h)
+ 
+ theorem high_data :
+diff --git a/Erdos89/DisplacementList.lean b/Erdos89/DisplacementList.lean
+index 631bbbe..295d9e9 100644
+--- a/Erdos89/DisplacementList.lean
++++ b/Erdos89/DisplacementList.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++
+ public import Erdos89.QuietOrders
+ 
+ @[expose] public section
+@@ -733,7 +735,7 @@ theorem distance_factor (ctx : Conditions P F θ) (ht : 1 ≤ θ)
+   have hl : exp (100*θ) ≤ L P.card := sc.log_cap.trans (by unfold limit; linarith)
+   have h := half_density (ctx.room.interval sc.high (swap_range F (L P.card) _)) hl hh
+   rw [log_exp] at h
+-  have hw : 1 ≤ passingRate S₀ * √(L P.card) := (one_le_exp_iff.mpr (by linarith)).trans h
++  have hw : exp (0.000001*θ) ≤ passingRate S₀ * √(L P.card) := (exp_le_exp.mpr (by linarith)).trans h
+   apply le_of_mul_le_mul_right _ (Real.sqrt_pos.mpr hn)
+   linarith [ctx.count,mul_le_mul_of_nonneg_left hw (Nat.cast_nonneg (α:=ℝ) P.card)]
+ 
+diff --git a/Erdos89/EnergyFloor.lean b/Erdos89/EnergyFloor.lean
+index 6e708a6..a36405d 100644
+--- a/Erdos89/EnergyFloor.lean
++++ b/Erdos89/EnergyFloor.lean
+@@ -193,11 +193,29 @@ theorem line_cost (ctx : Conditions P F θ) (hw : 0 ≤ W P.card) :
+   have hn : R ≤ P.card :=
+     (exp_le_exp.mpr (by linarith : 0.17*W P.card ≤ W P.card/2)).trans (exp_frac ctx)
+   have hb : (2*distinctDistances P+2:ℝ)*R*R ≤ 4*P.card := by
+-    rw [mul_assoc]
+-    refine (mul_le_mul_of_nonneg_left hh (by positivity)).trans ?_
++    -- Local diagnostic fix (Claude, 2027-01-01): `Conditions.count` now carries exp (0.000001*θ).
++    have hθ : 0.000001*θ ≤ 0.16*W P.card := by
++      have h1 : 1000000000000*θ ≤ W P.card := by
++        have h0 := Real.log_le_log (exp_pos _) ctx.space
++        rwa [Real.log_exp] at h0
++      linarith
++    have hh' : R*R*exp (0.000001*θ) ≤ √(L P.card) := by
++      rw [← sqrt_W ctx.Lpos]
++      unfold R
++      rw [← exp_add,← exp_add,exp_le_exp]
++      linarith
++    have hD : (distinctDistances P:ℝ)*(R*R) ≤ P.card := by
++      have h4 : (distinctDistances P:ℝ)*(R*R)*exp (0.000001*θ) ≤ P.card*exp (0.000001*θ) := by
++        calc (distinctDistances P:ℝ)*(R*R)*exp (0.000001*θ)
++            = (distinctDistances P:ℝ)*(R*R*exp (0.000001*θ)) := by ring
++          _ ≤ (distinctDistances P:ℝ)*√(L P.card) :=
++            mul_le_mul_of_nonneg_left hh' (Nat.cast_nonneg _)
++          _ ≤ exp (0.000001*θ)*P.card := ctx.count
++          _ = P.card*exp (0.000001*θ) := by ring
++      exact le_of_mul_le_mul_right h4 (exp_pos _)
+     have hu := exp_frac ctx
+     rw [sqrt_W ctx.Lpos] at hu
+-    linarith [ctx.count]
++    linarith [hD, hh, hu]
+   have hr : 0 < R := exp_pos _
+   rw [Classes.lineCost,exp_neg,← div_eq_mul_inv,le_div_iff₀ hr]
+   have ha : 192*(P.card:ℝ)^2 / lineLimit P.card * R ≤ 192*(P.card:ℝ)^2 := by
+@@ -551,6 +569,17 @@ theorem scale_floor (ctx : Conditions P F θ) (h : Abundant P F θ) :
+   push_cast
+   linarith [h.many,h.at_least]
+ 
++-- Local diagnostic fix (Claude, 2027-01-01): `scale_floor` with a factor exp (-(0.000001*θ)) to spare.
++theorem scale_floor' (ctx : Conditions P F θ) (h : Abundant P F θ) :
++    model 1.5 (tests P F θ) * L P.card * exp (-(3000000*θ)) ≤
++      (model 0.5 (tests P F θ) * exp (-(1000000*θ)))^2 * √(L P.card) * exp (-(0.000001*θ)) / 4 := by
++  rw [← sqrt_W ctx.Lpos,← exp_W ctx.Lpos,model,model,le_div_iff₀ (by norm_num)]
++  refine (mul_le_mul_of_nonneg_left (by linarith [add_one_le_exp 4] : (4:ℝ) ≤ exp 4)
++    (by positivity)).trans ?_
++  simp only [← exp_add,← exp_nat_mul,exp_le_exp]
++  push_cast
++  linarith [h.many,h.at_least]
++
+ theorem energy_floor :
+     ∀ᶠ t : ℝ in atTop, ∀ {P : Finset ℂ} {F : StableField} {D : Finset Segment},
+       Conditions P F t → LargeFamily P t D →
+@@ -562,12 +591,19 @@ theorem energy_floor :
+     (hw ctx hd) 2).trans (weighted_cs (weight_off hd.sub) (value F 0.5 S₀))
+   have hn : 0 ≤ ∑ c ∈ family P F S₀ D, amount F S₀ c :=
+     sum_nonneg fun _ _ => amount_nonneg .. 
+-  refine (mul_le_mul_of_nonneg_right (scale_floor ctx (ha ctx)) (by positivity)).trans ?_
++  refine (mul_le_mul_of_nonneg_right (scale_floor' ctx (ha ctx)) (by positivity)).trans ?_
+   apply le_of_mul_le_mul_right _ ctx.npos
++  have hc : (distinctDistances P:ℝ)*√(L P.card)*exp (-(0.000001*t)) ≤ P.card := by
++    calc (distinctDistances P:ℝ)*√(L P.card)*exp (-(0.000001*t))
++        ≤ exp (0.000001*t)*P.card*exp (-(0.000001*t)) :=
++          mul_le_mul_of_nonneg_right ctx.count (exp_pos _).le
++      _ = P.card := by
++          rw [mul_comm (exp _),mul_assoc,← exp_add,add_neg_cancel,exp_zero,mul_one]
+   unfold amount family at hn ⊢
+   simp only [S₀] at hh hn
+-  linarith only [mul_le_mul_of_nonneg_right hh (sqrt_nonneg (L P.card)),
+-    mul_le_mul_of_nonneg_right ctx.count hn]
++  linarith only [mul_le_mul_of_nonneg_right hh
++      (mul_nonneg (sqrt_nonneg (L P.card)) (exp_pos (-(0.000001*t))).le),
++    mul_le_mul_of_nonneg_right hc hn]
+ 
+ 
+ end Weighted
+diff --git a/Erdos89/LargeDiscriminant.lean b/Erdos89/LargeDiscriminant.lean
+index 3ec28f3..df8eb3c 100644
+--- a/Erdos89/LargeDiscriminant.lean
++++ b/Erdos89/LargeDiscriminant.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++
+ public import Erdos89.NormCost
+ 
+ @[expose] public section
+@@ -258,7 +260,7 @@ theorem color_box (b : ℝ) :
+   have ho := hi P F b sh S' (fun _ h => hc.valid _ (mem_filter.mp h).1)
+     (fun _ h => (mem_filter.mp h).2)
+   have hC : Bounds.Data P F X ω 2 D E S' :=
+-    ⟨sh.card,sh.few,hn P F b sh,⟨_,exp_le_exp.mpr
++    ⟨sh.card,Bounds.dist_budget sh.few sh.card hp.le he.passing,hn P F b sh,⟨_,exp_le_exp.mpr
+       (mul_le_mul_of_nonneg_right (by norm_num) sh.xp),⟨sh.toLayout⟩⟩,hp,he.passing,
+       he.pairs,he.retain,he.basic,he.soft,ho,by_colors col hc.count ha hp.le⟩
+   convert hf P F ω D E S' hC he.kept using 1
+diff --git a/Erdos89/NormalizeBox.lean b/Erdos89/NormalizeBox.lean
+index d5c8ab5..4c2fa0a 100644
+--- a/Erdos89/NormalizeBox.lean
++++ b/Erdos89/NormalizeBox.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++
+ public import Erdos89.PrimeAbundance
+ 
+ @[expose] public section
+@@ -119,23 +121,41 @@ theorem admissible_space (ha : Admissible P exponent t) :
+   linarith only [h]
+ 
+ theorem normalize_admissible :
+-    ∀ᶠ t : ℝ in atTop, ∀ P : Finset ℂ, Admissible P exponent t → ratio P ≤ 1 →
++    ∀ᶠ t : ℝ in atTop, ∀ P : Finset ℂ, Admissible P exponent t → ratio P ≤ exp (0.000001*t) →
+       ∃ (u v : ℂ) (F : StableField), u ≠ 0 ∧ Nonempty (Start (Progress.copy P u v) F t) := by
+-  obtain ⟨N,hN⟩ := eventually_atTop.mp nonreal_of_few
+   have h₁ : ∀ᶠ t : ℝ in atTop, t^3 ≤ exp (2*t) := by rate_bound
+-  filter_upwards [balancing_rate,h₁,eventually_ge_atTop 100,eventually_ge_atTop (N:ℝ)]
+-    with t hc h₁ ht hN' P ha hp
++  filter_upwards [balancing_rate,h₁,eventually_ge_atTop 100]
++    with t hc h₁ ht P ha hp
+   have hs := admissible_space ha
+   obtain ⟨hn,_,F,hd,⟨b⟩⟩ := ha
+   have hz : 0 < P.card := by omega
+   have h₂ : 100000000000000*t + 1 ≤ 2*(P.card:ℝ) - 1 :=
+     ((add_one_le_exp _).trans hs).trans (log_le_sub_one_of_pos (by positivity))
+-  have hn' : N ≤ P.card := by exact_mod_cast (show (N:ℝ) ≤ P.card by linarith)
+   have h₄ : 4 ≤ P.card := by exact_mod_cast (show (4:ℝ) ≤ P.card by linarith)
+   obtain ⟨u,v,hu,⟨rm⟩⟩ := normalize b hz (by linarith [add_one_le_exp (2*t)])
+     (hd.trans h₁) (exp_le_exp.mpr (by linarith)) (hc _ hd b.discr)
+   have he := copy_card P hu v
+-  have hq := hN P.card hn' _ he ((scaled_ratio P hu v).trans hp) F (fun _ h => rm.field h)
++  have hq : Nonreal F := by
++    intro realF
++    have cr := real_distances realF (P := Progress.copy P u v)
++      (fun _ h => rm.field h) (card_pos.mp (by omega))
++    have hr := (div_le_iff₀ (show (0:ℝ) < (Progress.copy P u v).card by
++      rw [he]; exact_mod_cast hz)).mp (show
++        (distinctDistances (Progress.copy P u v):ℝ)*√(L (Progress.copy P u v).card) /
++          (Progress.copy P u v).card ≤ exp (0.000001*t) from (scaled_ratio P hu v).trans hp)
++    rw [he] at cr hr
++    have hs' : 2 * exp (0.000001*t) ≤ √(L P.card) := by
++      apply le_sqrt_of_sq_le
++      refine le_trans ?_ hs
++      rw [mul_pow, sq (exp _), ← exp_add]
++      have four : (2:ℝ)^2 ≤ exp 4 := by linarith [add_one_le_exp (4:ℝ)]
++      exact (mul_le_mul_of_nonneg_right four (exp_pos _).le).trans
++        (by rw [← exp_add,exp_le_exp]; linarith)
++    have hc' : (P.card:ℝ) < 2*distinctDistances (Progress.copy P u v) := by
++      exact_mod_cast (show P.card < 2*distinctDistances (Progress.copy P u v) by omega)
++    have hl := mul_lt_mul_of_pos_left hc' (exp_pos (0.000001*t))
++    linarith only [hl,hr,mul_le_mul_of_nonneg_left hs'
++      (Nat.cast_nonneg (α:=ℝ) (distinctDistances (Progress.copy P u v)))]
+   exact ⟨u,v,F,hu,⟨rm,he.symm ▸ h₄,by rwa [he],hd,hq,ht⟩⟩
+ 
+ theorem half_log (hn : 1 ≤ n) (hm : 1 ≤ m) (h : n ≤ 2*m) : L n ≤ L m + 1 := by
+@@ -158,7 +178,7 @@ theorem grow_exp {x y : ℝ} (hx : 0 ≤ x) (hy : 1+x ≤ y) : 1 + exp x ≤ exp
+   linarith [one_le_exp_iff.mpr hx]
+ 
+ theorem Start.conditions (s : Start P F t) (hs : V ⊆ P) (hv : P.card ≤ 2*V.card)
+-    (hr : ratio V ≤ 1) : Nonempty (Conditions V F t) := by
++    (hr : ratio V ≤ exp (0.000001*t)) : Nonempty (Conditions V F t) := by
+   have hn := s.many
+   have ht := s.large
+   have hl := half_log (by omega : 1 ≤ P.card) (by omega : 1 ≤ V.card) hv
+@@ -194,9 +214,9 @@ theorem terminal_bound : Erdos89.Terminal exponent := by
+   filter_upwards [normalize_admissible,Rotation.Signal.Wide.Terminal.box_terminal,he,
+     eventually_ge_atTop 0] with t hn hh he ht P ha
+   by_cases hr : ratio P ≤ 1
+-  · obtain ⟨u,v,F,hu,⟨s⟩⟩ := hn P ha hr
++  · obtain ⟨u,v,F,hu,⟨s⟩⟩ := hn P ha (hr.trans (one_le_exp_iff.mpr (by positivity)))
+     have hq : ratio (Progress.copy P u v) = ratio P := ratio_direct hu _ _
+-    obtain ⟨ctx⟩ := s.conditions Subset.rfl (by omega) (hq.le.trans hr)
++    obtain ⟨ctx⟩ := s.conditions Subset.rfl (by omega) (hq.le.trans (hr.trans (one_le_exp_iff.mpr (by positivity))))
+     rw [← hq]
+     apply le_trans _ (hh ctx)
+     rw [exp_le_exp,neg_mul,neg_le_neg_iff,← exp_nat_mul]
+diff --git a/Erdos89/PrimeAbundance.lean b/Erdos89/PrimeAbundance.lean
+index 13eaf4d..3b8a34b 100644
+--- a/Erdos89/PrimeAbundance.lean
++++ b/Erdos89/PrimeAbundance.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++
+ public import Erdos89.RatioList
+ 
+ @[expose] public section
+@@ -266,7 +268,7 @@ structure Conditions (P : Finset ℂ) (F : StableField) (θ : ℝ) where
+   room : Room P F (exp (3*θ))
+   many : 2 ≤ P.card
+   space : exp (1000000000000*θ) ≤ L P.card
+-  few : ratio P ≤ 1
++  few : ratio P ≤ exp (0.000001*θ)
+   deg : (F.degree:ℝ) ≤ θ^3
+   nonreal : Nonreal F
+ 
+@@ -403,19 +405,19 @@ theorem Conditions.npos (ctx : Conditions P F θ) : 0 < (P.card:ℝ) :=
+   by exact_mod_cast lt_of_lt_of_le (by decide : 0 < 2) ctx.many
+ 
+ theorem Conditions.count (ctx : Conditions P F θ) :
+-    (distinctDistances P:ℝ)*√(L P.card) ≤ P.card := by
+-  simpa only [one_mul] using (div_le_iff₀ ctx.npos).mp ctx.few
++    (distinctDistances P:ℝ)*√(L P.card) ≤ exp (0.000001*θ)*P.card := by
++  exact (div_le_iff₀ ctx.npos).mp ctx.few
+ 
+ theorem abundance :
+     ∀ᶠ t : ℝ in atTop, ∀ {P : Finset ℂ} {F : StableField}, Conditions P F t →
+-      W P.card - 320*t ≤ volume (Main P F t) := by
++      W P.card - 320.000002*t ≤ volume (Main P F t) := by
+   filter_upwards [terminal_count] with t he P F hp
+   obtain ⟨T,ht⟩ := select F (L P.card) (exp (100*t))
+-  have h : passingRate T * √(L P.card) ≤ exp (160*t) := by
++  have h : passingRate T * √(L P.card) ≤ exp (160*t + 0.000001*t) := by
+     apply le_of_mul_le_mul_right _ hp.npos
+     rw [mul_right_comm]
+     exact (mul_le_mul_of_nonneg_right (he hp ht) (sqrt_nonneg _)).trans
+-      (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hp.count (exp_pos _).le)
++      (by rw [mul_assoc,exp_add, mul_assoc]; exact mul_le_mul_of_nonneg_left hp.count (exp_pos _).le)
+   have hh := log_le_log (mul_pos (omega_pos T) (sqrt_pos_of_pos hp.Lpos)) h
+   rw [log_mul (omega_pos T).ne' (sqrt_pos_of_pos hp.Lpos).ne',
+     log_sqrt hp.Lpos.le,passingRate,log_exp,log_exp] at hh
+diff --git a/Erdos89/RotationBox.lean b/Erdos89/RotationBox.lean
+index 113f9a8..777877f 100644
+--- a/Erdos89/RotationBox.lean
++++ b/Erdos89/RotationBox.lean
+@@ -1,5 +1,7 @@
+ module
+ 
++-- Modified by Alon Amit’s PriceC48 campaign for fixed distance coefficients (2027-01-01).
++
+ public import Erdos89.GroupingBox
+ 
+ @[expose] public section
+@@ -306,10 +308,10 @@ theorem loss (term : Terms C C₀ X) (info : Information P S G X)
+     (q : Grouping P (significant P S X) F ι X) (hf : (F.degree:ℝ) ≤ exp (0.001*X))
+     (hh : SparseCount C₀) (hc₀ : 0 ≤ C₀) (hn : 2 ≤ P.card)
+     (hu : coarse P D ω C X) (hv : fine P D ω X) (hω : 0 ≤ ω) (hc : 0 ≤ C)
+-    (hE : E ⊆ D) (hp : ratio P ≤ 1) (hw : exp (0.4*X) ≤ ω*√(L P.card))
++    (hE : E ⊆ D) (hp : (distinctDistances P:ℝ)*exp (0.4*X) ≤ P.card*ω)
+     (he : Control P S E ω X) :
+     hits E q.holes ≤ ω*exp (-0.06*X)*(P.card:ℝ)^2 := by
+-  refine mass_cs (dist_budget hp hn hω hw) hω (he (E ∩ q.holes) inter_subset_left) ?_
++  refine mass_cs hp hω (he (E ∩ q.holes) inter_subset_left) ?_
+   apply combined_cost term info q hf hh hc₀ hn hu hv hω hc inter_subset_left
+   · intro c h
+     exact hE (mem_inter.mp (mem_product.mp (mem_inter.mp h).2).1).1
+@@ -489,7 +491,7 @@ after exceptional ratios have been removed. -/
+ structure Data (P : Finset ℂ) (G : StableField) (X ω C : ℝ) (D E : Finset Segment)
+     (S : Finset Comparison) : Prop where
+   n : 2 ≤ P.card
+-  few : ratio P ≤ 1
++  budget : (distinctDistances P:ℝ)*exp (0.4*X) ≤ P.card*ω
+   large : big 9 X < P.card
+   layout : ∃ Y, Y ≤ exp (0.11*X) ∧ Nonempty (Layout P Y)
+   pos : 0 < ω
+@@ -519,7 +521,7 @@ theorem transfer (hc : 0 ≤ C) : ∀ᶠ x in atTop, Transfer C x := by
+   obtain ⟨F,hf,hd,hs,⟨q⟩⟩ := h2 P S G Y data.orders hY data.large l
+   have he := (Nat.cast_le.mpr hd).trans data.orders.degree
+   refine ⟨l.r,F,q,loss h3 data.orders q he hh (by linarith) data.n data.basic data.soft
+-    data.pos.le hc data.retain data.few data.passing data.colors,?_⟩
++    data.pos.le hc data.retain data.budget data.colors,?_⟩
+   intro ρ hr hp
+   obtain ⟨Q,hQ,hc,hQ'⟩ := h1 P _ F (Fin l.r) q he hs ρ hr hp
+   exact ⟨Q,hQ,hc,F,hf,hd,hQ'⟩

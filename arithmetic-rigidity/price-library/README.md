@@ -19,7 +19,9 @@ theorem price_P2_P3 : ∃ δ₀ : ℝ, 0 < δ₀ ∧ PriceP2 δ₀ ∧ PriceP3 �
 The proof depends only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and two
 independent kernels accept the 102,886 declarations beneath it (`kernels/`). So every statement of Hypothesis P is
 now proved in Lean, and Theorem C of the paper (rigidity below $0.9\,c_\square$, `Asm5.theoremC_of_literature`)
-rests only on the cited results collected in `Remaining5`. One step is not done by Lean itself: our project (Lean
+follows in Lean from the cited results collected in `Remaining5`. One of those, the sieve lemma as printed in
+Iwaniec–Kowalski (Lemma 6.3), was found on 2 January 2027 to be false in part of its range and is being repaired,
+so until then this deduction does not establish Theorem C. One step is not done by Lean itself: our project (Lean
 4.37.1) cannot import Price's library (Lean 4.35.0), so the statement is copied, and the definitions it uses are
 compared, printed in full, in the two versions (`explicit/`). Nobody has read these proofs as mathematics; the
 kernels check them.
@@ -65,6 +67,7 @@ library itself is used unmodified.
 | [`kernels/`](kernels) | The check by two kernels: the script, the configuration of nanoda, our output (`kernels.txt`) and nanoda's print of the main statements (`pp.txt`). |
 | [`explicit/`](explicit) | The 15 definitions printed with every implicit argument, instance and universe (`pp.all`), in Lean 4.35.0 from `Statement.lean` and in Lean 4.37.1 from our project, and the difference. |
 | [`LICENSE-erdos-89`](LICENSE-erdos-89) | The license of Price's repository (Apache 2.0), which covers the adapted files. |
+| [`every-ratio/`](every-ratio) | Price's library extended to every ratio bound, and from it our `PriceB (9/10)` and Goel's `Prop45 C` for every `C`, which give `GoelInputA` (added 2 January 2027; its own README). |
 
 ## How the two statements are matched
 
@@ -99,7 +102,9 @@ that $P$ lies in a number field of degree at most $100W^2$ is not used: Price's 
 * Sets with ratio $1$ or more. Goel's route to the rigidity theorem at $c_\square$ (Theorem D) and to Corollary E in
   full needs Price's Assertions B and C for every constant $C \ge 1$ in the bound on distances (Goel's
   Propositions 3.9 and 4.5, `GoelInputA` in our project). Price's library states them for ratios at most $1/4$
-  and $1/2$, and this folder lifts them only to ratios below $1$.
+  and $1/2$, and this folder lifts them only to ratios below $1$. The subfolder [`every-ratio/`](every-ratio)
+  extends the library itself to every ratio bound and proves both: our `PriceB (9/10)`, which gives Goel's
+  Proposition 3.9 for every constant, and his Proposition 4.5 for every constant.
 * The step between the two versions of Lean, described above.
 
 ## License

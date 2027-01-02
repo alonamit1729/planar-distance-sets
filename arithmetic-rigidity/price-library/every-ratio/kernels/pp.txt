@@ -1,0 +1,114 @@
+theorem PriceKBridge.priceB :
+  ArithmeticRigidity.PriceB (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 10)) :=
+  _
+
+def ArithmeticRigidity.PriceB (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (C δ : Real),
+  LT.lt (OfNat.ofNat 0) δ → (forall (c₀ : Real),
+  LT.lt c₀ a._@._internal._hyg.0 → Exists
+    (fun (n₁ : Nat) =>
+    forall (P : Finset Complex),
+    LE.le n₁ (Finset.card P) → ArithmeticRigidity.FewDistances C P →
+    ArithmeticRigidity.LiesInFieldOfDegLE P
+        (HMul.hMul (OfNat.ofNat 100) (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2))) →
+    Exists
+      (fun (S : Finset Complex) =>
+      And (LE.le S P)
+        (And (LE.le (HMul.hMul c₀ (Nat.cast (Finset.card P))) (Nat.cast (Finset.card S)))
+          (ArithmeticRigidity.AdmitsBoxDegLE S (HPow.hPow (ArithmeticRigidity.Lof P) δ)
+            (HMul.hMul (OfNat.ofNat 100)
+              (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2))))))))
+
+theorem PriceCBridge.prop45 (C : Real) : PlanarDistinctDistances.Prop45 C := _
+
+def PlanarDistinctDistances.Prop45 (a._@._internal._hyg.0 : Real) : Prop :=
+  Exists
+    (fun (δ₀ : Real) =>
+    Exists
+      (fun (C₀ : Real) =>
+      Exists
+        (fun (T₃ : Real) =>
+        And (LT.lt (OfNat.ofNat 0) δ₀)
+          (And (LE.le (OfNat.ofNat 0) C₀)
+            (forall (P : Finset Complex) (T : Real) (K : IntermediateField Rat Complex)
+              (γ β : Complex),
+            PlanarDistinctDistances.DistBound a._@._internal._hyg.0 P →
+            PlanarDistinctDistances.PriceBoxIn P T K γ β → LE.le
+                (Nat.cast (Module.finrank Rat (Subtype (fun (x : Complex) => Membership.mem K x))))
+                (HPow.hPow (Real.log T) (OfNat.ofNat 3)) →
+            LE.le T₃ T → LE.le T
+                (HPow.hPow (Real.log (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card P))))
+                  δ₀) →
+            Exists
+              (fun (P' : Finset Complex) =>
+              And (LE.le P' P)
+                (And
+                  (LE.le
+                    (HMul.hMul (Nat.cast (Finset.card P))
+                      (HSub.hSub (OfNat.ofNat 1)
+                        (HDiv.hDiv C₀ (HPow.hPow (Real.log T) (OfNat.ofNat 4)))))
+                    (Nat.cast (Finset.card P')))
+                  (Exists
+                    (fun (K' : IntermediateField Rat Complex) =>
+                    Exists
+                      (fun (γ' : Complex) =>
+                      Exists
+                        (fun (β' : Complex) =>
+                        And (PlanarDistinctDistances.PriceBoxIn P' (Real.sqrt T) K' γ' β')
+                          (LE.le
+                            (Nat.cast
+                              (Module.finrank Rat
+                                (Subtype (fun (x : Complex) => Membership.mem K' x))))
+                            (HPow.hPow (Real.log (Real.sqrt T)) (OfNat.ofNat 3))))))))))))))
+
+theorem Erdos89.first_box_all :
+  forall {δ θ c₀ : Real},
+  LT.lt (OfNat.ofNat 0) δ → LE.le δ (OfScientific.ofScientific 1 Bool.true 2) → LT.lt c₀
+      (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 10)) →
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (P : Finset Complex),
+    Eq (Finset.card P) n → LE.le (Erdos89.ratio P) θ → Exists
+      (fun (Q : Finset Complex) =>
+      And (LE.le Q P)
+        (And (LE.le (HMul.hMul c₀ (Nat.cast n)) (Nat.cast (Finset.card Q)))
+          (Erdos89.InBox Q (Real.exp (HMul.hMul δ (Erdos89.W n)))
+            (HMul.hMul (OfNat.ofNat 100) (HPow.hPow (Erdos89.W n) (OfNat.ofNat 2)))))))
+    Filter.atTop :=
+  _
+
+theorem Erdos89.degree_bound_exp :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (P : Finset Complex),
+    Eq (Finset.card P) n → LE.le (Erdos89.ratio P)
+        (Real.exp (HDiv.hDiv (Erdos89.W n) (OfNat.ofNat 100))) →
+    Erdos89.FieldModel P (HMul.hMul (OfNat.ofNat 100) (HPow.hPow (Erdos89.W n) (OfNat.ofNat 2))))
+    Filter.atTop :=
+  _
+
+theorem Erdos89.box_improvement_fixed (C : Real) :
+  Filter.Eventually
+    (fun (t : Real) =>
+    forall (P : Finset Complex),
+    Erdos89.Admissible P Erdos89.Rotation.Signal.Wide.Terminal.Rebox.exponent t → LE.le
+        (Erdos89.ratio P) C →
+    Exists
+      (fun (Q : Finset Complex) =>
+      And (LE.le Q P)
+        (And
+          (LE.le
+            (HMul.hMul (Nat.cast (Finset.card P))
+              (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow t (OfNat.ofNat 4)))))
+            (Nat.cast (Finset.card Q)))
+          (Erdos89.InBox Q (Real.exp (HDiv.hDiv t (OfNat.ofNat 2)))
+            (HPow.hPow (HDiv.hDiv t (OfNat.ofNat 2)) (OfNat.ofNat 3)))))) Filter.atTop :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

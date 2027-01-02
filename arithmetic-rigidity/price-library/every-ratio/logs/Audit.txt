@@ -1,0 +1,16 @@
+Erdos89.erdos_89 :
+  ∃ c,
+    0 < c ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          ∀ (P : Set (EuclideanSpace ℝ (Fin 2))),
+            P.ncard = n → c * ↑n / √(Real.log ↑n) ≤ ↑{r | ∃ x ∈ P, ∃ y ∈ P, x ≠ y ∧ dist x y = r}.ncard
+Erdos89.erdos_89_finset :
+  ∃ c,
+    0 < c ∧
+      ∀ (P : Finset (EuclideanSpace ℝ (Fin 2))),
+        2 ≤ P.card → c * ↑P.card / √(Real.log ↑P.card) ≤ ↑(Finset.image (fun xy => dist xy.1 xy.2) P.offDiag).card
+Erdos89.erdos_89_theta :
+  (fun n => ↑(Erdos89.minimalDistinctDistances Erdos89.Plane n)) =Θ[Filter.atTop] fun n => ↑n / √(Real.log ↑n)
+'Erdos89.erdos_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos89.erdos_89_theta' depends on axioms: [propext, Classical.choice, Quot.sound]

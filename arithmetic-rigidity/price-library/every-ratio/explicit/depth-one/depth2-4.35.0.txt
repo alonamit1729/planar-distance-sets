@@ -1,0 +1,78 @@
+def NNRat : Type :=
+@Subtype.{1} Rat fun (q : Rat) =>
+  @LE.le.{0} Rat Rat.instLE (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))) q
+def Ideal.absNorm.{u_1} : {S : Type u_1} →
+  [inst : CommRing.{u_1} S] →
+    [@IsDedekindDomain.{u_1} S inst] →
+      [Infinite.{u_1 + 1} S] →
+        @MonoidWithZeroHom.{u_1, 0}
+          (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst))) Nat
+          (@instMulZeroOneClassOfSemiring.{u_1}
+            (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+            (@IdemSemiring.toSemiring.{u_1}
+              (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+              (@Submodule.idemSemiring.{u_1, u_1} S (@CommRing.toCommSemiring.{u_1} S inst) S
+                (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst))
+                (@Algebra.id.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))))
+          Nat.instMulZeroOneClass :=
+fun {S : Type u_1} [inst : CommRing.{u_1} S] [inst_1 : @IsDedekindDomain.{u_1} S inst]
+    [inst_2 : Infinite.{u_1 + 1} S] =>
+  @MonoidWithZeroHom.mk.{u_1, 0}
+    (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst))) Nat
+    (@instMulZeroOneClassOfSemiring.{u_1}
+      (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+      (@IdemSemiring.toSemiring.{u_1}
+        (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+        (@Submodule.idemSemiring.{u_1, u_1} S (@CommRing.toCommSemiring.{u_1} S inst) S
+          (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst))
+          (@Algebra.id.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))))
+    Nat.instMulZeroOneClass
+    (@ZeroHom.mk.{u_1, 0} (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+      Nat
+      (@MulZeroClass.toZero.{u_1}
+        (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+        (@MulZeroOneClass.toMulZeroClass.{u_1}
+          (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+          (@instMulZeroOneClassOfSemiring.{u_1}
+            (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+            (@IdemSemiring.toSemiring.{u_1}
+              (@Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))
+              (@Submodule.idemSemiring.{u_1, u_1} S (@CommRing.toCommSemiring.{u_1} S inst) S
+                (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst))
+                (@Algebra.id.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst)))))))
+      (@MulZeroClass.toZero.{0} Nat (@MulZeroOneClass.toMulZeroClass.{0} Nat Nat.instMulZeroOneClass))
+      (@Submodule.cardQuot.{u_1, u_1} S S (@CommRing.toRing.{u_1} S inst)
+        (@Ring.toAddCommGroup.{u_1} S (@CommRing.toRing.{u_1} S inst))
+        (@Semiring.toModule.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst))))
+      (@Ideal.absNorm._proof_1.{u_1} S inst inst_2))
+    (@Ideal.absNorm._proof_2.{u_1} S inst)
+    fun (I J : @Ideal.{u_1} S (@CommSemiring.toSemiring.{u_1} S (@CommRing.toCommSemiring.{u_1} S inst))) =>
+    @Ideal.absNorm._proof_3.{u_1} S inst inst_1 inst_2 I J
+def Submodule.cardQuot.{u_1, u_2} : {R : Type u_1} →
+  {M : Type u_2} →
+    [inst : Ring.{u_1} R] →
+      [inst_1 : AddCommGroup.{u_2} M] →
+        [inst_2 :
+            @Module.{u_1, u_2} R M (@Ring.toSemiring.{u_1} R inst) (@AddCommGroup.toAddCommMonoid.{u_2} M inst_1)] →
+          (S :
+              @Submodule.{u_1, u_2} R M (@Ring.toSemiring.{u_1} R inst) (@AddCommGroup.toAddCommMonoid.{u_2} M inst_1)
+                inst_2) →
+            Nat :=
+fun {R : Type u_1} {M : Type u_2} [inst : Ring.{u_1} R] [inst_1 : AddCommGroup.{u_2} M]
+    [inst_2 : @Module.{u_1, u_2} R M (@Ring.toSemiring.{u_1} R inst) (@AddCommGroup.toAddCommMonoid.{u_2} M inst_1)]
+    (S :
+      @Submodule.{u_1, u_2} R M (@Ring.toSemiring.{u_1} R inst) (@AddCommGroup.toAddCommMonoid.{u_2} M inst_1)
+        inst_2) =>
+  @AddSubgroup.index.{u_2} M (@AddCommGroup.toAddGroup.{u_2} M inst_1)
+    (@Submodule.toAddSubgroup.{u_1, u_2} R M inst inst_1 inst_2 S)
+@[irreducible] protected def Rat.ofScientific : (m : Nat) → (s : Bool) → (e : Nat) → Rat :=
+fun (m : Nat) (s : Bool) (e : Nat) =>
+  @ite.{1} Rat (@Eq.{1} Bool s Bool.true) (instDecidableEqBool s Bool.true)
+    (Rat.normalize (@Nat.cast.{0} Int instNatCastInt m)
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))) e)
+      (Rat.ofScientific._proof_2 e))
+    (@Nat.cast.{0} Rat Rat.instNatCast
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) m
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+          (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))) e)))

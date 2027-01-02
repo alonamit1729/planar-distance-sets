@@ -9,6 +9,8 @@ PASS ArithmeticRigidity.theoremD_of_inputs [propext, Classical.choice, Quot.soun
 PASS ArithmeticRigidity.corollaryE_of_inputs [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.audit_theoremD [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.audit_corollaryE [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.audit_theoremD_every_ratio [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.audit_corollaryE_every_ratio [propext, Classical.choice, Quot.sound]
 def ArithmeticRigidity.GoelInput56 : Prop :=
 ∀ (C : ℝ),
   1 ≤ C →
@@ -72,6 +74,12 @@ PlanarDistinctDistances.thm_5_6_tail : ∀ (C : ℝ),
 audit_theoremD : Asm5.Remaining5 → GoelInputA → RigidityBelow cSq
 audit_corollaryE : Asm5.Remaining5 →
   GoelInputA → PartI.BernaysTheorem → ∀ (ϑ : ℝ), cTri / cSq < ϑ → PartI.CorollaryEMain ϑ
+audit_theoremD_every_ratio : Asm5.Remaining5 →
+  PriceB (9 / 10) → (∀ (C : ℝ), PlanarDistinctDistances.Prop45 C) → RigidityBelow cSq
+audit_corollaryE_every_ratio : Asm5.Remaining5 →
+  PriceB (9 / 10) →
+    (∀ (C : ℝ), PlanarDistinctDistances.Prop45 C) →
+      PartI.BernaysTheorem → ∀ (ϑ : ℝ), cTri / cSq < ϑ → PartI.CorollaryEMain ϑ
 'ArithmeticRigidity.goel_structure_theorem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 goel_inputs_a has sorry of type
   GoelInputA

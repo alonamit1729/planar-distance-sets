@@ -1,0 +1,13 @@
+Erdos89.degree_bound_exp : ∀ᶠ (n : ℕ) in Filter.atTop,
+  ∀ (P : Finset ℂ),
+    P.card = n → Erdos89.ratio P ≤ Real.exp (Erdos89.W n / 100) → Erdos89.FieldModel P (100 * Erdos89.W n ^ 2)
+Erdos89.box_improvement_fixed : ∀ (C : ℝ),
+  ∀ᶠ (t : ℝ) in Filter.atTop,
+    ∀ (P : Finset ℂ),
+      Erdos89.Admissible P Erdos89.Rotation.Signal.Wide.Terminal.Rebox.exponent t →
+        Erdos89.ratio P ≤ C →
+          ∃ Q ⊆ P, ↑P.card * (1 - 1 / t ^ 4) ≤ ↑Q.card ∧ Erdos89.InBox Q (Real.exp (t / 2)) ((t / 2) ^ 3)
+'Erdos89.degree_bound_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos89.box_improvement_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos89.first_box_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos89.erdos_89' depends on axioms: [propext, Classical.choice, Quot.sound]

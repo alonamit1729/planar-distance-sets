@@ -5,7 +5,10 @@ Report: `arithmetic-rigidity/assertion-b/assertion-b.pdf` in this repository, a 
 proof of Assertion B in Price's manuscript (Hexagon 2612.03581v1: Sections 2, 5, 6, 8.5, 8.6 and
 9 to 25) with its constants. This file states the uniform statement `B(c)` of Section 2.3 of the
 report and proves the two deductions of its Section 9. Nothing here is assumed: there is no
-`sorry`. `PriceB` itself is a statement, not a theorem; no proof of it is formalized.
+`sorry`. `PriceB` itself is a statement here, not a theorem. Since 2 January 2027, `PriceB (9/10)`,
+copied word for word, is proved in Lean 4.35.0 from Price's own Lean library extended to every
+ratio bound (`arithmetic-rigidity/price-library/every-ratio/`); this project (Lean 4.37.1) cannot
+import that library, so the theorems below keep `PriceB` as a hypothesis.
 
 * `PriceB c`: for every constant `C` in the bound on distances, every `δ > 0` and every
   `c₀ < c` there is `n₁` such that every set `P` of `n ≥ n₁` points with `D(P) ≤ C n / √L` that

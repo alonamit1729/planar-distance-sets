@@ -1,0 +1,4 @@
+PriceCBridge.prop45 (C : ℝ) : Prop45 C
+PriceCBridge.prop45_ten : Prop45 10
+'PriceCBridge.prop45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceCBridge.prop45_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
