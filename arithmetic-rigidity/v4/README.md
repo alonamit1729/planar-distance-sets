@@ -77,3 +77,5 @@ Other documents that cite version 3 by number (the note on the graph of shortest
 and Proposition 6.11(b)) keep citing version 3 until they are next revised.
 
 `anc/constants.py` certifies the enclosures of the two constants (copied from `../v3/anc/`).
+`anc/discs.py` (new in version 4; no proof uses it) counts the points and distances of discs of the triangular and the square
+lattice for the remark after Corollary E: run `python3 anc/discs.py` (about two seconds).
