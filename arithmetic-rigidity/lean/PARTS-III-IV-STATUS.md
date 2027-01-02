@@ -2,6 +2,12 @@
 > (`PartIV/Asm5Main.lean`, `Asm5.paperSteps4`). Theorem `nc:thm:main` (lower bound) follows from the
 > literature of A5 alone: `PartIV.Asm5.ncMainAt_of_literature`. The complete list of hypotheses of
 > Theorems A and B is `Asm5.Remaining5` (A1 to A5). The text below is the state before that round.
+>
+> **Update, 2 January 2027.** `Asm5.Remaining5` is shorter. It leaves out `prachar` of A3, which
+> follows from Delange's theorem, and the field `compactAbelian` of A5 is gone, because it follows
+> from `charDense`. It gathers the three statements of A5 that do not mention `K` (`delange`,
+> `charExt`, `charDense`) in one field `general`, and the other nine in `partIVLit`. The count of
+> different statements is in `LITERATURE-CHECK.md`.
 
 # Parts III and IV: status at the start of round fourteen (20 December 2026)
 
@@ -56,6 +62,12 @@ in `PartII/SieveFundamentalLemma.lean`, in a corrected form, because the printed
 | `hecke` | `PartII.Eis.PropFProof.HeckeEquidistribution` | `PartII/Eis/PropFProof.lean` |
 | `pit` | `PartII.Eis.PropFProof.EisPrimeIdealTheorem` | `PartII/Eis/PropFProof.lean` |
 
+(`prachar` follows from Delange's theorem, the statement of the field `eq.delange` of A5:
+`PartII.Eis.pracharTheorem_of_delange` with `PartIV.EQ.delangeTauberianHalf_of_delange`
+(`PartII/Eis/PracharFinal.lean`, `PartIV/DelangeHalf.lean`). Since 2 January 2027 the list of the
+final theorems, `Asm5.Remaining5` (`PartIV/Asm5Main.lean`), leaves it out: its field `eis` is
+`Asm5.EisLiterature5`, the five other statements of this table.)
+
 ### A4. (L) The gap `κ_K ≥ 1.066` (Theorem `qr:thm:gap` (b), (c)): `GapLiterature` (`PartIV/AsmSummary.lean`), 4
 
 | field | statement | paper | defined in |
@@ -66,13 +78,20 @@ in `PartII/SieveFundamentalLemma.lean`, in a corrected form, because the printed
 | `dedekind` | `PartIII.DedekindRamified` | Dedekind's discriminant theorem (ramified primes divide `𝔡`) | `PartIII/GapCM.lean` |
 
 ### A5. (L) Part IV, for each field `K` other than `ℚ(i)`, `ℚ(ω)`:
-###     `PartIV.Asm4.PartIVLiterature4 K` (`PartIV/Asm4Main.lean`), 3 fields
+###     `PartIV.Asm4.PartIVLiterature4 K` (`PartIV/Asm4Main.lean`), 2 fields
 
 | field | statement | paper | defined in | meaning |
 |---|---|---|---|---|
 | `eq` | `PartIV.EQ.EQLiterature K` (11 statements, next table) | Section `nc:sub:cited`: (D), (H), (N), (WA), (P), (SW) | `PartIV/EQFinal.lean` | the cited theorems of Section `nc:sec:EQ` |
 | `heckeMertens` | `PartIV.Hecke.HeckeMertensWeak K.K` | (M) and (H) of Section `nc:sub:cited` for `K`; (ii) is `nc:eq:PIT` after partial summation | `PartIV/HeckeStatement.lean` | (i) `∑_{𝔓 prime of K, N𝔓 ≤ y} 1/N𝔓 = log log y + O_K(1)` for `y ≥ 3` (Landau 1903; Rosen 1999); (ii) for an ideal `𝔪 ≠ 0` of `𝒪_K`, a Grössencharacter `υ` modulo `𝔪` (`EQ.IsGrossen`: `υ((α)) = ω_f(α) ω_∞(α)` for `α` prime to `𝔪`) that is not `𝔠 ↦ N𝔠^{it}` on the ideals prime to `𝔪`, and every `ε > 0`: `|∑_{N𝔓 ≤ y, 𝔓 ∤ 𝔪} υ(𝔓)/N𝔓| ≤ ε log log y + C_ε` for `y ≥ 3` (Hecke) |
-| `compactAbelian` | `PartIV.PFU.CompactAbelianSeparates` | Step 4 of the proof of `nc:prop:F` (what (SW) needs for `Γ_nc`; Pontryagin duality) | `PartIV/PFUDual.lean` | for a compact Hausdorff abelian topological group `A` and `a ≠ 1` in `A` there is a continuous homomorphism `χ : A → S¹` with `χ(a) ≠ 1` (Peter–Weyl, or Gelfand–Raikov). The statement does not mention `K` |
+
+(Until 2 January 2027 there was a third field, `compactAbelian`, the statement
+`PartIV.PFU.CompactAbelianSeparates` (`PartIV/PFUDual.lean`): for a compact Hausdorff abelian
+topological group `A` and `a ≠ 1` in `A` there is a continuous homomorphism `χ : A → S¹` with
+`χ(a) ≠ 1`. It is now proved from the statement of `eq.charDense`
+(`PFU.compactAbelianSeparates_of_charactersDense`, `PartIV/CharactersSeparate.lean`): a continuous
+function that is 0 at `a` and 1 at `1` is within 1/3 of a combination of characters, which is
+impossible if every character takes the same value at `a` and at `1`.)
 
 `heckeMertens` replaces the four fields `mertensK`, `windowsExist`, `thickChar`, `heckeThick` of
 `Asm3.PartIVLiterature3 K`: each is proved from it (`Hecke.mertensK`, `Hecke.windowsExist`,
@@ -81,8 +100,8 @@ the character in question is a Grössencharacter and not a power of the norm. Pa
 `o(log log y)` only, which is what the prime ideal theorem `nc:eq:PIT` in the form `o(y/log y)`
 gives by partial summation: `Hecke.heckeMertensWeak_of_PIT` proves `HeckeMertensWeak k` from
 (i) and `EQ.HeckePIT k`. (The bound `O(1)`, `Hecke.HeckeMertens`, is true and needs a remainder
-term; no proof here uses it.) `compactAbelian` is new: `PFW.Approx K 𝔞` (`nc:eq:approx`), which
-was (P), is proved from it (`PFU.approx'`).
+term; no proof here uses it.) `PFW.Approx K 𝔞` (`nc:eq:approx`), which was (P), is proved
+(`PFU.approx'`) from `PFU.CompactAbelianSeparates`, hence from `eq.charDense`.
 
 The fields of `EQ.EQLiterature K` (all defined in `PartIV/EQClassical.lean`):
 
@@ -98,11 +117,11 @@ The fields of `EQ.EQLiterature K` (all defined in `PartIV/EQClassical.lean`):
 | `product` | `EQ.SymbolProductFormula K` | (N), product formula | yes (`EQO.hasseA/B/C`) |
 | `weakApprox` | `EQ.WeakApproximation K` | (WA) | yes (`EQW.omegaDet`, in `EQW.lemWeak_of`) |
 | `charExt` | `EQ.CharacterExtension` | (P), extension of characters (Pontryagin) | no |
-| `charDense` | `EQ.CharactersDense` | (SW), characters are dense in `C(G)`, `G` compact abelian | no |
+| `charDense` | `EQ.CharactersDense` | (SW), characters are dense in `C(G)`, `G` compact abelian | yes (`PFU.compactAbelianSeparates_of_charactersDense`, for `PFU.approx'`) |
 
 Found by `grep` for `.delange`, …, `.charDense` in `lean/ArithmeticRigidity` (the packages of
 round fourteen excluded). Since `Asm3Summary.lean`, `heckeF`, `zetaF`, `heckeK`, `zetaK`,
-`weakApprox` moved from "no" to "yes". "no" means: the field occurs only as part of the premise
+`weakApprox` moved from "no" to "yes", and `charDense` did on 2 January 2027. "no" means: the field occurs only as part of the premise
 `EQ.EQLiterature K` of (P) fields of A6 (`charExt` is what the paper uses for `lemChar` and
 `tildeExists`, `charDense` for `weakTrunc` and `twistTrunc`; `EQW.riemann_of_characters`, the
 abstract form of the passage from characters to Riemann integrable functions, is proved from
@@ -138,7 +157,7 @@ gives Lemma `nc:lem:cellmeasure` (`EQL.cellMeasureEq_of_normIffEta`); `tildeExis
 hypothesis. `sgnNe`, `kapDense` have no premise.
 
 Gone from the list of `Asm3.PartIVPaperSteps3 K`: `lemDirichlet`, `d1Form`, `primeSum` (proved
-from Lit), `latticeCount`, `unfold` (proved), `approx` (proved from (L) `compactAbelian`),
+from Lit), `latticeCount`, `unfold` (proved), `approx` (proved from (L) `charDense`),
 `orbitsOccur` (proved from `heckeMertens`), `cellMeasure`, `lemWeak`, `step2`, `step3`,
 `xiAvgStep` (reduced to the entries above).
 
@@ -179,8 +198,8 @@ Landau's theorem for `ℤ[i]`, which Theorem D and Corollary E also use, is the 
 
 ## Count
 
-(L): 3 + 6 + 6 + 4 statements in A1 to A4, and 11 + 2 = 13 for each field `K` in A5 (one of the
-two, `compactAbelian`, does not depend on `K`); Bernays' theorem in B. (P): 10 for each field
+(L): 3 + 6 + 6 + 4 statements in A1 to A4, and 11 + 1 = 12 for each field `K` in A5 (13 until
+2 January 2027, when `compactAbelian` was proved from `charDense`); Bernays' theorem in B. (P): 10 for each field
 `K` in A6 (`sgnNe` and `kapDense` without premise, the other eight are implications from (L)
 statements and from earlier lemmas of the same chain). Hypotheses G and P (B) are neither.
 
@@ -268,7 +287,8 @@ Part IV, Section `nc:sec:kappa` (the constant `κ_K` for fields that are not CM)
 | `PartIV.PF.propFExceptional` (with `LemG.fibreMajorant`, `Asm3.lemmaR`) | `heckeMertens` | Step 7 of the proof of `nc:prop:F` |
 | `PartIV.PFC.patternCount_of_thickChar`, `PartIV.PFC.patternsOccur_of_thickChar` | `heckeMertens` (through `Hecke.thickChar`) | `nc:eq:patterns` (Steps 2, 3, 5 of the proof of `nc:prop:F`); "every pattern occurs" |
 | (13) `PartIV.PFO.orbitsOccur_of_thickChar`, `PartIV.PFO.patternAverage_of_thickChar`, `PartIV.Asm4.patternAverage` | `heckeMertens` | "every family of local orbits occurs"; Step 6, second half, of the proof of `nc:prop:F` |
-| (13) `PartIV.PFU.ncSeparates`, `PartIV.PFU.approx'` (`PartIV.PFU.approx`) | `compactAbelian` | the characters of `Γ_nc` separate points; `nc:eq:approx` (Step 4 of the proof of `nc:prop:F`) |
+| `PartIV.PFU.compactAbelianSeparates_of_charactersDense` | `EQ.CharactersDense` (the statement of `eq.charDense`) | the characters of a compact abelian group separate its points (2 January 2027) |
+| (13) `PartIV.PFU.ncSeparates`, `PartIV.PFU.approx'` (`PartIV.PFU.approx`) | `PFU.CompactAbelianSeparates`, hence `eq.charDense` | the characters of `Γ_nc` separate points; `nc:eq:approx` (Step 4 of the proof of `nc:prop:F`) |
 | `PartIV.EQO.hasseA`, `hasseB`, `hasseC`, `PartIV.EQO.etaRamSurj`, `PartIV.EQO.locConst` | `eq.hasse`, `eq.symbols`, `eq.product` | Lemma `nc:lem:hasse` (a), (b), (c); `η_Ram` not trivial on units; `η_v` locally constant |
 | (13) `PartIV.EQE.d1Form`, `PartIV.EQE.d1Value` | `eq.zetaK` | `𝒟₁(s) = (s-1)^{-1/2} g₁(s)`, `g₁(1) = √(ρ_K E)` (proof of Lemma `nc:lem:dirichlet`(a)) |
 | (13) `PartIV.EQE.primeSum` | `eq.heckeK`, `eq.zetaK` | the density of `𝒬_γ`, logarithmic form (proof of Lemma `nc:lem:integral`(b)) |
@@ -304,7 +324,7 @@ Part IV, Section `nc:sec:kappa` (the constant `κ_K` for fields that are not CM)
 
 * Theorem `nc:thm:E`: no (P) hypothesis; (L) `heckeMertens`.
 * Proposition `nc:prop:F`: one (P) statement, `kapDense` (the first claim of Step 1); (L)
-  `heckeMertens`, `compactAbelian`. Steps 1 (`nc:eq:unfold`), 4 (`nc:eq:approx`), 5
+  `heckeMertens`, `eq.charDense`. Steps 1 (`nc:eq:unfold`), 4 (`nc:eq:approx`), 5
   (`nc:eq:xiavg` given `kapDense`), 6 and 7 are done.
 * Theorem `nc:thm:EQ`: nine (P) statements. Done given (L): Lemmas `nc:lem:hasse`,
   `nc:lem:dirichlet`, `nc:lem:integral`, the lattice point count, Steps 1 and 4 of

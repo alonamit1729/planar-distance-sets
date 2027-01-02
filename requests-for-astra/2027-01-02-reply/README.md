@@ -52,9 +52,18 @@ circles with its third version (Hexagon 2612.05389v3), which already states Lemm
 
 - The sieve note has a second version of 8 pages. Sections 1 to 5 keep their numbers, and so do Proposition 1 and
   Theorem 2, which the papers cite. Section 6 is new and gives the referee's results.
-- The reply suggests two reductions of the list of 30: S28 follows from S29 (in Lean, above), and S30 follows from
-  S21 and S22 (on paper). With the reduction that the project already has, 27 statements would suffice. The Lean
-  project does not use them yet. Using them would change the count of 30 in version 4 of the rigidity paper.
+- The reply suggests two reductions of the list of 30: S28 and S29 are equivalent (in Lean, above), and S30
+  follows from S21 and S22 (on paper). Later the same day the project took up the first. It proves S29 from S28
+  (`PFU.compactAbelianSeparates_of_charactersDense`), and its list `Asm5.Remaining5` no longer states S29, nor S11
+  (Prachar's theorem for `ℤ[ω]`), which the project already proved from S20 (Delange's theorem). So 28 statements
+  remain ([`LITERATURE-CHECK.md`](../../arithmetic-rigidity/lean/LITERATURE-CHECK.md)). The second reduction is not
+  in Lean: part (i) of S30, Mertens' theorem for the prime ideals of a number field with a bounded error, needs
+  more than the Tauberian theorems at hand (Delange's theorem and Mathlib's Wiener–Ikehara theorem give asymptotic
+  equivalence only), so S30 stays on the list. The count in version 4 of the rigidity paper becomes 28.
+- The packet of the request is kept as it was sent, so its `Check.lean` compiles against the project only up to
+  commit `58c2d07`. [`CheckShorterList.lean`](CheckShorterList.lean) is the same file with a new `all_iff`: the 30
+  statements of the packet are equivalent to the shorter list and Bernays' theorem. Its output is
+  [`CheckShorterList.out`](CheckShorterList.out).
 - For the paper on circles the reply suggests four changes to the text: a short argument that keeps Lemma R for
   `γ ≤ 1/20`, a formula with `log(2/ε)` in Remark 2.6, a label for the two rows of Table 2 that lie outside the range
   of Lemma R, and the fixed-density example. None of them changes a theorem.

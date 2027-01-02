@@ -19,8 +19,10 @@ library, from Price's Lean library extended to every ratio bound and ported to L
 only the three standard axioms. The two `sorry`s stay where they are, because the files that
 contain them are imported by files that this library imports.
 
-The theorems below still assume the list `Asm5.Remaining5` (and Bernays' theorem). It holds 30
-different classical statements, and each of them was compared with its source (`LITERATURE-CHECK.md`).
+The theorems below still assume the list `Asm5.Remaining5` (and Bernays' theorem). It holds 28
+different classical statements, and each of them was compared with its source (`LITERATURE-CHECK.md`);
+until 2 January 2027 it held two more, which are now proved from the others (Prachar's theorem for
+`ℤ[ω]` and the separation of points by the characters of a compact abelian group).
 Until 2 January 2027 it also held the sieve lemma as printed in Iwaniec–Kowalski (Lemma 6.3,
 `FundamentalLemma`), which is false in part of its range; a corrected lemma, proved in
 `ArithmeticRigidity/PartII/SieveFundamentalLemma.lean`, has replaced it.

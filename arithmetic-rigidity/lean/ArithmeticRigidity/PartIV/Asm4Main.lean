@@ -5,8 +5,9 @@
 Theorem `nc:thm:main` (lower bound) for a field `K : CField`, from the statements that are not
 proved in Lean after round thirteen, each once:
 
-* `PartIVLiterature4 K` (L): three fields (the first is the structure `EQ.EQLiterature K` of
-  eleven cited theorems);
+* `PartIVLiterature4 K` (L): two fields (the first is the structure `EQ.EQLiterature K` of
+  eleven cited theorems); until 2 January 2027 a third field assumed `PFU.CompactAbelianSeparates`,
+  which now follows from `EQ.CharactersDense` (`CharactersSeparate.lean`);
 * `PartIVPaperSteps4 K` (P): ten steps of the paper, one open statement per field.
 
 It is proved by constructing the structures `Asm3.PartIVLiterature3 K`,
@@ -27,7 +28,7 @@ The inventory, with paper labels and files, is in the header of
 | (P) `step2` | `EQW.twistNegligible_of` (`EQWSteps.lean`) from (P) `twistTrunc`, `tailsZ` |
 | (P) `step3` | `EQW.step3Limits_of` (`EQWSteps.lean`) from (P) `weakTrunc`, `tailsZ` |
 | (P) `unfold` | proved: `PFU.unfold` (`PFUUnfold.lean`) |
-| (P) `approx` | `PFU.approx'` (`PFUMain.lean`) from (L) `compactAbelian` |
+| (P) `approx` | `PFU.approx'` (`PFUMain.lean`) from `PFU.CompactAbelianSeparates`, which `PFU.compactAbelianSeparates_of_charactersDense` (`CharactersSeparate.lean`) proves from (L) `eq.charDense` |
 | (P) `xiAvgStep` | `PFX.xiAvgStep_of_kapDense` (`PFXMain.lean`) from (P) `kapDense` |
 | (P) `orbitsOccur` | `PFO.orbitsOccur_of_thickChar` (`PFOMain.lean`) from `thickChar`, i.e. from (L) `heckeMertens` |
 | (P) `lemChar` | unchanged |
@@ -56,6 +57,7 @@ import ArithmeticRigidity.PartIV.HeckeMain
 import ArithmeticRigidity.PartIV.EQEFinal
 import ArithmeticRigidity.PartIV.EQLatDens
 import ArithmeticRigidity.PartIV.EQWSteps
+import ArithmeticRigidity.PartIV.CharactersSeparate
 import ArithmeticRigidity.PartIV.PFUMain
 import ArithmeticRigidity.PartIV.PFXMain
 import ArithmeticRigidity.PartIV.PFOMain
@@ -81,10 +83,6 @@ structure PartIVLiterature4 (K : CField) : Prop where
   for a Grössencharacter `υ` modulo `𝔪` that is not a power of the norm (Hecke; `nc:eq:PIT` by
   partial summation). Gives `nc:eq:Ppr` (both formulas) and `nc:eq:Ppsi`. -/
   heckeMertens : Hecke.HeckeMertensWeak K.K
-  /-- The continuous characters of a compact Hausdorff abelian group separate its points
-  (Peter-Weyl; part of Pontryagin duality; (SW) is applied to them in Step 4 of the proof of
-  `nc:prop:F`). The statement does not mention `K`. -/
-  compactAbelian : PFU.CompactAbelianSeparates
 
 /-- **(P) The steps of the paper that are not yet proved in Lean**, for the field `K` (fourth
 assembly). One open statement per field; the hypotheses of each field are the premises that
@@ -220,7 +218,7 @@ include L P h𝔞 in
 theorem withinPattern : PF.WithinPattern K 𝔞 :=
   PFW.withinPattern_of K 𝔞 ((heckeConsequences L).heckeThick 𝔞)
     (PFX.xiAvgStep_of_kapDense K 𝔞 (P.kapDense 𝔞 h𝔞)) (PFU.unfold K 𝔞)
-    (PFU.approx' K 𝔞 L.compactAbelian)
+    (PFU.approx' K 𝔞 (PFU.compactAbelianSeparates_of_charactersDense L.eq.charDense))
 
 include L in
 /-- Step 6, second half, of the proof of `nc:prop:F`, from the literature alone. -/
@@ -244,7 +242,8 @@ theorem paperSteps3 (L : PartIVLiterature4 K) (P : PartIVPaperSteps4 K) :
   primeSum := fun hL γ _ => EQE.primeSum K hL.heckeK hL.zetaK γ
   xiAvgStep := fun 𝔞 h𝔞 => PFX.xiAvgStep_of_kapDense K 𝔞 (P.kapDense 𝔞 h𝔞)
   unfold := fun 𝔞 _ => PFU.unfold K 𝔞
-  approx := fun 𝔞 _ => PFU.approx' K 𝔞 L.compactAbelian
+  approx := fun 𝔞 _ =>
+    PFU.approx' K 𝔞 (PFU.compactAbelianSeparates_of_charactersDense L.eq.charDense)
   orbitsOccur := fun 𝔞 _ => PFO.orbitsOccur_of_thickChar K 𝔞 (heckeConsequences L).thickChar
 
 /-- **Proposition `nc:prop:F`**. -/

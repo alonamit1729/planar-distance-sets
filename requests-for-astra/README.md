@@ -105,7 +105,11 @@ end of its range. The project now proves a corrected form instead, and the note 
 - [`2027-01-02/1-statements/Statements.lean`](2027-01-02/1-statements/Statements.lean) states the 30 statements
   with Mathlib alone, and [`2027-01-02/1-statements/Check.lean`](2027-01-02/1-statements/Check.lean) proves inside
   our project that together they are equivalent to what the project assumes, `Asm5.Remaining5` and
-  `PartI.BernaysTheorem`. Lean's output is in `Check.out` beside it.
+  `PartI.BernaysTheorem`. Lean's output is in `Check.out` beside it. Later on 2 January 2027 two of the 30 left
+  the project's list, because the project now proves them from others, so `Check.lean` compiles against the
+  project only up to commit `58c2d07`.
+  [`2027-01-02-reply/CheckShorterList.lean`](2027-01-02-reply/CheckShorterList.lean) proves the same equivalence
+  for the shorter list.
 - [`2027-01-02/2-sieve/QUESTIONS.md`](2027-01-02/2-sieve/QUESTIONS.md) holds the four questions on the sieve lemma.
 - [`2027-01-02-reply/`](2027-01-02-reply) records Astra's reply of the same day and our checks of it: its two Lean
   files compile against our project, its Python checks give the same output here, and its new mathematics on the
