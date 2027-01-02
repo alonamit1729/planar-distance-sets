@@ -99,15 +99,20 @@ Example~7.5 of \cite{Goel} shows that at the level of orders of magnitude none c
 When version~3 of the present paper was written, neither proof had been verified, and the
 structure theorem was a hypothesis there. Both proofs have since been checked in the proof
 assistant Lean. Price has published a Lean proof of Erd\H{o}s's conjecture \cite{erdos-89},
-and the structure theorem has been proved in Lean as well, from Price's library extended to
-every constant, in one build with Goel's development. Section~\ref{qr:sub:goel} describes the
-proof, and Section~\ref{qr:sec:lean} says what was checked and how. So the structure theorem
+and the structure theorem has now been proved in Lean as well. Goel's Lean development
+\cite{goel-lean} proves Theorem~5.6 of \cite{Goel} and deduces the structure theorem from
+it, from Theorem~5.2 and from Propositions~3.9 and~4.5 there. These two propositions are
+steps of Price's proof, taken for every constant; they come from Price's library, which we
+and GPT-6.3 Astra extended to every constant. Our own Lean project proves Theorem~5.2 and
+combines these parts into one formal proof of the structure theorem.
+Section~\ref{qr:sub:goel} describes the proof, and Section~\ref{qr:sec:lean} says what was
+checked, how, and who wrote which part. So the structure theorem
 is used here as a theorem, and the results that version~3 deduced from it are no longer
 conditional.
 
 \subsection{Results}\label{qr:sub:results}
 
-The contribution of this paper is the constants. Each field $K$ has a sharp constant
+The main contribution of this paper is the constants. Each field $K$ has a sharp constant
 $\kappa_K$, the numbers $\kappa_K$ have a gap above their two smallest values, and
 this turns the structure theorem into rigidity statements.
 
