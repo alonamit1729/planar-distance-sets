@@ -34,10 +34,12 @@ from the literature. `theoremD_full`, `corollaryE` and `erdos_fishburn_strong_la
 Bernays' theorem (`PartI.BernaysTheorem`). Nothing else is assumed: the audit below checks that
 each theorem depends only on the three standard axioms of Lean.
 
-On 2 January 2027 one statement on the list, the sieve lemma as printed in Iwaniec–Kowalski
-(Lemma 6.3, `FundamentalLemma`), was found to be false in part of its range. It is being repaired;
-until then the list is inconsistent, and these theorems do not establish Theorems C and D or
-Corollary E.
+The list holds 30 different classical statements, and each of them was compared with its source
+([`../LITERATURE-CHECK.md`](../LITERATURE-CHECK.md)). Until 2 January 2027 it also held the sieve lemma
+as printed in Iwaniec–Kowalski (Lemma 6.3, `FundamentalLemma`), which is false in part of its range, so
+that the list was inconsistent. A corrected lemma, proved in Lean
+([`../ArithmeticRigidity/PartII/SieveFundamentalLemma.lean`](../ArithmeticRigidity/PartII/SieveFundamentalLemma.lean)),
+has replaced it; the last section of [`../README.md`](../README.md) says what changed.
 
 ## How to check it
 

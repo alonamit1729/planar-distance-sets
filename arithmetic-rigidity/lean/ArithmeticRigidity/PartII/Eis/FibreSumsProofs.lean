@@ -628,7 +628,7 @@ theorem kappa_nonneg (W : Finset ℕ) : 0 ≤ kappa W :=
 /-- Lemma `ds:lem:R` in the weaker form in which `Y₀` may depend on `Q₁, K₁` as well as on `γ`
 (`FibreSums.lean`, ISSUE 1). The proof of Theorem E needs only this form. -/
 def LemmaRWeak : Prop :=
-  ∃ C₃ : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∀ Q₁ K₁ : ℝ, 1 ≤ Q₁ → 1 ≤ K₁ → ∃ Y₀ : ℝ,
+  ∃ C₃ : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∀ Q₁ K₁ : ℝ, 1 ≤ Q₁ → 1 ≤ K₁ → ∃ Y₀ : ℝ,
     ∀ Y : ℝ, Y₀ ≤ Y → ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∀ φ : ℂ,
       (∑ᶠ y ∈ triBall Y, rho Q y
@@ -672,10 +672,10 @@ theorem thmE_of_lemRWeak (hR : LemmaRWeak) (hX : LemmaX) (hW : LemmaWindow) (hCS
   have hC2 : C₂ ≤ c2 := by have := le_abs_self C₂; linarith
   have hC3 : C₃ ≤ c3 := by have := le_abs_self C₃; linarith
   -- (1) the choice of γ
-  set γ := min (1 / 20) (min (1 / (200 * c3)) ((ε ^ 2 / (640 * c0 * c3)) ^ 2)) with hγ
+  set γ := min (1 / 560) (min (1 / (200 * c3)) ((ε ^ 2 / (640 * c0 * c3)) ^ 2)) with hγ
   have hγpos : 0 < γ := by
     refine lt_min (by norm_num) (lt_min (by positivity) (by positivity))
-  have hγ20 : γ ≤ 1 / 20 := min_le_left _ _
+  have hγ560 : γ ≤ 1 / 560 := min_le_left _ _
   have hγa : γ ≤ 1 / (200 * c3) := (min_le_right _ _).trans (min_le_left _ _)
   have hγb : γ ≤ (ε ^ 2 / (640 * c0 * c3)) ^ 2 := (min_le_right _ _).trans (min_le_right _ _)
   set δ := Real.exp (-1 / (20 * γ)) with hδ
@@ -746,7 +746,7 @@ theorem thmE_of_lemRWeak (hR : LemmaRWeak) (hX : LemmaX) (hW : LemmaWindow) (hCS
     calc c0 * εR / Real.sqrt γ ≤ (c0 * c3 * δ + c0 * c3 * (2 * η)) / Real.sqrt γ := by gcongr
       _ = c0 * c3 * δ / Real.sqrt γ + c0 * c3 * (2 * η) / Real.sqrt γ := by ring
       _ ≤ ε ^ 2 / 16 := by rw [h22]; linarith
-  obtain ⟨Y₀, hR⟩ := hR γ hγpos hγ20 T T hT1 hT1
+  obtain ⟨Y₀, hR⟩ := hR γ hγpos hγ560 T T hT1 hT1
   -- (3) the window
   set P₁ := max 7 (4 * c2 / ε) with hP₁
   have hP15 : 7 ≤ P₁ := le_max_left _ _

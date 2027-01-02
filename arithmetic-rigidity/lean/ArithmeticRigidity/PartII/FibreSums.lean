@@ -17,7 +17,10 @@ norms `n ≤ X` is over `normsUpTo gaussLattice X`. `TheoremE` is literally the 
 
 ## ISSUES
 
-1. Lemma R: "Let `0 < γ ≤ 1/20` and `Q₁, K₁ ≥ 1`. There is `Y₀ = Y₀(γ)` such that …". The notation
+1. Lemma R: "Let `0 < γ ≤ 1/20` and `Q₁, K₁ ≥ 1`. There is `Y₀ = Y₀(γ)` such that …". The range of
+   `γ` is `γ ≤ 1/560` here since 2 January 2027, because the fundamental lemma of the sieve holds
+   only when the level is a large enough power of `z` (`SieveFundamentalLemma.lean`); the proof of
+   Theorem E takes `γ` as small as it likes, so nothing else changes. The notation
    says that `Y₀` depends on `γ` only, and `LemmaR` is stated so (`∃ Y₀` before `∀ Q₁ K₁`). The
    proof of Theorem E uses only the weaker form in which `Y₀` may depend on `Q₁, K₁` as well
    (`X₀` is chosen last). If the proof of Lemma R gives only the weaker form, weaken `LemmaR`
@@ -174,14 +177,16 @@ theorem eq_EV : InequalityEV := by
 /-! ## Exponential sums over sifted Gaussian integers -/
 
 /-- **Lemma `ds:lem:R` (Lemma R).** There is an absolute constant `C₃` with the following
-property. Let `0 < γ ≤ 1/20` and `Q₁, K₁ ≥ 1`. There is `Y₀ = Y₀(γ)` such that for all `Y ≥ Y₀`,
+property. Let `0 < γ ≤ 1/560` and `Q₁, K₁ ≥ 1`. There is `Y₀ = Y₀(γ)` such that for all `Y ≥ Y₀`,
 all `2 ≤ z ≤ Y^{2γ}`, all sets `𝒬` of split primes less than `z` and all `φ ∈ ℂ`:
 
 * (i) `∑_{0 < N(y) ≤ Y} ρ_𝒬(y) ≤ π (1 + C₃ e^{-1/(20γ)}) V_𝒬 Y`;
 * (ii) if `φ ∉ 𝔐(Q₁, K₁; Y)` then
-  `|∑_{0 < N(y) ≤ Y} ρ_𝒬(y) e(⟨φ, y⟩)| ≤ C₃ (e^{-1/(20γ)} + Q₁^{-1/2} + K₁^{-3/2}) V_𝒬 Y`. -/
+  `|∑_{0 < N(y) ≤ Y} ρ_𝒬(y) e(⟨φ, y⟩)| ≤ C₃ (e^{-1/(20γ)} + Q₁^{-1/2} + K₁^{-3/2}) V_𝒬 Y`.
+
+The paper (`ds:lem:R`, versions up to 2 January 2027) has the range `γ ≤ 1/20` (ISSUES 1). -/
 def LemmaR : Prop :=
-  ∃ C₃ : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Q₁ K₁ : ℝ, 1 ≤ Q₁ → 1 ≤ K₁ →
+  ∃ C₃ : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Q₁ K₁ : ℝ, 1 ≤ Q₁ → 1 ≤ K₁ →
     ∀ Y : ℝ, Y₀ ≤ Y → ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∀ φ : ℂ,
       (∑ᶠ y ∈ gaussBall Y, rho Q y

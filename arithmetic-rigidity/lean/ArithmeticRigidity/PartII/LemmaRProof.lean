@@ -1,5 +1,6 @@
 import ArithmeticRigidity.PartII.FibreSumsProofs
 import ArithmeticRigidity.PartII.ReductionProofs
+import ArithmeticRigidity.PartII.SieveFundamentalLemma
 
 /-!
 # Part II, Section 5: Lemma R (`ds:lem:R`) from the fundamental lemma of the sieve
@@ -14,18 +15,20 @@ theorem lemmaR_of_classical (hF : FundamentalLemma) (hM : MertensProduct)
 ```
 
 No `sorry`, no `axiom`; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound`.
-Everything in the paper's proof that involves the sieve is proved. What is left are two
-sieve-free estimates for exponential sums over Gaussian integers (`TypeIBound`, `SmallTypeI`)
-and four classical statements.
+Everything in the paper's proof that involves the sieve is proved, and since 2 January 2027 so is
+the fundamental lemma itself (`fundamentalLemma_proof` in `SieveFundamentalLemma.lean`), so `hF`
+can be discharged. What is left are two sieve-free estimates for exponential sums over Gaussian
+integers (`TypeIBound`, `SmallTypeI`) and three classical statements.
 
 ## Hypotheses (`def … : Prop`, nothing asserted)
 
 Classical literature:
 
-* `FundamentalLemma`: Iwaniec–Kowalski, *Analytic Number Theory*, Lemma 6.3, transcribed from the
-  paper's quotation (not compared with the book), with one correction: the sign condition is
-  required only for `n ∣ P(Δ)` (ISSUES 2). Used with `κ = 2`, level `Δ = Y^{1/10}`, and for all
-  `s = log Δ/log z ≥ 1`.
+* `FundamentalLemma` (proved in `SieveFundamentalLemma.lean`, no longer an assumption):
+  Iwaniec–Kowalski, *Analytic Number Theory*, Lemma 6.3, with two corrections: the sign condition
+  is required only for `n ∣ P(Δ)`, and the estimate only for `z^{9⌈κ⌉ + 10} ≤ Δ` (ISSUES 2). Used
+  with `κ = 2`, level `Δ = Y^{1/10}` and `z ≤ Y^{2γ}`, `γ ≤ 1/560`, so that `z^28 ≤ Δ`
+  (`sieve_range`).
 * `MertensProduct`: `∏_{w ≤ p < z} (1 - 1/p)⁻¹ ≤ (log z/log w)(1 + K/log w)` for `2 ≤ w < z`
   (Mertens' product formula; the dimension condition for the primes).
 * `HRProof.MertensOneModFour` (already a hypothesis of `Final.lean`):
@@ -81,18 +84,22 @@ split primes), which is not in this file.
    hand: `ds:eq:rows` with its constants, the spacing `‖(ᾱ - ᾱ')φ‖ ≥ 1/(2|q|)`, the packing
    bound, the dyadic summation, the period `ℓ = N(q)`, `V_𝒬 = V_{𝒬'}|𝓡|/ℓ²`, the error terms
    of `ds:eq:classmain` (`≤ Y^{0.98}`), the complete sum and `|c_𝓡/|𝓡|| ≤ N(q)^{-1/2}`.
-2. **The fundamental lemma as quoted in the paper is false as it stands.** The paper says
-   "`∑_{d ∣ n} λ_d^- ≤ 0 ≤ ∑_{d ∣ n} λ_d^+` for all integers `n > 1`". For a prime `n ≥ Δ` the
-   only divisors are `1` and `n`, and `λ_1^- = 1`, `λ_n^- = 0`, so the left sum is `1 > 0`. The
-   inequality holds for the `n > 1` all of whose prime factors are less than `Δ` (for the beta
-   sieve: `n ∣ P(z)`, `z ≤ Δ`), and `FundamentalLemma` is stated with `n ∣ P(Δ)`. The paper's
-   proof uses it only for `n = gcd(N(y), P_𝒬)`, which divides `P(z)` with `z ≤ Δ`, so the proof
-   is not affected; the quotation should be corrected (and compared with the book).
-   The fundamental lemma is used, as the paper quotes it, for every `s = log Δ/log z ≥ 1`
-   (when `γ` is near `1/20`, `s` is near `1`). If the book's statement turned out to need
-   `s ≥ 9κ + 1 = 19`, the lemma would still follow: for `γ ≥ 1/380` the factor
-   `e^{-1/(20γ)} ≥ e^{-19}` is an absolute constant, and both parts follow from an upper bound
-   `∑ ρ_𝒬 ≪ V_𝒬 Y`, obtained by sifting only with the primes below `Δ^{1/19}`. Not done here.
+2. **The fundamental lemma as quoted in the paper, and as printed in the book, is false as it
+   stands**, for two reasons.
+   (a) The paper says "`∑_{d ∣ n} λ_d^- ≤ 0 ≤ ∑_{d ∣ n} λ_d^+` for all integers `n > 1`". For a
+   prime `n ≥ Δ` the only divisors are `1` and `n`, and `λ_1^- = 1`, `λ_n^- = 0`, so the left sum
+   is `1 > 0`. The inequality holds for the `n > 1` all of whose prime factors are less than `Δ`,
+   and `FundamentalLemma` is stated with `n ∣ P(Δ)`. The paper's proof uses it only for
+   `n = gcd(N(y), P_𝒬)`, which divides `P(z)` with `z ≤ Δ`, so the proof is not affected.
+   (b) The estimate is printed for all `z ≤ Δ`, and for `z = Δ` it is false
+   (`SieveLemmaAsPrinted.lean` proves its negation, 2 January 2027). Until then this file assumed
+   it in that range and used it for every `s = log Δ/log z ≥ 1`, with `γ ≤ 1/20`. It is now
+   stated and proved for `z^{9⌈κ⌉ + 10} ≤ Δ`, and Lemma R for `γ ≤ 1/560`, which gives
+   `z^28 ≤ Δ`. Theorem E uses Lemma R only for small `γ`, so nothing else is affected. Lemma R
+   does hold for `γ ≤ 1/20` as well: for `γ > 1/560` the factor `e^{-1/(20γ)} ≥ e^{-28}` is an
+   absolute constant, and both parts follow from an upper bound `∑ ρ_𝒬 ≪ V_𝒬 Y`, obtained by
+   sifting only with the primes below `Δ^{1/28}`. Not done here, because nothing needs it.
+   The quotation in the papers should be corrected in both points.
 3. "By Mertens' theorem `V_𝒬 ≫ 1/log z`" (after `ds:eq:thetasum`) needs Mertens for the primes
    `≡ 1 (4)` (upper bound for `∑ 1/p`), not only for all primes, which gives `1/log² z`. The
    bound `1/log z` is needed in `ds:eq:caseI` (`Y/(log Y)² ≪ V_𝒬 Y/log Y`). The same theorem
@@ -116,44 +123,21 @@ open _root_.Classical FibreSums
 
 noncomputable section
 
-/-! ## The fundamental lemma of the sieve -/
+/-! ## The fundamental lemma of the sieve
 
-/-- The primes `p` with `w ≤ p < z`. -/
-def primesIn (w z : ℝ) : Finset ℕ :=
-  (Finset.range (⌈z⌉₊ + 1)).filter fun p => p.Prime ∧ w ≤ (p : ℝ) ∧ (p : ℝ) < z
+`primesIn`, `primorialBelow`, `gMul`, `FundamentalLemma` and its proof are in
+`SieveFundamentalLemma.lean`. -/
 
-/-- `P(z)`, the product of the primes less than `z`. -/
-def primorialBelow (z : ℝ) : ℕ := ∏ p ∈ primesIn 0 z, p
-
-/-- The multiplicative function with values `g p` at the primes, on squarefree arguments. -/
-def gMul (g : ℕ → ℝ) (d : ℕ) : ℝ := ∏ p ∈ d.primeFactors, g p
-
-/-- **The fundamental lemma of sieve theory** (Iwaniec–Kowalski, Lemma 6.3), as quoted in
-`ds:sec:proofR`: for `κ > 0` and `Δ > 1` there are real numbers `λ_d^±`, depending only on `κ`
-and `Δ`, with `λ_1^± = 1`, `|λ_d^±| ≤ 1`, `λ_d^± = 0` for `d ≥ Δ`, and
-`∑_{d ∣ n} λ_d^- ≤ 0 ≤ ∑_{d ∣ n} λ_d^+` for all integers `n > 1` **that divide `P(Δ)`**
-(ISSUES 2: without this restriction the statement is false), such that for every
-multiplicative `g` with `0 ≤ g(p) < 1` and
-`∏_{w ≤ p < z} (1 - g(p))⁻¹ ≤ (log z/log w)^κ (1 + K/log w)` for `2 ≤ w < z ≤ Δ` one has
-`∑_{d ∣ P(z)} λ_d^± g(d) = (1 + O(e^{-s} (1 + K/log z)^{10})) ∏_{p < z} (1 - g(p))`,
-`s = log Δ/log z`, the implied constant `C` depending only on `κ`. -/
-def FundamentalLemma : Prop :=
-  ∀ κ : ℝ, 0 < κ → ∃ C : ℝ, ∀ D : ℝ, 1 < D → ∃ lamP lamM : ℕ → ℝ,
-    lamP 1 = 1 ∧ lamM 1 = 1 ∧ (∀ d, |lamP d| ≤ 1 ∧ |lamM d| ≤ 1) ∧
-    (∀ d : ℕ, D ≤ d → lamP d = 0 ∧ lamM d = 0) ∧
-    (∀ n : ℕ, 1 < n → n ∣ primorialBelow D →
-      ∑ d ∈ n.divisors, lamM d ≤ 0 ∧ 0 ≤ ∑ d ∈ n.divisors, lamP d) ∧
-    ∀ (g : ℕ → ℝ) (K : ℝ), 0 ≤ K → (∀ p : ℕ, p.Prime → 0 ≤ g p ∧ g p < 1) →
-      (∀ w z : ℝ, 2 ≤ w → w < z → z ≤ D →
-        ∏ p ∈ primesIn w z, (1 - g p)⁻¹
-          ≤ (Real.log z / Real.log w) ^ κ * (1 + K / Real.log w)) →
-      ∀ z : ℝ, 2 ≤ z → z ≤ D →
-        |∑ d ∈ (primorialBelow z).divisors, lamP d * gMul g d - ∏ p ∈ primesIn 0 z, (1 - g p)|
-          ≤ C * Real.exp (-(Real.log D / Real.log z)) * (1 + K / Real.log z) ^ 10
-            * ∏ p ∈ primesIn 0 z, (1 - g p) ∧
-        |∑ d ∈ (primorialBelow z).divisors, lamM d * gMul g d - ∏ p ∈ primesIn 0 z, (1 - g p)|
-          ≤ C * Real.exp (-(Real.log D / Real.log z)) * (1 + K / Real.log z) ^ 10
-            * ∏ p ∈ primesIn 0 z, (1 - g p)
+/-- The range of the fundamental lemma in the proof of Lemma R: `z ≤ Y^{2γ}` and `γ ≤ 1/560` give
+`z^{28} ≤ Y^{1/10} = Δ`. -/
+theorem sieve_range {Y γ z : ℝ} (hY : 1 ≤ Y) (hγ : γ ≤ 1 / 560) (hz : 2 ≤ z)
+    (hzY : z ≤ Y ^ (2 * γ)) : z ^ (9 * ⌈(2 : ℝ)⌉₊ + 10) ≤ Y ^ (1 / 10 : ℝ) := by
+  have h28 : 9 * ⌈(2 : ℝ)⌉₊ + 10 = 28 := by rw [Nat.ceil_ofNat]
+  rw [h28]
+  calc z ^ 28 ≤ (Y ^ (2 * γ)) ^ 28 := pow_le_pow_left₀ (by linarith) hzY 28
+    _ = Y ^ (2 * γ * 28) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul (by linarith)]; norm_num
+    _ ≤ Y ^ (1 / 10 : ℝ) := Real.rpow_le_rpow_of_exponent_le hY (by linarith)
 
 /-- `ϑ^-(y) ≤ ρ_𝒬(y) ≤ ϑ^+(y)` for `y` with `N(y) ≥ 1`, where
 `ϑ^±(y) = ∑_{d ∣ gcd(N(y), P_𝒬)} λ_d^±` and `λ^±` have the sign properties of the fundamental
@@ -222,7 +206,7 @@ def JTrivial : Prop := ∀ (β : ℂ) (Y : ℝ), 0 ≤ Y → ‖J β Y‖ ≤ Re
 
 /-- Part (i) of Lemma R. -/
 def SieveUpperBound : Prop :=
-  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
     ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) →
       ∑ᶠ y ∈ gaussBall Y, rho Q y ≤ Real.pi * (1 + C * Real.exp (-1 / (20 * γ))) * VQ Q * Y
@@ -231,7 +215,7 @@ def SieveUpperBound : Prop :=
 `|∑_{0 < N(y) ≤ Y} ρ_𝒬(y) e(⟨φ, y⟩)| ≤ C e^{-1/(20γ)} V_𝒬 Y` (for `Y ≥ Y₀(γ)`, when
 `1/log Y ≤ e^{-1/(20γ)}`). -/
 def LargeDenominatorBound : Prop :=
-  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
     ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∀ φ a q : ℂ, Approx Y φ a q →
       Real.log Y ^ 3 < N q →
@@ -242,7 +226,7 @@ def LargeDenominatorBound : Prop :=
 `ds:eq:dirichlet` and `N(q) ≤ (log Y)³`, then
 `|∑_{0 < N(y) ≤ Y} ρ_𝒬(y) e(⟨φ, y⟩)| ≤ V_𝒬 |J(β, Y)| N(q)^{-1/2} + C e^{-1/(20γ)} V_𝒬 Y`. -/
 def SmallDenominatorBound : Prop :=
-  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
     ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∀ φ a q : ℂ, Approx Y φ a q →
       N q ≤ Real.log Y ^ 3 →
@@ -1034,7 +1018,7 @@ which avoids the Gaussian primes `ϖ_p` (the main term `π Y g(d)` is the same).
 /-- Mertens' product formula in the form of the dimension condition for the primes (dimension
 `1`): `∏_{w ≤ p < z} (1 - 1/p)⁻¹ ≤ (log z/log w)(1 + K/log w)` for `2 ≤ w < z`
 (the shape of Iwaniec–Kowalski (6.35), (6.47) with `κ = 1` for `g(p) = 1/p`; it follows from Mertens' third theorem
-`∏_{p < x} (1 - 1/p)⁻¹ = e^γ log x (1 + O(1/log x))`). -/
+`∏_{p ≤ x} (1 - 1/p)⁻¹ = e^γ log x + O(1)`, Montgomery–Vaughan, *Multiplicative number theory I*, Theorem 2.7(e)). -/
 def MertensProduct : Prop :=
   ∃ K : ℝ, 0 ≤ K ∧ ∀ w z : ℝ, 2 ≤ w → w < z →
     ∏ p ∈ primesIn w z, (1 - 1 / (p : ℝ))⁻¹ ≤ Real.log z / Real.log w * (1 + K / Real.log w)
@@ -1270,7 +1254,7 @@ theorem sieveUpperBound_of (hF : FundamentalLemma) (hM : MertensProduct)
   obtain ⟨lamP, lamM, h1P, h1M, hbd, hsupp, hsign, hmain⟩ := hF D (by linarith)
   -- the fundamental lemma for `g`
   have hfl := (hmain (gQ Q) K' hK'0 (gQ_bounds Q)
-    (fun w z' hw hwz _ => dim_cond hM Q w z' hw hwz) z hz hzD).1
+    (fun w z' hw hwz _ => dim_cond hM Q w z' hw hwz) z hz (sieve_range hY1 hγ' hz hzY)).1
   rw [sum_gQ lamP hQ, prod_gQ (Q_sub_primesIn (by norm_num) hQ)] at hfl
   have hV := VQ_nonneg Q
   have hexp : Real.exp (-(Real.log D / Real.log z)) ≤ δ := by
@@ -1532,7 +1516,7 @@ set_option maxHeartbeats 1000000 in
 the weights `λ^±` of the fundamental lemma of level `Δ = Y^{1/10}` satisfy
 `ϑ^- ≤ ρ_𝒬 ≤ ϑ^+` on the disc and `∑_{0 < N(y) ≤ Y} (ϑ^+ - ϑ^-)(y) ≤ C e^{-1/(20γ)} V_𝒬 Y`. -/
 theorem sieve_remainder (hF : FundamentalLemma) (hM : MertensProduct) (hN : NormDivisorCount) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
       ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
       ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∃ lamP lamM : ℕ → ℝ,
         (∀ d, |lamP d| ≤ 1) ∧ (∀ d : ℕ, Y ^ (1 / 10 : ℝ) ≤ d → lamP d = 0) ∧
@@ -1589,7 +1573,7 @@ theorem sieve_remainder (hF : FundamentalLemma) (hM : MertensProduct) (hN : Norm
   have hQs : ∀ p ∈ Q, IsSplit p := fun p hp => (hQ p hp).1
   obtain ⟨lamP, lamM, h1P, h1M, hbd, hsupp, hsign, hmain⟩ := hF D (by linarith)
   have hfl := hmain (gQ Q) K' hK'0 (gQ_bounds Q)
-    (fun w z' hw hwz _ => dim_cond hM Q w z' hw hwz) z hz hzD
+    (fun w z' hw hwz _ => dim_cond hM Q w z' hw hwz) z hz (sieve_range hY1 hγ' hz hzY)
   rw [sum_gQ lamP hQ, sum_gQ lamM hQ, prod_gQ (Q_sub_primesIn (by norm_num) hQ)] at hfl
   have hV := VQ_nonneg Q
   have hexp : Real.exp (-(Real.log D / Real.log z)) ≤ δ := by
@@ -2270,7 +2254,7 @@ theorem smallDenominatorBound_of (hF : FundamentalLemma) (hM : MertensProduct)
   -- the fundamental lemma for `𝒬'`
   obtain ⟨lamP, lamM, h1P, h1M, hbd, hsupp, hsign, hmain⟩ := hF D (by linarith)
   have hfl := hmain (gQ Q') K' hK'0 (gQ_bounds Q')
-    (fun w z' hw hwz _ => dim_cond hM Q' w z' hw hwz) z hz hzD
+    (fun w z' hw hwz _ => dim_cond hM Q' w z' hw hwz) z hz (sieve_range hY1 hγ' hz hzY)
   rw [sum_gQ lamP hQ'z, sum_gQ lamM hQ'z, prod_gQ (Q_sub_primesIn (by norm_num) hQ'z)] at hfl
   have hexp : Real.exp (-(Real.log D / Real.log z)) ≤ δ := by
     rw [hδ]

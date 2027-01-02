@@ -35,9 +35,11 @@ still assumed. In our project, `audit_theoremD_every_ratio` in [`GoelAudit.lean`
 derives Theorem D from exactly these two statements and the list `Asm5.Remaining5` of classical statements cited
 from the literature, and `audit_corollaryE_every_ratio` derives the first statement of Corollary E from them and
 Bernays' theorem, with the three standard axioms. These deductions establish the two results only if that list is
-correct, and on 2 January 2027 one statement on it, the sieve lemma as printed in Iwaniec–Kowalski (Lemma 6.3),
-was found to be false in part of its range; it is being repaired (see [`../../lean`](../../lean)), and until then
-the deductions do not establish Theorem D or Corollary E. The proofs in this folder do not use that list.
+correct. Until 2 January 2027 it held a false statement, the sieve lemma as printed in Iwaniec–Kowalski (Lemma
+6.3), which fails in part of its range. A corrected lemma, proved in Lean, has replaced it, and the 30 classical
+statements that remain were each compared with a source
+([`../../lean/LITERATURE-CHECK.md`](../../lean/LITERATURE-CHECK.md)). The proofs in this folder do not use that
+list.
 
 The proofs here depend only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and two
 independent kernels accept them, together with the main theorems of the library and the 102,910 declarations
@@ -163,7 +165,8 @@ excludes sets of fewer than two points. `prop45` applies `of_fixed` to `box_impr
   `prop45` in this folder that Lean does not check; the port in
   [`../every-ratio-4.37.1/`](../every-ratio-4.37.1) does without it.
 * This folder does not check the classical statements from which our project deduces Theorems C and D and
-  Corollary E; see above for the sieve lemma among them.
+  Corollary E. They are listed and compared with their sources in
+  [`../../lean/LITERATURE-CHECK.md`](../../lean/LITERATURE-CHECK.md).
 
 ## License
 

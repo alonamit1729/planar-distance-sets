@@ -14,7 +14,7 @@ open ArithmeticRigidity ArithmeticRigidity.PartII
 open ArithmeticRigidity.PartII.Eis.RedProof (dualTri u1 u2 ip_coord mem_dualTri_iff_coord
   mem_dualTri_iff)
 open ArithmeticRigidity.PartII.LemmaRProof (primesIn primorialBelow gMul FundamentalLemma J
-  BesselDecay JTrivial J_norm_le MertensProduct gQ)
+  BesselDecay JTrivial J_norm_le MertensProduct gQ sieve_range)
 
 open _root_.Classical Eis.FibreSums
 
@@ -264,7 +264,7 @@ theorem sieveUpperBound_of (hF : FundamentalLemma) (hM : MertensProduct)
   obtain ⟨lamP, lamM, h1P, h1M, hbd, hsupp, hsign, hmain⟩ := hF D (by linarith)
   -- the fundamental lemma for `g`
   have hfl := (hmain (gQ Q) K' hK'0 (gQ_bounds Q)
-    (fun w z' hw hwz _ => dim_cond hM Q w z' hw hwz) z hz hzD).1
+    (fun w z' hw hwz _ => dim_cond hM Q w z' hw hwz) z hz (sieve_range hY1 hγ' hz hzY)).1
   rw [sum_gQ lamP hQ, prod_gQ (Q_sub_primesIn (by norm_num) hQ)] at hfl
   have hV := VQ_nonneg Q
   have hexp : Real.exp (-(Real.log D / Real.log z)) ≤ δ := by
@@ -526,7 +526,7 @@ set_option maxHeartbeats 1000000 in
 the weights `λ^±` of the fundamental lemma of level `Δ = Y^{1/10}` satisfy
 `ϑ^- ≤ ρ_𝒬 ≤ ϑ^+` on the disc and `∑_{0 < N(y) ≤ Y} (ϑ^+ - ϑ^-)(y) ≤ C e^{-1/(20γ)} V_𝒬 Y`. -/
 theorem sieve_remainder (hF : FundamentalLemma) (hM : MertensProduct) (hN : NormDivisorCount) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
       ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
       ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∃ lamP lamM : ℕ → ℝ,
         (∀ d, |lamP d| ≤ 1) ∧ (∀ d : ℕ, Y ^ (1 / 10 : ℝ) ≤ d → lamP d = 0) ∧
@@ -583,7 +583,7 @@ theorem sieve_remainder (hF : FundamentalLemma) (hM : MertensProduct) (hN : Norm
   have hQs : ∀ p ∈ Q, IsSplit p := fun p hp => (hQ p hp).1
   obtain ⟨lamP, lamM, h1P, h1M, hbd, hsupp, hsign, hmain⟩ := hF D (by linarith)
   have hfl := hmain (gQ Q) K' hK'0 (gQ_bounds Q)
-    (fun w z' hw hwz _ => dim_cond hM Q w z' hw hwz) z hz hzD
+    (fun w z' hw hwz _ => dim_cond hM Q w z' hw hwz) z hz (sieve_range hY1 hγ' hz hzY)
   rw [sum_gQ lamP hQ, sum_gQ lamM hQ, prod_gQ (Q_sub_primesIn (by norm_num) hQ)] at hfl
   have hV := VQ_nonneg Q
   have hexp : Real.exp (-(Real.log D / Real.log z)) ≤ δ := by
@@ -1265,7 +1265,7 @@ theorem smallDenominatorBound_of (hF : FundamentalLemma) (hM : MertensProduct)
   -- the fundamental lemma for `𝒬'`
   obtain ⟨lamP, lamM, h1P, h1M, hbd, hsupp, hsign, hmain⟩ := hF D (by linarith)
   have hfl := hmain (gQ Q') K' hK'0 (gQ_bounds Q')
-    (fun w z' hw hwz _ => dim_cond hM Q' w z' hw hwz) z hz hzD
+    (fun w z' hw hwz _ => dim_cond hM Q' w z' hw hwz) z hz (sieve_range hY1 hγ' hz hzY)
   rw [sum_gQ lamP hQ'z, sum_gQ lamM hQ'z, prod_gQ (Q_sub_primesIn (by norm_num) hQ'z)] at hfl
   have hexp : Real.exp (-(Real.log D / Real.log z)) ≤ δ := by
     rw [hδ]
