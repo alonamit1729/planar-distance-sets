@@ -96,10 +96,10 @@ When version~3 of the present paper was written, neither proof had been verified
 structure theorem was a hypothesis there. Both proofs have since been checked in the proof
 assistant Lean. Price has published a Lean proof of Erd\H{o}s's conjecture \cite{erdos-89},
 and the structure theorem has been proved in Lean as well, from Price's library extended to
-every constant. Section~\ref{qr:sub:goel} describes the proof, and Section~\ref{qr:sec:lean}
-says what was checked and how, including one step between two versions of Lean that was
-checked by comparing printouts. So the structure theorem is used here as a theorem, and the results that
-version~3 deduced from it are no longer conditional.
+every constant, in one build with Goel's development. Section~\ref{qr:sub:goel} describes the
+proof, and Section~\ref{qr:sec:lean} says what was checked and how. So the structure theorem
+is used here as a theorem, and the results that version~3 deduced from it are no longer
+conditional.
 
 \subsection{Results}\label{qr:sub:results}
 
@@ -322,7 +322,7 @@ and~\ref{qr:cor:introF}} are deduced from Theorems~\ref{qr:thm:introA},
 given there in full.
 \end{enumerate}
 Most of this has also been checked in Lean: Theorem~\ref{qr:thm:introC} with no hypothesis,
-apart from the step between two versions of Lean, and the lower bound of Theorem~\ref{qr:thm:introA}, the gap of Theorem~\ref{qr:thm:introB},
+and the lower bound of Theorem~\ref{qr:thm:introA}, the gap of Theorem~\ref{qr:thm:introB},
 Theorem~\ref{qr:thm:introD} and Corollary~\ref{qr:cor:introE} as deductions from
 $\nclassical$ classical theorems that Lean takes as hypotheses.
 Section~\ref{qr:sec:lean} says exactly what was checked, and Appendix~\ref{qr:app:classical}

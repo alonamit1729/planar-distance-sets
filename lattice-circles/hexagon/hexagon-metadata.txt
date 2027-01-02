@@ -1,3 +1,9 @@
+=== VERSION 3 of Hexagon 2612.05389 (upload as a new version, not a new paper) ===
+Upload lattice-circles-hexagon.zip (it now contains the corrected text). Keep all other fields; re-paste the PROVENANCE STATEMENT and the FORMALIZATION field below.
+
+AUTHOR COMMENTS FOR VERSION 3
+35 pages. Version 3 corrects one quotation. Section 2.8 quoted the fundamental lemma of the sieve from Iwaniec and Kowalski, Analytic Number Theory, Lemma 6.3, for every sifting limit up to the level of the sieve; in that form the lemma is false when the sifting limit is close to the level. The proof now uses it only when the sifting limit raised to the power 9k+10 is at most the level, where k is the least integer at least the dimension of the sieve. In this range the argument of Iwaniec and Kowalski proves it; a note in the repository writes this argument out and gives a counterexample near the level, and both are checked in Lean. Koukoulopoulos, The Distribution of Prime Numbers, Theorem 19.1, is a published form of the lemma with a correct range. The sieve here has dimension 2, so the range is z^28 <= level, and Lemma 2.4 is now stated for gamma <= 1/560 instead of gamma <= 1/20; the note explains why the lemma also remains true for gamma <= 1/20 with a larger constant. No theorem changes. The AI Provenance section says what changed and how the error was found. Note: https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/sieve-lemma
+
 === VERSION 2 of Hexagon 2612.05389 (upload as a new version, not a new paper) ===
 Upload the same lattice-circles-hexagon.zip (it now contains the corrected text). Keep all other fields; re-paste the PROVENANCE STATEMENT below.
 
@@ -49,7 +55,7 @@ Human understanding: None of this contribution has been checked and understood b
 (Change this if you have checked parts of it yourself.)
 
 PROVENANCE STATEMENT
-The results and proofs were produced by Claude Fable 5.2 (Anthropic) in sessions directed by the author, as part of the work for Hexagon 2612.04304v1, where they appear as Theorem E of Part II and its versions in Parts III and IV. Claude Opus 5.5 assembled this self-contained paper from that text, generalised the presentation, did the literature search, and edited it; no theorem was changed. The numerical checks (Python) were written and run by Claude sessions, and some were repeated independently by another session. The deduction of the general theorem (Theorem 1.2) was formalised in Lean 4 with Mathlib from classical results stated as hypotheses (Hecke's theorems on L-functions of Grossencharacters and their consequences); these hypotheses were checked against the literature by Claude sessions. The paper relies on no unrefereed manuscript. The cited earlier results on lattice points on circles (Katai-Kornyei 1976, Erdos-Hall 1999, Bassily-De Koninck-Katai 2003) were checked at the source. No human has checked the mathematics.
+The results and proofs were produced by Claude Fable 5.2 (Anthropic) in sessions directed by the author, as part of the work for Hexagon 2612.04304v1, where they appear as Theorem E of Part II and its versions in Parts III and IV. Claude Opus 5.5 assembled this self-contained paper from that text, generalised the presentation, did the literature search, and edited it; no theorem was changed. The numerical checks (Python) were written and run by Claude sessions, and some were repeated independently by another session. The deduction of the general theorem (Theorem 1.2) was formalised in Lean 4 with Mathlib from classical results stated as hypotheses (Hecke's theorems on L-functions of Grossencharacters and their consequences); these hypotheses were compared with their sources by Claude sessions. In version 3 the fundamental lemma of the sieve, which versions 1 and 2 quoted in a form that is false near the level of the sieve, is quoted in a range where it holds; a Claude session found the error while comparing the statements assumed in Lean with their sources, and proved the corrected lemma in Lean; Claude Opus 5.5 made the correction in this paper. The paper relies on no unrefereed manuscript. The cited earlier results on lattice points on circles (Katai-Kornyei 1976, Erdos-Hall 1999, Bassily-De Koninck-Katai 2003) were checked at the source. No human has checked the mathematics.
 
 === 03 TOOLS USED ===
 Anthropic — Claude Fable 5.2 (proofs)
@@ -59,7 +65,9 @@ Python (numerical checks)
 
 === 04 FORMALIZATION ===
 https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/lean
-(theorem PartIV.Asm4.theoremE; from classical statements taken as hypotheses)
+(theorem PartIV.Asm4.theoremE, the general theorem 1.2; from classical statements taken as hypotheses)
+https://github.com/alonamit1729/planar-distance-sets/blob/main/arithmetic-rigidity/lean/ArithmeticRigidity/PartII/SieveFundamentalLemma.lean
+(theorem PartII.LemmaRProof.fundamentalLemma_proof: the fundamental lemma of the sieve in the form quoted in Section 2.8, with no hypotheses; added in version 3)
 
 === 05 FILES AND LICENSE ===
 Source ZIP: lattice-circles-hexagon.zip

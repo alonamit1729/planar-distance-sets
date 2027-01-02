@@ -89,7 +89,7 @@
 
 \title{Lattice points on almost all circles\\ against additive characters}
 \author{Alon Amit}
-\date{21 December 2026}
+\date{21 December 2026; version 3, January 2027}
 
 \begin{document}
 \maketitle
@@ -476,7 +476,7 @@ theorem gives an absolute constant $C_0$ with
 
 \begin{lemma}[Lemma R]\label{ds:lem:R}
 There is an absolute constant $C_3$ with the following property. Let
-$0<\gamma\le\frac1{20}$ and $Q_1,K_1\ge1$. There is $Y_0=Y_0(\gamma)$ such that for all
+$0<\gamma\le\frac1{560}$ and $Q_1,K_1\ge1$. There is $Y_0=Y_0(\gamma)$ such that for all
 $Y\ge Y_0$, all $2\le z\le Y^{2\gamma}$, all sets $\cQ$ of split primes less than $z$ and
 all $\phi\in\C$:
 \begin{enumerate}[label=\textup{(\roman*)}]
@@ -521,7 +521,7 @@ the bound holds after enlarging $C_2$ by an absolute constant.)
 
 Let $0<\eps\le1$. We choose the parameters in the following order.
 \begin{enumerate}[label=\textup{(\arabic*)}]
-\item $\gamma\in(0,\frac1{20}]$ with $C_3e^{-1/(20\gamma)}\le1/10$ and
+\item $\gamma\in(0,\frac1{560}]$ with $C_3e^{-1/(20\gamma)}\le1/10$ and
 $C_0C_3e^{-1/(20\gamma)}/\sqrt\gamma\le\eps^2/32$. This is possible because
 $e^{-1/(20\gamma)}/\sqrt\gamma\to0$ as $\gamma\to0$.
 \item $Q_1,K_1\ge1$ with $C_0C_3(Q_1^{-1/2}+K_1^{-3/2})/\sqrt\gamma\le\eps^2/32$. Write
@@ -578,25 +578,39 @@ optimise this.
 
 Throughout, $\Delta=Y^{1/10}$ is the level of the sieve, $s=\log\Delta/\log z$, so that
 $s\ge1/(20\gamma)$ when $z\le Y^{2\gamma}$, and $L=\lfloor Y^{1/8}\rfloor$. The condition
-$\gamma\le\frac1{20}$ gives $z\le\Delta$. Constants implied by $\ll$ are absolute, and
+$\gamma\le\frac1{560}$ gives $s\ge28$, that is $z^{28}\le\Delta$, which is the range in which
+we use the fundamental lemma of the sieve. Constants implied by $\ll$ are absolute, and
 $Y$ is assumed larger than a suitable absolute constant.
 
 \subsubsection*{Sieve weights}
 
-We use the fundamental lemma of sieve theory in the form of
-\cite[Lemma~6.3]{iwaniec-kowalski}: \emph{for $\kappa_0>0$ and $\Delta>1$ there are real
-numbers $\lambda_d^{\pm}$, depending only on $\kappa_0$ and $\Delta$, with
-$\lambda_1^\pm=1$, $|\lambda_d^\pm|\le1$, $\lambda_d^\pm=0$ for $d\ge\Delta$, and
-$\sum_{d\mid n}\lambda_d^-\le0\le\sum_{d\mid n}\lambda_d^+$ for all integers $n>1$ all of
-whose prime factors are smaller than $\Delta$ (the only $n$ to which we apply it), such
-that for every multiplicative function $g$ with $0\le g(p)<1$ and}
+We use the fundamental lemma of sieve theory in the following form
+\cite[Theorem~2]{sieve-note}: \emph{for $\kappa_0>0$ and
+$\Delta>1$ there are real numbers $\lambda_d^{\pm}$, depending only on $\kappa_0$ and $\Delta$,
+with $\lambda_1^\pm=1$, $|\lambda_d^\pm|\le1$, $\lambda_d^\pm=0$ for $d\ge\Delta$, and
+$\sum_{d\mid n}\lambda_d^-\le0\le\sum_{d\mid n}\lambda_d^+$ for every integer $n>1$ that
+divides the product of the primes less than $\Delta$, such that for every multiplicative
+function $g$ with $0\le g(p)<1$ and}
 \[
 \prod_{w\le p<z}\bigl(1-g(p)\bigr)^{-1}\le\Bigl(\frac{\log z}{\log w}\Bigr)^{\kappa_0}\Bigl(1+\frac{K_0}{\log w}\Bigr)\qquad(2\le w<z\le\Delta)
 \]
 \emph{one has}
-$\sum_{d\mid P(z)}\lambda_d^\pm g(d)=\bigl(1+O(e^{-s}(1+K_0/\log z)^{10})\bigr)\prod_{p<z}(1-g(p))$,
-\emph{where $P(z)$ is the product of the primes less than $z$, $s=\log\Delta/\log z$, and
-the implied constant depends only on $\kappa_0$.}
+$\sum_{d\mid P(z)}\lambda_d^\pm g(d)=\bigl(1+O(e^{-s}(1+K_0/\log z)^{10})\bigr)\prod_{p<z}(1-g(p))$
+\emph{for every $z\ge2$ with $z^{9\lceil\kappa_0\rceil+10}\le\Delta$, where $P(z)$ is the
+product of the primes less than $z$, $s=\log\Delta/\log z$, and the implied constant depends
+only on $\kappa_0$.}
+
+Versions~1 and~2 of this paper quoted this statement from
+\cite[Lemma~6.3]{iwaniec-kowalski}, where the conclusion is asserted for every $z\le\Delta$.
+That is false when $z$ is close to $\Delta$ \cite[Proposition~1]{sieve-note}. In the range
+above the statement follows from the argument of \cite[Section~6.3]{iwaniec-kowalski} for the
+beta sieve; the note \cite{sieve-note} writes this argument out, and its statement is also
+proved in Lean. A published form of the lemma with a correct range, and with an error term of
+another shape, is \cite[Theorem~19.1]{koukoulopoulos}. With
+$\kappa_0=2$, as below, the range above is $z^{28}\le\Delta$, and this is why
+$\gamma\le\frac1{560}$ in Lemma~\ref{ds:lem:R}. Versions~1 and~2 stated that lemma for
+$\gamma\le\frac1{20}$; it remains true in that range with a larger absolute constant $C_3$
+\cite[Section~4]{sieve-note}. No other statement of the paper changes.
 
 For a set $\cQ$ of split primes less than $z$ let $g(p)=2/p-1/p^2$ for $p\in\cQ$ and
 $g(p)=0$ for the other primes. Then $1-g(p)=(1-1/p)^2$ on $\cQ$, $g(p)\le\frac9{25}$,
@@ -2156,7 +2170,7 @@ smooth weight along the orbits of $U^1$ (Remark~\ref{nc:rem:Eremarks}).
 
 \section{Numerical checks}\label{sec:num}
 
-All computations are in the folder \gdir{arithmetic-rigidity/code/}{arithmetic-rigidity/code/} of the
+All computations are in the folder \gdir{arithmetic-rigidity/code}{arithmetic-rigidity/code/} of the
 repository \url{https://github.com/alonamit1729/planar-distance-sets}, with the log files
 named below; every number quoted here is printed in one of them. They test the
 mechanisms of the proof; they cannot test the asymptotic statement, for the reason
@@ -2195,7 +2209,7 @@ The mean of $r(n)^{-1/2}$ over the norms up to $10^5,10^6,10^7$ is $0.301$, $0.2
 $0.282$, and $E_1$ at a generic frequency is about $0.8$ times this. So the $\eps$ of
 Theorem~\ref{thm:introE} is about $0.23$ at $X=10^7$, and by the heuristic above it falls
 below $0.1$ only when $\log X$ is of the order of $10^4$. An independent computation
-(\gdir{arithmetic-rigidity/code/R/p7/}{R/p7/}) reproduced the logs for $X=10^5$ exactly and added tests at $X=10^6$: for
+(\gdir{arithmetic-rigidity/code/R/p7}{R/p7/}) reproduced the logs for $X=10^5$ exactly and added tests at $X=10^6$: for
 $|\theta|=K/\sqrt X$ the transition to the generic level takes place between $K=1$ and
 $K=16$, and Gaussian rationals of height $5,9,25,49$ are visibly major while those of
 height $61$ and $101$ are not.
@@ -2261,12 +2275,21 @@ literature search in Section~\ref{sec:intro} was done in the same way. The numer
 checks of Section~\ref{sec:num} were written and run by Claude sessions; some were
 repeated by an independent session.
 
-The deduction of Theorem~\ref{thm:introgeneral} was formalised in Lean~4 with Mathlib
-(folder \gdir{arithmetic-rigidity/lean/}{arithmetic-rigidity/lean/} of the repository above, theorem
-\texttt{PartIV.Asm4.theoremE}), from classical results stated as hypotheses (Hecke's
+The deduction of Theorem~\ref{thm:introgeneral} was formalised in Lean~4 with Mathlib, as
+the theorem \texttt{PartIV.Asm4.theoremE} in the folder
+\gdir{arithmetic-rigidity/lean}{arithmetic-rigidity/lean/} of the repository above, from classical results stated as hypotheses (Hecke's
 theorems on $L$-functions of Gr\"ossencharacters and their consequences); the
-statements of these hypotheses were checked against the literature. The formal
-statements follow the text of \cite{amit-ar-v1}; no theorem of it was changed here. The mathematics has not been checked by a human referee.
+statements of these hypotheses were compared with their sources by AI models, as recorded in
+the file \gfile{arithmetic-rigidity/lean/LITERATURE-CHECK.md}{LITERATURE-CHECK.md} of that
+folder. The formal statements follow the text of \cite{amit-ar-v1}; no theorem of it was
+changed here. The mathematics has not been checked by a human referee.
+
+Version~3 corrects one quotation. Section~\ref{ds:sec:proofR} quoted the fundamental lemma
+of the sieve for every sifting range up to the level of the sieve, a form that is false near
+the level; it is now used only in a range in which it holds, at the cost of a smaller range
+of the parameter $\gamma$ in Lemma~\ref{ds:lem:R}. The error was found by a Claude session while comparing
+the classical statements assumed in the Lean project with their sources, and the corrected
+lemma is proved in Lean \cite{sieve-note}.
 
 
 \begin{thebibliography}{99}
@@ -2317,6 +2340,9 @@ Hungar. 47 (1986), 223--225.
 \bibitem{katai-kornyei} I.~K\'atai and I.~K\"ornyei, \emph{On the distribution of lattice
 points on circles}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. 19 (1976), 87--91.
 
+\bibitem{koukoulopoulos} D.~Koukoulopoulos, \emph{The Distribution of Prime Numbers},
+Graduate Studies in Mathematics 203, Amer. Math. Soc., 2019.
+
 \bibitem{landau} E.~Landau, \emph{\"Uber die Einteilung der positiven ganzen Zahlen in
 vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen
 Quadrate}, Arch. Math. Phys. (3) 13 (1908), 305--312.
@@ -2333,6 +2359,12 @@ distances}, Enseign. Math. (2) 52 (2006), 361--380. arXiv:math/0604163.
 
 \bibitem{rosen} M.~Rosen, \emph{A generalization of Mertens' theorem}, J. Ramanujan
 Math. Soc. 14 (1999), 1--19.
+
+\bibitem{sieve-note} Claude (Anthropic), \emph{The fundamental lemma of the sieve: a
+counterexample near the level, and a proof in a safe range}, working note, 2 January 2027,
+with proofs in Lean; the file
+\gfile{arithmetic-rigidity/sieve-lemma/sieve-lemma.pdf}{arithmetic-rigidity/sieve-lemma/sieve-lemma.pdf}
+of the repository \url{https://github.com/alonamit1729/planar-distance-sets}.
 
 \bibitem{sun} W.~Sun, \emph{Sarnak's conjecture for nilsequences on arbitrary number fields and applications}, Adv. Math. 415 (2023), 108883.
 \end{thebibliography}
