@@ -1,0 +1,79 @@
+HEXAGON SUBMISSION DATA
+Paper: Arithmetic rigidity of planar sets with few distinct distances
+VERSION 4 of Hexagon 2612.04304 (upload as a new version of that paper, not as a new paper)
+Upload: arithmetic-rigidity-v4-hexagon.zip (arithmetic-rigidity.tex, anc/constants.py, anc/discs.py; pdfLaTeX, 3 passes, 51 pages, no undefined references)
+
+BEFORE UPLOADING
+Wait for the comments of Price and Goel, who received the draft at commit 28ed5ff on 2 January 2027. If the text changes, the ZIP is rebuilt (see "Hexagon package" in ../README.md) and this file is updated.
+The form starts from the fields of version 3. Replace the abstract, the author comments, the provenance statement and the tools; add the new MSC code if you want it; leave the Formalization field empty and remove a Formalization row if one is open. The other fields stay as they are.
+
+=== 01 THE WORK ===
+
+TITLE (unchanged)
+Arithmetic rigidity of planar sets with few distinct distances
+
+ABSTRACT (new; paste as one line; 2,474 characters, version 3 had 2,103)
+Write $D(P)$ for the number of distinct distances determined by a finite set $P\subset\mathbb{C}$, and $g(k)$ for the largest number of points of a planar set with exactly $k$ distinct distances. We prove that for every $\vartheta>c_\triangle/c_\square=0.72401\ldots$ and every sufficiently large $k$, every planar set with at most $k$ distinct distances and at least $\vartheta\,g(k)$ points is similar to a subset of the triangular lattice, and that no smaller proportion suffices, as subsets of the square lattice show. Here $c_\triangle=0.70449\ldots$ and $c_\square=0.97303\ldots$ are the constants of the two lattices: the $n$ points of the triangular lattice in a disc determine $(c_\triangle+o(1))\,n/\sqrt{\log n}$ distinct distances, and those of the square lattice $(c_\square+o(1))\,n/\sqrt{\log n}$. In particular, the conjecture of Erd\H{o}s and Fishburn holds for all sufficiently large $k$: every planar set with exactly $k$ distinct distances and $g(k)$ points is similar to a subset of the triangular lattice. The main input is a structure theorem of Goel, which builds on Price's proof of Erd\H{o}s's distinct distances conjecture: a planar set of $n$ points with at most $C\,n/\sqrt{\log n}$ distinct distances lies, up to $\varepsilon n$ points and a similarity, in a bounded box of the integers of a number field from a finite list. We determine the sharp constants attached to these fields. For every number field $K\subset\mathbb{C}$ that is stable under complex conjugation and not real, every subset $S$ of positive density of a box of $K$ has $D(S)\ge(1-o(1))\,\kappa_K\,|S|/\sqrt{\log|S|}$, with an explicit constant $\kappa_K$ that is attained; $\kappa_K=c_\triangle$ for $\mathbb{Q}(\sqrt{-3})$, $\kappa_K=c_\square$ for $\mathbb{Q}(i)$, and $\kappa_K\ge1.066$ for every other field. Hence every sufficiently large planar set of $n$ points with $D(P)\le c\,n/\sqrt{\log n}$, $c<c_\square$, is similar to a subset of the triangular lattice, which gives the results above; the minimum number of distinct distances of $n$ points is $(c_\triangle+o(1))\,n/\sqrt{\log n}$, as Balaji et al. conjectured; and for every $c$ only finitely many fields have $\kappa_K<c$. The thresholds are ineffective. The structure theorem is proved in Lean, and our deductions are checked in Lean from 28 classical theorems listed in an appendix. The proofs were produced by AI models and have been checked only by AI models and by Lean; see the section AI Provenance.
+
+AUTHOR COMMENTS (new; 1,941 characters, the limit is 2,000)
+51 pages (v3: 51). Version 3 was conditional on the structure theorem of Price and Goel (Goel, Hexagon 2612.04101v2, Theorems 4.10 and 6.1). That theorem is now proved in Lean, in one build: Goel's Lean development proves Goel's Theorem 5.6 and deduces the structure theorem, Price's Lean library, extended to every constant by Claude and GPT-6.3 Astra, gives Goel's Propositions 3.9 and 4.5, and our Lean project proves Goel's Theorem 5.2 and combines the parts. So Theorem D and Corollary E are now stated without hypothesis, and Theorem C is the structure theorem. Theorem C of version 3 (rigidity on assertions read from Price's proofs) is contained in Theorem D and was dropped. The abstract now leads with the sharp proportion: for every proportion above 0.72401..., the ratio of the constants of the triangular and the square lattice, and every large k, a planar set with at most k distinct distances and at least that proportion of g(k) points is similar to a subset of the triangular lattice, and no smaller proportion suffices. New in this version are Corollary 1.6 (for every c only finitely many fields have a constant below c), a remark on small k, Section 8 on what the formal proofs check and who wrote them, and Appendix A, which lists the 28 classical theorems that the formal proofs assume. The fundamental lemma of the sieve, which the formal proofs of version 3 assumed in a false form, is now proved in Lean in the form that they use. The solution was produced by Claude Fable 5.2 and this version was written by Claude Opus 5.5 (Anthropic); see the section "AI Provenance". The Lean files are in https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/lean (our project, with the library PriceLibrary that proves Theorems C, D and Corollary E) and https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/price-library/every-ratio-4.37.1 (Price's library, extended).
+
+PRIMARY SUBJECT (unchanged)
+math.CO — Combinatorics
+
+TAGS (unchanged; 55 characters, the limit is about 64)
+Erdos-Fishburn conjecture, distinct distances, rigidity
+
+CROSS-LIST SUBJECTS (unchanged)
+math.NT — Number Theory
+math.MG — Metric Geometry
+
+MSC2020 CLASSIFICATIONS (code 1 is primary; codes 1 to 7 as in version 3)
+1. 52C10  Erdos problems and related topics of discrete geometry
+2. 11N25  Distribution of integers with specified multiplicative constraints
+3. 11R42  Zeta functions and L-functions of number fields
+4. 11R27  Units and factorization
+5. 11H06  Lattices and convex bodies (number-theoretic aspects)
+6. 11B30  Arithmetic combinatorics; higher degree uniformity
+7. 11E25  Sums of squares and representations by other particular quadratic forms
+8. 68V20  Formalization of mathematics in connection with theorem provers (new and optional: Section 8 and Appendix A are about the formal proofs)
+
+ARXIV IDENTIFIER
+(leave empty)
+
+=== 02 CONTRIBUTORS ===
+
+Contributor 1: Alon Amit (submitting contributor); Affiliation: (leave empty)
+
+Text of the contribution: Primarily AI-generated
+
+Human understanding: Some parts of this contribution, but not all, have been checked and understood by a human.
+(This is what you chose for version 3. Change it if you like.)
+
+PROVENANCE STATEMENT (new; 1,878 characters)
+The statements, proofs and computations of versions 1 to 3 were produced by Claude Fable 5.2 (Anthropic) from 18 to 21 December 2026; Claude Opus 5.5 divided the paper into three on 21 December. Claude Opus 5.5 wrote this version on 2 January 2027; its new result is Corollary 1.6. The formal proofs were built from 19 December 2026 to 2 January 2027. Claude (Fable 5.2, Opus 5.5 and Opus 5.6) wrote our Lean project, extended Price's Lean proof of Assertions A and B to every constant, ported Price's library to Lean 4.37.1 and proved the fundamental lemma of the sieve in the form that the formal proofs use. GPT-6.3 Astra (OpenAI) proved Assertion C for every constant in Price's library and gave an earlier formal proof of Assertion A; it also wrote the note "Products of local norm maps" and a referee report on earlier drafts. The formal proof of the structure theorem uses Price's Lean library (whose README credits Liam Price, GPT-6.3 Astra and OpenAI's Codex) and Goel's Lean development. Alon Amit proposed the problem and the plan, directed the work, supplied the manuscripts of Price and Goel and the pages of books with which the classical theorems were compared, read the draft of this version and asked for changes to its exposition, and takes responsibility for posting. Amit did not write or verify the proofs. The written proofs were checked by independent Claude sessions and by numerical tests. In Lean 4 with Mathlib, Theorem C is proved without hypotheses, and Theorem D, Corollary E and the parts of Theorems A and B listed in Section 8 are proved from 28 classical theorems taken as hypotheses, which AI models compared with their published sources; the Lean kernel and the independent checker nanoda accept the exported proofs. The manuscripts of Price (Hexagon 2612.03581) and Goel (Hexagon 2612.04101) are unrefereed. No human has verified all proofs.
+
+=== 03 TOOLS USED ===
+Anthropic: Claude Fable 5.2 (unchanged)
+Anthropic: Claude Opus 5.5 (unchanged)
+Anthropic: Claude Opus 5.6 (new: part of the formal proofs)
+OpenAI: GPT-6.3 Astra (version 3 entered it as ChatGPT, version Astra 6.3; keep that row if the form offers no better name)
+If the form also takes tools that are not AI models: Lean 4 with Mathlib (proof assistant), nanoda (independent Lean type checker), Python (anc/constants.py certifies the enclosures of the two constants in integer arithmetic; anc/discs.py counts the points and distances of lattice discs).
+
+=== 04 FORMALIZATION ===
+Leave this field empty. The form accepts links only to Mathlib, Palomar, Prove2.me or Tau Ceti, and the Lean files of this paper are on GitHub; if a Formalization row from version 3 is open, remove it. The author comments above link the two main Lean folders, and Section 8 of the paper links the Lean folders it describes, whose README files name every statement with its file.
+For reference only (do not paste into the form):
+https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/lean
+https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/lean/PriceLibrary
+https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/price-library/every-ratio-4.37.1
+https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/sieve-lemma
+
+=== 05 FILES AND LICENSE ===
+Source ZIP: arithmetic-rigidity-v4-hexagon.zip
+AI provenance files: none
+License: CC BY 4.0 — Creative Commons Attribution 4.0 (unchanged)
+
+RELATED PAPERS (the same four papers as in version 3)
+Hexagon 2612.05376 (Norms in number fields), cited for the count of norms, the norm Kneser inequality and the gap.
+Hexagon 2612.05389 (Lattice points on almost all circles against additive characters), cited for Theorem E.
+Hexagon 2612.03581 (Price) and 2612.04101 (Goel), whose structure theorem is Theorem C.
