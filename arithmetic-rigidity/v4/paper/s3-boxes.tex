@@ -1,0 +1,251 @@
+\section{Boxes, model sets, and the structure theorem}\label{qr:sec:box}
+
+This section defines the boxes of \cite{Price} and the model sets of
+Section~\ref{qr:sub:results}, and shows that a set in a box of bounded parameter is a subset
+of positive density of a model set, for every signature. It then states the structure
+theorem of Price and Goel, describes its proof, and puts its conclusion in the form in which
+Section~\ref{qr:sec:main} uses it.
+
+\subsection{Boxes}
+
+\begin{definition}[Box; {\cite[Definition~1.1]{Price}}]\label{qr:def:box}
+A \emph{box of parameter $T$ and degree $d$} for a finite set $S\subset\C$ consists of a
+direct similarity $\varphi$, a subfield $K_0\subset\C$ of degree $d$ over $\Q$ that is
+stable under complex conjugation, a nonzero fractional ideal $\fa$ of $K_0$, and positive
+radii $R_\sigma$, one for each embedding $\sigma:K_0\to\C$, equal at complex conjugate
+embeddings, such that
+\[
+   \log|\disc K_0|\le T,\qquad \prod_\sigma R_\sigma\le|S|\,e^T\,N\fa,
+\]
+and every $z\in\varphi(S)$ lies in $K_0$, satisfies $|\sigma z|\le R_\sigma$ for all
+$\sigma$, and has an integer $1\le m_z\le e^T$ with $m_zz\in\fa$. Products over
+embeddings include both members of each conjugate pair. Enlarging $T$ preserves all
+conditions.
+\end{definition}
+
+\begin{definition}[Model set]\label{qr:def:modelset}
+Let $K\subset\C$ be a number field stable under conjugation, $\fa$ a fractional ideal and
+$R=(R_\sigma)_\sigma$ positive radii, equal at conjugate embeddings. The \emph{model set}
+is
+\[
+   M(\fa,R)=\{z\in\fa:\ |\sigma z|\le R_\sigma\ \text{for all embeddings}\ \sigma\}
+   \subset K\subset\C .
+\]
+It is a cut-and-project set: the lattice is the image of $\fa$ in $K\otimes\R$, the
+physical space is the factor $\C$ of the identity embedding, and the window is a product
+of intervals and discs in the remaining factors, cut by the disc of radius
+$R_{\mathrm{id}}$ in the physical space.
+\end{definition}
+
+For $\alpha\in K^\times$ the map $z\mapsto\alpha z$ is a similarity of $\C$ and maps
+$M(\fa,R)$ onto $M(\alpha\fa,(|\sigma\alpha|R_\sigma)_\sigma)$. In particular units of
+$K$ change the shape of the radius vector without changing the similarity class, and
+model sets of ideals in the same class are similar to each other after a change of radii.
+
+\begin{lemma}[A box set is a dense subset of a model set]\label{qr:lem:boxdense}
+Let $K_0\subset\C$ be a number field of degree $d$, stable under conjugation, and
+$T\ge0$. Fix representatives $\fc_1,\dots,\fc_h$ of the ideal classes of $K_0$. There are
+constants $C=C(K_0,T)$ and $n_1=n_1(K_0)$ such that every finite set $S$ with $|S|\ge n_1$
+that admits a box of parameter $T$ with field $K_0$ is similar to a subset of a model set
+$M(\fc_i,R')$ with $|M(\fc_i,R')|\le C\,|S|$.
+\end{lemma}
+\begin{proof}
+Let $m$ be the least common multiple of the integers up to $e^T$. Then
+$\varphi(S)\subseteq M(m^{-1}\fa,R)$. Write $m^{-1}\fa=\alpha\fc$ with $\fc=\fc_i$ and
+$\alpha\in K_0^\times$; dividing by $\alpha$ gives a similar copy of $S$ inside
+$M(\fc,R^{(1)})$, $R^{(1)}_\sigma=R_\sigma/|\sigma\alpha|$, and
+\[
+   \frac{\prod_\sigma R^{(1)}_\sigma}{N\fc}=\frac{\prod_\sigma R_\sigma}{N(m^{-1}\fa)}
+   =\frac{m^d\prod_\sigma R_\sigma}{N\fa}\le m^de^T|S| .
+\]
+By Dirichlet's unit theorem there are a constant $\kappa=\kappa(K_0)$ and a unit
+$\varepsilon$ such that $R'_\sigma=|\sigma\varepsilon|R^{(1)}_\sigma$ satisfies
+$\varrho/\kappa\le R'_\sigma\le\kappa\varrho$ for all $\sigma$, where
+$\varrho^d=\prod_\sigma R^{(1)}_\sigma=\prod_\sigma R'_\sigma$. Multiplying by
+$\varepsilon$ we may replace $R^{(1)}$ by $R'$. View $\fc$ as a lattice in
+$K_0\otimes\R=\R^{r_1}\times\C^{r_2}$, of covolume $2^{-r_2}\sqrt{|\disc K_0|}\,N\fc$, and
+let $\delta$ be the diameter, in the norm $\max_v|x_v|$, of a fundamental parallelotope
+$\Pi$. The translates $z+\Pi$, $z\in M(\fc,R')$, are disjoint and lie in the polydisc
+with radii $R'_\sigma+\delta$. If $\varrho\ge\kappa\delta$, all $R'_\sigma\ge\delta$, that
+polydisc has volume at most $2^d\cdot2^{r_1}\pi^{r_2}\prod_\sigma R'_\sigma$, and
+$|M(\fc,R')|\le8^d\prod_\sigma R'_\sigma/N\fc\le8^dm^de^T|S|$. If
+$\varrho<\kappa\delta$, then $M(\fc,R')$ is contained in the polydisc with all radii
+$\kappa^2\delta$, which holds a number $C_2(\fc)$ of points of $\fc$ depending only on
+$\fc$; this is excluded if $|S|>\max_iC_2(\fc_i)=:n_1-1$.
+\end{proof}
+
+\begin{lemma}[The field of a bounded box]\label{qr:lem:boxfield}
+Let $K_0\subset\C$ be a number field stable under conjugation and $T\ge0$. There is
+$n_2=n_2(K_0,T)$ such that every finite set $S\subset\C$ with $|S|\ge n_2$ that admits a
+box of parameter $T$ with field $K_0$ satisfies $K(S)=K_0$.
+\end{lemma}
+\begin{proof}
+We may replace $S$ by $\varphi(S)$, so that $S\subset K_0$. Fix $a\ne b$ in $S$ and let
+$S'=\{(z-a)/(b-a):z\in S\}$, a normalized copy of $S$; then $S'\subset K':=K(S)$, and
+$K'\subseteq K_0$ because $K_0$ is stable under conjugation. Let $k=[K_0:K']$ and let $m$
+be the least common multiple of the integers up to $e^T$. Then $S'\subseteq\fa''$ with
+$\fa''=m^{-1}(b-a)^{-1}\fa$, and $|\sigma z'|\le R''_\sigma:=2R_\sigma/|\sigma(b-a)|$ for
+$z'\in S'$ and every embedding $\sigma$ of $K_0$. Moreover
+\[
+  \frac{\prod_\sigma R''_\sigma}{N\fa''}=\frac{2^dm^d\prod_\sigma R_\sigma}{N\fa}
+  \le C_T\,|S|,\qquad C_T=2^dm^de^T,\quad d=[K_0:\Q].
+\]
+For $z\in K'$ the number $\sigma z$ depends only on the restriction $\sigma'$ of $\sigma$
+to $K'$, and each embedding $\sigma'$ of $K'$ has $k$ extensions. So $S'$ lies in
+$\fa'=\fa''\cap K'$, a fractional ideal of $K'$ (it contains $1\in S'$), and in the box
+with radii $\rho_{\sigma'}=\min_{\sigma|\sigma'}R''_\sigma$. An ideal lattice of $K'$ has
+at most $C_{K'}(1+\prod_{\sigma'}\rho_{\sigma'}/N\fa')$ points in such a box (reduce to a
+fixed representative of the ideal class and balance the radii by a unit, as in the proof
+of Lemma~\ref{qr:lem:boxdense}). Now
+$\prod_{\sigma'}\rho_{\sigma'}^{\,k}\le\prod_\sigma R''_\sigma$, and
+$(N_{K'}\fa')^k=N_{K_0}(\fa'\cO_{K_0})\ge N_{K_0}\fa''$ because
+$\fa'\cO_{K_0}\subseteq\fa''$. Hence
+\[
+   |S|=|S'|\ \le\ C_{K'}\big(1+(C_T|S|)^{1/k}\big).
+\]
+If $k\ge2$ this bounds $|S|$ in terms of $K'$ and $T$. As $K_0$ has finitely many
+subfields, $k=1$ once $|S|\ge n_2(K_0,T)$.
+\end{proof}
+
+For example, a disc of radius $R$ of the triangular lattice lies in ideals of
+$\Q(\zeta_{12})$, but a box with that field needs the radius at the second pair of
+embeddings to be at least of order $R$ as well, so $\prod_\sigma R_\sigma\gg R^4\gg|S|$:
+it is not a box of bounded parameter. Lemma~\ref{qr:lem:boxfield} identifies the field of
+the structure theorem with $K(P)$ (Theorem~\ref{qr:thm:spectrum}).
+
+In Theorem~\ref{qr:thm:introA} and in Definition~\ref{qr:def:MSstar} below the density
+of a subset of a model set is measured by $\prod_\sigma R_\sigma/N\fa$. The next lemma
+puts a box set in that form. It makes no assumption on the signature.
+
+\begin{lemma}[A box set in the normalisation of the dense-subset theorems]
+\label{qr:lem:boxMS}
+Let $S\subset\C$ be a finite set that admits a box of parameter $T$, with similarity
+$\varphi$, field $K_0$ of degree $d$, ideal $\fa$ and radii $R=(R_\sigma)_\sigma$. Let
+$M=\operatorname{lcm}(1,\dots,\lfloor e^T\rfloor)$ and $\fa_1=M^{-1}\fa$. Then
+$M\le\exp(1.04\,e^T)$,
+\[
+   \varphi(S)\subseteq M(\fa_1,R)\qquad\text{and}\qquad
+   |S|\ \ge\ \delta'\,\frac{\prod_\sigma R_\sigma}{N\fa_1},\qquad \delta'=e^{-T}M^{-d}.
+\]
+\end{lemma}
+\begin{proof}
+For $z\in\varphi(S)$ the integer $m_z\le e^T$ divides $M$, so $Mz\in\fa$, that is,
+$z\in\fa_1$; and $|\sigma z|\le R_\sigma$ for every embedding $\sigma$ of $K_0$, real or
+complex. The radii of a box are equal at complex conjugate embeddings, as
+Definition~\ref{qr:def:modelset} requires. So $\varphi(S)\subseteq M(\fa_1,R)$. Further
+$N\fa_1=M^{-d}N\fa$, and the box condition $\prod_\sigma R_\sigma\le|S|e^TN\fa$ gives
+$|S|\ge e^{-T}\prod_\sigma R_\sigma/N\fa=e^{-T}M^{-d}\prod_\sigma R_\sigma/N\fa_1$. The
+bound for $M$ is $\log\operatorname{lcm}(1,\dots,m)=\psi(m)\le1.04\,m$
+\cite{rosser-schoenfeld}.
+\end{proof}
+
+In terms of the signature $(e,l,s)$ of $K_0$: a Euclidean place of $F_0=K_0\cap\R$
+carries one pair of complex conjugate embeddings of $K_0$ and one radius; a Lorentzian
+place carries two real embeddings $\sigma$ and $\sigma\circ c$, with independent radii;
+a complex place of $F_0$ carries two pairs of complex conjugate embeddings, with two
+independent radii. So the window of $M(\fa,R)$ in $K_0\otimes\R=\C^e\times(\R^2)^l
+\times(\C^2)^s$ is a product of $e$ discs, $l$ rectangles and $s$ bidiscs. This is the
+window of Section~\ref{nc:sec:dense}.
+
+\subsection{The structure theorem}\label{qr:sub:goel}
+
+We restate Theorem~\ref{qr:thm:introC} with the names of its constants, which the later
+proofs use.
+
+\begin{theorem}[Theorem C; Price, Goel {\cite[Theorems~4.10 and~6.1]{Goel}}]\label{qr:thm:G}
+For every $C\ge1$ there is a finite set $\mathcal K_C$ of number fields $K\subset\C$,
+each stable under complex conjugation and not contained in $\R$, and for every $C\ge1$
+and $\varepsilon\in(0,\frac12]$ there are $n_2=n_2(C,\varepsilon)$ and
+$M_\varepsilon=M_\varepsilon(C)$ such that the following holds for $n\ge n_2$. If
+$|P|=n$ and $D(P)\le C\,n/\sqrt{\log 2n}$, then there are a field $K\in\mathcal K_C$,
+of degree $d=[K:\Q]$, and a direct similarity $\varphi$ of $\C$ such that at least
+$(1-\varepsilon)n$ points $z$ of $P$ satisfy
+\[
+   \varphi(z)\in\cO_K\qquad\text{and}\qquad|\sigma\varphi(z)|\le M_\varepsilon\,n^{1/d}
+   \quad\text{for every embedding }\sigma:K\to\C .
+\]
+\end{theorem}
+
+Goel's statement adds that $K$ is the field of Theorem~4.10 of \cite{Goel} and does not
+depend on $\varepsilon$; we do not need this.
+
+\paragraph{How the theorem is proved.} The proof is in \cite{Goel} and, for the three
+assertions below, in \cite{Price}. We describe it because all our results on planar sets
+rest on it. Let $P$ be a large set of $n$ points with $D(P)\le C\,n/\sqrt L$, where
+$L=\log 2n$ and $W=\log L$.
+\begin{itemize}[leftmargin=2.6em,itemsep=2pt]
+\item[\textup{(A)}] \emph{Degree.} A similarity puts $P$ in a number field that is stable
+under complex conjugation and has degree at most $100W^2$ \cite[Proposition~3.4]{Goel}.
+\item[\textup{(B)}] \emph{The first box.} For every $\delta\in(0,\frac1{100})$ a subset of at
+least $n/5$ points admits a box of parameter $L^\delta$ and degree at most $100W^2$ (Definition~\ref{qr:def:box};
+\cite[Proposition~3.9]{Goel}).
+\item[\textup{(C)}] \emph{Improving a box.} There are constants $\delta_0>0$, $C_0$ and $T_3$,
+of which only $T_3$ depends on $C$, such that if $P$ admits a box of parameter $T$ and
+degree at most $(\log T)^3$, where $T_3\le T\le L^{\delta_0}$, then a subset of at least
+$n\,(1-C_0/(\log T)^4)$ points admits a box of parameter $\sqrt T$ and degree at most
+$(\log\sqrt T)^3$ \cite[Proposition~4.5]{Goel}.
+\end{itemize}
+Price proves these assertions for sets with $D(P)\le n/\sqrt L$ in \textup{(A)}, with
+$D(P)=o(n/\sqrt L)$ in \textup{(B)} and with $D(P)\le n/(2\sqrt L)$ in \textup{(C)}, which
+is what a proof by contradiction of Erd\H{o}s's conjecture needs. Goel showed that the
+proofs give them for every constant $C$.
+
+Assertion \textup{(C)} can be repeated, starting from the box of \textup{(B)}. The parameter
+runs through $T,\sqrt T,\sqrt[4]T,\dots$, its logarithm is halved at every step, and so the
+proportions of points that are lost add up to at most $\frac{16}{15}\,C_0/(\log T_*)^4$,
+where $T_*$ is the threshold at which one stops. This leaves a positive proportion of $P$ in
+a box whose parameter is bounded in terms of $C$ alone. By the theorem of Hermite and
+Minkowski only finitely many fields have such boxes, and they form the list $\mathcal K_C$
+\cite[Theorem~4.10]{Goel}.
+
+It remains to pass from a positive proportion of the points to the proportion
+$1-\varepsilon$. Once the box holds more than $2D(P)$ points, every point of $P$ lies in its
+field $K$ (Theorem~\ref{qr:thm:robust}(b); \cite[Theorem~5.2]{Goel}). Goel then measures a
+point $z$ by the product $Q(z)H(z)\ge1$ of its denominator and its height, where the height
+compares the conjugates of $z$ with $n^{1/d}$, and proves that for all $X\ge X_0(C)$ the
+points with $X\le Q(z)H(z)<2X$ have at most $\sqrt n/X^2$ different first coordinates, and
+at most $\sqrt n/X^2$ different second coordinates, with respect to a basis of $K$ over
+$K\cap\R$ \cite[Theorem~5.6]{Goel}. So at most $n/X^4$ points have $Q(z)H(z)$ in this range,
+and the sum over $X=2^jX_\varepsilon$ shows that $Q(z)H(z)\le X_\varepsilon$ for all but
+$\varepsilon n$ points. A common multiple of the denominators that remain turns these points
+into algebraic integers, which is the theorem \cite[Remark~6.2]{Goel}.
+
+All of this has been checked in Lean; Section~\ref{qr:sec:lean} says by whom and how.
+
+\paragraph{Converse.} Theorem~7.1 of \cite{Goel} is a converse: for every number field
+$K\subset\C$ of degree $d$ that is stable under complex conjugation and not contained in $\R$,
+and every $M\ge1$, the set $B_K(N,M)=\{x\in\cO_K:|\sigma x|\le MN^{1/d}\ \text{for all }\sigma\}$
+has about $N$ points, and each of its subsets has $O_{K,M}(N/\sqrt{\log N})$ distances;
+Example~7.5 there is the case $K=\Q(\zeta_5)$. In our notation $B_K(N,M)$ is the model set
+$M(\cO_K,R)$ with all radii equal to $MN^{1/d}$, and the sharp form of the converse for
+dense subsets is Theorem~\ref{qr:thm:introA}: such subsets have at least
+$(\kappa_K-o(1))\,|S|/\sqrt{\log|S|}$ distances, and subsets of positive density with
+$(\kappa_K+o(1))\,|S|/\sqrt{\log|S|}$ distances exist. For $\Q(\zeta_5)$ the constant is
+about $1.81$ \cite[Table~\ref*{P1:qr:tab:cK}]{norms}.
+
+\begin{lemma}[Goel's box is a dense subset of a model set]\label{qr:lem:goelbox}
+Let $C\ge1$ and $\varepsilon\in(0,\frac12]$. Let
+$P$ be a planar set with $n\ge n_2(C,\varepsilon)$ points and
+$D(P)\le C\,n/\sqrt{\log 2n}$, let $K$, $d$, $\varphi$ be as in Theorem~\ref{qr:thm:G}, and let
+$S\subseteq P$ be the set of the points $z$ with the two properties displayed there. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $|S|\ge(1-\varepsilon)n$, and $\varphi(S)\subseteq M(\cO_K,R)$ with
+$R_\sigma=M_\varepsilon n^{1/d}$ for all $\sigma$;
+\item $|S|\ge\delta'\prod_\sigma R_\sigma/N\cO_K$ with
+$\delta'=(1-\varepsilon)M_\varepsilon^{-d}$;
+\item $S$ admits a box, in the sense of Definition~\ref{qr:def:box}, with field $K$,
+ideal $\cO_K$, radii $R$, similarity $\varphi$, and parameter
+$T=\max(\log|\disc K|,\ d\log M_\varepsilon+\log2)$.
+\end{enumerate}
+The triple $(K,\delta',T)$ belongs to a finite set that depends only on $C$ and
+$\varepsilon$.
+\end{lemma}
+\begin{proof}
+(a) is Theorem~\ref{qr:thm:G}; the radii are all equal, in particular equal at conjugate
+embeddings. (b) There are $d$ embeddings, so $\prod_\sigma R_\sigma=M_\varepsilon^dn$,
+and $N\cO_K=1$; hence $\delta'\prod_\sigma R_\sigma=(1-\varepsilon)n\le|S|$. (c) The field
+$K$ is stable under conjugation, the points of $\varphi(S)$ lie in $\cO_K$, so the
+integers $m_z=1$ serve, and $\prod_\sigma R_\sigma=M_\varepsilon^dn\le2M_\varepsilon^d|S|
+\le|S|e^T$ because $|S|\ge n/2$. Finally $K$ ranges over the finite set $\mathcal K_C$,
+and $\delta'$ and $T$ are functions of $K$, $\varepsilon$ and $M_\varepsilon(C)$.
+\end{proof}

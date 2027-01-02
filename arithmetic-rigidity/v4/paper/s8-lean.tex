@@ -1,0 +1,125 @@
+\section{The proofs in Lean}\label{qr:sec:lean}
+
+The main theorems of this paper, the results of its two companions that they use, and the
+structure theorem have been formalized in Lean~4 with the library Mathlib, with the
+exceptions listed below. This section says what the formal
+proofs establish, what they assume and who wrote them. The files are in the repository
+named in Section~\ref{qr:sec:provenance}: our project is in the folder
+\gdir{arithmetic-rigidity/lean}{lean}, and the extension of Price's library is in the
+folder \gdir{arithmetic-rigidity/price-library/every-ratio}{price-library/every-ratio}.
+Their README files name every statement with its file. All the proofs depend only on the
+three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}).
+
+\paragraph{What is proved.} Table~\ref{qr:tab:lean} lists the formal statements. In its
+last column, \emph{classical} means the $\nclassical$ classical theorems of
+Appendix~\ref{qr:app:classical}, which the formal proofs take as hypotheses. No other
+statement is assumed without a formal proof: the two statements of \cite{Goel} that our
+project takes as hypotheses are proved in the other version of Lean (see below), and no
+statement of this paper, of \cite{norms}, of \cite{circles} or of \cite{Price} is assumed.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.43\textwidth}p{0.26\textwidth}@{}}
+\hline
+Result & Lean theorems & Assumptions\\
+\hline
+Theorem~\ref{qr:thm:introA}, the lower bound, for every field &
+\texttt{Asm5.ncMainAt\_of\_literature} & classical\\
+The same for $\Q(i)$ and $\Q(\sqrt{-3})$, with the constants $\csq$ and $\ctri$ &
+\texttt{Asm5.inputs\_of\_literature} & classical\\
+Theorem~\ref{qr:thm:introB}, the bound for the other fields & \texttt{PartIII.gapOther} &
+classical; $1.089$ in place of $1.143$\\
+Theorem~\ref{qr:thm:introC} & \texttt{PriceKBridge.priceB}, \texttt{PriceCBridge.prop45},
+\texttt{goelInputA\_of\_priceB}, \texttt{goel\_structure\_of\_inputA} & none; two versions
+of Lean\\
+Theorem~\ref{qr:thm:introD} & \texttt{Asm4.theoremD\_full\_of\_remaining},
+\texttt{PartI.theoremD\_disc\_of\_inputs} & classical\\
+Corollary~\ref{qr:cor:introE} & \texttt{Asm4.corollaryE\_full\_of\_remaining} & classical\\
+Theorem~\ref{qr:thm:spectrum} & \texttt{Asm4.spectrum\_of\_remaining} & classical; the
+bound of Theorem~\ref{qr:thm:introB} in place of $\kappa_K$\\
+\hline
+\end{tabular}
+\caption{The results that are proved in Lean, the names of the formal theorems, and what
+the formal proofs assume.}\label{qr:tab:lean}
+\end{table}
+
+The file \gfile{arithmetic-rigidity/lean/GoelAudit.lean}{GoelAudit.lean} states
+Theorem~\ref{qr:thm:introD} and Corollary~\ref{qr:cor:introE} with exactly these
+assumptions, together with the two statements of Theorem~\ref{qr:thm:introC} that are
+proved in the other version of Lean (see below), and prints the axioms that their proofs
+use. The second row of the table follows the proof for these two fields in version~2 of
+this paper; it is what the formal proofs of the rigidity theorems use, because the values
+$\kappa_{\Q(i)}=\csq$ and $\kappa_{\Q(\sqrt{-3})}=\ctri$ of the formula
+\eqref{qr:eq:kappaintro} are not formalized. Nor are the following: the field $K(P)$ and
+the results of Section~\ref{qr:sec:fields} in that form (the formal statements speak of
+similarities and subsets of lattices), the sharpness part of
+Theorem~\ref{qr:thm:introA} for fields other than $\Q(i)$ and $\Q(\sqrt{-3})$, the bound
+$1.143$ of Theorem~\ref{qr:thm:gap} (the
+formal proof gives $\kappa_K^2\ge1.186$, so $\kappa_K\ge1.089$, for the fields that are
+not CM, which is enough for every use in this paper), Theorem~\ref{qr:thm:spectrum} with
+the constant $\kappa_K$ itself, Corollary~\ref{qr:cor:introF}, and the decimal values of
+the constants (the formal proofs use $0<\ctri<\csq<1.066$).
+
+\paragraph{Two versions of Lean.} Our project uses Lean and Mathlib in version~4.37.1,
+the version of Goel's development, and Price's library uses version~4.35.0; a project
+cannot import a library that was built with another version. So Assertions B and C for
+every constant, the formal statements \texttt{PriceB}~$(9/10)$ and \texttt{Prop45}~$C$
+for every $C$, are proved in the extended library in version~4.35.0, and our project takes
+the same two statements, copied word for word, as hypotheses. That the copies mean the
+same in both versions was checked by printing every definition that they use in full, in
+both versions, and comparing the printouts: the 16 definitions behind \texttt{PriceB}
+agree except in 6 lines that name auxiliary proofs, Goel's 7 definitions agree, and of the
+199 constants of Mathlib one level further down the types agree and two definitions differ
+in ways that do not affect the statements. This comparison is not a proof in Lean.
+
+\paragraph{Who wrote the formal proofs.}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item Price's library \cite{erdos-89} proves the main theorem of \cite{Price}. Its README
+credits Liam Price with the direction, GPT-6.3 Astra with the result and the manuscript,
+and OpenAI's Codex with the completion of the formalization; it includes a formalization
+of estimates of Guth and Katz by Ali Uyar and contributors.
+\item Goel's development \cite{goel-lean} proves Theorem~5.6 of \cite{Goel} and the
+deductions of Theorems~4.10 and~6.1 there from Propositions~3.9 and~4.5 and
+Theorems~5.2 and~5.6. Goel's manuscript says that the work on it was done overwhelmingly
+by AI models, under the author's supervision (Section~\ref{qr:sec:provenance}).
+\item GPT-6.3 Astra, an AI model developed by OpenAI, proved Assertion~A, for every
+constant \cite{astra-lean}, and Assertion~C for every constant in Price's library, with
+the passage to Goel's Proposition~4.5, and connected our project to Goel's Theorem~5.6.
+\item Claude, an AI model developed by Anthropic (the models Fable~5.2, Opus~5.5 and
+Opus~5.6), wrote our project: the parts of Theorems~\ref{qr:thm:introA}
+and~\ref{qr:thm:introB} listed in Table~\ref{qr:tab:lean}, from the classical theorems;
+Theorem~5.2 of \cite{Goel}; the assembly of Theorem~\ref{qr:thm:introC} from Goel's
+development; and the deductions of Theorem~\ref{qr:thm:introD} and
+Corollary~\ref{qr:cor:introE}. It also extended Price's proof of Assertions~A and~B to every constant, repaired two steps
+of the patch for Assertion~C, and made the comparison of the two versions.
+\end{itemize}
+No human has read the formal proofs as mathematics. The Lean kernel checks them; the
+proofs of the extended library were also replayed by the checker \texttt{leanchecker} and
+checked by \texttt{nanoda}, a type checker written independently of Lean.
+
+\paragraph{What the formal proofs do not check.} Three things remain outside the formal
+proofs. First, the classical theorems of Appendix~\ref{qr:app:classical} are assumed; their
+formal statements were compared with the sources listed there by AI models. Second, the
+passage between the two versions of Lean described above is a comparison of printouts.
+Third, that the formal statements say what the theorems of this paper say, with the same
+definitions of the number of distances, of boxes and of the constants, was judged by
+reading them; this too was done by AI models.
+
+\paragraph{A correction to version~3.} Section~8 of version~3 of this paper made three
+statements about the formal proofs that were not right. It said that each classical theorem
+assumed had been compared with a printed source; at that time 17 of them had been
+compared only with the standard formulation as the checking model remembered it. It said
+that the sharpness statements and the asymptotic of the minimum number of distances were
+not formalized; they were. And it said that the deductions of the rigidity theorems were
+checked in Lean from the classical theorems. But one of the classical statements assumed
+there, the fundamental lemma of the sieve in the form of
+\cite[Lemma~6.3]{iwaniec-kowalski}, is false when the sifting level $z$ is close to the
+level $\Delta$ of the sieve; so the hypotheses of those formal theorems were contradictory,
+and the check established nothing. The lemma is now assumed only for
+$z^{\,9\lceil\kappa\rceil+10}\le\Delta$, where $\kappa$ is the dimension of the sieve; in
+this range it holds \cite[Theorem~19.1]{koukoulopoulos}. It enters the formal proofs only through the
+second row of Table~\ref{qr:tab:lean}, on which the rows for Theorem~\ref{qr:thm:introD}
+and Corollary~\ref{qr:cor:introE} depend. The companion paper \cite{circles} quoted the lemma in the same
+form and is corrected accordingly; the written proofs of this paper do not use it.

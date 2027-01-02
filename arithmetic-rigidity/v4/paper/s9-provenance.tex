@@ -1,0 +1,80 @@
+\section{AI Provenance}\label{qr:sec:produced}\label{qr:sec:provenance}
+
+This section says who produced what, and lets the reader judge how much weight the
+paper can bear.
+
+\emph{The solution.} The solution presented in this paper, meaning the statements, the
+proofs, the computations and the text, was produced by Claude Fable~5.2, an AI model
+developed by Anthropic. The model is the author of the solution. Later sessions of Claude
+(Fable~5.2, Opus~5.5 and Opus~5.6) divided the paper into three, wrote our part of the
+formal proofs of Section~\ref{qr:sec:lean}, and wrote the present version, whose new result
+is Corollary~\ref{qr:cor:introF}.
+
+\emph{The human contribution.} Alon Amit proposed the problem and the plan: to study
+Price's manuscript \cite{Price} as a statement about arithmetic rigidity, and to aim at
+the conjectures of Erd\H{o}s and Fishburn. Amit directed the work, supplied the
+manuscripts \cite{Price} and \cite{Goel}, the note \cite{astra}, the referee report
+\cite{chatgpt-report} and the pages of books with which the classical theorems were
+compared, and takes responsibility for posting the paper. Amit did not write or verify the
+proofs.
+
+\emph{When.} The first three versions were written from 18 to 21 December 2026. On
+21 December the paper was divided into three: the results on norms went to \cite{norms},
+the estimate for lattice points on circles to \cite{circles}, and the present paper kept
+the dense-subset theorem and the rigidity theorems; Claude Opus~5.5 rearranged and
+re-edited the text and changed no statement. The formal proofs were built from
+19 December 2026 to 2 January 2027, and the present version was written on 2 January 2027.
+
+\emph{Price and Goel.} The manuscript \cite{Price} states: ``This result was entirely due
+to GPT-6.3 Astra in Codex, who subsequently prepared this manuscript. The author claims no
+credit for any of the contents of this paper, but does claim responsibility for its
+correctness.'' The manuscript \cite{Goel} states that the work was done overwhelmingly by
+AI models, under the author's supervision and steer, variously using Anthropic's Claude,
+OpenAI's ChatGPT and Google's Gemini, and that the author assumes full responsibility for
+its correctness.
+
+\emph{Contributions of GPT-6.3 Astra \textup{(}OpenAI\textup{)}.} Besides its part in
+\cite{Price} and in the formal proofs (Section~\ref{qr:sec:lean}), GPT-6.3 Astra wrote a
+referee report on earlier drafts, dated 19 December 2026 \cite{chatgpt-report}. It
+recommended a major revision and found no obstruction to the main theorems, and its
+corrections were incorporated in version~3 \cite[Section~8]{amit-ar-v3}. Among them: the
+thresholds are stated with the constants $\ctri$ and $\csq$ themselves, and not with
+rounded decimals, and the enclosures \eqref{qr:eq:enclosures} are certified by the integer
+computation that the report proposed; the lower bound for dense subsets is proved for all
+signatures at once; the functions $g_=$ and $g_\le$ are distinguished from the start; and
+the theorem of Guth and Katz is no longer used in Section~\ref{qr:sub:EF}. The report did
+not verify the proof in \cite{Price}.
+
+\emph{Checks.} The written proofs were checked by further sessions of Claude, which had
+not written the proof in question and derived the statements again independently, and by
+numerical tests. These readings found and repaired mistakes. In version~3, where they
+were stated on a hypothesis that is now Theorem~\ref{qr:thm:G}, the proofs of
+Theorem~\ref{qr:thm:introD}, of Theorem~\ref{qr:thm:spectrum}, of
+Corollary~\ref{qr:cor:sharpconstant} and of Corollary~\ref{qr:cor:introE} were re-derived
+line by line by a second session, which also compared that hypothesis with the text of
+Theorems~4.10 and~6.1 of \cite{Goel} and recomputed the constants $\ctri$, $\csq$ and
+their ratio; no error was found. These proofs have not changed since, except that the
+hypothesis is gone, and the session that wrote this version compared
+Theorem~\ref{qr:thm:G} with the current version of \cite{Goel}. The proof of
+Corollary~\ref{qr:cor:finite}, which is new in this version, has been read only by the
+session that wrote it. Independent sessions of one model can share the same blind spots,
+so this checking is weaker than a reading by a mathematician. The formal proofs of
+Section~\ref{qr:sec:lean} are a check of another kind, and they say exactly what they
+check.
+
+\emph{Computations.} The ancillary file
+\gfile{arithmetic-rigidity/v4/anc/constants.py}{anc/constants.py} certifies the enclosures
+of the constants $\ctri$ and $\csq$. It and the other programs and data are in the folder
+\gdir{arithmetic-rigidity}{arithmetic-rigidity} of the repository
+\href{https://github.com/alonamit1729/planar-distance-sets}{\nolinkurl{github.com/alonamit1729/planar-distance-sets}}.
+No proof in this paper depends on a computation other than these enclosures.
+
+\emph{What we ask of the reader.} \emph{No human has verified the proofs} in this paper,
+in its companions \cite{norms} and \cite{circles}, or in the manuscripts \cite{Price}
+and \cite{Goel}. The formal proofs reduce the correctness of Theorems~\ref{qr:thm:introC}
+and~\ref{qr:thm:introD} and Corollary~\ref{qr:cor:introE} to three things that they do not
+check: the classical theorems of Appendix~\ref{qr:app:classical}, the agreement of the two
+versions of Lean, and the agreement of the formal statements with the statements of this
+paper. The deductions in Section~\ref{qr:sec:main} are short and can be checked in an
+hour, given Theorems~\ref{qr:thm:introA}, \ref{qr:thm:introB} and~\ref{qr:thm:introC}.
+Corrections are welcome at the repository above.
