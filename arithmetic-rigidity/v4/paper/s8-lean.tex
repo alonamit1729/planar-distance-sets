@@ -4,19 +4,21 @@ The main theorems of this paper, the results of its two companions that they use
 structure theorem have been formalized in Lean~4 with the library Mathlib, with the
 exceptions listed below. This section says what the formal
 proofs establish, what they assume and who wrote them. The files are in the repository
-named in Section~\ref{qr:sec:provenance}: our project is in the folder
-\gdir{arithmetic-rigidity/lean}{lean}, and the extension of Price's library is in the
-folder \gdir{arithmetic-rigidity/price-library/every-ratio}{price-library/every-ratio}.
-Their README files name every statement with its file. All the proofs depend only on the
-three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}).
+named in Section~\ref{qr:sec:provenance}. Our project is in the folder
+\gdir{arithmetic-rigidity/lean}{lean}. Price's library, extended to every constant and
+ported to the version of Lean of our project, is in the folder
+\gdir{arithmetic-rigidity/price-library/every-ratio-4.37.1}{price-library/every-ratio-4.37.1},
+and the part of our project that connects the two is the library
+\gdir{arithmetic-rigidity/lean/PriceLibrary}{PriceLibrary}. Their README files name every
+statement with its file. All the proofs depend only on the three standard axioms of Lean
+(\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}).
 
 \paragraph{What is proved.} Table~\ref{qr:tab:lean} lists the formal statements. In its
 last column, \emph{classical} means the $\nclassical$ classical theorems of
 Appendix~\ref{qr:app:classical}, which the formal proofs take as hypotheses. No other
-statement is assumed without a formal proof: the two statements of \cite{Goel} that our
-project takes as hypotheses are proved in the other version of Lean (see below), and no
-statement of this paper, of \cite{norms}, of \cite{circles} or of \cite{Price} is assumed.
+statement is assumed: the statements of \cite{Price} and \cite{Goel} that the structure
+theorem needs are proved in the same build, and no statement of this paper or of its
+companions \cite{norms} and \cite{circles} is assumed.
 
 \begin{table}[ht]
 \centering\small
@@ -26,18 +28,15 @@ statement of this paper, of \cite{norms}, of \cite{circles} or of \cite{Price} i
 Result & Lean theorems & Assumptions\\
 \hline
 Theorem~\ref{qr:thm:introA}, the lower bound, for every field &
-\texttt{Asm5.ncMainAt\_of\_literature} & classical\\
+\texttt{PartIV.Asm5.ncMainAt\_of\_literature} & classical\\
 The same for $\Q(i)$ and $\Q(\sqrt{-3})$, with the constants $\csq$ and $\ctri$ &
 \texttt{Asm5.inputs\_of\_literature} & classical\\
 Theorem~\ref{qr:thm:introB}, the bound for the other fields & \texttt{PartIII.gapOther} &
 classical; $1.089$ in place of $1.143$\\
-Theorem~\ref{qr:thm:introC} & \texttt{PriceKBridge.priceB}, \texttt{PriceCBridge.prop45},
-\texttt{goelInputA\_of\_priceB}, \texttt{goel\_structure\_of\_inputA} & none; two versions
-of Lean\\
-Theorem~\ref{qr:thm:introD} & \texttt{Asm4.theoremD\_full\_of\_remaining},
-\texttt{PartI.theoremD\_disc\_of\_inputs} & classical\\
-Corollary~\ref{qr:cor:introE} & \texttt{Asm4.corollaryE\_full\_of\_remaining} & classical\\
-Theorem~\ref{qr:thm:spectrum} & \texttt{Asm4.spectrum\_of\_remaining} & classical; the
+Theorem~\ref{qr:thm:introC} & \texttt{PriceLibrary.goelHypothesis} & none\\
+Theorem~\ref{qr:thm:introD} & \texttt{PriceLibrary.theoremD\_full} & classical\\
+Corollary~\ref{qr:cor:introE} & \texttt{PriceLibrary.corollaryE} & classical\\
+Theorem~\ref{qr:thm:spectrum} & \texttt{PriceLibrary.spectrum} & classical; the
 bound of Theorem~\ref{qr:thm:introB} in place of $\kappa_K$\\
 \hline
 \end{tabular}
@@ -45,11 +44,17 @@ bound of Theorem~\ref{qr:thm:introB} in place of $\kappa_K$\\
 the formal proofs assume.}\label{qr:tab:lean}
 \end{table}
 
-The file \gfile{arithmetic-rigidity/lean/GoelAudit.lean}{GoelAudit.lean} states
-Theorem~\ref{qr:thm:introD} and Corollary~\ref{qr:cor:introE} with exactly these
-assumptions, together with the two statements of Theorem~\ref{qr:thm:introC} that are
-proved in the other version of Lean (see below), and prints the axioms that their proofs
-use. The second row of the table follows the proof for these two fields in version~2 of
+The last three theorems of the table apply the deductions of our project, which take the
+structure theorem as a hypothesis, to \texttt{PriceLibrary.goelHypothesis}. The
+file \gfile{arithmetic-rigidity/lean/PriceLibraryAudit.lean}{PriceLibraryAudit.lean} prints
+the axioms that the theorems of \texttt{PriceLibrary} use. Before Price's library was
+ported, our project took two statements of \cite{Price} and \cite{Goel} as hypotheses, and
+two of its files still state them with \texttt{sorry}. \texttt{PriceLibrary} proves both; the
+same file checks that the statements it proves are those of the two \texttt{sorry}s, as Lean
+expressions, and its list of axioms shows that the theorems of \texttt{PriceLibrary} do not
+use them.
+
+The second row of the table follows the proof for these two fields in version~2 of
 this paper; it is what the formal proofs of the rigidity theorems use, because the values
 $\kappa_{\Q(i)}=\csq$ and $\kappa_{\Q(\sqrt{-3})}=\ctri$ of the formula
 \eqref{qr:eq:kappaintro} are not formalized. Nor are the following: the field $K(P)$ and
@@ -62,17 +67,17 @@ not CM, which is enough for every use in this paper), Theorem~\ref{qr:thm:spectr
 the constant $\kappa_K$ itself, Corollary~\ref{qr:cor:introF}, and the decimal values of
 the constants (the formal proofs use $0<\ctri<\csq<1.066$).
 
-\paragraph{Two versions of Lean.} Our project uses Lean and Mathlib in version~4.37.1,
-the version of Goel's development, and Price's library uses version~4.35.0; a project
-cannot import a library that was built with another version. So Assertions B and C for
-every constant, the formal statements \texttt{PriceB}~$(9/10)$ and \texttt{Prop45}~$C$
-for every $C$, are proved in the extended library in version~4.35.0, and our project takes
-the same two statements, copied word for word, as hypotheses. That the copies mean the
-same in both versions was checked by printing every definition that they use in full, in
-both versions, and comparing the printouts: the 16 definitions behind \texttt{PriceB}
-agree except in 6 lines that name auxiliary proofs, Goel's 7 definitions agree, and of the
-199 constants of Mathlib one level further down the types agree and two definitions differ
-in ways that do not affect the statements. This comparison is not a proof in Lean.
+\paragraph{One version of Lean.} Price's library was written for version~4.35.0 of Lean
+and Mathlib, and our project, like Goel's development, uses version~4.37.1; a project cannot
+import a library that was built with another version. So the library, extended to every
+constant, was ported to version~4.37.1. Of its 401 files, 19 were changed for the newer
+Mathlib, by 42 added and 32 removed lines, almost all in proofs, and the statements of its
+nine main theorems print, with every implicit argument, exactly as they do in
+version~4.35.0. Price's library, Goel's development and our project are thus checked
+together, in one build. The theorems of the last four rows of Table~\ref{qr:tab:lean}, with
+the 140,516 declarations beneath them, were also exported from that build and checked
+again, by the kernel of Lean starting from an empty environment and by \texttt{nanoda}, a
+type checker written independently of Lean; both accept them.
 
 \paragraph{Who wrote the formal proofs.}
 \begin{itemize}[leftmargin=2em,itemsep=2pt]
@@ -84,28 +89,29 @@ of estimates of Guth and Katz by Ali Uyar and contributors.
 deductions of Theorems~4.10 and~6.1 there from Propositions~3.9 and~4.5 and
 Theorems~5.2 and~5.6. Goel's manuscript says that the work on it was done overwhelmingly
 by AI models, under the author's supervision (Section~\ref{qr:sec:provenance}).
-\item GPT-6.3 Astra, an AI model developed by OpenAI, proved Assertion~A, for every
-constant \cite{astra-lean}, and Assertion~C for every constant in Price's library, with
-the passage to Goel's Proposition~4.5, and connected our project to Goel's Theorem~5.6.
+\item GPT-6.3 Astra, an AI model developed by OpenAI, proved Assertion~C for every constant
+in Price's library, with the passage to Goel's Proposition~4.5, and connected our project to
+Goel's Theorem~5.6. It had earlier given a separate formal proof of Assertion~A for every
+constant \cite{astra-lean}.
 \item Claude, an AI model developed by Anthropic (the models Fable~5.2, Opus~5.5 and
 Opus~5.6), wrote our project: the parts of Theorems~\ref{qr:thm:introA}
 and~\ref{qr:thm:introB} listed in Table~\ref{qr:tab:lean}, from the classical theorems;
-Theorem~5.2 of \cite{Goel}; the assembly of Theorem~\ref{qr:thm:introC} from Goel's
-development; and the deductions of Theorem~\ref{qr:thm:introD} and
-Corollary~\ref{qr:cor:introE}. It also extended Price's proof of Assertions~A and~B to every constant, repaired two steps
-of the patch for Assertion~C, and made the comparison of the two versions.
+Theorem~5.2 of \cite{Goel}; the assembly of Theorem~\ref{qr:thm:introC} from Price's library
+and Goel's development; and the deductions of Theorem~\ref{qr:thm:introD},
+Corollary~\ref{qr:cor:introE} and Theorem~\ref{qr:thm:spectrum}. It also extended Price's
+proof of Assertions~A and~B to every constant, repaired two steps of the patch for
+Assertion~C, ported the extended library to version~4.37.1, and proved the fundamental lemma
+of the sieve in the form that the formal proofs use.
 \end{itemize}
-No human has read the formal proofs as mathematics. The Lean kernel checks them; the
-proofs of the extended library were also replayed by the checker \texttt{leanchecker} and
-checked by \texttt{nanoda}, a type checker written independently of Lean.
+No human has read the formal proofs as mathematics; they have been checked by machine only,
+as described above.
 
-\paragraph{What the formal proofs do not check.} Three things remain outside the formal
+\paragraph{What the formal proofs do not check.} Two things remain outside the formal
 proofs. First, the classical theorems of Appendix~\ref{qr:app:classical} are assumed; their
-formal statements were compared with the sources listed there by AI models. Second, the
-passage between the two versions of Lean described above is a comparison of printouts.
-Third, that the formal statements say what the theorems of this paper say, with the same
-definitions of the number of distances, of boxes and of the constants, was judged by
-reading them; this too was done by AI models.
+formal statements were compared with the sources listed there by AI models. Second, that
+the formal statements say what the theorems of this paper say, with the same definitions of
+the number of distances, of boxes and of the constants, was judged by reading them; this too
+was done by AI models.
 
 \paragraph{A correction to version~3.} Section~8 of version~3 of this paper made three
 statements about the formal proofs that were not right. It said that each classical theorem

@@ -9,9 +9,9 @@ not be posted before Alon has read it and it has been sent to Price and to Goel,
 
 - Theorem C (Theorem 1.3) is now the structure theorem of Price and Goel (Goel, Theorems 4.10 and 6.1 of
   [Hexagon 2612.04101v2](https://hexagonmath.org/2612.04101v2)). Section 3.2 states it and describes its proof.
-  It is proved in Lean from Price's library extended to every constant
-  ([`../price-library/every-ratio/`](../price-library/every-ratio)), apart from one step between two versions of
-  Lean that was checked by comparing printouts.
+  It is proved in Lean, in one build with Goel's development and our project, from Price's library extended to
+  every constant and ported to Lean 4.37.1 ([`../price-library/every-ratio-4.37.1/`](../price-library/every-ratio-4.37.1),
+  [`../lean/PriceLibrary/`](../lean/PriceLibrary)).
 - Theorem D (Theorem 1.4) and Corollary E (Corollary 1.5) no longer have a hypothesis. Theorem C of version 3
   (rigidity below 0.9 times the square-lattice constant, on three assertions read from Price's proofs) is contained
   in Theorem D and was dropped, together with Hypotheses P and BC and everything that depended on them.
@@ -19,21 +19,24 @@ not be posted before Alon has read it and it has been sent to Price and to Goel,
   constant below c. It was open problem 5 of version 3.
 - Section 8 is new. It says what the formal proofs establish, what they assume and who wrote them (Table 1), and it
   corrects three statements that Section 8 of version 3 made about the formal proofs.
-- Appendix A is new. It lists the 31 classical theorems that the formal proofs assume, with their sources.
+- Appendix A is new. It lists the 30 classical theorems that the formal proofs assume, with their sources. The
+  sieve lemma, which the formal proofs of version 3 assumed in a false form, is proved in Lean and no longer
+  assumed (see the last paragraph of Section 8).
 - Section 9 is the provenance section of version 3 (its Section 8), updated.
 
 ## Before posting
 
-1. The repair of the sieve lemma (Iwaniec–Kowalski, Lemma 6.3, false near the level of the sieve) must be merged.
-   Then the statement of item 2 of Appendix A, the sources of the appendix and the number of classical theorems
-   (the macro `\nclassical` in `paper/preamble.tex`: 31 now, 30 if the lemma is proved in Lean) are updated from
-   [`../lean/LITERATURE-CHECK.md`](../lean/LITERATURE-CHECK.md). A comment at the top of `paper/sa-classical.tex`
-   says the same.
-2. [`../lean/GoelAudit.lean`](../lean/GoelAudit.lean) must state all of Theorem D and Corollary E, as Section 8
-   says it does. On 2 January 2027 it states their first statements only.
-3. Paper 2 ([`../../lattice-circles/`](../../lattice-circles)) quotes the sieve lemma in the same false form and gets a
-   corrected version; the bibliography item `circles` in `paper/extra-bib.tex` then points to that version.
-4. Every URL in the text is checked, and the Hexagon package is built with `tools/flatten.py`.
+1. The repair of the sieve lemma (Iwaniec–Kowalski, Lemma 6.3, false near the level of the sieve) must be merged,
+   and the checks that depend on the list of classical statements rerun: `../lean/PriceLibraryAudit.log` and the
+   kernel check in [`../lean/PriceLibrary/kernels/`](../lean/PriceLibrary/kernels). Then the sources in Appendix A
+   are compared with [`../lean/LITERATURE-CHECK.md`](../lean/LITERATURE-CHECK.md) (a comment at the top of
+   `paper/sa-classical.tex` says the same), and the bibliography item `sieve-note` in `paper/extra-bib.tex` gets the
+   note's final title. The text already says that the lemma is proved in Lean, and `\nclassical` in
+   `paper/preamble.tex` is 30.
+2. Paper 2 ([`../../lattice-circles/`](../../lattice-circles)) quoted the sieve lemma in the same false form. Its
+   corrected version 3 is written; once it is posted, the bibliography item `circles` in `paper/extra-bib.tex`
+   points to it.
+3. Every URL in the text is checked, and the Hexagon package is built with `tools/flatten.py`.
 
 ## Build
 
