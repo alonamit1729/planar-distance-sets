@@ -115,11 +115,13 @@ that the sharpness statements and the asymptotic of the minimum number of distan
 not formalized; they were. And it said that the deductions of the rigidity theorems were
 checked in Lean from the classical theorems. But one of the classical statements assumed
 there, the fundamental lemma of the sieve in the form of
-\cite[Lemma~6.3]{iwaniec-kowalski}, is false when the sifting level $z$ is close to the
-level $\Delta$ of the sieve; so the hypotheses of those formal theorems were contradictory,
-and the check established nothing. The lemma is now assumed only for
-$z^{\,9\lceil\kappa\rceil+10}\le\Delta$, where $\kappa$ is the dimension of the sieve; in
-this range it holds \cite[Theorem~19.1]{koukoulopoulos}. It enters the formal proofs only through the
-second row of Table~\ref{qr:tab:lean}, on which the rows for Theorem~\ref{qr:thm:introD}
-and Corollary~\ref{qr:cor:introE} depend. The companion paper \cite{circles} quoted the lemma in the same
-form and is corrected accordingly; the written proofs of this paper do not use it.
+\cite[Lemma~6.3]{iwaniec-kowalski}, is false when the sifting limit $z$ is close to the
+level $\Delta$ of the sieve \cite[Proposition~1]{sieve-note}; so the hypotheses of those
+formal theorems were contradictory, and the check established nothing. The lemma is now
+proved in Lean for $z^{\,9\lceil\kappa\rceil+10}\le\Delta$, where $\kappa$ is the dimension
+of the sieve, and it is no longer assumed; in this range it is also
+\cite[Theorem~19.1]{koukoulopoulos}, and the note \cite{sieve-note} gives a complete proof.
+It enters the formal proofs only through the second row of Table~\ref{qr:tab:lean}, on
+which the rows for Theorem~\ref{qr:thm:introD} and Corollary~\ref{qr:cor:introE} depend. The
+companion paper \cite{circles} quoted the lemma in the same form and is corrected
+accordingly; the written proofs of this paper do not use it.

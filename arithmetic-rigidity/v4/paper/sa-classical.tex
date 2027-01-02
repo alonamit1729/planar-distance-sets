@@ -1,8 +1,7 @@
 \section{The classical theorems assumed in the formal proofs}\label{qr:app:classical}
 
-% The list and its sources follow lean/LITERATURE-CHECK.md. The comparison with the books is
-% being redone; update the sources, the count \nclassical and the form of item 2 from that file
-% when the repair of the sieve lemma is merged.
+% The list and its sources follow lean/LITERATURE-CHECK.md; check the sources against that file
+% once it is merged. The numbers of the statements are written out in the text below.
 
 The formal proofs of Section~\ref{qr:sec:lean} take the following $\nclassical$ classical
 theorems as hypotheses, and nothing else. We state each in words, with the name of its
@@ -11,11 +10,12 @@ formal statement and a source. The formal statements are in the folder
 cited, or state only the inequality that is used. Each formal statement was compared with
 its source by AI models, and the file
 \gfile{arithmetic-rigidity/lean/LITERATURE-CHECK.md}{LITERATURE-CHECK.md} records how.
-Statements~1 to~16 enter the second row of Table~\ref{qr:tab:lean}, the lower bound
-for $\Q(i)$ and $\Q(\sqrt{-3})$. Statement~5 also enters the sharpness part of
-Theorem~\ref{qr:thm:introD}, and statement~11 its asymptotic formulas and
-Corollary~\ref{qr:cor:introE}. Statements~17 to~20 enter the gap, and statements~21
-to~31 the lower bound for every field.
+Statements~1 to~15 enter the second row of Table~\ref{qr:tab:lean}, the lower bound
+for $\Q(i)$ and $\Q(\sqrt{-3})$. Statement~4 also enters the sharpness part of
+Theorem~\ref{qr:thm:introD}, and statement~10 its asymptotic formulas and
+Corollary~\ref{qr:cor:introE}. Statements~16 to~19 enter the gap, and statements~20
+to~30 the lower bound for every field. The fundamental lemma of the sieve, which the formal
+proofs of version~3 assumed, is now proved in Lean (Section~\ref{qr:sec:lean}).
 
 \paragraph{Sieve and analysis.}
 \begin{enumerate}[label=\arabic*.,leftmargin=2.4em,itemsep=2pt]
@@ -24,13 +24,11 @@ $\sum_{p\le y}f(p)\log p\le Ay$ for all $y\ge0$ and
 $\sum_p\sum_{\nu\ge2}f(p^\nu)\log(p^\nu)/p^\nu\le B$, then
 $\sum_{n\le x}f(n)\le(A+B+1)\,\frac{x}{\log x}\sum_{n\le x}f(n)/n$ for $x>1$
 \cite[Theorem~01]{hall-tenenbaum}.
-\item \texttt{FundamentalLemma}. The fundamental lemma of the sieve, for a sieve of
-dimension $\kappa$ and level $\Delta$ and for sifting ranges $z$ with
-$z^{\,9\lceil\kappa\rceil+10}\le\Delta$ \cite[Theorem~19.1]{koukoulopoulos}.
 \item \texttt{MertensProduct}. There is a constant $K$ with
 $\prod_{w\le p<z}(1-1/p)^{-1}\le\frac{\log z}{\log w}\bigl(1+\frac{K}{\log w}\bigr)$ for
 $2\le w<z$. This follows from Mertens's product formula
-$\prod_{p<x}(1-1/p)^{-1}=e^{\gamma}\log x\,\bigl(1+O(1/\log x)\bigr)$ \cite{mertens}.
+$\prod_{p<x}(1-1/p)^{-1}=e^{\gamma}\log x\,\bigl(1+O(1/\log x)\bigr)$ \cite{mertens},
+\cite[Theorem~2.7(e)]{montgomery-vaughan}.
 \item \texttt{BesselDecay}. The Bessel function satisfies $|J_1(x)|\le x^{-1/2}$ for $x>0$;
 it is used as a bound for the Fourier transform of the indicator function of a disc
 \cite[Chapter~VII]{watson}.
@@ -61,20 +59,20 @@ most $x$ is $(4+o(1))\,x/\log x$ \cite{landau-pit}, \cite[Chapter~XV, \S5,
 Theorem~4]{lang-ant}.
 \end{enumerate}
 
-\paragraph{The Eisenstein integers.} Statements~11 to~16 are statements~5 to~10 for
+\paragraph{The Eisenstein integers.} Statements~10 to~15 are statements~4 to~9 for
 $\Z[\omega]$: the theorem of Bernays \cite{bernays} on the integers of the form
 $a^2+ab+b^2$, with the constant $C_3=0.63890\ldots$ of \cite{moree-osburn}; its form in
 residue classes; Hecke's theorem for ray classes of $\Q(\sqrt{-3})$; Mertens's theorem for
 the primes $p\equiv1\pmod3$; Hecke's equidistribution theorem for $\Q(\sqrt{-3})$; and the
-prime ideal theorem for $\Q(\sqrt{-3})$, with $6$ in place of $4$. Statement~11 is also a
+prime ideal theorem for $\Q(\sqrt{-3})$, with $6$ in place of $4$. Statement~10 is also a
 separate hypothesis, \texttt{PartI.BernaysTheorem}, of the formal Theorem~\ref{qr:thm:introD}
 and Corollary~\ref{qr:cor:introE}. Lean also proves
-statement~12 from a form of Delange's theorem (statement~21) and the Dirichlet
+statement~11 from a form of Delange's theorem (statement~20) and the Dirichlet
 $L$-functions of Mathlib; the formal theorems of Table~\ref{qr:tab:lean} are stated with the
 list that contains it.
 
 \paragraph{The gap.}
-\begin{enumerate}[label=\arabic*.,leftmargin=2.4em,itemsep=2pt,start=17]
+\begin{enumerate}[label=\arabic*.,leftmargin=2.4em,itemsep=2pt,start=16]
 \item \texttt{ChevalleyAmbiguous}. Chevalley's formula for the ambiguous classes of $K/F$,
 in the form $h_K\ge h_F\,2^{t-1}/[\cO_F^\times:\cO_F^\times\cap N_{K/F}K^\times]$, where $t$
 is the number of places of $F$, finite and real, that ramify in $K$ \cite{chevalley},
@@ -89,8 +87,8 @@ Euler products.
 in $K$ divides the relative discriminant $\fd$ \cite[Chapter~III, \S2]{neukirch}.
 \end{enumerate}
 
-\paragraph{Every field.} In statements~21 to~31, $k$ is $F$ or $K$.
-\begin{enumerate}[label=\arabic*.,leftmargin=2.4em,itemsep=2pt,start=21]
+\paragraph{Every field.} In statements~20 to~30, $k$ is $F$ or $K$.
+\begin{enumerate}[label=\arabic*.,leftmargin=2.4em,itemsep=2pt,start=20]
 \item \texttt{Delange}. Delange's Tauberian theorem: if $a_n\ge0$ and
 $\sum a_nn^{-s}=(s-1)^{-\varpi}g(s)+h(s)$ for $\operatorname{Re}s>1$, with $\varpi>0$ and
 $g$, $h$ holomorphic on a neighbourhood of $\operatorname{Re}s\ge1$ and $g(1)\ne0$, then
