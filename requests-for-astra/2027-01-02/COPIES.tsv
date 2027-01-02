@@ -1,0 +1,10 @@
+# Files of the ZIP that are copies of files of this repository, taken at the commit named below.
+# Format: <path in the ZIP><TAB><path in this repository>
+commit	f0cc6e788ab2415ae717b25353691f28ec4fdcaa
+2-sieve/LemmaRProof.lean	arithmetic-rigidity/lean/ArithmeticRigidity/PartII/LemmaRProof.lean
+2-sieve/SieveFundamentalLemma.lean	arithmetic-rigidity/lean/ArithmeticRigidity/PartII/SieveFundamentalLemma.lean
+2-sieve/SieveLemmaAsPrinted.lean	arithmetic-rigidity/lean/ArithmeticRigidity/PartII/SieveLemmaAsPrinted.lean
+2-sieve/lattice-circles.pdf	lattice-circles/paper/lattice-circles.pdf
+2-sieve/sieve-lemma.pdf	arithmetic-rigidity/sieve-lemma/sieve-lemma.pdf
+2-sieve/sieve-lemma.tex	arithmetic-rigidity/sieve-lemma/sieve-lemma.tex
+3-our-check/LITERATURE-CHECK.md	arithmetic-rigidity/lean/LITERATURE-CHECK.md

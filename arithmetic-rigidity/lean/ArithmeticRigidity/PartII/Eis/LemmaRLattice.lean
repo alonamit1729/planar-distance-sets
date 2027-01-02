@@ -79,7 +79,7 @@ def DirichletEis : Prop := ∀ (L : ℕ) (φ : ℂ), 1 ≤ L → ∃ a q : ℂ, 
 
 /-- Part (i) of Lemma R. -/
 def SieveUpperBound : Prop :=
-  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
     ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) →
       ∑ᶠ y ∈ triBall Y, rho Q y
@@ -89,7 +89,7 @@ def SieveUpperBound : Prop :=
 `|∑_{0 < N(y) ≤ Y} ρ_𝒬(y) e(⟨φ, y⟩)| ≤ C e^{-1/(20γ)} V_𝒬 Y` (for `Y ≥ Y₀(γ)`, when
 `1/log Y ≤ e^{-1/(20γ)}`). -/
 def LargeDenominatorBound : Prop :=
-  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
     ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∀ φ a q : ℂ, Approx Y φ a q →
       Real.log Y ^ 3 < N q →
@@ -100,7 +100,7 @@ def LargeDenominatorBound : Prop :=
 `ds:eq:dirichlet` and `N(q) ≤ (log Y)³`, then
 `|∑_{0 < N(y) ≤ Y} ρ_𝒬(y) e(⟨φ, y⟩)| ≤ V_𝒬 |J(β, Y)| N(q)^{-1/2} + C e^{-1/(20γ)} V_𝒬 Y`. -/
 def SmallDenominatorBound : Prop :=
-  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+  ∃ C : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
     ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∀ φ a q : ℂ, Approx Y φ a q →
       N q ≤ Real.log Y ^ 3 →

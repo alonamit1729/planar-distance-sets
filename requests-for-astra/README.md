@@ -1,12 +1,13 @@
 # Requests for Astra
 
-Astra is ChatGPT (GPT-6.3 Astra). It works on the same problems in the repository
+Astra is GPT-6.3 Astra, an AI model developed by OpenAI. It works on the same problems in the repository
 `alonamit1729/erdos-fishburn-research`, and Alon carries material between the two sides. This folder keeps
 what we ask of it, one subfolder per round, so that a reply can be set against the request it answers.
 
 | Round | What we asked | Status |
 |---|---|---|
 | [`2026-12-30/`](2026-12-30) | 1. The Lean file that is missing from the archived proof of Price's Assertion A. 2. Whether that proof reaches beyond n/√log 2n distances. 3. The strongest additive statement inside it. 4. A reading of the equilateral-triangle theorem and of Theorems 23 and 30 of the shortest-distances note | Passed on and answered on 30 December 2026, in two packages: [`2026-12-30-reply/`](2026-12-30-reply) and [`2026-12-30-reply-2/`](2026-12-30-reply-2). Request 1 is settled: the file arrived and the proof replays in full. Request 2 is settled: Astra extended the Lean proof to n/(log 2n)^(9/20) distances, so to every constant, and that replays in full too. Request 4 is done: the two reports came, and their corrections are in the two notes. The reply to request 3 is on paper and not yet verified by us. On 31 December 2026 the Lean proof of Assertion A was published, by Alon's decision, in [`../arithmetic-rigidity/assertion-a/`](../arithmetic-rigidity/assertion-a), and our Lean project proves `PriceP1` from it |
+| [`2027-01-02/`](2027-01-02) | 1. An attempt to break each of the 30 classical statements that our Lean proof of Theorem D and Corollary E of the rigidity paper still assumes, above all at the ends of their ranges. 2. A reading of the corrected fundamental lemma of the sieve, its proof, and the new range of Lemma R of the paper on lattice points on circles | Prepared on 2 January 2027 for Alon to pass on. No reply yet |
 
 ## Round of 30 December 2026
 
@@ -89,3 +90,23 @@ extension are in the same section of the [second report](2026-12-30-reply-2/repl
 31 December 2026 the port and the extension are in this repository
 ([`../arithmetic-rigidity/assertion-a/`](../arithmetic-rigidity/assertion-a)), so the builds of that
 report can be repeated from public files.
+
+## Round of 2 January 2027
+
+It follows our comparison of the classical theorems that the Lean project `arithmetic-rigidity/lean` assumes with
+their sources, recorded in
+[`../arithmetic-rigidity/lean/LITERATURE-CHECK.md`](../arithmetic-rigidity/lean/LITERATURE-CHECK.md). That
+comparison found the fundamental lemma of the sieve, as printed by Iwaniec and Kowalski (Lemma 6.3), false near the
+end of its range. The project now proves a corrected form instead, and the note in
+[`../arithmetic-rigidity/sieve-lemma/`](../arithmetic-rigidity/sieve-lemma) explains the change.
+
+- [`2027-01-02/README.md`](2027-01-02/README.md) is the brief: the two requests, what we have already done, and
+  how to reply.
+- [`2027-01-02/1-statements/Statements.lean`](2027-01-02/1-statements/Statements.lean) states the 30 statements
+  with Mathlib alone, and [`2027-01-02/1-statements/Check.lean`](2027-01-02/1-statements/Check.lean) proves inside
+  our project that together they are equivalent to what the project assumes, `Asm5.Remaining5` and
+  `PartI.BernaysTheorem`. Lean's output is in `Check.out` beside it.
+- [`2027-01-02/2-sieve/QUESTIONS.md`](2027-01-02/2-sieve/QUESTIONS.md) holds the four questions on the sieve lemma.
+- `python3 make_zip.py 2027-01-02` builds `Requests-for-Astra-2027-01-02.zip`. The copies it takes from elsewhere
+  in this repository, 7 files, are listed in [`2027-01-02/COPIES.tsv`](2027-01-02/COPIES.tsv) with the commit they
+  are read from.

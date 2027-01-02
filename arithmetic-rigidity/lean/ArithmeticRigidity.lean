@@ -196,6 +196,8 @@ import ArithmeticRigidity.PartII.MainProofAux
 import ArithmeticRigidity.PartII.MainProofCounting
 import ArithmeticRigidity.PartII.NormKneser
 import ArithmeticRigidity.PartII.Reduction
+import ArithmeticRigidity.PartII.SieveFundamentalLemma
+import ArithmeticRigidity.PartII.SieveLemmaAsPrinted
 import ArithmeticRigidity.PartIII.ClassNumberForm
 import ArithmeticRigidity.PartIII.EulerE
 import ArithmeticRigidity.PartIII.GapAll

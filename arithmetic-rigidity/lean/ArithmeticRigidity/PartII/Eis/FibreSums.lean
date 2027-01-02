@@ -145,14 +145,14 @@ def InequalityEV : Prop :=
 /-! ## Exponential sums over sifted Eisenstein integers -/
 
 /-- **Lemma `ds:lem:R` (Lemma R).** There is an absolute constant `C₃` with the following
-property. Let `0 < γ ≤ 1/20` and `Q₁, K₁ ≥ 1`. There is `Y₀ = Y₀(γ)` such that for all `Y ≥ Y₀`,
+property. Let `0 < γ ≤ 1/560` and `Q₁, K₁ ≥ 1`. There is `Y₀ = Y₀(γ)` such that for all `Y ≥ Y₀`,
 all `2 ≤ z ≤ Y^{2γ}`, all sets `𝒬` of split primes less than `z` and all `φ ∈ ℂ`:
 
 * (i) `∑_{0 < N(y) ≤ Y} ρ_𝒬(y) ≤ (2π/√3) (1 + C₃ e^{-1/(20γ)}) V_𝒬 Y`;
 * (ii) if `φ ∉ 𝔐(Q₁, K₁; Y)` then
   `|∑_{0 < N(y) ≤ Y} ρ_𝒬(y) e(⟨φ, y⟩)| ≤ C₃ (e^{-1/(20γ)} + Q₁^{-1/2} + K₁^{-3/2}) V_𝒬 Y`. -/
 def LemmaR : Prop :=
-  ∃ C₃ : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 20 → ∃ Y₀ : ℝ, ∀ Q₁ K₁ : ℝ, 1 ≤ Q₁ → 1 ≤ K₁ →
+  ∃ C₃ : ℝ, ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 560 → ∃ Y₀ : ℝ, ∀ Q₁ K₁ : ℝ, 1 ≤ Q₁ → 1 ≤ K₁ →
     ∀ Y : ℝ, Y₀ ≤ Y → ∀ z : ℝ, 2 ≤ z → z ≤ Y ^ (2 * γ) →
     ∀ Q : Finset ℕ, (∀ p ∈ Q, IsSplit p ∧ (p : ℝ) < z) → ∀ φ : ℂ,
       (∑ᶠ y ∈ triBall Y, rho Q y
