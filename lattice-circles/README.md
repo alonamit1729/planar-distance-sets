@@ -2,9 +2,10 @@
 
 Paper: [`paper/lattice-circles.tex`](paper/lattice-circles.tex), [PDF](paper/lattice-circles.pdf). Author Alon Amit;
 not refereed (see its AI Provenance section). Posted as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389): version 1 on
-21 December 2026, version 2 (source checks of the earlier angular results, PRs 50-51) on 24 December 2026.
+21 December 2026, version 2 (source checks of the earlier angular results, PRs 50-51) on 24 December 2026, version 3 (below) on
+2 January 2027.
 
-Version 3 (January 2027, not yet posted) corrects one quotation. Versions 1 and 2 quoted the fundamental lemma of the
+Version 3 (posted 2 January 2027) corrects one quotation. Versions 1 and 2 quoted the fundamental lemma of the
 sieve from Iwaniec–Kowalski (Lemma 6.3) for every sifting limit up to the level of the sieve, a form that is false when
 the sifting limit is close to the level. Section
 2.8 now quotes it in the range where it holds, from the note in
@@ -37,7 +38,8 @@ Numbers quoted in Section 9 of the paper are printed in the log files next to th
 
 ## Hexagon
 
-Package for version 3 (not yet posted): [`hexagon/lattice-circles-hexagon.zip`](hexagon/lattice-circles-hexagon.zip)
+Package for version 3 (posted 2 January 2027 from this ZIP; the posted source is identical to it):
+[`hexagon/lattice-circles-hexagon.zip`](hexagon/lattice-circles-hexagon.zip)
 (the paper's `.tex`, one file; pdfLaTeX, 35 pages) and [`hexagon/hexagon-metadata.txt`](hexagon/hexagon-metadata.txt)
 (form fields; the block at the top says what to change for version 3). The ZIPs of versions 1 and 2 are in the history
 of this folder. The paper's code links point to `main`.

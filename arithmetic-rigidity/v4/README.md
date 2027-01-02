@@ -32,15 +32,19 @@ not be posted before Alon has read it and it has been sent to Price and to Goel,
    unchanged, and the kernel check in [`../lean/PriceLibrary/kernels/`](../lean/PriceLibrary/kernels) now covers
    140,694 declarations, the number that Section 8 gives. Nothing is left to do here.
 2. Paper 2 ([`../../lattice-circles/`](../../lattice-circles)) quoted the sieve lemma in the same false form. Its
-   corrected version 3 was submitted to Hexagon on 2 January 2027; once it is published, the bibliography item
-   `circles` in `paper/extra-bib.tex` points to it.
+   corrected version 3 was published on 2 January 2027 as
+   [Hexagon 2612.05389v3](https://hexagonmath.org/2612.05389v3), and the bibliography item `circles` in
+   `paper/extra-bib.tex` now points to it. Its 92 labels have the same numbers as in version 1, so the frozen
+   numbers in `paper/companions/lattice-circles-v1.aux` stay valid. Nothing is left to do here.
 3. Every URL in the text is checked again, and the Hexagon package is built with `tools/flatten.py`. Hexagon's form
    accepts Formalization links only to Mathlib, Palomar, Prove2.me or Tau Ceti, so the metadata says to leave that
    field empty, and the author comments carry the Lean links instead: the Lean project [`../lean/`](../lean), the
    library [`../lean/PriceLibrary/`](../lean/PriceLibrary) that proves the last four rows of Table 1, Price's
    library extended to every constant on Lean 4.37.1
    [`../price-library/every-ratio-4.37.1/`](../price-library/every-ratio-4.37.1), and the note on the sieve lemma
-   [`../sieve-lemma/`](../sieve-lemma).
+   [`../sieve-lemma/`](../sieve-lemma). Hexagon's References tab shows a bibliography entry as written: a `\gfile`
+   link there appears as its path twice, and a `\ref` as its bare label (as on the page of Paper 2). The flattened
+   source should therefore write such entries with a plain `\url` and no `\ref`.
 
 ## Build
 
