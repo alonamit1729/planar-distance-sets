@@ -11,6 +11,9 @@ PASS ArithmeticRigidity.audit_theoremD [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.audit_corollaryE [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.audit_theoremD_every_ratio [propext, Classical.choice, Quot.sound]
 PASS ArithmeticRigidity.audit_corollaryE_every_ratio [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.audit_theoremD_full_every_ratio [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.audit_corollaryE_full_every_ratio [propext, Classical.choice, Quot.sound]
+PASS ArithmeticRigidity.audit_spectrum_every_ratio [propext, Classical.choice, Quot.sound]
 def ArithmeticRigidity.GoelInput56 : Prop :=
 ∀ (C : ℝ),
   1 ≤ C →
@@ -80,6 +83,82 @@ audit_corollaryE_every_ratio : Asm5.Remaining5 →
   PriceB (9 / 10) →
     (∀ (C : ℝ), PlanarDistinctDistances.Prop45 C) →
       PartI.BernaysTheorem → ∀ (ϑ : ℝ), cTri / cSq < ϑ → PartI.CorollaryEMain ϑ
+audit_theoremD_full_every_ratio : Asm5.Remaining5 →
+  PriceB (9 / 10) →
+    (∀ (C : ℝ), PlanarDistinctDistances.Prop45 C) →
+      PartI.BernaysTheorem →
+        (RigidityBelow cSq ∧
+            (∀ (c' : ℝ), cSq < c' → ¬RigidityBelow c') ∧
+              (∀ (ε : ℝ),
+                  0 < ε → ∃ n₀, ∀ (P : Finset ℂ), n₀ ≤ P.card → (cTri - ε) * ↑P.card / √(Real.log ↑P.card) ≤ ↑(D P)) ∧
+                (∀ (ε : ℝ),
+                    0 < ε → ∃ n₀, ∀ (n : ℕ), n₀ ≤ n → ∃ P, P.card = n ∧ ↑(D P) ≤ (cTri + ε) * ↑n / √(Real.log ↑n)) ∧
+                  (∀ (ε : ℝ),
+                      0 < ε →
+                        ∃ k₀,
+                          ∀ (k : ℕ),
+                            k₀ ≤ k → ∀ (P : Finset ℂ), D P ≤ k → ↑P.card ≤ (1 / cTri + ε) * ↑k * √(Real.log ↑k)) ∧
+                    ∀ (ε : ℝ),
+                      0 < ε → ∃ k₀, ∀ (k : ℕ), k₀ ≤ k → ∃ Q, D Q = k ∧ (1 / cTri - ε) * ↑k * √(Real.log ↑k) ≤ ↑Q.card) ∧
+          ∀ c < cSq,
+            ∀ (ε : ℝ),
+              0 < ε →
+                ε ≤ 1 / 2 →
+                  ∃ n₀ C,
+                    ∀ (P : Finset ℂ),
+                      n₀ ≤ P.card →
+                        FewDistances c P →
+                          ∃ a b,
+                            a ≠ 0 ∧
+                              (∀ z ∈ P, a * z + b ∈ Qω) ∧
+                                ∃ S ⊆ P,
+                                  (1 - ε) * ↑P.card ≤ ↑S.card ∧
+                                    ∃ R,
+                                      (∀ z ∈ S, a * z + b ∈ PartII.latticeDisc triLattice R) ∧
+                                        ↑(PartII.latticeDisc triLattice R).ncard ≤ C * ↑P.card
+audit_corollaryE_full_every_ratio : Asm5.Remaining5 →
+  PriceB (9 / 10) →
+    (∀ (C : ℝ), PlanarDistinctDistances.Prop45 C) →
+      PartI.BernaysTheorem →
+        (∀ (ϑ : ℝ), cTri / cSq < ϑ → PartI.CorollaryEMain ϑ) ∧
+          (∃ k₀,
+              ∀ (k : ℕ),
+                k₀ ≤ k →
+                  ∀ (P : Finset ℂ),
+                    D P = k → (∀ (Q : Finset ℂ), D Q = k → Q.card ≤ P.card) → SimilarToSubsetOfTriLattice P) ∧
+            (∃ k₀,
+                ∀ (k : ℕ),
+                  k₀ ≤ k →
+                    ∀ (P : Finset ℂ),
+                      D P ≤ k → (∀ (Q : Finset ℂ), D Q ≤ k → Q.card ≤ P.card) → SimilarToSubsetOfTriLattice P) ∧
+              (∃ k₀,
+                  ∀ (k : ℕ),
+                    k₀ ≤ k →
+                      (∃ P, ↑P ⊆ triLattice ∧ D P = k ∧ ∀ (Q : Finset ℂ), D Q = k → Q.card ≤ P.card) ∧
+                        ∃ P, ↑P ⊆ triLattice ∧ D P ≤ k ∧ ∀ (Q : Finset ℂ), D Q ≤ k → Q.card ≤ P.card) ∧
+                ∀ ϑ < cTri / cSq, ¬PartI.CorollaryEMain ϑ
+audit_spectrum_every_ratio : Asm5.Remaining5 →
+  PriceB (9 / 10) →
+    (∀ (C : ℝ), PlanarDistinctDistances.Prop45 C) →
+      ∀ {c : ℝ},
+        0 < c →
+          ∃ 𝒦,
+            𝒦.Finite ∧
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ε ≤ 1 / 2 →
+                    ∃ n₀ M,
+                      ∀ (P : Finset ℂ),
+                        n₀ ≤ P.card →
+                          FewDistances c P →
+                            ∃ K ∈ 𝒦,
+                              PartIII.kappaMin K ≤ c ∧
+                                ∃ a b,
+                                  a ≠ 0 ∧
+                                    (∀ z ∈ P, a * z + b ∈ K.K) ∧
+                                      ∃ S ⊆ P,
+                                        (1 - ε) * ↑P.card ≤ ↑S.card ∧
+                                          ∀ z ∈ S, a * z + b ∈ intBox K.K (M * ↑P.card ^ (1 / ↑K.degree))
 'ArithmeticRigidity.goel_structure_theorem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 goel_inputs_a has sorry of type
   GoelInputA

@@ -49,6 +49,10 @@ versions from the same four files, and every definition that the two statements 
 versions and compared ([`explicit/`](explicit)). Nobody has read these proofs as mathematics; the kernels check
 them.
 
+Since 2 January 2027 this step is gone for our project: [`../every-ratio-4.37.1/`](../every-ratio-4.37.1) holds
+this library ported to Lean 4.37.1, and our project proves `priceB` and `prop45` from it for its own definitions
+and Goel's (the library `PriceLibrary`, in [`../../lean/PriceLibrary/`](../../lean/PriceLibrary)).
+
 ## The extension
 
 In Price's library, the statements of Assertions A, B and C assume that the ratio of the set is at most $1$ (some
@@ -156,7 +160,8 @@ excludes sets of fewer than two points. `prop45` applies `of_fixed` to `box_impr
 ## What is not covered
 
 * The step between the two versions of Lean, described above, is the only step of the proofs of `priceB` and
-  `prop45` that Lean does not check.
+  `prop45` in this folder that Lean does not check; the port in
+  [`../every-ratio-4.37.1/`](../every-ratio-4.37.1) does without it.
 * This folder does not check the classical statements from which our project deduces Theorems C and D and
   Corollary E; see above for the sieve lemma among them.
 
