@@ -19,7 +19,7 @@ not be posted before Alon has read it and it has been sent to Price and to Goel,
   constant below c. It was open problem 5 of version 3.
 - Section 8 is new. It says what the formal proofs establish, what they assume and who wrote them (Table 1), and it
   corrects three statements that Section 8 of version 3 made about the formal proofs.
-- Appendix A is new. It lists the 30 classical theorems that the formal proofs assume, with their sources. The
+- Appendix A is new. It lists the 28 classical theorems that the formal proofs assume, with their sources. The
   sieve lemma, which the formal proofs of version 3 assumed in a false form, is proved in Lean and no longer
   assumed (see the last paragraph of Section 8).
 - Section 9 is the provenance section of version 3 (its Section 8), updated.
@@ -29,8 +29,10 @@ not be posted before Alon has read it and it has been sent to Price and to Goel,
 1. The repair of the sieve lemma was merged on 2 January 2027 (PR 236), and the text, Appendix A and its sources now
    follow [`../lean/LITERATURE-CHECK.md`](../lean/LITERATURE-CHECK.md). The checks that depend on the list of
    classical statements were rerun on the repaired list the same day (PR 238): `../lean/PriceLibraryAudit.log` is
-   unchanged, and the kernel check in [`../lean/PriceLibrary/kernels/`](../lean/PriceLibrary/kernels) now covers
-   140,694 declarations, the number that Section 8 gives. Nothing is left to do here.
+   unchanged. Later that day two statements that follow from the others were dropped from the list (PR 251: Prachar's
+   theorem for the Eisenstein integers, from Delange's theorem, and the separation of points by characters, from their
+   density), so it has 28 statements, and the kernel check in [`../lean/PriceLibrary/kernels/`](../lean/PriceLibrary/kernels)
+   now covers 142,884 declarations, the number that Section 8 gives. Nothing is left to do here.
 2. Paper 2 ([`../../lattice-circles/`](../../lattice-circles)) quoted the sieve lemma in the same false form. Its
    corrected version 3 was published on 2 January 2027 as
    [Hexagon 2612.05389v3](https://hexagonmath.org/2612.05389v3), and the bibliography item `circles` in
