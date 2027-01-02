@@ -28,9 +28,9 @@ not be posted before Alon has read it and it has been sent to Price and to Goel,
 
 1. The repair of the sieve lemma was merged on 2 January 2027 (PR 236), and the text, Appendix A and its sources now
    follow [`../lean/LITERATURE-CHECK.md`](../lean/LITERATURE-CHECK.md). The checks that depend on the list of
-   classical statements must still be rerun on the repaired list: `../lean/PriceLibraryAudit.log` and the kernel
-   check in [`../lean/PriceLibrary/kernels/`](../lean/PriceLibrary/kernels). If the number of declarations
-   (140,516) changes, the paragraph "One version of Lean" of Section 8 (`paper/s8-lean.tex`) is updated.
+   classical statements were rerun on the repaired list the same day (PR 238): `../lean/PriceLibraryAudit.log` is
+   unchanged, and the kernel check in [`../lean/PriceLibrary/kernels/`](../lean/PriceLibrary/kernels) now covers
+   140,694 declarations, the number that Section 8 gives. Nothing is left to do here.
 2. Paper 2 ([`../../lattice-circles/`](../../lattice-circles)) quoted the sieve lemma in the same false form. Its
    corrected version 3 is written; once it is posted, the bibliography item `circles` in `paper/extra-bib.tex`
    points to it.
