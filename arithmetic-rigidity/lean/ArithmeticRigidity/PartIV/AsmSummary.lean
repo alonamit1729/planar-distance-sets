@@ -17,14 +17,16 @@ Nothing else is assumed: `#print axioms` of every theorem of this file gives
 ## A. Hypotheses of `inputs_of_remaining` (Theorems A and B: `DenseSubsetBound κ`,
 ##    `DenseSubsetBoundGeneral κ`, `Gap κ` for `κ = PartIII.kappaMin`)
 
-### A1. (L) Part II, both rings: `CommonLiterature` (`Summary.lean`), 4 statements
+### A1. (L) Part II, both rings: `CommonLiterature` (`Summary.lean`), 3 statements
 
 | field | statement | paper | defined in |
 |---|---|---|---|
 | `halberstamRichert` | `PartII.HRProof.HalberstamRichertInequality` | proof of `ds:lem:HR` (Hall–Tenenbaum, Thm 01) | `PartII/ReductionProofs.lean` |
-| `fundamentalLemma` | `PartII.LemmaRProof.FundamentalLemma` | `ds:sec:proofR` (Iwaniec–Kowalski, Lemma 6.3) | `PartII/LemmaRProof.lean` |
 | `mertensProduct` | `PartII.LemmaRProof.MertensProduct` | `ds:sec:proofR` (Mertens' third theorem with remainder) | `PartII/LemmaRProof.lean` |
 | `bessel` | `PartII.LemmaRProof.BesselDecay` | `ds:sec:proofR` (`|J₁(x)| ≤ x^{-1/2}`) | `PartII/LemmaRProof.lean` |
+
+(Until 2 January 2027 there was a fourth field, the fundamental lemma of the sieve. It is now proved
+in `PartII/SieveFundamentalLemma.lean`, in a corrected form, because the printed one is false.)
 
 ### A2. (L) Part II, `ℤ[i]`: `GaussLiterature` (`Summary.lean`), 6 statements
 

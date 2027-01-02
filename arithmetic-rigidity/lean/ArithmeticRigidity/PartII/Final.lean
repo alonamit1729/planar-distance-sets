@@ -42,7 +42,8 @@ proof of Lemma R; `FibreFourier`, Steps 1, 2, 5, 6 of the proof of Proposition F
 Classical: Landau, Prachar, Mertens (ray classes, lower bound; primes `≡ 1 mod 4`, upper bound;
 product formula), the Halberstam–Richert inequality, the fundamental lemma of the sieve, the
 decay of the Bessel-type integral `J`, Hecke's equidistribution theorem for `ℚ(i)` and the
-prime ideal theorem for `ℚ(i)`. -/
+prime ideal theorem for `ℚ(i)`. The fundamental lemma (`hFL`) is proved since 2 January 2027
+(`LemmaRProof.fundamentalLemma_proof`). -/
 theorem mainTheoremGauss_classical
     (hL : Classical.LandauTheorem) (hP : Classical.PracharTheorem)
     (hH : Classical.HeckeMertensRayClasses)
@@ -61,7 +62,9 @@ Every step of the paper's proof is machine-checked; the hypotheses are ten state
 literature: Landau, Prachar, Mertens for ray classes of `ℚ(i)` (lower bound), Mertens for
 primes `≡ 1 mod 4` (upper bound), Mertens' product formula, the Halberstam–Richert
 inequality, the fundamental lemma of the sieve, the decay of the Bessel-type integral `J`,
-Hecke's equidistribution theorem for `ℚ(i)`, and the prime ideal theorem for `ℚ(i)`. -/
+Hecke's equidistribution theorem for `ℚ(i)`, and the prime ideal theorem for `ℚ(i)`. One of the
+ten, the fundamental lemma (`hFL`), is proved since 2 January 2027
+(`LemmaRProof.fundamentalLemma_proof`), and `Summary.lean` states the theorem without it. -/
 theorem mainTheoremGauss_of_literature
     (hL : Classical.LandauTheorem) (hP : Classical.PracharTheorem)
     (hH : Classical.HeckeMertensRayClasses)

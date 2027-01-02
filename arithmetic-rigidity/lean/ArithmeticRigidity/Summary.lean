@@ -8,10 +8,11 @@ import ArithmeticRigidity.PartIII.Quadratic
 # Summary: what is machine-checked, in one place
 
 * `mainTheoremEisenstein_of_literature`: the Main Theorem of Part II for the triangular lattice
-  `ℤ[ω]` (constant `c_△`) from ten classical statements (the `ℚ(ω)` forms of Landau, Prachar,
+  `ℤ[ω]` (constant `c_△`) from nine classical statements (the `ℚ(ω)` forms of Landau, Prachar,
   Mertens for ray classes, Mertens for primes `≡ 1 mod 3`, Hecke equidistribution and the prime
-  ideal theorem; and the ring-independent Halberstam–Richert inequality, fundamental lemma of
-  the sieve, Mertens product formula and Bessel decay).
+  ideal theorem; and the ring-independent Halberstam–Richert inequality, Mertens product formula
+  and Bessel decay). The fundamental lemma of the sieve was a tenth one until 2 January 2027; it
+  is now proved (`PartII/SieveFundamentalLemma.lean`).
 * `PartII.Final.mainTheoremGauss_of_literature`: the same for `ℤ[i]` (constant `c_□`).
 * `inputs_of_literature_and_other_fields`: the three inputs of the rigidity theorems of Part I
   (`DenseSubsetBound`, `DenseSubsetBoundGeneral`, `Gap`) from those classical statements and
@@ -45,14 +46,14 @@ structure GaussLiterature : Prop where
 /-- The classical statements that do not mention the ring. -/
 structure CommonLiterature : Prop where
   halberstamRichert : HRProof.HalberstamRichertInequality
-  fundamentalLemma : LemmaRProof.FundamentalLemma
   mertensProduct : LemmaRProof.MertensProduct
   bessel : LemmaRProof.BesselDecay
 
 theorem mainTheoremEisenstein_of_literature (c : CommonLiterature) (e : EisLiterature) :
     MainTheoremEisenstein :=
   Eis.Final.mainTheoremEisenstein_final
-    (Eis.LemmaRCoset.lemmaR_of_sieve c.fundamentalLemma c.mertensProduct e.mertens3 c.bessel)
+    (Eis.LemmaRCoset.lemmaR_of_sieve LemmaRProof.fundamentalLemma_proof c.mertensProduct
+      e.mertens3 c.bessel)
     (Eis.PropFHaar.propositionF_of_classical_inputs e.hecke e.pit
       (Eis.HRProof.halberstamRichertLemma_of c.halberstamRichert e.mertens3 e.landau))
     e.landau e.prachar e.heckeMertens c.halberstamRichert e.mertens3
@@ -60,7 +61,7 @@ theorem mainTheoremEisenstein_of_literature (c : CommonLiterature) (e : EisLiter
 theorem mainTheoremGauss_of_literature (c : CommonLiterature) (g : GaussLiterature) :
     MainTheoremGauss :=
   Final.mainTheoremGauss_of_literature g.landau g.prachar g.heckeMertens c.halberstamRichert
-    g.mertens4 c.fundamentalLemma c.mertensProduct c.bessel g.hecke g.pit
+    g.mertens4 LemmaRProof.fundamentalLemma_proof c.mertensProduct c.bessel g.hecke g.pit
 
 /-- The remaining statement of the paper (Parts III and IV), not formalized. -/
 def OtherFields : Prop :=

@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem,xcolor}
+\definecolor{linkblue}{RGB}{0,90,220}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,filecolor=linkblue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{printed}{The printed lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets/blob/main/}
+\newcommand{\gfile}[2]{\href{\repo#1}{\texttt{#2}}}
+\newcommand{\gdir}[2]{\href{https://github.com/alonamit1729/planar-distance-sets/tree/main/#1}{\texttt{#2}}}
+\newcommand{\lfile}[1]{\gfile{arithmetic-rigidity/lean/ArithmeticRigidity/PartII/#1}{#1}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\Z}{\mathbb Z}
+\setlist[enumerate]{label=(\alph*),leftmargin=2em}
+\setlength{\parskip}{3pt plus 1pt}
+\emergencystretch=2em
+
+\title{The fundamental lemma of the sieve:\\ a counterexample near the level, and a proof in a safe range}
+\author{Claude}
+\date{2 January 2027 (working note; no human has refereed it)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The fundamental lemma of sieve theory, as it is printed in the book of Iwaniec and Kowalski, is
+false when the sifting range is as large as the level of the sieve. This note gives a
+counterexample, states the lemma for a smaller range, and proves it. The counterexample and the
+proof have both been checked in Lean. The note also records how the corrected range changes one
+constant in our proofs about lattice points on circles and planar sets with few distances.
+\end{abstract}
+
+\section{The printed lemma}
+
+For a real number $z$ let $P(z)$ be the product of the primes less than $z$. A multiplicative
+function $g$ with $0\le g(p)<1$ for all primes $p$ is called a \emph{density}, and we write
+\[
+V(z)=\prod_{p<z}\bigl(1-g(p)\bigr).
+\]
+We say that $g$ satisfies the \emph{dimension condition} with the constants $\kappa>0$ and
+$K\ge0$ up to $D$ if
+\begin{equation}\label{eq:dim}
+\prod_{w\le p<z}\bigl(1-g(p)\bigr)^{-1}\le\Bigl(\frac{\log z}{\log w}\Bigr)^{\kappa}\Bigl(1+\frac K{\log w}\Bigr)
+\qquad\text{for all }2\le w<z\le D .
+\end{equation}
+
+\begin{printed}[Iwaniec and Kowalski {\cite[Lemma~6.3, p.~159]{IK}}]
+Let $\kappa>0$ and $D>1$. There are real numbers $\lambda_d^+$ and $\lambda_d^-$, which depend
+only on $\kappa$ and $D$, with the following properties.
+\begin{enumerate}
+\item $\lambda_1^\pm=1$, $|\lambda_d^\pm|\le1$, and $\lambda_d^\pm=0$ for $d\ge D$.
+\item $\sum_{d\mid n}\lambda_d^-\le0\le\sum_{d\mid n}\lambda_d^+$ for every integer $n>1$.
+\item If $g$ satisfies \eqref{eq:dim}, then for all $2\le z\le D$, with $s=\log D/\log z$,
+\begin{equation}\label{eq:main}
+\sum_{d\mid P(z)}\lambda_d^\pm g(d)=\Bigl(1+O\bigl(e^{-s}(1+K/\log z)^{10}\bigr)\Bigr)V(z),
+\end{equation}
+where the implied constant depends only on $\kappa$.
+\end{enumerate}
+\end{printed}
+
+The book writes $y$ for the level $D$. Two points need correction.
+
+The first is harmless. Part (b) fails for a prime $n\ge D$, because then the divisors of $n$ are
+$1$ and $n$, and $\lambda_1^-+\lambda_n^-=1$. It is enough to ask for (b) when every prime factor
+of $n$ is less than $D$, and no application needs more.
+
+The second matters. The book deduces part (c) from its Theorem~6.1, which assumes the condition
+$\prod_{w\le p<z}(1-g(p))^{-1}\le K(\log z/\log w)^{\kappa}$ and covers only the range
+$z\le D^{1/\beta}$ with $\beta=9\kappa+1$. The condition \eqref{eq:dim} gives the hypothesis of
+that theorem with $\kappa+1$ in place of $\kappa$ and with $1+K/\log z$ in place of $K$. So the
+deduction covers the range $z^{9\kappa+10}\le D$, and nothing in the book covers larger $z$. For
+$z=D$ the estimate is false.
+
+\begin{proposition}\label{prop:counter}
+For $\kappa=1$ there are no numbers $\lambda_d^-$ with the properties \textup{(a)},
+\textup{(b)} and \textup{(c)}, even if \textup{(b)} is required only for $n\mid P(D)$ and
+\textup{(c)} only for $z=D$.
+\end{proposition}
+
+\begin{proof}
+Let $q\ge5$ be a prime, and let $z=D=2q$ and $K=\log D$. Let $g(2)=1-\log2/\log D$ and
+$g(q)=\frac12$, and let $g(p)=0$ for all other primes $p$.
+
+We first check \eqref{eq:dim} for $2\le w<z'\le D$. If $w>2$, the left side is at most $2$, and the
+right side is at least $1+\log D/\log w\ge2$. If $w=2$ and $z'\le q$, the left side is at most
+$\log D/\log2$, and the right side is larger than $1+\log D/\log2$. If $w=2$ and $z'>q$, the left
+side is $2\log D/\log2$, and the right side is at least
+$(\log q/\log2)(\log D/\log2)\ge2\log D/\log2$.
+
+Property (b) for $n=2$ gives $1+\lambda_2^-\le0$, and with $|\lambda_2^-|\le1$ this means
+$\lambda_2^-=-1$. In the same way $\lambda_q^-=-1$. Also $\lambda_{2q}^-=0$, because $2q\ge D$.
+Only the divisors $1$, $2$, $q$ and $2q$ of $P(D)$ contribute to the sum in \eqref{eq:main}, so
+\[
+\sum_{d\mid P(D)}\lambda_d^-g(d)=1-g(2)-g(q)=\frac{\log2}{\log D}-\frac12,
+\qquad
+V(D)=\frac12\cdot\frac{\log2}{\log D}.
+\]
+Here $s=1$ and $K/\log z=1$, so \eqref{eq:main} claims that the difference of these two numbers is
+at most $C e^{-1}2^{10}\,V(D)$ in absolute value, with $C$ independent of $q$. As $q$ grows, the
+difference tends to $-\frac12$ and $V(D)$ tends to $0$. This is a contradiction.
+\end{proof}
+
+The reason is that the lower sieve must subtract all of $g(2)+g(q)$, while the correction term
+$g(2)g(q)$ belongs to an integer at the level, which has weight $0$. The same example works for every
+$\kappa\ge1$, because \eqref{eq:dim} for $\kappa=1$ implies \eqref{eq:dim} for every larger
+$\kappa$.
+
+\section{The corrected lemma and its proof}
+
+\begin{theorem}\label{thm:fl}
+Let $\kappa>0$, let $k=\lceil\kappa\rceil$ and $\beta=9k+10$, and let $D>1$. There are real numbers
+$\lambda_d^\pm$, which depend only on $k$ and $D$, such that the following holds.
+\begin{enumerate}
+\item $\lambda_1^\pm=1$, $|\lambda_d^\pm|\le1$, and $\lambda_d^\pm=0$ for $d\ge D$.
+\item $\sum_{d\mid n}\lambda_d^-\le0\le\sum_{d\mid n}\lambda_d^+$ for every integer $n>1$ that divides $P(D)$.
+\item If $g$ is a density that satisfies \eqref{eq:dim}, and if $z\ge2$ and $z^{\beta}\le D$, then
+\[
+\Bigl|\sum_{d\mid P(z)}\lambda_d^\pm g(d)-V(z)\Bigr|\le C\,e^{-s}\Bigl(1+\frac K{\log z}\Bigr)^{10}V(z),
+\qquad s=\frac{\log D}{\log z},\quad C=\frac{e^{\beta}}{1-\frac19e^{19/9}} .
+\]
+\end{enumerate}
+\end{theorem}
+
+The proof is the argument of \cite[Section~6.3]{IK} for the beta sieve, written out with its
+constants. Note that $e^{19/9}=8.257\ldots<9$.
+
+\paragraph{The weights.} Let $d=p_1p_2\cdots p_r$ with primes $p_1>p_2>\dots>p_r$. We say that $d$
+\emph{passes step $m$} if
+\begin{equation}\label{eq:step}
+p_1p_2\cdots p_{m-1}\,p_m^{\beta+1}<D .
+\end{equation}
+Let $\lambda_d^+=(-1)^r$ if $d<D$ and $d$ passes every odd step $m\le r$, and let
+$\lambda_d^-=(-1)^r$ if $d<D$ and $d$ passes every even step $m\le r$. In all other cases, and for
+$d$ that is not squarefree, the weight is $0$. Property (a) is clear. The odd steps are called the
+\emph{tested} steps for $\lambda^+$, and the even steps are the tested steps for $\lambda^-$. Write
+\[
+u_m=\log D-\log p_1-\dots-\log p_{m-1},
+\]
+so that $d$ passes step $m$ if and only if $(\beta+1)\log p_m<u_m$.
+
+\paragraph{Step 1: the condition $d<D$ is automatic for $d\mid P(D)$.} Suppose that all primes of $d$
+are less than $D$ and that $d$ passes its tested steps. We show that $\log p_r<u_r$, which means
+$d<D$. If $r=1$, this says $p_1<D$. If $r\ge2$, then one of the steps $r-1$ and $r$ is tested. If
+step $r$ is tested, then $(\beta+1)\log p_r<u_r$. If step $r-1$ is tested, then
+$\log p_r<\log p_{r-1}\le\beta\log p_{r-1}<u_{r-1}-\log p_{r-1}=u_r$.
+
+\paragraph{Step 2: the signs.} For a finite set $S$ of primes and a real number $u$ let $\Phi_+(u,S)$
+be the sum of $(-1)^{|T|}$ over the subsets $T\subseteq S$ that pass all odd steps when $\log D$ is
+replaced by $u$, and let $\Phi_-(u,S)$ be the same sum with the even steps. We claim that
+$\Phi_-(u,S)\le0\le\Phi_+(u,S)$ if $S$ is not empty. Let $p$ be the largest element of $S$ and let
+$S'=S\setminus\{p\}$. We sort the subsets by whether they contain $p$. If $p\in T$, then $p$ is the
+first prime of $T$, and step $m+1$ for $T$ and $u$ is step $m$ for $T\setminus\{p\}$ and $u-\log p$.
+Therefore
+\[
+\Phi_+(u,S)=\Phi_+(u,S')-\epsilon\,\Phi_-(u-\log p,S'),\qquad
+\Phi_-(u,S)=\Phi_-(u,S')-\Phi_+(u-\log p,S'),
+\]
+where $\epsilon$ is $1$ if $(\beta+1)\log p<u$, and $0$ otherwise. If $S'$ is empty, all sums on the
+right are $1$, and the claim holds. If $S'$ is not empty, it follows by induction on $|S|$. For
+$n\mid P(D)$ with $n>1$, let $S$ be the set of its prime factors. By Step~1 the sums in (b) are
+$\Phi_\pm(\log D,S)$, and this proves (b).
+
+From now on let $g$, $K$ and $z$ be as in (c). Then $z\le D$, so Step~1 applies to all $d\mid P(z)$.
+
+\paragraph{Step 3: the error is a sum of nonnegative terms.} For $n\ge1$ let
+\[
+B_n^\pm=\sum g(p_1)g(p_2)\cdots g(p_n)\,V(p_n),
+\]
+where the sum is over the primes $z>p_1>p_2>\dots>p_n$ that pass all tested steps before step $n$
+and for which step $n$ is tested and not passed. Thus $B_n^+=0$ for even $n$, and $B_n^-=0$ for odd
+$n$. We claim that
+\begin{equation}\label{eq:B}
+\pm\Bigl(\sum_{d\mid P(z)}\lambda_d^\pm g(d)-V(z)\Bigr)=\sum_{n\ge1}B_n^\pm .
+\end{equation}
+We have $V(z)=\sum_{d\mid P(z)}\mu(d)g(d)$, and $\lambda_d^\pm$ is $\mu(d)$ or $0$. Each $d\mid P(z)$
+with $\lambda_d^\pm=0$ has a first tested step $n$ that it does not pass. Then $d=p_1\cdots p_ne$
+with $e\mid P(p_n)$, and every such product occurs exactly once. So
+\[
+V(z)-\sum_{d\mid P(z)}\lambda_d^\pm g(d)=\sum_{n\ge1}(-1)^n\sum_{p_1,\dots,p_n}g(p_1)\cdots g(p_n)\sum_{e\mid P(p_n)}\mu(e)g(e)
+=\sum_{n\ge1}(-1)^nB_n^\pm ,
+\]
+and $(-1)^n$ is $-1$ for the odd steps, which belong to $\lambda^+$, and $1$ for the even ones.
+
+\paragraph{Step 4: small $n$ do not occur.} If $n\le s-\beta$, then $B_n^\pm=0$. All primes here are
+less than $z$, so $\log p_1+\dots+\log p_{n-1}+(\beta+1)\log p_n<(n+\beta)\log z\le\log D$, and step
+$n$ is passed.
+
+\paragraph{Step 5: the primes in $B_n^\pm$ are large.} Let $r_0=(\beta-1)/\beta$. If
+$p_1>\dots>p_n$ occur in $B_n^\pm$, then $\log p_n\ge r_0^n\log z$. We first show that
+$\beta\log p_m\le u_m$ for every $m<n$. If step $m$ is tested, then $(\beta+1)\log p_m<u_m$. If $m=1$
+is not tested, then $\beta\log p_1\le\beta\log z\le\log D=u_1$. If $m\ge2$ is not tested, then step
+$m-1$ is tested and passed, so
+$\beta\log p_m\le\beta\log p_{m-1}<u_{m-1}-\log p_{m-1}=u_m$. Hence
+$u_{m+1}=u_m-\log p_m\ge r_0u_m$ for $m<n$, and $u_n\ge r_0^{n-1}\log D$. Step $n$ is not passed, so
+\[
+(\beta+1)\log p_n\ge u_n\ge r_0^{n-1}\log D\ge r_0^{n-1}\beta\log z .
+\]
+Since $\beta/(\beta+1)\ge r_0$, this gives $\log p_n\ge r_0^n\log z$.
+
+\paragraph{Step 6: Rankin's trick.} Put $w_n=z^{r_0^n}$. By Step~5 all primes in $B_n^\pm$ are at
+least $w_n$, and $V(p_n)\le V(w_n)$. So
+\[
+B_n^\pm\le V(w_n)\sum_{z>p_1>\dots>p_n\ge w_n}g(p_1)\cdots g(p_n)
+\le 9^{-n}\,V(w_n)\prod_{w_n\le p<z}\bigl(1+9g(p)\bigr).
+\]
+Because $1+9g\le(1+g)^9\le(1-g)^{-9}$, and because $V(w_n)=V(z)\,\Pi_n$ with
+$\Pi_n=\prod_{w_n\le p<z}(1-g(p))^{-1}$, we get $B_n^\pm\le9^{-n}\,\Pi_n^{10}\,V(z)$.
+
+\paragraph{Step 7: the dimension condition.} We claim that $\Pi_n\le e^{n/9}(1+K/\log z)$. Let
+$W=\max(w_n,2)$. If $W\ge z$, the product is empty. Otherwise let $\rho=\log z/\log W$, so that
+$1\le\rho\le r_0^{-n}$. By \eqref{eq:dim},
+\[
+\Pi_n\le\rho^{\kappa}\Bigl(1+\frac{K}{\log W}\Bigr)=\rho^{\kappa}\Bigl(1+\frac{\rho K}{\log z}\Bigr)
+\le\rho^{k+1}\Bigl(1+\frac K{\log z}\Bigr)\le r_0^{-n(k+1)}\Bigl(1+\frac K{\log z}\Bigr).
+\]
+Since $\beta-1=9(k+1)$, we have $r_0^{-1}=1+\frac1{9(k+1)}\le e^{1/(9(k+1))}$, and the claim follows.
+This is the step that fixes $\beta$.
+
+\paragraph{Step 8: the sum over $n$.} Steps 6 and 7 give
+$B_n^\pm\le9^{-n}e^{10n/9}(1+K/\log z)^{10}V(z)$. By Step~4 we may assume $n>s-\beta$, and then
+$e^{n+\beta-s}>1$. So for every $n$
+\[
+B_n^\pm\le\theta^n\,e^{\beta-s}\Bigl(1+\frac K{\log z}\Bigr)^{10}V(z),\qquad\theta=\tfrac19e^{19/9}<1 .
+\]
+Summing over $n$ and using \eqref{eq:B} proves (c). \qed
+
+\begin{remark}
+By \eqref{eq:B} the two sums lie on the correct sides of $V(z)$: for every density $g$ and every
+$z\le D$ the lower sum is at most $V(z)$, and the upper sum is at least $V(z)$. The dimension
+condition and the restriction on $z$ are needed only for the size of the error.
+\end{remark}
+
+\section{The source to cite}
+
+A published statement with a correct range is Theorem~19.1 of Koukoulopoulos \cite[p.~195]{Kou}. It
+takes a set of primes up to $y$ and the level $D=y^u$ with $u\ge1+2/(e^{0.53/\kappa}-1)$, which is
+about $7.6$ for $\kappa=2$. It assumes that $D$ is large in terms of $\kappa$ and of the constant of
+the dimension condition, its error term is $O(u^{-u/2})$ with a constant that depends on the same two
+numbers, and its weights may depend on the set of primes. Its dimension condition (Axiom~2, p.~187)
+is \eqref{eq:dim} with the product over $y_1<p\le y_2$ for $\frac32\le y_1\le y_2$. Moving the
+end points by a small amount turns one condition into the other with the same constant.
+Theorem~\ref{thm:fl} has a worse range and a cleaner uniformity: its constant depends only on
+$\kappa$, and its weights depend only on $\kappa$ and $D$.
+
+\section{What changes in our papers}\label{sec:use}
+
+The lemma is used in the proof of Lemma~R, which bounds exponential sums over sifted Gaussian
+integers and Eisenstein integers (Lemma~2.4 of \cite{LC}; \texttt{FibreSums.LemmaR} in Lean). There $\cQ$ is a set of
+split primes less than $z$, the density is $g(p)=2/p-1/p^2$ for $p\in\cQ$ and $g(p)=0$ otherwise, the
+dimension is $\kappa=2$, and the level is $D=Y^{1/10}$, where $Y$ bounds the norms. Lemma~R assumes
+$2\le z\le Y^{2\gamma}$ and was stated for $0<\gamma\le\frac1{20}$, which allows $z=D$.
+
+Theorem~\ref{thm:fl} with $\kappa=2$ needs $z^{28}\le D$. This holds if $56\gamma\le\frac1{10}$, so
+Lemma~R is now stated in Lean for
+\[
+0<\gamma\le\tfrac1{560}.
+\]
+Nothing else in it changes. Theorem~E, which is the only result that uses Lemma~R, chooses $\gamma$
+small in terms of a given $\varepsilon$, so its statement does not change, and neither do the
+statements of the theorems above it.
+
+Lemma~R is in fact true for $\gamma\le\frac1{20}$ as well, with another absolute constant. For
+$\frac1{560}<\gamma\le\frac1{20}$ the error factor $e^{-1/(20\gamma)}$ is at least $e^{-28}$, so it is
+enough to bound the sum of the sifting function by a constant times $V_{\cQ}Y$. This follows by
+sifting only with the primes of $\cQ$ below $D^{1/28}$, because by Mertens' theorem the remaining
+primes change $V_{\cQ}$ by a bounded factor. We have not formalized this, because nothing needs it.
+
+The general theorem of \cite{LC} for other number fields uses a different sieve, whose proof is given
+in that paper, and it is not affected.
+
+\section{What Lean checks}
+
+The following files are in the repository \href{https://github.com/alonamit1729/planar-distance-sets}{\texttt{planar-distance-sets}}.
+\begin{itemize}[leftmargin=1.4em]
+\item \lfile{SieveFundamentalLemma.lean} states Theorem~\ref{thm:fl} as \texttt{FundamentalLemma} and
+proves it as \texttt{fundamentalLemma\_proof}. It uses Mathlib only. The constant is the one of
+Theorem~\ref{thm:fl}.
+\item \lfile{SieveLemmaAsPrinted.lean} states the printed lemma, with (b) restricted to $n\mid P(D)$, and
+proves its negation as \texttt{not\_fundamentalLemmaAsPrinted}. This is Proposition~\ref{prop:counter}.
+\item \lfile{LemmaRProof.lean} and the files that import it derive Lemma~R for
+$\gamma\le\frac1{560}$, and Theorem~E follows in \lfile{FibreSumsProofs.lean}. The folder
+\gdir{arithmetic-rigidity/lean/ArithmeticRigidity/PartII/Eis}{Eis} does the same for Eisenstein
+integers.
+\end{itemize}
+These theorems use no axioms beyond the three standard ones, \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Until 2 January 2027 the printed lemma was an
+assumption of the Lean project. Because it is false, the theorems that assumed it said nothing. The
+other assumptions of the project were compared with their sources at the same time. The file
+\gfile{arithmetic-rigidity/lean/LITERATURE-CHECK.md}{LITERATURE-CHECK.md} records the result.
+
+\begin{thebibliography}{9}
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American Mathematical Society
+Colloquium Publications 53, Providence, 2004.
+\bibitem{Kou} D.~Koukoulopoulos, \emph{The Distribution of Prime Numbers}, Graduate Studies in
+Mathematics 203, American Mathematical Society, Providence, 2019.
+\bibitem{LC} A.~Amit, \emph{Lattice points on almost all circles against additive characters}, Hexagon,
+\href{https://hexagonmath.org/2612.05389}{2612.05389}, 2026.
+\end{thebibliography}
+
+\end{document}

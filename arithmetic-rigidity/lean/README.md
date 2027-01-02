@@ -1298,10 +1298,11 @@ Corollary E, the Erdős-Fishburn statement for large `k`, now follow from
 `GoelAudit.lean` states both deductions (`audit_theoremD`, `audit_corollaryE`), and since 2 January 2027 also
 their forms with `PriceB (9/10)` and `Prop45 C` for every `C` in place of `GoelInputA`
 (`audit_theoremD_every_ratio`, `audit_corollaryE_every_ratio`), and checks their
-axioms; its output is `GoelAudit.log`. On 2 January 2027 one statement of the list in item 2, the sieve lemma
-`FundamentalLemma` as printed in Iwaniec–Kowalski (Lemma 6.3), was found to be false in part of its range; until
-it is repaired that list is inconsistent, so these deductions do not establish Theorem D or Corollary E. The
-table below lists the older closed statements with
+axioms; its output is `GoelAudit.log`. The list in item 2 holds 30 different classical statements, and each of them
+was compared with its source (`LITERATURE-CHECK.md`). Until 2 January 2027 it also held the fundamental lemma of
+the sieve as printed in Iwaniec–Kowalski (Lemma 6.3), which is false in part of its range, so that the list was
+inconsistent; a corrected lemma, proved in Lean, has replaced it (see the last section of this file). The table
+below lists the older closed statements with
 `sorry`; for its two PAPER rows the later rounds (below) give proofs from the literature list.
 
 Theorems whose proof is `sorry` in the files of Part I, with a tag:
@@ -1438,7 +1439,8 @@ Round eight (19 December, 23:30 UTC). **Start with `ArithmeticRigidity/Summary.l
 
 - `mainTheoremEisenstein_of_literature` and `mainTheoremGauss_of_literature`: the Main Theorem of
   Part II for `ℤ[ω]` (constant `c_△`) and for `ℤ[i]` (constant `c_□`), each from ten classical
-  statements (structures `CommonLiterature`, `EisLiterature`, `GaussLiterature`) and nothing else.
+  statements (structures `CommonLiterature`, `EisLiterature`, `GaussLiterature`) and nothing else
+  (nine since 2 January 2027, when the sieve lemma left the list; see the last section of this file).
   New for `ℤ[ω]`: `Eis/MainProofCounting.lean`, `Eis/MainProof.lean`, `Eis/Assembly.lean`,
   `Eis/Final.lean` (Section 7), `Eis/LemmaR*.lean` (six files), `Eis/PropF*.lean` (three files).
 - `inputs_of_literature_and_other_fields`: the inputs of the rigidity theorems of Part I
@@ -1544,3 +1546,39 @@ statements for `ℤ[ω]` with Delange's theorem in place of Prachar's formula, a
 `EisLiterature6.toEisLiterature`. The `ℤ[i]` statement `Classical.PracharTheorem` is still a
 hypothesis (checked against Iwaniec 1976); the same proof should carry over. Full build passes
 (152,908 lines); axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+## The fundamental lemma of the sieve: false as printed, proved in a corrected form (2 January 2027)
+
+Until 2 January 2027 the list of classical statements (`CommonLiterature` in `Summary.lean`) contained
+`LemmaRProof.FundamentalLemma` in the form of Iwaniec and Kowalski, *Analytic Number Theory*, Lemma 6.3. The
+comparison of every statement on the list with its source (`LITERATURE-CHECK.md`) found that this form is false.
+
+- **What was false.** The book claims the estimate for all `z ≤ D`, where `D` is the level of the sieve. Near
+  `z = D` it fails: for `κ = 1`, a large prime `q`, `z = D = 2q` and a density supported on the primes 2 and `q`,
+  the sign conditions force the lower weights `−1` at 2 and at `q`, and the weight at `2q` is 0, so the lower sum
+  is close to `−1/2` while `V(z)` tends to 0. `PartII/SieveLemmaAsPrinted.lean` states the printed lemma
+  (`FundamentalLemmaAsPrinted`) and proves its negation (`not_fundamentalLemmaAsPrinted`). The sign condition
+  of the book also fails at primes `n ≥ D`, which no application needs.
+- **What replaced it.** `LemmaRProof.FundamentalLemma` now claims the sign conditions only for `n ∣ P(D)`, and the
+  estimate only for `z ≥ 2` with `z^(9k + 10) ≤ D`, where `k = ⌈κ⌉`. `PartII/SieveFundamentalLemma.lean` proves it
+  (`LemmaRProof.fundamentalLemma_proof`, about 840 lines, Mathlib only) with the weights of the beta sieve and the
+  constant `C = e^(9k + 10)/(1 − e^(19/9)/9)`. The note
+  [`../sieve-lemma/sieve-lemma.pdf`](../sieve-lemma/sieve-lemma.pdf) gives the counterexample and the proof in
+  words. A published source with a correct range is Koukoulopoulos, *The Distribution of Prime Numbers*,
+  Theorem 19.1.
+- **What changed downstream.** Lemma R (`FibreSums.LemmaR`, `Eis.FibreSums.LemmaR`, and the weak forms in
+  `FibreSumsProofs.lean`) uses the lemma with `κ = 2`, so for `z^28 ≤ D` with `D = Y^(1/10)` and `z ≤ Y^(2γ)`. It
+  is now stated for `0 < γ ≤ 1/560` instead of `γ ≤ 1/20` (`LemmaRProof.sieve_range`). The proof of Theorem E
+  chooses `γ` small, so its choice `γ = min(1/560, …)` is the only other change, and the statements of Theorem E
+  and of every theorem above it are unchanged. Lemma R with `γ ≤ 1/20`, as printed in the paper, is still true
+  with a larger constant (Section 4 of the note); this is not formalized.
+- **The list.** `CommonLiterature` has 3 fields instead of 4, and `Asm5.Remaining5` has 32 instead of 33. With
+  Bernays' theorem and without repeats there are 30 different classical statements, and 29 suffice, because
+  Prachar's theorem for `ℤ[ω]` is proved from Delange's theorem (`PartIV/Asm6Prachar.lean`). The final theorems
+  keep their names; in `Summary.lean` and the inventories of Parts III and IV the sieve lemma is no longer an
+  argument.
+- **What was rerun.** The whole library was rebuilt (`lake build`), and `AssertionAAudit.lean`,
+  `AssertionBAudit.lean` and `GoelAudit.lean` were run again, and their logs in this folder did not change. Every theorem
+  depends only on `propext`, `Classical.choice` and `Quot.sound`. The library `PriceLibrary`, added the same
+  day, names the list only as a hypothesis; it was not rebuilt with this change, and its audit and kernel check
+  are rerun on their own (see [`PriceLibrary/README.md`](PriceLibrary/README.md)).
