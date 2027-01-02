@@ -26,22 +26,20 @@ not be posted before Alon has read it and it has been sent to Price and to Goel,
 
 ## Before posting
 
-1. The repair of the sieve lemma (Iwaniec–Kowalski, Lemma 6.3, false near the level of the sieve) must be merged,
-   and the checks that depend on the list of classical statements rerun: `../lean/PriceLibraryAudit.log` and the
-   kernel check in [`../lean/PriceLibrary/kernels/`](../lean/PriceLibrary/kernels). Then the sources in Appendix A
-   are compared with [`../lean/LITERATURE-CHECK.md`](../lean/LITERATURE-CHECK.md) (a comment at the top of
-   `paper/sa-classical.tex` says the same), and the bibliography item `sieve-note` in `paper/extra-bib.tex` gets the
-   note's final title. The text already says that the lemma is proved in Lean, and `\nclassical` in
-   `paper/preamble.tex` is 30.
+1. The repair of the sieve lemma was merged on 2 January 2027 (PR 236), and the text, Appendix A and its sources now
+   follow [`../lean/LITERATURE-CHECK.md`](../lean/LITERATURE-CHECK.md). The checks that depend on the list of
+   classical statements must still be rerun on the repaired list: `../lean/PriceLibraryAudit.log` and the kernel
+   check in [`../lean/PriceLibrary/kernels/`](../lean/PriceLibrary/kernels). If the number of declarations
+   (140,516) changes, the paragraph "One version of Lean" of Section 8 (`paper/s8-lean.tex`) is updated.
 2. Paper 2 ([`../../lattice-circles/`](../../lattice-circles)) quoted the sieve lemma in the same false form. Its
    corrected version 3 is written; once it is posted, the bibliography item `circles` in `paper/extra-bib.tex`
    points to it.
-3. Every URL in the text is checked, and the Hexagon package is built with `tools/flatten.py`.
+3. Every URL in the text is checked again, and the Hexagon package is built with `tools/flatten.py`.
 
 ## Build
 
 `paper/build.sh` works as in version 3: it regenerates `paper/bib-auto.tex` (from `../hexagon/*-bib.tex` and
-`paper/extra-bib.tex`, keeping the cited keys) and compiles `paper/arithmetic-rigidity.tex` (50 pages). Edit the
+`paper/extra-bib.tex`, keeping the cited keys) and compiles `paper/arithmetic-rigidity.tex` (51 pages). Edit the
 section files `paper/s*.tex` and `paper/sa-classical.tex`. The theorem numbers of the two companion papers are read
 from `paper/companions/*.aux`, frozen at their first posted versions. On 2 January 2027 every number that this paper
 uses was compared with a build of the posted versions 2 of both companions, and all agree.

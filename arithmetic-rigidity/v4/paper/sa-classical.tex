@@ -1,7 +1,7 @@
 \section{The classical theorems assumed in the formal proofs}\label{qr:app:classical}
 
-% The list and its sources follow lean/LITERATURE-CHECK.md; check the sources against that file
-% once it is merged. The numbers of the statements are written out in the text below.
+% The list and its sources follow lean/LITERATURE-CHECK.md (compared on 2 January 2027, after the
+% repair of the sieve lemma). The numbers of the statements are written out in the text below.
 
 The formal proofs of Section~\ref{qr:sec:lean} take the following $\nclassical$ classical
 theorems as hypotheses, and nothing else. We state each in words, with the name of its
@@ -29,9 +29,12 @@ $\prod_{w\le p<z}(1-1/p)^{-1}\le\frac{\log z}{\log w}\bigl(1+\frac{K}{\log w}\bi
 $2\le w<z$. This follows from Mertens's product formula
 $\prod_{p<x}(1-1/p)^{-1}=e^{\gamma}\log x\,\bigl(1+O(1/\log x)\bigr)$ \cite{mertens},
 \cite[Theorem~2.7(e)]{montgomery-vaughan}.
-\item \texttt{BesselDecay}. The Bessel function satisfies $|J_1(x)|\le x^{-1/2}$ for $x>0$;
-it is used as a bound for the Fourier transform of the indicator function of a disc
-\cite[Chapter~VII]{watson}.
+\item \texttt{BesselDecay}. The Fourier transform
+$J(\beta,Y)=\int_{|u|^2\le Y}e(\operatorname{Re}(\beta\bar u))\,du$ of the indicator function
+of a disc, where $e(t)=e^{2\pi it}$, satisfies $|J(\beta,Y)|\le Y\,(|\beta|\sqrt Y)^{-3/2}$ for
+$\beta\ne0$. It follows from $J(\beta,Y)=Y\,J_1(2\pi t)/t$, with $t=|\beta|\sqrt Y$, and
+$|J_1(x)|\le x^{-1/2}$; the file \gfile{arithmetic-rigidity/lean/LITERATURE-CHECK.md}{LITERATURE-CHECK.md}
+proves it with the constant $2/\pi$ in place of $1$, by an integration by parts.
 \end{enumerate}
 
 \paragraph{The Gaussian integers.}
@@ -46,14 +49,16 @@ $(\delta+o(1))$ times the whole count, with the density $\delta$ given explicitl
 \item \texttt{HeckeMertensRayClasses}. For a unit $w$ of $\Z[i]/(m)$, the sum of $1/q$ over
 the primes $q\equiv1\pmod4$ up to $x$, counted with the number of representations
 $q=a^2+b^2$ with $a+bi\equiv w\pmod m$, is at least $(4/\varphi)\log\log x-C$, where
-$\varphi=|(\Z[i]/(m))^\times|$. It follows from Hecke's prime ideal theorem for ray classes
-\cite{hecke}, \cite[Chapter~XV, \S5]{lang-ant}.
-\item \texttt{MertensOneModFour}. $\sum_{p\le x,\,p\equiv1\,(4)}1/p\le\frac12\log\log x+C$,
-a consequence of the prime number theorem for arithmetic progressions \cite{tenenbaum}.
+$\varphi=|(\Z[i]/(m))^\times|$. It follows from Mertens's theorem for the Hecke characters of
+finite order \cite[Theorem~4 and (29)]{rosen} and the orthogonality of the characters of the
+ray class group modulo $m$.
+\item \texttt{MertensOneModFour}. $\sum_{p\le x,\,p\equiv1\,(4)}1/p\le\frac12\log\log x+C$
+for $x\ge2$, a consequence of Mertens's theorem for the prime ideals of $\Q(i)$
+\cite[Lemma~2.4]{rosen}.
 \item \texttt{HeckeEquidistribution}. The Gaussian primes are equidistributed in angle and
 in residue classes: for a Gr\"ossencharacter $\psi$ of $\Q(i)$ that is not trivial, the sum
 of $\psi$ over the prime elements of norm at most $x$ is $o(x/\log x)$ \cite{hecke},
-\cite[Chapter~XV, \S5, Theorem~5]{lang-ant}.
+\cite[Chapter~XV, \S5, Theorem~5 and Example~2]{lang-ant}.
 \item \texttt{GaussPrimeIdealTheorem}. The number of prime elements of $\Z[i]$ of norm at
 most $x$ is $(4+o(1))\,x/\log x$ \cite{landau-pit}, \cite[Chapter~XV, \S5,
 Theorem~4]{lang-ant}.
@@ -62,7 +67,7 @@ Theorem~4]{lang-ant}.
 \paragraph{The Eisenstein integers.} Statements~10 to~15 are statements~4 to~9 for
 $\Z[\omega]$: the theorem of Bernays \cite{bernays} on the integers of the form
 $a^2+ab+b^2$, with the constant $C_3=0.63890\ldots$ of \cite{moree-osburn}; its form in
-residue classes; Hecke's theorem for ray classes of $\Q(\sqrt{-3})$; Mertens's theorem for
+residue classes; the sum over ray classes of $\Q(\sqrt{-3})$; Mertens's theorem for
 the primes $p\equiv1\pmod3$; Hecke's equidistribution theorem for $\Q(\sqrt{-3})$; and the
 prime ideal theorem for $\Q(\sqrt{-3})$, with $6$ in place of $4$. Statement~10 is also a
 separate hypothesis, \texttt{PartI.BernaysTheorem}, of the formal Theorem~\ref{qr:thm:introD}
@@ -79,12 +84,15 @@ is the number of places of $F$, finite and real, that ramify in $K$ \cite{cheval
 \cite[Chapter~13, \S4, Lemma~4.1]{lang-cyc}.
 \item \texttt{XiMonotone}. For the completed zeta function of a number field $F$,
 $\xi_F(1)\le\xi_F(2)$, where $\xi_F(1)=\sqrt{|d_F|}\,(2\pi)^{-r_2}\rho_F$ and
-$\xi_F(2)=2|d_F|\,\pi^{-r_1}(2\pi)^{-2r_2}\zeta_F(2)$. It follows from the Hadamard product
-of $s(s-1)\Lambda_F(s)$, whose zeros have real part less than $1$ \cite{stark}.
+$\xi_F(2)=2|d_F|\,\pi^{-r_1}(2\pi)^{-2r_2}\zeta_F(2)$. It follows from Hecke's integral
+representation, which writes the completed zeta function as $\lambda_F/(s(s-1))$ plus terms
+that are positive for real $s>1$; at $s=2$ it gives the inequality \cite[Chapter~XIII, \S3,
+Theorems~2 and~3]{lang-ant}.
 \item \texttt{DedekindZetaTwoLe}. $\zeta_F(2)\le\zeta(2)^{[F:\Q]}$, by a comparison of the
-Euler products.
-\item \texttt{DedekindRamified}. $|d_K|=d_F^2\,N\fd$, and every prime of $F$ that ramifies
-in $K$ divides the relative discriminant $\fd$ \cite[Chapter~III, \S2]{neukirch}.
+Euler products \cite[Chapter~VIII, \S2]{lang-ant}.
+\item \texttt{DedekindRamified}. The product of the norms of the primes of $K$ that ramify
+over $F$ is at most $|d_K|/d_F^2$: each of them divides the different of $K/F$, whose norm
+is $|d_K|/d_F^2$ \cite[Chapter~III, Propositions~5, 8 and~14]{lang-ant}.
 \end{enumerate}
 
 \paragraph{Every field.} In statements~20 to~30, $k$ is $F$ or $K$.
@@ -93,11 +101,11 @@ in $K$ divides the relative discriminant $\fd$ \cite[Chapter~III, \S2]{neukirch}
 $\sum a_nn^{-s}=(s-1)^{-\varpi}g(s)+h(s)$ for $\operatorname{Re}s>1$, with $\varpi>0$ and
 $g$, $h$ holomorphic on a neighbourhood of $\operatorname{Re}s\ge1$ and $g(1)\ne0$, then
 $\sum_{n\le y}a_n=(g(1)/\Gamma(\varpi)+o(1))\,y(\log y)^{\varpi-1}$ \cite{delange},
-\cite[Theorem~II.7.28]{tenenbaum}.
+\cite[Theorem~II.7.28(i)]{tenenbaum}.
 \item \texttt{HeckeL}. For a Gr\"ossencharacter of $k$ that is not a power of the norm,
 the Hecke $L$-function extends to an entire function without zeros on
-$\operatorname{Re}s=1$ \cite{hecke}, \cite[Chapter~VII, (8.5)]{neukirch},
-\cite[Chapter~XV, \S4, Theorem~3]{lang-ant}.
+$\operatorname{Re}s=1$ \cite{hecke}, \cite[Chapter~VII, (6.14) and (8.5)]{neukirch},
+\cite[Chapter~XIV, Theorems~12 and~14, and Chapter~XV, \S4, Theorem~3]{lang-ant}.
 \item \texttt{HeckeZeta}. The Dedekind zeta function $\zeta_k$ is meromorphic with a single
 simple pole at $s=1$, of residue $\rho_k$, and has no zero on $\operatorname{Re}s=1$
 \cite[Chapter~VII, (5.11)]{neukirch}, \cite[Chapter~XV, \S4, Theorem~2]{lang-ant}.
@@ -106,23 +114,24 @@ only if it is a norm at every place of $F$ \cite[Chapter~VI, (4.5)]{neukirch}.
 \item \texttt{LocalSymbols}. At a finite place $v$ of $F$, every element of $F_v^\times$ is
 a local norm if $v$ splits in $K$; the local norms are the elements of even valuation if
 $v$ is inert; and if $v$ ramifies they form a subgroup of index $2$ that contains a
-neighbourhood of $1$ but not all units \cite[Chapter~IX, \S3, Lemma~4]{lang-ant}.
+neighbourhood of $1$ but not all units \cite[Chapter~VII, \S4, and Chapter~IX, \S3,
+Lemma~4]{lang-ant}.
 \item \texttt{SymbolProductFormula}. For $a\in F^\times$ the places of $F$ at which $a$ is
 not a local norm from $K$ are finite in number, and their number is even
-\cite[Chapter~XI, \S4, Theorem~3]{lang-ant}.
+\cite[Chapter~X, \S3, and Chapter~XI, \S4, Theorem~3]{lang-ant}.
 \item \texttt{WeakApproximation}. $F$ is dense in $F\otimes\R\times\prod_{v\in\Sigma}F_v$
-for every finite set $\Sigma$ of finite places \cite[Chapter~II, (3.4)]{neukirch}.
+for every finite set $\Sigma$ of finite places \cite[Chapter~II, \S1, Theorem~1]{lang-ant}.
 \item \texttt{CharacterExtension}. A continuous character of a closed subgroup of a locally
 compact abelian group extends to a continuous character of the group
-\cite[(24.12)]{hewitt-ross}.
+\cite[Theorem~2.1.4]{rudin-fourier}.
 \item \texttt{CharactersDense}. On a compact abelian group the linear combinations of
 continuous characters are dense in the continuous functions, in the supremum norm
-\cite[(22.17)]{hewitt-ross}.
+\cite[Section~1.5.2]{rudin-fourier}.
 \item \texttt{HeckeMertensWeak}. $\sum_{N\fp\le y}1/N\fp=\log\log y+O(1)$ for $y\ge3$
 \cite[Lemma~2.4]{rosen}, and for a Gr\"ossencharacter $\psi$ that is not a power of the norm,
 $\sum_{N\fp\le y}\psi(\fp)/N\fp=o(\log\log y)$; the second follows by partial summation from
 the prime ideal theorem for Gr\"ossencharacters \cite[Chapter~XV, \S5,
 Theorems~4 and~5]{lang-ant}.
 \item \texttt{CompactAbelianSeparates}. The continuous characters of a compact abelian
-group separate its points \cite[\S22]{hewitt-ross}.
+group separate its points \cite[Section~1.5.2]{rudin-fourier}.
 \end{enumerate}
