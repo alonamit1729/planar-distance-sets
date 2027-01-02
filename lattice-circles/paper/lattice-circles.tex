@@ -568,8 +568,9 @@ norms contribute at most their number, which is at most $\frac\eps2\cN(X)$ by
 Lemma~\ref{ds:lem:X} and the choice (3). \qed
 
 \begin{remark}[Effectivity]
-The dependence of $Q,K,X_0$ on $\eps$ is effective. One may take
-$\gamma\asymp1/\log(1/\eps)$, $\kappa\asymp\log(1/\eps)$ and $P_1\asymp1/\eps$; then
+The dependence of $Q,K,X_0$ on $\eps$ is effective. For $0<\eps<1$ one may take
+$\gamma=c/\log(2/\eps)$ with a small absolute constant $c>0$, so that $\gamma\le\frac1{560}$,
+and $\kappa\asymp\log(2/\eps)$ and $P_1\asymp1/\eps$; then
 $\log P_2\le\eps^{-C}$ and $Q,K\le N_0Q_1K_1\le\exp(\eps^{-C})$. We have not tried to
 optimise this.
 \end{remark}
@@ -602,7 +603,9 @@ only on $\kappa_0$.}
 
 Versions~1 and~2 of this paper quoted this statement from
 \cite[Lemma~6.3]{iwaniec-kowalski}, where the conclusion is asserted for every $z\le\Delta$.
-That is false when $z$ is close to $\Delta$ \cite[Proposition~1]{sieve-note}. In the range
+That is false when $z$ is close to $\Delta$ \cite[Proposition~1]{sieve-note}, even for a fixed
+density with a fixed $K_0$, among them the density $2/p-1/p^2$ on the split primes that we use
+below \cite[Proposition~4 and the remark after it]{sieve-note}. In the range
 above the statement follows from the argument of \cite[Section~6.3]{iwaniec-kowalski} for the
 beta sieve; the note \cite{sieve-note} writes this argument out, and its statement is also
 proved in Lean. A published form of the lemma with a correct range, and with an error term of
@@ -794,7 +797,9 @@ $1/\log Y_0\le e^{-1/(20\gamma)}$ this is (ii). \qed
 The sifted sums can be computed directly. For $\cQ$ the set of all split primes below
 $40$ and $Y=10^6$, and for split primes below $100$ and $Y=4\cdot10^6$, the ratio of the
 exponential sum to the number of sifted points reproduces the main term of
-\eqref{ds:eq:smallq} to three or four digits (Table~\ref{tab:R}).
+\eqref{ds:eq:smallq} to three or four digits (Table~\ref{tab:R}). These parameters have
+$z>Y^{1/10}$, far outside the range $z=Y^\gamma$, $\gamma\le\frac1{560}$, of the lemma, so they
+test the main term only and not the error term of the lemma.
 \end{remark}
 
 
@@ -2222,7 +2227,8 @@ and equals $4.16$, $8.31$, $16.6$ at $\theta=\frac13$; the window identity was c
 $400$ random cases (\gfile{arithmetic-rigidity/code/R/p7/audit_tests.py}{R/p7/audit\_tests.py}).
 
 \paragraph{Lemma~\ref{ds:lem:R}.} Table~\ref{tab:R} compares the sifted exponential sums
-with the main term of \eqref{ds:eq:smallq}.
+with the main term of \eqref{ds:eq:smallq}. Its parameters have $z>Y^{1/10}$, outside the range
+of the lemma, so the table checks the main term only.
 
 \begin{table}[ht]
 \centering
@@ -2239,7 +2245,7 @@ $(\sqrt2,\sqrt3)$ & $0$ & $0.0002$ & $0.0004$\\
 $(\frac12/\sqrt Y,0)$ & $|J_1(\pi)|/(\pi/2)=0.181$ & $0.1812$ & $0.1809$\\
 \bottomrule
 \end{tabular}
-\caption{Lemma~\ref{ds:lem:R}: the ratio
+\caption{The main term of Lemma~\ref{ds:lem:R}, at parameters outside its range: the ratio
 $|\sum\rho_{\cQ}(y)e(\ip\phi y)|/\sum\rho_{\cQ}(y)$ for $\cQ$ the set of all split primes
 below $z$ (\gfile{arithmetic-rigidity/code/D/p6/rough_sums.py}{D/p6/rough\_sums.py}, \gfile{arithmetic-rigidity/code/D/p6/rough_sums.log}{rough\_sums.log}).}\label{tab:R}
 \end{table}
