@@ -60,7 +60,7 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   Corollary E) and `erdos_fishburn_strong_large_k`. `PriceLibraryAudit.lean` (not
   part of the library) checks that the two statements are those of the `sorry`s, as Lean expressions,
   and the axioms; its output is `PriceLibraryAudit.log`. Two independent kernels accept the final
-  theorems with the 140,694 declarations beneath them (`PriceLibrary/kernels/`). See
+  theorems with the 142,884 declarations beneath them (`PriceLibrary/kernels/`). See
   [`PriceLibrary/README.md`](PriceLibrary/README.md).
 - `Geometry.lean`: invariance and monotonicity of the number of distances; the circumcentre
   lemma; if more than `2 D(P)` points of `P` are mapped into `ℚ(ω)` by a similarity, then `P` is
@@ -1298,8 +1298,9 @@ Corollary E, the Erdős-Fishburn statement for large `k`, now follow from
 `GoelAudit.lean` states both deductions (`audit_theoremD`, `audit_corollaryE`), and since 2 January 2027 also
 their forms with `PriceB (9/10)` and `Prop45 C` for every `C` in place of `GoelInputA`
 (`audit_theoremD_every_ratio`, `audit_corollaryE_every_ratio`), and checks their
-axioms; its output is `GoelAudit.log`. The list in item 2 holds 30 different classical statements, and each of them
-was compared with its source (`LITERATURE-CHECK.md`). Until 2 January 2027 it also held the fundamental lemma of
+axioms; its output is `GoelAudit.log`. The list in item 2 holds 28 different classical statements, and each of them
+was compared with its source (`LITERATURE-CHECK.md`); until 2 January 2027 it held two more, which are now proved
+from the others (see the last section of this file). Until 2 January 2027 it also held the fundamental lemma of
 the sieve as printed in Iwaniec–Kowalski (Lemma 6.3), which is false in part of its range, so that the list was
 inconsistent; a corrected lemma, proved in Lean, has replaced it (see the last section of this file). The table
 below lists the older closed statements with
@@ -1574,7 +1575,8 @@ comparison of every statement on the list with its source (`LITERATURE-CHECK.md`
   with a larger constant (Section 4 of the note); this is not formalized.
 - **The list.** `CommonLiterature` has 3 fields instead of 4, and `Asm5.Remaining5` has 32 instead of 33. With
   Bernays' theorem and without repeats there are 30 different classical statements, and 29 suffice, because
-  Prachar's theorem for `ℤ[ω]` is proved from Delange's theorem (`PartIV/Asm6Prachar.lean`). The final theorems
+  Prachar's theorem for `ℤ[ω]` is proved from Delange's theorem (`PartIV/Asm6Prachar.lean`). (Later the same day
+  the list itself became shorter; see the next section.) The final theorems
   keep their names; in `Summary.lean` and the inventories of Parts III and IV the sieve lemma is no longer an
   argument.
 - **What was rerun.** The whole library was rebuilt (`lake build`), and `AssertionAAudit.lean`,
@@ -1584,3 +1586,39 @@ comparison of every statement on the list with its source (`LITERATURE-CHECK.md`
   output of `PriceLibraryAudit.lean` did not change. Both kernels accept its final theorems again; there are now
   140,694 declarations beneath them instead of 140,516, because the proof of the corrected lemma is among them, and
   the statements that nanoda prints did not change (see [`PriceLibrary/README.md`](PriceLibrary/README.md)).
+
+## A shorter list: two statements proved from the others (2 January 2027)
+
+Later on 2 January 2027 the list `Asm5.Remaining5` lost two statements, because the project now proves them from
+others on the list. GPT-6.3 Astra, an AI model developed by OpenAI, pointed out the second of them in its reading of
+the list ([`../../requests-for-astra/2027-01-02-reply/`](../../requests-for-astra/2027-01-02-reply)).
+
+- **Prachar's theorem for `ℤ[ω]`.** `Eis.pracharTheorem_of_delange` (21 December 2026) proves it from Delange's
+  theorem for the exponent 1/2. The new file `PartIV/DelangeHalf.lean` derives that case from the general form
+  `EQ.Delange` that the list states (`EQ.delangeTauberianHalf_of_delange`).
+- **The separation of points by characters.** The new file `PartIV/CharactersSeparate.lean` proves
+  `PFU.CompactAbelianSeparates` from `EQ.CharactersDense` (`PFU.compactAbelianSeparates_of_charactersDense`). By
+  Urysohn's lemma there is a continuous function that is 0 at a point `a ≠ 1` and 1 at `1`. A combination of
+  characters within 1/3 of it takes different values at `a` and at `1`, so some character does. The field
+  `compactAbelian` of `PartIVLiterature4 K` is gone, and `PFU.approx'` now receives this theorem.
+- **The new shape of the list.** `Remaining5` (in `PartIV/Asm5Main.lean`) has the fields `common`, `general`
+  (`Asm5.GeneralLiterature5`: Delange's theorem and the extension and the density of characters, which mention no
+  ring and no field), `gauss`, `eis` (`Asm5.EisLiterature5`, the list for `ℤ[ω]` without Prachar's theorem), `gap`
+  and `partIVLit` (`Asm5.FieldLiterature5 K`, the nine statements that mention the field `K`). `Asm5.remaining4`
+  still gives `Asm4.Remaining4`, so no proof above it changed, and the final theorems keep their names and their
+  statements as Lean prints them. The list has 30 fields instead of 32; with Bernays' theorem and without repeats
+  there are 28 different statements instead of 30 (`LITERATURE-CHECK.md`).
+- **Not done.** Astra's reading also showed that `Hecke.HeckeMertensWeak` follows on paper from `EQ.HeckeL` and
+  `EQ.HeckeZeta`. Its part (i), Mertens' theorem for the prime ideals of `K` with a bounded error, needs more than
+  the Tauberian theorems at hand (Delange's theorem and Mathlib's Wiener–Ikehara theorem give asymptotic
+  equivalence only), so it stays on the list.
+- **What was rerun.** The whole library was rebuilt (`lake build`, 22,558 jobs), and `AssertionAAudit.lean`,
+  `AssertionBAudit.lean` and `GoelAudit.lean` were run again; their logs did not change. `PriceLibrary` was
+  rebuilt, `PriceLibraryAudit.lean` was run again, and its log did not change. Both kernels accept the final
+  theorems again, now with 142,884 declarations beneath them instead of 140,694, because the proofs of the two
+  reductions are among them, and so is the proof of Prachar's theorem for `ℤ[ω]` with Mathlib's Dirichlet
+  `L`-functions, which the list used to assume. The statements that nanoda prints did not change
+  (`PriceLibrary/kernels/`). The packet of the request to Astra
+  (`../../requests-for-astra/2027-01-02/`) is kept as it was sent, so its `Check.lean` compiles against this
+  project only up to commit `58c2d07`; `../../requests-for-astra/2027-01-02-reply/CheckShorterList.lean` proves
+  the same equivalence for the shorter list.

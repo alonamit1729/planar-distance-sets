@@ -34,8 +34,10 @@ from the literature. `theoremD_full`, `corollaryE` and `erdos_fishburn_strong_la
 Bernays' theorem (`PartI.BernaysTheorem`). Nothing else is assumed: the audit below checks that
 each theorem depends only on the three standard axioms of Lean.
 
-The list holds 30 different classical statements, and each of them was compared with its source
-([`../LITERATURE-CHECK.md`](../LITERATURE-CHECK.md)). Until 2 January 2027 it also held the sieve lemma
+The list holds 28 different classical statements, and each of them was compared with its source
+([`../LITERATURE-CHECK.md`](../LITERATURE-CHECK.md)). Until 2 January 2027 it held two more, which are now
+proved in Lean from the others: Prachar's theorem for `ℤ[ω]` and the separation of points by the
+characters of a compact abelian group. Earlier that day it also held the sieve lemma
 as printed in Iwaniec–Kowalski (Lemma 6.3, `FundamentalLemma`), which is false in part of its range, so
 that the list was inconsistent. A corrected lemma, proved in Lean
 ([`../ArithmeticRigidity/PartII/SieveFundamentalLemma.lean`](../ArithmeticRigidity/PartII/SieveFundamentalLemma.lean)),
@@ -55,7 +57,7 @@ The output of the last command is [`../PriceLibraryAudit.log`](../PriceLibraryAu
 checks that `PriceLibrary.price_P2_P3` and `PriceLibrary.goelInputA` have the same statements as
 the two `sorry`s, as Lean expressions, and that every theorem above uses only `propext`,
 `Classical.choice` and `Quot.sound`. [`kernels/kernels.sh`](kernels/kernels.sh) exports the final
-theorems with the 140,694 declarations beneath them (2.06 GB) and checks them with Lean's kernel,
+theorems with the 142,884 declarations beneath them (2.08 GB) and checks them with Lean's kernel,
 starting from an empty environment, and with nanoda, an independent kernel; both accept them
 ([`kernels/kernels.txt`](kernels/kernels.txt), and nanoda's print of the statements in
 [`kernels/statements.txt`](kernels/statements.txt)). It takes about 15 minutes. Importing Price's library together with our project may need

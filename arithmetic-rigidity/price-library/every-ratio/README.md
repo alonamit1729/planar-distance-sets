@@ -36,8 +36,8 @@ derives Theorem D from exactly these two statements and the list `Asm5.Remaining
 from the literature, and `audit_corollaryE_every_ratio` derives the first statement of Corollary E from them and
 Bernays' theorem, with the three standard axioms. These deductions establish the two results only if that list is
 correct. Until 2 January 2027 it held a false statement, the sieve lemma as printed in Iwaniec–Kowalski (Lemma
-6.3), which fails in part of its range. A corrected lemma, proved in Lean, has replaced it, and the 30 classical
-statements that remain were each compared with a source
+6.3), which fails in part of its range. A corrected lemma, proved in Lean, has replaced it, and the classical
+statements that remain, 28 different ones, were each compared with a source
 ([`../../lean/LITERATURE-CHECK.md`](../../lean/LITERATURE-CHECK.md)). The proofs in this folder do not use that
 list.
 

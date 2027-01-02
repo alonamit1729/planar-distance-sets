@@ -250,6 +250,8 @@ import ArithmeticRigidity.PartIV.CaseIILattice
 import ArithmeticRigidity.PartIV.CaseIIMain
 import ArithmeticRigidity.PartIV.CaseIIRam
 import ArithmeticRigidity.PartIV.CaseIISplit
+import ArithmeticRigidity.PartIV.CharactersSeparate
+import ArithmeticRigidity.PartIV.DelangeHalf
 import ArithmeticRigidity.PartIV.DichBasic
 import ArithmeticRigidity.PartIV.DichLattice
 import ArithmeticRigidity.PartIV.DichMain

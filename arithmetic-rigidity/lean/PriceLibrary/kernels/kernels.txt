@@ -1,9 +1,9 @@
 module   PriceLibrary.Theorems
 theorems PriceLibrary.theoremC PriceLibrary.theoremD PriceLibrary.theoremD_full PriceLibrary.spectrum PriceLibrary.corollaryE PriceLibrary.erdos_fishburn_strong_large_k PriceLibrary.price_P2_P3 PriceLibrary.goelInputA PriceLibrary.priceB PriceCBridge.prop45 Erdos89.erdos_89
-leanexport: exit code 0, 2055079923 bytes, sha256 a2c427a062be41dd48893367d22d39a6852cffaa8f7d5c1278021c3843421a94
+leanexport: exit code 0, 2080491856 bytes, sha256 a455da1448e34e80a7ddea45dd0c9ee068cdeb3ccb93e92828ee469f787859a5
 leanchecker --from-export:
 Lean default kernel accepts the solution
 exit code 0
 nanoda:
-Checked 140694 declarations with no errors
+Checked 142884 declarations with no errors
 exit code 0

@@ -19,9 +19,9 @@ theorem price_P2_P3 : ∃ δ₀ : ℝ, 0 < δ₀ ∧ PriceP2 δ₀ ∧ PriceP3 �
 The proof depends only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and two
 independent kernels accept the 102,886 declarations beneath it (`kernels/`). So every statement of Hypothesis P is
 now proved in Lean, and Theorem C of the paper (rigidity below $0.9\,c_\square$, `Asm5.theoremC_of_literature`)
-follows in Lean from the cited results collected in `Remaining5`. These are 30 classical statements, and each of
-them was compared with its source ([`../lean/LITERATURE-CHECK.md`](../lean/LITERATURE-CHECK.md)). Until 2 January
-2027 the list also held the sieve lemma as printed in Iwaniec–Kowalski (Lemma 6.3), which is false in part of its
+follows in Lean from the cited results collected in `Remaining5`. These are 28 different classical statements, and
+each of them was compared with its source ([`../lean/LITERATURE-CHECK.md`](../lean/LITERATURE-CHECK.md)); two more,
+which are now proved in Lean from the others, left the list on 2 January 2027. Until that day the list also held the sieve lemma as printed in Iwaniec–Kowalski (Lemma 6.3), which is false in part of its
 range; a corrected lemma, proved in Lean, has replaced it. One step is not done by Lean itself: our project (Lean
 4.37.1) cannot import Price's library (Lean 4.35.0), so the statement is copied, and the definitions it uses are
 compared, printed in full, in the two versions (`explicit/`). Nobody has read these proofs as mathematics; the

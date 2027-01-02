@@ -1,7 +1,7 @@
 # Check of the literature statements used by the Lean development
 
 First version 21 December 2026; second version 2 January 2027, with one sentence corrected the same day after a
-second reading.
+second reading, and with the count updated the same day, when two statements left the list.
 
 Theorems C and D and Corollary E are proved in Lean from a list of classical theorems that the project states
 and does not prove: the structure `Asm5.Remaining5`, and for Corollary E also Bernays' theorem
@@ -31,22 +31,39 @@ modulus, imprimitive characters and small ranges.
    now has. It found one sentence of this file imprecise, in the row of `Classical.PracharTheorem`, and that
    sentence is corrected. The record is in
    [`../../requests-for-astra/2027-01-02-reply/`](../../requests-for-astra/2027-01-02-reply).
+4. **Two of the 30 have left the list.** Prachar's theorem for `ℤ[ω]` and the separation of points by the
+   characters of a compact abelian group are proved in Lean from other statements of the list, and since
+   2 January 2027 `Remaining5` no longer states them. So 28 different statements remain. The tables below keep a
+   row for each of the 30.
 
 The comparison was made by sessions of Claude and read a second time by GPT-6.3 Astra, and no human has checked
 it. It compares statements and does not check the proofs in the sources.
 
 ## How the statements are counted
 
-`Remaining5` has 32 fields: 3 in `CommonLiterature`, 6 in `GaussLiterature`, 6 in `EisLiterature`, 4 in
-`GapLiterature`, and 13 in `PartIVLiterature4 K`, for every field `K` other than `ℚ(i)` and `ℚ(ω)`. With Bernays'
-theorem there are 33. Three of these repeat others: `HeckeL` and `HeckeZeta` are assumed both for `K` and for its
-subfield `F = K ∩ ℝ`, and Landau's theorem for `ℤ[ω]` is Bernays' theorem. So there are 30 different statements.
-One of them, Prachar's theorem for `ℤ[ω]`, is proved in Lean from another one, Delange's theorem
-(`PartIV/Asm6Prachar.lean`), so 29 would suffice. The second reading points to two more reductions, which are
-not in the project. `EQ.CharactersDense` and `PFU.CompactAbelianSeparates` are equivalent, and a Lean proof of
-the equivalence from the two definitions compiles here with the three standard axioms. `Hecke.HeckeMertensWeak`
-follows on paper from `EQ.HeckeL` and `EQ.HeckeZeta`, even with a bounded error. With both, 27 statements would
-suffice.
+`Remaining5` has 30 fields: 3 in `CommonLiterature`, 3 in `GeneralLiterature5` (Delange's theorem and the
+extension and the density of characters, which mention no ring and no field), 6 in `GaussLiterature`, 5 in
+`EisLiterature5`, 4 in `GapLiterature`, and 9 in `FieldLiterature5 K`, for every field `K` other than `ℚ(i)` and
+`ℚ(ω)`. With Bernays' theorem there are 31. Three of these repeat others: `HeckeL` and `HeckeZeta` are assumed
+both for `K` and for its subfield `F = K ∩ ℝ`, and Landau's theorem for `ℤ[ω]` is Bernays' theorem. So there are
+28 different statements.
+
+Until 2 January 2027 the list had 32 fields and 30 different statements. Two of them left it that day, because
+they are proved in Lean from others.
+
+- Prachar's theorem for `ℤ[ω]` follows from Delange's theorem: `Eis.pracharTheorem_of_delange` proves it from
+  Delange's theorem for the exponent 1/2, and `EQ.delangeTauberianHalf_of_delange` (`PartIV/DelangeHalf.lean`)
+  derives that case from `EQ.Delange`.
+- The separation of points by the characters of a compact abelian group, `PFU.CompactAbelianSeparates`, follows
+  from their density, `EQ.CharactersDense` (`PFU.compactAbelianSeparates_of_charactersDense` in
+  `PartIV/CharactersSeparate.lean`). The second reading pointed this out and proved that the two statements are
+  equivalent.
+
+The second reading also showed that `Hecke.HeckeMertensWeak` follows on paper from `EQ.HeckeL` and `EQ.HeckeZeta`,
+even with a bounded error. This deduction is not in Lean, and the statement stays in the list. Its part (i),
+Mertens' theorem for the prime ideals of `K` with a bounded error, needs more than the Tauberian theorems at hand
+(Delange's theorem in the list and Mathlib's Wiener–Ikehara theorem give asymptotic equivalence only), for
+example a count of the ideals of bounded norm with an error term, which neither this project nor Mathlib has.
 
 ## The sieve lemma
 
@@ -80,7 +97,7 @@ into the other with the same constant.
 The letter in the last column says how the Lean statement is related to the source. **S** means that the source
 states it, or states something more general. **D** means that it follows from what the source states by the short
 argument given in the table. **P** means that it is proved in this file. **L** means that it is proved in Lean from
-another statement of the list.
+another statement of the list. The two rows marked **L** are the statements that have left the list.
 
 ### Statements that do not mention a ring (`CommonLiterature`)
 
@@ -90,14 +107,14 @@ another statement of the list.
 | `LemmaRProof.MertensProduct` | H. L. Montgomery, R. C. Vaughan, *Multiplicative Number Theory I*, Theorem 2.7(e), pp. 50–52 | The book has `∏_{p ≤ x} (1 − 1/p)^(−1) = e^(C₀) log x + O(1)` for `x ≥ 2`. The Lean inequality, for the primes `w ≤ p < z` with `2 ≤ w < z`, is the quotient of this formula at `z` and at `w`. For bounded `w` it holds as soon as `K` is large enough. | D |
 | `LemmaRProof.BesselDecay` | none needed | The bound `abs(J(β, Y)) ≤ Y (abs(β) √Y)^(−3/2)` is proved at the end of this file with the constant `2/π` in place of 1. The conventions `e(t) = exp(2πit)`, `⟨β, u⟩ = Re(β ū)` and `N(u) = abs(u)²` were checked. | P |
 
-### Statements about `ℤ[i]` and `ℤ[ω]` (`GaussLiterature`, `EisLiterature`) and Bernays' theorem
+### Statements about `ℤ[i]` and `ℤ[ω]` (`GaussLiterature`, `EisLiterature5`) and Bernays' theorem
 
 | Lean statement | source | comparison | |
 |---|---|---|---|
 | `Classical.LandauTheorem` for `ℤ[i]` | Landau 1908; P. Moree, R. Osburn, arXiv math/0604163, Section 2 and its table | The constant is the Landau–Ramanujan constant `0.7642236536 = (π/4) c_□`. | S |
 | `PartI.BernaysTheorem`, and `Eis.Classical.LandauTheorem`, which is the same statement | Bernays 1912; Moree–Osburn, (2.3), Theorem 4 and the table in Section 4 | The constant is `C(X² + XY + Y²) = 0.6389094054 = (π/(2√3)) c_△`. V. Blomer and A. Granville, Duke Math. J. 135 (2006), pp. 261 and 268, give a second source: with `K = 1/2` in their (1.5) and (1.6), `κ_D = (1/(g√π)) L(1, χ_{−D})^(1/2) ∏_{p ∣ D} (1 − 1/p)^(−1/2) ∏_{p inert} (1 − p^(−2))^(−1/2)`. For `D = 3` this gives `κ² = P₃/(2√3)`, which is the square of the Lean limit, and for `D = 4` it gives Landau's `b² = P₄/2`. | S |
 | `Classical.PracharTheorem` for `ℤ[i]` | Prachar 1953, as stated by H. Iwaniec, Acta Arith. 29 (1976), (1.1) on p. 69 and p. 70 | Iwaniec has `B(x, k, l) ~ B_k x/√(log x)` with `B_k = B (4,k)/((2,k) k) ∏ (1 + 1/p)`, the product over the primes `p ≡ 3 (mod 4)` that divide `k`. The Lean limit is `B_k/B`. He assumes `(k, l) = 1` and `l ≡ 1 (mod (4, k))`. If 4 divides the modulus and `c` is not 1 modulo 4, the Lean value is 0, which is elementary because an odd sum of two squares is 1 modulo 4. If 4 does not divide the modulus, the second condition is automatic. For the moduli 1, 2, 3, 4, 5 and 8 the densities of the classes prime to the modulus add up to the share of the sums of two squares that are prime to it: 1, 1/2, 8/9, 1/2, 4/5 and 1/2. | S |
-| `Eis.Classical.PracharTheorem` for `ℤ[ω]` | none needed | `Eis.pracharTheorem_of_delange` proves it for all moduli from Delange's theorem for the exponent 1/2, which is a case of `EQ.Delange`, and from Mathlib's Dirichlet L-functions. J. Schlitt, arXiv 2308.13959v2, Theorem 1.1, confirms it when the modulus is prime to 6. | L |
+| `Eis.Classical.PracharTheorem` for `ℤ[ω]` | none needed | `Eis.pracharTheorem_of_delange` proves it for all moduli from Delange's theorem for the exponent 1/2, which is a case of `EQ.Delange`, and from Mathlib's Dirichlet L-functions. J. Schlitt, arXiv 2308.13959v2, Theorem 1.1, confirms it when the modulus is prime to 6. Since 2 January 2027 `Remaining5` no longer states it. | L |
 | `Classical.HeckeMertensRayClasses` for `ℤ[i]` and for `ℤ[ω]` (2 statements) | M. Rosen, *A generalization of Mertens' theorem*, J. Ramanujan Math. Soc. 14 (1999), Theorem 4 with equation (29), and p. 12, which quotes Landau, Math. Z. 2 (1918), Satz LXXXIII | For a nontrivial character `χ` of finite order the sum of `χ(P)/N(P)` over `N(P) ≤ x` is bounded, and for the trivial character it is `log log x + O(1)`. The orthogonality relations for the characters of the ray class group modulo `m` give the sum over one ray class. Let `u` be the number of residue classes modulo `m` that contain units of the ring. There are `φ/u` ray classes, and a prime ideal in the ray class of `w` has `4/u` generators that are congruent to `w`. This gives the factor `4/φ`, and in the same way `6/φ` for `ℤ[ω]`. Lean states only the lower bound that is used. The primes of degree 2 and the ramified primes contribute `O(1)`. The moduli 1 and 2, for which units coincide, were checked separately. | D |
 | `HRProof.MertensOneModFour`, `Eis.HRProof.MertensOneModThree` (2 statements) | Rosen, Lemma 2.4, for `ℚ(i)` and `ℚ(ω)` | The sum of `1/N(P)` over `N(P) ≤ x` is `log log x + O(1)`. A prime `p ≡ 1` modulo 4, or modulo 3, has two prime ideals of norm `p` above it, and the other primes contribute `O(1)`. So the sum of `1/p` over these `p ≤ x` is `½ log log x + O(1)`, and Lean keeps the upper bound for `x ≥ 2`. | D |
 | `PropFProof.HeckeEquidistribution`, `Eis.PropFProof.HeckeEquidistribution` (2 statements) | S. Lang, *Algebraic Number Theory*, XV §5, Theorem 5 (p. 316) and Example 2 (p. 318) | Theorem 5 says that the sum of `χ(P)` over `N(P) ≤ x` is `o(x/log x)` for a Hecke character `χ` that is not trivial on the ideles of norm 1. The Lean character is `ψ((α)) = χ(α) (α/abs(α))^ℓ` with a character `χ` modulo `M`, and it is assumed to be nontrivial. It equals 1 at every positive integer that is 1 modulo `M`, so it is not a power of the norm, and so it satisfies the condition of the theorem. Lean sums over prime elements, so its sum is 4 times, or 6 times, the sum over prime ideals. An imprimitive character changes finitely many terms. | D |
@@ -112,7 +129,7 @@ another statement of the list.
 | `NonCM.DedekindZetaTwoLe` | Lang, VIII §2, p. 160 (the Euler product for `Re s > 1`) | For a prime `p` the Euler factors at 2 of the primes above `p` are at most `(1 − p^(−2))^(−1)` each, and there are at most `[F:ℚ]` of them. The product over `p` gives `ζ_F(2) ≤ ζ(2)^[F:ℚ]`. | D |
 | `DedekindRamified` | Lang, III §1, Proposition 5 (p. 60); III §2, Proposition 8 (p. 62); III §3, Proposition 14 (p. 66); I §7, Corollary 3 of Proposition 21 (p. 26) | Lean calls a prime of `K` ramified if complex conjugation acts trivially modulo it, which means that the inertia group has order 2 and, by the corollary, that the ramification index is 2. By Proposition 8 such a prime divides the different of `K/F`. By Propositions 5 and 14 the norm of this different is `abs(d_K)/d_F²`. So the product of the norms of the ramified primes is at most `abs(d_K)/d_F²`. | D |
 
-### The other fields (`PartIVLiterature4 K`)
+### Part IV (`GeneralLiterature5`, and `FieldLiterature5 K` for the other fields)
 
 | Lean statement | source | comparison | |
 |---|---|---|---|
@@ -125,12 +142,12 @@ another statement of the list.
 | `EQ.WeakApproximation` | Lang, II §1, Theorem 1 (pp. 35–37) | The theorem of Artin and Whaples says that `F` is dense in a finite product of its completions. Lean takes all archimedean places and a finite set of primes. | S |
 | `EQ.CharacterExtension` | W. Rudin, *Fourier Analysis on Groups*, Theorem 2.1.4 (p. 36) | A continuous character of a closed subgroup of a locally compact abelian group extends to the group. The hypotheses are the same. Rudin's groups are Hausdorff, and Lean assumes this too. | S |
 | `EQ.CharactersDense` | Rudin, Section 1.5.2 (p. 24) | The trigonometric polynomials are uniformly dense in the continuous functions on a compact abelian group. | S |
-| `PFU.CompactAbelianSeparates` | Rudin, Section 1.5.2 (p. 24) | The continuous characters of a compact abelian group separate its points. | S |
+| `PFU.CompactAbelianSeparates` | Rudin, Section 1.5.2 (p. 24) | The continuous characters of a compact abelian group separate its points. `PFU.compactAbelianSeparates_of_charactersDense` proves it in Lean from `EQ.CharactersDense`: a continuous function that is 0 at a point `a ≠ 1` and 1 at `1` is within 1/3 of a combination of characters, so some character takes different values at `a` and at `1`. Since 2 January 2027 `Remaining5` no longer states it. | L |
 | `Hecke.HeckeMertensWeak` | Rosen, Lemma 2.4; Lang, XV §5, Theorems 4 and 5 (pp. 315–316) | Part (i) is Rosen's lemma with a weaker error term. Part (ii) follows from Lang's two theorems by partial summation, and this deduction is proved in Lean (`Hecke.heckeMertensWeak_of_PIT`). Lean excludes the characters that are powers of the norm on the ideals prime to `𝔪`. | D |
 
 ## Price and Goel
 
-These statements are not in the list of 30, because they are recent results and not classical ones.
+These statements are not in the list, because they are recent results and not classical ones.
 
 - Hypothesis P (`PriceHypothesis`) is the form in which Theorem C uses Price's Assertions A, B and C (Hexagon
   2612.03581v1). It is not a literal quotation. (P1) is Assertion A. (P2) and (P3) are Assertions B and C with the
