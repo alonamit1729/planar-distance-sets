@@ -2,7 +2,7 @@
 Upload lattice-circles-hexagon.zip (it now contains the corrected text). Keep all other fields; re-paste the PROVENANCE STATEMENT and the FORMALIZATION field below.
 
 AUTHOR COMMENTS FOR VERSION 3
-35 pages. Version 3 corrects one quotation. Section 2.8 quoted the fundamental lemma of the sieve from Iwaniec and Kowalski, Analytic Number Theory, Lemma 6.3, for every sifting limit up to the level of the sieve; in that form the lemma is false when the sifting limit is close to the level. The proof now uses it only when the sifting limit raised to the power 9k+10 is at most the level, where k is the least integer at least the dimension of the sieve; in this range it holds (Koukoulopoulos, The Distribution of Prime Numbers, Theorem 19.1; a note with a complete proof, and a proof in Lean, are in the repository). The sieve here has dimension 2, so the range is z^28 <= level, and Lemma 2.4 is now stated for gamma <= 1/560 instead of gamma <= 1/20; the note explains why the lemma also remains true for gamma <= 1/20 with a larger constant. No theorem changes. The AI Provenance section says what changed and how the error was found.
+35 pages. Version 3 corrects one quotation. Section 2.8 quoted the fundamental lemma of the sieve from Iwaniec and Kowalski, Analytic Number Theory, Lemma 6.3, for every sifting limit up to the level of the sieve; in that form the lemma is false when the sifting limit is close to the level. The proof now uses it only when the sifting limit raised to the power 9k+10 is at most the level, where k is the least integer at least the dimension of the sieve. In this range the argument of Iwaniec and Kowalski proves it; a note in the repository writes this argument out and gives a counterexample near the level, and both are checked in Lean. Koukoulopoulos, The Distribution of Prime Numbers, Theorem 19.1, is a published form of the lemma with a correct range. The sieve here has dimension 2, so the range is z^28 <= level, and Lemma 2.4 is now stated for gamma <= 1/560 instead of gamma <= 1/20; the note explains why the lemma also remains true for gamma <= 1/20 with a larger constant. No theorem changes. The AI Provenance section says what changed and how the error was found. Note: https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/sieve-lemma
 
 === VERSION 2 of Hexagon 2612.05389 (upload as a new version, not a new paper) ===
 Upload the same lattice-circles-hexagon.zip (it now contains the corrected text). Keep all other fields; re-paste the PROVENANCE STATEMENT below.
@@ -65,7 +65,9 @@ Python (numerical checks)
 
 === 04 FORMALIZATION ===
 https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity/lean
-(theorem PartIV.Asm4.theoremE; from classical statements taken as hypotheses)
+(theorem PartIV.Asm4.theoremE, the general theorem 1.2; from classical statements taken as hypotheses)
+https://github.com/alonamit1729/planar-distance-sets/blob/main/arithmetic-rigidity/lean/ArithmeticRigidity/PartII/SieveFundamentalLemma.lean
+(theorem PartII.LemmaRProof.fundamentalLemma_proof: the fundamental lemma of the sieve in the form quoted in Section 2.8, with no hypotheses; added in version 3)
 
 === 05 FILES AND LICENSE ===
 Source ZIP: lattice-circles-hexagon.zip

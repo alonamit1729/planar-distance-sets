@@ -1,7 +1,17 @@
 # Lattice points on almost all circles against additive characters
 
 Paper: [`paper/lattice-circles.tex`](paper/lattice-circles.tex), [PDF](paper/lattice-circles.pdf). Author Alon Amit;
-not refereed (see its AI Provenance section). Posted as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389) (version 1, 21 December 2026). Version 2 (source checks of the earlier angular results, PRs 50-51) submitted 24 December 2026 from the current [`hexagon/`](hexagon) ZIP.
+not refereed (see its AI Provenance section). Posted as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389): version 1 on
+21 December 2026, version 2 (source checks of the earlier angular results, PRs 50-51) on 24 December 2026.
+
+Version 3 (January 2027, not yet posted) corrects one quotation. Versions 1 and 2 quoted the fundamental lemma of the
+sieve from Iwaniec–Kowalski (Lemma 6.3) for every sifting limit up to the level of the sieve, a form that is false when
+the sifting limit is close to the level. Section
+2.8 now quotes it in the range where it holds, from the note in
+[`../arithmetic-rigidity/sieve-lemma/`](../arithmetic-rigidity/sieve-lemma), which writes out the proof, gives a
+counterexample near the level, and checks both in Lean (Koukoulopoulos, *The Distribution of Prime Numbers*, Theorem
+19.1, is a published form with a correct range). Lemma 2.4 is now stated for γ ≤ 1/560 instead of γ ≤ 1/20. No
+theorem changes.
 
 Its results first appeared in the first version of *Arithmetic rigidity of planar sets with few distinct distances*
 (version 1 of [Hexagon 2612.04304](https://hexagonmath.org/2612.04304), sources in [`../arithmetic-rigidity/hexagon/`](../arithmetic-rigidity/hexagon)),
@@ -13,10 +23,11 @@ reference to distances; the rewritten paper, version 3 of 2612.04304 ([`../arith
 | paper | statement | source in 2612.04304v1 | checks |
 |---|---|---|---|
 | Thm 1.1 | fibre sums over almost all circles, Z[i], off the major arcs | Part II, Thm E | `arithmetic-rigidity/code/D/p6/fibre_sums.py`, `window_check.py`; `R/p7/` |
-| Lemma 2.4 | exponential sums over sifted Gaussian integers | Part II, Lemma R | `arithmetic-rigidity/code/D/p6/rough_sums.py`; `R/phase9/checks.py` |
+| Lemma 2.4 | exponential sums over sifted Gaussian integers (γ ≤ 1/560 since version 3) | Part II, Lemma R | `arithmetic-rigidity/code/D/p6/rough_sums.py`; `R/phase9/checks.py` |
 | Section 3 | the same for Z[omega] | Part II, Eisenstein section | `arithmetic-rigidity/code/D/p7/cm_fibres.py`; `R/phase9/eisenstein_checks.py` |
 | Thm 1.2 = Thm 7.2 | any number field stable under complex conjugation, truncated fibre sums | Part IV, Thm E | Lean: `arithmetic-rigidity/lean`, `PartIV.Asm4.theoremE` (from classical results stated as hypotheses) |
 | Cor 7.4 | CM fields | Part III, Thm E | follows from Thm 7.2 |
+| Sec 2.8 | the fundamental lemma of the sieve, in the form quoted (since version 3) | none | Lean: `PartII.LemmaRProof.fundamentalLemma_proof` in [`SieveFundamentalLemma.lean`](../arithmetic-rigidity/lean/ArithmeticRigidity/PartII/SieveFundamentalLemma.lean), no hypotheses; note [`../arithmetic-rigidity/sieve-lemma/`](../arithmetic-rigidity/sieve-lemma) |
 
 Numbers quoted in Section 9 of the paper are printed in the log files next to the scripts above.
 
@@ -26,6 +37,7 @@ Numbers quoted in Section 9 of the paper are printed in the log files next to th
 
 ## Hexagon
 
-Package for the first Hexagon version (posted 21 December 2026 as [Hexagon 2612.05389](https://hexagonmath.org/2612.05389), built from this ZIP as of commit 47e4ee9, before the source-check edits of the later commits): [`hexagon/lattice-circles-hexagon.zip`](hexagon/lattice-circles-hexagon.zip) (the
-flattened `.tex`) and [`hexagon/hexagon-metadata.txt`](hexagon/hexagon-metadata.txt) (form fields). The paper's code links
-point to `main`.
+Package for version 3 (not yet posted): [`hexagon/lattice-circles-hexagon.zip`](hexagon/lattice-circles-hexagon.zip)
+(the paper's `.tex`, one file; pdfLaTeX, 35 pages) and [`hexagon/hexagon-metadata.txt`](hexagon/hexagon-metadata.txt)
+(form fields; the block at the top says what to change for version 3). The ZIPs of versions 1 and 2 are in the history
+of this folder. The paper's code links point to `main`.
