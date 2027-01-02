@@ -10,7 +10,7 @@
 % Links into the repository of code and data. \reporef is the git ref they point to: main while
 % drafting; set it to the tag of a posted version when that version is posted.
 \newcommand{\repo}{https://github.com/alonamit1729/planar-distance-sets}
-\newcommand{\reporef}{g8-v1}
+\newcommand{\reporef}{g8-v2}
 \newcommand{\gfile}[2]{\href{\repo/blob/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gdir}[2]{\href{\repo/tree/\reporef/#1}{\texttt{#2}}}
 \newcommand{\gurl}[1]{\begingroup\edef\x{\repo/#1}\expandafter\url\expandafter{\x}\endgroup}
@@ -32,7 +32,7 @@
 \title{The largest planar eight-distance set}
 \author{Alon Amit}
 \author{Claude (Anthropic)}
-\date{30 December 2026}
+\date{2 January 2027}
 
 \begin{document}
 
@@ -43,7 +43,7 @@ the maximum $k$-distance sets are pieces of the triangular lattice. The
 proof is computer-assisted. Points that meet all pairs at the largest distance can be removed so that at least $12$ points with
 at most $7$ distances remain. We determine all $972$ sets of that kind and extend each of them in exact arithmetic. One
 diameter graph, the $15$-cycle, needs a separate argument, which is elementary. The same method gives the
-$5$ sets of $18$ points with $8$ distances. The proof and its programs were produced by an AI model (Claude) and reviewed by another (ChatGPT); the
+$5$ sets of $18$ points with $8$ distances. The proof and its programs were produced by an AI model (Claude) and reviewed by another (GPT-6.3 Astra); the
 computations have not been checked by a human (Section~\ref{sec:uses}).
 \end{abstract}
 
@@ -331,7 +331,7 @@ number of sets $Y$ & $5$ & $5$ & $8$ & $10$ & $26$ & $82$ & $836$\\
 
 \section{Sets of 15 points with a cyclic diameter graph}\label{sec:c15}
 
-For $13$ points and $7$ distances the corresponding lemma is \cite[Lemma~11]{AC}. The end of the following proof, from Step~4 on, is new and shorter. It is due to Astra (see Section~\ref{sec:uses}).
+For $13$ points and $7$ distances the corresponding lemma is \cite[Lemma~11]{AC}. The end of the following proof, from Step~4 on, is new and shorter. It is due to GPT-6.3 Astra (see Section~\ref{sec:uses}).
 
 \begin{lemma}\label{lem:c15}
 Let $Y$ be a set of $15$ points in the plane with at most $8$ distances whose diameter graph is a cycle through all $15$ points. Then
@@ -471,7 +471,7 @@ distances \cite{EF}; and from \cite{AC} the certified lists $L_5,L_6,L_7$ (Propo
 far the largest computation in the proof.
 \item Proposition~\ref{prop:extend}: \gfile{eight-distances/extensions/extend.py}{extend.py}.
 \end{enumerate}
-The result depends above all on the completeness of the list of Theorem~\ref{thm:twelve}. Astra, an AI agent built on ChatGPT, reviewed the paper and the programs in two reports, and reproduced the search of Proposition~\ref{prop:seven}, the checks on the families, and all runs of
+The result depends above all on the completeness of the list of Theorem~\ref{thm:twelve}. GPT-6.3 Astra, an AI model developed by OpenAI, reviewed the paper and the programs in two reports, and reproduced the search of Proposition~\ref{prop:seven}, the checks on the families, and all runs of
 \texttt{extend.py}. The numbers of rigid $7$-point sets agree with a separate computation with the solver msolve. The whole search for Theorem~\ref{thm:twelve} was
 repeated with separately written programs and other methods, and gives the same $972$ sets (see below). The paper has not been refereed by a human.
 
@@ -503,7 +503,7 @@ The programs and their outputs are in the folders \gdir{eight-distances}{eight-d
 
 \subsection*{Authorship}
 Alon Amit posed the problem and directed the research. The claim $g(8)=19$ and the architecture of its first proof \cite{First} were put forward by Dot, an AI agent built on ChatGPT, with its own computations, which
-were not used. Dot also audited parts of the programs behind Theorems~\ref{thm:twelve} and~\ref{thm:eleven} and proposed the exact treatment of points outside the number field of $K$. Astra, another agent built on ChatGPT, wrote two referee reports. Its second report contains the proofs given here of
+were not used. Dot also audited parts of the programs behind Theorems~\ref{thm:twelve} and~\ref{thm:eleven} and proposed the exact treatment of points outside the number field of $K$. GPT-6.3 Astra, an AI model developed by OpenAI, wrote two referee reports. Its second report contains the proofs given here of
 Theorem~\ref{thm:main}(2) from~(1), of Lemma~\ref{lem:hull}, of Steps~4--7 of Lemma~\ref{lem:c15}, of the collinearity statement in Proposition~\ref{prop:extend} and of the end of Proposition~\ref{prop:seven}, and it asked for Lemma~\ref{lem:curves} and for the exact comparisons
 in \texttt{extend.py}. Claude, an AI model developed by Anthropic, found the overall proof, wrote all software used here, carried out the computations, checked the arguments from the reports, and wrote the manuscript.
 

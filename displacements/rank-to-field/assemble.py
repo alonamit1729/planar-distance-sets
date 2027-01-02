@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble rank-to-field.tex from the three notes in sources/ (text by ChatGPT "Astra").
+"""Assemble rank-to-field.tex from the three notes in sources/ (text by GPT-6.3 Astra).
 
 The text of the notes is copied unchanged, except that
   * section numbers get the prefix of their part (A, B, C) and become link targets,
