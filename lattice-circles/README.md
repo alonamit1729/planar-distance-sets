@@ -14,6 +14,16 @@ counterexample near the level, and checks both in Lean (Koukoulopoulos, *The Dis
 19.1, is a published form with a correct range). Lemma 2.4 is now stated for γ ≤ 1/560 instead of γ ≤ 1/20. No
 theorem changes.
 
+Since version 3 the source on `main` has three small changes for the next version, suggested by GPT-6.3 Astra when it
+refereed the sieve note ([`../requests-for-astra/2027-01-02-reply/`](../requests-for-astra/2027-01-02-reply)); no
+statement or number of the paper changes. Remark 2.6 takes γ = c/log(2/ε), which stays bounded as ε tends to 1 (the
+order 1/log(1/ε) did not). The remark after the proof of Lemma 2.4, Section 9 and the caption of Table 2 say that the
+table's parameters have z > Y^(1/10), outside the range of the lemma, so that the table checks only the main term.
+Section 2.8 also cites Proposition 4 of the note and the remark after it: the printed lemma fails even for a fixed
+density, among them the density used here. Lemma 2.4 keeps γ ≤ 1/560; the argument of Section 4 of the note that
+would keep γ ≤ 1/20 is not added. When the next version is prepared, its provenance section should credit Astra for
+these changes.
+
 Its results first appeared in the first version of *Arithmetic rigidity of planar sets with few distinct distances*
 (version 1 of [Hexagon 2612.04304](https://hexagonmath.org/2612.04304), sources in [`../arithmetic-rigidity/hexagon/`](../arithmetic-rigidity/hexagon)),
 as Theorem E of Part II and its versions in Parts III and IV. Here they are self-contained and stated without
