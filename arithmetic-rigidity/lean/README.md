@@ -60,7 +60,7 @@ What is machine-checked (no `sorry`, axioms `propext`, `Classical.choice`, `Quot
   Corollary E) and `erdos_fishburn_strong_large_k`. `PriceLibraryAudit.lean` (not
   part of the library) checks that the two statements are those of the `sorry`s, as Lean expressions,
   and the axioms; its output is `PriceLibraryAudit.log`. Two independent kernels accept the final
-  theorems with the 140,516 declarations beneath them (`PriceLibrary/kernels/`). See
+  theorems with the 140,694 declarations beneath them (`PriceLibrary/kernels/`). See
   [`PriceLibrary/README.md`](PriceLibrary/README.md).
 - `Geometry.lean`: invariance and monotonicity of the number of distances; the circumcentre
   lemma; if more than `2 D(P)` points of `P` are mapped into `ℚ(ω)` by a similarity, then `P` is
@@ -1580,5 +1580,7 @@ comparison of every statement on the list with its source (`LITERATURE-CHECK.md`
 - **What was rerun.** The whole library was rebuilt (`lake build`), and `AssertionAAudit.lean`,
   `AssertionBAudit.lean` and `GoelAudit.lean` were run again, and their logs in this folder did not change. Every theorem
   depends only on `propext`, `Classical.choice` and `Quot.sound`. The library `PriceLibrary`, added the same
-  day, names the list only as a hypothesis; it was not rebuilt with this change, and its audit and kernel check
-  are rerun on their own (see [`PriceLibrary/README.md`](PriceLibrary/README.md)).
+  day, names the list only as a hypothesis. It was rebuilt after this change (`lake build PriceLibrary`), and the
+  output of `PriceLibraryAudit.lean` did not change. Both kernels accept its final theorems again; there are now
+  140,694 declarations beneath them instead of 140,516, because the proof of the corrected lemma is among them, and
+  the statements that nanoda prints did not change (see [`PriceLibrary/README.md`](PriceLibrary/README.md)).
