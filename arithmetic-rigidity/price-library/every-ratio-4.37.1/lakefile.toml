@@ -1,0 +1,22 @@
+name = "erdos89"
+version = "0.2.0"
+defaultTargets = ["Erdos89"]
+
+# The Mathlib of our Lean project (`../../lean`), which requires this package by path. Built from
+# there, Lake uses that project's Mathlib and ignores this line.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Erdos89"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"

@@ -1,0 +1,122 @@
+theorem PriceLibrary.theoremC (h : ArithmeticRigidity.Asm5.Remaining5) :
+  ArithmeticRigidity.RigidityBelow'
+    (HMul.hMul (OfScientific.ofScientific 9 Bool.true 1) ArithmeticRigidity.cSq) :=
+  _
+
+theorem PriceLibrary.theoremD (h : ArithmeticRigidity.Asm5.Remaining5) :
+  ArithmeticRigidity.RigidityBelow ArithmeticRigidity.cSq :=
+  _
+
+theorem PriceLibrary.erdos_fishburn_strong_large_k (h : ArithmeticRigidity.Asm5.Remaining5)
+  (hBer : ArithmeticRigidity.PartI.BernaysTheorem) :
+  Exists
+    (fun (k₀ : Nat) =>
+    forall (k : Nat),
+    LE.le k₀ k → (forall (P : Finset Complex),
+    Eq (ArithmeticRigidity.D P) k → (forall (Q : Finset Complex),
+      Eq (ArithmeticRigidity.D Q) k → LE.le (Finset.card Q) (Finset.card P)) →
+    ArithmeticRigidity.SimilarToSubsetOfTriLattice P)) :=
+  _
+
+theorem PriceLibrary.price_P2_P3 :
+  Exists
+    (fun (δ₀ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ₀)
+      (And (ArithmeticRigidity.PriceP2 δ₀) (ArithmeticRigidity.PriceP3 δ₀))) :=
+  _
+
+theorem PriceLibrary.goelInputA : ArithmeticRigidity.GoelInputA := _
+
+def ArithmeticRigidity.RigidityBelow (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (c : Real),
+  LT.lt c a._@._internal._hyg.0 → Exists
+    (fun (n₀ : Nat) =>
+    forall (P : Finset Complex),
+    LE.le n₀ (Finset.card P) → ArithmeticRigidity.FewDistances c P →
+    ArithmeticRigidity.SimilarToSubsetOfTriLattice P)
+
+def ArithmeticRigidity.RigidityBelow' (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (c : Real),
+  LT.lt c a._@._internal._hyg.0 → Exists
+    (fun (n₀ : Nat) =>
+    forall (P : Finset Complex),
+    LE.le n₀ (Finset.card P) → ArithmeticRigidity.FewDistances c P →
+    ArithmeticRigidity.SimilarToSubsetOfTriLattice P)
+
+def ArithmeticRigidity.PriceP2 (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (c₁ : Real),
+  LT.lt c₁ (OfNat.ofNat 1) → (forall (c₀ : Real),
+  LT.lt c₀ (OfScientific.ofScientific 9 Bool.true 1) → Exists
+    (fun (δ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ)
+      (And (LT.lt δ (HDiv.hDiv a._@._internal._hyg.0 (OfNat.ofNat 3)))
+        (Exists
+          (fun (n₁ : Nat) =>
+          forall (P : Finset Complex),
+          LE.le n₁ (Finset.card P) → ArithmeticRigidity.FewDistances c₁ P →
+          ArithmeticRigidity.LiesInFieldOfDegLE P
+              (HMul.hMul (OfNat.ofNat 100)
+                (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2))) →
+          Exists
+            (fun (S : Finset Complex) =>
+            And (LE.le S P)
+              (And (LE.le (HMul.hMul c₀ (Nat.cast (Finset.card P))) (Nat.cast (Finset.card S)))
+                (ArithmeticRigidity.AdmitsBoxDegLE S (HPow.hPow (ArithmeticRigidity.Lof P) δ)
+                  (HMul.hMul (OfNat.ofNat 100)
+                    (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2)))))))))))
+
+def ArithmeticRigidity.PriceP3 (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (θ : Real),
+  LT.lt θ (OfNat.ofNat 1) → Exists
+    (fun (C₀ : Real) =>
+    Exists
+      (fun (Tθ : Real) =>
+      forall (P : Finset Complex) (T : Real) (d : Nat),
+      ArithmeticRigidity.FewDistances θ P → ArithmeticRigidity.AdmitsBox P T d → LE.le
+          (Nat.cast d) (HPow.hPow (Real.log T) (OfNat.ofNat 3)) →
+      LE.le Tθ T → LE.le T (HPow.hPow (ArithmeticRigidity.Lof P) a._@._internal._hyg.0) →
+      Exists
+        (fun (S : Finset Complex) =>
+        And (LE.le S P)
+          (And
+            (LE.le
+              (HMul.hMul (Nat.cast (Finset.card P))
+                (HSub.hSub (OfNat.ofNat 1)
+                  (HDiv.hDiv C₀ (HPow.hPow (Real.log T) (OfNat.ofNat 4)))))
+              (Nat.cast (Finset.card S)))
+            (ArithmeticRigidity.AdmitsBoxDegLE S (Real.sqrt T)
+              (HPow.hPow (Real.log (Real.sqrt T)) (OfNat.ofNat 3)))))))
+
+def ArithmeticRigidity.GoelInputA :
+  Prop :=
+  And
+    (forall (C : Real),
+    LE.le (OfNat.ofNat 1) C → (forall (δ : Real),
+    LT.lt (OfNat.ofNat 0) δ → LT.lt δ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100)) →
+    PlanarDistinctDistances.Prop39 C δ))
+    (forall (C : Real), LE.le (OfNat.ofNat 1) C → PlanarDistinctDistances.Prop45 C)
+
+def ArithmeticRigidity.PriceB (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (C δ : Real),
+  LT.lt (OfNat.ofNat 0) δ → (forall (c₀ : Real),
+  LT.lt c₀ a._@._internal._hyg.0 → Exists
+    (fun (n₁ : Nat) =>
+    forall (P : Finset Complex),
+    LE.le n₁ (Finset.card P) → ArithmeticRigidity.FewDistances C P →
+    ArithmeticRigidity.LiesInFieldOfDegLE P
+        (HMul.hMul (OfNat.ofNat 100) (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2))) →
+    Exists
+      (fun (S : Finset Complex) =>
+      And (LE.le S P)
+        (And (LE.le (HMul.hMul c₀ (Nat.cast (Finset.card P))) (Nat.cast (Finset.card S)))
+          (ArithmeticRigidity.AdmitsBoxDegLE S (HPow.hPow (ArithmeticRigidity.Lof P) δ)
+            (HMul.hMul (OfNat.ofNat 100)
+              (HPow.hPow (ArithmeticRigidity.Wof P) (OfNat.ofNat 2))))))))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
