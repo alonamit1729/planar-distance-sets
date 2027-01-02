@@ -21,6 +21,8 @@ Version 3 (51 pages, posted 21 December 2026) is a restructuring built from [`v3
 lattice points on circles moved to two companion papers, *Norms in number fields*, [Hexagon 2612.05376](https://hexagonmath.org/2612.05376)
 ([`../norms-in-number-fields/`](../norms-in-number-fields)), and *Lattice points on almost all circles against additive
 characters*, [Hexagon 2612.05389](https://hexagonmath.org/2612.05389) ([`../lattice-circles/`](../lattice-circles)). See [`v3/README.md`](v3/README.md).
+A draft of version 4 (2 January 2027, not yet posted), in which the structure theorem of Price and Goel is a theorem and
+Theorem D and Corollary E have no hypothesis, is in [`v4/`](v4); see [`v4/README.md`](v4/README.md).
 
 ## The paper, versions 1 and 2 (19 December 2026)
 
