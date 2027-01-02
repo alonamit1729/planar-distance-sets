@@ -55,7 +55,7 @@ The output of the last command is [`../PriceLibraryAudit.log`](../PriceLibraryAu
 checks that `PriceLibrary.price_P2_P3` and `PriceLibrary.goelInputA` have the same statements as
 the two `sorry`s, as Lean expressions, and that every theorem above uses only `propext`,
 `Classical.choice` and `Quot.sound`. [`kernels/kernels.sh`](kernels/kernels.sh) exports the final
-theorems with the 140,516 declarations beneath them (2.05 GB) and checks them with Lean's kernel,
+theorems with the 140,694 declarations beneath them (2.06 GB) and checks them with Lean's kernel,
 starting from an empty environment, and with nanoda, an independent kernel; both accept them
 ([`kernels/kernels.txt`](kernels/kernels.txt), and nanoda's print of the statements in
 [`kernels/statements.txt`](kernels/statements.txt)). It takes about 15 minutes. Importing Price's library together with our project may need
