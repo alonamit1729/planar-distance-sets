@@ -7,7 +7,7 @@ what we ask of it, one subfolder per round, so that a reply can be set against t
 | Round | What we asked | Status |
 |---|---|---|
 | [`2026-12-30/`](2026-12-30) | 1. The Lean file that is missing from the archived proof of Price's Assertion A. 2. Whether that proof reaches beyond n/√log 2n distances. 3. The strongest additive statement inside it. 4. A reading of the equilateral-triangle theorem and of Theorems 23 and 30 of the shortest-distances note | Passed on and answered on 30 December 2026, in two packages: [`2026-12-30-reply/`](2026-12-30-reply) and [`2026-12-30-reply-2/`](2026-12-30-reply-2). Request 1 is settled: the file arrived and the proof replays in full. Request 2 is settled: Astra extended the Lean proof to n/(log 2n)^(9/20) distances, so to every constant, and that replays in full too. Request 4 is done: the two reports came, and their corrections are in the two notes. The reply to request 3 is on paper and not yet verified by us. On 31 December 2026 the Lean proof of Assertion A was published, by Alon's decision, in [`../arithmetic-rigidity/assertion-a/`](../arithmetic-rigidity/assertion-a), and our Lean project proves `PriceP1` from it |
-| [`2027-01-02/`](2027-01-02) | 1. An attempt to break each of the 30 classical statements that our Lean proof of Theorem D and Corollary E of the rigidity paper still assumes, above all at the ends of their ranges. 2. A reading of the corrected fundamental lemma of the sieve, its proof, and the new range of Lemma R of the paper on lattice points on circles | Prepared on 2 January 2027 for Alon to pass on. No reply yet |
+| [`2027-01-02/`](2027-01-02) | 1. An attempt to break each of the 30 classical statements that our Lean proof of Theorem D and Corollary E of the rigidity paper still assumes, above all at the ends of their ranges. 2. A reading of the corrected fundamental lemma of the sieve, its proof, and the new range of Lemma R of the paper on lattice points on circles | Passed on and answered on 2 January 2027: [`2027-01-02-reply/`](2027-01-02-reply). Request 1 is done: no false statement among the 30, one imprecise sentence of our comparison corrected. Request 2 is done: the corrected lemma is accepted with minor clarifications, and the clarifications and two new results are in the second version of the sieve note. Everything in the reply that can be run, runs here |
 
 ## Round of 30 December 2026
 
@@ -107,6 +107,9 @@ end of its range. The project now proves a corrected form instead, and the note 
   our project that together they are equivalent to what the project assumes, `Asm5.Remaining5` and
   `PartI.BernaysTheorem`. Lean's output is in `Check.out` beside it.
 - [`2027-01-02/2-sieve/QUESTIONS.md`](2027-01-02/2-sieve/QUESTIONS.md) holds the four questions on the sieve lemma.
+- [`2027-01-02-reply/`](2027-01-02-reply) records Astra's reply of the same day and our checks of it: its two Lean
+  files compile against our project, its Python checks give the same output here, and its new mathematics on the
+  sieve was checked by hand.
 - `python3 make_zip.py 2027-01-02` builds `Requests-for-Astra-2027-01-02.zip`. The copies it takes from elsewhere
   in this repository, 7 files, are listed in [`2027-01-02/COPIES.tsv`](2027-01-02/COPIES.tsv) with the commit they
   are read from.
