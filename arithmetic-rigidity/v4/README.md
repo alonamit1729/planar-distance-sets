@@ -1,4 +1,4 @@
-# Arithmetic rigidity, version 4 (draft, not posted)
+# Arithmetic rigidity, version 4 (draft, not posted; Hexagon package ready)
 
 This folder holds version 4 of *Arithmetic rigidity of planar sets with few distinct distances*
 ([Hexagon 2612.04304](https://hexagonmath.org/2612.04304)). Version 3, as posted on 21 December 2026, stays
@@ -38,15 +38,30 @@ not be posted before Alon has read it and it has been sent to Price and to Goel,
    [Hexagon 2612.05389v3](https://hexagonmath.org/2612.05389v3), and the bibliography item `circles` in
    `paper/extra-bib.tex` now points to it. Its 92 labels have the same numbers as in version 1, so the frozen
    numbers in `paper/companions/lattice-circles-v1.aux` stay valid. Nothing is left to do here.
-3. Every URL in the text is checked again, and the Hexagon package is built with `tools/flatten.py`. Hexagon's form
-   accepts Formalization links only to Mathlib, Palomar, Prove2.me or Tau Ceti, so the metadata says to leave that
-   field empty, and the author comments carry the Lean links instead: the Lean project [`../lean/`](../lean), the
-   library [`../lean/PriceLibrary/`](../lean/PriceLibrary) that proves the last four rows of Table 1, Price's
-   library extended to every constant on Lean 4.37.1
-   [`../price-library/every-ratio-4.37.1/`](../price-library/every-ratio-4.37.1), and the note on the sieve lemma
-   [`../sieve-lemma/`](../sieve-lemma). Hexagon's References tab shows a bibliography entry as written: a `\gfile`
-   link there appears as its path twice, and a `\ref` as its bare label (as on the page of Paper 2). The flattened
-   source should therefore write such entries with a plain `\url` and no `\ref`.
+3. The Hexagon package is built (see below), and every URL in it was checked on 2 January 2027: all resolve,
+   except that these sessions cannot open the public repositories of Price and Goel. Hexagon's References tab
+   shows a bibliography entry as written: a `\gfile` link there appears as its path twice, and a `\ref` as its
+   bare label (as on the page of Paper 2). So the entries of `paper/extra-bib.tex` that linked files of this
+   repository or cited another entry now use plain text and a plain `\url`, in the PDF as well. Hexagon's form
+   accepts Formalization links only to Mathlib, Palomar, Prove2.me or Tau Ceti, so the metadata says to leave
+   that field empty, and the author comments link the Lean project [`../lean/`](../lean) and Price's library
+   extended to every constant on Lean 4.37.1
+   [`../price-library/every-ratio-4.37.1/`](../price-library/every-ratio-4.37.1). What is left is to wait for
+   the comments of Price and Goel, who received the draft at commit `28ed5ff`, and to rebuild the package if
+   the text changes.
+
+## Hexagon package
+
+[`hexagon/`](hexagon) holds the upload for version 4: `arithmetic-rigidity-v4-hexagon.zip` (the flattened
+source `arithmetic-rigidity.tex` with `anc/constants.py` and `anc/discs.py`) and `hexagon-metadata.txt` (the
+fields of Hexagon's form in its order, with what changes from version 3). After any change to the text, run
+`sh paper/build.sh` and then `sh tools/package.sh`, which runs `tools/flatten.py`, zips the result with the
+two programs and compiles the ZIP from scratch with three pdfLaTeX passes (51 pages and no warnings on
+2 January 2027). Then update the page count, the abstract and the author comments in `hexagon-metadata.txt`
+if they changed. `tools/flatten.py` inlines the section files and the bibliography, replaces the references to
+the companion papers by their frozen numbers, drops "draft of" from the date, and writes `\Z`, `--` and
+quotation marks in the bibliography as the References tab can show them. It stops if a bibliography entry
+contains `\cite`, `\ref`, `\gfile`, `\gdir`, `\href` or `\texttt`.
 
 ## Build
 
